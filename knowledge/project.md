@@ -12,7 +12,7 @@ language: en
 version: 1.0
 tags: [project, context, provenance]
 created: 2026-03-29
-updated: 2026-10-28
+updated: 2026-11-16
 authors: [Christopher Pollin]
 template:
   name: Vorlage Projekt-Wissensdokument
@@ -50,6 +50,24 @@ Uncertainty is a data state of its own. Contested statements have a stable ident
 The methodological contribution consists in a lossless data rescue with two coupled control loops, systematic pipeline improvement through aggregated checks and object-level expert curation through versioned patches. This preservation claim concerns current page identity, not complete extraction of every bibliographic fact. [Current status](status.md) records that distinction and the remaining acceptance work. [[governance]] describes the ratified contract, [[testing]] the reach of the evidence.
 
 The deliverable subject comprises data, vocabulary, software, static interface, provenance and validation artifacts. A new Klawiter publication is not part of the repository mandate. The Klawiter blog post is written outside the repository, and its claim check against the repository is kept as evidence in `snapshots/evaluations/`. External live write-backs and institutional work decisions remain later options. The wiki/print merge is worked on since October 2026 as a strand outside the production run ([Merged bibliography](print-wiki-merge.md)); print addresses and evidenced claims join the production run as a frozen file without print text (decided on 2026-10-24 under the operator's delegation), and whether print values are delivered depends on the open decisions on rights in the print volumes and on admitting print as a source of values.
+
+## What the project has learned
+
+### A value can stand in its source and come from the wrong passage
+
+A check that asks only whether a value occurs in its source passes values read from the wrong passage, and per-page unit tests do not notice. The review round of 2026-10-23 found that published wiki values on pages without edition headers were often taken from prose, glosses or translation sections, and that the defects found there had passed every unit test ([Journal](journal.md), 2026-10-23 Review round on data, interface and tests). Fresh-context agent reviews found it, and the project answered with relation invariants over all records, which ask whether a value occurs where the publication it describes is written ([Merged bibliography](print-wiki-merge.md), How results are checked).
+
+### Decisions of LLM agents are proposals
+
+A decision of a Large Language Model (LLM) agent is a proposal and confirms nothing, also when the agent decides under a person's delegation. The same review round found the label `confirmed` on decisions made only by LLM agents, and the confirmed editions turned out to rest on an agent reconciliation ([Journal](journal.md), 2026-10-23 Review round on data, interface and tests). Fresh-context agent reviews found the label, and on 2026-10-24 the main instance decided under the operator's principles that every agent decision is a proposal in both strands, so that only a person or an exact deterministic rule confirms ([Journal](journal.md), 2026-10-24 Agent decisions as proposals, one record desk, knowledge by function; [Governance](governance.md#operator-principles), Who confirms; [Data](data.md#statement-states)).
+
+### A check has to be able to fail
+
+A check supports a result only if it fails on a wrong one, and several checks here could not. A skeptical review of the print probes found two checks that could not fail, a later review showed that the first validator of the print objects could not fail on a verbatim value from the wrong passage, and the audit of the first TEI export found that the profile schema rejected none of the deliberately broken documents ([Journal](journal.md), 2026-10-23 Print probes reviewed and benchmarked, 2026-10-24 Print objects structured, validated, exported as JSON-LD and viewable, 2026-10-30 Review and audit of the first TEI export). LLM agents found all three, and the export checks now include a mutation suite whose wrong documents must each fail a check ([TEI profile](tei-profile.md), State of the export).
+
+### Shared with sibling projects
+
+Two sibling projects drew the same core lesson independently. A result that looks consistent can be wrong, and only an independent check against the source or by a person shows it. In CorrespExplorer (DigitalHumanitiesCraft/CorrespExplorer) plausible-looking views hid reading errors of the parser until an independent recount against the source revealed them. In the editor for Stefan Zweig Digital (DigitalHumanitiesCraft/szd-teiCrafter) the agreement of several agents of the same LLM showed that their answers were stable and left their correctness open. These statements about the sibling projects come from a reading of their knowledge folders on 2026-11-16 and are not checked here.
 
 ## Standards
 

@@ -9,7 +9,7 @@ method:
 status: maintained
 language: en
 created: 2026-04-12
-updated: 2026-10-28
+updated: 2026-11-16
 template:
   name: Vorlage Index
   version: 0.4
@@ -27,7 +27,7 @@ This index routes agents and people through the knowledge of the Stefan Zweig Bi
 |---|---|---|---|
 | [Status](status.md) | project-specific status snapshot | current evidence snapshot with its date and source artifacts, honest completion assessment and the one place for volatile figures | after a verified change of data, gates or acceptance |
 | [Plan](plan.md) | Planning | milestones with entry and exit conditions, tracks and the orchestration of parallel sessions, and the status tracker of future work | when work is accepted, reordered or finished |
-| [Project](project.md) | Charter | origin, responsibilities, data integrity, research and publication frame, standards, how the bibliography is cited, licences and rights | when identity, mandate or rights change |
+| [Project](project.md) | Charter | origin, responsibilities, data integrity, research and publication frame, what the project has learned, standards, how the bibliography is cited, licences and rights | when identity, mandate or rights change, or a lesson is drawn |
 | [Data and model](data.md) | Material | source scope, entity levels, field meaning, statement states, provenance, uncertainty and curation boundaries | on a change of schema, source scope or statement states |
 | [Pipeline architecture](pipeline-architecture.md) | Architecture | stages, transformations, dependencies and the reproducibility boundary of the production run; `pipeline/README.md` is its local quick entry | on a change of stages or boundaries |
 | [Specification](specification.md) | Specification | user groups, research tasks with acceptance criteria, requirements of the interface, the requirements and acceptance of the card workbench, open questions | on a change of requirements or decisions |

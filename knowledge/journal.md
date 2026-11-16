@@ -12,7 +12,7 @@ language: en
 version: 0.6
 tags: [journal]
 created: 2026-03-29
-updated: 2026-11-14
+updated: 2026-11-16
 template:
   name: Vorlage Journal
   version: 0.6
@@ -37,9 +37,19 @@ Results that arrived from agents, sessions or research and still wait to be chec
   - `SZD/scripts/check_data.py` passes the sample without a finding; the staging package builder and `local-test-build/gams-objects.toml` do not list Klawiter; the ingest folder must hold the TEI file only, never anything from `data/print/`.
   - Identifiers become permalinks and RDF URIs, so the identifier scheme must stand before an ingest beyond staging.
   - Next action: take the automatable checks (tei_all, single PID, `check_data.py`, a Dublin Core simulation, identifier register, package hygiene) into D1 and D3; ask the operator about the strictness of validation in GAMS, the RDF branch for search, the menu link and the i18n keys. The menu question is partly answered by E2 in `pipeline/data/acceptance-decisions.json` (no own top-level entry; the existing menu item Bibliography under Index points internally to `o:szd.klawiter`).
+- [INDEX](INDEX.md) names [Status](status.md) as the place to start, but Status stands at its snapshot of 2026-10-24 and records nothing of the TEI route, the faithful export or the acceptance view of 2026-10-30. Source: an outside reading of the knowledge folder on 2026-11-16; target: [Status](status.md), or the re-entry path in [INDEX](INDEX.md).
+- [Plan](plan.md), M2, Delivery, still says the first export is not faithful yet and links to a section "State of the first export", while [TEI profile](tei-profile.md), now headed State of the export, and the journal entry of 2026-10-30 (Faithful export over every page and the acceptance view) report those faults closed. Source: the same reading; target: [Plan](plan.md), Delivery.
+- The status table in [Plan](plan.md), under Working mode, is a snapshot of 2026-10-24, while the Program from 2026-10-30 stands above it in the same section of the plan. Source: the same reading; target: [Plan](plan.md).
 - Identifier and citation practice, received 2026-10-24, waiting for the operator's decision on the identifier scheme; the recommendation is durable knowledge still to be placed in [Merged bibliography](print-wiki-merge.md), Record model. Source: research agent on GW, ISTC, VD16 to VD18, ESTC, RISM, the Köchel catalogue online, Darwin Online, and persistent identifier practice. Target: [Merged bibliography](print-wiki-merge.md), Record model; [Plan](plan.md), M2 Identifiers. RISM is the closest precedent (its own identifier first, the printed catalogue numbers as cited references that can name several records); the recommendation is an opaque group identifier under a host-independent namespace, aliases that resolve to source records, redirects on joins and successor pages on splits, and a dataset DOI per release.
 
 ## Entries
+
+### 2026-11-16 — Lessons recorded in Project
+
+- Trigger: An outside reading of the whole knowledge folder on 2026-11-16 found that the project's lessons stood only as incidents in the journal and in the reasons of decisions, and that two sibling projects had drawn the same core lesson without any knowledge folder naming the others.
+- Found: Three lessons are documented at their sources, that a value present in its source can come from the wrong passage, that decisions of LLM agents are proposals, and that a check has to be able to fail. The reading also reported three inconsistencies between INDEX, Status, Plan and TEI profile, each checked against the file and entered under Open without a fix.
+- Changed: [Project](project.md) gains the section What the project has learned, with the sibling projects marked as unchecked here, and [INDEX](INDEX.md) names it in the responsibility of Project.
+- Evidence: the cited journal entries of 2026-10-23, 2026-10-24 and 2026-10-30, [Merged bibliography](print-wiki-merge.md), How results are checked, [Governance](governance.md#operator-principles), [Data](data.md#statement-states) and [TEI profile](tei-profile.md), State of the export.
 
 ### 2026-11-14 — Handoff inbox dissolved into the journal
 
