@@ -141,6 +141,61 @@ test('the permalink route opens the source, a result list leaves it collapsed', 
   assert.match(listed, /<details class="detail-source-details">/);
 });
 
+test('a derived film language code discloses its derivation and exact source in both card states', () => {
+  const data = path.join(__dirname, '..', 'docs', 'data');
+  const entry = JSON.parse(fs.readFileSync(path.join(data, 'klawiter.json'), 'utf8'))
+    .entries.find(item => item.sourcePageId === 2967);
+  const side = JSON.parse(fs.readFileSync(path.join(data, 'publications', '2967.json'), 'utf8'));
+  for (const scoped of [false, true]) {
+    const Detail = detailCtx(entry, { singleEntry: true }, {
+      document: { addEventListener() {}, getElementById: () => ({}) },
+    });
+    Detail._pubCache.set(2967, scoped ? { status: 'ready', ...side } : { status: 'none' });
+    const html = Detail.renderInline(scoped ? entry : { ...entry, publicationCount: 0 });
+    const id = /<span data-provenance-for="languageCode">[^]*?aria-controls="([^"]+)" aria-label="Language code: en, derived, provenance chain"/.exec(html)?.[1];
+    assert.ok(id, 'the visible code button independently names the code');
+    const chain = Detail.chainHtml(id);
+    assert.match(chain, /derived from English/);
+    assert.match(chain, /<q class="rc-passage">English<\/q>/);
+    const markId = /data-rc-show="([^"]+)"/.exec(chain)?.[1];
+    assert.ok(markId);
+    assert.ok(html.includes(`<mark class="rc-mark" id="${markId}" tabindex="-1" data-mark-for="language">English</mark>`));
+  }
+});
+
+test('the scoped dissertation exposes separate source passages for title, year and extent', () => {
+  const data = path.join(__dirname, '..', 'docs', 'data');
+  const entry = JSON.parse(fs.readFileSync(path.join(data, 'klawiter.json'), 'utf8'))
+    .entries.find(item => item.sourcePageId === 4133);
+  const side = JSON.parse(fs.readFileSync(path.join(data, 'publications', '4133.json'), 'utf8'));
+  const Detail = detailCtx(entry, { singleEntry: true }, {
+    document: { addEventListener() {}, getElementById: () => ({}) },
+  });
+  Detail._pubCache.set(4133, { status: 'ready', ...side });
+  const html = Detail.renderInline(entry);
+  const publication = html.match(/<section class="detail-section publication[\s\S]*?<\/section>/)?.[0];
+  assert.ok(publication);
+  const title = 'Einfluss und Rezeption deutscher Nachkriegsliteratur im arabischen Raum mit einem Schwerpunkt auf Wolfgang Borchert und Heinrich Böll';
+  const contexts = [
+    ['head-year', 'year', '2014'],
+    ['head-title', 'title', title],
+    ['extent', 'extent', '371 p.'],
+  ];
+  for (const [key, field, text] of contexts) {
+    const id = `chain-4133-pub0-${key}-0`;
+    assert.ok(publication.includes(`>${text}<button`));
+    assert.strictEqual(publication.split(`aria-controls="${id}"`).length, 2);
+    const chain = Detail.chainHtml(id);
+    assert.ok(chain.includes(`<q class="rc-passage">${text}</q>`));
+    assert.ok(chain.includes(`data-rc-show="mark-${id}"`));
+    assert.ok(html.includes(`<mark class="rc-mark" id="mark-${id}" tabindex="-1" data-mark-for="${field}">${text}</mark>`));
+  }
+  assert.match(publication, /aria-label="Year of publication: 2014, rule, provenance chain"/);
+  assert.match(publication, /aria-label="Title: Einfluss und Rezeption/);
+  assert.doesNotMatch(publication, /aria-controls="chain-4133-pub0-head-yearRaw/);
+  assert.match(publication, /The dissertation citation names no place of publication/);
+});
+
 test('the entry route sets the single-entry state, a result list clears it', () => {
   const { App, ctx } = appCtx();
   const entry = sampleEntry();

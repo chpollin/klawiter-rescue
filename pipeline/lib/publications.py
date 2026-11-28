@@ -1306,15 +1306,7 @@ def _build_publication(
             _put(publication, key, read[0])
             for part_key, span in read[1].items():
                 regions[(key, part_key)] = at_body(span)
-    source_slice = {
-        "start": start,
-        "end": end,
-        "sha256": hashlib.sha256(block.encode("utf-8")).hexdigest(),
-    }
-    span = displayed_span(display, start, end)
-    if span:
-        source_slice["textStart"], source_slice["textEnd"] = span
-    publication["sourceSlice"] = source_slice
+    publication["sourceSlice"] = _source_slice(block, start, end, display)
     publication["_regions"] = regions
 
     flags = []
@@ -1329,6 +1321,17 @@ def _build_publication(
         flags.append(imprint_flag)
     publication["_flags"] = flags
     return publication
+
+
+def _source_slice(block: str, start: int, end: int, display) -> dict:
+    source_slice = {
+        "start": start,
+        "end": end,
+        "sha256": hashlib.sha256(block.encode("utf-8")).hexdigest(),
+    }
+    if span := displayed_span(display, start, end):
+        source_slice["textStart"], source_slice["textEnd"] = span
+    return source_slice
 
 
 # What follows an edition statement that dates it: ", 1945", " of 1936", a
@@ -1438,12 +1441,15 @@ def first_publication_fields(
             ("page_count", ("extent",)),
         )
     }
-    return {
+    result = {
         "year": first.get("year"),
         "page_count": (first.get("extent") or {}).get("numbered"),
         "publisher": publisher,
         "spans": {field: span for field, span in spans.items() if span},
     }
+    if not EDITION_HEADER_RE.match(text, first["sourceSlice"]["start"]):
+        result["headerless"] = True
+    return result
 
 
 # The first statement of a page without a publication header: the lines the
@@ -1624,6 +1630,60 @@ def unbound_flat_fields(text: str, values: dict[str, str]) -> list[str]:
     ]
 
 
+# An author's page can open with a self-contained dissertation citation
+# instead of an edition header. The institution in that form is not an imprint.
+_THESIS_CITATION_RE = re.compile(
+    r"^\s*(?P<citation>''(?P<title>[^\n]+?)''\.\s+"
+    r"(?P<note>[^.!?;\n]+ University\.\s+PhD thesis,\s+(?P<year>\d{4})\.)\s+"
+    r"(?P<extent>(?P<pages>[1-9]\d*)\s*p\.)[^\n]*)"
+)
+_THESIS_ONLINE_RE = re.compile(
+    r"(?:\n[ \t]*)+Published online:[ \t]*(?:\n[ \t]*)+https?://[^\s<>\]]+"
+)
+
+
+def _thesis_citation(
+    page_id: int, text: str, display, language: str | None, language_region
+) -> tuple[int, int, dict] | None:
+    match = _THESIS_CITATION_RE.match(text)
+    if not match:
+        return None
+    start, end = match.span("citation")
+    year = match["year"]
+    publication = {
+        "id": f"klawiter:publication/{page_id}-{year}-a",
+        "title": _flat(match["title"]),
+        "year": int(year),
+        "yearRaw": year,
+        "note": _flat(match["note"]),
+        "extent": _extent(match["extent"], int(match["pages"])),
+        "_flags": [
+            {
+                "code": "missing-location",
+                "detail": "The dissertation citation names no place of publication.",
+            }
+        ],
+    }
+    regions = {(key,): match.span(key) for key in ("title", "year", "note", "extent")}
+    regions[("yearRaw",)] = regions[("year",)]
+    if language:
+        publication["language"] = language
+        _put(publication, "languageCode", language_to_iso(language))
+        regions[("language",)] = regions[("languageCode",)] = language_region
+    if online_block := _THESIS_ONLINE_RE.match(text, end):
+        online = _online(online_block[0])
+        if online:
+            end = online_block.end()
+            publication["online"], online_regions = online
+            for part, offsets in online_regions.items():
+                regions[("online", part)] = tuple(
+                    online_block.start() + offset for offset in offsets
+                )
+    publication["sourceSlice"] = _source_slice(text[start:end], start, end, display)
+    publication["_regions"] = regions
+    return start, end, publication
+
+
 def build_page_publications(
     page_id: int,
     text: str,
@@ -1635,8 +1695,8 @@ def build_page_publications(
 ) -> dict:
     """Structure one source page by publication and contribution.
 
-    Returns an empty dict for a page whose source carries no publication header;
-    that absence is the honest statement, not an empty publication. Every
+    Reads publication headers and self-contained doctorate citations on
+    author pages. An unscoped source returns an empty dict. Every
     publication carries the displayed position of each of its values
     (valueSpans, lib/value_spans.py); ``delivered_text``, where given, must be
     the displayed text those positions address. ``regions_out`` receives the
@@ -1657,6 +1717,13 @@ def build_page_publications(
     scopes = _language_scopes(text)
     category_languages = _category_languages(categories)
     links = category_links(text)
+    category_language = category_languages[0] if len(category_languages) == 1 else None
+    category_region = [
+        (link_start, link_end)
+        for name, link_start, link_end in links
+        if (found := CATEGORY_LANGUAGE_RE.search(name))
+        and found.group(1) == category_language
+    ]
 
     built: list[tuple[int, int, dict]] = []
     parts_seen: dict[int, int] = {}
@@ -1669,15 +1736,9 @@ def build_page_publications(
         header_line = edition["klawiter:headerLine"]
         fields = parse_header_line(header_line)[part]
         language, language_region = _language_at(scopes, start)
-        if language is None and len(category_languages) == 1:
-            language = category_languages[0]
+        if language is None and category_language is not None:
             # The language stands only in the category links that name it.
-            language_region = [
-                (link_start, link_end)
-                for name, link_start, link_end in links
-                if (found := CATEGORY_LANGUAGE_RE.search(name))
-                and found.group(1) == language
-            ]
+            language, language_region = category_language, category_region
         if language is None and any(
             category.startswith("Films /") for category in categories
         ):
@@ -1703,6 +1764,12 @@ def build_page_publications(
                 ),
             )
         )
+    if not built and _page_kind(categories, 1) == "author-page":
+        thesis = _thesis_citation(
+            page_id, text, display, category_language, category_region
+        )
+        if thesis:
+            built.append(thesis)
     if not built:
         return {}
 

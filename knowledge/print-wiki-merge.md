@@ -70,6 +70,8 @@ Readers get the selected print passages, their page images and an independent fu
 
 The comparison keeps publication and page IDs distinct. A Wiki page can name the edition in prose even if the project has assigned no separate publication ID. A proposal linked to the page or to another publication on it is therefore reported separately from an exact publication-level candidate. For containment the direction and target must agree. Readings whose Wiki ID or excerpt cannot be located are counted separately. A missing counterpart after lexical search remains a search result.
 
+The local handoff preserves the comparison and prepares evidence for adjudication. It writes an evidence packet and a blank response sheet keyed by run and case. Import checks the packet identity and the target passage and writes only validated review input. The handoff does not change claims, production data or the frozen blind sample. [Commands](../pipeline/README.md#blind-comparison-of-proposed-publication-identities)
+
 The audit is an agent reading of selected cases. The existing human-review protocol remains the source of any release decision or independently measured precision and recall. Preserve these cases for evaluation and use separate development cases to change extraction or linking rules. The [commands](../pipeline/README.md#blind-comparison-of-proposed-publication-identities) reproduce the files and counts.
 
 ## Merged bibliography and delivery

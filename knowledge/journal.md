@@ -41,6 +41,12 @@ Results that arrived from agents, sessions or research and still wait to be chec
 
 ## Entries
 
+### 2026-11-28 — Source correction and delivery checks
+
+- The source-backed dissertation on Wiki page 4133 became a publication linked to the author page. The publication preserves the title, year, extent and source spans, and the university stays in the thesis note. The production rebuild changed only this record in the frontend projection. The separate semantic sample now has zero retained mismatches.
+- The local entry-212 case was rebuilt against the current Wiki projection and checked against its JSON-LD and TEI contracts. Its editorial journal is empty. The blind-identity handoff packages the diagnostic cases and validates responses against their run and scoped target evidence. A reviewer can add a counterpart found on a Wiki page using a citation checked against the frozen source. The print rights check now covers tests, with explicit checksums for verified Wiki overlaps.
+- The local SZD preflight builds a Wiki-only TEI candidate and checks its schemas, source invariants, both locale renders and RDF inventory. The presentation companion change `75e418c` preserves the explicit organisational translator of Wiki page 5746 in HTML and RDF. [TEI profile](tei-profile.md#local-szd-preflight)
+
 ### 2026-11-28 — Dataset measurements and push preparation
 
 - The operator asked to curate, commit and push the Klawiter work. Curation against the project updated [Status](status.md), [Data](data.md), [Testing](testing.md) and the [print verification boundary](print-pipeline.md#pdf-verification-boundary) from the current reports and executable calculations.

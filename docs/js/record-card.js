@@ -8,7 +8,7 @@
  *   {kind: 'wiki'|'print', id, permalink, sourceSign: {label, volume?, pdfPage?,
  *    pageId?}, title, type, relation: {state, route?, words}, review: {state,
  *    producer, contested}, snippet, groups: [{heading?, state?, producer?,
- *    rows: [{key, label, values: [{text, href?, producer, state, chainId,
+ *    rows: [{key, label, values: [{text, href?, key?, label?, producer, state, chainId,
  *    chain: {passage, record, sourceFile, producer}}]}]}],
  *    sourceText: {text, marks: [{start, end, key, valueIndex}]}}
  *
@@ -222,9 +222,11 @@ const RecordCard = {
     const word = this.producerWord(value.producer, value.producerWord);
     const kind = this._id(value.producer || 'rule');
     const family = this.producerFamily(value.producer || 'rule');
+    const name = value.label
+      ? ` aria-label="${this.escape(`${value.label}: ${value.text}, ${word}, provenance chain`)}"` : '';
     return `<button type="button" class="prov-badge rc-producer-btn rc-producer-${kind} rc-family-${family}"`
       + ` title="${this.escape(this.FAMILY_MEANING[family])}"`
-      + ` aria-expanded="false" aria-controls="${id}">${this.producerIcon(family)}`
+      + ` aria-expanded="false" aria-controls="${id}"${name}>${this.producerIcon(family)}`
       + `<span class="rc-producer">${this.escape(word)}</span>`
       + '<span class="visually-hidden">, provenance chain</span></button>';
   },
@@ -232,7 +234,7 @@ const RecordCard = {
   /** The empty panel a button controls, filled on demand by chainSteps(). */
   _slot(r, value, index) {
     const id = this.chainId(r, value, index);
-    const name = `Provenance chain, ${r.label || r.key}`;
+    const name = `Provenance chain, ${value.label || r.label || r.key}`;
     return `<div class="rc-chain" id="${id}" role="group" aria-label="${this.escape(name)}" hidden></div>`;
   },
 
@@ -244,7 +246,10 @@ const RecordCard = {
     const state = value.showState && value.state
       ? `<span class="rc-state-word"> ${this.escape(this.stateWord(value.state))}</span>`
       : '';
-    return value.chain ? `${body}${state}${this._button(r, value, index)}` : `${body}${state}`;
+    if (!value.chain) return `${body}${state}`;
+    const content = `${body}${state}${this._button(r, value, index)}`;
+    return value.key && value.key !== r.key
+      ? `<span data-provenance-for="${this.escape(value.key)}">${content}</span>` : content;
   },
 
   /**
@@ -426,7 +431,7 @@ const RecordCard = {
     const value = (r.values || [])[valueIndex];
     if (!value || !value.chain) return '';
     const id = this.chainId(r, value, valueIndex);
-    const name = `Provenance chain, ${r.label || r.key}`;
+    const name = `Provenance chain, ${value.label || r.label || r.key}`;
     return `<div class="rc-chain" id="${id}" role="group" aria-label="${this.escape(name)}">${
       this.chainSteps(m, r, valueIndex)}</div>`;
   },

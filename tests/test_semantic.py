@@ -5,7 +5,9 @@ only the recorded page/field/value deviations, so fixing one cannot conceal
 a new failure elsewhere. Both checks use the same field comparison.
 """
 
+import json
 import warnings
+from pathlib import Path
 
 import pytest
 
@@ -95,6 +97,29 @@ def test_source_verified_field(wiki_entry, ns0_by_id, field):
         f"page {pid} ({wiki_entry['page_title']}): {field}\n"
         f"expected: {expected!r}\nactual: {_actual(field, entry)!r}\n"
         f"source notes: {wiki_entry.get('notes', '')}"
+    )
+
+
+@pytest.mark.semantic
+def test_headerless_thesis_projects_to_a_separate_publication(
+    wiki_entries, ns0_by_id
+) -> None:
+    page = ns0_by_id[4133]
+    assert page["wikiPageKind"] == "author-page"
+    assert page["publicationCount"] == 1
+    assert page.get("publicationPlaces", []) == []
+    root = Path(__file__).resolve().parents[1]
+    path = root / "docs/data/publications/4133.json"
+    publication = json.loads(path.read_text(encoding="utf-8"))["publications"][0]
+    expected = next(item for item in wiki_entries if item["page_id"] == 4133)[
+        "expected_publication"
+    ]
+    assert {field: publication[field] for field in expected} == expected
+    assert {"publisher", "places", "imprint"}.isdisjoint(publication)
+    title = publication["valueSpans"]["title"][0]
+    assert (
+        page["fullBibliographicEntry"][title["textStart"] : title["textEnd"]]
+        == (expected["title"])
     )
 
 

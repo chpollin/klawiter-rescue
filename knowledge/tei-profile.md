@@ -61,6 +61,13 @@ In the corpus export with print records, each print record enters as an identifi
 
 The export covers every content page. Every page gives one `biblStruct` per publication of its publication layer, whatever its page kind; an edition page without a layer gives one from its flat record, and other pages without a layer give none. An author page gives a person in `standOff/listPerson`, and the publications its layer reads are its contributions, each linked to the person by `author/@ref`, with `analytic` and `monogr` where the contribution stands in a container. An author page without a layer is a person without contributions, because nothing is invented from its flat record. Which field reaches which element, which waits for a later milestone and which is excluded is declared in `FIELDS` of `pipeline/export_tei.py`. `pipeline/acceptance.py` checks the export over all pages against tei_all and against values it recomputes from the canonical data, and the acceptance view shows the result ([Plan](plan.md), Program). The faults the first export had (altered source text, fixed states, collapsed publications, monographs from author pages, lost passages, print records in `sourceDesc`) are closed by these checks; the profile schema and a mutation suite, whose wrong documents must each fail a check, belong to these checks.
 
+## Local SZD preflight
+
+The reproducible [preflight command](../pipeline/README.md#local-szd-staging-preflight) builds a Wiki-only candidate, checks its single `o:szd.klawiter` PID, the project profile and pinned TEI P5, and runs the SZD data gate against the candidate. It builds both language variants for a real publication category and compares RDF manifestation identifiers against the complete TEI publication inventory. A regression probe checks the organisational translator in the RDF of Wiki page 5746.
+
+The output separates `ingest/SZDKLA.xml` from the local HTML, RDF and checksum report. The report identifies the two SZD revisions used. GAMS Staging still needs a Cirilo ingest and read-back of its data streams, rendering and search.
+
+
 ## Decision provenance in the local pilot
 
 The entry-212 projection reads the saved case graph. In that pilot, `revisionDesc/change` records each decision, including the selected statement or claim, date, reviewer and resulting value or status. A corrected Wiki field changes the bibliographic element. A corrected print reading remains at the witness level in JSON-LD and appears in the TEI decision history. A rejected identity omits the asserted relation while retaining its witness reference and recorded decision. The corpus delivery has its own editorial and ingest acceptance. [Local review journal](data.md#local-review-journal)

@@ -24,8 +24,8 @@
     },
     "publisher": {
       "total_entries": 4758,
-      "extracted": 2067,
-      "correct": 2062,
+      "extracted": 2066,
+      "correct": 2061,
       "correct_fallback": 0,
       "false_positive": 5,
       "false_negative": 75,
@@ -73562,11 +73562,6 @@
         },
         "year": {
           "extracted": 2014,
-          "in_raw": true,
-          "status": "correct"
-        },
-        "publisher": {
-          "extracted": "Marburg University",
           "in_raw": true,
           "status": "correct"
         },

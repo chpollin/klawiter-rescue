@@ -22,6 +22,7 @@ from lib.publications import (
     imprint_publisher,
     load_attested_places,
 )
+from lib.value_spans import display_form
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES_PATH = ROOT / "tests" / "publication_cases.json"
@@ -231,6 +232,35 @@ def test_a_page_without_a_publication_header_gets_no_publication_layer(
         attested_places=attested_places,
     )
     assert built == {}
+
+
+def test_headerless_thesis_keeps_author_and_publication_scope(
+    source_rows, wiki_entries, attested_places
+) -> None:
+    row = next(item for item in source_rows if item["page_id"] == "4133")
+    assert row["text_id"] == "30249"
+    expected = next(item for item in wiki_entries if item["page_id"] == 4133)[
+        "expected_publication"
+    ]
+    text = row["content"]
+    categories = _categories(text)
+    layer = build_page_publications(
+        4133, text, row["page_title"], categories, attested_places
+    )
+    assert layer["pageKind"] == "author-page"
+    assert layer["publicationCount"] == 1
+    assert layer["publicationPlaces"] == []
+    publication = layer["publications"][0]
+    assert {field: publication[field] for field in expected} == expected
+    assert {"publisher", "places", "imprint"}.isdisjoint(publication)
+    displayed = display_form(text).text
+    for field in ("title", "year", "note", "extent", "online"):
+        for span in publication["valueSpans"][field]:
+            assert displayed[span["textStart"] : span["textEnd"]] == span["value"]
+    assert (
+        build_page_publications(4133, text, row["page_title"], [], attested_places)
+        == {}
+    )
 
 
 def test_attested_place_stock_is_available(attested_places) -> None:

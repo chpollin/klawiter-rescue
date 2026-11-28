@@ -7,7 +7,7 @@ the rest and still fails):
    p01 lines file is p01's output of that PDF: the p01 report names the same
    full hash and its text hash is the hash of the lines file's text.
    leaks: no tracked file under LEAK_SCOPE (knowledge, snapshots, code,
-   frontend code, README, CLAUDE.md) repeats LEAK_WORDS consecutive words of
+   frontend code, tests, README, CLAUDE.md) repeats LEAK_WORDS consecutive words of
    the print, so a quotation of print text in a versioned file fails whoever
    wrote it.
 2. rebuild: p03 writes the entry and apparatus records twice from the same
@@ -425,13 +425,13 @@ def strata_failures(strata: dict | None, key: dict | None) -> list[str]:
 # imprint that knowledge and tests may name, and short enough to catch a
 # quoted sentence.
 LEAK_WORDS = 12
-# Versioned paths that must never carry print text. Wiki-derived data and its
-# fixtures are left out: the early wiki carried Addendum II text verbatim, so
-# overlap there is the source, not a leak.
+# The early Wiki carried Addendum II text verbatim. Outside the corpus outputs,
+# any shared wording needs a verified fixture or excerpt specific to its path.
 LEAK_SCOPE = (
     "knowledge/",
     "snapshots/",
     "pipeline/",
+    "tests/",
     "docs/js/",
     "docs/css/",
     "docs/index.html",
@@ -445,6 +445,7 @@ LEAK_EXEMPT = ("snapshots/evaluations/2026-09-05/",)
 # the 1991 contents, are admitted one by one as the sha256 of the matched
 # words, so the list itself holds no print text.
 LEAK_ALLOWED = HERE / "leak_allowed.json"
+WIKI_TEST_PINS = HERE / "wiki_test_leak_pins.json"
 WORD = re.compile(r"\w+")
 
 
@@ -457,6 +458,12 @@ def allowed_shingles() -> set[str]:
         return set()
     data = json.loads(LEAK_ALLOWED.read_text("utf-8"))
     return {key for key in data if not key.startswith("_")}
+
+
+def wiki_test_pins() -> tuple[dict[str, str], dict[str, frozenset[str]]]:
+    data = json.loads(WIKI_TEST_PINS.read_text(encoding="utf-8"))
+    excerpts = {name: frozenset(hashes) for name, hashes in data["excerpts"].items()}
+    return data["fixtures"], excerpts
 
 
 def shingles(words: list[str], size: int = LEAK_WORDS) -> set[tuple[str, ...]]:
@@ -476,11 +483,13 @@ def leak_failures(
     files: dict[str, str],
     print_set: set[tuple[str, ...]],
     allowed: frozenset[str] = frozenset(),
+    wiki_excerpts: dict[str, frozenset[str]] | None = None,
 ) -> list[str]:
     """Files whose text repeats LEAK_WORDS consecutive words of the print that
     are no admitted label; the report names file and line, never the words."""
     failures = []
     for name, text in sorted(files.items()):
+        allowed_here = allowed | (wiki_excerpts or {}).get(name, frozenset())
         words, starts = [], []
         for number, line in enumerate(text.splitlines(), 1):
             found = WORD.findall(line.lower())
@@ -488,7 +497,7 @@ def leak_failures(
             starts += [number] * len(found)
         for i in range(len(words) - LEAK_WORDS + 1):
             run = tuple(words[i : i + LEAK_WORDS])
-            if run in print_set and shingle_hash(run) not in allowed:
+            if run in print_set and shingle_hash(run) not in allowed_here:
                 failures.append(
                     f"{name}:{starts[i]} repeats {LEAK_WORDS} consecutive words of the print"
                 )
@@ -496,8 +505,8 @@ def leak_failures(
     return failures
 
 
-def versioned_texts() -> dict[str, str]:
-    """The tracked files in LEAK_SCOPE that decode as text."""
+def versioned_texts(wiki_fixtures: dict[str, str] | None = None) -> dict[str, str]:
+    """The tracked texts in scope, after checking exact Wiki fixture pins."""
     listed = subprocess.run(
         ["git", "ls-files", "-z", *LEAK_SCOPE],
         cwd=PROJECT_ROOT,
@@ -510,9 +519,15 @@ def versioned_texts() -> dict[str, str]:
             continue
         path = PROJECT_ROOT / name
         try:
-            out[name] = path.read_text("utf-8")
+            text = path.read_text("utf-8")
         except (UnicodeDecodeError, FileNotFoundError):
             continue
+        expected = (wiki_fixtures or {}).get(name)
+        if (
+            expected is None
+            or hashlib.sha256(text.encode("utf-8")).hexdigest() != expected
+        ):
+            out[name] = text
     return out
 
 
@@ -661,6 +676,7 @@ def inputs() -> dict:
         REPORT_DIR / "p01_extract.json",
         HERE / "sections.json",
         HERE / "known_exceptions.json",
+        WIKI_TEST_PINS,
         CACHE,
         REVIEW_SAMPLE,
         REVIEW_POOLS,
@@ -898,13 +914,16 @@ class Gate:
         for volume in VOLUMES:
             with lines_path(volume).open(encoding="utf-8") as source:
                 streams.append([json.loads(line)["text"] for line in source])
-        files = versioned_texts()
+        fixtures, excerpts = wiki_test_pins()
+        files = versioned_texts(fixtures)
         allowed = frozenset(allowed_shingles())
-        return leak_failures(files, print_shingles(streams), allowed), {
+        return leak_failures(files, print_shingles(streams), allowed, excerpts), {
             "files": len(files),
             "words": LEAK_WORDS,
             "scope": list(LEAK_SCOPE),
             "exempt": list(LEAK_EXEMPT),
+            "wiki_fixture_pins": sorted(fixtures),
+            "wiki_excerpt_pins": sum(map(len, excerpts.values())),
             "allowed": len(allowed),
         }
 

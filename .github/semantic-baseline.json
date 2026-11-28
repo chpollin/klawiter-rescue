@@ -2,20 +2,9 @@
   "schemaVersion": 2,
   "recordedAt": "2026-09-05",
   "sourceCommit": "1902abc",
-  "groundTruthSha256": "437b8f3f023eb16a54ea947c8b0ea9ea6d2fce5ca46b75f5ae1255847e63a7f9",
+  "groundTruthSha256": "04dd084ff1ce0eb0ecd3dd15b4a6fd7deb98bb43cca2c1b8bfade901aa2e1aaf",
   "contract": "Known failures remain red in the semantic suite. The default gate permits only these exact page/field/value deviations; new failures cannot replace corrected ones. Remove resolved cases after source review.",
-  "knownMismatches": [
-    {
-      "pageId": 4133,
-      "field": "location",
-      "actual": null
-    },
-    {
-      "pageId": 4133,
-      "field": "title",
-      "actual": "Ghanim, Emad M. / Ġānim, ʿImād M."
-    }
-  ],
+  "knownMismatches": [],
   "groundTruthPageIds": [
     33,
     285,
@@ -206,6 +195,30 @@
           "pageId": 6342,
           "field": "publisher",
           "actual": "Bloch Erden Veralg"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "evidence": "Delivered Wiki page 4133 and text 30249; tests/test_publications.py and tests/test_semantic.py",
+      "resolved": [
+        {
+          "pageId": 4133,
+          "field": "title",
+          "actual": "Ghanim, Emad M. / Ġānim, ʿImād M.",
+          "reason": "The author label belongs to the flat page. The dissertation title belongs to the separate, source-bound publication 4133-2014-a."
+        },
+        {
+          "pageId": 4133,
+          "field": "location",
+          "actual": null,
+          "reason": "The source names a university, with no separately stated imprint place."
+        },
+        {
+          "pageId": 4133,
+          "field": "publisher",
+          "actual": null,
+          "reason": "The university belongs to the thesis statement. The source names no publisher."
         }
       ]
     }

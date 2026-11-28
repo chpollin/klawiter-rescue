@@ -512,7 +512,7 @@ def process_entry(row, attested_places=None):
     # otherwise the field is a gap, because a value from another passage
     # describes another publication (a reprint, a translation, a note).
     result["unbound_fields"] = ""
-    if scoped is None:
+    if scoped is None or scoped.get("headerless"):
         unbound = unbound_flat_fields(content, result)
         letter_categories = [
             category

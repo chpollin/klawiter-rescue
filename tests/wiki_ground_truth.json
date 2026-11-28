@@ -136,15 +136,22 @@
     "entry_type": "secondary-literature",
     "is_multi_edition": false,
     "expected": {
-      "title": "Einfluss und Rezeption deutscher Nachkriegsliteratur im arabischen Raum mit einem Schwerpunkt auf Wolfgang Borchert und Heinrich Böll",
+      "title": "Ghanim, Emad M. / Ġānim, ʿImād M.",
       "year": 2014,
-      "publisher": "Marburg University",
-      "location": "Marburg",
+      "publisher": null,
+      "location": null,
       "language": "German",
       "translator": null,
       "pageCount": 371
     },
-    "notes": "Clean single-entry page. PhD thesis. All fields correctly extracted. Publisher by LLM."
+    "expected_publication": {
+      "id": "klawiter:publication/4133-2014-a",
+      "title": "Einfluss und Rezeption deutscher Nachkriegsliteratur im arabischen Raum mit einem Schwerpunkt auf Wolfgang Borchert und Heinrich Böll",
+      "year": 2014,
+      "extent": {"raw": "371 p.", "numbered": 371},
+      "note": "Marburg University. PhD thesis, 2014."
+    },
+    "notes": "Page title identifies the author. The first citation identifies a doctoral thesis. The university is the institution of the thesis, with no separately stated publisher or place of publication."
   },
   {
     "page_id": 1308,

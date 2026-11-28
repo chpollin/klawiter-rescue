@@ -206200,11 +206200,6 @@
       },
       "datePublished": "2014",
       "timePeriod": "contemporary",
-      "publisher": {
-        "@id": "klawiter:publisher/Marburg%20University",
-        "@type": "schema:Organization",
-        "name": "Marburg University"
-      },
       "inLanguage": "de",
       "languageName": "German",
       "numberOfPages": 371,

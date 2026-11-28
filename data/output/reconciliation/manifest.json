@@ -4,11 +4,11 @@
     "candidates.json": "18558d5160c491f4e72986f37471e1875717558a99c10feb4ead35359006ee2a",
     "contested-claims.json": "cd1358a13695f10a408b76a167d054bacae6115c21af538e7bdbc24bed6cbc27",
     "decisions.json": "c933e0a99d1edd97c172cf47e35c73042bb6a53aae4de222401ddf82ca14daee",
-    "earl.jsonld": "36376d9fde7f4513d164cc17d5280155252a3ecea24ce6d868690bb8e2041d5d",
-    "provenance.jsonld": "6d4322cef2735417a79b93d0a7dabd87220fe5885288169585269e0038efdc08",
+    "earl.jsonld": "d96b62e077ab263457c13ea4e6fcca9911055ab7349eacb064afb5405a04eba9",
+    "provenance.jsonld": "2b1c9ddbf55d81ac8ebe8becba0ba65e4d8504421da4f543056ef604adbc3a5a",
     "publishable-links.json": "625c7ea9bb41e1ae31168d570c6100b51514825dace1f367894e15ed1fac2fd6",
     "review-queue.json": "988d3b03872308cd25ac4465ec6b74a46515cd76471ee731f79335ff33ca123f",
-    "validation-report.json": "d1e83756c252bfc9ba5d098edf2c70cf88b5271a3bf57192048640a9f216b659"
+    "validation-report.json": "c44ace6e6b5422a27d89daa98ed254205456d61491a103f876123d33f66ec4ec"
   },
   "codeSha256": "77825247f0cdcee3a530057a382fce61c2e604e8176ccaec816da8555d284af3",
   "counts": {
@@ -37,7 +37,7 @@
     "path": "docs/data/reconciliation.json",
     "sha256": "6acde9fd7ac77cf1e3a4b216de6da927b1f390ff462fe2195f9642677c669cbf"
   },
-  "generatedAt": "2026-11-28T19:43:43.293434+00:00",
+  "generatedAt": "2026-11-28T21:21:08.600205+00:00",
   "inputs": {
     "agent-decisions": {
       "path": "data/reconciliation/agent-decisions.json",
@@ -49,7 +49,7 @@
     },
     "classified-source": {
       "path": "data/intermediate/04_classified.csv",
-      "sha256": "abc1ffc17cbcb72d314d2d1d370f1651ab1fa39ded00436e1c5c0345ef558637"
+      "sha256": "8d6e338f8f6187103db9c1c21a6f10d42f0b79dd17232d3a656088281e5b395c"
     },
     "edition-modeling-decisions": {
       "path": "data/reconciliation/edition-modeling-decisions.json",

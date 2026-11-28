@@ -17,7 +17,7 @@
   "cacheMissCount": 343,
   "networkCallsAllowed": false,
   "networkCallsMade": false,
-  "rejectedCachedValues": 1003,
+  "rejectedCachedValues": 1004,
   "rejectedNotInSource": {
     "publisher": 2,
     "location": 11,
@@ -25,7 +25,7 @@
     "page_count": 24
   },
   "rejectedPublicationScoped": {
-    "publisher": 704,
+    "publisher": 705,
     "page_count": 139
   },
   "encodingRepairs": [
@@ -1030,7 +1030,7 @@
     }
   ],
   "fieldsFilled": {
-    "publisher": 259,
+    "publisher": 258,
     "location": 240,
     "translator": 236,
     "page_count": 1

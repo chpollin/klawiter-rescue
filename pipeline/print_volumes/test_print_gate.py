@@ -6,6 +6,8 @@ that catches it is in place.
 
 import hashlib
 import json
+from pathlib import Path
+from subprocess import CompletedProcess
 
 import p14_gate
 from p14_gate import (
@@ -21,6 +23,7 @@ from p14_gate import (
     sample_failures,
     undo_remaps,
 )
+from pytest import MonkeyPatch
 
 FULL = "ab" * 32
 VOLUMES = {"X": {"file": "x.pdf", "sha256": "abab"}}
@@ -283,6 +286,46 @@ def test_an_admitted_label_passes_only_by_its_own_hash():
     files = {"knowledge/x.md": sentence}
     assert leak_failures(files, print_set, frozenset({shingle_hash(words)})) == []
     assert leak_failures(files, print_set, frozenset({"0" * 64})) != []
+
+
+def test_a_wiki_excerpt_pin_applies_only_to_its_path_and_words() -> None:
+    sentence = "Ein erfundener Satz, der quer über zwei Zeilen läuft und genau so"
+    fixture = "tests/wiki_fixture.py"
+    words = tuple(p14_gate.WORD.findall(sentence.lower()))
+    pins = {fixture: frozenset({p14_gate.shingle_hash(words)})}
+    print_set = print_shingles(INVENTED_PRINT)
+
+    assert leak_failures({fixture: sentence}, print_set, wiki_excerpts=pins) == []
+    assert leak_failures(
+        {fixture: sentence + " nur", "tests/other.py": sentence},
+        print_set,
+        wiki_excerpts=pins,
+    ) == [
+        "tests/other.py:1 repeats 12 consecutive words of the print",
+        "tests/wiki_fixture.py:1 repeats 12 consecutive words of the print",
+    ]
+
+
+def test_versioned_tests_are_scanned_unless_the_wiki_fixture_is_unchanged(
+    tmp_path: Path, monkeypatch: MonkeyPatch
+) -> None:
+    tests = tmp_path / "tests"
+    tests.mkdir()
+    fixture = "tests/record_sources.json"
+    versioned = "tests/new_test.py"
+    (tmp_path / fixture).write_text("Wiki source fixture", encoding="utf-8")
+    (tmp_path / versioned).write_text("Test text", encoding="utf-8")
+    pins = {fixture: hashlib.sha256(b"Wiki source fixture").hexdigest()}
+
+    def list_files(args: list[str], **kwargs: object) -> CompletedProcess:
+        assert "tests/" in args
+        return CompletedProcess(args, 0, stdout=f"{fixture}\0{versioned}\0".encode())
+
+    monkeypatch.setattr(p14_gate, "PROJECT_ROOT", tmp_path)
+    monkeypatch.setattr(p14_gate.subprocess, "run", list_files)
+    assert p14_gate.versioned_texts(pins) == {versioned: "Test text"}
+    (tmp_path / fixture).write_text("Changed source fixture", encoding="utf-8")
+    assert p14_gate.versioned_texts(pins)[fixture] == "Changed source fixture"
 
 
 def _fp(record, object_id=None):

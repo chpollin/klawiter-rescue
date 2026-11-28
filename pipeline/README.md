@@ -46,6 +46,8 @@ uv run --locked --group analysis python pipeline/print_volumes/explore_statistic
 
 The script writes klawiter-metrics.csv and klawiter-plots.pdf. Each frequency row records the observation unit, source, numerator and denominator, plus their ratio in the value column. Quantiles record the number of usable extents as the denominator and the linearly interpolated page count as the value. Their numerator is empty. The four-digit book pattern uses 1 for a present field in the order year, place, publisher, extent. The CSV includes all patterns.
 
+The wiki figures cover edition pages in the main namespace and count each page once per group. The print inventory counts objects. The field comparison counts selected publication pairs and uses all pairs of each volume as its denominator, including missing values. The selection profile counts distinct wiki edition pages associated with those pairs. The underlying concordance contains proposals, and the comparison measures agreement within the selected pairs. Keep the generated print-derived artefacts local.
+
 ## Image comparison of print entry boundaries
 
 The local pilot freezes the target pages and renders each target with its neighbours. The first command needs the three pinned PDFs and the older benchmark sample manifests. The second command needs the image annotations and the existing p01 and p03 outputs.
@@ -80,4 +82,13 @@ Each reader gets one `blind-<volume>.json` and its rendered pages. The separate 
 
 After all answers are saved, the comparison reads the key, checks the frozen source fingerprints and Wiki passages, and writes `comparison.json`, `metrics.csv` and a case list in `review-queue.csv`. See the [measurement protocol](../knowledge/print-wiki-merge.md#blind-agent-pilot-for-publication-identity).
 
-The wiki figures cover edition pages in the main namespace and count each page once per group. The print inventory counts objects. The field comparison counts selected publication pairs and uses all pairs of each volume as its denominator, including missing values. The selection profile counts distinct wiki edition pages associated with those pairs. The underlying concordance contains proposals, and the comparison measures agreement within the selected pairs. Keep the generated print-derived artefacts local.
+    uv run --locked python pipeline/print_volumes/blind_identity_handoff.py
+    uv run --locked python pipeline/print_volumes/blind_identity_handoff.py --responses /path/to/human-responses.csv
+
+The first command builds the local packet and a blank form with one row per review task. It checks the frozen inputs and retains each original claim. The response command validates the run ID, case, evidence, scope and direction, and writes a separate local handoff for the named reviewer. For a newly found Wiki counterpart, enter `klawiter:entry/<ID>` and copy at least eight words identifying the edition. The validator checks the excerpt in the frozen Wiki page, and the response retains that page as the evidence scope.
+
+## Local SZD staging preflight
+
+    uv run --locked python pipeline/szd_preflight.py
+
+The preflight builds the current Wiki-only TEI, checks its two schemas, PID and source invariants, and runs the local Stefan Zweig Digital data checker, German and English page transforms and the RDF transform. The evidence directory contains a single ingest file, `ingest/SZDKLA.xml`, and separate HTML, RDF and checksum reports. The default sibling checkouts are `SZD-split` and `ZIMLAB/szd`. Override them with `--szd` and `--www`. The report records the exact data-checker and presentation revisions used for the local transfer.

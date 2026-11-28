@@ -169,6 +169,8 @@ Enrichment values reach the record through a repair. A value that arrived as a L
 
 ### What the layer does not assert
 
+An author page can carry an explicitly delimited thesis citation even when the source has no publication heading. The bounded rule reads the quoted first title, university, explicit PhD year and printed extent as one publication. Page 4133 keeps the author's page title and carries an independent dissertation with exact value spans. The university is recorded in the existing source note. It supplies neither a publication place nor a publisher.
+
 The publications listed on one page share that source page, and on an author page they share the author. No translation, edition or work relation between them is asserted here, because the source establishes none. A relation of that kind needs review evidence and belongs in the reconciliation layer.
 
 Every value of the layer is rule-extracted from the source slice it is reported with, so `provenance` currently reports `regex` for each field. Model values and editor values do not enter it. A released field patch can later set `editor` on a single field, and the per-field map is shaped for that.

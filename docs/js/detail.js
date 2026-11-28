@@ -1147,21 +1147,41 @@ const Detail = {
     </section>`;
   },
 
-  /**
-   * The heading of a block names the publication by its year and what
-   * distinguishes it. That label is one value with one chain, under the key
-   * of the part that distinguishes it.
-   */
+  /** The publication label keeps each independently located value tied to its own passage. */
   _headingValue(pub, entry, index) {
     const key = pub.editionStatement ? 'editionStatement'
       : (pub.title && pub.title !== entry.title ? 'title' : 'year');
+    const part = (field, label, text, ctx) => {
+      const r = this._rowModel(label, [{ html: esc(text), text, label: ctx ? undefined : label, ctx }], field, entry,
+        { pub, scope: `pub${index}-head` });
+      const value = r.values[0];
+      return { html: `<span class="rc-head-value" data-provenance-for="${esc(field)}">${
+        RecordCard.valueHtml(r, value, 0)}</span>`, slot: RecordCard._slot(r, value, 0) };
+    };
+    if (key === 'title') {
+      const year = pub.yearRaw || pub.year;
+      const source = entry.fullBibliographicEntry || '';
+      const located = (field, text) => {
+        const span = this._evidenceFor(field, entry, { pub, text });
+        return span && Number.isInteger(span.textStart) && Number.isInteger(span.textEnd)
+          && span.textStart >= 0 && span.textEnd > span.textStart && span.textEnd <= source.length
+          && this._loose(source.slice(span.textStart, span.textEnd)) === this._loose(text) ? span : null;
+      };
+      const titleSpan = located('title', pub.title);
+      const yearSpan = year == null ? null : located('year', year);
+      if (titleSpan && yearSpan) {
+        const titlePart = part('title', 'Title', pub.title);
+        const yearPart = part('year', 'Year of publication', String(year));
+        const rawSpan = pub.yearRaw && located('yearRaw', pub.yearRaw);
+        const sharedYear = rawSpan && rawSpan.textStart === yearSpan.textStart && rawSpan.textEnd === yearSpan.textEnd
+          && pub.provenance?.yearRaw === pub.provenance?.year;
+        const yearHtml = sharedYear ? `<span data-provenance-for="yearRaw">${yearPart.html}</span>` : yearPart.html;
+        return { html: `${yearHtml}, ${titlePart.html}`, slot: yearPart.slot + titlePart.slot };
+      }
+    }
     const parts = { editionStatement: 'year and edition statement', title: 'year and title' };
-    const r = this._rowModel(this.publicationLabel(pub, entry), [{ html: this._publicationHeading(pub, entry),
-      text: this.publicationLabel(pub, entry), ctx: { derivedFrom: parts[key] } }], key, entry,
-    { pub, scope: `pub${index}-head` });
-    if (!r.values[0].chain) return { html: this._publicationHeading(pub, entry), slot: '' };
-    return { html: `<span class="rc-head-value" data-provenance-for="${esc(key)}">${
-      RecordCard.valueHtml(r, r.values[0], 0)}</span>`, slot: RecordCard._slot(r, r.values[0], 0) };
+    const label = this.publicationLabel(pub, entry);
+    return part(key, label, label, { derivedFrom: parts[key] });
   },
 
   /**
@@ -1199,10 +1219,6 @@ const Detail = {
       <button class="cite-link" data-export="ris" ${attrs}
         title="Export this publication as RIS">RIS</button>
     </span>`;
-  },
-
-  _publicationHeading(pub, entry) {
-    return esc(this.publicationLabel(pub, entry));
   },
 
   /** Year and what distinguishes the publication, as plain text. */
@@ -1266,7 +1282,8 @@ const Detail = {
     if (pub.title && pub.title !== entry.title && pub.editionStatement) {
       put('Title', `<span${titleAttrs(pub, pub.title)}>${esc(pub.title)}</span>`, 'title', { text: pub.title });
     }
-    put('Language', this._languageValue(pub), 'language', { text: pub.language || pub.languageCode });
+    put('Language', this._languageValue(pub), 'language',
+      { text: pub.language || pub.languageCode, separator: ' ' });
 
     // The imprint line in the wording of the source; the place and publisher
     // rows below are read from it and keep their authority links and marks.
@@ -1306,6 +1323,18 @@ const Detail = {
 
   // The language name stands with its registered subtag beside it.
   _languageValue(fields) {
+    const codeEvidence = fields.valueSpans || fields.fieldEvidence;
+    const evidence = this._evidenceList(codeEvidence && codeEvidence.languageCode).find(ev =>
+      ev.derivation === 'language-code' && ev.value === fields.languageCode && ev.derivedFrom);
+    if (evidence) {
+      const code = esc(fields.languageCode);
+      const displayedCode = fields.language ? `(${code})` : code;
+      const values = [{ key: 'languageCode', label: 'Language code',
+        html: `<span class="field-sub" title="Registered language subtag ${code}">${displayedCode}</span>`,
+        text: fields.languageCode, ctx: { derivedFrom: evidence.derivedFrom, index: 0, count: 1 } }];
+      if (fields.language) values.unshift({ html: `<span>${esc(fields.language)}</span>`, text: fields.language });
+      return values;
+    }
     if (!fields.language) {
       return fields.languageCode ? `<span class="field-sub">${esc(fields.languageCode)}</span>` : '';
     }
@@ -1535,7 +1564,8 @@ const Detail = {
         'originalTitle', { text: fields.originalTitle });
     }
     put('Year of publication', fields.year ? String(fields.year) : '', 'year');
-    put('Language', this._languageValue(fields), 'language', { text: fields.language || fields.languageCode });
+    put('Language', this._languageValue(fields), 'language',
+      { text: fields.language || fields.languageCode, separator: ' ' });
 
     const places = [...new Set([
       ...(Array.isArray(fields.allLocations) ? fields.allLocations : []),
@@ -1596,7 +1626,7 @@ const Detail = {
       const pubLangs = new Set(publications.map(p => p.language).filter(Boolean));
       if ((fields.language && !pubLangs.has(fields.language)) || (fields.languageCode && !pubLangCodes.has(fields.languageCode))) {
         put('Language', this._languageValue(fields), 'language',
-          Object.assign({ text: fields.language || fields.languageCode }, firstMatch));
+          Object.assign({ text: fields.language || fields.languageCode, separator: ' ' }, firstMatch));
       }
       const pubCredits = new Set(publications.flatMap(p =>
         (p.credits || []).concat(...(p.contributions || []).map(c => c.credits || [])).map(k => k.name)));
@@ -2049,6 +2079,10 @@ const Detail = {
     r.values = items.map((item, i) => {
       const text = item.text != null && item.text !== '' ? String(item.text) : this._plain(item.html);
       const v = { html: item.html, text };
+      if (item.label) {
+        v.label = item.label;
+        v.key = item.key;
+      }
       if (!key || !entry || opts.chain === false) return v;
       const ordinal = seen.get(this._loose(text)) || 0;
       seen.set(this._loose(text), ordinal + 1);
@@ -2068,8 +2102,11 @@ const Detail = {
       if (scope && key !== 'sourceSlice' && p && Number.isInteger(p.textStart)
           && Number.isInteger(p.textEnd) && p.textStart >= 0 && p.textEnd > p.textStart
           && p.textEnd <= sourceText.length) {
-        p.markId = `mark-${id}`;
-        scope.marks.push({ start: p.textStart, end: p.textEnd, kind: 'value', key: r.key, id: p.markId });
+        const sharedLanguageMark = v.key === 'languageCode' && scope.marks.find(mark =>
+          mark.key === 'language' && mark.start === p.textStart && mark.end === p.textEnd);
+        p.markId = sharedLanguageMark ? sharedLanguageMark.id : `mark-${id}`;
+        if (!sharedLanguageMark) scope.marks.push({ start: p.textStart, end: p.textEnd,
+          kind: 'value', key: v.key || r.key, id: p.markId });
       }
       if (scope) scope.chains.set(id, { r, i });
     });

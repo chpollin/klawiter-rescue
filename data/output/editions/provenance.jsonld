@@ -22,7 +22,7 @@
           "@id": "klawiter:plan/segment-editions-v1"
         }
       },
-      "prov:startedAtTime": "2026-11-28T19:42:48.461713+00:00",
+      "prov:startedAtTime": "2026-11-28T21:19:52.304737+00:00",
       "prov:used": [
         {
           "@id": "klawiter:sourceCorpus/mediawiki"
