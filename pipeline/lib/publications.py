@@ -99,7 +99,11 @@ _ROLE_STEMS = (
 # A credit label opens a line, a sentence or a bracket. Anchoring it there keeps
 # a mid-sentence "…and translated into French by" out of the credit list.
 _CREDIT_RE = re.compile(
-    r"(?:^|(?<=\. )|(?<=\[))([^.\[\]\n;]{2,80}?\bby)\s+", re.MULTILINE
+    r"(?:^|(?<=\. )|(?<=\[))("
+    r"(?P<via>Translated from the [^\W\d_]+ version entitled "
+    r"[^\[\]\n;]{1,160}?\([^()\n;]{1,80}, \d{4}\) by)(?=[ \t]+\S)"
+    r"|[^.\[\]\n;]{2,80}?\bby)\s+",
+    re.MULTILINE,
 )
 _CREDIT_STOP_TOKENS = frozenset(
     {"A", "An", "The", "This", "These", "Contains", "See", "In", "Written"}
@@ -713,7 +717,9 @@ def _credit_readings(text: str) -> list[tuple[dict, dict]]:
     for match in _CREDIT_RE.finditer(text):
         label = _flat(match.group(1))
         tokens = label.split()
-        if label in _AUTHOR_LABELS:
+        if match.group("via"):
+            role = "translator"
+        elif label in _AUTHOR_LABELS:
             role = "author"
         else:
             if len(tokens) > 8 or tokens[0] in _CREDIT_STOP_TOKENS:

@@ -174,3 +174,33 @@ def test_contributions_point_to_their_person_and_their_container(kinds) -> None:
     assert book.find(f"{TEI}analytic") is None
     assert book.find(f"{TEI}monogr/{TEI}author") is not None
     assert book.find(f"{TEI}monogr/{TEI}title").get("level") == "m"
+
+
+def test_local_print_source_is_shared_by_distinct_proposals(monkeypatch) -> None:
+    record = {"record": "I/A/12~2", "sha256": "a" * 64}
+
+    def claim(ident: str, fingerprint: dict) -> dict:
+        return {
+            "id": ident,
+            "subject": "I/A/12~2#1",
+            "state": "proposed",
+            "evidence": {"print": fingerprint},
+        }
+
+    claims = {212: [claim("claim:one", record)], 54: [claim("claim:two", record)]}
+    monkeypatch.setattr(export_tei, "_load_claims", lambda pages: claims)
+    doc = export_tei.build([212, 54], with_print=True)
+    sources = doc.findall(f".//{TEI}bibl[@type='printEntry']")
+    assert [source.get(XML_ID) for source in sources] == ["src-print-492f412f31327e32"]
+    links = doc.findall(f".//{TEI}relation[@name='samePublicationAs']")
+    assert [link.get("mutual") for link in links] == [
+        "#src-print-492f412f31327e32 #src-wiki-212",
+        "#src-print-492f412f31327e32 #src-wiki-54",
+    ]
+    assert {link.get("ana") for link in links} == {"#proposed"}
+    profile = lxml_etree.RelaxNG(lxml_etree.parse(str(SCHEMA)))
+    profile.assertValid(lxml_etree.fromstring(export_tei.serialize(doc)))
+
+    claims[54] = [claim("claim:two", record | {"sha256": "b" * 64})]
+    with pytest.raises(ValueError, match="conflicting print source"):
+        export_tei.build([212, 54], with_print=True)

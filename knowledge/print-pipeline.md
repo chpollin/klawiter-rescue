@@ -115,6 +115,8 @@ A valid, span-bound value can still be the wrong value in its context, which no 
 
 ## Known reading gaps
 
+A line that starts with a day, a month and a year is a continuation of the date statement. Only an explicit address prefix or an independent entry start may put its number into the sequence of entries.
+
 These gaps were found by reading records against the PDF and the concordance claims. Each waits for a rule developed on the development sample and measured on the silver pairs.
 
 Closed on 2026-10-24, before the first review decision, each change measured on the silver pairs against the earlier code on the same wiki inputs (Structured objects):

@@ -15,13 +15,14 @@ import re
 from collections import Counter
 from collections.abc import Callable
 
-from _common import part_of
+from _common import MONTH, part_of
 
 # "1." opens symposia entries in Addendum II; "10. Tsd." and "16. Auflage" do not.
 START_NUMBER = re.compile(
     r"^(?:[A-R](?:A[12])? ?)?(\d{1,4})([a-z])?"
     r"(?=\s|$|\.\s+(?!(?:Tsd|Auflage|Aufl|Expl|Druck|Ausg)\b))"
 )
+CALENDAR_START = re.compile(rf"^(?:0?[1-9]|[12]\d|3[01])\s+{MONTH}\s+\d{{4}}\b")
 STUB = re.compile(r"^\*{1,5}(?=\s|$)")
 DIGITS_ONLY = re.compile(r"^[\divxlcIVXLC]{1,5}$")
 MAX_STEP = 10
@@ -71,7 +72,7 @@ def annotate(lines: list[dict], volume: str) -> list[dict]:
         for line in body:
             line["at_margin"] = left(line)
             match = START_NUMBER.match(line["text"]) if line["at_margin"] else None
-            if match:
+            if match and not CALENDAR_START.match(line["text"]):
                 candidates.append((int(match.group(1)), match.group(2) or "", line))
         for number, suffix, line in _longest_chain(candidates):
             line["start"] = (number, suffix)

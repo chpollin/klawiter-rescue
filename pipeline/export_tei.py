@@ -837,6 +837,7 @@ def build(pages: list[int] | None = None, with_print: bool = False) -> ET.Elemen
     sources = _el(stand_off, "listBibl", type="sources")
     persons = ET.Element(_t("listPerson"), type="authors")
     relations = ET.Element(_t("listRelation"))
+    print_sources: dict[str, tuple[str, str]] = {}
     for rec in records:
         src = Source(rec)
         vals = Values(src)
@@ -867,11 +868,18 @@ def build(pages: list[int] | None = None, with_print: bool = False) -> ET.Elemen
         for claim in sorted(
             claims.get(rec["sourcePageId"], []), key=lambda c: c["subject"]
         ):
-            record = claim["evidence"]["print"]["record"]
-            rid = "src-print-" + record.replace("/", "-")
-            bibl = _el(sources, "bibl", type="printEntry", xml_id=rid)
-            _el(bibl, "idno", record, type="printRecord")
-            _el(bibl, "idno", claim["evidence"]["print"]["sha256"], type="sha256")
+            evidence = claim["evidence"]["print"]
+            record, digest = evidence["record"], evidence["sha256"]
+            # The source addresses can contain edition suffixes that XML IDs reject.
+            rid = f"src-print-{record.encode('utf-8').hex()}"
+            known = print_sources.get(rid)
+            if known is None:
+                print_sources[rid] = (record, digest)
+                bibl = _el(sources, "bibl", type="printEntry", xml_id=rid)
+                _el(bibl, "idno", record, type="printRecord")
+                _el(bibl, "idno", digest, type="sha256")
+            elif known != (record, digest):
+                raise ValueError(f"conflicting print source: {rid}")
             _el(
                 relations,
                 "relation",

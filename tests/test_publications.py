@@ -674,3 +674,36 @@ def test_the_country_list_is_the_vendored_natural_earth_list() -> None:
         for geometry in topology["objects"]["countries"]["geometries"]
     }
     assert NATURAL_EARTH_COUNTRY_NAMES == names
+
+
+def test_translation_credit_can_name_the_intermediary_edition() -> None:
+    text = (
+        "'''[1981]: Nīyū Fīlḍs Pablīkeshan [New Fields Publication], "
+        "Ḥaydarābād [Hyderabad]'''\n\n"
+        "''Fikr jī āzādī'' [Castellio gegen Calvin oder Ein Gewissen gegen die Gewalt]. "
+        'Translated from the English version entitled "The Right to Heresy" '
+        "(London, 1936) by Muḥammad Ibrāhīm Joyo. 274p."
+    )
+    title = "Fikr jī āzādī"
+    category = "Historical Studies / Volumes (Sindhi)"
+    result = build_page_publications(4426, text, title, [category], set())
+    publication = result["publications"][0]
+    assert publication["year"] == 1981
+    assert publication["credits"] == [
+        {
+            "role": "translator",
+            "name": "Muḥammad Ibrāhīm Joyo",
+            "creditLabel": (
+                'Translated from the English version entitled "The Right to Heresy" '
+                "(London, 1936) by"
+            ),
+        }
+    ]
+    from lib.value_spans import display_form
+
+    displayed = display_form(text).text
+    spans = {span["part"]: span for span in publication["valueSpans"]["credits"]}
+    for part in ("name", "creditLabel"):
+        span = spans[part]
+        assert displayed[span["textStart"] : span["textEnd"]] == span["value"]
+        assert span["value"] == publication["credits"][0][part]

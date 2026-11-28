@@ -55,7 +55,7 @@ Stefan Zweig Digital has no schema; its encoding patterns are described from its
 
 ## Print records
 
-Print records enter only as identifier and checksum in the source list, linked to the wiki entry by their proposed claim (`relation[@name='samePublicationAs']` with `@mutual`), never with print text, because the rights to the print volumes are unresolved ([Project](project.md)). An export with print records is written under `data/print/derived/tei/` and stays local; the versioned export under `data/output/tei/` holds wiki data only.
+Print records enter only as identifier and checksum in the source list, linked to the wiki entry by their proposed claim (`relation[@name='samePublicationAs']` with `@mutual`), never with print text, because the rights to the print volumes are unresolved ([Project](project.md)). Each distinct print source has one XML identifier across the local document, even when several proposed claims cite it. An identifier with conflicting fingerprints invalidates that export. An export with print records is written under `data/print/derived/tei/` and stays local; the versioned export under `data/output/tei/` holds wiki data only.
 
 ## State of the export
 

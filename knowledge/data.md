@@ -149,7 +149,7 @@ The side file of a page carries `sourcePageId`, its `publications` in source ord
 | `extent` | `raw` holds the source notation such as `444/(3)p.`, `numbered` and `unnumbered` hold its components |
 | `series`, `seriesVolume`, `seriesGloss` | series statement, its volume number as a separate value, and an English gloss the source gives in brackets, as on page 5039 with "Tvorba národov" and the gloss "The Formation of Nations"; a "See" cross-reference is no series statement, except where it names a multi-volume set followed by a volume number |
 | `note` | source prose that follows the series statement, such as a thesis origin |
-| `credits` | `role`, `name` and the literal `creditLabel` of the source |
+| `credits` | `role`, `name` and the literal `creditLabel` of the source. A translation credit can state an intermediary edition before naming the translator, as on page 4426. The edition named in that wording is the translation's source, while the credited person belongs to the publication of the enclosing block. |
 | `contributions` | contents entries with `title`, `note`, `pages`, `pageStart`, `pageEnd` and their own `credits` |
 | `container` | `title`, `place`, `issue` and `pages` of a journal an article appeared in |
 | `online` | `url` and the qualification the source gives it, such as a shortened preview version |

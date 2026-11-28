@@ -6,7 +6,7 @@ project:
 status: active
 language: en
 created: 2026-10-24
-updated: 2026-10-30
+updated: 2026-11-28
 generated-with: Claude Code (Claude Opus 5.5)
 method:
   name: Promptotyping
@@ -142,6 +142,16 @@ These points stood only in the journal until its compaction on 2026-10-28. The d
 - Citations name contribution translators and page-level anchors per publication (2026-09-22).
 - A read-only triage list of the titles recorded as deleted in the wiki, as a possible separate work package (2026-09-22).
 - The neighbourhood check of the publishable PROV profile `llmprov` (2026-08-21).
+
+## Unified curation and reviewed delivery
+
+The operator confirmed the end-to-end scope on 2026-11-28. One local workspace must cover the MediaWiki dump and all three print volumes used by this project. The editor must be able to inspect source passages, verify and correct statements, and decide identity across sources. The delivery is a TEI projection of the curated research data, with the source and decision provenance preserved, for the existing Stefan Zweig Digital interface.
+
+Work from a first real record through all steps before extending the surface to every review class. The local trial uses the existing Records and print pages and a trial decision log. It must show that one decision survives reload, that a changed source cannot accept a stale decision and that the TEI preview identifies the exact source passage and decision.
+
+The 1965 bibliography is an additional comparison witness. Its scan can be consulted locally, and its old-style numerals require a verified OCR or transcription pass before their use as citation aliases.
+
+Corpus coverage must account for confirmed values, source gaps, rejected readings and unresolved conflicts. A run must report which source classes and decisions are in scope, and references can resolve only to the reviewed version they name. A proposed print–wiki match supplies evidence for comparison. An accepted identity decision is required before its records can form a shared publication. The reviewed delivery requires the stable identifier decision, the documented scope of print rights and the production acceptance specified below.
 
 ## Program from 2026-10-30
 

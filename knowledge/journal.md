@@ -12,7 +12,7 @@ language: en
 version: 0.6
 tags: [journal]
 created: 2026-03-29
-updated: 2026-11-16
+updated: 2026-11-28
 template:
   name: Vorlage Journal
   version: 0.6
@@ -43,6 +43,17 @@ Results that arrived from agents, sessions or research and still wait to be chec
 - Identifier and citation practice, received 2026-10-24, waiting for the operator's decision on the identifier scheme; the recommendation is durable knowledge still to be placed in [Merged bibliography](print-wiki-merge.md), Record model. Source: research agent on GW, ISTC, VD16 to VD18, ESTC, RISM, the Köchel catalogue online, Darwin Online, and persistent identifier practice. Target: [Merged bibliography](print-wiki-merge.md), Record model; [Plan](plan.md), M2 Identifiers. RISM is the closest precedent (its own identifier first, the printed catalogue numbers as cited references that can name several records); the recommendation is an opaque group identifier under a host-independent namespace, aliases that resolve to source records, redirects on joins and successor pages on splits, and a dataset DOI per release.
 
 ## Entries
+
+### 2026-11-28 — Source corrections for the joint curation workflow
+
+- Trigger: The operator commissioned one local workspace for the wiki and the three print volumes, with field decisions, source reconciliation and provenance-bearing TEI for Stefan Zweig Digital. [Plan](plan.md#unified-curation-and-reviewed-delivery) holds the scope.
+- Changed: The publication reader binds a credit to its publication even when the translation statement names an intermediary edition before the translator. The regression covers the exact name and label passages on wiki page 4426. The wiki rebuild and both full-TEI schema checks passed, and the translator's TEI source pointer resolves to its exact passage.
+- Changed: An unprefixed calendar date no longer enters the print address sequence. All three volumes were rebuilt. The phantom main-volume E 5 disappeared and references to that address remain open. Independently numbered AA2 15 became distinct. Inspection of Addendum II PDF page 6 confirmed the split. The affected unanswered blind prompt for AA2 14 uses the corrected source text. Its membership, identifier, stratum and original fingerprint are preserved, and the fingerprint change is recorded in the local rehash list.
+- Changed: The local TEI emits one source node per print record, with an XML-safe identifier and the original address in the node. A conflicting fingerprint aborts the export. The full local file was parsed with XML ID checking and every print proposal link was resolved. The local links remain proposals and the export still contains wiki values with print source references.
+- Checked: All three pipeline PDFs match the extraction ledger by checksum and page count. The 1965 comparison PDF matches its recorded checksum. Its image shows the entry numbers 2761 to 2769 on PDF page 160, where the embedded OCR gives none of them as exact line starts.
+- Checked: The rebuilt print JSON-LD passed every SHACL chunk. The print gate passed input, leak, rebuild, data, frozen-sample and export checks. The renderer and both browser smoke paths passed on the rebuilt data using a separate trial decision log. The diagnostic semantic cases still use byte-identical flat JSON-LD and frontend inputs compared with the saved baseline.
+- Open: The title wrap beside the former phantom E 5 and the stretched lines on Addendum II PDF page 296 need separate rule changes. The new local review route, field-level persistence and verified merged delivery remain the next end-to-end slice.
+- Evidence: [Data](data.md#publication-fields), [Print pipeline](print-pipeline.md#known-reading-gaps), [TEI profile](tei-profile.md#print-records), and the regression tests in the existing publication, print rule and TEI suites.
 
 ### 2026-11-16 — Lessons recorded in Project
 

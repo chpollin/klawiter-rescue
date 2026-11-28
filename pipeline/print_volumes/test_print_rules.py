@@ -11,6 +11,7 @@ import re
 import pytest
 from _addresses import REFERENCE
 from _fields import Reader
+from _lines import annotate
 
 
 def read(text, volume="I", part="F", span=None, **ctx):
@@ -853,3 +854,31 @@ def test_rule_patterns_hold_no_control_character():
         for name, pattern in vars(module).items():
             if isinstance(pattern, re.Pattern):
                 assert "\x08" not in pattern.pattern, name
+
+
+def test_calendar_dates_do_not_enter_the_print_address_sequence(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr("_lines.part_of", lambda *args: ("N", "body"))
+    texts = (
+        "N 1 A performance record.",
+        "9 June 1995. The cast follows.",
+        "10 May Bloom in Spring.",
+        "N 11 A numbered entry.",
+    )
+    lines = [
+        {
+            "page": 403,
+            "top": 140 + 14 * index,
+            "x0": 88,
+            "runs": [("Regular", 12)],
+            "text": text,
+        }
+        for index, text in enumerate(texts)
+    ]
+    assert [line["start"] for line in annotate(lines, "A1")] == [
+        (1, ""),
+        None,
+        (10, ""),
+        (11, ""),
+    ]
