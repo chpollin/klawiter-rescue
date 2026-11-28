@@ -41,6 +41,12 @@ Results that arrived from agents, sessions or research and still wait to be chec
 
 ## Entries
 
+### 2026-11-28 — Dataset measurements and push preparation
+
+- The operator asked to curate, commit and push the Klawiter work. Curation against the project updated [Status](status.md), [Data](data.md), [Testing](testing.md) and the [print verification boundary](print-pipeline.md#pdf-verification-boundary) from the current reports and executable calculations.
+- The status distinguishes source census, rendered PDF comparison, four-field book coverage and edition identity proposals. It records the merge replay and the blind review queue and points to the remaining human assessment. The PDF documentation now states the exact non-space-count comparison.
+- The inspected local pilot inputs and results remain in the ignored print directory. The public build uses the Wiki projection and the release boundary recorded in [Governance](governance.md#release-scope).
+
 ### 2026-11-28 — Blind review of proposed print and Wiki identities
 
 - Three agents independently read the rendered print pages and searched the Wiki without the p07 candidates. The draw froze 90 objects, ten per volume and candidate-count group, outside the earlier examples and evaluation samples. The report locates every cited Wiki excerpt after punctuation normalization.

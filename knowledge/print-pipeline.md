@@ -75,7 +75,7 @@ Four consequences follow for the parse stage. The address grammar is determinist
 
 ## PDF verification boundary
 
-The input gate verifies the fingerprints and inventory of the local PDFs. The character-to-line check in `p01_extract.py` starts from the character objects supplied by `pdfplumber`. `p10_validate.py` then checks whether extracted lines outside page furniture belong to a record, value spans, source hashes and inheritance scope. A run can pass those checks while a glyph in the PDF text layer differs from the visible page, a boundary groups the wrong lines or a field is absent.
+The input gate verifies the fingerprints and inventory of the local PDFs. The character-to-line check in `p01_extract.py` compares the count of non-space character objects supplied by `pdfplumber` with the count in the generated text lines. `p10_validate.py` then checks whether extracted lines outside page furniture belong to a record, value spans, source hashes and inheritance scope. A run can pass those checks while a glyph in the PDF text layer differs from the visible page, a boundary groups the wrong lines or a field is absent.
 
 Both witnesses of Wiki entry 212 in Addendum II demonstrate this boundary. The visible page images on PDF pages 147 and 564 agree with the Wiki on numbered extent. The imprint exposes a glyph mapping error common to the extracted PDF text on both pages. The [source review](../snapshots/semantic-source-review-2026-11-28.md#what-the-source-checks-establish) records the visual comparison. Estimates of missed or incorrect fields require a separate reference reading. Use the report from the human round for its defined sample and review scope.
 
