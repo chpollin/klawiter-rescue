@@ -9,7 +9,7 @@ method:
 status: maintained
 language: en
 created: 2026-04-12
-updated: 2026-11-16
+updated: 2026-11-28
 template:
   name: Vorlage Index
   version: 0.4
@@ -75,6 +75,7 @@ The print documents carry no print text and paraphrase with PDF pages instead.
 | [Test review](../snapshots/evaluations/2026-09-05/test-review.md) | independent review of the test refactoring of 5 September, with its file links made repository-relative |
 | [Blog claim check](../snapshots/evaluations/2026-10-23/blog-v4-claims.md) | every statement of the blog post v4 against the repository at b0c63ea, German, with operator slots |
 | [Print viewer review](../snapshots/evaluations/2026-10-24/print-viewer-review.md) | independent review of the print viewer and card board, with the findings that endanger the measurement |
+| [Wiki semantic source review](../snapshots/semantic-source-review-2026-11-28.md) | exact scope of the corrected cases, the remaining dissertation fields and the PDF text-layer counterexample |
 
 These are dated observations. Follow their status links before acting on an old finding.
 

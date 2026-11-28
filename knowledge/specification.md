@@ -118,7 +118,7 @@ Sources are [Project](project.md#how-the-bibliography-is-cited) and [Data and mo
 - For a candidate pair with a conflict, the print value and the wiki value stand side by side, each with its passage, and "not read" stays apart from "not given" ([Card workbench](design.md#card-workbench)).
 - The candidate reads as `proposed` with its route.
 
-The committed workbench shows field conflicts in its wiki drawer, and no browser review has opened a conflict pair. The merged reading of a group is the reconstructed entry of [Plan](plan.md#m2-merged-and-accepted).
+The committed workbench shows field conflicts in its Wiki drawer. The separate entry-212 trial exercised three real readings and isolated test decisions. The operator judged its layout unsuitable for editorial work. The proposed field-centred route adds a conflict case to the acceptance trial. [Design](design.md#proposed-field-centred-review) The merged reading of a group is the reconstructed entry of [Plan](plan.md#m2-merged-and-accepted).
 
 ### T5 A value back to its passage and producer
 
@@ -126,7 +126,7 @@ The committed workbench shows field conflicts in its wiki drawer, and no browser
 - The record coverage test counts only what a reader sees, and an element hidden from the reader satisfies no criterion.
 - `check_render.mjs` reports no error over all print objects.
 
-Sources are the Goal, second point, and the record desk exit condition of [Plan](plan.md#m1-ready-for-review). The workbench meets the criterion for print values, and `check_render.mjs` passes over all print objects. The reader card does not yet. Its pinned zero coverage gaps of fffcb29 rested on hidden `data-key` and `data-provenance-for` markers that `docs/js/detail.js` emits and the committed test counts, so a reader sees no provenance disclosure for those values, and the "Source slice" row shows character offsets as plain text. Correcting the test to visible content is in progress and showing the chain per value belongs to the record desk ([Plan](plan.md#m1-ready-for-review), record desk, increment 2).
+Sources are the Goal, second point, and the record desk exit condition of [Plan](plan.md#m1-ready-for-review). The workbench meets the criterion for print values, and `check_render.mjs` passes over all print objects. The reader card does not yet. Its pinned zero coverage gaps of fffcb29 rested on hidden `data-key` and `data-provenance-for` markers that `docs/js/detail.js` emits and the committed test counts, so a reader sees no provenance disclosure for those values, and the "Source slice" row shows character offsets as plain text. The current test counts visible content and pins the remaining disclosure gaps. These include derived language codes on some films whose values and spans are available in the export. Showing the chain per value belongs to record desk increment 2. [Source review](../snapshots/semantic-source-review-2026-11-28.md#what-the-source-checks-establish)
 
 ### T6 Decide a print value
 

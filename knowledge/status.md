@@ -9,20 +9,30 @@ method:
 status: maintained
 language: en
 created: 2026-09-05
-updated: 2026-10-24
+updated: 2026-11-28
 ---
 
 # Current project status
 
-**Assessment: approximately 6/10 as a completed scholarly research product.** Preservation and engineering are substantially stronger than this completion score: current page identities survive, the gate contracts pass, and the reviewed repair package closes concrete defects. Full bibliographic modelling, canonical curation propagation and product acceptance remain open. A green test suite does not certify every field.
+The Wiki build and the local print pipeline have executable checks. Joint curation has been exercised on one publication. Scholarly confirmation across the corpus, acceptance of the editorial interface and ingest into Stefan Zweig Digital remain open.
 
-This is the current status snapshot; future work lives in [Plan](plan.md) and received findings in the Open section of the [Journal](journal.md). [Governance](governance.md) owns acceptance criteria; [Technical remediation](../snapshots/technical-remediation-2026-09-05.md) records implemented changes. Earlier reviews remain historical snapshots.
+This snapshot records current evidence and its limits. [Plan](plan.md) owns milestones, [Governance](governance.md) owns acceptance, and [Journal](journal.md) records the work and received findings.
 
-## Verified data snapshot — 24 October 2026
+## Verified status on 28 November 2026
 
-The snapshot follows commit 64cbaea of 24 October. Since 71a0fe0 every decision of an LLM agent is a proposal, so no link is published and no edition or claim is confirmed until a person or an exact rule decides, flat values no rule binds are gaps by rule, and 181 pages carry translation statements. 64cbaea dates every page by its first and last human revision, keeps a gap by rule apart from a source gap, resolves redirects in the main namespace and reports 74 broken ones in `data/output/unresolved-redirects.json`, and moves Gate 1 to algorithm 1.5, which takes page 3757 out of the multi-edition corpus. Earlier rounds stand in the [Journal](journal.md).
+| Strand | What has been shown | What remains open |
+|---|---|---|
+| Wiki | The source review checked 18 recorded deviations on 13 pages against the pinned SQL/BLOB dump. The regenerated outputs passed the production gates and technical tests. The extraction diagnosis has no retained mismatch. [Source review](../snapshots/semantic-source-review-2026-11-28.md) | Two frontend field expectations remain on page 4133. The dissertation title belongs to a publication distinct from the author page. The institution name supplies no separately stated publication place. Four current-page text bodies are absent from the delivered dump. [Data and model](data.md#source-scope) |
+| Print | The input inventory covers 2,877 PDF pages and the structure report counts 31,613 bibliographic objects. The line conversion reported no loss of characters supplied by the PDF text layer. [Print validation](print-pipeline.md#pdf-verification-boundary) | A visual check of Addendum II pages 147 and 564 showed incorrect glyph mapping in the imprint of the entry-212 witnesses. The human review report records zero effective decisions. [Source review](../snapshots/semantic-source-review-2026-11-28.md#what-the-source-checks-establish) |
+| Joint curation | Entry 212 has a set of source-bound statements, proposed identities, a local decision journal and revision-matched JSON-LD and TEI exports. Trial decisions exercised correction, reload and stale-save rejection. [Local review journal](data.md#local-review-journal) | The separate comparison page was judged unsuitable for editorial work. The field-centred alternative is a proposal. The local pilot graph still fingerprints the Wiki projection from before the source-correction batch. Its journal was empty when checked. Keep a saved decision tied to its input version before any rebuild. [Design](design.md#local-review-for-entry-212) |
+| Statistical exploration | The local Python command computes a CSV with counts and denominators and renders Matplotlib plots from the same aggregates. It distinguishes Wiki pages, print objects and comparison pairs. [Analysis contract](data.md#statistical-exploration) | Pair diagnostics describe the selected pairs. Estimating false matches and missed counterparts needs a source-reviewed sample, including cases with no proposal. [Testing](testing.md#limits-of-what-is-asserted) |
+| Delivery | The Wiki TEI is checked against the project profile and the pinned TEI P5 schema. The local entry-212 projection exercises decision history and retains references to the print witnesses. [TEI profile](tei-profile.md#state-of-the-export) | The sample for profile acceptance, canonical propagation of released editorial decisions, identifiers and a tested staging ingest remain open. [Plan](plan.md#program-from-2026-10-30) |
 
-| Population | Current result | Evidence |
+## Historical data snapshot — 24 October 2026
+
+The historical assessment from 24 October was approximately 6/10 as a completed scholarly research product. The snapshot follows commit 64cbaea of that date. Since 71a0fe0 every decision of an LLM agent is a proposal, so no link is published and no edition or claim is confirmed until a person or an exact rule decides, flat values no rule binds are gaps by rule, and 181 pages carry translation statements. 64cbaea dates every page by its first and last human revision, keeps a gap by rule apart from a source gap, resolves redirects in the main namespace and reports 74 broken ones in `data/output/unresolved-redirects.json`, and moves Gate 1 to algorithm 1.5, which takes page 3757 out of the multi-edition corpus. Earlier rounds stand in the [Journal](journal.md).
+
+| Population | Result on 24 October | Evidence |
 |---|---:|---|
 | Current source pages / canonical records | 6,725 / 6,725 | [quality](../data/output/quality-report.json), [census](../data/output/census-report.json) |
 | Redirects / frontend records | 1,538 / 5,187 | redirects from the [quality report](../data/output/quality-report.json); the frontend's `_meta.redirectCount` reads 1,517: the map merges title aliases, resolves in the main namespace only and leaves out the redirects whose target no current page carries, which the [unresolved-redirects report](../data/output/unresolved-redirects.json) lists with their kind |
@@ -51,7 +61,7 @@ Four current pages lack text; only page 2979 is bibliographic. Earlier revisions
 
 In the evening of 23 October the fields fell further where values came from the wrong passage: publishers that were editor credits or prose, years from titles, glosses and life spans, page counts of later editions and LLM page counts without a source token, and translator credits from the translations section of German pages. Language rose because category languages now map through the vocabulary. These are corrections, not losses: a gap is a valid result, and a value from the wrong passage is not. Population is not extraction recall or accuracy. On 23 October translator rose because credit names with Latin Extended letters are read by rule, publisher fell because prose fragments are no longer read as labels and LLM values without a source occurrence are rejected, and extent changed on 119 pages because the earliest extent in the text wins over a later edition's. These flat values still describe one publication per page; the publication layer says which publication each fact belongs to, and 237 entries with an empty flat translator document a translation credit there. No flat publisher, place or translator value carries mojibake any more.
 
-## Implemented and checked
+## Implementation evidence through October
 
 - Complete source fixtures, exact semantic inventories and mutation tests prevent false green results from missing inputs, lost sample coverage or arbitrary title suffixes.
 - Source-reviewed parser repairs, language code mappings and redirect-chain resolution are regenerated into the dependent artifacts.
@@ -64,7 +74,7 @@ In the evening of 23 October the fields fell further where values came from the 
 - The flat publisher follows the publication imprint, a contribution credit is refused as a publisher, and enrichment values that arrived as a misreading of UTF-8 bytes are repaired or dropped, each repair carrying a field-scoped review hint.
 - The Explore dashboard is implemented: linked entry/coverage counts, decade and language/type filters, year controls and entry preview. Map and Connections retain the shared selection; malformed date URLs and keyboard focus are covered.
 
-## Strands since 23 October
+## Work recorded in October
 
 - Wiki data. The defect classes of the review round of 23 October are fixed at their root causes, each with a real-record test and an invariant over all records. Every content page states its wiki page kind and the print addresses its text cites. Under the operator principles of 24 October, flat fields that no rule binds to the described publication become gaps and decisions of LLM agents are proposals; the batch that implements both is committed (71a0fe0), and what remains of the milestone stands in [Plan](plan.md). Open received findings wait in the Open section of the [Journal](journal.md).
 - Print strand. Every object and every apparatus item of the three volumes is a validated, span-bound record, exported locally as JSON-LD with one provenance chain per value, under a local gate. The measurement design is corrected and its samples are frozen while the review log is empty. No person has reviewed yet, so field correctness is unmeasured ([Print pipeline](print-pipeline.md), Structured objects). The concordance runs on two routes and is projected for the viewer with its claim states.

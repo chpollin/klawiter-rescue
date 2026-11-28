@@ -114,8 +114,8 @@ Interface acceptance
 - Done when keyboard operation, a screen reader, 200 percent zoom and narrow widths are checked, an independent review given the research tasks of [Specification](specification.md) has its findings closed, and the operator has accepted reading, review and citation on real tasks.
 
 Delivery
-- The route is decided: TEI, projected from the canonical data, in the profile of [TEI profile](tei-profile.md) (operator for Stefan Zweig Digital, 2026-10-30). A first export of page 212 validates against `docs/schema/klawiter-tei.rng`.
-- The first export is not faithful yet ([TEI profile](tei-profile.md), State of the first export). Its validation is built in this order, each fault fixed in the shared function it passes through and each check failing when the logic is wrong:
+- The route is decided: TEI, projected from the canonical data, in the profile of [TEI profile](tei-profile.md) (operator for Stefan Zweig Digital, 2026-10-30). The current local Wiki export and the decision-bearing pilot have separate verification evidence. [State of the export](tei-profile.md#state-of-the-export)
+- The first local export's recorded faults are closed in the current Wiki projection. The ordered checks below remain the delivery criteria. Integration with the Stefan Zweig Digital presentation layer and a staging ingest remain to be demonstrated.
   1. The source text reproduced character for character, with every passage a `seg` that some exported value points to.
   2. Invariants over all records instead of page 212: every field of the record exported or listed as a documented exclusion, producer, passage and state of each value equal to the canonical record, internal consistency (date, extent, language), unique identifiers, sorted and deduplicated input, and no text that is not the record's own in the public export.
   3. The publication layer, one `biblStruct` per publication, and a record type for author pages and work hubs.
@@ -147,7 +147,7 @@ These points stood only in the journal until its compaction on 2026-10-28. The d
 
 The operator confirmed the end-to-end scope on 2026-11-28. One local workspace must cover the MediaWiki dump and all three print volumes used by this project. The editor must be able to inspect source passages, verify and correct statements, and decide identity across sources. The delivery is a TEI projection of the curated research data, with the source and decision provenance preserved, for the existing Stefan Zweig Digital interface.
 
-Work from a first real record through all steps before extending the surface to every review class. The local trial uses the existing Records and print pages and a trial decision log. It must show that one decision survives reload, that a changed source cannot accept a stale decision and that the TEI preview identifies the exact source passage and decision.
+The entry-212 trial in the separate local comparison page exercised a saved decision, a reload, a version conflict and paired JSON-LD and TEI outputs. The trial journal is separate from the human round and from production patch replay. The operator's feedback leaves the editorial interface open. The [field-centred design proposal](design.md#proposed-field-centred-review) records an acceptance case with conflicting values. Review that case before extending the surface to every review class.
 
 The 1965 bibliography is an additional comparison witness. Its scan can be consulted locally, and its old-style numerals require a verified OCR or transcription pass before their use as citation aliases.
 
@@ -181,7 +181,7 @@ The operator stays in the loop at the points that only the operator can decide, 
 
 
 
-Snapshot of 2026-10-24.
+Historical working-mode snapshot of 24 October 2026. The maintained [Status](status.md#verified-status-on-28-november-2026) records subsequent verification and open acceptance.
 
 | Milestone or item | Status | Notes |
 |---|---|---|

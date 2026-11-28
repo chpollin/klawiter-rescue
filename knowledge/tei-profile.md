@@ -47,7 +47,7 @@ Stefan Zweig Digital has no schema; its encoding patterns are described from its
 ## Where it departs, and why
 
 - A record is a `biblStruct`, not the `biblFull` with `msDesc` of the holdings of Stefan Zweig Digital, because Klawiter describes publications, not items an archive holds.
-- Every value carries `@resp` (its producer, pointing to an `application` in `appInfo`), `@source` (its passage, pointing to a `seg` of Klawiter's entry in `sourceDesc`) and `@ana` (its statement state, pointing to a category of the state taxonomy in `classDecl`). Stefan Zweig Digital records uncertainty only as `@cert` on dates, which would drop what this project is about.
+- Each value carries `@resp` (its producer in `appInfo`) and `@ana` (its statement state in `classDecl`). Where a passage of Klawiter's entry can be located, `@source` points to it in `standOff`. Stefan Zweig Digital records uncertainty only as `@cert` on dates, which would drop what this project is about.
 - Klawiter's entries stand in `standOff/listBibl[@type='sources']`, with page and revision, the page title and categories, the print addresses the entry cites, and the entry text unaltered with one `seg` per passage a value points to; passages nest, and a passage crossing another is addressed by a `string-range()` pointer. The entries stay out of the header because the Dublin Core mapping of GAMS reads the header's first title; `sourceDesc` names the wiki and its dump only. Text no value was read from stays unmarked, so it can be told from what was read.
 - A value keeps the spelling of the source (Ştiinţifică with cedillas as Klawiter wrote it); normalised forms are not yet part of the profile.
 - Statements between a source and a publication are `relation` elements in `standOff`, with producer and state, so a proposed identity of a print record and a wiki page is never encoded as structure.
@@ -55,11 +55,17 @@ Stefan Zweig Digital has no schema; its encoding patterns are described from its
 
 ## Print records
 
-Print records enter only as identifier and checksum in the source list, linked to the wiki entry by their proposed claim (`relation[@name='samePublicationAs']` with `@mutual`), never with print text, because the rights to the print volumes are unresolved ([Project](project.md)). Each distinct print source has one XML identifier across the local document, even when several proposed claims cite it. An identifier with conflicting fingerprints invalidates that export. An export with print records is written under `data/print/derived/tei/` and stays local; the versioned export under `data/output/tei/` holds wiki data only.
+In the corpus export with print records, each print record enters as an identifier and checksum in the source list, linked to the wiki entry by their proposed claim (`relation[@name='samePublicationAs']` with `@mutual`), never with print text, because the rights to the print volumes are unresolved ([Project](project.md)). Each distinct print source has one XML identifier across the local document, even when several proposed claims cite it. An identifier with conflicting fingerprints invalidates that export. An export with print records is written under `data/print/derived/tei/` and stays local; the versioned export under `data/output/tei/` holds wiki data only.
 
 ## State of the export
 
 The export covers every content page. Every page gives one `biblStruct` per publication of its publication layer, whatever its page kind; an edition page without a layer gives one from its flat record, and other pages without a layer give none. An author page gives a person in `standOff/listPerson`, and the publications its layer reads are its contributions, each linked to the person by `author/@ref`, with `analytic` and `monogr` where the contribution stands in a container. An author page without a layer is a person without contributions, because nothing is invented from its flat record. Which field reaches which element, which waits for a later milestone and which is excluded is declared in `FIELDS` of `pipeline/export_tei.py`. `pipeline/acceptance.py` checks the export over all pages against tei_all and against values it recomputes from the canonical data, and the acceptance view shows the result ([Plan](plan.md), Program). The faults the first export had (altered source text, fixed states, collapsed publications, monographs from author pages, lost passages, print records in `sourceDesc`) are closed by these checks; the profile schema and a mutation suite, whose wrong documents must each fail a check, belong to these checks.
+
+## Decision provenance in the local pilot
+
+The entry-212 projection reads the saved case graph. In that pilot, `revisionDesc/change` records each decision, including the selected statement or claim, date, reviewer and resulting value or status. A corrected Wiki field changes the bibliographic element. A corrected print reading remains at the witness level in JSON-LD and appears in the TEI decision history. A rejected identity omits the asserted relation while retaining its witness reference and recorded decision. The corpus delivery has its own editorial and ingest acceptance. [Local review journal](data.md#local-review-journal)
+
+The Wiki projection preserves an explicitly credited translating organisation as `orgName[@role='translator']`. The project schema and the source-bound regression cover page 5746.
 
 ## Open
 

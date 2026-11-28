@@ -165,13 +165,13 @@ The ratio of corrections to reviewed values is no evidence of success, and the w
 
 ## Semantic Sample
 
-The semantic suite has two distinct targets: seventy frontend field assertions from the ten records in `tests/wiki_ground_truth.json`, and one hundred rule-extraction assertions from the twenty complete texts in `tests/test_sample_20.json`. Both retain known deviations after the reviewed repairs, listed under `knownMismatches` in `.github/semantic-baseline.json` and `.github/extraction-baseline.json`. These failing assertions are no count of demonstrated product data errors, because they span different layers and include unresolved field-selection contracts. Neither selected sample estimates a corpus-wide error rate.
+The semantic suite has two distinct targets: seventy frontend field assertions from the ten records in `tests/wiki_ground_truth.json`, and one hundred rule-extraction assertions from the twenty complete texts in `tests/test_sample_20.json`. The respective baselines record retained deviations under `knownMismatches`. The [source review](../snapshots/semantic-source-review-2026-11-28.md) documents the repaired cases and the two remaining frontend field expectations on page 4133. The extraction baseline is empty. These failing assertions are no count of demonstrated product data errors, because they span different layers and include unresolved field-selection contracts. Neither selected sample estimates a corpus-wide error rate.
 
 The per-field tests stay deliberately marked separately. `.github/semantic-baseline.json` names the exact known cases and records the input hash, ten page IDs, seven fields and the commit at which failures were observed. Collection rejects a changed fixture hash, a removed/replaced/duplicate page or a missing field; the default guard also checks its comparison inventory. Isolated mutation tests demonstrate that changing only the hash cannot conceal lost coverage. Its mismatch count must agree with `.github/baseline-metrics.json`. A replacement on another page/field or a changed mismatching value fails the default gate.
 
-The deviation on page 6342 stays a documented failure, because correcting the imprint spelling of the delivered source to the oracle's spelling would be a silent identity change.
+Page 6342 exposed a difference between the source revision used by the former oracle and the pinned dump. The expectation now uses the literal imprint in the pinned revision. Normalizing the publisher name requires separate evidence.
 
-Titles require exact equality with the expected title or an explicit per-entry `accepted_title_variants` value. Page 285 permits its exact source page title with the `(VIST)` disambiguator; stage-02 metadata verifies that variant. Invented suffixes, extensions of that variant, and transferring its suffix to another page fail both checks. No generic prefix or suffix stripping is used.
+Titles require exact equality with the expected title or an explicit per-entry `accepted_title_variants` value. Page 285 permits its exact source page title with the `(VIST)` disambiguator; stage-02 metadata verifies that variant. Invented suffixes, extensions of that variant, and transferring its suffix to another page fail both checks. The contribution-title rule accepts the opening quoted text only when it exactly matches the part of the Wiki title before a language qualifier and the source category independently supplies that language. The exact title span remains available.
 
 When changing a reference fixture, review the source and field scope first, document the reason beside the expectation, and update the fixture hash. Change the page/field inventory only when the intended sample changes. When correcting production output, remove resolved cases from the mismatch list and lower the bound after source review. Resolved cases emit a warning until retirement; the same old value could otherwise recur without a new failure. Never regenerate expectations or mismatch allowances from failing output to make a run pass.
 
@@ -199,7 +199,7 @@ Before freezing evidence on an existing Windows checkout, inspect referenced tra
 |---|---|
 | `data/output/quality-report.json` | record counts, coverage and schema notes |
 | `data/output/verification-report.json` | occurrence-based field verification |
-| `data/output/census-report.json` | lossless record chain |
+| `data/output/census-report.json` | preservation of record identities across the stages in scope |
 | `data/output/editions/validation-report.json` | Gate 1 contract |
 | `data/output/reconciliation/validation-report.json` | Gate 2 contract |
 | `data/output/*/earl.jsonld` | machine-readable check results |
@@ -207,7 +207,7 @@ Before freezing evidence on an existing Windows checkout, inspect referenced tra
 
 ## Limits of What Is Asserted
 
-Automatically documented are record completeness, schema, known bounds, selector integrity, decision separation and repeatability of the data core. Agentically documented are the documented sample and low-score decisions.
+The automatic checks document the record census, schema conformance, known bounds, selector integrity, decision separation and repeatability against fixed inputs. Agent reviews give source readings for their inspected cases. In the PDF strand, the input gate and character-to-line check address file identity, page inventory and the characters the PDF parser receives. The object validator checks the resulting fields against their text spans. The [PDF verification boundary](print-pipeline.md#pdf-verification-boundary) explains what the visible page can still contradict.
 
 Two structural limits of the round-trip verification must be named. First, the circularity. `verify.py` checks extracted values against the same raw text from which they were extracted; a systematically wrong string that is present in the text passes the check. The comparison documents fidelity to the source, no factual correctness. Second, the substring weakness of the `correct` definition. A value counts as documented as soon as it occurs as a substring in the raw text; a shortened value, or one originating from the wrong edition block, can thereby count as correct, especially on multi-edition pages. For that reason the occurrence display in the editing mode makes multiple occurrences explicit.
 

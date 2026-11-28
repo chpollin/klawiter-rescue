@@ -149,9 +149,13 @@ Index entries and other apparatus records show with their resolved and unresolve
 
 ## Local review for entry 212
 
-The operator approved the one-page arrangement on 2026-11-28. The selected entry shows the wiki and both numbered PDF pages together, with one field or identity decision below. On a narrow display, the wiki and the two PDF witnesses follow in source order. The editor reads the printed passage next to each page, compares one field across the three witnesses and records a decision. The resulting status and value appear at the selected action. The JSON-LD and TEI downloads expose the same saved revision. Exact sources and current selections stay visible, with identifiers and code hashes available in the JSON-LD.
+The one-page arrangement was authorized for the local trial on 28 November. The selected entry shows the wiki and both numbered PDF pages together, with one field or identity decision below. On a narrow display, the wiki and the two PDF witnesses follow in source order. The editor reads the printed passage next to each page, compares one field across the three witnesses and records a decision. The resulting status and value appear at the selected action. The JSON-LD and TEI downloads expose the same saved revision. Exact sources and current selections stay visible, with identifiers and code hashes available in the JSON-LD.
 
-The case runs under the work density profile with the existing no-build stack. It stores decisions locally in a case journal separate from the print benchmark log. The screen review uses a real case, an independent reader, and checks of narrow and wide layouts, empty and error states, keyboard interaction and a reload after saving.
+The case runs under the work density profile with the existing no-build stack. It stores decisions locally in a case journal separate from the print benchmark log. The browser trial checked the three source views, exact evidence highlighting, field corrections, claim decisions, keyboard submission, reload and exports against a separate journal. The operator subsequently judged the comparison page unsuitable as an editorial workspace. The screen demonstration establishes the local data flow and the current controls.
+
+### Proposed field-centred review
+
+A row per field in the existing entry view would show the value proposed for export and the evidence that agrees with it. The reviewer would open an individual passage or facsimile for inspection. A conflicting value and an undecided identity would be visible without opening a source. The acceptance trial would use a conflict as well as entry 212's agreeing extent. The reviewer must be able to identify the selected export value, inspect the exact readable passage and see the decision's effect at the same saved revision. This layout is a proposal derived from the feedback on the trial page.
 
 ## Page check tool
 
