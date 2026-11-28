@@ -41,6 +41,13 @@ Results that arrived from agents, sessions or research and still wait to be chec
 
 ## Entries
 
+### 2026-11-28 — Blind review of proposed print and Wiki identities
+
+- Three agents independently read the rendered print pages and searched the Wiki without the p07 candidates. The draw froze 90 objects, ten per volume and candidate-count group, outside the earlier examples and evaluation samples. The report locates every cited Wiki excerpt after punctuation normalization.
+- Three of the 30 objects without an identity candidate had a plausible counterpart in the blind readings, including the Shanghai reprint of 1954 on Addendum II PDF page 527 and Wiki publication 1206-1954-a. Six of the 30 objects with exactly one identity candidate were read as previously unproposed directed part-whole links. For Band I, PDF page 429 and Wiki page 6796 distinguish the whole catalogue from its preface.
+- The audit produced a local queue of 48 proposed review actions. Publication scope, identity and part-whole direction have separate actions. Addendum I PDF page 76 relates series 9524 to a later printing than the one described by the scoped Wiki record. Use separate development examples for any parser or matching change.
+- The [commands](../pipeline/README.md#blind-comparison-of-proposed-publication-identities) regenerate the trial report and metrics. The results describe this balanced agent pilot. The human concordance review and editorial decisions remain separate.
+
 ### 2026-11-28 — Merge experiment across Klawiter sources
 
 - Three independent source checks covered candidates within a source, publication identity across sources and directed containment. The [merge experiment](print-wiki-merge.md#local-merge-experiment) records the resulting safeguards and evidence model.

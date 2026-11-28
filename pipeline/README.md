@@ -67,4 +67,17 @@ The ignored report `data/print/derived/reports/merge_lab.json` records input fin
 
 Use repeated `--select CLAIM_ID` and `--withdraw CLAIM_ID` arguments to replay other identity proposals. This writes `merge_lab_custom.json` with the separate trial selection and evidence.
 
+## Blind comparison of proposed publication identities
+
+Run after the Wiki and print builds.
+
+    uv run --locked --group print python pipeline/print_volumes/blind_identity.py
+    uv run --locked python pipeline/print_volumes/blind_wiki_search.py --build
+
+Each reader gets one `blind-<volume>.json` and its rendered pages. The separate key belongs to the analyst. Use the Wiki search command with one or more quoted queries or with `--page ID` for the full page. It indexes only the restored Wiki text. Store complete JSON arrays in `answers-<volume>-<batch>.json` under the ignored blind-identity directory. Each row names the case, state, target, wiki_page, wiki_quote, print_page, print_quote, queries, reason and direction. For `part`, use `contains` or `containedIn` from print to Wiki.
+
+    uv run --locked python pipeline/print_volumes/blind_identity_compare.py
+
+After all answers are saved, the comparison reads the key, checks the frozen source fingerprints and Wiki passages, and writes `comparison.json`, `metrics.csv` and a case list in `review-queue.csv`. See the [measurement protocol](../knowledge/print-wiki-merge.md#blind-agent-pilot-for-publication-identity).
+
 The wiki figures cover edition pages in the main namespace and count each page once per group. The print inventory counts objects. The field comparison counts selected publication pairs and uses all pairs of each volume as its denominator, including missing values. The selection profile counts distinct wiki edition pages associated with those pairs. The underlying concordance contains proposals, and the comparison measures agreement within the selected pairs. Keep the generated print-derived artefacts local.

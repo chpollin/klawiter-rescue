@@ -62,6 +62,16 @@ The replay compares selected proposals, a withdrawn proposal and a blocked compo
 
 The field preview lists agreement, single-source proposals and conflicts. It retains each reading under its witness ID. A real consolidation would use authorised decisions with the targeted claim, evidence revision, reviewer, date and rationale. Field choices would then cite the chosen statement and retain other readings and their sources.
 
+## Blind agent pilot for publication identity
+
+The pilot draws a fixed number of objects from each volume and from the strata of zero, one and multiple distinct proposed Wiki identity targets. It takes at most one object per print entry. Previously discussed examples, development entries, earlier field and concordance samples and image benchmark targets are excluded. The draw gives all nine strata equal space for diagnosis. These counts describe the sample and do not estimate quality over the corpus.
+
+Readers get the selected print passages, their page images and an independent full-text search of the restored Wiki. The key with the strata and p07 targets stays with the analyst until all answers are saved. For each case the reader records the search, the print position, the Wiki target and excerpt where available, and a proposed outcome. The outcomes distinguish the same edition, directed containment, a different edition, no counterpart found in the search, and an unresolved reading.
+
+The comparison keeps publication and page IDs distinct. A Wiki page can name the edition in prose even if the project has assigned no separate publication ID. A proposal linked to the page or to another publication on it is therefore reported separately from an exact publication-level candidate. For containment the direction and target must agree. Readings whose Wiki ID or excerpt cannot be located are counted separately. A missing counterpart after lexical search remains a search result.
+
+The audit is an agent reading of selected cases. The existing human-review protocol remains the source of any release decision or independently measured precision and recall. Preserve these cases for evaluation and use separate development cases to change extraction or linking rules. The [commands](../pipeline/README.md#blind-comparison-of-proposed-publication-identities) reproduce the files and counts.
+
 ## Merged bibliography and delivery
 
 The merged bibliography is a projection from claims and documented rules, rebuilt on every run. It shows each group with its member records and the source of every value, the deviations between sources side by side, and the open claims as open. One reading with filters by source and state serves the known uses. For statements of the main volume the state in which they arose cannot always be told, because its file is a working state after 1991 with insertions and partly applied errata; such statements carry the volume without a finer state.
