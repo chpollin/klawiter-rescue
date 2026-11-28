@@ -41,6 +41,13 @@ Results that arrived from agents, sessions or research and still wait to be chec
 
 ## Entries
 
+### 2026-11-28 — Blind image comparison of print entry starts
+
+- The operator commissioned the image pilot after the entry-212 discussion. The draw froze 12 calibration targets and 48 separate evaluation targets, with 16 evaluation pages per band and no overlap with either earlier benchmark. GPT-6.1 Terra and GPT-6.2 Sol read all targets independently. A third image reading inspected the nine pages with at least one unmatched clear start and two control pages.
+- The frozen automatic comparison linked 260 of the 265 clear starts each image reader marked. It linked 252 Terra starts and 256 Sol starts to the 261 parser starts. The unmatched starts include alignment ambiguities and differing definitions of what counts as an entry. These counts describe the diagnostic sample.
+- Verified examples distinguish three remedies. Band I, PDF page 256 has a printed citation at G 818 that p03 preserved as a reference. On PDF page 348, p03 promoted an internal reprint line to a start. Addendum II PDF page 1396 shows two numbered symposium entries held in the apparatus. Including that section in the bibliographic entry inventory remains a scope decision.
+- The [protocol](print-pipeline.md#independent-image-comparison) and [commands](../pipeline/README.md#image-comparison-of-print-entry-boundaries) document the local run. Under the ignored image-pilot directory, the frozen manifest, reader files, adjudication, page counts, discrepancy report, directional ratios and input hashes retain the evidence. The comparison makes no editorial confirmations.
+
 ### 2026-11-28 — Evidence and acceptance after the entry-212 trial
 
 - Trigger: The operator asked to curate and distil the recent source review, statistical exploration and joint curation trial.

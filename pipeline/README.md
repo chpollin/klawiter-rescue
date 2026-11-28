@@ -46,4 +46,15 @@ uv run --locked --group analysis python pipeline/print_volumes/explore_statistic
 
 The script writes klawiter-metrics.csv and klawiter-plots.pdf. Each frequency row records the observation unit, source, numerator and denominator, plus their ratio in the value column. Quantiles record the number of usable extents as the denominator and the linearly interpolated page count as the value. Their numerator is empty. The four-digit book pattern uses 1 for a present field in the order year, place, publisher, extent. The CSV includes all patterns.
 
+## Image comparison of print entry boundaries
+
+The local pilot freezes the target pages and renders each target with its neighbours. The first command needs the three pinned PDFs and the older benchmark sample manifests. The second command needs the image annotations and the existing p01 and p03 outputs.
+
+    uv run --locked --group print python pipeline/print_volumes/image_sample.py
+    uv run --locked --group print --group analysis python pipeline/print_volumes/image_compare.py
+
+Use the [image reading protocol](../knowledge/print-pipeline.md#independent-image-comparison) to prepare the annotations. In the ignored output directory, use terra-evaluation.json and sol-evaluation.json or complete numbered shards such as terra-evaluation-I-1.json. Every target must be present once for each reader, including pages with no starts. Add --phase calibration to score the calibration images independently.
+
+The output contains page counts, metrics with numerators and denominators, discrepancies with their image positions, input fingerprints and Matplotlib figures. Read the metric direction as the share of boundaries in the named left or right source that were matched. A zero denominator leaves the ratio empty.
+
 The wiki figures cover edition pages in the main namespace and count each page once per group. The print inventory counts objects. The field comparison counts selected publication pairs and uses all pairs of each volume as its denominator, including missing values. The selection profile counts distinct wiki edition pages associated with those pairs. The underlying concordance contains proposals, and the comparison measures agreement within the selected pairs. Keep the generated print-derived artefacts local.

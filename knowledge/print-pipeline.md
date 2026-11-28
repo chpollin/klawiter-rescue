@@ -79,6 +79,20 @@ The input gate verifies the fingerprints and inventory of the local PDFs. The ch
 
 Both witnesses of Wiki entry 212 in Addendum II demonstrate this boundary. The visible page images on PDF pages 147 and 564 agree with the Wiki on numbered extent. The imprint exposes a glyph mapping error common to the extracted PDF text on both pages. The [source review](../snapshots/semantic-source-review-2026-11-28.md#what-the-source-checks-establish) records the visual comparison. Estimates of missed or incorrect fields require a separate reference reading. Use the report from the human round for its defined sample and review scope.
 
+## Independent image comparison
+
+The image pilot measures agreement about starts of top-level bibliographic entries and continuations at page tops. The frozen draw uses the configured sections, excludes earlier benchmark targets, and separates calibration from evaluation. The section categories used for sampling may differ from the material visible on a page. Images and annotations stay in the ignored print directory. The [pipeline commands](../pipeline/README.md#image-comparison-of-print-entry-boundaries) recreate the draw, render the pages and score the observed annotations.
+
+Each reader receives this annotation instruction after calibration.
+
+> Read the given target as an image and use adjacent pages only for context. Mark every visible beginning of a top-level bibliographic entry. Count a standalone numbered bibliographic citation. Exclude subordinate items, headings, index lines and bare See-only references. A starred opening with a bibliographic statement can count. Record whether the first bibliographic text continues from the previous page. Retain an uncertain possible start and explain the uncertainty. Supply a row even if the page has no starts.
+
+Each page row has volume, page, continuation and starts. The continuation value is true, false or null for an undecidable case. Each start gives the vertical centre of its opening line on the full image on a scale of 0 to 1000, a short visible prefix, an uncertainty flag and a reason when uncertain. The two readers see only images and target identifiers.
+
+The scorer links starts one to one within a page, using the visible prefix and vertical position. It allows a catalogue number to be absent from the prefix, uses additional text checks for approximate matches and records competing pairings. The main comparison includes clear starts. A sensitivity calculation includes uncertain starts. Page, volume, section and sampling group remain available for analysis. Continuation agreement is measured separately on pages where both values are known and also reported for positive readings in each direction.
+
+An independent rereading can record which opening is visible, which entry it belongs to and why a disputed category applies. Agent readings and their agreements are proposals. They leave the human field review, production records and publication states unchanged. The pilot draws a diagnostic sample, so its rates apply to the selected pages. A corpus run would extend the comparison to all pages under the same protocol, with explicit reporting of unresolved and jointly missed cases where discovered.
+
 ## Benchmark
 
 A held-out sample of pages (`bench_sample.py`, seeded) is annotated blind by two agents, one with the conventions of [Print volumes](print-volumes.md) and one with the PDFs only, and `bench_compare.py` scores boundaries, publication counts and references of the method against each annotator and the annotators against each other. The review judged the first sample too small and too little stratified: the largest sections fill the quota, so E of the main volume, NA1 and the numbered parts of Addendum II are missing, and the pages were part of the probe runs before they were held out. A second sample should draw entries or page pairs, oversample hard cases with recorded weights, keep a separate development set and be frozen before results are inspected. Agent annotation does not replace a human gold standard; disagreements and a control sample of agreements need a human decision.
