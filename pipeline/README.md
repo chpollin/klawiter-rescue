@@ -57,4 +57,14 @@ Use the [image reading protocol](../knowledge/print-pipeline.md#independent-imag
 
 The output contains page counts, metrics with numerators and denominators, discrepancies with their image positions, input fingerprints and Matplotlib figures. Read the metric direction as the share of boundaries in the named left or right source that were matched. A zero denominator leaves the ratio empty.
 
+## Local merge experiment
+
+Run this command after the Wiki projection and print stages p03 and p07.
+
+    uv run --locked python pipeline/print_volumes/merge_lab.py
+
+The ignored report `data/print/derived/reports/merge_lab.json` records input fingerprints, candidate blocks within each source, typed links with the IDs of their supporting claims, sources without proposals, and a replay of entry 212 alongside conflict and containment controls. Inputs and the editorial journals stay read-only. The [merge model](../knowledge/print-wiki-merge.md#local-merge-experiment) defines the units and the limits of the trial.
+
+Use repeated `--select CLAIM_ID` and `--withdraw CLAIM_ID` arguments to replay other identity proposals. This writes `merge_lab_custom.json` with the separate trial selection and evidence.
+
 The wiki figures cover edition pages in the main namespace and count each page once per group. The print inventory counts objects. The field comparison counts selected publication pairs and uses all pairs of each volume as its denominator, including missing values. The selection profile counts distinct wiki edition pages associated with those pairs. The underlying concordance contains proposals, and the comparison measures agreement within the selected pairs. Keep the generated print-derived artefacts local.

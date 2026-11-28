@@ -41,6 +41,13 @@ Results that arrived from agents, sessions or research and still wait to be chec
 
 ## Entries
 
+### 2026-11-28 — Merge experiment across Klawiter sources
+
+- Three independent source checks covered candidates within a source, publication identity across sources and directed containment. The [merge experiment](print-wiki-merge.md#local-merge-experiment) records the resulting safeguards and evidence model.
+- The strict blocking rule returned 89 Wiki and 249 print candidate groups. Wiki pages 353 and 2796 contain competing extent and language readings for their 1998 publication. Print records A1/G/141 and A1/G/142 share the four blocking fields and describe different titled objects. The strict rule still needs case review.
+- The concordance has 5,839 distinct proposed identity pairs. Transitive closure over these candidates produces a component of 2,561 possible members. The Amok case shows the mechanism, since the same print object would join Wiki editions from 1950 and 1956. The replay blocks that component.
+- Entry 212 demonstrates a three-member trial group and its replay after withdrawal of one candidate. The directed contribution-to-anthology example in claim `30ae5bd47d418e37` stays outside grouping. The local report pins the inputs and preserves each claim identifier. The replay creates no editorial decision.
+
 ### 2026-11-28 — Blind image comparison of print entry starts
 
 - The operator commissioned the image pilot after the entry-212 discussion. The draw froze 12 calibration targets and 48 separate evaluation targets, with 16 evaluation pages per band and no overlap with either earlier benchmark. GPT-6.1 Terra and GPT-6.2 Sol read all targets independently. A third image reading inspected the nine pages with at least one unmatched clear start and two control pages.

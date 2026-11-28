@@ -52,6 +52,16 @@ Every claim names its producer, and the producer's class keeps three kinds of st
 
 The claim schema of the reconciliation layer serves two entity types today and exists in two forms. A shared schema keyed by claim, with subject, predicate, object, evidence selector and hash, typed producer, the state `proposed` and the decision chain, precedes the first claims between records.
 
+## Local merge experiment
+
+The [merge lab](../pipeline/README.md#local-merge-experiment) reads the current Wiki publication layer, the local print objects and p07 claims. It checks source-key uniqueness and reports same-source candidates under two blocking rules. Title and year provide the broader block. Requiring place and publisher narrows it to records with all four values. The Wiki uses scoped publications where available and page records elsewhere. Print requires one unambiguous local imprint for the strict block. The report keeps differing readings of subtitle, extent, language and printing visible. A candidate block is a search aid and confers no bibliographic identity.
+
+The cross-source view consolidates identical directed triples while retaining each original claim identifier. It flags the same pair proposed as both identity and containment, competing Wiki targets and missing or stale evidence anchors. A source with no proposal remains an identified source record. The concordance has mixed Wiki targets at page and publication level. The replay blocks page-level Wiki targets pending an explicit publication scope. Entry 212 is the one page-level endpoint admitted to the demonstration.
+
+The replay compares selected proposals, a withdrawn proposal and a blocked component. For entry 212 a trial selection includes both print witnesses. Withdrawing one link removes its witness from the preview group and leaves it available in the evidence. The trial blocks a group with multiple Wiki anchors, conflicting read years, a part-whole proposal between members or a withdrawn identity still reachable through other members. A containment edge retains its direction and never creates membership. Preview identifiers fingerprint membership for testing. The persistent identifiers and join/split history required for publication remain the concern of the record model above.
+
+The field preview lists agreement, single-source proposals and conflicts. It retains each reading under its witness ID. A real consolidation would use authorised decisions with the targeted claim, evidence revision, reviewer, date and rationale. Field choices would then cite the chosen statement and retain other readings and their sources.
+
 ## Merged bibliography and delivery
 
 The merged bibliography is a projection from claims and documented rules, rebuilt on every run. It shows each group with its member records and the source of every value, the deviations between sources side by side, and the open claims as open. One reading with filters by source and state serves the known uses. For statements of the main volume the state in which they arose cannot always be told, because its file is a working state after 1991 with insertions and partly applied errata; such statements carry the volume without a finer state.
