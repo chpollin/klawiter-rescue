@@ -147,6 +147,12 @@ Exactly one card is active, the one that holds the focus and is in view. The act
 
 Index entries and other apparatus records show with their resolved and unresolved addresses but without review controls, because the review layer covers the print objects of the sections A to R. Whether index entries enter a measurement is open. A single value cannot be addressed by a link, only its card.
 
+## Local review for entry 212
+
+The operator approved the one-page arrangement on 2026-11-28. The selected entry shows the wiki and both numbered PDF pages together, with one field or identity decision below. On a narrow display, the wiki and the two PDF witnesses follow in source order. The editor reads the printed passage next to each page, compares one field across the three witnesses and records a decision. The resulting status and value appear at the selected action. The JSON-LD and TEI downloads expose the same saved revision. Exact sources and current selections stay visible, with identifiers and code hashes available in the JSON-LD.
+
+The case runs under the work density profile with the existing no-build stack. It stores decisions locally in a case journal separate from the print benchmark log. The screen review uses a real case, an independent reader, and checks of narrow and wide layouts, empty and error states, keyboard interaction and a reload after saving.
+
 ## Page check tool
 
 The page check tool shows one PDF page of a print volume beside everything read from it. The page stands on one side at a readable size, and on the other side stand the lines read from it in reading order, each with its line position and the address of its record, and under each line the values read from it with their fields. A line no record covers and a value without a line stand out by a word. Selecting a line or a value marks the other side. The tool runs only on the local review server over `data/print/`, and nothing it shows reaches a versioned file. While the blind sheets are incomplete, it withholds the readings of their pages ([Specification](specification.md), T19). The tool is increment 1 of the record desk, and this layout is a proposal.

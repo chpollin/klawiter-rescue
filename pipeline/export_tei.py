@@ -68,7 +68,12 @@ XML_ID = f"{{{XML_NS}}}id"
 ET.register_namespace("", TEI_NS)
 
 # Producer classes of the dataset to the declared applications.
-PRODUCER_APP = {"regex": "app-rules", "llm": "app-llm", "derived": "app-derivation"}
+PRODUCER_APP = {
+    "regex": "app-rules",
+    "llm": "app-llm",
+    "derived": "app-derivation",
+    "editor": "app-editor",
+}
 # The page kind whose flat record is one publication where the layer reads none.
 PUBLICATION_KIND = "edition-page"
 # The page kind that becomes a person with contributions instead of publications.
@@ -373,6 +378,14 @@ def _header(tei: ET.Element, meta: dict) -> None:
         f"Language model filling gaps the rules left, read from a cache frozen at "
         f"{frozen}, prompt sha256 {llm.get('promptSha256', '')}",
     )
+    if meta.get("reviewedCase"):
+        _application(
+            app_info,
+            "klawiter-editor",
+            version,
+            "app-editor",
+            "Local human editorial review",
+        )
     taxonomy = _el(_el(encoding, "classDecl"), "taxonomy", xml_id="state")
     for ident, gloss in (
         (
@@ -841,7 +854,10 @@ def render_records(
     """Apply the delivery profile to already resolved export inputs."""
     tei = ET.Element(_t("TEI"))
     tei.set(f"{{{XML_NS}}}lang", "en")
-    _header(tei, meta)
+    needs_editor = meta.get("reviewedCase") or any(
+        "editor" in rec.get("_provenance", {}).values() for rec in records
+    )
+    _header(tei, meta | {"reviewedCase": needs_editor})
     body = _el(_el(_el(tei, "text"), "body"), "listBibl", type="publications")
     stand_off = _el(tei, "standOff")
     sources = _el(stand_off, "listBibl", type="sources")
@@ -890,12 +906,14 @@ def render_records(
                 _el(bibl, "idno", digest, type="sha256")
             elif known != (record, digest):
                 raise ValueError(f"conflicting print source: {rid}")
+            if claim.get("state") == "rejected":
+                continue
             _el(
                 relations,
                 "relation",
                 name="samePublicationAs",
                 mutual=f"#{rid} #{src.sid}",
-                resp="#app-concordance",
+                resp="#app-editor" if claim.get("reviewed") else "#app-concordance",
                 ana=f"#{claim.get('state', 'proposed')}",
                 n=claim["id"],
             )

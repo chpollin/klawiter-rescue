@@ -76,6 +76,7 @@
       <value>#app-derivation</value>
       <value>#app-concordance</value>
       <value>#app-llm</value>
+      <value>#app-editor</value>
     </choice>
   </define>
   <!-- A passage of a source entry: its title, a category, a seg of the text, or a range of the text. -->
@@ -148,6 +149,7 @@
                   <value type="ID">app-derivation</value>
                   <value type="ID">app-concordance</value>
                   <value type="ID">app-llm</value>
+                  <value type="ID">app-editor</value>
                 </choice>
               </attribute>
               <element name="desc"><ref name="nonEmpty"/></element>
@@ -181,6 +183,18 @@
           </element>
         </element>
       </element>
+      <optional>
+        <element name="revisionDesc">
+          <oneOrMore>
+            <element name="change">
+              <attribute name="xml:id" ns="http://www.w3.org/XML/1998/namespace"><data type="ID"/></attribute>
+              <attribute name="when"><data type="dateTime"/></attribute>
+              <attribute name="n"><ref name="nonEmpty"/></attribute>
+              <ref name="nonEmpty"/>
+            </element>
+          </oneOrMore>
+        </element>
+      </optional>
     </element>
   </define>
 
@@ -458,7 +472,7 @@
     <element name="relation">
       <attribute name="name"><value>samePublicationAs</value></attribute>
       <attribute name="mutual"><data type="string"><param name="pattern">#src-print-\S+ #src-wiki-[0-9]+</param></data></attribute>
-      <attribute name="resp"><value>#app-concordance</value></attribute>
+      <attribute name="resp"><choice><value>#app-concordance</value><value>#app-editor</value></choice></attribute>
       <attribute name="ana"><ref name="statePointer"/></attribute>
       <attribute name="n"><ref name="nonEmpty"/></attribute>
       <empty/>

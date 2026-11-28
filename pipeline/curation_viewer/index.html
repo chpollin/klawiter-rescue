@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Klawiter-Prüfplatz | Eintrag 212</title>
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <a class="skip" href="#decision">Zum Prüfformular</a>
+    <p>Klawiter-Bibliographie, Eintrag 212</p>
+    <h1>Tolstoi, Nietzsche: Studii</h1>
+  </header>
+  <main>
+    <p id="loading" role="status">Quellen und Prüfstand werden geladen.</p>
+    <button id="reload" type="button" hidden>Prüfstand neu laden</button>
+    <div id="work" hidden>
+      <label for="target">Feld oder Zuordnung</label>
+      <select id="target"></select>
+      <div id="witnesses" class="witnesses">
+        <section aria-labelledby="label-wiki">
+          <p id="label-wiki" class="witness-label">Wiki</p>
+          <p class="locator"><a href="/wiki/212.txt" target="_blank" rel="noopener">Eintrag 212, Revision 4392</a></p>
+          <p class="comparison" id="value-wiki"></p>
+          <p class="passage" id="wiki-text"></p>
+        </section>
+        <section aria-labelledby="label-one">
+          <p id="label-one" class="witness-label">Addendum II, PDF-Seite 147</p>
+          <p class="comparison" id="value-one"></p>
+          <p class="passage" id="print-one"></p>
+          <a class="image page-147" href="/pdf/147.png" target="_blank" rel="noopener"
+             aria-label="PDF-Seite 147 in voller Größe öffnen">
+            <img src="/pdf/147.png" alt="Ausschnitt aus PDF-Seite 147 von Addendum II">
+            <span>Ganze PDF-Seite öffnen</span>
+          </a>
+          <a class="image-fallback" href="/pdf/147.png" hidden>PDF-Seite 147 erneut öffnen</a>
+        </section>
+        <section aria-labelledby="label-two">
+          <p id="label-two" class="witness-label">Addendum II, PDF-Seite 564</p>
+          <p class="comparison" id="value-two"></p>
+          <p class="passage" id="print-two"></p>
+          <a class="image page-564" href="/pdf/564.png" target="_blank" rel="noopener"
+             aria-label="PDF-Seite 564 in voller Größe öffnen">
+            <img src="/pdf/564.png" alt="Ausschnitt aus PDF-Seite 564 von Addendum II">
+            <span>Ganze PDF-Seite öffnen</span>
+          </a>
+          <a class="image-fallback" href="/pdf/564.png" hidden>PDF-Seite 564 erneut öffnen</a>
+        </section>
+      </div>
+      <form id="decision">
+        <fieldset>
+          <legend id="decision-title">Entscheidung</legend>
+          <div id="actions" class="actions"></div>
+          <label id="replacement" hidden>
+            Korrigierter Wert
+            <input id="value" maxlength="500">
+          </label>
+          <div class="inputs">
+            <label>Geprüft von <input id="reviewer" required maxlength="100" autocomplete="name"></label>
+            <label>Begründung <input id="reason" maxlength="1000"></label>
+            <button id="save" type="submit">Speichern</button>
+          </div>
+          <p id="message" role="status"></p>
+        </fieldset>
+      </form>
+      <div class="exports" aria-label="Prüfprovenienz und Export">
+        <a id="json-download" href="/export/entry-212.jsonld" download>JSON-LD herunterladen</a>
+        <a id="tei-download" href="/export/entry-212.xml" download>TEI herunterladen</a>
+        <details id="evidence">
+          <summary>Letzte Entscheidung in JSON-LD und TEI</summary>
+          <p id="empty">Es ist noch keine Entscheidung gespeichert.</p>
+          <div id="changes" hidden>
+            <pre id="json-view" aria-label="Gespeicherte JSON-LD-Entscheidung"></pre>
+            <pre id="tei-view" aria-label="Gespeicherte TEI-Änderung"></pre>
+          </div>
+        </details>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -264,6 +264,12 @@ This local case describes the wiki publication and two print objects as three so
 
 Run python pipeline/curation_case_212.py to write the case graph and its TEI projection under data/print/derived/curation/entry-212/. The TEI reads the saved graph, uses the existing delivery profile and exposes both print claims as proposals. It projects the wiki reading and retains identifiers and checksums of the print records. The local JSON-LD contains both print readings and their full passages.
 
+### Local review journal
+
+After building the case, run `python -m uv run --group print python pipeline/review_case_212.py` and open `http://127.0.0.1:8794/`. The local application shows the preserved wiki revision and the two print passages with their facsimiles. Its selector offers individual source fields and each proposed identity. The saved journal revision identifies the exact pair of exports. An isolated run can use `--port` and `--decisions` with a separate SQLite file.
+
+The journal records the field or claim, entered reviewer, UTC time, action, previous and resulting values, and rationale. A correction retains the original statement and selector. The graph records each decision as a PROV activity. The TEI records all decisions under `revisionDesc`. Wiki corrections also update the corresponding bibliographic field. Print corrections preserve witness-specific readings in the graph and appear in the TEI change history. They leave the selection of the displayed publication fields to a separate editorial decision. A rejected identity remains in the decision history while its proposed relation is withheld. An open identity remains visible as contested.
+
 ## Canonical evidence
 
 [Status](status.md) links current counts and open work; [Testing](testing.md) defines what the evidence proves. Quality population, source occurrence, semantic correctness, complete modelling and user acceptance are separate measurements. A selected sample gives no corpus-wide accuracy estimate.

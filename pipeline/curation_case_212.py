@@ -11,7 +11,16 @@ import json
 from collections.abc import Iterator
 from pathlib import Path
 
-from export_tei import ROOT, _load_claims, load_dataset, render_records, serialize
+from export_tei import (
+    ROOT,
+    _el,
+    _indent,
+    _load_claims,
+    _t,
+    load_dataset,
+    render_records,
+    serialize,
+)
 from lxml import etree
 from rdflib import Dataset, URIRef
 
@@ -420,7 +429,7 @@ def project_tei(graph: dict) -> bytes:
                     selection["oa:exact"],
                 )
                 _selection(resource["@id"], source["text"], start, end, exact)
-                if str(rec[field]) != exact:
+                if str(rec[field]) != exact and value["producer"] != "editor":
                     raise ValueError(f"wiki value and source disagree for {field}")
                 evidence.append({"textStart": start, "textEnd": end, "value": exact})
             else:
@@ -431,8 +440,10 @@ def project_tei(graph: dict) -> bytes:
     for tag in (1, 2):
         claim = nodes[f"case:claim-{tag}"]
         subject = nodes[claim["proposedSubject"]["@id"]]["describedObject"]["@id"]
-        if claim["status"] != "proposed" or claim["proposedObject"]["@id"] != WIKI:
-            raise ValueError("the trial has no accepted identity decisions")
+        if claim["proposedObject"]["@id"] != WIKI:
+            raise ValueError("unexpected target of a print identity claim")
+        if claim["status"] not in {"proposed", "confirmed", "contested", "rejected"}:
+            raise ValueError("unexpected status of a print identity claim")
         native = {n["id"]: n for n in nodes[CASE + f"print-native-{tag}"]["@graph"]}
         record = native[native[subject.removeprefix(PRINT_IRI)]["entry"]]
         if _text_sha(record["text"]) != record["sha256"]:
@@ -441,20 +452,39 @@ def project_tei(graph: dict) -> bytes:
             {
                 "id": claim["claimId"],
                 "state": claim["status"],
+                "reviewed": "editorialReview" in claim,
                 "subject": subject,
                 "evidence": {
                     "print": {"record": record["id"], "sha256": record["sha256"]}
                 },
             }
         )
-    return serialize(
-        render_records(
-            [rec],
-            nodes["case:dataset"]["snapshot"],
-            {PAGE: claims},
-            lambda _: [],
-        )
-    )
+    decisions = [
+        node
+        for node in graph["@graph"]
+        if "case:ReviewDecision" in node.get("@type", ())
+    ]
+    metadata = nodes["case:dataset"]["snapshot"] | {"reviewedCase": bool(decisions)}
+    doc = render_records([rec], metadata, {PAGE: claims}, lambda _: [])
+    if decisions:
+        header = doc.find(_t("teiHeader"))
+        revision = _el(header, "revisionDesc")
+        for decision in reversed(decisions):
+            change = decision["snapshot"]
+            before, after = change["previous"], change["value"]
+            message = f"{change['reviewer']}: {change['action']} ({before} → {after})."
+            if change["reason"]:
+                message += " " + change["reason"]
+            _el(
+                revision,
+                "change",
+                message,
+                when=change["at"],
+                n=change["target"],
+                xml_id="review-" + str(change["revision"]),
+            )
+        _indent(doc)
+    return serialize(doc)
 
 
 def _verify(graph_file: Path, tei: bytes) -> None:
