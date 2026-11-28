@@ -258,6 +258,12 @@ The browser saves a local session and exports decisions; it does not write into 
 
 Field replay validates positive integer IDs, timezone-aware timestamps, actions and permitted fields. Invalid patches or unknown targets abort the batch before frontend persistence. A differing `oldValue` currently produces a warning; it does not veto the authoritative patch. Exact examples and maintenance instructions belong in the [patch-store contract](../data/corrections/README.md).
 
+## Joint provenance case for entry 212
+
+This local case describes the wiki publication and two print objects as three source-bound candidates. The print identities are proposals, and the wiki place review is an agent's proposal. Each comparable statement names a subject, predicate, value, source passage and producer. The print named graphs preserve all native fields, source records and rule plans, including the heading that supplies an inherited language. The comparison adds full artifact fingerprints and records the checks of its own run. It distinguishes evidence of earlier pipeline stages from an observed run of the comparison.
+
+Run python pipeline/curation_case_212.py to write the case graph and its TEI projection under data/print/derived/curation/entry-212/. The TEI reads the saved graph, uses the existing delivery profile and exposes both print claims as proposals. It projects the wiki reading and retains identifiers and checksums of the print records. The local JSON-LD contains both print readings and their full passages.
+
 ## Canonical evidence
 
 [Status](status.md) links current counts and open work; [Testing](testing.md) defines what the evidence proves. Quality population, source occurrence, semantic correctness, complete modelling and user acceptance are separate measurements. A selected sample gives no corpus-wide accuracy estimate.

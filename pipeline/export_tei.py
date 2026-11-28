@@ -52,6 +52,7 @@ import io
 import json
 import sys
 import xml.etree.ElementTree as ET
+from collections.abc import Callable
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -828,10 +829,19 @@ def build(pages: list[int] | None = None, with_print: bool = False) -> ET.Elemen
             sys.exit(f"pages not among the exported content pages: {missing}")
         records = [by_id[p] for p in pages]
     claims = _load_claims({r["sourcePageId"] for r in records}) if with_print else {}
+    return render_records(records, data.get("_meta") or {}, claims, load_layer)
 
+
+def render_records(
+    records: list[dict],
+    meta: dict,
+    claims: dict[int, list[dict]],
+    publication_layer: Callable[[int], list[dict]],
+) -> ET.Element:
+    """Apply the delivery profile to already resolved export inputs."""
     tei = ET.Element(_t("TEI"))
     tei.set(f"{{{XML_NS}}}lang", "en")
-    _header(tei, data.get("_meta") or {})
+    _header(tei, meta)
     body = _el(_el(_el(tei, "text"), "body"), "listBibl", type="publications")
     stand_off = _el(tei, "standOff")
     sources = _el(stand_off, "listBibl", type="sources")
@@ -842,7 +852,7 @@ def build(pages: list[int] | None = None, with_print: bool = False) -> ET.Elemen
         src = Source(rec)
         vals = Values(src)
         pub_ids: list[str] = []
-        layer = load_layer(rec["sourcePageId"])
+        layer = publication_layer(rec["sourcePageId"])
         if rec["wikiPageKind"] == AUTHOR_KIND:
             person_id = _person(persons, rec, vals)
             pub_ids = [person_id] + _publications_from_layer(

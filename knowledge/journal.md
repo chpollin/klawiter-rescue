@@ -44,6 +44,12 @@ Results that arrived from agents, sessions or research and still wait to be chec
 
 ## Entries
 
+### 2026-11-28 — Shared provenance for entry 212
+
+- Trigger: The operator commissioned the wiki reading and both Addendum II counterparts as one local JSON-LD case and asked to see its TEI projection.
+- Changed: The graph relates comparable statements to exact source selectors and producer plans. The named print graphs retain all native values, including their inherited heading context. The actual wiki place proposal, the two print identity proposals and the technical validation evidence have explicit scope. The TEI exporter now accepts resolved inputs, which the trial reads from the saved graph.
+- Evidence: The case query returns three individually sourced extents of 248 pages. The local TEI passed the project RELAX NG profile and the pinned tei_all schema, and its bytes match the established one-page local export. The projection rejects a changed source selector. [Joint provenance case](data.md#joint-provenance-case-for-entry-212) records the command and the output paths.
+
 ### 2026-11-28 — Source corrections for the joint curation workflow
 
 - Trigger: The operator commissioned one local workspace for the wiki and the three print volumes, with field decisions, source reconciliation and provenance-bearing TEI for Stefan Zweig Digital. [Plan](plan.md#unified-curation-and-reviewed-delivery) holds the scope.
