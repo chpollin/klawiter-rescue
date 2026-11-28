@@ -12,11 +12,6 @@
     "publisher": "Jürgen Beck"
    }
   },
-  "40": {
-   "detectable": {
-    "translator": "Donika Omari"
-   }
-  },
   "54": {
    "detectable": {
     "translator": "Jorgi Doksani"
@@ -53,16 +48,6 @@
     "publisher": "Amalthea-Veralg"
    }
   },
-  "249": {
-   "detectable": {
-    "translator": "Mahmud Bobrati"
-   }
-  },
-  "259": {
-   "detectable": {
-    "translator": "Stefan Peĭkov"
-   }
-  },
   "261": {
    "detectable": {
     "translator": "Wei Xie"
@@ -81,6 +66,11 @@
   "273": {
    "detectable": {
     "translator": "Oswald Burkard"
+   }
+  },
+  "279": {
+   "detectable": {
+    "translator": "Hani"
    }
   },
   "285": {
@@ -265,11 +255,6 @@
     "translator": "Erling Nielsen"
    }
   },
-  "2277": {
-   "detectable": {
-    "translator": "Nicolaĭ Donchev"
-   }
-  },
   "2281": {
    "detectable": {
     "publisher": "Verlag der Stefan-Zweig-Gesellschaft"
@@ -283,16 +268,6 @@
   "2304": {
    "detectable": {
     "translator": "Nobuo Iizuka"
-   }
-  },
-  "2330": {
-   "detectable": {
-    "translator": "Jacques Legrand"
-   }
-  },
-  "2336": {
-   "detectable": {
-    "translator": "Mahmud Bobrati"
    }
   },
   "2360": {
@@ -573,6 +548,11 @@
     "location"
    ]
   },
+  "5624": {
+   "detectable": {
+    "publisher": "April 1940"
+   }
+  },
   "5973": {
    "detectable": {
     "publisher": "German"
@@ -734,11 +714,6 @@
   "7406": {
    "detectable": {
     "translator": "Brigitte Vergne-Cain and Gérard Rudent"
-   }
-  },
-  "7460": {
-   "detectable": {
-    "translator": "Robert Shvarc"
    }
   },
   "7525": {

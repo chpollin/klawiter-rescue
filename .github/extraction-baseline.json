@@ -4,43 +4,7 @@
   "sourceCommit": "1902abc",
   "groundTruthSha256": "dab5a4dc1c59915e88243ea112c8e859ff9ffd154c553da51726765354503fb6",
   "contract": "Exact inventory of remaining rule/expectation disagreements. Expected values remain in tests/test_sample_20.json and semantic diagnostics stay red. The default guard rejects new or changed incorrect values. Source-reviewed improvements are recorded below; never regenerate this list to accept a regression.",
-  "knownMismatches": [
-    {
-      "pageId": 5746,
-      "field": "publisher",
-      "actual": "Juventud"
-    },
-    {
-      "pageId": 5746,
-      "field": "translator",
-      "actual": "Alfredo Cahn"
-    },
-    {
-      "pageId": 2866,
-      "field": "location",
-      "actual": null
-    },
-    {
-      "pageId": 1891,
-      "field": "translator",
-      "actual": "R. Gal’perina"
-    },
-    {
-      "pageId": 4445,
-      "field": "location",
-      "actual": "Freiburg"
-    },
-    {
-      "pageId": 1999,
-      "field": "publisher",
-      "actual": "Peter Lang Verlag"
-    },
-    {
-      "pageId": 4209,
-      "field": "translator",
-      "actual": null
-    }
-  ],
+  "knownMismatches": [],
   "reviewedUpdates": [
     {
       "date": "2026-09-05",
@@ -129,6 +93,47 @@
         }
       ],
       "reason": "The flat publisher follows the publication imprint of the source header since 2026-09-08; each of these pages now reports the reviewed expected publisher."
+    },
+    {
+      "date": "2026-11-28",
+      "evidence": "snapshots/semantic-source-review-2026-11-28.md",
+      "resolved": [
+        {
+          "pageId": 5746,
+          "field": "publisher",
+          "actual": "Juventud"
+        },
+        {
+          "pageId": 5746,
+          "field": "translator",
+          "actual": "Alfredo Cahn"
+        },
+        {
+          "pageId": 2866,
+          "field": "location",
+          "actual": null
+        },
+        {
+          "pageId": 1891,
+          "field": "translator",
+          "actual": "R. Gal’perina"
+        },
+        {
+          "pageId": 4445,
+          "field": "location",
+          "actual": "Freiburg"
+        },
+        {
+          "pageId": 1999,
+          "field": "publisher",
+          "actual": "Peter Lang Verlag"
+        },
+        {
+          "pageId": 4209,
+          "field": "translator",
+          "actual": null
+        }
+      ]
     }
   ]
 }

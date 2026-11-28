@@ -255,10 +255,6 @@ def _flat_values(text):
         (1666, "location", "Berlin"),
         # "Wien/Leipzig/Zürich" of a reprint below the 1934 header.
         (53, "location", "Zürich"),
-        # A translation credit ("Translated by the Editorial Juventud") is no
-        # imprint, and Alfredo Cahn translated the second printing only.
-        (5747, "publisher", "Juventud"),
-        (5747, "translator", "Alfredo Cahn"),
     ],
 )
 def test_an_unbound_headerless_value_is_a_gap(record_sources, page_id, field, value):
@@ -266,6 +262,16 @@ def test_an_unbound_headerless_value_is_a_gap(record_sources, page_id, field, va
     values = _flat_values(text)
     assert values[field] == value
     assert field in unbound_flat_fields(text, values)
+
+
+def test_the_first_spanish_statement_binds_its_credit_but_no_publisher(record_sources):
+    text = record_sources[5747]["text"]
+    values = _flat_values(text)
+    assert values["publisher"] is None
+    assert values["translator"] == "the Editorial Juventud"
+    assert "translator" not in unbound_flat_fields(text, values)
+    wrong = {"publisher": "Juventud", "translator": "Alfredo Cahn"}
+    assert set(unbound_flat_fields(text, wrong)) == set(wrong)
 
 
 @pytest.mark.parametrize(

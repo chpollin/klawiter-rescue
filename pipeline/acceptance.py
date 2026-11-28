@@ -366,11 +366,13 @@ def _expected_structs(rec: dict) -> list[dict]:
 
         vals = [flat("title", "title", str(rec.get("title", "")), level="m")]
         if rec.get("translator"):
+            name = str(rec["translator"])
+            tag = "orgName" if name.startswith("the Editorial ") else "persName"
             vals.append(
                 flat(
-                    "persName",
+                    tag,
                     "translator",
-                    str(rec["translator"]),
+                    name,
                     role="translator",
                     label="Translated by",
                 )
@@ -1383,6 +1385,7 @@ def _sample(doc, rec: dict, why: str, seg_pos: dict) -> dict:
     field_of = {
         "title": "title",
         "persName": "person",
+        "orgName": "organization",
         "pubPlace": "place",
         "publisher": "publisher",
         "date": "date",

@@ -349,10 +349,10 @@ class TestExtractTranslator:
         assert extract_translator(text) == "R. Gal’perina"
         assert extract_translator("Verses translated by V. Levik") == "V. Levik"
 
-    def test_skipped_non_name_credit_does_not_hide_later_credit(self):
+    def test_an_explicit_organization_credit_precedes_a_later_person_credit(self):
         text = "[Translated by the Editorial Juventud]\n[Translated by Alfredo Cahn]"
-        # Retain the existing scalar behavior; organizational scope is unresolved.
-        assert extract_translator(text) == "Alfredo Cahn"
+        # The source names the organization as the translator of the first item.
+        assert extract_translator(text) == "the Editorial Juventud"
 
     def test_latin_extended_name_is_the_first_credit(self):
         text = "Translated by Kaćuša Maletin.\nTranslated by Vladislav Šarić."

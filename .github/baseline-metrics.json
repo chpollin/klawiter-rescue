@@ -30,20 +30,20 @@
       "percentage": 78.8
     },
     "inLanguage": {
-      "count": 4477,
-      "percentage": 94.1
+      "count": 4521,
+      "percentage": 95.0
     },
     "languageCode": {
       "count": 0,
       "percentage": 0.0
     },
     "numberOfPages": {
-      "count": 2335,
-      "percentage": 49.1
+      "count": 2201,
+      "percentage": 46.3
     },
     "translator": {
-      "count": 1743,
-      "percentage": 36.6
+      "count": 1694,
+      "percentage": 35.6
     },
     "categories": {
       "count": 4747,
@@ -122,7 +122,7 @@
     "publisher_wiki_markup": 0,
     "publisher_metadata": 0,
     "publisher_mojibake": 0,
-    "semantic_field_mismatches": 11
+    "semantic_field_mismatches": 2
   },
   "reviewedUpdates": [
     {
@@ -182,6 +182,45 @@
       "reason": "References and redirects resolve in the main namespace only. The ten redirect-map keys that pointed to category or MediaWiki pages (Main, Sidebar, Mainpage, Aboutpage, Common.css and five category titles) left the map; three main-namespace redirects that a category page of the same title had blocked joined it (2432, 4997, 7476), and the page title of page 2364, whose display title is now a damaged-letter gap, joined it as an alias. Redirects that resolve nowhere are listed in data/output/unresolved-redirects.json.",
       "knownIssues": {
         "redirect_map_size": "1523 -> 1517: ten keys into non-main pages removed, three blocked redirects and one alias added"
+      }
+    },
+    {
+      "date": "2026-11-28",
+      "evidence": "snapshots/semantic-source-review-2026-11-28.md",
+      "fieldCoverage": {
+        "inLanguage": {
+          "before": {
+            "count": 4477,
+            "percentage": 94.1
+          },
+          "after": {
+            "count": 4521,
+            "percentage": 95.0
+          },
+          "reason": "Standalone source language statements in film records fill category gaps."
+        },
+        "numberOfPages": {
+          "before": {
+            "count": 2335,
+            "percentage": 49.1
+          },
+          "after": {
+            "count": 2201,
+            "percentage": 46.3
+          },
+          "reason": "All removed extents have issue or catalogue locators at their old source spans."
+        },
+        "translator": {
+          "before": {
+            "count": 1743,
+            "percentage": 36.6
+          },
+          "after": {
+            "count": 1694,
+            "percentage": 35.6
+          },
+          "reason": "Explicit organization and compound credits are read, while contents and later items no longer supply volume credits."
+        }
       }
     }
   ]

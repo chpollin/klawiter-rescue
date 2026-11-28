@@ -204,3 +204,14 @@ def test_local_print_source_is_shared_by_distinct_proposals(monkeypatch) -> None
     claims[54] = [claim("claim:two", record | {"sha256": "b" * 64})]
     with pytest.raises(ValueError, match="conflicting print source"):
         export_tei.build([212, 54], with_print=True)
+
+
+def test_the_first_spanish_translation_credits_an_organization() -> None:
+    case = lxml_etree.fromstring(export_tei.serialize(export_tei.build([5746])))
+    organization = case.find(f".//{TEI}orgName[@role='translator']")
+    assert organization is not None
+    assert organization.text == _passage(case, organization) == "the Editorial Juventud"
+    assert case.find(f".//{TEI}persName[@role='translator']") is None
+    assert case.find(f".//{TEI}imprint/{TEI}publisher") is None
+    profile = lxml_etree.RelaxNG(lxml_etree.parse(str(SCHEMA)))
+    assert profile.validate(case), profile.error_log

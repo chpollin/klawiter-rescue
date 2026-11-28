@@ -1,10 +1,10 @@
 {
   "algorithmVersion": "1.5",
   "artifacts": {
-    "earl.jsonld": "6e2f4f2d8667acbee92bf59cc282f584ba6ec1db541d408a75fc5d162fbb26a2",
-    "provenance.jsonld": "42d6381a61a8c92d42f214cafcc0af420bafb0f08f5963aec876e8854542801b",
+    "earl.jsonld": "f5fccd0772fabc9ae5be6d694bee5ad888a69257f972909927f9c47d35a64ddd",
+    "provenance.jsonld": "910eb2e96ed0658048862a09beb534cccdc667532b2567755286a8aef9c8fca8",
     "review-queue.json": "f79da89591755de1222979f2be4e3606e5f477018f5bf55505ac6f023c41c51e",
-    "validation-report.json": "209ac43bf6a442086819e15c7f9e98114308747acf62a265aa7125dc3b24307f",
+    "validation-report.json": "612853b83f6653f8dd8addea5c508bdbd8b718e312057d7a16e12b3fc912cffa",
     "work-editions.jsonld": "6a8db4c37c525ab0db54f9bd84a4352d309b9d12a765dd634a4d7a5972ec89f9"
   },
   "authorityEvidence": {
@@ -17,7 +17,7 @@
       "sha256": "b8a306eadd08bf35b0d2c7751296f9cd0a52b4c244b5c3c0c0f95f00aa9032bc"
     }
   },
-  "codeSha256": "a4b1e28d0494f024f8e7391b0fb14606c71462686eb5338dc3da2fa349e2c19a",
+  "codeSha256": "a0204e765f8ac38297127a3b540e131981e29bd38dee41d7ad7475cf076689ad",
   "counts": {
     "annotations": 2054,
     "candidateWorks": 1,
@@ -30,7 +30,7 @@
     "reviewCases": 332,
     "works": 446
   },
-  "generatedAt": "2026-10-24T20:25:57.208857+00:00",
+  "generatedAt": "2026-11-28T19:42:48.461713+00:00",
   "placeEvidence": {
     "attestedPlaces": {
       "path": "docs/data/locations.json",

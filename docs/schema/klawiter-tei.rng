@@ -367,18 +367,24 @@
     <zeroOrMore>
       <element name="respStmt">
         <element name="resp"><ref name="nonEmpty"/></element>
-        <element name="persName">
-          <attribute name="role">
-            <choice>
-              <value>translator</value>
-              <value>editor</value>
-              <value>contributor</value>
-              <value>illustrator</value>
-              <value>author</value>
-            </choice>
-          </attribute>
-          <ref name="value"/>
-        </element>
+        <choice>
+          <element name="persName">
+            <attribute name="role">
+              <choice>
+                <value>translator</value>
+                <value>editor</value>
+                <value>contributor</value>
+                <value>illustrator</value>
+                <value>author</value>
+              </choice>
+            </attribute>
+            <ref name="value"/>
+          </element>
+          <element name="orgName">
+            <attribute name="role"><value>translator</value></attribute>
+            <ref name="value"/>
+          </element>
+        </choice>
       </element>
     </zeroOrMore>
     <optional>

@@ -25,32 +25,32 @@
       "percentage": 100.0
     },
     "datePublished": {
-      "count": 4425,
+      "count": 4424,
       "percentage": 93.0
     },
     "publisher": {
-      "count": 2066,
+      "count": 2067,
       "percentage": 43.4
     },
     "locationCreated": {
-      "count": 3749,
+      "count": 3750,
       "percentage": 78.8
     },
     "inLanguage": {
-      "count": 4477,
-      "percentage": 94.1
+      "count": 4521,
+      "percentage": 95.0
     },
     "languageCode": {
       "count": 0,
       "percentage": 0.0
     },
     "numberOfPages": {
-      "count": 2335,
-      "percentage": 49.1
+      "count": 2201,
+      "percentage": 46.3
     },
     "translator": {
-      "count": 1743,
-      "percentage": 36.6
+      "count": 1694,
+      "percentage": 35.6
     },
     "categories": {
       "count": 4747,
@@ -105,23 +105,23 @@
     "file": 1
   },
   "language_distribution": {
-    "de": 1341,
+    "de": 1354,
     "zh": 543,
-    "fr": 394,
-    "en": 316,
-    "es": 282,
-    "ar": 236,
+    "fr": 404,
+    "en": 325,
+    "es": 284,
+    "ar": 237,
     "bg": 105,
     "sq": 104,
-    "ru": 98,
+    "ru": 99,
     "hr": 75,
-    "el": 70,
-    "pt": 58,
-    "nl": 53,
+    "el": 71,
+    "pt": 61,
+    "nl": 54,
     "sl": 50,
     "it": 49,
+    "tr": 42,
     "cs": 41,
-    "tr": 41,
     "da": 37,
     "ca": 37,
     "no": 34,
@@ -139,14 +139,14 @@
   "time_period_distribution": {
     "contemporary": 1416,
     "late-20c": 1116,
-    "lifetime": 966,
+    "lifetime": 965,
     "post-wwii": 937,
     "pre-zweig": 1
   },
   "year_range": {
     "min": 1857,
     "max": 2020,
-    "count": 4436
+    "count": 4435
   },
   "sample_issues": [
     {

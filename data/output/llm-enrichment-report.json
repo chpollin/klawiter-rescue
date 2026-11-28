@@ -14,7 +14,7 @@
   },
   "frozenResultCount": 3905,
   "workingResultCount": 0,
-  "cacheMissCount": 321,
+  "cacheMissCount": 343,
   "networkCallsAllowed": false,
   "networkCallsMade": false,
   "rejectedCachedValues": 1003,
@@ -1032,7 +1032,7 @@
   "fieldsFilled": {
     "publisher": 259,
     "location": 240,
-    "translator": 240,
+    "translator": 236,
     "page_count": 1
   }
 }

@@ -59,6 +59,7 @@ from lib.patterns import (
     clean_location,
     credited_name,
     extract_translator,
+    find_explicit_language,
     location_from_header,
 )
 from lib.value_spans import (
@@ -1677,6 +1678,13 @@ def build_page_publications(
                 if (found := CATEGORY_LANGUAGE_RE.search(name))
                 and found.group(1) == language
             ]
+        if language is None and any(
+            category.startswith("Films /") for category in categories
+        ):
+            explicit = find_explicit_language(text[start:end])
+            if explicit:
+                language, span = explicit
+                language_region = (start + span[0], start + span[1])
         built.append(
             (
                 start,

@@ -3,8 +3,8 @@
     "title": {
       "total_entries": 4758,
       "extracted": 4756,
-      "correct": 2523,
-      "correct_fallback": 2233,
+      "correct": 2548,
+      "correct_fallback": 2208,
       "false_positive": 0,
       "false_negative": 0,
       "rule_gap": 0,
@@ -13,8 +13,8 @@
     },
     "year": {
       "total_entries": 4758,
-      "extracted": 4425,
-      "correct": 4425,
+      "extracted": 4424,
+      "correct": 4424,
       "correct_fallback": 0,
       "false_positive": 0,
       "false_negative": 0,
@@ -24,19 +24,19 @@
     },
     "publisher": {
       "total_entries": 4758,
-      "extracted": 2066,
-      "correct": 2061,
+      "extracted": 2067,
+      "correct": 2062,
       "correct_fallback": 0,
       "false_positive": 5,
-      "false_negative": 74,
-      "rule_gap": 383,
+      "false_negative": 75,
+      "rule_gap": 319,
       "coverage": 43.4,
       "precision": 99.8
     },
     "location": {
       "total_entries": 4758,
-      "extracted": 3749,
-      "correct": 3733,
+      "extracted": 3750,
+      "correct": 3734,
       "correct_fallback": 0,
       "false_positive": 16,
       "false_negative": 0,
@@ -46,24 +46,24 @@
     },
     "translator": {
       "total_entries": 4758,
-      "extracted": 1743,
-      "correct": 1740,
+      "extracted": 1694,
+      "correct": 1691,
       "correct_fallback": 0,
       "false_positive": 3,
-      "false_negative": 53,
-      "rule_gap": 205,
-      "coverage": 36.6,
+      "false_negative": 47,
+      "rule_gap": 154,
+      "coverage": 35.6,
       "precision": 99.8
     },
     "page_count": {
       "total_entries": 4758,
-      "extracted": 2335,
-      "correct": 2335,
+      "extracted": 2201,
+      "correct": 2201,
       "correct_fallback": 0,
       "false_positive": 0,
       "false_negative": 0,
       "rule_gap": 0,
-      "coverage": 49.1,
+      "coverage": 46.3,
       "precision": 100.0
     }
   },
@@ -220,11 +220,6 @@
     ],
     "translator": [
       {
-        "page_id": 40,
-        "title": "Clarissa. Ein Romanentwurf (VIST)",
-        "detected_in_raw": "Donika Omari"
-      },
-      {
         "page_id": 54,
         "title": "Ungeduld des Herzens (VIST)",
         "detected_in_raw": "Jorgi Doksani"
@@ -238,16 +233,6 @@
         "page_id": 172,
         "title": "Der Turm zu Babel",
         "detected_in_raw": "Harry Zohn"
-      },
-      {
-        "page_id": 249,
-        "title": "Brennendes Geheimnis. Erzählung (VIST)",
-        "detected_in_raw": "Mahmud Bobrati"
-      },
-      {
-        "page_id": 259,
-        "title": "Geschichte eines Unterganges (VIST)",
-        "detected_in_raw": "Stefan Peĭkov"
       },
       {
         "page_id": 261,
@@ -265,9 +250,24 @@
         "detected_in_raw": "Oswald Burkard"
       },
       {
+        "page_id": 279,
+        "title": "Schachnovelle",
+        "detected_in_raw": "Hani"
+      },
+      {
         "page_id": 285,
         "title": "Verwirrung der Gefühle (VIST)",
         "detected_in_raw": "Alzir Hella and Olivier Bournac"
+      },
+      {
+        "page_id": 289,
+        "title": "Vierundzwanzig Stunden aus dem Leben einer Frau (VIST)",
+        "detected_in_raw": "Enver Fico"
+      },
+      {
+        "page_id": 297,
+        "title": "Die Augen des ewigen Bruders. Eine Legende (VIST)",
+        "detected_in_raw": "Afrim Koçi"
       }
     ]
   },
@@ -478,11 +478,6 @@
         },
         "location": {
           "extracted": "Frankfurt am Main",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "Stefan Zweig",
           "in_raw": true,
           "status": "correct"
         },
@@ -830,11 +825,6 @@
         },
         "location": {
           "extracted": "Frankfurt am Main",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "Stefan Zweig",
           "in_raw": true,
           "status": "correct"
         },
@@ -1311,10 +1301,6 @@
           "extracted": "Frankfurt am Main",
           "in_raw": true,
           "status": "correct"
-        },
-        "translator_false_negative": {
-          "detected_in_raw": "Donika Omari",
-          "note": "translator found in raw but not in output"
         }
       }
     },
@@ -1364,11 +1350,6 @@
         },
         "location": {
           "extracted": "Frankfurt am Main",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "Odette Richez",
           "in_raw": true,
           "status": "correct"
         },
@@ -1657,11 +1638,6 @@
         },
         "location": {
           "extracted": "Stockholm",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "Christobel Fowler",
           "in_raw": true,
           "status": "correct"
         },
@@ -2478,11 +2454,6 @@
           "extracted": "Taiyuan/Xi'an",
           "in_raw": true,
           "status": "correct"
-        },
-        "translator": {
-          "extracted": "Wei Xie",
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -2670,11 +2641,6 @@
           "extracted": "Milano",
           "in_raw": true,
           "status": "correct"
-        },
-        "translator": {
-          "extracted": "Berta Burgio Ahrens",
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -2723,7 +2689,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings",
         "page_count": {
           "extracted": 201,
           "in_raw": true,
@@ -2928,7 +2893,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings",
         "page_count": {
           "extracted": 1396,
           "in_raw": true,
@@ -2958,11 +2922,6 @@
         },
         "location": {
           "extracted": "Santiago",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "José Fernández",
           "in_raw": true,
           "status": "correct"
         },
@@ -4204,11 +4163,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "Károly Mészáros",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 283,
           "in_raw": true,
@@ -4785,11 +4739,6 @@
           "extracted": "Moskva",
           "in_raw": true,
           "status": "correct"
-        },
-        "translator": {
-          "extracted": "G. Eremenko",
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -4929,11 +4878,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "M. Kharitonov",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 445,
           "in_raw": true,
@@ -4966,11 +4910,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "P. S. Bernshtein",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 494,
           "in_raw": true,
@@ -5000,11 +4939,6 @@
         },
         "location": {
           "extracted": "Moskva",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "S. Fridliand",
           "in_raw": true,
           "status": "correct"
         },
@@ -5071,10 +5005,6 @@
           "extracted": "Leipzig",
           "in_raw": true,
           "status": "correct"
-        },
-        "translator_false_negative": {
-          "detected_in_raw": "Mahmud Bobrati",
-          "note": "translator found in raw but not in output"
         },
         "page_count": {
           "extracted": 78,
@@ -5299,10 +5229,6 @@
           "extracted": "Frankfurt am Main",
           "in_raw": true,
           "status": "correct"
-        },
-        "translator_false_negative": {
-          "detected_in_raw": "Stefan Peĭkov",
-          "note": "translator found in raw but not in output"
         },
         "page_count": {
           "extracted": 72,
@@ -5844,10 +5770,9 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "Harald Engberg",
-          "in_raw": true,
-          "status": "correct"
+        "translator_false_negative": {
+          "detected_in_raw": "Hani",
+          "note": "translator found in raw but not in output"
         },
         "page_count": {
           "extracted": 97,
@@ -5973,7 +5898,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Freiburg",
+          "extracted": "Freiburg im Breisgau",
           "in_raw": true,
           "status": "correct"
         },
@@ -6004,15 +5929,14 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Leipzig",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator_false_negative": {
           "detected_in_raw": "Alzir Hella and Olivier Bournac",
           "note": "translator found in raw but not in output"
-        },
-        "page_count": {
-          "extracted": 100,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -7042,12 +6966,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
-        "page_count": {
-          "extracted": 519,
-          "in_raw": true,
-          "status": "correct"
-        }
+        "location_rule_gap": "statement-bindings"
       }
     },
     {
@@ -7146,11 +7065,6 @@
         },
         "location": {
           "extracted": "Yerevan",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "E. Ter-Minasian",
           "in_raw": true,
           "status": "correct"
         },
@@ -8667,11 +8581,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "Ying Chen",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 202,
           "in_raw": true,
@@ -9000,11 +8909,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "Shouren Wang and Kun Ji",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 196,
           "in_raw": true,
@@ -9034,11 +8938,6 @@
         },
         "location": {
           "extracted": "Guilin",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "Yaocheng Han",
           "in_raw": true,
           "status": "correct"
         },
@@ -9300,11 +9199,6 @@
           "extracted": "Katja Špurova",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 7,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -9508,11 +9402,6 @@
         },
         "location": {
           "extracted": "Sarajevo",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "Vlatko",
           "in_raw": true,
           "status": "correct"
         },
@@ -11962,11 +11851,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "Erzsébet Gergely",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 295,
           "in_raw": true,
@@ -12087,13 +11971,13 @@
     },
     {
       "page_id": 548,
-      "title": "Ámok / Hungarian",
+      "title": "Ámok",
       "fields": {
         "title": {
-          "extracted": "Ámok / Hungarian",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Ámok",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1977,
@@ -14650,11 +14534,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "Alzir Hella and Olivier Bournac",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 175,
           "in_raw": true,
@@ -16718,11 +16597,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "Botir Raxmanov",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 105,
           "in_raw": true,
@@ -16815,11 +16689,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "D. M. Gorfinkel'",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 510,
           "in_raw": true,
@@ -16849,11 +16718,6 @@
         },
         "location": {
           "extracted": "Moskva",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "N. Bunin",
           "in_raw": true,
           "status": "correct"
         },
@@ -17021,11 +16885,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "N. Bunin",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 398,
           "in_raw": true,
@@ -17055,11 +16914,6 @@
         },
         "location": {
           "extracted": "Moskva",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "S. Fridliand",
           "in_raw": true,
           "status": "correct"
         },
@@ -17242,11 +17096,6 @@
         },
         "location": {
           "extracted": "Berlin",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "Stefan Zweig",
           "in_raw": true,
           "status": "correct"
         },
@@ -17782,7 +17631,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings",
         "page_count": {
           "extracted": 262,
           "in_raw": true,
@@ -17849,11 +17697,6 @@
         },
         "location": {
           "extracted": "Shanghai",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "Yukang Wu",
           "in_raw": true,
           "status": "correct"
         },
@@ -17938,11 +17781,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "Beibei Wang",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 462,
           "in_raw": true,
@@ -17972,11 +17810,6 @@
         },
         "location": {
           "extracted": "Beijing",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "Zhongpu Shu",
           "in_raw": true,
           "status": "correct"
         },
@@ -18377,7 +18210,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings",
         "page_count": {
           "extracted": 393,
           "in_raw": true,
@@ -18439,11 +18271,6 @@
         },
         "location": {
           "extracted": "Beijing",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "Youjing Xu",
           "in_raw": true,
           "status": "correct"
         }
@@ -18508,11 +18335,6 @@
         },
         "location": {
           "extracted": "Madrid",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "Alfredo Cahn",
           "in_raw": true,
           "status": "correct"
         }
@@ -18831,11 +18653,6 @@
         },
         "location": {
           "extracted": "Taiyuan/Xi'an",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "Wei Xie",
           "in_raw": true,
           "status": "correct"
         }
@@ -21831,11 +21648,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "D. M. Gorfinkel’",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 380,
           "in_raw": true,
@@ -21976,11 +21788,6 @@
         },
         "location": {
           "extracted": "Moskva",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "D. Gorfinkel’",
           "in_raw": true,
           "status": "correct"
         },
@@ -23656,8 +23463,7 @@
           "extracted": 1998,
           "in_raw": true,
           "status": "correct"
-        },
-        "translator_rule_gap": "statement-bindings"
+        }
       }
     },
     {
@@ -24500,12 +24306,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
-        "page_count": {
-          "extracted": 433,
-          "in_raw": true,
-          "status": "correct"
-        }
+        "location_rule_gap": "statement-bindings"
       }
     },
     {
@@ -24526,11 +24327,6 @@
         "location_rule_gap": "statement-bindings",
         "translator": {
           "extracted": "Zhongfu Gao",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 433,
           "in_raw": true,
           "status": "correct"
         }
@@ -25111,11 +24907,6 @@
           "extracted": "Taiyuan/Xi'an",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 439,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -25134,12 +24925,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
-        "page_count": {
-          "extracted": 261,
-          "in_raw": true,
-          "status": "correct"
-        }
+        "location_rule_gap": "statement-bindings"
       }
     },
     {
@@ -25164,11 +24950,6 @@
         },
         "location": {
           "extracted": "Shanghai",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "Shimei Liang",
           "in_raw": true,
           "status": "correct"
         },
@@ -25442,11 +25223,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 39,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -25472,11 +25248,6 @@
         },
         "translator": {
           "extracted": "Yan Zhu",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 51,
           "in_raw": true,
           "status": "correct"
         }
@@ -25531,11 +25302,6 @@
         },
         "translator": {
           "extracted": "Yan Zhu",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 58,
           "in_raw": true,
           "status": "correct"
         }
@@ -25705,11 +25471,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 31,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -25735,11 +25496,6 @@
         },
         "translator": {
           "extracted": "Yan Zhu",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 153,
           "in_raw": true,
           "status": "correct"
         }
@@ -25769,11 +25525,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 119,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -25799,11 +25550,6 @@
         },
         "translator": {
           "extracted": "Yan Zhu",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 50,
           "in_raw": true,
           "status": "correct"
         }
@@ -25833,11 +25579,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 192,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -25865,11 +25606,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 64,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -25895,11 +25631,6 @@
         },
         "translator": {
           "extracted": "Yan Zhu",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 45,
           "in_raw": true,
           "status": "correct"
         }
@@ -25983,11 +25714,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 16,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -26015,11 +25741,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 131,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -26045,11 +25766,6 @@
         },
         "translator": {
           "extracted": "Yan Zhu",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 9,
           "in_raw": true,
           "status": "correct"
         }
@@ -26106,11 +25822,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 130,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -26165,11 +25876,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 15,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -26197,11 +25903,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 63,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -26227,11 +25928,6 @@
         },
         "translator": {
           "extracted": "Yan Zhu",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 34,
           "in_raw": true,
           "status": "correct"
         }
@@ -26288,11 +25984,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 111,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -26345,11 +26036,6 @@
         },
         "translator": {
           "extracted": "Yan Zhhu",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 80,
           "in_raw": true,
           "status": "correct"
         }
@@ -26433,11 +26119,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 96,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -26492,11 +26173,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 156,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -26522,11 +26198,6 @@
         },
         "translator": {
           "extracted": "Yan Zhu",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 191,
           "in_raw": true,
           "status": "correct"
         }
@@ -26691,11 +26362,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 25,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -26750,11 +26416,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 109,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -26807,11 +26468,6 @@
         },
         "translator": {
           "extracted": "Yan Zhu",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 24,
           "in_raw": true,
           "status": "correct"
         }
@@ -26895,11 +26551,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 88,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -26952,11 +26603,6 @@
         },
         "translator": {
           "extracted": "Yan Zhu",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 18,
           "in_raw": true,
           "status": "correct"
         }
@@ -27040,11 +26686,6 @@
           "extracted": "Yan zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 41,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -27097,11 +26738,6 @@
         },
         "translator": {
           "extracted": "Yan Zhu",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 23,
           "in_raw": true,
           "status": "correct"
         }
@@ -27212,11 +26848,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 57,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -27325,11 +26956,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 61,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -27421,11 +27047,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 112,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -27451,11 +27072,6 @@
         },
         "translator": {
           "extracted": "Yan Zhu",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 8,
           "in_raw": true,
           "status": "correct"
         }
@@ -27539,11 +27155,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 35,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -27569,11 +27180,6 @@
         },
         "translator": {
           "extracted": "Yan Zhu",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 13,
           "in_raw": true,
           "status": "correct"
         }
@@ -27603,11 +27209,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 36,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -27633,11 +27234,6 @@
         },
         "translator": {
           "extracted": "Yan Zhu",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 48,
           "in_raw": true,
           "status": "correct"
         }
@@ -27748,11 +27344,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 59,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -27834,11 +27425,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 49,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -27891,11 +27477,6 @@
         },
         "translator": {
           "extracted": "Yan Zhu",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 178,
           "in_raw": true,
           "status": "correct"
         }
@@ -27952,11 +27533,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 20,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -27982,11 +27558,6 @@
         },
         "translator": {
           "extracted": "Yan Zhu",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 37,
           "in_raw": true,
           "status": "correct"
         }
@@ -28043,11 +27614,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 157,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -28100,11 +27666,6 @@
         },
         "translator": {
           "extracted": "Yan Zhu",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 38,
           "in_raw": true,
           "status": "correct"
         }
@@ -28161,11 +27722,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 14,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -28193,11 +27749,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 62,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -28223,11 +27774,6 @@
         },
         "translator": {
           "extracted": "Yan Zhu",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 95,
           "in_raw": true,
           "status": "correct"
         }
@@ -28284,11 +27830,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 12,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -28343,11 +27884,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 68,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -28373,11 +27909,6 @@
         },
         "translator": {
           "extracted": "Yan Zhu",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 65,
           "in_raw": true,
           "status": "correct"
         }
@@ -28407,11 +27938,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 30,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -28437,11 +27963,6 @@
         },
         "translator": {
           "extracted": "Yan Zhu",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 21,
           "in_raw": true,
           "status": "correct"
         }
@@ -28471,11 +27992,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 91,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -28503,11 +28019,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 3,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -28533,11 +28044,6 @@
         },
         "translator": {
           "extracted": "Yan Zhu",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 60,
           "in_raw": true,
           "status": "correct"
         }
@@ -28648,11 +28154,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 56,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -28680,11 +28181,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 94,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -28710,11 +28206,6 @@
         },
         "translator": {
           "extracted": "Yan Zhu",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 19,
           "in_raw": true,
           "status": "correct"
         }
@@ -28798,11 +28289,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 40,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -28828,11 +28314,6 @@
         },
         "translator": {
           "extracted": "Yan Zhu",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 201,
           "in_raw": true,
           "status": "correct"
         }
@@ -28938,11 +28419,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 189,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -29024,11 +28500,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 71,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -29081,11 +28552,6 @@
         },
         "translator": {
           "extracted": "Yan Zhu",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 42,
           "in_raw": true,
           "status": "correct"
         }
@@ -29142,11 +28608,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 106,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -29172,11 +28633,6 @@
         },
         "translator": {
           "extracted": "Yan Zhu",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 105,
           "in_raw": true,
           "status": "correct"
         }
@@ -29287,11 +28743,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 22,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -29319,11 +28770,6 @@
           "extracted": "Yan Zhu",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 74,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -29349,11 +28795,6 @@
         },
         "translator": {
           "extracted": "Yan Zhu",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 282,
           "in_raw": true,
           "status": "correct"
         }
@@ -29637,11 +29078,6 @@
         },
         "location": {
           "extracted": "Šibenik",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "Marijana Cvitanović",
           "in_raw": true,
           "status": "correct"
         },
@@ -31407,7 +30843,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location_rule_gap": "statement-bindings",
         "translator_rule_gap": "statement-bindings"
       }
@@ -31433,7 +30868,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings",
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 188,
           "in_raw": true,
@@ -31458,7 +30897,6 @@
         },
         "publisher_rule_gap": "statement-bindings",
         "location_rule_gap": "statement-bindings",
-        "translator_rule_gap": "statement-bindings",
         "page_count": {
           "extracted": 279,
           "in_raw": true,
@@ -31682,11 +31120,6 @@
           "extracted": "Changsha",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 263,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -31889,11 +31322,6 @@
         },
         "translator": {
           "extracted": "Quinsun Jing, Xinlong Fan, and Le'an Zang",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 263,
           "in_raw": true,
           "status": "correct"
         }
@@ -32138,11 +31566,6 @@
           "extracted": "Changsha",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 263,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -32256,11 +31679,6 @@
         },
         "location": {
           "extracted": "T'aipei",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 21,
           "in_raw": true,
           "status": "correct"
         }
@@ -32432,11 +31850,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "André Naffis-Sahely",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 187,
           "in_raw": true,
@@ -32515,7 +31928,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings",
         "page_count": {
           "extracted": 390,
           "in_raw": true,
@@ -32540,11 +31952,6 @@
         },
         "location": {
           "extracted": "Wien",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "Renpian Yang",
           "in_raw": true,
           "status": "correct"
         },
@@ -33029,22 +32436,8 @@
           "status": "correct_fallback",
           "title_source": "page_title_fallback"
         },
-        "year": {
-          "extracted": 1919,
-          "in_raw": true,
-          "status": "correct"
-        },
         "publisher_rule_gap": "statement-bindings",
-        "location": {
-          "extracted": "Wien",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 54,
-          "in_raw": true,
-          "status": "correct"
-        }
+        "location_rule_gap": "statement-bindings"
       }
     },
     {
@@ -35995,11 +35388,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "Strashimir Dzhamdzhiev",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 684,
           "in_raw": true,
@@ -37234,8 +36622,7 @@
           "extracted": "Beograd",
           "in_raw": true,
           "status": "correct"
-        },
-        "translator_rule_gap": "statement-bindings"
+        }
       }
     },
     {
@@ -37260,11 +36647,6 @@
         },
         "location": {
           "extracted": "Bratislava",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "Ol'ga Gajdošová-Toscanová",
           "in_raw": true,
           "status": "correct"
         },
@@ -37334,11 +36716,6 @@
         },
         "location": {
           "extracted": "Moskva",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "N. Bunin",
           "in_raw": true,
           "status": "correct"
         },
@@ -37540,11 +36917,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "S. Fridliand",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 509,
           "in_raw": true,
@@ -37647,11 +37019,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "A. Golemba",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 477,
           "in_raw": true,
@@ -37681,11 +37048,6 @@
         },
         "location": {
           "extracted": "Moskva",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "N. Bunin",
           "in_raw": true,
           "status": "correct"
         },
@@ -37758,11 +37120,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "R. M. Gal’perina",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 317,
           "in_raw": true,
@@ -37795,7 +37152,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings",
         "page_count": {
           "extracted": 445,
           "in_raw": true,
@@ -37825,11 +37181,6 @@
         },
         "location": {
           "extracted": "Moskva",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "A. Kulisher",
           "in_raw": true,
           "status": "correct"
         },
@@ -37865,11 +37216,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "L. M. Mirimov",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 783,
           "in_raw": true,
@@ -37899,11 +37245,6 @@
         },
         "location": {
           "extracted": "Stavropol’",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "R. Gal’perina",
           "in_raw": true,
           "status": "correct"
         },
@@ -37939,11 +37280,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "R. Gal’perina",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 605,
           "in_raw": true,
@@ -37973,11 +37309,6 @@
         },
         "location": {
           "extracted": "Moskva",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "R. Gal’perina",
           "in_raw": true,
           "status": "correct"
         },
@@ -38124,11 +37455,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "R. Gal'perina",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 478,
           "in_raw": true,
@@ -38161,11 +37487,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "R. Gal’perina",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 622,
           "in_raw": true,
@@ -38195,11 +37516,6 @@
         },
         "location": {
           "extracted": "Moskva",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "R. Gal’perina",
           "in_raw": true,
           "status": "correct"
         },
@@ -38267,11 +37583,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "N. Bunin",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 715,
           "in_raw": true,
@@ -38301,11 +37612,6 @@
         },
         "location": {
           "extracted": "Moskva",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "N. Bunin",
           "in_raw": true,
           "status": "correct"
         }
@@ -39157,11 +38463,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "R. Gal'perina",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 699,
           "in_raw": true,
@@ -39185,7 +38486,6 @@
           "status": "correct"
         },
         "location_rule_gap": "statement-bindings",
-        "translator_rule_gap": "statement-bindings",
         "page_count": {
           "extracted": 61,
           "in_raw": true,
@@ -39247,11 +38547,6 @@
         },
         "location": {
           "extracted": "Kiev",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "N. Bunin",
           "in_raw": true,
           "status": "correct"
         }
@@ -39400,11 +38695,6 @@
         },
         "location": {
           "extracted": "Moskva",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "M. N. Tsetlin",
           "in_raw": true,
           "status": "correct"
         },
@@ -39876,7 +39166,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings",
         "page_count": {
           "extracted": 157,
           "in_raw": true,
@@ -40058,11 +39347,6 @@
           "extracted": "Zürich",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 826,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -40126,7 +39410,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher": {
+          "extracted": "Österreichische Verlagsanstalt",
+          "in_raw": true,
+          "status": "correct"
+        },
         "location": {
           "extracted": "Wien",
           "in_raw": true,
@@ -40962,11 +40250,6 @@
           "extracted": "Frankfurt am Main",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 42,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -41210,7 +40493,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Freiburg",
+          "extracted": "Freiburg im Breisgau",
           "in_raw": true,
           "status": "correct"
         },
@@ -42064,11 +41347,6 @@
         },
         "location": {
           "extracted": "Salzburg",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "Hanns Winter",
           "in_raw": true,
           "status": "correct"
         },
@@ -44616,11 +43894,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "Herminia Dauer",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 207,
           "in_raw": true,
@@ -45788,11 +45061,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "Elda Boriçi",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 351,
           "in_raw": true,
@@ -45922,7 +45190,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings",
         "page_count": {
           "extracted": 112,
           "in_raw": true,
@@ -45952,11 +45219,6 @@
         },
         "location": {
           "extracted": "München",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "Erwin Rieger",
           "in_raw": true,
           "status": "correct"
         },
@@ -45991,10 +45253,6 @@
           "extracted": "Leipzig",
           "in_raw": true,
           "status": "correct"
-        },
-        "translator_false_negative": {
-          "detected_in_raw": "Nicolaĭ Donchev",
-          "note": "translator found in raw but not in output"
         },
         "page_count": {
           "extracted": 85,
@@ -46045,12 +45303,7 @@
           "status": "correct"
         },
         "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings",
-        "page_count": {
-          "extracted": 7,
-          "in_raw": true,
-          "status": "correct"
-        }
+        "location_rule_gap": "statement-bindings"
       }
     },
     {
@@ -46381,11 +45634,6 @@
         },
         "location": {
           "extracted": "Rio de Janeiro",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "Marlen Eckl",
           "in_raw": true,
           "status": "correct"
         },
@@ -46739,12 +45987,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
-        "page_count": {
-          "extracted": 236,
-          "in_raw": true,
-          "status": "correct"
-        }
+        "location_rule_gap": "statement-bindings"
       }
     },
     {
@@ -46913,10 +46156,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator_false_negative": {
-          "detected_in_raw": "Jacques Legrand",
-          "note": "translator found in raw but not in output"
-        },
         "page_count": {
           "extracted": 358,
           "in_raw": true,
@@ -47017,10 +46256,6 @@
           "extracted": "Wien",
           "in_raw": true,
           "status": "correct"
-        },
-        "translator_false_negative": {
-          "detected_in_raw": "Mahmud Bobrati",
-          "note": "translator found in raw but not in output"
         },
         "page_count": {
           "extracted": 69,
@@ -47475,11 +46710,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "G. Zukkau",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 1024,
           "in_raw": true,
@@ -47700,7 +46930,6 @@
         },
         "publisher_rule_gap": "statement-bindings",
         "location_rule_gap": "statement-bindings",
-        "translator_rule_gap": "statement-bindings",
         "page_count": {
           "extracted": 104,
           "in_raw": true,
@@ -47788,12 +47017,7 @@
           "status": "correct"
         },
         "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings",
-        "page_count": {
-          "extracted": 885,
-          "in_raw": true,
-          "status": "correct"
-        }
+        "location_rule_gap": "statement-bindings"
       }
     },
     {
@@ -50536,11 +49760,6 @@
           "extracted": 2013,
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 295,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -50683,11 +49902,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "Alzir Hella",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 216,
           "in_raw": true,
@@ -50712,11 +49926,6 @@
         },
         "location": {
           "extracted": "Paris",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 68,
           "in_raw": true,
           "status": "correct"
         }
@@ -53196,11 +52405,6 @@
           "extracted": "Wien",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 476,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -53434,13 +52638,13 @@
     },
     {
       "page_id": 2692,
-      "title": "Angst / Danish",
+      "title": "Angst",
       "fields": {
         "title": {
-          "extracted": "Angst / Danish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Angst",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1953,
@@ -54271,11 +53475,6 @@
         },
         "location": {
           "extracted": "Rio de Janeiro",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "Marlen Eckl",
           "in_raw": true,
           "status": "correct"
         },
@@ -55300,11 +54499,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "Károly Mészáros",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 347,
           "in_raw": true,
@@ -55948,6 +55142,11 @@
           "extracted": 1976,
           "in_raw": true,
           "status": "correct"
+        },
+        "location": {
+          "extracted": "Chalfont St Giles",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -55973,11 +55172,6 @@
         },
         "location": {
           "extracted": "Göttingen",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "Ahmet Arpad",
           "in_raw": true,
           "status": "correct"
         },
@@ -56980,7 +56174,6 @@
         },
         "publisher_rule_gap": "statement-bindings",
         "location_rule_gap": "statement-bindings",
-        "translator_rule_gap": "statement-bindings",
         "page_count": {
           "extracted": 250,
           "in_raw": true,
@@ -57343,11 +56536,6 @@
         },
         "location": {
           "extracted": "Paris",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "Dominique Laure Miermont",
           "in_raw": true,
           "status": "correct"
         },
@@ -57755,7 +56943,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
@@ -58176,11 +57363,6 @@
         },
         "location": {
           "extracted": "Changsha",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "Qixiang Yu and Xing Wang",
           "in_raw": true,
           "status": "correct"
         },
@@ -58973,11 +58155,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "M. Kharitonov",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 634,
           "in_raw": true,
@@ -59007,11 +58184,6 @@
         },
         "location": {
           "extracted": "Moskva",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "A. Kulisher",
           "in_raw": true,
           "status": "correct"
         },
@@ -59229,11 +58401,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "Petro Tarashchuk",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 590,
           "in_raw": true,
@@ -59365,11 +58532,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "E. Lezhneva",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 380,
           "in_raw": true,
@@ -59436,11 +58598,6 @@
         },
         "location": {
           "extracted": "Rio de Janeiro",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "Claudio G. Hasslocher",
           "in_raw": true,
           "status": "correct"
         },
@@ -61338,11 +60495,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "G. Kagan",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 651,
           "in_raw": true,
@@ -61775,12 +60927,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
-        "page_count": {
-          "extracted": 335,
-          "in_raw": true,
-          "status": "correct"
-        }
+        "location_rule_gap": "statement-bindings"
       }
     },
     {
@@ -61946,11 +61093,6 @@
         },
         "location": {
           "extracted": "Krems an der Donau",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 134,
           "in_raw": true,
           "status": "correct"
         }
@@ -63566,11 +62708,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "Otar Xucišvili",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 597,
           "in_raw": true,
@@ -64125,11 +63262,6 @@
         },
         "location": {
           "extracted": "Athēna",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "Maria Angelidou",
           "in_raw": true,
           "status": "correct"
         },
@@ -67262,11 +66394,6 @@
         },
         "location": {
           "extracted": "Tokyo",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "Hikaru Tsuji",
           "in_raw": true,
           "status": "correct"
         },
@@ -72213,11 +71340,6 @@
           "extracted": "Berlin",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 77,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -72509,11 +71631,6 @@
         },
         "location": {
           "extracted": "Berlin",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 117,
           "in_raw": true,
           "status": "correct"
         }
@@ -72816,7 +71933,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Freiburg",
+          "extracted": "Freiburg im Breisgau",
           "in_raw": true,
           "status": "correct"
         },
@@ -73077,12 +72194,7 @@
           "detected_in_raw": "Fredonia\n\nReprinted in",
           "note": "publisher found in raw but not in output"
         },
-        "location_rule_gap": "statement-bindings",
-        "page_count": {
-          "extracted": 113,
-          "in_raw": true,
-          "status": "correct"
-        }
+        "location_rule_gap": "statement-bindings"
       }
     },
     {
@@ -73126,11 +72238,6 @@
           "extracted": "Moskva",
           "in_raw": false,
           "status": "false_positive"
-        },
-        "page_count": {
-          "extracted": 155,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -73528,11 +72635,6 @@
         },
         "location": {
           "extracted": "Paris",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "Alzir Hella",
           "in_raw": true,
           "status": "correct"
         },
@@ -74870,11 +73972,6 @@
         },
         "location": {
           "extracted": "Heronsgate/Rickmansworth",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "Kathe R. Schwerin and Paul E. Schwerin",
           "in_raw": true,
           "status": "correct"
         },
@@ -78585,11 +77682,6 @@
           "extracted": "Wien",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 25,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -78994,7 +78086,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Freiburg",
+          "extracted": "Freiburg im Breisgau",
           "in_raw": true,
           "status": "correct"
         },
@@ -83245,11 +82337,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "Çərkəz Qurbanlı",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 536,
           "in_raw": true,
@@ -83453,6 +82540,7 @@
           "in_raw": true,
           "status": "correct"
         },
+        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "München",
           "in_raw": true,
@@ -85203,12 +84291,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
-        "page_count": {
-          "extracted": 48,
-          "in_raw": true,
-          "status": "correct"
-        }
+        "location_rule_gap": "statement-bindings"
       }
     },
     {
@@ -88309,11 +87392,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "Jörg Stickan and Sacha Zilberfarb",
-          "in_raw": true,
-          "status": "correct"
-        },
         "page_count": {
           "extracted": 1284,
           "in_raw": true,
@@ -90222,7 +89300,6 @@
           "status": "correct"
         },
         "location_rule_gap": "statement-bindings",
-        "translator_rule_gap": "statement-bindings",
         "page_count": {
           "extracted": 157,
           "in_raw": true,
@@ -94846,13 +93923,13 @@
     },
     {
       "page_id": 5314,
-      "title": "Amok / Spanish",
+      "title": "Amok",
       "fields": {
         "title": {
-          "extracted": "Amok / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Amok",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1955,
@@ -94987,13 +94064,13 @@
     },
     {
       "page_id": 5327,
-      "title": "Leporella / Afrikaans",
+      "title": "Leporella",
       "fields": {
         "title": {
-          "extracted": "Leporella / Afrikaans",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Leporella",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1947,
@@ -95742,13 +94819,13 @@
     },
     {
       "page_id": 5369,
-      "title": "Strakh / Belorussian",
+      "title": "Strakh",
       "fields": {
         "title": {
-          "extracted": "Strakh / Belorussian",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Strakh",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1994,
@@ -95808,13 +94885,13 @@
     },
     {
       "page_id": 5374,
-      "title": "Amok / Belorussian",
+      "title": "Amok",
       "fields": {
         "title": {
-          "extracted": "Amok / Belorussian",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Amok",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1994,
@@ -96116,13 +95193,13 @@
     },
     {
       "page_id": 5391,
-      "title": "Buchmendel / Bengali",
+      "title": "Buchmendel",
       "fields": {
         "title": {
-          "extracted": "Buchmendel / Bengali",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Buchmendel",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1960,
@@ -96428,13 +95505,13 @@
     },
     {
       "page_id": 5404,
-      "title": "Leporella / Bengali",
+      "title": "Leporella",
       "fields": {
         "title": {
-          "extracted": "Leporella / Bengali",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Leporella",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1960,
@@ -96472,13 +95549,13 @@
     },
     {
       "page_id": 5407,
-      "title": "Amok / Bosnian",
+      "title": "Amok",
       "fields": {
         "title": {
-          "extracted": "Amok / Bosnian",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Amok",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1990,
@@ -96494,13 +95571,13 @@
     },
     {
       "page_id": 5408,
-      "title": "Amok / Serbian",
+      "title": "Amok",
       "fields": {
         "title": {
-          "extracted": "Amok / Serbian",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Amok",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1962,
@@ -96516,13 +95593,13 @@
     },
     {
       "page_id": 5409,
-      "title": "Amok / Croatian",
+      "title": "Amok",
       "fields": {
         "title": {
-          "extracted": "Amok / Croatian",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Amok",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1965,
@@ -96651,13 +95728,13 @@
     },
     {
       "page_id": 5418,
-      "title": "Leporella / Serbian",
+      "title": "Leporella",
       "fields": {
         "title": {
-          "extracted": "Leporella / Serbian",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Leporella",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "location": {
           "extracted": "Rijeka",
@@ -96690,13 +95767,13 @@
     },
     {
       "page_id": 5423,
-      "title": "Amok / Bulgarian",
+      "title": "Amok",
       "fields": {
         "title": {
-          "extracted": "Amok / Bulgarian",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Amok",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1946,
@@ -97836,13 +96913,13 @@
     },
     {
       "page_id": 5487,
-      "title": "Leporella / Catalan",
+      "title": "Leporella",
       "fields": {
         "title": {
-          "extracted": "Leporella / Catalan",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Leporella",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2015,
@@ -97971,13 +97048,13 @@
     },
     {
       "page_id": 5494,
-      "title": "Amok / Czech",
+      "title": "Amok",
       "fields": {
         "title": {
-          "extracted": "Amok / Czech",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Amok",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1979,
@@ -98253,13 +97330,13 @@
     },
     {
       "page_id": 5517,
-      "title": "Sommernovellette / Danish",
+      "title": "Sommernovellette",
       "fields": {
         "title": {
-          "extracted": "Sommernovellette / Danish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Sommernovellette",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1949,
@@ -98364,7 +97441,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
@@ -98419,7 +97495,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
@@ -98671,13 +97746,13 @@
     },
     {
       "page_id": 5541,
-      "title": "Buchmendel / Spanish",
+      "title": "Buchmendel",
       "fields": {
         "title": {
-          "extracted": "Buchmendel / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Buchmendel",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1952,
@@ -98855,13 +97930,13 @@
     },
     {
       "page_id": 5552,
-      "title": "Jeremias / Spanish",
+      "title": "Jeremias",
       "fields": {
         "title": {
-          "extracted": "Jeremias / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Jeremias",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1955,
@@ -98967,13 +98042,13 @@
     },
     {
       "page_id": 5558,
-      "title": "Tolstoi / Spanish",
+      "title": "Tolstoi",
       "fields": {
         "title": {
-          "extracted": "Tolstoi / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Tolstoi",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1952,
@@ -99398,13 +98473,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -99995,7 +99073,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
@@ -100023,7 +99100,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
@@ -100051,7 +99127,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Buenos Aires",
           "in_raw": true,
@@ -100079,7 +99154,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location_rule_gap": "statement-bindings",
         "translator_rule_gap": "statement-bindings"
       }
@@ -100099,7 +99173,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
@@ -100127,7 +99200,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
@@ -100155,7 +99227,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
@@ -100183,7 +99254,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "April 1940",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
@@ -100211,7 +99285,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
@@ -100239,7 +99312,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
@@ -100267,7 +99339,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
@@ -100295,7 +99366,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
@@ -100323,7 +99393,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
@@ -100351,7 +99420,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
@@ -100379,7 +99447,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Buenos Aires",
           "in_raw": true,
@@ -100407,7 +99474,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
@@ -100435,7 +99501,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
@@ -100463,7 +99528,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Buenos Aires",
           "in_raw": true,
@@ -100491,7 +99555,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
@@ -100519,7 +99582,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
@@ -101390,13 +100452,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -101460,13 +100525,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -101508,7 +100576,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Buenos Aires",
           "in_raw": true,
@@ -101560,13 +100627,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -101608,13 +100678,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -101632,13 +100705,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -101680,14 +100756,13 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
         "translator": {
-          "extracted": "Editorial Juventud",
+          "extracted": "the Editorial Juventud",
           "in_raw": true,
           "status": "correct"
         }
@@ -101958,13 +101033,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -101982,13 +101060,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -102006,13 +101087,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -102030,13 +101114,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -102054,13 +101141,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -102078,13 +101168,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -102114,13 +101207,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -102320,13 +101416,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -102356,13 +101455,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -102380,13 +101482,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -102404,13 +101509,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -102428,9 +101536,13 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "translator": {
+          "extracted": "the Editorial Juventud",
           "in_raw": true,
           "status": "correct"
         }
@@ -102463,13 +101575,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -102487,13 +101602,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -102599,13 +101717,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -102623,13 +101744,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -102647,13 +101771,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -102671,13 +101798,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -102695,13 +101825,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -102719,13 +101852,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -102755,14 +101891,13 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
         "translator": {
-          "extracted": "Editorial Juventud",
+          "extracted": "the Editorial Juventud",
           "in_raw": true,
           "status": "correct"
         }
@@ -102783,13 +101918,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -102807,7 +101945,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location_rule_gap": "statement-bindings",
         "translator": {
           "extracted": "Alfredo Cahn",
@@ -102818,26 +101955,29 @@
     },
     {
       "page_id": 5791,
-      "title": "Dante / Spanish",
+      "title": "Dante",
       "fields": {
         "title": {
-          "extracted": "Dante / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Dante",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1963,
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -102855,13 +101995,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -102879,13 +102022,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -102903,13 +102049,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -102927,13 +102076,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -102951,13 +102103,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -102975,13 +102130,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -103048,13 +102206,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -103111,13 +102272,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator": {
+          "extracted": "the Editorial Juventud",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -105694,13 +104858,13 @@
     },
     {
       "page_id": 5992,
-      "title": "Leporela / Albanian",
+      "title": "Leporela",
       "fields": {
         "title": {
-          "extracted": "Leporela / Albanian",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Leporela",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1962,
@@ -105760,13 +104924,13 @@
     },
     {
       "page_id": 5996,
-      "title": "Amoku / Albanian",
+      "title": "Amoku",
       "fields": {
         "title": {
-          "extracted": "Amoku / Albanian",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Amoku",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1998,
@@ -105998,13 +105162,13 @@
     },
     {
       "page_id": 6009,
-      "title": "Anvers / Albanian",
+      "title": "Anvers",
       "fields": {
         "title": {
-          "extracted": "Anvers / Albanian",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Anvers",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2014,
@@ -108369,12 +107533,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
-        "page_count": {
-          "extracted": 327,
-          "in_raw": true,
-          "status": "correct"
-        }
+        "location_rule_gap": "statement-bindings"
       }
     },
     {
@@ -108504,11 +107663,6 @@
         },
         "location": {
           "extracted": "Beijing",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 2,
           "in_raw": true,
           "status": "correct"
         }
@@ -111403,7 +110557,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Freiburg",
+          "extracted": "Freiburg im Breisgau",
           "in_raw": true,
           "status": "correct"
         }
@@ -111729,11 +110883,6 @@
         "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Berlin",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 23,
           "in_raw": true,
           "status": "correct"
         }
@@ -113142,11 +112291,6 @@
         },
         "location": {
           "extracted": "New York",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "Michel Delines",
           "in_raw": true,
           "status": "correct"
         },
@@ -114987,11 +114131,6 @@
           "extracted": "Rio de Janeiro",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 180,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -115019,11 +114158,6 @@
           "extracted": "Ana María Pomí",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 180,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -115049,11 +114183,6 @@
         },
         "translator": {
           "extracted": "Hugo Moss",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 181,
           "in_raw": true,
           "status": "correct"
         }
@@ -115200,11 +114329,6 @@
           "extracted": "Rio de Janeiro",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 179,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -115225,11 +114349,6 @@
         },
         "location": {
           "extracted": "Rio de Janeiro",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 181,
           "in_raw": true,
           "status": "correct"
         }
@@ -115257,11 +114376,6 @@
         },
         "location": {
           "extracted": "Madrid",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "Nicolás Gelormini",
           "in_raw": true,
           "status": "correct"
         },
@@ -115627,12 +114741,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings",
-        "page_count": {
-          "extracted": 101,
-          "in_raw": true,
-          "status": "correct"
-        }
+        "translator_rule_gap": "statement-bindings"
       }
     },
     {
@@ -117008,12 +116117,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
-        "page_count": {
-          "extracted": 42,
-          "in_raw": true,
-          "status": "correct"
-        }
+        "location_rule_gap": "statement-bindings"
       }
     },
     {
@@ -117193,11 +116297,6 @@
           "extracted": "Wien",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 51,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -117225,11 +116324,6 @@
           "extracted": "Wien",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 75,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -117250,11 +116344,6 @@
         },
         "location": {
           "extracted": "Wien",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 53,
           "in_raw": true,
           "status": "correct"
         }
@@ -118270,11 +117359,6 @@
           "extracted": "Frankfurt am Main",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 9,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -118990,11 +118074,6 @@
         },
         "location": {
           "extracted": "Paris",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "translator": {
-          "extracted": "Hélène Jeanroy-Denis",
           "in_raw": true,
           "status": "correct"
         },
@@ -120154,11 +119233,6 @@
           "extracted": "Paris",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 262,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -120510,11 +119584,6 @@
           "extracted": "Salzburg",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 85,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -120738,11 +119807,6 @@
         },
         "location": {
           "extracted": "Berlin",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 39,
           "in_raw": true,
           "status": "correct"
         }
@@ -121023,12 +120087,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
-        "page_count": {
-          "extracted": 35,
-          "in_raw": true,
-          "status": "correct"
-        }
+        "location_rule_gap": "statement-bindings"
       }
     },
     {
@@ -121092,11 +120151,6 @@
         },
         "location": {
           "extracted": "Berlin",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 34,
           "in_raw": true,
           "status": "correct"
         }
@@ -121315,11 +120369,6 @@
         },
         "translator": {
           "extracted": "Jacques Le Rider",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 101,
           "in_raw": true,
           "status": "correct"
         }
@@ -123562,13 +122611,13 @@
     },
     {
       "page_id": 7109,
-      "title": "Buchmendel / French",
+      "title": "Buchmendel",
       "fields": {
         "title": {
-          "extracted": "Buchmendel / French",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Buchmendel",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2013,
@@ -124535,13 +123584,13 @@
     },
     {
       "page_id": 7153,
-      "title": "Hugo von Hofmannsthal / French",
+      "title": "Hugo von Hofmannsthal",
       "fields": {
         "title": {
-          "extracted": "Hugo von Hofmannsthal / French",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Hugo von Hofmannsthal",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1949,
@@ -124868,11 +123917,6 @@
         },
         "location": {
           "extracted": "Wien",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 41,
           "in_raw": true,
           "status": "correct"
         }
@@ -126562,11 +125606,6 @@
           "extracted": "München",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 1131,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -126885,11 +125924,6 @@
         },
         "location": {
           "extracted": "Berlin",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 37,
           "in_raw": true,
           "status": "correct"
         }
@@ -127554,11 +126588,6 @@
           "extracted": "Berlin",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 44,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -127608,11 +126637,6 @@
           "extracted": "Wien",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 66,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -127631,12 +126655,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
-        "page_count": {
-          "extracted": 67,
-          "in_raw": true,
-          "status": "correct"
-        }
+        "location_rule_gap": "statement-bindings"
       }
     },
     {
@@ -127656,11 +126675,6 @@
         },
         "location": {
           "extracted": "Leipzig",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 9,
           "in_raw": true,
           "status": "correct"
         }
@@ -127686,11 +126700,6 @@
           "extracted": "Leipzig",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 8,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -127711,11 +126720,6 @@
         },
         "location": {
           "extracted": "Wien",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 70,
           "in_raw": true,
           "status": "correct"
         }
@@ -127792,11 +126796,6 @@
           "extracted": "Berlin",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 73,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -127816,12 +126815,7 @@
           "status": "correct"
         },
         "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings",
-        "page_count": {
-          "extracted": 74,
-          "in_raw": true,
-          "status": "correct"
-        }
+        "location_rule_gap": "statement-bindings"
       }
     },
     {
@@ -128005,12 +126999,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
-        "page_count": {
-          "extracted": 89,
-          "in_raw": true,
-          "status": "correct"
-        }
+        "location_rule_gap": "statement-bindings"
       }
     },
     {
@@ -128056,12 +127045,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
-        "page_count": {
-          "extracted": 94,
-          "in_raw": true,
-          "status": "correct"
-        }
+        "location_rule_gap": "statement-bindings"
       }
     },
     {
@@ -128084,12 +127068,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
-        "page_count": {
-          "extracted": 95,
-          "in_raw": true,
-          "status": "correct"
-        }
+        "location_rule_gap": "statement-bindings"
       }
     },
     {
@@ -128107,12 +127086,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
-        "page_count": {
-          "extracted": 70,
-          "in_raw": true,
-          "status": "correct"
-        }
+        "location_rule_gap": "statement-bindings"
       }
     },
     {
@@ -128130,12 +127104,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
-        "page_count": {
-          "extracted": 97,
-          "in_raw": true,
-          "status": "correct"
-        }
+        "location_rule_gap": "statement-bindings"
       }
     },
     {
@@ -128729,11 +127698,6 @@
           "extracted": "Leipzig",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 65,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -128967,11 +127931,6 @@
         "translator_false_negative": {
           "detected_in_raw": "Brigitte Vergne-Cain and Gérard Rudent",
           "note": "translator found in raw but not in output"
-        },
-        "page_count": {
-          "extracted": 53,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -129381,10 +128340,6 @@
           "extracted": "Dresden",
           "in_raw": true,
           "status": "correct"
-        },
-        "translator_false_negative": {
-          "detected_in_raw": "Robert Shvarc",
-          "note": "translator found in raw but not in output"
         },
         "page_count": {
           "extracted": 20,

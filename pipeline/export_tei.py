@@ -603,7 +603,9 @@ def _publication_from_record(body: ET.Element, rec: dict, vals: Values) -> list[
     if rec.get("translator"):
         resp_stmt = _el(monogr, "respStmt")
         _el(resp_stmt, "resp", "Translated by")
-        put(resp_stmt, "persName", "translator", rec["translator"], role="translator")
+        name = rec["translator"]
+        tag = "orgName" if name.startswith("the Editorial ") else "persName"
+        put(resp_stmt, tag, "translator", name, role="translator")
     if rec.get("languageCode"):
         put(
             monogr,

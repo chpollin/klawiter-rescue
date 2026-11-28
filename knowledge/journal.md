@@ -44,6 +44,12 @@ Results that arrived from agents, sessions or research and still wait to be chec
 
 ## Entries
 
+### 2026-11-28 — Wiki source review of the semantic diagnostics
+
+- Trigger: The operator commissioned a source review and correction of the remaining recorded semantic deviations.
+- Changed: Locator forms and correspondence dates are kept out of the flat publication fields, film language can be read from an explicit line, and title and responsibility rules retain the source words in the proper scope. The literal spelling of one imprint supersedes the previous cross-revision oracle.
+- Open: The flat expectations for the dissertation on page 4133 still mix the dissertation with the author page and infer an imprint place from the institution name. The complete [source review](../snapshots/semantic-source-review-2026-11-28.md) separates these judgments.
+
 ### 2026-11-28 — Reproducible statistical exploration
 
 - Trigger: The operator asked for measured aggregates as CSV and compact statistical plots as PDF.

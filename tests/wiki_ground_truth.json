@@ -66,13 +66,13 @@
     "expected": {
       "title": "Der verwandelte Komödiant",
       "year": 1912,
-      "publisher": "Bloch Erden Verlag",
+      "publisher": "Bloch Erden Veralg",
       "location": "Berlin-Wilmersdorf",
       "language": "German",
       "translator": null,
       "pageCount": 38
     },
-    "notes": "Title is 'Der verwandelte Komödiant', not 'First printing:' (section header). Publisher is Bloch Erden Verlag (stage script), not 'staff of the Velhagen und Klasings Monatshefte' (Almanach editorial staff). Location in wiki is 'Berlin-Wilmersdorf', pipeline truncates to 'Berlin'."
+    "notes": "Pinned dump revision 51277, text 49889, spells the stage-script imprint Bloch Erden Veralg, Berlin-Wilmersdorf. The former oracle followed a different Wiki spelling. The literal imprint is the expected extraction. A normalized publisher name needs independent evidence."
   },
   {
     "page_id": 409,

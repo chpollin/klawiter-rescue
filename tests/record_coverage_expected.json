@@ -1,9 +1,9 @@
 {
- "note": "Known gaps of the rendered card against docs/data/klawiter.json, measured by tests/record_coverage.test.js. absent: records whose non-empty field stands nowhere in the card outside the quoted source; tooltipOnly: it stands in a title or link attribute alone. chains: values found in the source text (a publication value in its own passage) and how many of them carry no visible provenance disclosure. The card is read as a reader sees it: elements with the hidden attribute are removed first, and a data-provenance-for row counts only where it holds a provenance badge (rule-extracted and missing values show none). Lower a figure in the change that closes the gap. renderedGarbage: cards whose visible text outside the quoted source holds [object Object], undefined or NaN, by record count, token count and the data-key row; a known defect of detail.js (wikiPageKindEvidence, an array of objects, goes through esc()), lowered when it is fixed.",
+ "note": "Known gaps of the rendered card against docs/data/klawiter.json, measured by tests/record_coverage.test.js. absent: records whose non-empty field stands nowhere in the card outside the quoted source; tooltipOnly: it stands in a title or link attribute alone. chains: values found in the source text (a publication value in its own passage) and how many of them carry no visible provenance disclosure. The card is read as a reader sees it: elements with the hidden attribute are removed first, and a data-provenance-for row counts only where it holds a provenance badge (rule-extracted and missing values show none). Lower a figure in the change that closes the gap. renderedGarbage: cards whose visible text outside the quoted source holds [object Object], undefined or NaN, by record count, token count and the data-key row; a known defect of detail.js (wikiPageKindEvidence, an array of objects, goes through esc()), lowered when it is fixed. The 2026-11-28 source review adds film language codes. Before-and-after measurement with the same card renderer identifies languageCode as the sole additional missing disclosure on the newly counted cards.",
  "gaps": {
   "recordFieldGaps": {
    "_provenance": {
-    "absent": 4611,
+    "absent": 4625,
     "tooltipOnly": 0
    },
    "@type": {
@@ -34,8 +34,8 @@
    }
   },
   "chains": {
-   "recordValues": 18412,
-   "recordWithoutChain": 4271,
+   "recordValues": 18255,
+   "recordWithoutChain": 4206,
    "publicationValues": 16863,
    "publicationWithoutChain": 2042
   }

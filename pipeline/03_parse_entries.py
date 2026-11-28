@@ -26,6 +26,7 @@ from lib.encoding import has_mojibake
 from lib.patterns import (
     extract_all_locations,
     extract_all_years,
+    find_explicit_language,
     find_language_category,
     find_location,
     find_page_count,
@@ -394,6 +395,16 @@ def process_entry(row, attested_places=None):
     ):
         extracted_title = remove_wiki_markup(parsed.get("title", ""))
 
+    contribution_title_span = None
+    if not extracted_title and " / " in page_title:
+        base, suffix = page_title.rsplit(" / ", 1)
+        language = _first(find_language_category(parsed.get("categories", [])))
+        cleaned = cleaned_form(content)
+        head = re.match(r'^\s*\\?"([^"\\\n]+)\\?"\s+\[[^\]\n]+\]\s+in\b', cleaned.text)
+        if language == suffix and head and head.group(1) == base:
+            extracted_title = base
+            contribution_title_span = raw_span(cleaned, *head.span(1))
+
     result["title"] = extracted_title or page_title
     # Clean any remaining wiki markup from title (e.g. page_title fallbacks)
     if result["title"]:
@@ -447,7 +458,13 @@ def process_entry(row, attested_places=None):
     result["all_years"] = json.dumps(all_years) if all_years else ""
 
     # Location
-    location = find_location(content)
+    initial = content.lstrip().splitlines()[0] if content.strip() else ""
+    location = find_location(initial) if "First published in:" in initial else None
+    if location:
+        shift = len(content) - len(content.lstrip())
+        location = (location[0], tuple(offset + shift for offset in location[1]))
+    else:
+        location = find_location(content)
     result["location"] = _first(location) or ""
     _scalar_spans({"location": location}, spans)
     all_locs = extract_all_locations(content)
@@ -457,6 +474,11 @@ def process_entry(row, attested_places=None):
 
     # Language (from categories, then from content)
     lang_name = _first(find_language_category(categories))
+    if not lang_name and result["main_category"] == "Films":
+        explicit = find_explicit_language(content)
+        if explicit:
+            lang_name, language_span = explicit
+            spans["language"] = list(language_span)
     result["language"] = lang_name or ""
     result["language_iso"] = language_to_iso(lang_name) if lang_name else ""
 
@@ -492,6 +514,20 @@ def process_entry(row, attested_places=None):
     result["unbound_fields"] = ""
     if scoped is None:
         unbound = unbound_flat_fields(content, result)
+        letter_categories = [
+            category
+            for category in categories
+            if category.startswith("Correspondence / Individual Letters (")
+        ]
+        if len(letter_categories) > 1 and re.search(
+            r"^Postcard, [^\n]+\. See: \[\[", content, re.MULTILINE
+        ):
+            # The dated items and the catalogues that cite them are distinct.
+            unbound.extend(
+                field
+                for field in ("year", "location", "page_count")
+                if result[field] and field not in unbound
+            )
         for field in unbound:
             result[field] = ""
             spans.pop(field, None)
@@ -516,6 +552,8 @@ def process_entry(row, attested_places=None):
     )
 
     spans.update(flat_field_spans(content, result, categories, bool(extracted_title)))
+    if contribution_title_span:
+        spans["title"] = list(contribution_title_span)
     result["field_spans"] = json.dumps(spans, ensure_ascii=False) if spans else ""
 
     return result

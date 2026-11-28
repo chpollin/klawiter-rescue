@@ -156,6 +156,8 @@ KNOWN_LOCATIONS = [
     "Göttingen",
     "Heidelberg",
     "Tübingen",
+    "Chalfont St Giles",
+    "Freiburg im Breisgau",
     "Freiburg",
     "Darmstadt",
     "Bonn",
@@ -349,7 +351,8 @@ PAGE_COUNT_PATTERNS = [
 # These labels introduce citation locators, including a single referenced page.
 _PAGE_LOCATOR_LABEL_RE = re.compile(
     r"\b(?:Zweig\s+references?|references?|annotations?|commentary|notes?)"
-    r"(?:\s+\d+)?\s*,\s*(?:pp?\.\s*[^\n]*,\s*)?$",
+    r"(?:\s+\d+)?\s*,\s*(?:pp?\.\s*[^\n]*,\s*)?$"
+    r"|\b(?:No\.\s*\d+(?:/\d+)?|Catalogue\s+\d+\.\s+\d{4})\s*,\s*$",
     re.IGNORECASE,
 )
 
@@ -373,6 +376,7 @@ TRANSLATOR_PATTERNS = [
     re.compile(prefix + _LOOSE_CREDIT_NAME)
     for prefix in (
         r"[Tt]ranslated\s+by\s+",
+        r"[Tt]ranslated with a foreword and preface by\s+",
         r"[Tt]ranslation\s+by\s+",
         r"[Üü]bersetzt\s+von\s+",
         r"[Üü]bertragen\s+von\s+",
@@ -601,6 +605,19 @@ def publisher_shape_ok(value):
     return name.split()[0] not in _SENTENCE_OPENINGS
 
 
+_EDITORIAL_TRANSLATOR_RE = re.compile(
+    rf"\b[Tt]ranslated by (?P<name>the Editorial {_PUBLISHER_NAME})(?=\s*\])"
+)
+_CONTENTS_CREDITS_RE = re.compile(
+    r"^'''Contents:?'''\s*<lst\b",
+    re.MULTILINE | re.IGNORECASE,
+)
+_VERLAGSANSTALT_IMPRINT_RE = re.compile(
+    rf"(?:^|(?<=\. )){_UPPER_LETTER}[^:\n.]{{1,38}}: "
+    rf"(?P<name>{_PUBLISHER_NAME} Verlagsanstalt), (?=(?:1[789]|20)\d{{2}}\b)"
+)
+
+
 def find_publisher(text):
     """The publisher name the text states, with the span it was read from.
 
@@ -610,8 +627,16 @@ def find_publisher(text):
     """
     if not text:
         return None
+    imprint = _VERLAGSANSTALT_IMPRINT_RE.search(text)
+    if imprint:
+        return imprint.group("name"), imprint.span("name")
+    credit_spans = [
+        match.span("name") for match in _EDITORIAL_TRANSLATOR_RE.finditer(text)
+    ]
     for pattern in PUBLISHER_PATTERNS:
         for m in pattern.finditer(text):
+            if any(start <= m.start(1) < end for start, end in credit_spans):
+                continue
             pub = m.group(1).strip().rstrip(".,;:")
             # Clean wiki markup from publisher
             pub = re.sub(r"'{2,3}", "", pub).strip()
@@ -799,9 +824,15 @@ def find_translator(text):
     rest of its line."""
     if not text:
         return None
+    contents = _CONTENTS_CREDITS_RE.search(text)
+    if contents:
+        text = text[: contents.start()]
+    editorial = _EDITORIAL_TRANSLATOR_RE.search(text)
     for pattern in TRANSLATOR_PATTERNS:
         m = pattern.search(text)
         if m:
+            if editorial and editorial.start() < m.start():
+                return editorial.group("name"), editorial.span("name")
             start = m.start(1)
             name = credited_name(text, start)
             if name:
@@ -809,6 +840,16 @@ def find_translator(text):
                     return name, (start, start + len(name))
                 line_end = text.find("\n", start)
                 return name, (start, len(text) if line_end < 0 else line_end)
+    if editorial:
+        return editorial.group("name"), editorial.span("name")
+    return None
+
+
+def find_explicit_language(text: str) -> tuple[str, tuple[int, int]] | None:
+    """Read one unambiguous language statement, with its source range."""
+    statements = list(re.finditer(r"^Language:[ \t]*(.+?)[ \t]*$", text, re.MULTILINE))
+    if len(statements) == 1 and statements[0].group(1) in LANGUAGE_MAP:
+        return statements[0].group(1), statements[0].span(1)
     return None
 
 

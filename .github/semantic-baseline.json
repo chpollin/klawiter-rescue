@@ -2,39 +2,9 @@
   "schemaVersion": 2,
   "recordedAt": "2026-09-05",
   "sourceCommit": "1902abc",
-  "groundTruthSha256": "3df3b3fed77096df2bd0ce5b9d6529e31b475246a7f3c2da32fb059db1f217ea",
+  "groundTruthSha256": "437b8f3f023eb16a54ea947c8b0ea9ea6d2fce5ca46b75f5ae1255847e63a7f9",
   "contract": "Known failures remain red in the semantic suite. The default gate permits only these exact page/field/value deviations; new failures cannot replace corrected ones. Remove resolved cases after source review.",
   "knownMismatches": [
-    {
-      "pageId": 285,
-      "field": "location",
-      "actual": null
-    },
-    {
-      "pageId": 285,
-      "field": "pageCount",
-      "actual": 100
-    },
-    {
-      "pageId": 1308,
-      "field": "pageCount",
-      "actual": 23
-    },
-    {
-      "pageId": 1667,
-      "field": "location",
-      "actual": "Wien"
-    },
-    {
-      "pageId": 1667,
-      "field": "pageCount",
-      "actual": 54
-    },
-    {
-      "pageId": 1667,
-      "field": "year",
-      "actual": 1919
-    },
     {
       "pageId": 4133,
       "field": "location",
@@ -44,21 +14,6 @@
       "pageId": 4133,
       "field": "title",
       "actual": "Ghanim, Emad M. / Ġānim, ʿImād M."
-    },
-    {
-      "pageId": 4535,
-      "field": "language",
-      "actual": null
-    },
-    {
-      "pageId": 5487,
-      "field": "title",
-      "actual": "Leporella / Catalan"
-    },
-    {
-      "pageId": 6342,
-      "field": "publisher",
-      "actual": "Bloch Erden Veralg"
     }
   ],
   "groundTruthPageIds": [
@@ -200,6 +155,57 @@
           "field": "publisher",
           "was": "Armando Dadò Editore",
           "reason": "The publisher came from the Italian letter section below the German first statement; no rule binds it to the described item, so the field is a gap, which the oracle expects (the page documents no single publisher)."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "evidence": "snapshots/semantic-source-review-2026-11-28.md",
+      "resolved": [
+        {
+          "pageId": 285,
+          "field": "location",
+          "actual": null
+        },
+        {
+          "pageId": 285,
+          "field": "pageCount",
+          "actual": 100
+        },
+        {
+          "pageId": 1308,
+          "field": "pageCount",
+          "actual": 23
+        },
+        {
+          "pageId": 1667,
+          "field": "location",
+          "actual": "Wien"
+        },
+        {
+          "pageId": 1667,
+          "field": "pageCount",
+          "actual": 54
+        },
+        {
+          "pageId": 1667,
+          "field": "year",
+          "actual": 1919
+        },
+        {
+          "pageId": 4535,
+          "field": "language",
+          "actual": null
+        },
+        {
+          "pageId": 5487,
+          "field": "title",
+          "actual": "Leporella / Catalan"
+        },
+        {
+          "pageId": 6342,
+          "field": "publisher",
+          "actual": "Bloch Erden Veralg"
         }
       ]
     }
