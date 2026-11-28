@@ -270,6 +270,10 @@ After building the case, run `python -m uv run --group print python pipeline/rev
 
 The journal records the field or claim, entered reviewer, UTC time, action, previous and resulting values, and rationale. A correction retains the original statement and selector. The graph records each decision as a PROV activity. The TEI records all decisions under `revisionDesc`. Wiki corrections also update the corresponding bibliographic field. Print corrections preserve witness-specific readings in the graph and appear in the TEI change history. They leave the selection of the displayed publication fields to a separate editorial decision. A rejected identity remains in the decision history while its proposed relation is withheld. An open identity remains visible as contested.
 
+## Statistical exploration
+
+The local analysis uses the edition-page class of the published wiki projection, the print-object records, the proposed concordance and the existing field comparison. Its CSV distinguishes wiki pages, print objects and publication pairs. It records common missing-field patterns for wiki book pages and print book editions, and compares the date and language profiles of the wiki edition pages that reach each selection stage. Its PDF is rendered from the same in-memory aggregate as the CSV. The [pipeline command](../pipeline/README.md#local-statistical-exploration) defines the output and column semantics.
+
 ## Canonical evidence
 
 [Status](status.md) links current counts and open work; [Testing](testing.md) defines what the evidence proves. Quality population, source occurrence, semantic correctness, complete modelling and user acceptance are separate measurements. A selected sample gives no corpus-wide accuracy estimate.

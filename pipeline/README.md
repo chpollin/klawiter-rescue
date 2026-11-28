@@ -35,3 +35,15 @@ The runner executes `01`, `01v`, `02`, `03`, `03b`, `03c`, `04`, `gate1`, `gate1
 Keep source material under `data/raw/` unchanged. Rebuild intermediates and published artifacts through their responsible scripts. Frozen inputs and decisions remain separate from generated output; see the [correction-store contract](../data/corrections/README.md) for field replay and reconciliation patches.
 
 After a full run, `python -m uv run python pipeline/verify_committed_evidence.py` compares the rebuilt Gate 1/2 manifests with the reviewed ones in Git HEAD. After a source-reviewed change, freeze the current manifests with their matching code, inputs and artifacts in the same commit; do not regenerate a separate allowance list to absorb drift. The comparison contract and the local `--reference-dir` review are defined in [testing](../knowledge/testing.md#ci-reproduction-boundary).
+
+## Local statistical exploration
+
+After building the wiki export, the print records, concordance and overlap, run the analysis with an output directory for local artefacts.
+
+~~~bash
+uv run --locked --group analysis python pipeline/print_volumes/explore_statistics.py --output /path/to/local-analysis
+~~~
+
+The script writes klawiter-metrics.csv and klawiter-plots.pdf. Each frequency row records the observation unit, source, numerator and denominator, plus their ratio in the value column. Quantiles record the number of usable extents as the denominator and the linearly interpolated page count as the value. Their numerator is empty. The four-digit book pattern uses 1 for a present field in the order year, place, publisher, extent. The CSV includes all patterns.
+
+The wiki figures cover edition pages in the main namespace and count each page once per group. The print inventory counts objects. The field comparison counts selected publication pairs and uses all pairs of each volume as its denominator, including missing values. The selection profile counts distinct wiki edition pages associated with those pairs. The underlying concordance contains proposals, and the comparison measures agreement within the selected pairs. Keep the generated print-derived artefacts local.

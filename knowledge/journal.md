@@ -44,6 +44,11 @@ Results that arrived from agents, sessions or research and still wait to be chec
 
 ## Entries
 
+### 2026-11-28 — Reproducible statistical exploration
+
+- Trigger: The operator asked for measured aggregates as CSV and compact statistical plots as PDF.
+- Changed: The local command calculates once and renders both formats from those aggregates. The publication-pair comparison now returns its selected page IDs to the analysis without changing its existing reports. The [data contract](data.md#statistical-exploration) records the units, selection boundaries and coverage.
+
 ### 2026-11-28 — Local review for entry 212
 
 - Trigger: The operator commissioned a local comparison and decision form for the three readings.

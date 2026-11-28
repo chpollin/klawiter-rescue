@@ -180,15 +180,18 @@ def _compare(p: dict, w: dict) -> dict[str, str]:
     return out
 
 
-def main() -> int:
+def compare_corpus(
+    entries: dict[str, dict],
+) -> tuple[dict, list[dict], set[int]]:
+    """Calculate the existing report, disagreement cases and distinct compared publication pages."""
     pairs = _silver_pairs()
-    entries = _entries()
     flat = {
         e["sourcePageId"]: e for e in json.loads(FLAT.read_text("utf-8"))["entries"]
     }
     tally: dict[str, dict[str, Counter]] = defaultdict(lambda: defaultdict(Counter))
     pair_stats: dict[str, Counter] = defaultdict(Counter)
     cases = []
+    compared_pages = set()
     for entry_id, page in pairs:
         entry = entries[entry_id]
         volume = entry["volume"]
@@ -247,6 +250,8 @@ def main() -> int:
                 pair_stats[volume][f"no_counterpart_by_title_{layer}"] += 1
                 continue
             pair_stats[volume][f"compared_{layer}"] += 1
+            if layer == "publication":
+                compared_pages.add(page)
             for field, outcome in result.items():
                 tally[f"{volume}/{layer}"][field][outcome] += 1
             if "differ" in result.values():
@@ -284,6 +289,11 @@ def main() -> int:
         },
         "cases_with_disagreement": len(cases),
     }
+    return report, cases, compared_pages
+
+
+def main() -> int:
+    report, cases, _ = compare_corpus(_entries())
     write_report("p08_field_check", report)
     out = REPORT_DIR / "p08_field_check_cases.jsonl"
     with out.open("w", encoding="utf-8") as sink:
