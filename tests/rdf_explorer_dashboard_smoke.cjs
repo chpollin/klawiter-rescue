@@ -11,8 +11,8 @@ const base = new URL("dashboard.html", process.env.EXPLORER_URL || "http://127.0
 
 async function ready(page) {
   await page.locator("#dash:not([hidden])").waitFor();
-  await page.locator('[data-panel="holdings"] canvas').waitFor();
-  await page.locator('[data-panel="time"] .time-bar').first().waitFor();
+  await page.locator('[data-panel="holdings"] .holdings-seg').first().waitFor();
+  await page.locator('[data-panel="time"] .time-bar').first().waitFor({ state: "attached" });
 }
 
 // Neither the document nor the filter column nor a panel body needs scrolling.
@@ -57,11 +57,12 @@ async function check() {
       assert(result.filtersBottom <= size.height, "filter column runs below the screen");
     }
 
-    // A criterion in the filter column narrows both panels.
+    // A segment of the Bestand panel narrows both panels.
     const holdingsBefore = await figure(page, "holdings");
     const timeBefore = await figure(page, "time");
-    await page.locator("#f-typ-2").click();
-    assert.equal(await page.locator("#f-typ-2").getAttribute("aria-pressed"), "true");
+    const essaySegment = '[data-panel="holdings"] .holdings-seg[aria-label^="Essay, Wiki-Seiten"]';
+    await page.locator(essaySegment).click();
+    assert.equal(await page.locator(essaySegment).getAttribute("aria-pressed"), "true");
     assert.notEqual(await figure(page, "holdings"), holdingsBefore);
     assert.notEqual(await figure(page, "time"), timeBefore);
     assert.match(await page.locator("#criteria").innerText(), /Typ: Essay/);
@@ -96,7 +97,7 @@ async function check() {
     await page.reload();
     await ready(page);
     assert.equal(await figure(page, "holdings"), holdingsAfter);
-    assert.equal(await page.locator("#f-typ-2").getAttribute("aria-pressed"), "true");
+    assert.equal(await page.locator(essaySegment).getAttribute("aria-pressed"), "true");
     assert.match(await page.locator("#criteria").innerText(), /Zeitraum: 1920–1949/);
 
     // Keyboard on the Zeit chart: Enter on the focused bar releases both again.
@@ -107,26 +108,71 @@ async function check() {
     await page.locator("#criteria button").first().click();
     assert.equal(await page.locator("#criteria button").count(), 0);
 
-    // A cell opens its unit in the dialog; closing returns focus to the map.
-    const canvas = page.locator('[data-panel="holdings"] canvas');
-    const box = await canvas.boundingBox();
-    await canvas.click({ position: { x: 1, y: 17 } });
-    const dialog = page.locator("#unit-dialog");
-    await dialog.waitFor();
-    assert.equal(await dialog.evaluate((d) => d.open), true);
-    assert.match(page.url(), /einheit=w/);
-    assert((await page.locator("#unit-title").innerText()).length > 0);
-    await page.keyboard.press("Escape");
-    assert.equal(await dialog.evaluate((d) => d.open), false);
-    await page.waitForFunction(() => !location.search.includes("einheit"));
-    assert.equal(await page.evaluate(() => document.activeElement?.tagName), "CANVAS");
-    // The same by keyboard: arrows choose a cell, Enter opens it.
-    await page.keyboard.press("ArrowRight");
+    // Bestand: one column per source, each its own 100 %, the Wiki column apart.
+    const columns = await page.locator('[data-panel="holdings"] .holdings-seg').evaluateAll((gs) => {
+      const by = new Map();
+      for (const g of gs) {
+        const r = g.querySelector(".holdings-rest").getBBox();
+        const key = Math.round(r.x);
+        const [top, bottom] = by.get(key) || [Infinity, -Infinity];
+        by.set(key, [Math.min(top, r.y), Math.max(bottom, r.y + r.height)]);
+      }
+      return [...by].sort((a, b) => a[0] - b[0]);
+    });
+    assert.equal(columns.length, 4, "one column per source");
+    const heights = columns.map(([, [top, bottom]]) => bottom - top);
+    assert(Math.max(...heights) - Math.min(...heights) < 3, "columns of equal height: " + heights);
+    const lefts = columns.map(([x]) => x);
+    assert(lefts[1] - lefts[0] > lefts[2] - lefts[1] + 10, "the Wiki column stands apart");
+    assert((await page.locator('[data-panel="holdings"] .holdings-label').count()) > 0, "segments carry names");
+    // A segment narrows every panel by its category; it opens no unit.
+    const essay = page.locator('[data-panel="holdings"] .holdings-seg[aria-label^="Essay, Wiki-Seiten"]');
+    await essay.click();
+    assert.match(await page.locator("#criteria").innerText(), /Typ: Essay/);
+    assert.equal(await essay.getAttribute("aria-pressed"), "true");
+    assert.equal(await page.locator("#unit-dialog").evaluate((d) => d.open), false);
+    assert.match(await figure(page, "holdings"), /, 0 Druckobjekte$/);
+    // The filter column leaves out the rows of the colouring the panel shows.
+    assert.equal(await page.locator("#f-typ-2").isVisible(), false);
+    // By keyboard: Enter on the focused segment releases the category again.
+    await essay.focus();
     await page.keyboard.press("Enter");
-    await dialog.waitFor();
-    await page.locator("#unit-close").click();
-    assert.equal(await page.evaluate(() => document.activeElement?.tagName), "CANVAS");
-    assert(box.width > 300);
+    assert.doesNotMatch(await page.locator("#criteria").innerText(), /Typ/);
+    await page.keyboard.press("ArrowDown");
+    assert.match(await page.evaluate(() => document.activeElement.getAttribute("aria-label")), /, Wiki-Seiten/);
+    // Single units open on bestand.html, which the panel title links with the criteria.
+    assert.match(await page.locator("#title-holdings").getAttribute("href"), /^bestand\.html/);
+
+    // Many criteria fold into one line; the screen holds at both sizes.
+    await page.goto(base + "?k=typ:6.7.8.9.10&k=abgleich:0.1.2&k=zeit:1.2.3&k=quelle:1.2.3&k=feld-Verlag:0.2");
+    await ready(page);
+    for (const size of [
+      { width: 1366, height: 768 },
+      { width: 1280, height: 800 },
+    ]) {
+      await page.setViewportSize(size);
+      await page.waitForTimeout(200);
+      const result = await fits(page);
+      assert.equal(result.scrolls, false, "document scrolls with many criteria at " + size.width + ": " + result.height);
+      assert.deepEqual(result.overflowing, []);
+      assert(result.filtersBottom <= size.height);
+    }
+    const more = page.locator("#criteria-more");
+    assert.equal(await more.innerText(), "5 Kriterien");
+    assert.equal(await page.locator("#criteria button").first().isVisible(), false);
+    await more.click();
+    assert.equal(await more.getAttribute("aria-expanded"), "true");
+    assert.equal(await page.locator("#criteria button").count(), 5);
+    assert(await page.locator("#criteria button").nth(4).isVisible());
+    assert(await page.locator("#criteria-clear").isVisible());
+    assert.equal((await fits(page)).scrolls, false, "the open list overlays the rows");
+    await page.keyboard.press("Escape");
+    assert.equal(await more.getAttribute("aria-expanded"), "false");
+    assert.equal(await page.evaluate(() => document.activeElement.id), "criteria-more");
+    await more.click();
+    await page.locator("#criteria-clear").click();
+    assert.equal(await page.locator("#criteria button").count(), 0);
+    assert(await more.isHidden());
 
     // A unit in the URL opens with its marked source text and print links.
     await page.goto(base + "?einheit=w3");
@@ -144,6 +190,20 @@ async function check() {
     await ready(page);
     const narrow = await fits(page);
     assert(narrow.width <= 360, "horizontal scroll at 360 px: " + narrow.width);
+    // Zeit keeps the category names on its axis at 360 px, without overlap or clipping.
+    const axis = await page.locator('[data-panel="time"] svg').evaluate((svg) => {
+      const width = svg.viewBox.baseVal.width;
+      const boxes = [...svg.querySelectorAll('text[text-anchor="middle"]')].map((t) => [t.textContent, t.getBBox()]);
+      let overlaps = 0;
+      for (const [i, [, a]] of boxes.entries())
+        for (const [, b] of boxes.slice(i + 1))
+          if (Math.abs(a.y - b.y) < 2 && a.x < b.x + b.width && b.x < a.x + a.width) overlaps++;
+      return { labels: boxes.map(([text]) => text), overlaps, outside: boxes.filter(([, b]) => b.x < 0 || b.x + b.width > width + 0.5).length };
+    });
+    assert.deepEqual(axis.labels, ["Vor 1920", "1920–1949", "1950–1979", "1980–1999", "Ab 2000", "Ohne Jahr"]);
+    assert.equal(axis.overlaps, 0);
+    assert.equal(axis.outside, 0);
+    assert.match(await figure(page, "time"), /^ohne Jahr: \d+ % der Wiki-Seiten, \d+ % der Druckobjekte$/);
     assert.deepEqual(errors, []);
     console.log("dashboard smoke ok");
   } finally {

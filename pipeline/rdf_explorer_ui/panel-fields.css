@@ -1,6 +1,8 @@
-/* Feldweg panel. A loss is the one strong mark: burgundy, solid for a rule
-   value and hatched for an LLM value. The ordinary case stays quiet in the
-   origin's colour, a gap stays light and its node hollow. */
+/* Feldweg panel. A loss is the one strong mark: the loss colour, solid for a
+   rule value and hatched for an LLM value. The ordinary case stays quiet in
+   the origin's colour, an LLM value stays hatched up to its TEI node, a gap
+   stays light and its node hollow, and a page function without publication
+   is drawn as quietly as a gap. Burgundy stays with selection and focus. */
 .fields-toggle {
   padding: 0.02rem 0.45rem;
   border: 1px solid #9f9089;
@@ -16,6 +18,7 @@
 .fields-note {
   margin: 0.4rem 0;
   color: var(--muted);
+  font-size: 0.8rem;
 }
 .fields-note:empty {
   display: none;
@@ -26,7 +29,7 @@
   pointer-events: none;
 }
 .fields-label.is-loss {
-  fill: var(--accent);
+  fill: var(--loss);
 }
 .fields-flow {
   cursor: pointer;
@@ -36,23 +39,33 @@
   fill: #ddd3c9;
   fill-opacity: 0.5;
 }
+.fields-flow.is-expected {
+  fill: #ddd6ce;
+  fill-opacity: 0.55;
+}
 .fields-flow.is-plain {
-  fill: #527c8f;
-  fill-opacity: 0.3;
+  fill: #4f4541;
+  fill-opacity: 0.22;
 }
 .fields-flow.is-plain.is-open {
-  fill: #776686;
+  fill: #938880;
+  fill-opacity: 0.35;
 }
+/* An LLM value stays hatched to its end and never outweighs a rule value. */
 .fields-flow.is-plain.is-llm {
   fill: url(#fields-hatch-llm);
-  fill-opacity: 0.45;
+  fill-opacity: 0.5;
+}
+.fields-flow.is-expected.is-llm {
+  fill: url(#fields-hatch-llm);
+  fill-opacity: 0.3;
 }
 .fields-flow.is-gain {
   fill: #8c8279;
   fill-opacity: 0.45;
 }
 .fields-flow.is-loss {
-  fill: var(--accent);
+  fill: var(--loss);
   fill-opacity: 0.85;
 }
 .fields-flow.is-loss.is-llm {
@@ -85,18 +98,18 @@
   opacity: 0.35;
 }
 .fields-bar {
-  fill: #6f6460;
+  fill: var(--count);
 }
 .fields-bar.is-o2 {
-  fill: #527c8f;
+  fill: #4f4541;
 }
 .fields-bar.is-o3 {
   fill: url(#fields-hatch-llm);
 }
 .fields-bar.is-o4 {
-  fill: #776686;
+  fill: #938880;
 }
-.fields-bar:is(.is-o0, .is-o1) {
+.fields-bar:is(.is-o0, .is-o1, .is-hollow) {
   fill: var(--paper);
   stroke: #a89a8e;
   stroke-width: 1;

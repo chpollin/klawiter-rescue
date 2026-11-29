@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Klawiter | Dashboard</title>
+    <link rel="icon" href="data:," />
     <link rel="stylesheet" href="overview.css" />
     <link rel="stylesheet" href="holdings.css" />
     <link rel="stylesheet" href="dashboard.css" />
@@ -25,13 +26,26 @@
       <p id="dash-status" class="dash-status" role="status">Bestand wird geladen …</p>
       <div id="dash" class="dash" hidden>
         <aside class="filters" aria-label="Filter">
-          <div class="filter-criteria">
-            <span id="criteria" role="group" aria-label="Aktive Kriterien"></span>
-            <button id="criteria-clear" type="button" hidden>Alle entfernen</button>
+          <!-- The active criteria share one line with the column heads, so any
+               number of them leaves the filter rows in place; all of them open
+               on demand over the rows. -->
+          <div class="filter-head">
+            <div class="filter-criteria">
+              <button
+                id="criteria-more"
+                type="button"
+                aria-expanded="false"
+                aria-controls="criteria-box"
+                hidden
+              ></button>
+              <div id="criteria-box" class="criteria-box">
+                <span id="criteria" role="group" aria-label="Aktive Kriterien"></span>
+                <button id="criteria-clear" type="button" hidden>Alle entfernen</button>
+              </div>
+            </div>
+            <span class="filter-units" aria-hidden="true">Wiki-Seiten</span>
+            <span class="filter-units" aria-hidden="true">Druckobjekte</span>
           </div>
-          <p class="filter-units" aria-hidden="true">
-            <span>Wiki-Seiten</span><span>Druckobjekte</span>
-          </p>
           <div id="filter-dims"></div>
         </aside>
         <div class="panels">

@@ -4,7 +4,7 @@
 // area per node (network-figure.js). A class is chosen at its label, a
 // component opens below as print objects left and Wiki targets right.
 // Components, print objects and targets are counted apart and never added.
-import { AREA_RULE, CLASSES, GIANT, createFigure, prepare } from "./network-figure.js";
+import { AREA_RULE, CLASSES, GIANT, SIDE_RULE, TARGET_RULE, createFigure, prepare } from "./network-figure.js";
 
 const $ = (id) => document.getElementById(id);
 const count = new Intl.NumberFormat("de");
@@ -207,10 +207,12 @@ function init(data) {
         " auf " +
         plural(comp.pages.length, [, "Wiki-Seite", "Wiki-Seiten"]),
       CLASSES[comp.cls].one + ", " + lowerFirst(STATES[data.states.indexOf(comp.state)]),
+      SIDE_RULE,
     ],
     describeClass: (cls) => [
       CLASSES[cls].label + ": " + CLASSES[cls].def,
       ...sums(prep.comps.filter((c) => c.cls === cls && inState(c))),
+      TARGET_RULE,
       ...(cls === GIANT ? [AREA_RULE] : []),
     ],
     tip: showTip,

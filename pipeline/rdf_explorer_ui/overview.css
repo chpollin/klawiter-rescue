@@ -5,6 +5,10 @@
   --muted: #655a55;
   --rule: #d9cec6;
   --accent: #73334c;
+  /* Colour roles; the values and their meaning stand in ROLES in unit-model.js. */
+  --loss: #c2401f;
+  --proposal: #7b4f9e;
+  --count: #6f6460;
   font:
     100%/1.45 "Source Sans 3",
     "Segoe UI",

@@ -38,7 +38,15 @@ async function check() {
     // Keyboard selection of a node lists the pages behind it, each opening the holdings page.
     await page.locator('#route [data-key="3.4"]').focus();
     await page.keyboard.press("Enter");
-    assert.match(await page.locator("#pick-title").innerText(), /Seite ohne Publikation/);
+    assert.match(await page.locator("#pick-title").innerText(), /Seitenart ohne Publikation/);
+    // Loss rule: no publication on a page function without a publication layer is
+    // expected, so no loss strand runs into that node.
+    assert.match(await page.locator("#pick-definition").innerText(), /erwartet, kein Verlust/);
+    const intoExpected = await page
+      .locator("#route .flow")
+      .evaluateAll((els) => els.map((e) => e.getAttribute("aria-label")).filter((l) => / nach Seitenart ohne Publikation/.test(l)));
+    assert(intoExpected.length > 0);
+    assert(intoExpected.every((label) => !label.includes("verloren")), "an expected outcome counts as a loss");
     assert.equal(new URL(page.url()).searchParams.get("wahl"), "3.4");
     assert(await page.locator("#pick-table").isVisible());
     const href = await page.locator("#pick-table tbody a").first().getAttribute("href");

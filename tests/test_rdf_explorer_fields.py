@@ -64,6 +64,21 @@ def test_field_route_partitions_pairs_and_matches_overview(tmp_path):
     )
     assert rule_gaps == sum(n for path, n in paths.items() if path[0] == "rule-gap")
 
+    # An LLM value the TEI carries keeps its producer there (resp #app-llm);
+    # an equal value a publication of the layer gives by rule is not one.
+    for field, indices in data["teiLlm"].items():
+        for index in indices:
+            origin, _, _, tei = fields.decode(data["codes"][field][index])
+            assert (stages["origin"][origin], stages["tei"][tei]) == ("llm", "same")
+    ids = data["pages"]["id"]
+    assert ids.index(175) in data["teiLlm"]["Verlag"]
+    translator = fields.decode(data["codes"]["Übersetzer"][ids.index(208)])
+    assert (stages["origin"][translator[0]], stages["tei"][translator[3]]) == (
+        "llm",
+        "same",
+    )
+    assert ids.index(208) not in data["teiLlm"]["Übersetzer"]
+
     # Pages whose TEI publication comes from the flat record were compared.
     assert data["checks"]["teiCompared"] > 0
     position = data["pages"]["id"].index(529)

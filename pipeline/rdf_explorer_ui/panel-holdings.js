@@ -1,43 +1,56 @@
-// Bestand panel: one cell per Wiki page and print object, one block per
-// source. Inside a block the cells run in rows by colour category, selected
-// units first, so each category reads as an area and its selected part as
-// the solid share of that area. Unselected units stay dimmed in place.
+// Bestand panel: how the selection is composed by the colouring dimension,
+// per source. Every source is one column of the same height, its 100 %, so a
+// Wiki column and a print column compare as shares and never as one quantity
+// or one area. A segment is a category of the colouring; its selected part is
+// solid from the left edge, the rest of the category stays an outlined light
+// area. A segment narrows every panel by its category through the core. The
+// one-cell-per-unit map and the opening of single units belong to bestand.html,
+// which the panel title links with the current criteria.
+//
+// Labels: a category is named once, in its tallest segment (a type is Wiki or
+// print, so each side names its own), when that segment can carry a line; the residual
+// categories ("Weitere ...") and the gaps and fields print does not have, pale
+// and outlined like the hollow bar of the Zeit panel, stay unnamed. The text budget of the dashboard
+// allows no more, and the name of every segment is on hover and focus with
+// its count.
+const SVG = "http://www.w3.org/2000/svg";
 const COLORS = [
-  ["abgleich", "Druckabgleich"],
   ["typ", "Typ"],
+  ["abgleich", "Druckabgleich"],
   ["feld", "Feld"],
 ];
 const SHORT = ["Wiki", "Hauptb.", "Add. I", "Add. II"];
-const LABEL_ROW = 15;
+const HEAD = 16;
 const GAP = 8;
+// The Wiki column stands apart from the three print columns.
+const SIDE_GAP = 26;
+// Two line heights: a name needs room around it to read as the segment's.
+const MIN_LABEL = 28;
+const RESIDUAL = /^Weitere /;
 
-export function mount(root, core) {
+function svg(tag, attrs = {}, parent) {
+  const el = document.createElementNS(SVG, tag);
+  for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+  parent?.append(el);
+  return el;
+}
+
+export async function mount(root, core) {
+  await core.style("panel-holdings.css");
   const title = root.querySelector(".panel-title");
   const figure = root.querySelector(".panel-figure");
   const body = root.querySelector(".panel-body");
   const pick = document.createElement("select");
-  const pickLabel = document.createElement("label");
-  pickLabel.append("Farbe ", pick);
-  root.querySelector(".panel-tools").append(pickLabel);
-  const canvas = document.createElement("canvas");
-  canvas.tabIndex = 0;
-  canvas.setAttribute("role", "application");
-  canvas.setAttribute(
-    "aria-label",
-    "Bestand, eine Zelle je Wiki-Seite und Druckobjekt, nach Quelle. Pfeiltasten wählen eine Zelle, Eingabe öffnet sie.",
-  );
-  body.append(canvas);
-  const ctx = canvas.getContext("2d");
-  const ranges = [0, 1, 2, 3].map(() => [Infinity, -1]);
-  for (let unit = 0; unit < core.total; unit++) {
-    const range = ranges[core.source(unit)];
-    range[0] = Math.min(range[0], unit);
-    range[1] = Math.max(range[1], unit);
-  }
-  let blocks = [];
-  let pitch = 2;
-  let cursor = null;
-  const patterns = new Map();
+  pick.setAttribute("aria-label", "Bestand teilen nach");
+  root.querySelector(".panel-tools").append(pick);
+  const chart = svg("svg", {
+    role: "group",
+    "aria-label":
+      "Bestand je Quelle, jede Spalte ist der ganze Bestand ihrer Quelle. Pfeiltasten wechseln zwischen den Abschnitten, Eingabe wählt die Kategorie.",
+  });
+  body.append(chart);
+  const items = new Map();
+  let focusKey = null;
 
   const colorChoice = () => {
     const value = core.view("farbe");
@@ -53,7 +66,7 @@ export function mount(root, core) {
       ...COLORS.map(
         ([key, label]) =>
           new Option(
-            label,
+            key === "feld" ? "Feld " + core.fieldLabel(core.field) : label,
             key,
             false,
             key === colorChoice(),
@@ -63,105 +76,171 @@ export function mount(root, core) {
   }
   pick.onchange = () => core.setView("farbe", pick.value === "typ" ? null : pick.value);
 
-  // A proposal and an LLM value are hatched, so they never read as strong as
-  // a decision or a rule value would.
-  function fillFor(category, ratio) {
-    if (category.mark !== "proposed" && category.mark !== "llm") return category.color;
-    if (!patterns.has(category.color + ratio)) {
-      const tile = document.createElement("canvas");
-      const size = Math.max(4, Math.round(4 * ratio));
-      tile.width = tile.height = size;
-      const t = tile.getContext("2d");
-      t.fillStyle = "#fbf8f4";
-      t.fillRect(0, 0, size, size);
-      t.strokeStyle = category.color;
-      t.lineWidth = size / 2.4;
-      t.beginPath();
-      for (const shift of [-size, 0, size]) {
-        t.moveTo(shift, size);
-        t.lineTo(shift + size, 0);
-      }
-      t.stroke();
-      patterns.set(category.color + ratio, ctx.createPattern(tile, "repeat"));
+  // Per source and category: all units and the selected ones.
+  function counts(dim) {
+    const rows = [0, 1, 2, 3].map(() => dim.cats.map(() => [0, 0]));
+    for (let unit = 0; unit < core.total; unit++) {
+      const cell = rows[core.source(unit)][dim.values[unit]];
+      cell[0]++;
+      cell[1] += core.selected[unit];
     }
-    return patterns.get(category.color + ratio);
+    return rows;
   }
 
-  function layout(width, height) {
-    const color = colorDim().values;
-    const sizes = ranges.map(([first, last]) => last - first + 1);
-    const room = height - LABEL_ROW;
-    // The largest pitch at which all four blocks fit side by side.
-    pitch = Math.sqrt(((width - 3 * GAP) * room) / core.total);
-    for (;;) {
-      const rows = Math.floor(room / pitch);
-      const used = sizes.reduce((sum, n) => sum + Math.ceil(n / rows) * pitch, 0);
-      if (used + 3 * GAP <= width || pitch < 0.6) break;
-      pitch *= 0.98;
-    }
-    const rows = Math.max(1, Math.floor(room / pitch));
-    let x = 0;
-    blocks = ranges.map(([first, last], index) => {
-      const units = [];
-      for (let unit = first; unit <= last; unit++) units.push(unit);
-      units.sort(
-        (a, b) =>
-          color[a] - color[b] || core.selected[b] - core.selected[a] || a - b,
-      );
-      const columns = Math.ceil(units.length / rows);
-      const block = { index, x, columns, units, position: new Map() };
-      units.forEach((unit, at) => block.position.set(unit, at));
-      x += columns * pitch + GAP;
-      return block;
+  function describe(item) {
+    const dim = colorDim();
+    const cat = dim.cats[item.cat];
+    const side = item.source ? 1 : 0;
+    const lines = [
+      cat.label + ", " + core.SOURCES[item.source],
+      core.units(item.selected, side) + " gewählt von " + core.format(item.all),
+      Math.round((100 * item.all) / item.sourceSize) + " % der Quelle",
+    ];
+    if (cat.note) lines.push(cat.note);
+    return lines;
+  }
+
+  function focusable(g, item) {
+    g.setAttribute("tabindex", "-1");
+    g.setAttribute("role", "button");
+    g.setAttribute("aria-label", describe(item).slice(0, 2).join(", "));
+    const show = () => core.showTip(g, describe(item));
+    g.addEventListener("click", () => {
+      focusKey = item.key;
+      core.toggle(colorDim().key, item.cat);
     });
+    g.addEventListener("pointerenter", show);
+    g.addEventListener("pointerleave", () => core.hideTip());
+    g.addEventListener("focus", () => {
+      focusKey = item.key;
+      show();
+    });
+    g.addEventListener("blur", () => core.hideTip());
+    item.el = g;
+    items.set(item.key, item);
   }
 
-  function cellRect(block, at, ratio) {
-    const column = at % block.columns;
-    const row = Math.floor(at / block.columns);
-    const x0 = Math.round((block.x + column * pitch) * ratio);
-    const y0 = Math.round((LABEL_ROW + row * pitch) * ratio);
-    const x1 = Math.round((block.x + (column + 1) * pitch) * ratio);
-    const y1 = Math.round((LABEL_ROW + (row + 1) * pitch) * ratio);
-    return [x0, y0, Math.max(1, x1 - x0), Math.max(1, y1 - y0)];
+  // Hatching for a proposal or an LLM value, so neither reads as strong as a
+  // decision or a rule value would.
+  function hatch(defs, color, index) {
+    const id = "holdings-hatch-" + index;
+    const pattern = svg("pattern", { id, width: 4, height: 4, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
+    svg("rect", { width: 4, height: 4, fill: "#fbf8f4" }, pattern);
+    svg("line", { x1: 0, y1: 0, x2: 0, y2: 4, stroke: color, "stroke-width": 2.4 }, pattern);
+    return "url(#" + id + ")";
+  }
+
+  function fitText(text, room) {
+    const full = text.textContent;
+    if (text.getComputedTextLength() <= room) return;
+    let n = full.length;
+    while (n > 1 && text.getComputedTextLength() > room) text.textContent = full.slice(0, --n) + "…";
+    if (text.getComputedTextLength() > room) text.textContent = "";
   }
 
   function draw() {
     const width = body.clientWidth;
     const height = body.clientHeight;
     if (!width || !height) return;
-    const ratio = window.devicePixelRatio || 1;
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
-    layout(width, height);
+    const hadFocus = chart.contains(document.activeElement);
+    chart.replaceChildren();
+    items.clear();
+    chart.setAttribute("viewBox", `0 0 ${width} ${height}`);
     const dim = colorDim();
-    const style = getComputedStyle(document.documentElement);
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    for (const block of blocks)
-      block.units.forEach((unit, at) => {
-        ctx.globalAlpha = core.selected[unit] ? 1 : 0.2;
-        ctx.fillStyle = fillFor(dim.cats[dim.values[unit]], ratio);
-        ctx.fillRect(...cellRect(block, at, ratio));
-      });
-    ctx.globalAlpha = 1;
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    ctx.font = '600 11px "Source Sans 3", "Segoe UI", sans-serif';
-    ctx.fillStyle = style.getPropertyValue("--ink").trim();
-    ctx.textBaseline = "alphabetic";
-    for (const block of blocks) {
-      const room = block.columns * pitch + GAP - 3;
-      const full = core.SOURCES[block.index];
-      ctx.fillText(ctx.measureText(full).width <= room ? full : SHORT[block.index], block.x, 11);
+    const chosen = core.chosen(dim.key);
+    const rows = counts(dim);
+    const defs = svg("defs", {}, chart);
+    const fills = dim.cats.map((cat, index) =>
+      cat.mark === "proposed" || cat.mark === "llm" ? hatch(defs, cat.color, index) : cat.color,
+    );
+    const column = (width - SIDE_GAP - 2 * GAP) / 4;
+    const x = (s) => (s === 0 ? 0 : column + SIDE_GAP + (s - 1) * (column + GAP));
+    const room = height - HEAD - 1;
+    svg("line", { x1: column + SIDE_GAP / 2, x2: column + SIDE_GAP / 2, y1: 2, y2: height, class: "holdings-side" }, chart);
+
+    const segments = [];
+    for (let s = 0; s < 4; s++) {
+      const name = svg("text", { x: x(s), y: 11, class: "holdings-source" }, chart);
+      name.textContent = core.SOURCES[s];
+      if (name.getComputedTextLength() > column) name.textContent = SHORT[s];
+      const size = rows[s].reduce((n, [all]) => n + all, 0);
+      let y = HEAD;
+      for (const [cat, [all, selected]] of rows[s].entries()) {
+        if (!all) continue;
+        const h = (room * all) / size;
+        segments.push({ key: s + ":" + cat, source: s, cat, all, selected, sourceSize: size, x: x(s), y, h });
+        y += h;
+      }
     }
-    if (cursor !== null) {
-      const block = blocks[core.source(cursor)];
-      const [x, y, w, h] = cellRect(block, block.position.get(cursor), 1);
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = style.getPropertyValue("--ink").trim();
-      ctx.strokeRect(x - 3, y - 3, w + 6, h + 6);
+
+    const layer = svg("g", {}, chart);
+    for (const seg of segments) {
+      const category = dim.cats[seg.cat];
+      const g = svg("g", { class: "holdings-seg" }, layer);
+      if (chosen && !chosen.has(seg.cat)) g.classList.add("is-out");
+      g.setAttribute("aria-pressed", String(Boolean(chosen?.has(seg.cat))));
+      const top = Math.round(seg.y);
+      const bottom = Math.round(seg.y + seg.h);
+      const h = Math.max(1, bottom - top - (bottom - top > 3 ? 1 : 0));
+      svg("rect", { x: seg.x, y: top, width: column, height: h, class: "holdings-rest", fill: category.color, stroke: category.color }, g);
+      const share = seg.selected / seg.all;
+      if (seg.selected)
+        svg("rect", { x: seg.x, y: top, width: Math.max(1, column * share), height: h, class: "holdings-chosen", fill: fills[seg.cat] }, g);
+      if (category.mark === "gap" || category.mark === "none") g.classList.add("is-gap");
+      seg.y = top;
+      seg.h = h;
+      focusable(g, seg);
     }
+
+    // One name per category and side, in its tallest segment.
+    const best = new Map();
+    for (const seg of segments) {
+      const id = seg.cat;
+      const category = dim.cats[seg.cat];
+      const quiet = category.mark === "gap" || category.mark === "none";
+      if (RESIDUAL.test(category.label) || quiet || seg.h < MIN_LABEL) continue;
+      if (!best.has(id) || best.get(id).h < seg.h) best.set(id, seg);
+    }
+    for (const seg of best.values()) {
+      const text = svg("text", { x: seg.x + 4, y: seg.y + seg.h / 2, dy: "0.35em", class: "holdings-label" }, seg.el);
+      text.textContent = dim.cats[seg.cat].label;
+      fitText(text, column - 7);
+    }
+
+    const current = items.get(focusKey) || items.values().next().value;
+    if (!current) return;
+    focusKey = current.key;
+    current.el.setAttribute("tabindex", "0");
+    if (hadFocus) current.el.focus();
   }
+
+  chart.addEventListener("keydown", (event) => {
+    const current = items.get(focusKey);
+    if (!current) return;
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      core.toggle(colorDim().key, current.cat);
+      return;
+    }
+    const all = [...items.values()];
+    let next;
+    if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+      const col = all.filter((item) => item.source === current.source);
+      next = col[col.indexOf(current) + (event.key === "ArrowUp" ? -1 : 1)];
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      const source = current.source + (event.key === "ArrowLeft" ? -1 : 1);
+      const mid = current.y + current.h / 2;
+      next = all
+        .filter((item) => item.source === source)
+        .sort((a, b) => Math.abs(a.y + a.h / 2 - mid) - Math.abs(b.y + b.h / 2 - mid))[0];
+    } else return;
+    event.preventDefault();
+    if (!next) return;
+    current.el.setAttribute("tabindex", "-1");
+    next.el.setAttribute("tabindex", "0");
+    focusKey = next.key;
+    next.el.focus();
+  });
 
   function redraw() {
     fillPicker();
@@ -174,86 +253,9 @@ export function mount(root, core) {
     draw();
   }
 
-  function hit(event) {
-    const box = canvas.getBoundingClientRect();
-    const x = event.clientX - box.left;
-    const y = event.clientY - box.top - LABEL_ROW;
-    if (y < 0) return undefined;
-    const block = blocks.find((b) => x >= b.x && x < b.x + b.columns * pitch);
-    if (!block) return undefined;
-    const at = Math.floor(y / pitch) * block.columns + Math.floor((x - block.x) / pitch);
-    return block.units[at];
-  }
-
-  function describe(unit) {
-    const dim = colorDim();
-    return [
-      core.title(unit),
-      core.meta(unit),
-      dim.label + ": " + dim.cats[dim.values[unit]].label,
-    ];
-  }
-
-  function point(unit) {
-    const block = blocks[core.source(unit)];
-    const [x, y, w, h] = cellRect(block, block.position.get(unit), 1);
-    const box = canvas.getBoundingClientRect();
-    return { x: box.left + x + w / 2, y: box.top + y + h };
-  }
-
-  canvas.addEventListener("pointermove", (event) => {
-    const unit = hit(event);
-    if (unit === undefined) core.hideTip();
-    else core.showTip({ x: event.clientX + 12, y: event.clientY + 4 }, describe(unit));
-  });
-  canvas.addEventListener("pointerleave", () => core.hideTip());
-  canvas.addEventListener("click", (event) => {
-    const unit = hit(event);
-    if (unit === undefined) return;
-    cursor = unit;
-    draw();
-    core.open(unit, canvas);
-  });
-  canvas.addEventListener("focus", () => {
-    if (cursor === null) return;
-    core.showTip(point(cursor), describe(cursor));
-  });
-  canvas.addEventListener("blur", () => core.hideTip());
-  canvas.addEventListener("keydown", (event) => {
-    if (event.ctrlKey || event.metaKey || event.altKey) return;
-    if ((event.key === "Enter" || event.key === " ") && cursor !== null) {
-      event.preventDefault();
-      core.hideTip();
-      core.open(cursor, canvas);
-      return;
-    }
-    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: "up", ArrowDown: "down" }[event.key];
-    if (step === undefined) return;
-    event.preventDefault();
-    if (cursor === null) {
-      cursor = blocks.flatMap((b) => b.units).find((unit) => core.selected[unit]) ?? 0;
-    } else {
-      let block = blocks[core.source(cursor)];
-      let at = block.position.get(cursor);
-      if (typeof step === "number") {
-        at += step;
-        // Arrow keys run on into the neighbouring block.
-        if (at < 0 && block.index > 0) {
-          block = blocks[block.index - 1];
-          at = block.units.length - 1;
-        } else if (at >= block.units.length && block.index < 3) {
-          block = blocks[block.index + 1];
-          at = 0;
-        }
-      } else at += step === "up" ? -block.columns : block.columns;
-      at = Math.max(0, Math.min(block.units.length - 1, at));
-      cursor = block.units[at];
-    }
-    draw();
-    core.showTip(point(cursor), describe(cursor));
-  });
-
   new ResizeObserver(draw).observe(body);
+  // Labels are measured; a web font that arrives later changes their width.
+  document.fonts?.ready.then(draw);
   core.subscribe(redraw);
   redraw();
 }

@@ -2,7 +2,8 @@
 // shared by the dashboard panel (panel-network.js) and netz.html (network.js).
 //
 // Every figure shows its own proposals: print objects as dots on the left,
-// Wiki targets as dots on the right, each proposal as a dashed line between
+// targets as dots on the right (a target is one publication of a Wiki page or
+// a whole Wiki page), each proposal as a dashed line between
 // them, so a pair reads as a dash, a fan converges, a fork spreads and a
 // tangle crosses. The figures stand in a band, one class after the other from
 // clean to tangled.
@@ -15,20 +16,24 @@
 const SVG = "http://www.w3.org/2000/svg";
 export const GIANT_NODES = 100;
 export const CLASSES = [
-  { key: "pair", label: "Paare", one: "Paar", def: "ein Druckobjekt, ein Wiki-Ziel" },
-  { key: "fan", label: "Fächer", one: "Fächer", def: "mehrere Druckobjekte, ein Wiki-Ziel" },
-  { key: "fork", label: "Gabeln", one: "Gabel", def: "ein Druckobjekt, mehrere Wiki-Ziele" },
-  { key: "tangle", label: "Knäuel", one: "Knäuel", def: "mehrere Druckobjekte, mehrere Wiki-Ziele" },
+  { key: "pair", label: "Paare", one: "Paar", def: "ein Druckobjekt, ein Ziel" },
+  { key: "fan", label: "Fächer", one: "Fächer", def: "mehrere Druckobjekte, ein Ziel" },
+  { key: "fork", label: "Gabeln", one: "Gabel", def: "ein Druckobjekt, mehrere Ziele" },
+  { key: "tangle", label: "Knäuel", one: "Knäuel", def: "mehrere Druckobjekte, mehrere Ziele" },
   {
     key: "giant",
     label: "Großkomponente",
     one: "Großkomponente",
-    def: "mehr als " + GIANT_NODES + " Druckobjekte und Wiki-Ziele",
+    def: "mehr als " + GIANT_NODES + " Druckobjekte und Ziele",
   },
 ];
 export const GIANT = 4;
+// Tooltip line naming what a target is, since "Ziel" alone leaves it open.
+export const TARGET_RULE = "Ein Ziel ist eine Publikation einer Wiki-Seite oder eine ganze Wiki-Seite";
 // Tooltip line for the disc, since its size is the one encoding a reader cannot guess.
-export const AREA_RULE = "Jedes Druckobjekt und jedes Wiki-Ziel nimmt in allen Figuren dieselbe Fläche ein";
+export const AREA_RULE = "Jedes Druckobjekt und jedes Ziel nimmt in allen Figuren dieselbe Fläche ein";
+// The sides of every figure, said in the tooltips rather than written on the disc.
+export const SIDE_RULE = "Druckobjekte links und dunkel, Ziele rechts und violett";
 const SHAPE_CLASS = { "one-one": 0, "many-one": 1, "one-many": 2, "many-many": 3 };
 const LABEL = 15;
 const DISC_GAP = 22;
@@ -191,8 +196,9 @@ function bodyPaths(comp, cx, cy, r) {
 }
 
 // opts: label, href(comp), open(comp, event) or null, state(comp) -> "on" | "out" | "off",
-// current(comp), chosen(cls), toggle(cls), describe(comp), describeClass(cls),
-// tip(target, lines), hideTip().
+// current(comp), pressed(comp) (a figure that switches a choice: a button with
+// aria-pressed; a modified click still follows its href), chosen(cls),
+// toggle(cls), describe(comp), describeClass(cls), tip(target, lines), hideTip().
 export function createFigure(container, prep, opts) {
   const svg = el("svg", { class: "network-figure", role: "group", "aria-label": opts.label });
   container.append(svg);
@@ -283,13 +289,6 @@ export function createFigure(container, prep, opts) {
       const item = classButton(GIANT, svg);
       const text = el("text", { class: "network-label network-body-label", x: body.cx, y: body.cy + 4, "text-anchor": "middle" }, item);
       text.textContent = CLASSES[GIANT].label;
-      for (const [word, x, anchor] of [
-        ["Druck", body.cx - body.r * 0.86, "start"],
-        ["Wiki", body.cx + body.r * 0.86, "end"],
-      ]) {
-        const side = el("text", { class: "network-side", x, y: body.cy - body.r * 0.45, "text-anchor": anchor }, svg);
-        side.textContent = word;
-      }
     }
     glyphOrder = prep.order.filter((c) => glyphs.has(c.index));
     focusClass = Math.min(focusClass, classItems.length - 1);
@@ -317,6 +316,10 @@ export function createFigure(container, prep, opts) {
       link.setAttribute("href", opts.href(comp));
       if (opts.current?.(comp)) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
+      if (opts.pressed) {
+        link.setAttribute("role", "button");
+        link.setAttribute("aria-pressed", String(Boolean(opts.pressed(comp))));
+      }
       link.setAttribute("tabindex", "-1");
     }
     for (const { cls, node } of classItems) {

@@ -78,6 +78,12 @@
 // column's list of active criteria and is written to and restored from the
 // URL (a criterion in the URL waits until its dimension is registered). Set
 // `short` to a short label for that list if `label` is long.
+// Two widenings serve a dimension with many categories, such as one category
+// per component of the proposal network: `values` may be a Uint16Array, and
+// `also(unit, cat)` may name further categories a unit belongs to (a Wiki
+// page whose targets lie in several components). A criterion then keeps a
+// unit whose value or any `also` category is chosen; tally counts a unit only
+// under its value, so such a dimension stays out of the filter column.
 //
 // Shared field. core.field is the field the filter column shows (one of
 // core.fields, e.g. "Verlag"); core.setField(f) changes it. A panel about a
@@ -125,12 +131,12 @@
 // On a load failure write one short sentence into .panel-body and stop.
 //
 // Budget. The density check (work profile, 1280 x 800) allows the whole first
-// screen 70 text elements, 45 controls and 12 text styles; filter column,
-// header, Bestand and Zeit use 50, 23 and 10. Each further panel therefore
-// keeps to about 10 visible text elements (SVG text counts) and 10 buttons
-// or inputs (focusable SVG marks with a roving tabindex do not add controls),
-// and reuses the styles in place: chart labels 12px in --ink, the figure as
-// .panel-figure sets it.
+// screen 70 text elements, 45 controls and 12 text styles, and the four panels
+// with the filter column and header use the text elements up to that limit.
+// A label a panel adds is therefore paid for by one it removes (SVG text
+// counts; focusable SVG marks with a roving tabindex add no controls), and a
+// panel reuses the styles in place: chart labels 12px in --ink, the figure as
+// .panel-figure sets it. The colour roles stand at ROLES in unit-model.js.
 import { count, dimensions, fieldLabel, SOURCES, unitHelpers } from "./unit-model.js";
 
 const RESERVED = new Set(["k", "merkmal", "einheit"]);
@@ -181,8 +187,12 @@ export function createCore(data, params) {
 
   function passes(unit, except) {
     const skip = except === undefined ? [] : [].concat(except);
-    for (const [key, chosen] of criteria)
-      if (!skip.includes(key) && !chosen.has(dims.get(key).values[unit])) return false;
+    for (const [key, chosen] of criteria) {
+      if (skip.includes(key)) continue;
+      const dim = dims.get(key);
+      if (chosen.has(dim.values[unit])) continue;
+      if (!dim.also || ![...chosen].some((cat) => dim.also(unit, cat))) return false;
+    }
     return true;
   }
 
@@ -329,8 +339,9 @@ export function createCore(data, params) {
     register(dim) {
       if (!/^[a-z][a-z0-9-]*$/.test(dim.key) || dims.has(dim.key))
         throw new Error("Dimension key taken or malformed: " + dim.key);
-      if (!(dim.values instanceof Uint8Array) || dim.values.length !== total)
-        throw new Error("Dimension " + dim.key + " needs a Uint8Array over all units");
+      const typed = dim.values instanceof Uint8Array || dim.values instanceof Uint16Array;
+      if (!typed || dim.values.length !== total)
+        throw new Error("Dimension " + dim.key + " needs a Uint8Array or Uint16Array over all units");
       for (const value of dim.values)
         if (!dim.cats[value]) throw new Error("Dimension " + dim.key + " has an unknown category " + value);
       dims.set(dim.key, dim);

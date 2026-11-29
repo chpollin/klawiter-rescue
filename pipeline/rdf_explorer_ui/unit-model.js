@@ -40,6 +40,36 @@ export const PERIODS = [
   ["1980–1999", 1999],
   ["Ab 2000", Infinity],
 ];
+// Colour roles of the dashboard and the deep pages. One hue family carries one
+// meaning on a screen, so two meanings shown side by side never share a hue:
+//   accent    burgundy (--accent in overview.css): selection, links, focus;
+//             no data category uses it
+//   loss      vermilion (--loss): a value lost on its way to the TEI export
+//   wiki      blues: Wiki page types and the Wiki source
+//   print     greens and olives: print types and the three print volumes
+//   proposal  violets (--proposal): print match, network classes and the
+//             proposal lines; always hatched or dashed, never solid as a decision
+//   field     the field states: a rule value dark neutral, an LLM value ochre
+//             and hatched, an unrecorded method mid neutral, gaps pale sand
+//   count     neutral (--count): bars that only count, as in the Zeit panel
+//   gap       pale and hollow: no value, no year, no read type
+// The period and text-share ramps colour only bestand.html, one at a time.
+// Marks keep 3:1 against the paper ground except gaps, which stay pale on
+// purpose and carry an outline where they are drawn. The CSS tokens in
+// overview.css repeat the values of `ROLES`.
+export const ROLES = {
+  accent: "#73334c",
+  loss: "#c2401f",
+  proposal: "#7b4f9e",
+  print: "#3f3532",
+  count: "#6f6460",
+  rule: "#4f4541",
+  llm: "#ab6c28",
+  open: "#938880",
+  gap: "#ddd3c9",
+  ruleGap: "#c4a98f",
+  bar: "#877b74",
+};
 const WIKI_TYPES = {
   "secondary-literature": "Sekundärliteratur",
   fiction: "Erzählende Prosa",
@@ -55,17 +85,11 @@ const PRINT_TYPES = {
   reference: "Verweis",
   "": "Ohne gelesenen Typ",
 };
-const PALETTE = [
-  "#527c8f",
-  "#ab6c28",
-  "#306763",
-  "#9a5b75",
-  "#604a75",
-  "#8a8f3c",
-  "#576791",
-  "#b05d4a",
-  "#8c8279",
-];
+// Two separate families: Wiki types in blues, print types in greens, each
+// ending in its residual category; "Ohne gelesenen Typ" is a gap.
+const WIKI_COLORS = ["#1f4e79", "#3a7ca5", "#2a8a9a", "#5464a8", "#5d93ba", "#74889a"];
+const PRINT_COLORS = ["#2f6b3f", "#6c8a2a", "#1d4f3a", "#4f9a72", "#85852f", "#e6e0d8", "#7d8b78"];
+export const PROPOSAL_COLORS = ["#9a7bbf", "#8462ad", "#7b4f9e", "#583882", "#3e2560"];
 export const FIELD_NAMES = {
   year: "Jahr",
   yearRaw: "Jahr",
@@ -132,11 +156,12 @@ export function dimensions(data, total, wikiCount) {
       values[unit] = pick(unit < wikiCount, unit < wikiCount ? unit : unit - wikiCount);
     return values;
   };
-  const cats = (labels, colors, marks) =>
+  const cats = (labels, colors, marks, notes) =>
     labels.map((label, index) => ({
       label,
       color: colors?.[index],
       mark: marks?.[index],
+      note: notes?.[index],
     }));
   const period = (year) =>
     year === null ? 5 : PERIODS.findIndex(([, end]) => year <= end);
@@ -152,16 +177,23 @@ export function dimensions(data, total, wikiCount) {
     {
       key: "quelle",
       label: "Quelle",
-      cats: cats(SOURCES, ["#604a75", "#527c8f", "#ab6c28", "#306763"]),
+      cats: cats(SOURCES, [WIKI_COLORS[0], PRINT_COLORS[2], PRINT_COLORS[1], PRINT_COLORS[3]]),
       values: fill((isWiki, i) => (isWiki ? 0 : 1 + print.volume[i])),
     },
     {
+      // A target is one publication of a Wiki page or a whole Wiki page.
       key: "abgleich",
       label: "Druckabgleich",
       cats: cats(
         ["Ohne Vorschlag", "Ein Ziel", "Mehrere Ziele", "Ein und mehrere Ziele"],
-        ["#cfcac4", "#527c8f", "#9a5b75", "#604a75"],
+        ["#ddd5ce", PROPOSAL_COLORS[1], PROPOSAL_COLORS[3], PROPOSAL_COLORS[2]],
         [undefined, "proposed", "proposed", "proposed"],
+        [
+          "Kein Druckobjekt ist für die Seite vorgeschlagen, oder das Druckobjekt hat keinen Vorschlag.",
+          "Druckobjekt mit genau einem vorgeschlagenen Ziel, oder Wiki-Seite, die nur solche Druckobjekte vorschlagen. Ein Ziel ist eine Publikation oder eine ganze Wiki-Seite.",
+          "Druckobjekt mit mehreren vorgeschlagenen Zielen, oder Wiki-Seite, die nur solche Druckobjekte vorschlagen.",
+          "Nur Wiki-Seiten: Die Seite schlagen Druckobjekte mit einem Ziel und Druckobjekte mit mehreren Zielen vor.",
+        ],
       ),
       values: fill((isWiki, i) =>
         isWiki ? wiki.reach[i] : Math.min(print.targets[i], 2),
@@ -172,7 +204,7 @@ export function dimensions(data, total, wikiCount) {
       label: "Zeitraum",
       cats: cats(
         [...PERIODS.map(([label]) => label), "Ohne Jahr"],
-        ["#d3e3e0", "#a5c6c1", "#73a39d", "#467d77", "#27544f", "#cfc9c3"],
+        ["#d3e3e0", "#a5c6c1", "#73a39d", "#467d77", "#27544f", "#f2eee8"],
         [, , , , , "gap"],
       ),
       values: fill((isWiki, i) => period((isWiki ? wiki : print).year[i])),
@@ -180,12 +212,11 @@ export function dimensions(data, total, wikiCount) {
     {
       key: "typ",
       label: "Typ",
-      cats: cats(typeLabels, [
-        ...PALETTE.slice(0, wikiKeys.length + 1),
-        ...PALETTE.slice(0, printKeys.length - 1),
-        "#cfc9c3",
-        PALETTE[8],
-      ]),
+      cats: cats(
+        typeLabels,
+        [...WIKI_COLORS, ...PRINT_COLORS],
+        typeLabels.map((label) => (label === PRINT_TYPES[""] ? "gap" : undefined)),
+      ),
       values: fill((isWiki, i) => {
         if (isWiki) {
           const at = wikiKeys.indexOf(wiki.type[i]);
@@ -208,7 +239,7 @@ export function dimensions(data, total, wikiCount) {
           "Verfahren offen",
           "Im Druck kein Feld",
         ],
-        ["#ddd3c9", "#c4a98f", "#527c8f", "#ab6c28", "#776686", "#f1ece5"],
+        [ROLES.gap, ROLES.ruleGap, ROLES.rule, ROLES.llm, ROLES.open, "#f1ece5"],
         ["gap", "gap", undefined, "llm", undefined, "none"],
       ),
       values: fill((isWiki, i) => (isWiki ? wiki : print).fields[field][i]),

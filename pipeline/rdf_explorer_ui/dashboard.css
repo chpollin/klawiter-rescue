@@ -30,38 +30,79 @@
   min-height: 0;
   font-size: 0.84rem;
 }
-.filter-criteria {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem;
-  font-size: 0.8rem;
-}
-.filter-criteria:has(#criteria:empty):has(#criteria-clear[hidden]) {
-  display: none;
-}
-/* Chips and the clear button wrap as one row. */
-.filter-criteria #criteria {
-  display: contents;
-}
-#criteria button {
-  padding: 0.05rem 0.5rem;
-  text-align: left;
-}
-.filter-units,
+.filter-head,
 .filter-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 4.2rem 4.2rem;
   column-gap: 0.4rem;
   align-items: center;
 }
+/* The head line holds the active criteria at the left and the two column
+   heads at the right; it keeps one line's height whatever is chosen. */
+.filter-head {
+  position: relative;
+  min-height: 1.5rem;
+}
 .filter-units {
-  margin: 0.35rem 0 0;
   color: var(--muted);
   font-size: 0.7rem;
   text-align: center;
 }
-.filter-units span:first-child {
-  grid-column: 2;
+.filter-criteria {
+  min-width: 0;
+  font-size: 0.8rem;
+}
+.criteria-box {
+  display: flex;
+  min-width: 0;
+}
+#criteria {
+  display: flex;
+  min-width: 0;
+}
+#criteria button {
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.05rem 0.45rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+#criteria-more {
+  padding: 0.05rem 0.45rem;
+  font-size: inherit;
+}
+#criteria-more::after {
+  content: " ▾";
+}
+.filter-criteria.is-folded .criteria-box {
+  display: none;
+}
+/* All criteria open over the filter rows, wrapped, with the clear button. */
+.filter-criteria.is-open .criteria-box {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 0.2rem);
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  padding: 0.45rem;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  box-shadow: 0 6px 18px rgb(48 40 38 / 0.14);
+}
+.filter-criteria.is-open #criteria {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  max-width: 100%;
+}
+.filter-criteria.is-open #criteria button {
+  white-space: normal;
 }
 .filter-dim {
   display: grid;
@@ -104,38 +145,27 @@
 }
 .filter-label {
   display: flex;
-  align-items: baseline;
-  gap: 0.35rem;
+  min-width: 0;
+}
+.filter-label > span {
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-/* The colour key of the Bestand panel stands at the rows of its dimension. */
-.filter-row.is-colored .filter-label::before {
-  content: "";
-  flex: none;
-  width: 0.62rem;
-  height: 0.62rem;
-  background: var(--fill);
-  outline: 1px solid rgb(48 40 38 / 0.28);
+.filter-row[hidden],
+.filter-dim[hidden] {
+  display: none;
 }
-.filter-row.is-colored:is([data-mark="proposed"], [data-mark="llm"])
-  .filter-label::before {
-  background: repeating-linear-gradient(
-    135deg,
-    var(--fill) 0 2px,
-    #fff 2px 4px
-  );
-}
+/* The bars only count, so they take the neutral count role, not a category hue. */
 .filter-bar {
   height: 0.5rem;
   background: linear-gradient(
       to right,
-      #b48a9a var(--w, 0%),
+      #877b74 var(--w, 0%),
       transparent var(--w, 0%)
     ),
-    #eee5df;
+    #eee7e1;
 }
 .filter-row[aria-pressed="true"] .filter-bar {
   background: linear-gradient(
@@ -182,8 +212,11 @@
   text-decoration: underline;
 }
 .panel-figure {
+  min-width: 0;
+  overflow: hidden;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
 }
 .panel-tools {
   margin-inline-start: auto;
@@ -207,9 +240,6 @@
   margin: 0.4rem 0;
 }
 
-.panel-body > canvas {
-  cursor: crosshair;
-}
 .time-hit {
   fill: transparent;
 }

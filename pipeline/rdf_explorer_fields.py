@@ -13,6 +13,12 @@ read from an existing artifact:
   in a biblStruct the page describes, and whether it is literally the flat
   value.
 
+A literally equal TEI value can come two ways: the biblStruct built from the
+flat record carries the value with the record's producer in @resp (an LLM
+value keeps `#app-llm`), or a publication of the layer gives the same value
+by its own rule. `teiLlm` lists per field the pages whose equal value the TEI
+marks `#app-llm`, so the explorer keeps an LLM value visible as one there.
+
 Presence in the flat RDF is no stage of its own: the explorer reads a value
 from the flat graph, so a pair has an RDF value exactly when its origin is a
 producer. The print records are left out because they give no comparable
@@ -52,32 +58,36 @@ EVIDENCE = [
 ]
 REVIEWS = ["not-reviewed", "proposed", "contested", "confirmed"]
 TEI_STATES = ["same", "different", "added", "absent", "no-publication"]
+LLM_RESP = "#app-llm"
 # Field states of the projection that count as a decision of a person or rule.
 CONFIRMED = {"confirmed", "approved"}
 
 
+def _tei_nodes(element: ET.Element, field: str) -> list[tuple[str, str | None]]:
+    """The values one TEI biblStruct gives for a field, in the form the flat
+    value has, each with the @resp of the element that carries it."""
+    if field == "Jahr":
+        pairs = [(d.get("when"), d) for d in element.iter(NS + "date")]
+    elif field == "Sprache":
+        pairs = [(t.get("mainLang"), t) for t in element.iter(NS + "textLang")]
+    elif field == "Seitenzahl":
+        pairs = [
+            (m.get("quantity") or (m.text or "").strip(), m)
+            for m in element.iter(NS + "measure")
+        ]
+    else:
+        if field == "Übersetzer":
+            nodes = [n for n in element.iter() if n.get("role") == "translator"]
+        else:
+            tag = {"Verlag": "publisher", "Ort": "pubPlace"}[field]
+            nodes = list(element.iter(NS + tag))
+        pairs = [((n.text or "").strip(), n) for n in nodes]
+    return [(value, node.get("resp")) for value, node in pairs if value]
+
+
 def _tei_values(element: ET.Element, field: str) -> list[str]:
     """The values one TEI biblStruct gives for a field, in the form the flat value has."""
-    if field == "Jahr":
-        return [d.get("when") for d in element.iter(NS + "date") if d.get("when")]
-    if field == "Sprache":
-        return [
-            t.get("mainLang")
-            for t in element.iter(NS + "textLang")
-            if t.get("mainLang")
-        ]
-    if field == "Seitenzahl":
-        return [
-            m.get("quantity") or m.text.strip()
-            for m in element.iter(NS + "measure")
-            if m.get("quantity") or (m.text or "").strip()
-        ]
-    if field == "Übersetzer":
-        nodes = [n for n in element.iter() if n.get("role") == "translator"]
-    else:
-        tag = {"Verlag": "publisher", "Ort": "pubPlace"}[field]
-        nodes = list(element.iter(NS + tag))
-    return [n.text.strip() for n in nodes if (n.text or "").strip()]
+    return [value for value, _ in _tei_nodes(element, field)]
 
 
 def read_tei(path: Path = TEI) -> dict[int, dict]:
@@ -97,7 +107,10 @@ def read_tei(path: Path = TEI) -> dict[int, dict]:
         for el in root.iter(NS + "bibl")
         if el.get("type") == "wikiPage"
     }
-    pages = {page: {"corresp": set(), "values": defaultdict(set)} for page in sources}
+    pages = {
+        page: {"corresp": set(), "values": defaultdict(set), "llm": defaultdict(set)}
+        for page in sources
+    }
     for relation in root.iter(NS + "relation"):
         if relation.get("name") != "describes":
             continue
@@ -107,7 +120,10 @@ def read_tei(path: Path = TEI) -> dict[int, dict]:
             continue
         pages[page]["corresp"].add(struct.get("corresp"))
         for field in FIELD_KEYS:
-            pages[page]["values"][field].update(_tei_values(struct, field))
+            for value, resp in _tei_nodes(struct, field):
+                pages[page]["values"][field].add(value)
+                if resp == LLM_RESP:
+                    pages[page]["llm"][field].add(value)
     return pages
 
 
@@ -129,13 +145,14 @@ def route(model: dict, projection: dict, tei: dict[int, dict]) -> dict:
     """One code per page and field: origin, evidence, review and TEI digits."""
     pages = sorted(model["pages"], key=lambda p: (KINDS.index(p["kind"]), p["id"]))
     codes = {field: [] for field in FIELD_KEYS}
+    tei_llm = {field: [] for field in FIELD_KEYS}
     checks = {"teiCompared": 0, "teiDiffering": 0, "teiMissingPages": 0}
     for page in pages:
         row = projection[page["id"]]
         entry = tei.get(page["id"])
         if entry is None:
             checks["teiMissingPages"] += 1
-            entry = {"corresp": set(), "values": {}}
+            entry = {"corresp": set(), "values": {}, "llm": {}}
         # A biblStruct carrying the page's own @id is built from the flat record,
         # so its values must equal the projection's; a difference marks a stale export.
         from_record = row.get("@id") in entry["corresp"]
@@ -155,6 +172,8 @@ def route(model: dict, projection: dict, tei: dict[int, dict]) -> dict:
                     state = "no-publication"
                 elif flat in exported:
                     state = "same"
+                    if flat in entry["llm"].get(field, set()):
+                        tei_llm[field].append(len(codes[field]))
                 else:
                     state = "different" if exported else "absent"
                 if from_record:
@@ -184,6 +203,7 @@ def route(model: dict, projection: dict, tei: dict[int, dict]) -> dict:
             kind=[KINDS.index(p["kind"]) for p in pages],
         ),
         codes=codes,
+        teiLlm=tei_llm,
         checks=checks,
     )
 

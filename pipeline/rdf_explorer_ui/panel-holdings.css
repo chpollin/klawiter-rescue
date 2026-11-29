@@ -1,0 +1,42 @@
+/* Bestand panel. A segment's selected part is solid in its category colour;
+   the rest of the category is a light area with an outline in that colour, so
+   its edge stays clean. A gap category stays pale with a neutral outline. */
+.holdings-source {
+  fill: var(--ink);
+  font-size: 12px;
+}
+.holdings-side {
+  stroke: var(--rule);
+}
+.holdings-seg {
+  cursor: pointer;
+  outline: none;
+}
+.holdings-rest {
+  fill-opacity: 0.14;
+  stroke-width: 1;
+}
+.holdings-seg.is-gap .holdings-rest {
+  fill-opacity: 0.5;
+  stroke: #a89a8e;
+}
+.holdings-seg.is-out {
+  opacity: 0.45;
+}
+.holdings-seg:hover .holdings-rest {
+  fill-opacity: 0.3;
+}
+.holdings-seg:focus-visible .holdings-rest,
+.holdings-seg[aria-pressed="true"] .holdings-rest {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.holdings-label {
+  fill: var(--ink);
+  font-size: 12px;
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}

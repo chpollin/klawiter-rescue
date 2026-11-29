@@ -3,8 +3,13 @@
 // pairs in the selection. Links keep the colour of the pair's origin, quietly,
 // and an LLM value is drawn hatched so that it never looks stronger than a rule
 // value. The one strong mark is a loss: the share of a link whose value existed
-// and does not reach the TEI unchanged runs through it as a burgundy strand, as
-// in the Feldweg panel of the dashboard.
+// and does not reach the TEI unchanged runs through it as a strand in the loss
+// colour, as in the Feldweg panel of the dashboard. A value is lost only where
+// the export could carry it; a page function without a publication layer (an
+// author page becomes a person in the TEI) gives no publication as expected,
+// so its state stands apart from the edition page that lacks one.
+import { ROLES } from "./unit-model.js";
+
 const $ = (id) => document.getElementById(id);
 const count = new Intl.NumberFormat("de");
 const SVG = "http://www.w3.org/2000/svg";
@@ -105,19 +110,23 @@ const STAGES = [
         "Die Seite hat Publikationen im TEI, keine trägt das Feld.",
       ],
       "no-publication": [
-        "Seite ohne Publikation",
-        "Die Seite gibt im TEI keine Publikation, etwa eine Autorenseite ohne Publikationsschicht. Ihr Feld erreicht den Export nicht.",
+        "Seitenart ohne Publikation",
+        "Nicht exportiert: Autorenseiten, Werkübersichten und andere Seiten ohne Publikationsschicht geben im TEI keine Publikation. Das ist erwartet, kein Verlust.",
+      ],
+      "edition-no-publication": [
+        "Ausgabe ohne Publikation",
+        "Eine Ausgabenseite gibt im TEI keine Publikation, ihr Wert erreicht den Export nicht.",
       ],
     },
   },
 ];
 // Origin colours match the field states of the holdings page.
 const ORIGIN_FILL = {
-  regex: "#527c8f",
+  regex: ROLES.rule,
   llm: "url(#hatch-llm)",
-  "rule-gap": "#c4a98f",
-  missing: "#ddd3c9",
-  other: "#776686",
+  "rule-gap": ROLES.ruleGap,
+  missing: ROLES.gap,
+  other: ROLES.open,
 };
 const fieldLabel = (field) => (field === "Seitenzahl" ? "Umfang" : field);
 const pairs = (n) => count.format(n) + (n === 1 ? " Paar" : " Paare");
@@ -150,23 +159,34 @@ async function load() {
 }
 
 function init(data) {
-  const stageKeys = STAGES.map((stage) => data.stages[stage.key]);
+  // The TEI stage gains one state after the data's own: no publication on an
+  // edition page, the one page function whose export would carry the value.
+  const stageKeys = STAGES.map((stage, col) =>
+    col === 3 ? [...data.stages.tei, "edition-no-publication"] : data.stages[stage.key],
+  );
+  const noPublication = data.stages.tei.indexOf("no-publication");
+  const editionLost = data.stages.tei.length;
+  const edition = data.kinds.indexOf("edition-page");
   // Decode every pair once: [page index, field index, origin, evidence, review, tei].
   const units = [];
   for (const [f, field] of data.fields.entries())
-    for (const [i, code] of data.codes[field].entries())
+    for (const [i, code] of data.codes[field].entries()) {
+      const tei = code % 10;
       units.push([
         i,
         f,
         Math.floor(code / 1000),
         Math.floor(code / 100) % 10,
         Math.floor(code / 10) % 10,
-        code % 10,
+        tei === noPublication && data.pages.kind[i] === edition ? editionLost : tei,
       ]);
+    }
   const catKey = (col, index) => stageKeys[col][index];
   const gaps = new Set(["rule-gap", "missing"].map((key) => data.stages.origin.indexOf(key)));
-  const lossStates = new Set(["different", "absent", "no-publication"].map((key) => data.stages.tei.indexOf(key)));
-  // A value existed and the TEI lacks it, holds another one or has no publication for the page.
+  const lossStates = new Set(
+    ["different", "absent", "edition-no-publication"].map((key) => stageKeys[3].indexOf(key)),
+  );
+  // A value existed and the TEI lacks it, holds another one or has no publication for an edition page.
   const lost = (unit) => !gaps.has(unit[2]) && lossStates.has(unit[5]);
   const label = (col, index) => STAGES[col].cats[catKey(col, index)]?.[0] ?? catKey(col, index);
 
@@ -283,7 +303,7 @@ function init(data) {
     const defs = svg("defs", {}, host);
     for (const [id, color, ground] of [
       ["hatch-llm", "#ab6c28", "#f3e3d2"],
-      ["hatch-loss", "#73334c", "#f3e7ea"],
+      ["hatch-loss", ROLES.loss, "#f7e6e1"],
     ]) {
       const hatch = svg(
         "pattern",
@@ -307,7 +327,7 @@ function init(data) {
         "Für diese Auswahl gibt es keine Paare.";
       return;
     }
-    const right = width < 760 ? 150 : 175;
+    const right = width < 760 ? 196 : 210;
     const layout = d3
       .sankey()
       .nodeId((d) => d.id)
@@ -370,7 +390,7 @@ function init(data) {
           {
             d,
             class: "flow-lost",
-            stroke: origin === "llm" ? "url(#hatch-loss)" : "#73334c",
+            stroke: origin === "llm" ? "url(#hatch-loss)" : ROLES.loss,
             "stroke-width": strand,
             transform: "translate(0 " + Math.max(0, (link.width - strand) / 2) + ")",
           },

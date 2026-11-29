@@ -16,7 +16,7 @@ const panel = '[data-panel="network"]';
 async function ready(page) {
   await page.locator("#dash:not([hidden])").waitFor();
   await page.locator(`${panel} .network-glyph`).first().waitFor();
-  await page.locator('[data-panel="holdings"] canvas').waitFor();
+  await page.locator('[data-panel="holdings"] .holdings-seg').first().waitFor();
 }
 
 const figure = (page, name) => page.locator(`[data-panel="${name}"] .panel-figure`).innerText();
@@ -49,11 +49,13 @@ async function check() {
     await ready(page);
     const data = await page.evaluate(() => fetch("network.json").then((r) => r.json()));
 
-    // Default state: one figure per component, and one number at rest.
+    // Default state: one figure per component; at rest the print objects and
+    // Wiki pages in the network, each in its own unit.
     assert.equal(await page.locator(`${panel} .network-glyph`).count(), data.components.length);
     const rest = await figure(page, "network");
-    assert.match(rest, /^[\d.]+ Komponenten$/);
-    assert.equal(Number(rest.replace(/\D/g, "")), data.components.length);
+    const parts = rest.match(/^im Netz ([\d.]+) Druckobjekte, ([\d.]+) Wiki-Seiten$/);
+    assert(parts, rest);
+    assert.equal(Number(parts[1].replace(/\./g, "")), data.print.id.length);
     assert.equal(await page.locator(`${panel} .network-body`).count(), 1);
     assert.equal(await page.locator(`${panel} [tabindex="0"]`).count(), 2, "one tab stop for classes, one for figures");
 
@@ -70,10 +72,10 @@ async function check() {
 
     // A filter criterion changes the number and the drawing.
     const drawnBefore = await states(page);
-    await page.locator("#f-typ-2").click();
+    await page.locator("#f-abgleich-1").click();
     assert.notEqual(await figure(page, "network"), rest);
     assert.notEqual(await states(page), drawnBefore);
-    await page.locator("#f-typ-2").click();
+    await page.locator("#f-abgleich-1").click();
     assert.equal(await figure(page, "network"), rest);
 
     // A class of figures sets a criterion for every panel.
@@ -108,16 +110,55 @@ async function check() {
     assert.doesNotMatch(await page.locator("#criteria").innerText(), /Netzform/);
     assert.equal(await figure(page, "network"), rest);
 
-    // A figure leads to netz.html with its component open.
+    // Finding 4: a lit figure holds a unit the class choice keeps, so a class
+    // with lit figures gives units and a class without gives none.
+    for (const url of ["?k=typ:1", "?k=abgleich:2.3&merkmal=Ort"]) {
+      await page.goto(base + url);
+      await ready(page);
+      const printShown = Number((await figure(page, "network")).match(/([\d.]+) Druckobjekte/)[1].replace(/\./g, ""));
+      if (url === "?k=typ:1") assert.equal(printShown, 0, "a Wiki type keeps no print object");
+      for (const label of await page.locator(`${panel} .network-class`).all()) {
+        await label.focus();
+        const tip = await page.locator(".dash-tip").innerText();
+        const comps = Number(tip.match(/([\d.]+) Komponenten? in der Auswahl/)[1].replace(/\./g, ""));
+        const gives = tip.match(/Wahl ergibt ([\d.]+) Druckobjekte?, ([\d.]+) Wiki-Seiten?/);
+        const units = Number(gives[1].replace(/\./g, "")) + Number(gives[2].replace(/\./g, ""));
+        assert.equal(comps > 0, units > 0, url + ": " + tip);
+      }
+    }
+    await page.goto(base);
+    await ready(page);
+
+    // Finding 3: a figure narrows every panel to the units of its component.
     const amok = data.components.findIndex((c) => c.print.includes(data.print.id.indexOf("I/A/1#1")));
-    const target = await page
-      .locator(`${panel} .network-glyph`)
-      .evaluateAll(
-        (links, id) => links.findIndex((a) => decodeURIComponent(a.getAttribute("href")).endsWith("komponente=" + id)),
-        data.components[amok].id,
-      );
+    const glyphs = page.locator(`${panel} .network-glyph`);
+    const target = await glyphs.evaluateAll(
+      (links, id) => links.findIndex((a) => decodeURIComponent(a.getAttribute("href")).endsWith("komponente=" + id)),
+      data.components[amok].id,
+    );
     assert(target >= 0, "the Amok component has a figure");
-    await page.locator(`${panel} .network-glyph`).nth(target).click();
+    await glyphs.nth(target).click();
+    assert.equal(new URL(page.url()).pathname.endsWith("dashboard.html"), true, "a plain click stays on the dashboard");
+    assert.equal(await glyphs.nth(target).getAttribute("aria-pressed"), "true");
+    assert.match(await page.locator("#criteria").innerText(), /Komponente: Amok/);
+    const comp = data.components[amok];
+    assert.equal(
+      await figure(page, "holdings"),
+      `${comp.pages.length} Wiki-Seite${comp.pages.length === 1 ? "" : "n"}, ${comp.print.length} Druckobjekt${comp.print.length === 1 ? "" : "e"}`,
+    );
+    // The panel title carries the component to netz.html.
+    assert.match(decodeURIComponent(await page.locator("#title-network").getAttribute("href")), new RegExp("komponente=" + comp.id.replace(/[#/]/g, ".") + "$"));
+    // The state survives a reload; Enter on the figure releases it.
+    await page.reload();
+    await ready(page);
+    assert.match(await page.locator("#criteria").innerText(), /Komponente: Amok/);
+    await glyphs.nth(target).focus();
+    await page.keyboard.press("Enter");
+    assert.doesNotMatch(await page.locator("#criteria").innerText(), /Komponente/);
+    await glyphs.nth(target).click();
+
+    // The panel title leads to netz.html with the component open.
+    await page.locator("#title-network").click();
     await page.waitForURL(/netz\.html\?komponente=/);
     await page.locator("#net-component-title").waitFor();
     assert.match(await page.locator("#net-component-title").innerText(), /Amok/);

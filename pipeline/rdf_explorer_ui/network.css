@@ -152,11 +152,11 @@
   display: block;
   margin: 0.15rem auto 0;
   width: 70%;
-  border-top: 1.5px dashed #9a5b75;
+  border-top: 1.5px dashed var(--proposal);
 }
 .net-middle path {
   fill: none;
-  stroke: #9a5b75;
+  stroke: var(--proposal);
   stroke-width: 1.4;
   stroke-dasharray: 5 4;
 }

@@ -12,7 +12,7 @@ const panel = '[data-panel="fields"]';
 
 async function ready(page) {
   await page.locator("#dash:not([hidden])").waitFor();
-  await page.locator('[data-panel="holdings"] canvas').waitFor();
+  await page.locator('[data-panel="holdings"] .holdings-seg').first().waitFor();
   await page.locator(`${panel} .fields-flow`).first().waitFor();
 }
 
@@ -76,17 +76,35 @@ async function check() {
 
     // A filter criterion changes the panel's number.
     const before = number(await figure(page, "fields"));
-    await page.locator("#f-typ-2").click();
+    await page.locator("#f-abgleich-1").click();
     const typed = number(await figure(page, "fields"));
     assert.notEqual(typed, before);
     assert(typed < before);
 
+    // Loss rule: no publication on a page function without a publication layer
+    // is expected, drawn quietly and never as a loss.
+    const expected = await page
+      .locator(`${panel} .fields-flow`)
+      .evaluateAll((els) =>
+        els
+          .filter((e) => / nach nicht exportiert, Seitenart/.test(e.getAttribute("aria-label")))
+          .map((e) => e.getAttribute("class")),
+      );
+    assert(expected.length > 0, "no band into the expected state");
+    assert(expected.every((c) => !c.includes("is-loss")), "an expected outcome is drawn as a loss");
+    assert(expected.some((c) => c.includes("is-expected")));
+    assert(
+      (await page.locator(`${panel} .fields-label.is-loss`, { hasText: "nicht exportiert" }).count()) === 0,
+    );
+    // An LLM value that reaches the TEI unchanged stays hatched in the TEI node.
+    assert((await page.locator(`${panel} .fields-bar[style*="fields-hatch-llm"]`).count()) > 0);
+
     // A node of the panel sets a criterion the filter column lists, and it narrows Bestand.
     const holdingsBefore = await figure(page, "holdings");
-    const node = page.locator(`${panel} .fields-node[aria-label^="Ort: Seite ohne Publikation"]`);
+    const node = page.locator(`${panel} .fields-node[aria-label^="Ort: Seitenart ohne Publikation"]`);
     await node.click();
     assert.equal(await node.getAttribute("aria-pressed"), "true");
-    assert.match(await page.locator("#criteria").innerText(), /TEI Ort: Seite ohne Publikation/);
+    assert.match(await page.locator("#criteria").innerText(), /TEI Ort: Seitenart ohne Publikation/);
     const holdingsAfter = await figure(page, "holdings");
     assert.notEqual(holdingsAfter, holdingsBefore);
     // Print objects have no TEI route of a Wiki field, so the criterion leaves none.
@@ -111,7 +129,7 @@ async function check() {
     assert.equal(await page.locator(`${panel} svg [tabindex="0"]`).count(), 1);
 
     // The switch hides the pages without a value and is kept in the URL.
-    const criteria = await page.locator("#criteria").innerText();
+    const criteria = await page.locator("#criteria button").allTextContents();
     const figureCriteria = await figure(page, "fields");
     await page.locator(`${panel} .fields-toggle`).click();
     assert.equal(await page.locator(`${panel} .fields-toggle`).getAttribute("aria-pressed"), "true");
@@ -126,8 +144,7 @@ async function check() {
     await ready(page);
     assert.equal(await figure(page, "fields"), toggled);
     // Registered dimensions are restored after the built-in ones, so the chips may change order.
-    const chips = (text) => text.split("\n").sort();
-    assert.deepEqual(chips(await page.locator("#criteria").innerText()), chips(criteria));
+    assert.deepEqual((await page.locator("#criteria button").allTextContents()).sort(), [...criteria].sort());
     assert.equal(await page.locator(`${panel} .fields-toggle`).getAttribute("aria-pressed"), "true");
     assert.notEqual(toggled, figureCriteria);
     const crowded = await fits(page);

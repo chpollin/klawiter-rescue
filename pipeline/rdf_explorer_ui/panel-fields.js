@@ -10,22 +10,42 @@
 // origin and TEI state, so a band outside the chosen ones stays visible, dimmed.
 // The panel registers one dimension per field, `tei-<field>`, joined from
 // fields.json by Wiki page id; print objects hold a category of their own there.
+//
+// Loss rule. A value is lost only where the export could carry it: a producer
+// gave it, and the TEI holds another value, no value on a page with
+// publications, or no publication on an edition page. The TEI export gives a
+// publication only where a page has a publication layer, and an author page
+// becomes a person there, so "no publication" on any other page function is
+// the expected outcome. It is a category of its own, drawn quietly.
+import { ROLES } from "./unit-model.js";
+
 const SVG = "http://www.w3.org/2000/svg";
 // Fixed category order of the registered dimensions; the URL stores these
-// indices, so fields.json is read by key, never by its own order.
+// indices, so fields.json is read by key, never by its own order. Index 5 is
+// the print objects' category, index 6 the edition page without publication.
 const TEI_KEYS = ["same", "different", "added", "absent", "no-publication"];
-const TEI = {
-  same: ["im TEI gleich", "TEI gleich", "Gleicher Wert", "Eine Publikation der Seite trägt im TEI wörtlich diesen Wert."],
-  different: ["im TEI anders", "TEI anders", "Anderer Wert", "Die Publikationen der Seite tragen im TEI nur andere Werte."],
-  added: ["im TEI ergänzt", "TEI ergänzt", "Im TEI ergänzt", "Das Feld ist leer, die Publikationsschicht liefert im TEI einen Wert."],
-  absent: ["kein Wert im TEI", "kein TEI-Wert", "Kein Wert im TEI", "Die Seite hat Publikationen im TEI, keine trägt das Feld."],
-  "no-publication": [
-    "ohne TEI-Publikation",
-    "ohne Publ.",
-    "Seite ohne Publikation",
-    "Die Seite gibt im TEI keine Publikation, ihr Feld erreicht den Export nicht.",
+const EDITION_LOST = 6;
+const NO_PUBLICATION = 4;
+// Per category: band label, short label, category label, definition.
+const TEI = [
+  ["im TEI gleich", "TEI gleich", "Gleicher Wert", "Eine Publikation der Seite trägt im TEI wörtlich diesen Wert."],
+  ["im TEI anders", "TEI anders", "Anderer Wert", "Die Publikationen der Seite tragen im TEI nur andere Werte."],
+  ["im TEI ergänzt", "TEI ergänzt", "Im TEI ergänzt", "Das Feld ist leer, die Publikationsschicht liefert im TEI einen Wert."],
+  ["kein Wert im TEI", "kein TEI-Wert", "Kein Wert im TEI", "Die Seite hat Publikationen im TEI, keine trägt das Feld."],
+  [
+    "nicht exportiert, Seitenart",
+    "Seitenart",
+    "Seitenart ohne Publikation",
+    "Nicht exportiert: Autorenseiten, Werkübersichten und andere Seiten ohne Publikationsschicht geben im TEI keine Publikation. Das ist erwartet, kein Verlust.",
   ],
-};
+  null,
+  [
+    "Ausgabe ohne TEI-Publikation",
+    "Ausgabe o. Publ.",
+    "Ausgabe ohne TEI-Publikation",
+    "Eine Ausgabenseite gibt im TEI keine Publikation, ihr Wert erreicht den Export nicht.",
+  ],
+];
 // Origins as the categories of the built-in dimension feld-<Feld>: 0 Leer,
 // 1 Lücke nach Regel, 2 Regelbasiert, 3 LLM-Ergänzung, 4 Verfahren offen.
 const ORIGIN_ORDER = [2, 3, 4, 1, 0];
@@ -36,9 +56,12 @@ const ORIGIN = {
   3: ["LLM", "LLM"],
   4: ["Verfahren offen", "offen"],
 };
-const TEI_ORDER = [0, 1, 4, 3, 2];
+const TEI_ORDER = [0, 1, 3, EDITION_LOST, 2, NO_PUBLICATION];
 const GAPS = new Set([0, 1]);
-const LOSSES = new Set([1, 3, 4]);
+const LOSSES = new Set([1, 3, EDITION_LOST]);
+// Fill of a segment of a TEI node by the origin of its pairs, so an LLM value
+// that reaches the TEI stays hatched there.
+const ORIGIN_FILL = { 0: "var(--paper)", 1: "var(--paper)", 2: ROLES.rule, 3: "url(#fields-hatch-llm)", 4: ROLES.open };
 const REVIEW = { proposed: "vorgeschlagen", contested: "strittig", confirmed: "bestätigt" };
 const NODE = 8;
 const LABEL_ROOM = 15;
@@ -56,10 +79,12 @@ function svg(tag, attrs = {}, parent) {
 const slug = (field) =>
   field.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss");
 
-// What becomes of a value: lost (it existed and the TEI lacks it or holds
-// another), gained (an empty field the TEI fills), a gap, or the ordinary case.
+// What becomes of a value: lost (see the loss rule), gained (an empty field
+// the TEI fills), not exported as expected for its page function, a gap, or
+// the ordinary case.
 function kind(origin, tei) {
   if (GAPS.has(origin)) return tei === 2 ? "gain" : "gap";
+  if (tei === NO_PUBLICATION) return "expected";
   return LOSSES.has(tei) ? "loss" : "plain";
 }
 
@@ -82,23 +107,34 @@ export async function mount(root, core) {
   }
   const teiIndex = data.stages.tei.map((key) => TEI_KEYS.indexOf(key));
   if (teiIndex.includes(-1)) throw new Error("Unknown TEI state in fields.json");
+  const edition = data.kinds.indexOf("edition-page");
+  const isEdition = (unit) => data.pages.kind[position[unit]] === edition;
+  // Pages whose literally equal TEI value is marked as an LLM value (resp app-llm).
+  const llmCarried = Object.fromEntries(
+    core.fields.map((field) => [field, new Set(data.teiLlm?.[field] || [])]),
+  );
   const reviews = data.stages.review;
   const teiDim = (field) => "tei-" + slug(field);
   core.batch(() => {
     for (const field of core.fields) {
       const codes = data.codes[field];
       const values = new Uint8Array(core.total).fill(TEI_KEYS.length);
-      for (let unit = 0; unit < core.wikiCount; unit++) values[unit] = teiIndex[codes[position[unit]] % 10];
+      for (let unit = 0; unit < core.wikiCount; unit++) {
+        const state = teiIndex[codes[position[unit]] % 10];
+        values[unit] = state === NO_PUBLICATION && isEdition(unit) ? EDITION_LOST : state;
+      }
       core.register({
         key: teiDim(field),
         label: "TEI-Export, " + core.fieldLabel(field),
         short: "TEI " + core.fieldLabel(field),
         cats: [
           ...TEI_KEYS.map((key, index) => ({
-            label: TEI[key][2],
-            color: ["#6f6460", "#73334c", "#8c8279", "#73334c", "#73334c"][index],
+            label: TEI[index][2],
+            color: [ROLES.count, ROLES.loss, ROLES.count, ROLES.loss, "#e4ddd5"][index],
+            mark: index === NO_PUBLICATION ? "gap" : undefined,
           })),
           { label: "Druckobjekt, kein Feldweg", color: "#f1ece5", mark: "none", inapplicable: true },
+          { label: TEI[EDITION_LOST][2], color: ROLES.loss },
         ],
         values,
       });
@@ -134,14 +170,16 @@ export async function mount(root, core) {
     const t = core.dim(tei).values;
     const codes = data.codes[core.field];
     const flows = new Map();
+    const carried = llmCarried[core.field];
     let pairs = 0;
     for (let unit = 0; unit < core.wikiCount; unit++) {
       if (!core.passes(unit, [origin, tei])) continue;
       if (onlyValues() && GAPS.has(o[unit])) continue;
       const id = o[unit] + "-" + t[unit];
-      if (!flows.has(id)) flows.set(id, { origin: o[unit], tei: t[unit], n: 0, review: {} });
+      if (!flows.has(id)) flows.set(id, { origin: o[unit], tei: t[unit], n: 0, llm: 0, review: {} });
       const flow = flows.get(id);
       flow.n++;
+      if (carried.has(position[unit])) flow.llm++;
       const state = reviews[Math.floor(codes[position[unit]] / 10) % 10];
       if (REVIEW[state]) flow.review[state] = (flow.review[state] || 0) + 1;
       pairs++;
@@ -174,13 +212,21 @@ export async function mount(root, core) {
   function tipLines(item) {
     const field = core.fieldLabel(core.field);
     if (item.col === 0) return [field + ": " + ORIGIN[item.origin][0], core.units(item.n, 0)];
-    if (item.col === 2) return [field + ": " + TEI[TEI_KEYS[item.tei]][2], core.units(item.n, 0), TEI[TEI_KEYS[item.tei]][3]];
+    if (item.col === 2) return [field + ": " + TEI[item.tei][2], core.units(item.n, 0), TEI[item.tei][3]];
     const lines = [
-      ORIGIN[item.origin][0] + " nach " + TEI[TEI_KEYS[item.tei]][0],
+      ORIGIN[item.origin][0] + " nach " + TEI[item.tei][0],
       core.units(item.n, 0) + ", " + field,
     ];
     if (item.kind === "loss")
       lines.push(item.tei === 1 ? "Der Wert weicht im TEI ab." : "Der Wert erreicht den TEI nicht.");
+    if (item.kind === "expected") lines.push(TEI[item.tei][3]);
+    if (item.origin === 3 && item.tei === 0)
+      lines.push(
+        core.format(item.llm) +
+          " davon im TEI als LLM-Wert ausgewiesen, " +
+          core.format(item.n - item.llm) +
+          " gleich aus einer Publikation nach Regel",
+      );
     const reviewed = Object.entries(item.review).map(([state, n]) => core.format(n) + " " + REVIEW[state]);
     lines.push(reviewed.length ? "Prüfstand: " + reviewed.join(", ") : "Nicht geprüft");
     return lines;
@@ -257,8 +303,8 @@ export async function mount(root, core) {
     const short = width < 420;
     const defs = svg("defs", {}, chart);
     for (const [id, color, ground] of [
-      ["fields-hatch-llm", "#ab6c28", "#f6ede3"],
-      ["fields-hatch-loss", "#73334c", "#f3e7ea"],
+      ["fields-hatch-llm", ROLES.llm, "#f6ede3"],
+      ["fields-hatch-loss", ROLES.loss, "#f7e6e1"],
     ]) {
       const hatch = svg("pattern", { id, width: 5, height: 5, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
       svg("rect", { width: 5, height: 5, fill: ground }, hatch);
@@ -288,7 +334,7 @@ export async function mount(root, core) {
     const labelLayer = svg("g", {}, chart);
     const labels = [...lefts, ...rights].map((node) => {
       const text = svg("text", { class: "fields-label", y: node.mid, dy: "0.35em" }, labelLayer);
-      text.textContent = node.col ? TEI[TEI_KEYS[node.tei]][short ? 1 : 0] : ORIGIN[node.origin][short ? 1 : 0];
+      text.textContent = node.col ? TEI[node.tei][short ? 1 : 0] : ORIGIN[node.origin][short ? 1 : 0];
       // A TEI state that receives a lost value takes the loss colour, so the
       // burgundy band names its outcome at its own end.
       if (node.col && flows.some((f) => f.tei === node.tei && kind(f.origin, f.tei) === "loss"))
@@ -327,7 +373,7 @@ export async function mount(root, core) {
     const mid = (x0 + x1) / 2;
     const flowLayer = svg("g", {}, chart);
     // Quiet bands below, losses on top, so a broad gap never covers a loss.
-    const rank = { gap: 0, plain: 1, gain: 2, loss: 3 };
+    const rank = { gap: 0, expected: 0, plain: 1, gain: 2, loss: 3 };
     for (const band of [...bands].sort((a, b) => rank[a.kind] - rank[b.kind] || b.n - a.n)) {
       const t = thick(band.n);
       const d =
@@ -351,8 +397,19 @@ export async function mount(root, core) {
       const textWidth = labels.find(([n]) => n === node)[1].getComputedTextLength();
       const hitX = node.col ? xRight : xLeft - textWidth - 6;
       svg("rect", { x: hitX, y: node.mid - LABEL_ROOM / 2, width: textWidth + NODE + 6, height: LABEL_ROOM, class: "fields-hit" }, g);
-      const bar = svg("rect", { x: node.col ? xRight : xLeft, y: node.y0, width: NODE, height: node.y1 - node.y0, class: "fields-bar" }, g);
-      if (node.col === 0) bar.classList.add("is-o" + node.origin);
+      if (node.col === 0) {
+        const bar = svg("rect", { x: xLeft, y: node.y0, width: NODE, height: node.y1 - node.y0, class: "fields-bar" }, g);
+        bar.classList.add("is-o" + node.origin);
+      } else {
+        // A TEI node is stacked by the origins of its pairs, in the order the bands arrive.
+        let y = node.y0;
+        for (const band of bands.filter((b) => b.tei === node.tei).sort((a, b) => a.b - b.b)) {
+          const h = thick(band.n);
+          const seg = svg("rect", { x: xRight, y, width: NODE, height: h, class: "fields-bar", style: "fill:" + ORIGIN_FILL[band.origin] }, g);
+          if (GAPS.has(band.origin)) seg.classList.add("is-hollow");
+          y += h;
+        }
+      }
       if (chosen && !chosen.has(cat)) g.classList.add("is-out");
       g.setAttribute("aria-pressed", String(Boolean(chosen?.has(cat))));
       node.y = node.mid;
@@ -406,7 +463,8 @@ export async function mount(root, core) {
     const origins = [...(core.chosen(originKey) || [])];
     const wahl =
       states.length === 1
-        ? "3." + data.stages.tei.indexOf(TEI_KEYS[states[0]])
+        ? // felder.html gives the edition page without publication the index after the data's own states.
+          "3." + (states[0] === EDITION_LOST ? data.stages.tei.length : data.stages.tei.indexOf(TEI_KEYS[states[0]]))
         : origins.length === 1 && origins[0] < 5
           ? "0." + data.stages.origin.indexOf(["missing", "rule-gap", "regex", "llm", "other"][origins[0]])
           : null;
@@ -415,6 +473,8 @@ export async function mount(root, core) {
   }
 
   new ResizeObserver(draw).observe(body);
+  // Labels are measured; a web font that arrives later changes their width.
+  document.fonts?.ready.then(draw);
   core.subscribe(redraw);
   redraw();
 }

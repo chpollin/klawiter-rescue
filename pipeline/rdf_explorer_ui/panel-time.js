@@ -5,9 +5,11 @@
 // the units that pass every criterion except source and period; a bar outside
 // the chosen source or period stays visible, dimmed.
 const SVG = "http://www.w3.org/2000/svg";
-const SHORT_PERIODS = ["bis 1919", "1920–49", "1950–79", "1980–99", "ab 2000", "o. J."];
 const LABEL_WIDTH = 82;
+// The axis uses the category names of the criteria at every width; where they
+// do not fit side by side, every second one moves to a second line.
 const AXIS = 18;
+const AXIS_TWO = 32;
 const NO_YEAR = 5;
 
 function svg(tag, attrs = {}, parent) {
@@ -101,11 +103,17 @@ export function mount(root, core) {
     const rows = counts();
     const chosenPeriods = core.chosen("zeit");
     const chosenSources = core.chosen("quelle");
-    const band = (height - AXIS) / 4;
     const gap = 10;
     const column = (width - LABEL_WIDTH - gap) / 6;
     const x = (c) => LABEL_WIDTH + (c - 1) * column + (c - 1 === NO_YEAR ? gap : 0);
-    const short = column < 64;
+    const probe = svg("text", { class: "time-label" }, chart);
+    const stagger = period.cats.some((per) => {
+      probe.textContent = per.label;
+      return probe.getComputedTextLength() > column - 4;
+    });
+    probe.remove();
+    const axis = stagger ? AXIS_TWO : AXIS;
+    const band = (height - axis) / 4;
     for (const [r, cat] of source.cats.entries()) {
       const top = r * band;
       const all = rows[r].reduce((a, b) => a + b, 0);
@@ -146,10 +154,14 @@ export function mount(root, core) {
       const c = p + 1;
       const g = item(4, c, rows, per.label);
       g.setAttribute("aria-pressed", String(Boolean(chosenPeriods?.has(p))));
-      svg("rect", { x: x(c), y: height - AXIS, width: column, height: AXIS, class: "time-hit" }, g);
-      const text = svg("text", { x: x(c) + column / 2, y: height - 4, class: "time-label", "text-anchor": "middle" }, g);
-      text.textContent = short ? SHORT_PERIODS[p] : per.label;
+      svg("rect", { x: x(c), y: height - axis, width: column, height: axis, class: "time-hit" }, g);
+      const line = stagger && p % 2 ? 0 : 1;
+      const text = svg("text", { x: x(c) + column / 2, y: height - 4 - line * (AXIS_TWO - AXIS), class: "time-label", "text-anchor": "middle" }, g);
+      text.textContent = per.label;
       chart.append(g);
+      // A label at the edge keeps inside the panel.
+      const half = text.getComputedTextLength() / 2;
+      if (x(c) + column / 2 + half > width - 1) text.setAttribute("x", width - half - 1);
     }
     const current = items.get(focus.join(":")) || items.get("0:1");
     current.setAttribute("tabindex", "0");
@@ -178,16 +190,28 @@ export function mount(root, core) {
     next.focus();
   });
 
+  // The share without a year is the main message for print, so it is the
+  // panel's number at rest, per kind of unit and never added across them.
   function redraw() {
-    const sizes = [0, 0];
-    for (let unit = 0; unit < core.total; unit++)
-      if (core.selected[unit] && period.values[unit] !== NO_YEAR) sizes[core.side(unit)]++;
-    figure.textContent = "mit Jahr " + core.units(sizes[0], 0) + ", " + core.units(sizes[1], 1);
+    const without = [0, 0];
+    const all = [0, 0];
+    for (let unit = 0; unit < core.total; unit++) {
+      if (!core.selected[unit]) continue;
+      all[core.side(unit)]++;
+      if (period.values[unit] === NO_YEAR) without[core.side(unit)]++;
+    }
+    const parts = [0, 1]
+      .filter((side) => all[side])
+      .map((side) => Math.round((100 * without[side]) / all[side]) + " % der " + (side ? "Druckobjekte" : "Wiki-Seiten"));
+    figure.textContent = parts.length ? "ohne Jahr: " + parts.join(", ") : "keine Einheit in der Auswahl";
+    figure.title = "Ohne Jahr: " + core.units(without[0], 0) + " von " + core.format(all[0]) + ", " + core.units(without[1], 1) + " von " + core.format(all[1]);
     title.href = core.deepLink("bestand.html", { farbe: "zeit" });
     draw();
   }
 
   new ResizeObserver(draw).observe(body);
+  // Labels are measured; a web font that arrives later changes their width.
+  document.fonts?.ready.then(draw);
   core.subscribe(redraw);
   redraw();
 }

@@ -36,17 +36,11 @@
 .network-class:focus-visible .network-label {
   stroke-width: 0.4;
 }
-.network-body-label,
-.network-side {
+.network-body-label {
   paint-order: stroke;
   stroke: var(--paper);
   stroke-width: 3px;
   stroke-linejoin: round;
-}
-.network-side {
-  fill: var(--ink);
-  font-size: 12px;
-  pointer-events: none;
 }
 .network-glyph {
   cursor: pointer;
@@ -54,7 +48,7 @@
 }
 .network-lines {
   fill: none;
-  stroke: #9a5b75;
+  stroke: var(--proposal);
   stroke-width: 0.8;
   stroke-dasharray: 1.6 1.2;
 }
@@ -64,10 +58,10 @@
   stroke-dasharray: 2 2;
 }
 .network-print {
-  fill: #4b403c;
+  fill: #3f3532;
 }
 .network-target {
-  fill: #9a5b75;
+  fill: var(--proposal);
 }
 .network-body {
   fill: var(--paper);
@@ -78,10 +72,10 @@
   stroke-width: 2;
 }
 .network-print-arc {
-  stroke: #4b403c;
+  stroke: #3f3532;
 }
 .network-target-arc {
-  stroke: #9a5b75;
+  stroke: var(--proposal);
 }
 .network-glyph[data-state="out"] {
   opacity: 0.3;
@@ -96,14 +90,14 @@
 }
 .network-glyph:focus-visible .network-body,
 .network-glyph:hover .network-body,
-.network-glyph[aria-current="true"] .network-body {
+.network-glyph:is([aria-current="true"], [aria-pressed="true"]) .network-body {
   stroke: var(--accent);
   stroke-width: 1.5;
 }
-.network-glyph[aria-current="true"] {
+.network-glyph:is([aria-current="true"], [aria-pressed="true"]) {
   opacity: 1;
 }
-.network-glyph[aria-current="true"] .network-hit {
+.network-glyph:is([aria-current="true"], [aria-pressed="true"]) .network-hit {
   stroke: var(--ink);
   stroke-width: 1.5;
 }

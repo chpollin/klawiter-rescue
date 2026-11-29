@@ -372,7 +372,7 @@
   overflow: visible;
 }
 .links line {
-  stroke: #9a5b75;
+  stroke: var(--proposal);
   stroke-width: 1.5;
   stroke-dasharray: 4 3;
 }
