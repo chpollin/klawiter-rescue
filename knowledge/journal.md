@@ -49,6 +49,11 @@ Results that arrived from agents, sessions or research and still wait to be chec
 
 ## Entries
 
+### 2026-11-29 — Push and session close
+
+- Changed: the operator had the work of the session pushed to origin. Before the push the main session checked that it changes nothing under `docs/` and ran the leak check of `p14_gate.py` over every file it carries, without a finding. The Klawiter entry of ACTIVE-WORK in the vault was rewritten on the operator's instruction with the two open decisions, and the push and the explorer work stand in the vault's Erledigt-Log. Both vault files also carry changes of another session and stay uncommitted for a vault session.
+- Evidence: `origin/main` equals the local `main` after the push, and `analyze_vault.py --check` reports nothing for the Klawiter entry.
+
 ### 2026-11-29 — Zoom into the collections and a quieter proposal page
 
 - Trigger: the operator asked for a real zoom into the collections, a compact filter column, the legend in the map, and far less text on Vorschläge.
