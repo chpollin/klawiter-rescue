@@ -200,20 +200,12 @@ td {
   min-width: 0;
 }
 .provenance,
-.counting {
+.combinations {
   border-top: 1px solid var(--rule);
 }
 .counting {
   padding-block: 0.7rem;
   font-size: 0.88rem;
-}
-.counting summary {
-  cursor: pointer;
-  width: fit-content;
-}
-.counting ul {
-  max-width: 75ch;
-  padding-inline-start: 1.2rem;
 }
 .mobile-fields {
   display: none;
@@ -329,4 +321,10 @@ td {
     #ecdee3 var(--share),
     transparent var(--share)
   );
+}
+
+.chart-note {
+  max-width: 70ch;
+  margin-block: 0.55rem 0;
+  font-size: 0.82rem;
 }

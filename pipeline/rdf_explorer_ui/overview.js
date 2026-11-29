@@ -91,9 +91,7 @@ function init(data) {
   const fullMatrix = $("full-matrix");
   fullMatrix.checked = params.get("matrix") === "alle";
 
-  const combinationPanel = $("combinations");
   const combinationFilter = $("combination-filter");
-  combinationPanel.open = params.get("ansicht") === "kombinationen";
   if (["with", "without"].includes(params.get("belegung")))
     combinationFilter.value = params.get("belegung");
 
@@ -107,7 +105,6 @@ function init(data) {
       url.searchParams.set("merkmal", state.field);
     if ($("scale").value === "share") url.searchParams.set("skala", "anteil");
     if (fullMatrix.checked) url.searchParams.set("matrix", "alle");
-    if (combinationPanel.open) url.searchParams.set("ansicht", "kombinationen");
     if (combinationFilter.value !== "all")
       url.searchParams.set("belegung", combinationFilter.value);
     $("reset").disabled = !url.search;
@@ -190,7 +187,7 @@ function init(data) {
     table.replaceChildren(head, body);
     drawProvenance(scope[state.kind]);
     drawMatches();
-    if (combinationPanel.open) drawCombinations(scope[state.kind]);
+    drawCombinations(scope[state.kind]);
     persist();
     if (focusId) $(focusId)?.focus({ preventScroll: true });
   }
@@ -386,14 +383,8 @@ function init(data) {
     Object.assign(state, defaults);
     $("scale").value = "count";
     fullMatrix.checked = false;
-    combinationPanel.open = false;
     combinationFilter.value = "all";
     render("all-wiki");
-  };
-  combinationPanel.ontoggle = () => {
-    if (combinationPanel.open)
-      drawCombinations(data.scopes[state.scope][state.kind]);
-    persist();
   };
   combinationFilter.onchange = () => {
     drawCombinations(data.scopes[state.scope][state.kind]);

@@ -23,6 +23,9 @@ async function check() {
     const base = "http://127.0.0.1:8774/";
     await page.goto(base);
     await page.locator("#coverage tbody").waitFor();
+    await page.locator("#combination-results tbody").waitFor();
+    assert.equal(await page.locator("#charts details").count(), 0);
+    assert.equal(await page.locator(".chart-note:visible").count(), 3);
     const population = await page.locator("#population").innerText();
     await page.locator("#match-many").press("Enter");
     assert.notEqual(await page.locator("#population").innerText(), population);
@@ -34,7 +37,6 @@ async function check() {
       await page.locator("#population").innerText(),
       /von .* Wiki-Seiten/,
     );
-    await page.locator("#combinations summary").click();
     const combined = await page.locator("#combination-scope").innerText();
     await page.locator("#combination-filter").selectOption("without");
     assert.notEqual(
@@ -52,7 +54,6 @@ async function check() {
       await page.locator("#combination-filter").inputValue(),
       "without",
     );
-    await page.locator("#combinations summary").click();
     await page.locator("#cell-edition-page-1").click();
     assert.match(await page.locator("#selection").innerText(), /Sprache/);
     await page.locator("#scale").selectOption("share");

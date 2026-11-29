@@ -25,6 +25,10 @@
             <button id="all-wiki" type="button" aria-pressed="true">
               Alle Wiki-Seiten
             </button>
+            <p class="chart-note">
+              Jedes Druckobjekt zählt einmal. Eine Wiki-Seite kann in beiden
+              auswählbaren Gruppen vorkommen.
+            </p>
           </section>
           <div class="analysis">
             <section aria-labelledby="coverage-title">
@@ -49,6 +53,10 @@
               >
                 <table id="coverage"></table>
               </div>
+              <p class="chart-note">
+                Anteil der Seiten mit RDF-Wert je Seitenfunktion. Ein
+                Gedankenstrich zeigt eine leere Gruppe.
+              </p>
             </section>
             <section class="provenance" aria-labelledby="provenance-title">
               <div class="heading">
@@ -60,9 +68,18 @@
               </div>
               <p id="selection" aria-live="polite"></p>
               <div id="provenance"></div>
+              <p class="chart-note">
+                Beleganteile beziehen sich auf die Seiten mit Wert je
+                Erfassungsverfahren. Mehrere mögliche Fundstellen bleiben ohne
+                eindeutige Zuordnung.
+              </p>
             </section>
-            <details class="counting combinations" id="combinations">
-              <summary>Exakte Feldkombinationen</summary>
+            <section
+              class="combinations"
+              id="combinations"
+              aria-labelledby="combinations-title"
+            >
+              <h2 id="combinations-title">Exakte Feldkombinationen</h2>
               <div class="heading">
                 <p id="combination-scope" aria-live="polite"></p>
                 <label
@@ -79,27 +96,7 @@
                 dieser Gruppe leer.
               </p>
               <div id="combination-results"></div>
-            </details>
-            <details class="counting">
-              <summary>Zählweise</summary>
-              <ul>
-                <li>
-                  Der Druckabgleich zählt verschiedene vorgeschlagene Wiki-Ziele
-                  je Druckobjekt. Die Wiki-Auswahl zählt jede Seite einmal. Eine
-                  Wiki-Seite kann in beiden auswählbaren Druckgruppen vorkommen.
-                </li>
-                <li>
-                  Die Heatmap zeigt den Anteil der Wiki-Seiten mit einem
-                  RDF-Wert je Seitenfunktion. „—“ steht für eine leere Gruppe.
-                </li>
-                <li>
-                  Die Beleganteile beziehen sich jeweils auf die Wiki-Seiten mit
-                  Wert desselben Erfassungsverfahrens. Mehrere mögliche
-                  Fundstellen bedeuten, dass der Wert keiner einzelnen
-                  Fundstelle zugeordnet wurde.
-                </li>
-              </ul>
-            </details>
+            </section>
           </div>
         </div>
       </div>
