@@ -134,6 +134,12 @@ Map and Connections retain the shared filter set and their sidebar controls. The
 
 Overview uses a full-width panel layout rather than duplicating ranked chart filters in a second sidebar. The panels carry no frame and no fill, each one opens with its heading, and the figures and rankings reflow on narrow screens. The selection line and the mode tabs carry no rules either, so the view is held together by whitespace. What a control does is stated on the control, in its label, its `aria-label` or its `title`, rather than in a standing sentence beside it. The caveat that a counted page may cite several editions stands in this document and on the Data page instead of over the charts. Meaningful controls remain buttons/forms, while the timeline avoids drag-only selection. The [dashboard evidence](../snapshots/evaluations/2026-09-05/dashboard-browser-qa.json) and [testing guide](testing.md) define the paths actually checked; these checks do not establish comprehensive accessibility or usability acceptance.
 
+## Local RDF explorer
+
+`pipeline/rdf_explorer.py` builds an ignored snapshot and serves it on loopback. Its inputs are the flat Wiki RDF, the Wiki projection with field evidence, the local print objects and concordance, and the checked 529 case. The aggregate `overview.json` contains counts by print group, Wiki page function, field, extraction method and evidence category. It contains no individual record list or source passages. The [counting rules](data.md#rdf-explorer-counting-rules) define the units and the join.
+
+The root at port 8774 loads the aggregate file and renders three linked charts. The viewport determines the arrangement and the compact matrix presentation. Query parameters `druck`, `seite`, `merkmal`, `skala` and `matrix` restore the selection. Legacy links using the record parameters or `#529` resolve to `entry.html`. That local workspace reads `explorer.json` and loads `concordance.json` on demand for print comparisons. Its drafts stay in the tab and saved notes in the browser. JSON download exports observations. The editorial journal and revision-bound exports belong to the curation workflow.
+
 ## Data Quality Workbench (`#data/quality`)
 
 The workbench prioritizes curation from the published artifacts; its counters do not establish that all data is correct:

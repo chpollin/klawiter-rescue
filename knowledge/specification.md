@@ -88,6 +88,12 @@ The operator accepts the interface by reading, reviewing and citing on the opera
 | T19 | Check what was read from one print page | G5, developer | page check tool (local) | print lines and values with their PDF page | operator decision |
 | T20 | Work through one data quality class | G5, developer | filter and review mode of the desk | completeness, evidence, LLM-derived and claim classes | operator decision |
 
+### Aggregate exploration and editorial review
+
+The RDF explorer supports Distant Reading of field coverage, extraction provenance and the ambiguity of the Wiki–print concordance. The three charts share a selection and expose the relevant units and denominators. The operator can select print objects with multiple proposed Wiki targets, inspect a field for one Wiki page function and compare the evidence breakdown by method. The same task works on a narrow screen through the field selector. The [design](design.md#local-rdf-explorer) describes the surface.
+
+The Rescue Tool is the intended location for record-level work. It should prefill available Wiki and print readings for comparison and allow a reviewer to correct a field or decide a specific identity proposal as needed. The resulting export must identify the data and decision revision it represents. Current evidence comprises the source review tools and the isolated entry-212 journal and export trial. The integrated editorial workflow and its production export remain open under [T4](#t4-print-and-wiki-side-by-side) and [Plan](plan.md).
+
 ### T1 Translations of one work into one language
 
 - Starting from the work's title, one route yields a list restricted to one language.

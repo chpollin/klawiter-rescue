@@ -131,6 +131,12 @@ Gate 2 checks:
 
 Run the [local export](../pipeline/README.md#local-rdf-case-529) with the real Wiki and print exports available. It validates source anchors, the print record checksum, concordance evidence and SHACL, then checks that both Turtle and JSON-LD round-trip to the same graph. The regression test rejects an asserted identity for an open proposal and checks the separate witnesses, SKOS category and IRI migration map. The local print test is skipped when the rights-restricted inputs are absent.
 
+### Local RDF explorer
+
+Run `python -m uv run pytest -q tests/test_rdf_explorer.py` with the local print inputs. This checks distinct page IDs, selected evidence profiles, the print lookup and conservation of counts between the source inventory and chart groups. The smoke test `node tests/rdf_explorer_smoke.cjs` uses the running explorer at port 8774. It exercises chart selections, scale and URL restoration, the mobile field selector and full matrix, the legacy source view, browser notes and the local print lookup. For a local Playwright installation use `PLAYWRIGHT_DIR` and optionally `PLAYWRIGHT_CHANNEL`. The return path and layout were checked in Edge at desktop and mobile widths using the real local export.
+
+These checks establish the rendering and the implemented counting contract. Scholarly validation of source readings, candidate accuracy and review workflow acceptance have their own checks.
+
 ### Frontend Logic
 
 `tests/test_frontend_logic.py` automatically discovers every `tests/*.test.js` behavior file and runs `node --check` for every `docs/js/*.js` module. Adding a file needs no manual Python bridge entry.

@@ -95,6 +95,8 @@ The pilot expands `klawiter:` to the draft data base `https://chpollin.github.io
 
 The Wiki category becomes an identified SKOS concept in a scheme for the historical MediaWiki categories, with the original label. The witness links to it through `schema:keywords`. The pilot models the category evidenced for 529. A broader/narrower relationship requires independent evidence from the Wiki category graph. Publisher and person properties point directly to an identified authority when a reconciliation decision substantiates it. The Wiki’s existing local identifiers for the publisher and translator supply links in 529. A future verified SZD organisation entry supplies the direct publisher IRI. The print-side readings retain their names as source-local resources pending reconciliation.
 
+For entry 529 the scoped pilot records Tallinn on the publication event through `schema:location`. The flat Wiki projection provides no `schema:locationCreated` value for that page. The explorer matrix counts the latter predicate.
+
 See [proposal and provenance](print-wiki-merge.md#rdf-proposals-and-provenance) and the [local command](../pipeline/README.md#local-rdf-case-529).
 
 ## Flat compatibility model
@@ -305,6 +307,14 @@ The journal records the field or claim, entered reviewer, UTC time, action, prev
 The local analysis uses the edition-page class of the published wiki projection, the print-object records, the proposed concordance and the existing field comparison. Its CSV distinguishes wiki pages, print objects and publication pairs. Ratios retain the numerator and denominator. Quantile rows give the sample size and interpolated value. It records common missing-field patterns for wiki book pages and print book editions, and compares the date and language profiles of the wiki edition pages that reach each selection stage. Its PDF is rendered from the same in-memory aggregate as the CSV. The [pipeline command](../pipeline/README.md#local-statistical-exploration) defines the output and column semantics.
 
 The book completeness measure groups Wiki edition pages typed as books and print objects typed as book editions. It counts year, place, publisher and extent individually and together, using the source-specific readings and all members of each group as the denominator. An empty field can be absent in the source or unresolved during extraction. Each source population is counted once. Joint field presence describes the available descriptions without indicating whether a reading is correct or whether the other source holds the same edition. [Current counts](status.md#verified-status-on-28-november-2026)
+
+### RDF explorer counting rules
+
+The unit of field coverage is a Wiki content page in the flat RDF export. Redirects and structural pages outside this population have no place in its denominator. The denominator of each matrix row is the number of eligible pages of that page function in the current selection. Its numerator counts a page once if at least one RDF value exists for the field. Zero percent means that none of the pages in a nonempty group has a value. A dash represents an empty group. Counts for different fields can include the same page. A populated field measures availability in the flat graph. Editorial accuracy and the number of manifestations require other evidence.
+
+The provenance chart subdivides the covered pages by recorded extraction method and kind of evidence for the selected field. The exporter joins field evidence by page ID, source text ID and a matching single RDF value. The aggregate keeps the recorded unmatched or unresolved categories. A text anchor, a Wiki category, several possible anchors and the absence of a verbatim match are distinct conditions. A value may have a text anchor regardless of whether its recorded producer was a rule or an LLM. The percentage for each segment uses the pages with a value in that method as its denominator.
+
+The print distribution counts print objects by the number of distinct target IRIs of their `samePublicationAs` proposals. Its denominator is the full local print-object inventory. The one-target and multiple-target selections restrict the Wiki set to eligible pages reached by those objects, with each page counted once per selection. Several target IRIs can point into the same Wiki page. A Wiki page can occur in both selections. Objects with zero targets remain in the print distribution and provide no Wiki subset. The distribution measures candidate coverage and ambiguity.
 
 ## Canonical evidence
 

@@ -41,6 +41,13 @@ Results that arrived from agents, sessions or research and still wait to be chec
 
 ## Entries
 
+### 2026-11-29 — Aggregate RDF explorer and knowledge reconciliation
+
+- Decision: the RDF explorer is for Distant Reading. Record-level comparison, correction and export are requirements for the Rescue Tool. The earlier individual-record prototype remains reachable through its existing links.
+- Implementation: `29deb52` introduced the aggregate view. `1ebe9f8` introduced the wide desktop composition, mobile field selection and labelled provenance scales. The prepared snapshot serves the visuals locally.
+- Verification: in the local snapshot used for this browser trial, 1,092 print objects had multiple proposed Wiki targets. The selection reached 747 distinct Wiki content pages. Of 453 edition pages, 352 had a publisher value, with 328 rule-based values and 24 LLM additions. The recorded selection, both provenance scales and the full mobile matrix were exercised. The project checks passed with the existing expected failures.
+- Knowledge curation against the project: the [specification](specification.md#aggregate-exploration-and-editorial-review) assigns each research task to its surface. The [data profile](data.md#rdf-explorer-counting-rules), [design](design.md#local-rdf-explorer), [architecture](frontend-architecture.md#local-rdf-explorer) and [tests](testing.md#local-rdf-explorer) document the behaviour of code at `1ebe9f8` and its local exports. An independent read-only review checked the tool boundaries, the join and counting logic, and the difference between the flat 529 place field and the scoped pilot. The latter distinction was verified against both local exports.
+
 ### 2026-11-29 — Local RDF explorer
 
 The local explorer connects distinct Wiki page counts to field triples and their source-bound curation graph for 529. The browser keeps mapping observations with the selected page, property and snapshot identifiers. Source pointers, local use and the documentable limits of the view are described in the [README](../README.md#local-rdf-explorer). A browser check followed the translator cell through both witnesses and recovered a trial note after reloading.
