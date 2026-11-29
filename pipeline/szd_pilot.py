@@ -21,7 +21,8 @@ from acceptance import SZD_SPLIT, XML_ID, T, _profile, _tei_all, check_export
 from curation_case_212 import selected_wiki_record, validate_graph
 from lxml import etree
 from pyshacl import validate
-from rdflib import Graph
+from rdflib import DCTERMS, RDF, Graph, URIRef
+from rdflib.compare import isomorphic
 from szd_preflight import (
     DEFAULT_WWW,
     RDF_ABOUT,
@@ -38,6 +39,8 @@ REGISTER = ROOT / "data/provenance/szd-pilot-edition-ids.json"
 SHAPES = ROOT / "data/schema/szd-pilot-shapes.ttl"
 DEFAULT_OUT = ROOT / "data/cache/szd-pilot"
 SZDO = "{https://gams.uni-graz.at/o:szd.ontology#}"
+LRM_MANIFESTATION = URIRef("http://iflastandards.info/ns/lrm/lrmer/E4")
+DC = f"{{{DCTERMS}}}"
 XSD_YEAR = "http://www.w3.org/2001/XMLSchema#gYear"
 RDF_RESOURCE = "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}resource"
 CREDIT_ROLES = {"translator", "editor", "illustrator"}
@@ -167,6 +170,17 @@ def _texts(nodes: list[etree._Element]) -> list[str]:
     return sorted(_space("".join(node.itertext())) for node in nodes)
 
 
+def _tei_titles(monogr: etree._Element) -> list[str]:
+    return [title for title in _texts(monogr.findall(f"{T}title")) if title]
+
+
+def _tei_years(monogr: etree._Element) -> list[str]:
+    return sorted(
+        _space(date.get("when"))
+        for date in monogr.findall(f"{T}imprint/{T}date[@when]")
+    )
+
+
 def _language_codes(path: Path) -> dict[str, str]:
     primary = {}
     secondary = {}
@@ -196,11 +210,8 @@ def _verify_fields(doc: etree._Element, rdf: Path, languages: Path) -> None:
         monogr = bibl.find(f"{T}monogr")
         target = manifestations[ident]
         fields = {
-            "title": [title for title in _texts(monogr.findall(f"{T}title")) if title],
-            "dateOfPublication": sorted(
-                _space(date.get("when"))
-                for date in monogr.findall(f"{T}imprint/{T}date[@when]")
-            ),
+            "title": _tei_titles(monogr),
+            "dateOfPublication": _tei_years(monogr),
             "pubPlace": _texts(monogr.findall(f"{T}imprint/{T}pubPlace")),
             "publisher": _texts(monogr.findall(f"{T}imprint/{T}publisher")),
         }
@@ -241,6 +252,51 @@ def _verify_fields(doc: etree._Element, rdf: Path, languages: Path) -> None:
             )
 
 
+def _add_standard_terms(doc: etree._Element, search_rdf: Path, rdf: Path) -> None:
+    """Project standard terms from the selected TEI into the SZD search graph."""
+    parser = etree.XMLParser(no_network=True, resolve_entities=False)
+    output = etree.parse(str(search_rdf), parser=parser)
+    manifestations = {
+        item.get(RDF_ABOUT).rsplit("#", 1)[1]: item
+        for item in output.iter(f"{SZDO}Manifestation")
+    }
+    for bibl in doc.iterfind(f"{T}text/{T}body/{T}listBibl/{T}biblStruct"):
+        target = manifestations[bibl.get(XML_ID)]
+        monogr = bibl.find(f"{T}monogr")
+        etree.SubElement(target, f"{{{RDF}}}type").set(
+            RDF_RESOURCE, str(LRM_MANIFESTATION)
+        )
+        for title in _tei_titles(monogr):
+            etree.SubElement(target, f"{DC}title").text = title
+        for year in _tei_years(monogr):
+            issued = etree.SubElement(target, f"{DC}issued", {RDF_DATATYPE: XSD_YEAR})
+            issued.text = year
+    output.write(str(rdf), encoding="UTF-8", xml_declaration=True)
+
+
+def _validate_rdf(graph: Graph) -> None:
+    conforms, _, report = validate(
+        graph, shacl_graph=Graph().parse(SHAPES, format="turtle")
+    )
+    if not conforms:
+        raise ValueError(f"SZD RDF violates the pilot shapes:\n{report}")
+
+
+def _verify_search_rdf(graph: Graph, search_rdf: Path) -> None:
+    original = Graph().parse(search_rdf, format="xml")
+    search = Graph()
+    for triple in graph:
+        subject, predicate, value = triple
+        standard = predicate in {DCTERMS.title, DCTERMS.issued} or (
+            predicate == RDF.type and value == LRM_MANIFESTATION
+        )
+        if standard and isinstance(subject, URIRef) and triple not in original:
+            continue
+        search.add(triple)
+    if not isomorphic(search, original):
+        raise ValueError("Standard terms changed the original SZD search graph")
+
+
 def prepare(out: Path, szd: Path, www: Path, review_file: Path | None = None) -> Path:
     for root in (szd, www):
         if _git(root, "status", "--porcelain", "--untracked-files=no"):
@@ -267,18 +323,17 @@ def prepare(out: Path, szd: Path, www: Path, review_file: Path | None = None) ->
         env=env,
         check=True,
     )
-    rdf = build / "pilot" / "SZDKLA.rdf.xml"
-    if _rdf_ids(rdf, probe_credit=True) != set(selection["editionIds"].values()):
+    search_rdf = build / "pilot" / "SZDKLA.rdf.xml"
+    if _rdf_ids(search_rdf, probe_credit=True) != set(selection["editionIds"].values()):
         raise ValueError("SZD RDF inventory differs from the edition register")
-    graph = Graph().parse(rdf, format="xml")
-    conforms, _, report = validate(
-        graph, shacl_graph=Graph().parse(SHAPES, format="turtle")
-    )
-    if not conforms:
-        raise ValueError(f"SZD RDF violates the pilot shapes:\n{report}")
     _verify_fields(
-        doc, rdf, szd / "local-test-build/fixtures/context-szd.LANGUAGES.xml"
+        doc, search_rdf, szd / "local-test-build/fixtures/context-szd.LANGUAGES.xml"
     )
+    rdf = run / "SZDKLA.rdf.xml"
+    _add_standard_terms(doc, search_rdf, rdf)
+    graph = Graph().parse(rdf, format="xml")
+    _validate_rdf(graph)
+    _verify_search_rdf(graph, search_rdf)
     for root, revision in revisions.items():
         if _git(root, "rev-parse", "HEAD") != revision or _git(
             root, "status", "--porcelain", "--untracked-files=no"
@@ -293,7 +348,10 @@ def prepare(out: Path, szd: Path, www: Path, review_file: Path | None = None) ->
             "publications": len(selection["editionIds"]),
             "selectionSha256": _digest(selection_file.read_bytes()),
             "teiSha256": _digest(tei.read_bytes()),
+            "rdfFile": rdf.name,
             "rdfSha256": _digest(rdf.read_bytes()),
+            "searchRdfFile": search_rdf.relative_to(run).as_posix(),
+            "searchRdfSha256": _digest(search_rdf.read_bytes()),
             "agreedFields": [
                 "title",
                 "dateOfPublication",

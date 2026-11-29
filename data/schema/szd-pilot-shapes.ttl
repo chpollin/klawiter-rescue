@@ -1,10 +1,13 @@
 @prefix pilot: <urn:klawiter:szd-pilot:> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix lrm: <http://iflastandards.info/ns/lrm/lrmer/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix szdo: <https://gams.uni-graz.at/o:szd.ontology#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 pilot:Manifestation a sh:NodeShape ;
-    sh:targetClass szdo:Manifestation ;
+    sh:targetClass szdo:Manifestation, lrm:E4 ;
+    sh:class szdo:Manifestation, lrm:E4 ;
     sh:nodeKind sh:IRI ;
     sh:property [
         sh:path szdo:title ;
@@ -14,6 +17,17 @@ pilot:Manifestation a sh:NodeShape ;
     sh:property [
         sh:path szdo:dateOfPublication ;
         sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path dcterms:title ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:equals szdo:title
+    ] ;
+    sh:property [
+        sh:path dcterms:issued ;
+        sh:datatype xsd:gYear ;
+        sh:equals szdo:dateOfPublication
     ] ;
     sh:property [
         sh:path szdo:pubPlace ;

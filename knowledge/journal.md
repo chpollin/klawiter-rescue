@@ -41,6 +41,10 @@ Results that arrived from agents, sessions or research and still wait to be chec
 
 ## Entries
 
+### 2026-11-29 — Standard bibliographic terms in the SZD pilot
+
+- The operator approved using the official IFLA LRM manifestation class and Dublin Core title and issuance date alongside the existing SZDO search statements. Both vocabulary views now come from the same pilot TEI. SHACL checks agreement, and a graph comparison checks the search statements against the original SZD transform. [TEI profile](tei-profile.md#registered-editions-and-selected-values)
+
 ### 2026-11-29 — Registered editions and shared SZD selection
 
 - The operator approved an edition-ID register and a Wiki-only delivery pilot for pages 212, 54 and 5746. The pilot persists one release selection, builds the TEI from it and runs SZD's RDF transform on that exact TEI. Source and delivery checks remain in [Testing](testing.md).
