@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Klawiter | Feldweg</title>
+    <title>Klawiter | Felder</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="overview.css" />
     <link rel="stylesheet" href="holdings.css" />
@@ -15,21 +15,39 @@
   <body>
     <main>
       <header>
-        <h1>Klawiter <span>Feldweg</span></h1>
+        <h1>Klawiter <span>Felder</span></h1>
         <nav class="header-actions" aria-label="Ansichten">
           <a href="dashboard.html">Dashboard</a>
-          <a href="index.html">Auswertungen</a>
           <a href="bestand.html">Bestand</a>
-          <a href="netz.html">Vorschlagsnetz</a>
-          <a href="felder.html" aria-current="page">Feldweg</a>
-          <a href="werke.html">Werke</a>
+          <a href="felder.html" aria-current="page">Felder</a>
+          <a href="netz.html">Vorschläge</a>
         </nav>
       </header>
-      <p id="route-status" role="status">Feldwege werden geladen …</p>
-      <div id="route-body" hidden>
-        <div class="route-bar">
-          <label>Feld <select id="route-field"></select></label>
-          <label>Seitenfunktion <select id="route-kind"></select></label>
+      <div class="fv-bar">
+        <div class="fv-tabs" role="tablist" aria-label="Darstellung der Felder">
+          <button id="tab-weg" type="button" role="tab" aria-controls="view-weg" data-view="weg">
+            Weg zum TEI
+          </button>
+          <button
+            id="tab-kombinationen"
+            type="button"
+            role="tab"
+            aria-controls="view-kombinationen"
+            data-view="kombinationen"
+          >
+            Kombinationen
+          </button>
+          <button id="tab-quellen" type="button" role="tab" aria-controls="view-quellen" data-view="quellen">
+            Quellen
+          </button>
+        </div>
+        <label class="fv-lead">Feld <select id="field-select"></select></label>
+        <span class="fv-group fv-lead" data-for="kombinationen">
+          <button id="belegung-with" class="fv-swatch is-with" type="button" aria-pressed="false"></button>
+          <button id="belegung-without" class="fv-swatch" type="button" aria-pressed="false"></button>
+        </span>
+        <label data-for="weg kombinationen">Seitenfunktion <select id="kind-select"></select></label>
+        <span class="fv-group" data-for="weg">
           <button
             id="route-values"
             type="button"
@@ -38,38 +56,94 @@
           >
             Nur Werte
           </button>
-          <p id="route-total"></p>
+        </span>
+        <span class="fv-group" data-for="kombinationen">
+          <span
+            id="druck-label"
+            title="Nur Wiki-Seiten, die ein Druckobjekt mit einem oder mit mehreren vorgeschlagenen Wiki-Zielen erreicht"
+            >Druckobjekt mit</span
+          >
+          <button id="druck-one" type="button" aria-pressed="false" aria-describedby="druck-label">
+            einem Ziel
+          </button>
+          <button id="druck-many" type="button" aria-pressed="false" aria-describedby="druck-label">
+            mehreren Zielen
+          </button>
+        </span>
+        <label data-for="quellen">Zeitraum <select id="comparison-period"></select></label>
+        <span class="fv-group" data-for="quellen">
+          <button
+            id="comparison-scale"
+            type="button"
+            aria-pressed="false"
+            title="Zeiträume aller Quellen auf einer Skala der Anzahl statt als Anteil je Quelle"
+          >
+            Anzahl statt Anteil
+          </button>
+        </span>
+        <p id="field-total" aria-live="polite"></p>
+      </div>
+
+      <section id="view-weg" role="tabpanel" aria-labelledby="tab-weg" hidden>
+        <p class="fv-status" role="status">Feldwege werden geladen …</p>
+        <div class="fv-body" hidden>
+          <div class="route-scroll">
+            <svg
+              id="route"
+              role="group"
+              aria-label="Weg jedes Paars aus Wiki-Seite und Feld durch Erzeugung, Beleg, Prüfstand und TEI-Export. Knoten und Flüsse sind wählbar."
+            ></svg>
+          </div>
+          <p id="route-warning" hidden></p>
+          <section class="route-pick" aria-labelledby="pick-title">
+            <h2 id="pick-title">Auswahl</h2>
+            <p id="pick-definition">Einen Knoten oder Fluss wählen, um die Seiten dahinter zu sehen.</p>
+            <table id="pick-table" hidden>
+              <thead>
+                <tr>
+                  <th scope="col">Wiki-Seite</th>
+                  <th scope="col">Feld</th>
+                  <th scope="col">Seitenfunktion</th>
+                  <th scope="col">Weg</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <div class="list-actions">
+              <button id="pick-more" type="button" hidden>Weitere zeigen</button>
+              <button id="pick-clear" type="button" hidden>Auswahl aufheben</button>
+            </div>
+          </section>
         </div>
-        <div class="route-scroll">
+      </section>
+
+      <section id="view-kombinationen" role="tabpanel" aria-labelledby="tab-kombinationen" hidden>
+        <p class="fv-status" role="status">Feldkombinationen werden geladen …</p>
+        <div class="fv-body fv-figure" hidden>
           <svg
-            id="route"
-            role="group"
-            aria-label="Weg jedes Paars aus Wiki-Seite und Feld durch Erzeugung, Beleg, Prüfstand und TEI-Export. Knoten und Flüsse sind wählbar."
+            id="combinations"
+            role="list"
+            aria-label="Exakte Kombinationen belegter Felder, je Kombination ein Balken für ihre Wiki-Seiten"
           ></svg>
         </div>
-        <p id="route-warning" hidden></p>
-        <section class="route-pick" aria-labelledby="pick-title">
-          <h2 id="pick-title">Auswahl</h2>
-          <p id="pick-definition">
-            Einen Knoten oder Fluss wählen, um die Seiten dahinter zu sehen.
-          </p>
-          <table id="pick-table" hidden>
-            <thead>
-              <tr>
-                <th scope="col">Wiki-Seite</th>
-                <th scope="col">Feld</th>
-                <th scope="col">Seitenfunktion</th>
-                <th scope="col">Weg</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-          <div class="list-actions">
-            <button id="pick-more" type="button" hidden>Weitere zeigen</button>
-            <button id="pick-clear" type="button" hidden>Auswahl aufheben</button>
+      </section>
+
+      <section id="view-quellen" role="tabpanel" aria-labelledby="tab-quellen" hidden>
+        <p class="fv-status" role="status">Quellenvergleich wird geladen …</p>
+        <div class="fv-body" hidden>
+          <div class="fv-figure">
+            <svg
+              id="sources"
+              role="group"
+              aria-label="Buchbestand je Quelle: Zeiträume der Erscheinungsjahre und Belegung von Jahr, Ort, Verlag und Umfang im gewählten Zeitraum"
+            ></svg>
           </div>
-        </section>
-      </div>
+          <div class="fv-figure">
+            <svg id="source-patterns" role="list" aria-label="Exakte Belegungsmuster der gewählten Quelle"></svg>
+          </div>
+        </div>
+      </section>
+      <div id="fv-tip" class="fv-tip" aria-hidden="true" hidden></div>
     </main>
   </body>
 </html>

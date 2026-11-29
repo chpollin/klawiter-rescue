@@ -1,0 +1,199 @@
+/* Filter column of the dashboard and bestand.html (filter-column.js) and the
+   tooltip of the selection core. Tokens come from overview.css. */
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-height: 0;
+  font-size: 0.84rem;
+}
+.filter-head,
+.filter-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.2rem 4.2rem;
+  column-gap: 0.4rem;
+  align-items: center;
+}
+/* The head line holds the active criteria at the left and the two column
+   heads at the right; it keeps one line's height whatever is chosen. */
+.filter-head {
+  position: relative;
+  min-height: 1.5rem;
+}
+.filter-units {
+  color: var(--muted);
+  font-size: 0.7rem;
+  text-align: center;
+}
+.filter-criteria {
+  min-width: 0;
+  font-size: 0.8rem;
+}
+.criteria-box {
+  display: flex;
+  min-width: 0;
+}
+#criteria {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  min-width: 0;
+}
+#criteria button {
+  border: 1px solid var(--accent);
+  border-radius: 1rem;
+  background: #f0e7e8;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.05rem 0.45rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+#criteria-clear {
+  border: 1px solid #9f9089;
+  border-radius: 0.2rem;
+  padding: 0.2rem 0.55rem;
+}
+#criteria-clear[hidden] {
+  display: none;
+}
+#criteria-more {
+  padding: 0.05rem 0.45rem;
+  font-size: inherit;
+}
+#criteria-more::after {
+  content: " ▾";
+}
+.filter-criteria.is-folded .criteria-box {
+  display: none;
+}
+/* All criteria open over the filter rows, wrapped, with the clear button. */
+.filter-criteria.is-open .criteria-box {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 0.2rem);
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  padding: 0.45rem;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  box-shadow: 0 6px 18px rgb(48 40 38 / 0.14);
+}
+.filter-criteria.is-open #criteria {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  max-width: 100%;
+}
+.filter-criteria.is-open #criteria button {
+  white-space: normal;
+}
+.filter-dim {
+  display: grid;
+  padding-block: 0.25rem 0.35rem;
+  border-bottom: 1px solid var(--rule);
+}
+.filter-dim:last-child {
+  border-bottom: 0;
+}
+.filter-name {
+  display: flex;
+  align-items: center;
+  min-height: 1.55rem;
+  font-weight: 600;
+}
+.filter-name select {
+  padding-block: 0.05rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.filter-row {
+  width: 100%;
+  border: 0;
+  border-radius: 0.15rem;
+  padding: 0.06rem 0.3rem;
+  font-size: inherit;
+  line-height: 1.25;
+  text-align: left;
+}
+.filter-row.side-break {
+  margin-top: 0.3rem;
+  box-shadow: 0 -0.15rem 0 -0.08rem var(--rule);
+}
+.filter-row:hover {
+  background: #f0e7e8;
+}
+.filter-row[aria-pressed="true"] {
+  background: var(--accent);
+  color: #fff;
+}
+.filter-label {
+  display: flex;
+  min-width: 0;
+}
+.filter-label > span {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.filter-row[hidden],
+.filter-dim[hidden] {
+  display: none;
+}
+/* The bars only count, so they take the neutral count role, not a category hue. */
+.filter-bar {
+  height: 0.5rem;
+  background: linear-gradient(
+      to right,
+      #877b74 var(--w, 0%),
+      transparent var(--w, 0%)
+    ),
+    #eee7e1;
+}
+.filter-row[aria-pressed="true"] .filter-bar {
+  background: linear-gradient(
+      to right,
+      #fff var(--w, 0%),
+      transparent var(--w, 0%)
+    ),
+    rgb(255 255 255 / 0.12);
+}
+/* bestand.html keeps the rows of the colouring dimension and puts its colour
+   at each row, so the legend stands in the control that filters. */
+.filter-dim.is-swatched .filter-label::before {
+  content: "";
+  flex: none;
+  align-self: center;
+  width: 0.62rem;
+  height: 0.62rem;
+  margin-inline-end: 0.35rem;
+  background: var(--fill, transparent);
+  outline: 1px solid rgb(48 40 38 / 0.28);
+}
+.dash-tip {
+  position: fixed;
+  z-index: 10;
+  display: grid;
+  max-width: 22rem;
+  padding: 0.3rem 0.5rem;
+  background: #fff;
+  border: 1px solid var(--rule);
+  box-shadow: 0 6px 18px rgb(48 40 38 / 0.14);
+  font-size: 0.84rem;
+  pointer-events: none;
+}
+.dash-tip[hidden] {
+  display: none;
+}
+.dash-tip span {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}

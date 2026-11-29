@@ -55,6 +55,23 @@ def test_network_partitions_every_unit(tmp_path):
         assert component_of[p] == target_component[t]
         assert evidence
 
+    # The primary page of a print object is one of its target pages and the page
+    # with most print objects of its component among them, so the parts of a
+    # component by primary page add up to its print objects.
+    pages_of = {}
+    for p, t, _ in data["edges"]:
+        pages_of.setdefault(p, set()).add(data["targets"]["page"][t])
+    for component in data["components"]:
+        size = {}
+        for p in component["print"]:
+            for page in pages_of[p]:
+                size[page] = size.get(page, 0) + 1
+        for p in component["print"]:
+            primary = data["print"]["page"][p]
+            assert primary in pages_of[p]
+            assert size[primary] == max(size[page] for page in pages_of[p])
+    assert len(data["print"]["page"]) == len(proposed)
+
     # Amok: one print object proposed for two of the five publications of page 3.
     amok_print = data["print"]["id"].index("I/A/1#1")
     amok = data["components"][component_of[amok_print]]

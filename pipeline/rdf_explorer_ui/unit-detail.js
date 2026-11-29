@@ -1,9 +1,19 @@
 // Detail of one unit, shared by the holdings page and the dashboard dialog:
-// the source text with the located values marked, the fields as switches for
-// the marks, and the proposed links between the publications of a Wiki page
-// and print objects as dashed lines, because a proposal is drawn weaker than a
-// decision would be.
+// the source text with the located values marked and the fields as switches
+// for the marks. Beside it, a Wiki page with a publication layer shows the
+// timeline of its publications (works-timeline.js, the drawing of werke.html),
+// whose marks select a publication's slice of the text and list its proposed
+// print objects; works.json loads once, at the first such page. Any other unit
+// shows the proposed links between targets and print objects as dashed lines,
+// because a proposal is drawn weaker than a decision would be.
 import { FIELD_NAMES, SOURCES, node } from "./unit-model.js";
+import {
+  PUBLICATION,
+  createTimeline,
+  loadWorks,
+  markDetail,
+  summary,
+} from "./works-timeline.js";
 
 // els holds the elements to fill: title, meta, open (entry link), fields, text
 // and links. onUnit(unit) is called when a linked unit is chosen.
@@ -44,7 +54,8 @@ export function createUnitDetail(data, helpers, els, { onUnit }) {
       if (current !== unit) return false;
       if (!isWiki(unit)) els.meta.textContent = meta(unit) + ", PDF-Seite " + rec.pdfPage;
       drawText(rec);
-      drawLinks(unit, rec);
+      if (isWiki(unit) && rec.publications.length) await drawWorks(unit, rec);
+      else drawLinks(unit, rec);
     } catch {
       els.text.textContent = "Der Quelltext konnte nicht geladen werden.";
       els.fields.replaceChildren();
@@ -111,6 +122,63 @@ export function createUnitDetail(data, helpers, els, { onUnit }) {
   function targetLabel(target) {
     const match = /publication\/\d+-(\d{4})/.exec(target);
     return match ? match[1] : "Seite insgesamt";
+  }
+
+  async function drawWorks(unit, rec) {
+    let works = null;
+    try {
+      works = await loadWorks();
+    } catch {
+      // Without works.json the page keeps the plain list of its proposals.
+    }
+    if (current !== unit) return;
+    const page = data.wiki.id[unit];
+    if (!works?.detail[page]) return drawLinks(unit, rec);
+    const box = els.links;
+    const legend = node("p", undefined, "work-summary");
+    legend.append(...summary(works, page));
+    const figure = node("div", undefined, "timeline-figure");
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "timeline");
+    svg.setAttribute("tabindex", "0");
+    svg.setAttribute("role", "application");
+    svg.setAttribute(
+      "aria-label",
+      "Zeitleiste der Publikationen, eine Bahn je Sprache. Pfeiltasten wählen eine Marke.",
+    );
+    figure.append(svg);
+    const marked = node("div", undefined, "mark-detail");
+    marked.setAttribute("aria-live", "polite");
+    const block = node("div", undefined, "unit-works");
+    block.append(legend, figure, marked);
+    box.replaceChildren(block);
+    const links = {
+      printLink(id, text) {
+        const index = printIndex.get(id);
+        if (index === undefined) return node("span", text);
+        const button = node("button", text);
+        button.type = "button";
+        button.onclick = () => onUnit(wikiCount + index);
+        return button;
+      },
+      choose: (key) => timeline.choose(key, true),
+    };
+    // The detail has room beside the text, so a page with few languages gets taller lanes.
+    const timeline = createTimeline(svg, works, {
+      lane: 40,
+      onChoose(mark) {
+        const pub =
+          mark?.type === "pub"
+            ? rec.publications.find((p) => p.id === PUBLICATION + mark.key)
+            : null;
+        slice = Number.isInteger(pub?.start) ? [pub.start, pub.end] : null;
+        drawText(rec);
+        markDetail(marked, works, page, mark, links);
+      },
+    });
+    timeline.show(page);
+    markDetail(marked, works, page, null, links);
+    relink = () => timeline.redraw();
   }
 
   function drawLinks(unit, rec) {

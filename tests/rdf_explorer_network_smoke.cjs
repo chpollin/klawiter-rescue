@@ -25,18 +25,61 @@ async function check() {
     const data = await page.evaluate(() =>
       fetch("network.json").then((r) => r.json()),
     );
-    // One figure per component, and one total at rest.
+    // One figure per group.
     assert.equal(
       await page.locator("#net-figure .network-glyph").count(),
       data.components.length,
     );
     // The first figure of a text, with German thousands separators.
     const number = (text) => Number(/[\d.]+/.exec(text)[0].replace(/\./g, ""));
-    assert.equal(
-      number(await page.locator("#net-total").innerText()),
-      data.components.length,
-    );
+    const numbers = (text) => [...text.matchAll(/[\d.]*\d/g)].map((m) => Number(m[0].replace(/\./g, "")));
     assert.equal(await page.locator("#net-selection").innerText(), "");
+
+    // The two bars at rest: print objects and Wiki pages, each split into
+    // three named parts that add up to its own total.
+    const giant = data.components[0];
+    assert(giant.print.length + giant.targets.length > 100, "the first group is the large one");
+    for (const [bar, total] of [
+      ["#net-print-bar", data.print.id.length],
+      ["#net-wiki-bar", new Set(data.components.flatMap((c) => c.pages)).size],
+    ]) {
+      assert.equal(number(await page.locator(bar + " figcaption").innerText()), total);
+      const names = await page.locator(bar + " .net-seg-name").allInnerTexts();
+      assert.deepEqual(names.map((t) => t.replace(/ [\d.]+$/, "")), ["Paare", "kleine Gruppen", "große Gruppe"]);
+      assert.equal(names.map((t) => numbers(t).at(-1)).reduce((a, b) => a + b, 0), total, bar);
+    }
+    assert.equal(
+      numbers((await page.locator("#net-print-bar .net-seg-name").allInnerTexts())[2]).at(-1),
+      giant.print.length,
+    );
+
+    // The reading line stands at the drawing.
+    const key = await page.locator(".net-key").innerText();
+    for (const phrase of ["Druckobjekt links", "vorgeschlagen", "Wiki-Ziel rechts", "ohne gelesenen Titel", "Nichts ist bestätigt."])
+      assert(key.includes(phrase), key);
+
+    // Print objects without a read title are hollow dots in the small figures.
+    const giantPrints = new Set(giant.print);
+    const untitledSmall = data.print.title.filter((t, p) => !t && !giantPrints.has(p)).length;
+    const hollow = await page
+      .locator("#net-figure .network-glyph .network-open")
+      .evaluateAll((paths) => paths.reduce((n, p) => n + (p.getAttribute("d").match(/M/g) || []).length, 0));
+    assert.equal(hollow, untitledSmall);
+
+    // The disc is split by Wiki page; its strips add up to the large group's
+    // print objects, and the page of Die Welt von Gestern is a named strip.
+    const strips = await page
+      .locator("#net-figure .network-strip")
+      .evaluateAll((links) => links.map((a) => a.getAttribute("aria-label")));
+    assert(strips.length > 2);
+    const stripSum = strips.reduce((n, label) => n + numbers(label.split(", ").find((part) => / der großen Gruppe von /.test(part)))[0], 0);
+    assert.equal(stripSum, giant.print.length);
+    const welt = Object.entries(data.pages).find(([, p]) => p.title.startsWith("Die Welt von Gestern"))[0];
+    const weltLabel = page.locator("#net-figure .network-strip-label", { hasText: "Die Welt von Gestern" });
+    assert.equal(await weltLabel.count(), 1);
+    assert.equal(numbers(await weltLabel.textContent()).at(-1), data.print.page.filter((pg, p) => giantPrints.has(p) && String(pg) === welt).length);
+    assert(strips.some((label) => label.startsWith("Die Welt von Gestern")));
+    assert.equal(await page.locator("#net-figure .network-strip.is-rest").count(), 1);
 
     // Every unit: the classes add up to the total of that unit alone.
     const totals = [
@@ -50,7 +93,7 @@ async function check() {
     for (let i = 0; i < (await classes.count()); i++) {
       await classes.nth(i).click();
       const text = await page.locator("#net-selection").innerText();
-      const figures = [...text.matchAll(/([\d.]+) (Komponente|Druckobjekt|Wiki-Ziel)/g)];
+      const figures = [...text.matchAll(/([\d.]+) (Gruppe|Druckobjekt|Wiki-Ziel)/g)];
       assert.equal(figures.length, 3, text);
       figures.forEach((m, unit) => (sums[unit] += Number(m[1].replace(/\./g, ""))));
       await classes.nth(i).click();
@@ -108,15 +151,32 @@ async function check() {
       .evaluateAll((links) => links.map((a) => a.getAttribute("href"))))
       assert.match(href, /^bestand\.html\?einheit=[wp]/);
 
-    // The largest component, drawn as a disc, opens page by page.
+    // A strip of the disc opens the large group with its page expanded, led
+    // by the pages and print objects that bind the group.
     await page.goto(base + "netz.html");
-    // Off centre, since the class label sits in the middle of the disc.
-    const disc = page.locator("#net-figure .network-body");
-    const box = await disc.boundingBox();
-    await disc.click({ position: { x: box.width * 0.3, y: box.height * 0.7 } });
+    await page
+      .locator("#net-figure .network-strip")
+      .filter({ has: page.locator("rect") })
+      .first()
+      .click();
     await page.locator("#net-large").waitFor();
     const shown = await page.locator("#net-shown").innerText();
     assert.match(shown, /^1 von /);
+    assert.equal(new URL(page.url()).searchParams.get("seiten"), welt);
+    assert.match(await page.locator("#net-component-title").innerText(), /Gruppe|Seiten/);
+    const binds = await page.locator("#net-binds").boundingBox();
+    const drawingBox = await page.locator("#net-drawing").boundingBox();
+    assert(binds && binds.y < drawingBox.y, "the binding pages stand before the drawing");
+    assert.equal(
+      await page.locator("#net-binds .net-binds-list").first().locator("li").count(),
+      6,
+    );
+    // Untitled print objects are marked in the detail, and only they.
+    const nodes = await page
+      .locator(".net-prints a.net-node")
+      .evaluateAll((links) => links.map((a) => [a.querySelector("strong").textContent, a.classList.contains("is-untitled")]));
+    for (const [id, marked] of nodes) assert.equal(marked, !data.print.title[data.print.id.indexOf(id)], id);
+    assert(nodes.some(([, marked]) => marked), "the expanded page holds untitled print objects");
     const option = await page
       .locator("#net-expand option")
       .nth(1)

@@ -1,13 +1,15 @@
 // Druckvorschläge panel: where do the proposals between print and Wiki form
 // clean pairs among the selected units, and where do they tangle? Every
-// connected component of the proposal network is one small figure, ordered
-// from pairs to tangles, and the one very large component is a disc of the
-// same area per node (network-figure.js holds the drawing and its rule).
+// connected group of proposals (a component of the network) is one small
+// figure, ordered from pairs to tangles, and the one large group is a disc of
+// the same area per node, cut into strips by Wiki page (network-figure.js
+// holds the drawing and its rule). The interface says "Gruppe"; the address
+// keeps the parameter `komponente` for old links.
 //
 // The panel registers two dimensions.
 // "netzform": a print object takes the class of its component; a Wiki page
 // takes the most tangled class among the components its targets lie in
-// (Großkomponente over Knäuel over Gabel over Fächer over Paar), so choosing a
+// (große Gruppe over Knäuel over Gabel over Fächer over Paar), so choosing a
 // class keeps every page whose most tangled component has that class. Units
 // outside the network have categories of their own.
 // "komponente": one category per component, the URL storing its index in
@@ -19,9 +21,13 @@
 // its own class that meets every criterion except the two of this panel: that
 // unit is one a choice of the class would keep. The number at rest counts the
 // selected print objects and Wiki pages in the network, each in its own unit;
-// components are counted on demand. A class label chooses the class; a figure
-// chooses its component; a modified click on a figure opens it in netz.html.
-import { AREA_RULE, CLASSES, GIANT, SIDE_RULE, TARGET_RULE, createFigure, prepare } from "./network-figure.js";
+// groups are counted on demand. The labels follow the three parts of netz.html,
+// Paare, kleine Gruppen (fans, forks and tangles chosen together) and Große
+// Gruppe, so the panel spends no more labels than with one per class; the two
+// largest strips of the disc carry their page names. A label chooses its
+// classes; a figure or strip chooses its group; a modified click opens it in
+// netz.html, a strip with its page expanded.
+import { AREA_RULE, CLASSES, GIANT, SIDE_RULE, STRIP_RULE, TARGET_RULE, createFigure, prepare } from "./network-figure.js";
 import { PROPOSAL_COLORS } from "./unit-model.js";
 
 const KEY = "netzform";
@@ -72,7 +78,7 @@ function register(core, prep) {
     });
     core.register({
       key: COMPONENT,
-      label: "Komponente",
+      label: "Gruppe",
       cats: [
         ...prep.comps.map((comp) => ({ label: comp.name, mark: "proposed" })),
         { label: "Außerhalb des Vorschlagsnetzes", inapplicable: true },
@@ -112,9 +118,17 @@ export async function mount(root, core) {
       if (comp.units.some((unit) => own[unit] === comp.cls && core.passes(unit, [KEY, COMPONENT])))
         active[comp.index] = 1;
   }
-  const chosen = (cls) => core.chosen(KEY)?.has(cls) ?? false;
+  const chosenClass = (cls) => core.chosen(KEY)?.has(cls) ?? false;
+  const chosen = (classes) => classes.every(chosenClass);
   const picked = (comp) => core.chosen(COMPONENT)?.has(comp.index) ?? false;
-  const inside = (comp) => (!core.chosen(KEY) || chosen(comp.cls)) && (!core.chosen(COMPONENT) || picked(comp));
+  const inside = (comp) => (!core.chosen(KEY) || chosenClass(comp.cls)) && (!core.chosen(COMPONENT) || picked(comp));
+  // A label of several classes chooses them together and releases them together.
+  function toggle(classes) {
+    const now = new Set(core.chosen(KEY) || []);
+    const on = classes.every((cls) => now.has(cls));
+    for (const cls of classes) on ? now.delete(cls) : now.add(cls);
+    core.setChosen(KEY, [...now]);
+  }
 
   const plural = (n, one, many) => core.format(n) + " " + (n === 1 ? one : many);
   // Targets named by what they are, a publication or a whole Wiki page.
@@ -126,33 +140,58 @@ export async function mount(root, core) {
     ].filter(Boolean);
     return plural(comp.prints.length, "Druckobjekt", "Druckobjekte") + ", Ziel: " + targets.join(" und ");
   }
+  const untitled = (n) => (n ? [plural(n, "Druckobjekt", "Druckobjekte") + " ohne gelesenen Titel, hohl"] : []);
 
   const view = createFigure(body, prep, {
     label:
-      "Druckvorschläge, eine Figur je Komponente, also je durch Vorschläge verbundene Gruppe: Druckobjekte links, Ziele rechts. " +
-      "Pfeiltasten wechseln, Eingabe wählt eine Klasse oder eine Komponente für alle Bereiche.",
+      "Druckvorschläge, eine Figur je durch Vorschläge verbundene Gruppe: Druckobjekte links, Ziele rechts. " +
+      "Pfeiltasten wechseln, Eingabe wählt eine Klasse oder eine Gruppe für alle Bereiche.",
+    groups: [
+      { label: "Paare", classes: [0] },
+      { label: "kleine Gruppen", classes: [1, 2, 3] },
+      { label: CLASSES[GIANT].label, classes: [GIANT] },
+    ],
+    strips: {
+      shown: 12,
+      names: () => 2,
+      counts: false,
+      restLabel: false,
+      below: true,
+      href: (comp, strip) =>
+        core.deepLink("netz.html", strip.page === null ? { komponente: comp.id } : { komponente: comp.id, seiten: strip.page }),
+      open: (comp) => core.toggle(COMPONENT, comp.index),
+      describe: (comp, strip) => [
+        strip.title,
+        plural(strip.count, "Druckobjekt", "Druckobjekte") + " der großen Gruppe von " + core.format(comp.prints.length),
+        ...untitled(strip.untitled),
+        STRIP_RULE,
+        "Klick grenzt alle Bereiche auf die große Gruppe ein",
+      ],
+    },
     href: (comp) => core.deepLink("netz.html", { komponente: comp.id }),
     open: (comp) => core.toggle(COMPONENT, comp.index),
     pressed: picked,
     state: (comp) => (!active[comp.index] ? "off" : inside(comp) ? "on" : "out"),
     chosen,
-    toggle: (cls) => core.toggle(KEY, cls),
+    toggle,
     describe: (comp) => [
       comp.name,
       nodes(comp),
+      ...untitled(comp.open.size),
       CLASSES[comp.cls].one + ", nur vorgeschlagen",
       SIDE_RULE,
-      "Klick grenzt alle Bereiche auf diese Komponente ein",
+      "Klick grenzt alle Bereiche auf diese Gruppe ein",
     ],
-    describeClass(cls) {
-      const members = prep.comps.filter((comp) => comp.cls === cls && active[comp.index]);
-      const tally = core.tally(KEY)[cls];
+    describeClass(classes) {
+      const members = prep.comps.filter((comp) => classes.includes(comp.cls) && active[comp.index]);
+      const tally = core.tally(KEY);
+      const sum = (side) => classes.reduce((n, cls) => n + tally[cls][side], 0);
       return [
-        CLASSES[cls].label + ": " + CLASSES[cls].def,
-        "Wahl ergibt " + core.units(tally[1], 1) + ", " + core.units(tally[0], 0),
-        plural(members.length, "Komponente", "Komponenten") + " in der Auswahl",
+        ...classes.map((cls) => CLASSES[cls].label + ": " + CLASSES[cls].def),
+        "Wahl ergibt " + core.units(sum(1), 1) + ", " + core.units(sum(0), 0),
+        plural(members.length, "Gruppe", "Gruppen") + " in der Auswahl",
         TARGET_RULE,
-        ...(cls === GIANT ? [AREA_RULE] : []),
+        ...(classes.includes(GIANT) ? [AREA_RULE] : []),
       ];
     },
     tip: core.showTip,

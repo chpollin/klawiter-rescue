@@ -1,9 +1,10 @@
-/* Field route page. Tokens, header, base controls and the list table come
-   from overview.css and holdings.css; only the route figure is new here. */
-#route-body[hidden] {
-  display: none;
-}
-.route-bar {
+/* Felder (felder.html). Tokens, header, base controls and the list table come
+   from overview.css and holdings.css; the page head, the route figure and the
+   pattern and source figures are drawn here. */
+/* The page head of felder.html: the view switch, the shared field and page
+   function, the controls of the shown view and its one total, in one row that
+   wraps on a narrow screen. */
+.fv-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -11,26 +12,166 @@
   padding-block: 0.8rem 0.4rem;
   font-size: 0.88rem;
 }
-.route-bar label {
+.fv-bar label,
+.fv-group {
   display: flex;
   align-items: center;
   gap: 0.4rem;
 }
-.route-bar p {
+.fv-bar [hidden],
+.fv-body[hidden] {
+  display: none;
+}
+.fv-bar p {
   margin: 0 0 0 auto;
   color: var(--ink);
   font-size: 0.88rem;
 }
-.route-bar button {
+.fv-bar button {
   border: 1px solid #9f9089;
   border-radius: 0.2rem;
   padding: 0.1rem 0.55rem;
 }
-.route-bar button[aria-pressed="true"] {
+.fv-bar button[aria-pressed="true"] {
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
 }
+.fv-tabs {
+  display: flex;
+}
+.fv-tabs button {
+  border-radius: 0;
+  margin-inline-start: -1px;
+}
+.fv-tabs button:first-child {
+  border-radius: 0.2rem 0 0 0.2rem;
+}
+.fv-tabs button:last-child {
+  border-radius: 0 0.2rem 0.2rem 0;
+}
+.fv-tabs [aria-selected="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+/* The occupancy switches carry the colour of their bars, so the key sits in the control. */
+.fv-swatch::before {
+  content: "";
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-inline-end: 0.35rem;
+  background: #877b74;
+}
+.fv-swatch.is-with::before {
+  background: var(--accent);
+}
+.fv-bar .fv-swatch[aria-pressed="true"]::before {
+  outline: 1px solid #fff;
+}
+.fv-status {
+  color: var(--muted);
+}
+.fv-figure svg {
+  display: block;
+  width: 100%;
+}
+.fv-figure + .fv-figure {
+  margin-top: 1.2rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 0.8rem;
+}
+.fv-tip {
+  position: absolute;
+  z-index: 10;
+  display: grid;
+  max-width: 22rem;
+  padding: 0.3rem 0.5rem;
+  background: #fff;
+  border: 1px solid var(--rule);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.12);
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+.fv-tip[hidden] {
+  display: none;
+}
+.fv-tip span {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pattern and source figures: chart labels 12px in --ink, a pale band for
+   the chosen field or period, hollow pale marks for gaps. */
+.fv-figure text {
+  fill: var(--ink);
+  font-size: 12px;
+}
+.fp-label.is-on {
+  fill: var(--accent);
+  font-weight: 600;
+}
+.fp-band {
+  fill: #f0e7e8;
+}
+.fp-hit {
+  fill: transparent;
+}
+/* An empty dot keeps a ring of paper, so the line joining the held fields
+   reads as interrupted where it crosses a field the pattern lacks. */
+.fp-dot {
+  fill: #e4dcd5;
+  stroke: var(--paper);
+  stroke-width: 2.5;
+}
+.fp-dot.is-held {
+  fill: var(--ink);
+  stroke: none;
+}
+.fp-link {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.fp-empty {
+  stroke: #c4a98f;
+  stroke-width: 1;
+}
+[data-mark] {
+  cursor: pointer;
+  outline: none;
+}
+.fp-pattern:hover .fp-hit,
+.src-period:hover .fp-hit,
+.src-share:hover .fp-hit {
+  fill: rgb(115 51 76 / 0.06);
+}
+[data-mark]:focus-visible .fp-hit {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+text[data-mark]:focus-visible {
+  text-decoration: underline;
+  fill: var(--accent);
+}
+.src-source[aria-pressed="true"] {
+  font-weight: 600;
+}
+.src-period[aria-pressed="true"] .fp-hit {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.src-base {
+  stroke: var(--rule);
+}
+.src-track {
+  fill: #eee7e1;
+}
+.src-share {
+  cursor: default;
+}
+
 /* The figure takes the region's width; only below its minimum does the
    region scroll sideways. */
 .route-scroll {
@@ -155,8 +296,16 @@
   padding: 0.2rem 0.55rem;
 }
 @media (max-width: 44rem) {
-  .route-bar p {
+  .fv-bar p {
     margin-inline-start: 0;
+  }
+  /* The total of the combinations joins the row of the field and its
+     occupancy switches; only text moves, so the keyboard order stays. */
+  .fv-bar[data-view="kombinationen"] > * {
+    order: 1;
+  }
+  .fv-bar[data-view="kombinationen"] > :is(.fv-tabs, .fv-lead, p) {
+    order: 0;
   }
   .route-pick :is(th, td):nth-child(n + 3) {
     display: none;

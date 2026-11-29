@@ -36,12 +36,6 @@
 .network-class:focus-visible .network-label {
   stroke-width: 0.4;
 }
-.network-body-label {
-  paint-order: stroke;
-  stroke: var(--paper);
-  stroke-width: 3px;
-  stroke-linejoin: round;
-}
 .network-glyph {
   cursor: pointer;
   outline: none;
@@ -52,13 +46,14 @@
   stroke-width: 0.8;
   stroke-dasharray: 1.6 1.2;
 }
-.network-lines.is-dense {
-  stroke-width: 0.5;
-  stroke-opacity: 0.35;
-  stroke-dasharray: 2 2;
-}
 .network-print {
   fill: #3f3532;
+}
+/* A print object without a read title: hollow, as a gap is drawn elsewhere. */
+.network-open {
+  fill: var(--paper);
+  stroke: #3f3532;
+  stroke-width: 0.9;
 }
 .network-target {
   fill: var(--proposal);
@@ -67,20 +62,49 @@
   fill: var(--paper);
   stroke: none;
 }
-.network-arc {
+/* The large group: strips by Wiki page in pale proposal tints, the rim dashed
+   because every proposal in it is open. */
+.network-strip-fill {
+  fill: #ddd0e8;
+  stroke: var(--paper);
+  stroke-width: 1;
+}
+.network-strip:nth-child(even) .network-strip-fill {
+  fill: #e8dff0;
+}
+.network-strip.is-rest .network-strip-fill {
+  fill: #f2edf5;
+}
+.network-strip {
+  cursor: pointer;
+  outline: none;
+}
+.network-strip:is(:hover, :focus-visible, [aria-current="true"], [aria-pressed="true"]) .network-strip-fill {
+  fill: #f0e7e8;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.network-body-line {
   fill: none;
-  stroke-width: 2;
-}
-.network-print-arc {
-  stroke: #3f3532;
-}
-.network-target-arc {
   stroke: var(--proposal);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 3;
+  pointer-events: none;
 }
-.network-glyph[data-state="out"] {
+.network-leader {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 0.6;
+}
+.network-strip-label {
+  text-decoration: none;
+}
+.network-glyph[data-state="out"],
+.network-strip[data-state="out"] {
   opacity: 0.3;
 }
-.network-glyph[data-state="off"] {
+.network-glyph[data-state="off"],
+.network-strip[data-state="off"] {
   opacity: 0.1;
 }
 .network-glyph:is(:hover, :focus-visible) .network-hit {

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Klawiter | Vorschlagsnetz</title>
+    <title>Klawiter | Vorschläge</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="overview.css" />
     <link rel="stylesheet" href="holdings.css" />
@@ -14,26 +14,35 @@
   <body>
     <main>
       <header>
-        <h1>Klawiter <span>Vorschlagsnetz</span></h1>
+        <h1>Klawiter <span>Vorschläge</span></h1>
         <nav class="header-actions" aria-label="Ansichten">
           <a href="dashboard.html">Dashboard</a>
-          <a href="index.html">Auswertungen</a>
           <a href="bestand.html">Bestand</a>
-          <a href="netz.html" aria-current="page">Vorschlagsnetz</a>
-          <a href="felder.html">Feldweg</a>
-          <a href="werke.html">Werke</a>
+          <a href="felder.html">Felder</a>
+          <a href="netz.html" aria-current="page">Vorschläge</a>
         </nav>
       </header>
       <p id="net-status" role="status">Vorschlagsnetz wird geladen …</p>
       <div id="net-body" class="net" hidden>
-        <section class="net-overview" aria-label="Komponenten nach Form">
+        <section class="net-overview" aria-label="Gruppen von Vorschlägen">
+          <div class="net-counts">
+            <figure id="net-print-bar" class="net-count"></figure>
+            <figure id="net-wiki-bar" class="net-count"></figure>
+          </div>
           <div class="net-bar">
-            <p id="net-total" tabindex="0"></p>
+            <p class="net-key">
+              <span class="net-key-print">Druckobjekt links</span>
+              <span class="net-key-line">vorgeschlagen</span>
+              <span class="net-key-target">Wiki-Ziel rechts</span>
+              <span class="net-key-open">ohne gelesenen Titel</span>
+              <span>Nichts ist bestätigt.</span>
+            </p>
             <p id="net-selection" aria-live="polite"></p>
             <label
               >Wiki-Ziele <select id="net-state"></select
             ></label>
           </div>
+          <p id="net-cause" class="net-cause"></p>
           <div id="net-figure" class="net-figure"></div>
         </section>
         <section
@@ -46,6 +55,7 @@
             <h2 id="net-component-title" tabindex="-1"></h2>
             <p id="net-component-meta"></p>
           </div>
+          <div id="net-binds" class="net-binds" hidden></div>
           <div id="net-large" class="net-large" hidden>
             <label
               >Seite aufklappen <select id="net-expand"></select

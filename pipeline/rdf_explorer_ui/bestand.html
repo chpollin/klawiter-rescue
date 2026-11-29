@@ -7,6 +7,8 @@
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="overview.css" />
     <link rel="stylesheet" href="holdings.css" />
+    <link rel="stylesheet" href="filter-column.css" />
+    <link rel="stylesheet" href="works-timeline.css" />
     <script type="module" src="holdings.js"></script>
   </head>
   <body>
@@ -15,29 +17,37 @@
         <h1>Klawiter <span>Bestand</span></h1>
         <nav class="header-actions" aria-label="Ansichten">
           <a href="dashboard.html">Dashboard</a>
-          <a href="index.html">Auswertungen</a>
           <a href="bestand.html" aria-current="page">Bestand</a>
-          <a href="netz.html">Vorschlagsnetz</a>
-          <a href="felder.html">Feldweg</a>
-          <a href="werke.html">Werke</a>
+          <a href="felder.html">Felder</a>
+          <a href="netz.html">Vorschläge</a>
         </nav>
       </header>
       <p id="holdings-status" role="status">Bestand wird geladen …</p>
       <div id="holdings-body" class="holdings" hidden>
-        <aside aria-label="Kriterien">
-          <p class="facet-columns" aria-hidden="true">
-            <span>Wiki-Seiten</span><span>Druckobjekte</span>
-          </p>
-          <div id="facets"></div>
+        <!-- The filter column of the dashboard (filter-column.js), with the
+             same markup, so both pages read and switch the same criteria. -->
+        <aside class="filters" aria-label="Filter">
+          <div class="filter-head">
+            <div class="filter-criteria">
+              <button
+                id="criteria-more"
+                type="button"
+                aria-expanded="false"
+                aria-controls="criteria-box"
+                hidden
+              ></button>
+              <div id="criteria-box" class="criteria-box">
+                <span id="criteria" role="group" aria-label="Aktive Kriterien"></span>
+                <button id="criteria-clear" type="button" hidden>Alle entfernen</button>
+              </div>
+            </div>
+            <span class="filter-units" aria-hidden="true">Wiki-Seiten</span>
+            <span class="filter-units" aria-hidden="true">Druckobjekte</span>
+          </div>
+          <div id="filter-dims"></div>
         </aside>
         <div class="holdings-main">
           <div class="holdings-bar">
-            <div class="criteria">
-              <span id="criteria"></span>
-              <button id="criteria-clear" type="button" hidden>
-                Alle entfernen
-              </button>
-            </div>
             <div class="holdings-tools">
               <label>Färbung <select id="tint"></select></label>
               <div role="group" aria-label="Anordnung der Zellen">
@@ -45,19 +55,18 @@
                 ><button id="arrange-farbe" type="button">Nach Färbung</button>
               </div>
               <label id="compact-label" hidden
-                ><input id="compact" type="checkbox" /> Auswahl
-                zusammenziehen</label
+                ><input id="compact" type="checkbox" /> Auswahl zusammenziehen</label
               >
-              <div class="holdings-search">
-                <input
-                  id="holdings-search"
-                  type="search"
-                  autocomplete="off"
-                  aria-label="Titel oder Druckadresse suchen"
-                  placeholder="Titel oder Druckadresse"
-                />
-                <ul id="holdings-hits" hidden></ul>
-              </div>
+            </div>
+            <div class="holdings-search">
+              <input
+                id="holdings-search"
+                type="search"
+                autocomplete="off"
+                aria-label="Titel oder Druckadresse suchen"
+                placeholder="Titel oder Druckadresse"
+              />
+              <ul id="holdings-hits" hidden></ul>
             </div>
           </div>
           <div class="holdings-figure">
@@ -66,7 +75,9 @@
               tabindex="0"
               role="application"
               aria-label="Bestandskarte, eine Zelle je Wiki-Seite und Druckobjekt. Pfeiltasten wählen eine Zelle."
+              aria-describedby="holdings-size"
             ></canvas>
+            <span id="holdings-size" class="holdings-size" aria-live="polite"></span>
             <div id="holdings-tip" hidden></div>
           </div>
           <div id="unit" aria-live="polite" hidden>
@@ -102,12 +113,13 @@
               <div id="unit-links"></div>
             </div>
           </div>
-          <section class="unit-list" aria-label="Einheiten der Auswahl">
-            <div id="unit-list"></div>
+          <section class="unit-list" aria-label="Einheiten der Auswahl" hidden>
             <div class="list-actions">
-              <button id="list-more" type="button" hidden>Weitere zeigen</button>
+              <select id="list-sort" aria-label="Liste sortieren"></select>
               <button id="list-export" type="button">Auswahl als CSV</button>
             </div>
+            <div id="unit-list"></div>
+            <button id="list-more" type="button" hidden>Weitere zeigen</button>
           </section>
         </div>
       </div>

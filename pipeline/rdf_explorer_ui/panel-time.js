@@ -155,7 +155,9 @@ export function mount(root, core) {
       const g = item(4, c, rows, per.label);
       g.setAttribute("aria-pressed", String(Boolean(chosenPeriods?.has(p))));
       svg("rect", { x: x(c), y: height - axis, width: column, height: axis, class: "time-hit" }, g);
-      const line = stagger && p % 2 ? 0 : 1;
+      // One line sits under the baseline of the last row; when staggered, every
+      // second label rises to a line of its own, still below that baseline.
+      const line = stagger && p % 2 === 0 ? 1 : 0;
       const text = svg("text", { x: x(c) + column / 2, y: height - 4 - line * (AXIS_TWO - AXIS), class: "time-label", "text-anchor": "middle" }, g);
       text.textContent = per.label;
       chart.append(g);

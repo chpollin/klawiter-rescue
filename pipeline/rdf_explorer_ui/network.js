@@ -1,15 +1,19 @@
-// Proposal network: connected components over print objects and Wiki targets.
-// The main figure draws every component as a small figure by class, from
-// pairs to tangles, with the one very large component as a disc of the same
-// area per node (network-figure.js). A class is chosen at its label, a
-// component opens below as print objects left and Wiki targets right.
-// Components, print objects and targets are counted apart and never added.
-import { AREA_RULE, CLASSES, GIANT, SIDE_RULE, TARGET_RULE, createFigure, prepare } from "./network-figure.js";
+// Proposal network: connected groups (components) over print objects and Wiki
+// targets. Two bars at rest split the proposed print objects and, as a figure
+// of their own, the Wiki pages into clean pairs, other small groups and the one
+// large group. The main figure draws every group as a small figure by class,
+// from pairs to tangles, with the large group as a disc of the same area per
+// node, cut into strips by Wiki page (network-figure.js). A class is chosen at
+// its label, a group or a strip opens below as print objects left and Wiki
+// targets right, led by the pages and print objects that bind the group.
+// Groups, print objects, targets and Wiki pages are counted apart and never
+// added. The interface says "Gruppe"; the address keeps `komponente`.
+import { AREA_RULE, CLASSES, GIANT, SIDE_RULE, STRIP_RULE, TARGET_RULE, createFigure, prepare } from "./network-figure.js";
 
 const $ = (id) => document.getElementById(id);
 const count = new Intl.NumberFormat("de");
 const UNITS = {
-  komponenten: ["components", "Komponente", "Komponenten"],
+  komponenten: ["components", "Gruppe", "Gruppen"],
   druckobjekte: ["print", "Druckobjekt", "Druckobjekte"],
   ziele: ["targets", "Wiki-Ziel", "Wiki-Ziele"],
 };
@@ -38,6 +42,11 @@ const LARGE_PAGES = 6;
 const LARGE_PRINT = 60;
 const NEIGHBOURS = 10;
 const EDGE_STEP = 15;
+// Pages and print objects named at the head of an opened group.
+const BINDS = 6;
+// The three parts of both bars; a Wiki page takes the most tangled part it touches.
+const PARTS = ["Paare", "kleine Gruppen", "große Gruppe"];
+const partOf = (cls) => (cls === GIANT ? 2 : cls === 0 ? 0 : 1);
 
 function node(tag, text, className) {
   const el = document.createElement(tag);
@@ -186,19 +195,36 @@ function init(data) {
         plural(members.reduce((n, c) => n + c.targets.length, 0), UNITS.ziele),
     ];
   }
+  const giant = prep.comps.find((c) => c.cls === GIANT);
   const figure = createFigure($("net-figure"), prep, {
     label:
-      "Alle Komponenten als Figuren, Druckobjekte links, Wiki-Ziele rechts, von Paaren bis Knäueln. " +
-      "Pfeiltasten wechseln, Eingabe wählt eine Klasse oder öffnet eine Komponente.",
+      "Alle Gruppen von Vorschlägen als Figuren, Druckobjekte links, Wiki-Ziele rechts, von Paaren bis Knäueln, " +
+      "die große Gruppe als Scheibe in Streifen je Wiki-Seite. " +
+      "Pfeiltasten wechseln, Eingabe wählt eine Klasse oder öffnet eine Gruppe.",
     href: (comp) => href({ component: comp.index, expanded: [] }),
-    open: (comp) => {
-      go({ component: comp.index, expanded: [] }, "net-component-title");
-      $("net-component").scrollIntoView({ block: "start" });
+    open: (comp) => openGroup(comp.index, []),
+    strips: {
+      shown: 20,
+      names: (width) => (width < 600 ? 4 : 8),
+      counts: true,
+      restLabel: true,
+      labelWidth: (width) => (width < 600 ? 132 : Math.min(260, width * 0.25)),
+      href: (comp, strip) => href({ component: comp.index, expanded: strip.page === null ? [] : [strip.page] }),
+      open: (comp, strip) => openGroup(comp.index, strip.page === null ? [] : [strip.page]),
+      current: (comp, strip) =>
+        comp.index === view.component && strip.page !== null && view.expanded.includes(strip.page),
+      describe: (comp, strip) => [
+        strip.title,
+        plural(strip.count, UNITS.druckobjekte) + " der großen Gruppe von " + count.format(comp.prints.length),
+        ...(strip.untitled ? [plural(strip.untitled, UNITS.druckobjekte) + " ohne gelesenen Titel, hohl"] : []),
+        STRIP_RULE,
+        strip.page === null ? "Öffnet die große Gruppe" : "Öffnet die große Gruppe mit dieser Seite",
+      ],
     },
     state: (comp) => (inClass(comp) && inState(comp) ? "on" : "out"),
     current: (comp) => comp.index === view.component,
-    chosen: (cls) => cls === view.shape,
-    toggle: (cls) => go({ shape: cls === view.shape ? null : cls }),
+    chosen: ([cls]) => cls === view.shape,
+    toggle: ([cls]) => go({ shape: cls === view.shape ? null : cls }),
     describe: (comp) => [
       comp.name,
       plural(comp.prints.length, UNITS.druckobjekte) +
@@ -206,10 +232,11 @@ function init(data) {
         plural(comp.targets.length, UNITS.ziele) +
         " auf " +
         plural(comp.pages.length, [, "Wiki-Seite", "Wiki-Seiten"]),
+      ...(comp.open.size ? [plural(comp.open.size, UNITS.druckobjekte) + " ohne gelesenen Titel, hohl"] : []),
       CLASSES[comp.cls].one + ", " + lowerFirst(STATES[data.states.indexOf(comp.state)]),
       SIDE_RULE,
     ],
-    describeClass: (cls) => [
+    describeClass: ([cls]) => [
       CLASSES[cls].label + ": " + CLASSES[cls].def,
       ...sums(prep.comps.filter((c) => c.cls === cls && inState(c))),
       TARGET_RULE,
@@ -219,9 +246,67 @@ function init(data) {
     hideTip,
   });
 
-  // One total at rest; the class or Wiki-side choice brings its own counts.
+  function openGroup(index, expanded) {
+    go({ component: index, expanded }, "net-component-title");
+    $("net-component").scrollIntoView({ block: "start" });
+  }
+
+  // Two bars, print objects and Wiki pages, each split into the same three
+  // parts and each a whole of its own unit.
+  const printParts = [0, 0, 0];
+  for (const c of prep.comps) printParts[partOf(c.cls)] += c.prints.length;
+  const pagePart = new Map();
+  for (const c of prep.comps)
+    for (const page of c.pages) pagePart.set(page, Math.max(pagePart.get(page) ?? 0, partOf(c.cls)));
+  const wikiParts = [0, 0, 0];
+  for (const part of pagePart.values()) wikiParts[part]++;
+  function bar(box, total, parts, unit, tip) {
+    const head = node("figcaption", plural(total, unit));
+    head.tabIndex = 0;
+    for (const [type, fn] of [
+      ["pointerenter", () => showTip(head, tip)],
+      ["focus", () => showTip(head, tip)],
+      ["pointerleave", hideTip],
+      ["blur", hideTip],
+    ])
+      head.addEventListener(type, fn);
+    const track = node("div", undefined, "net-track");
+    track.setAttribute("aria-hidden", "true");
+    const names = node("div", undefined, "net-track-names");
+    parts.forEach((n, i) => {
+      const share = (100 * n) / total + "%";
+      const seg = node("span", undefined, "net-seg net-seg-" + i);
+      seg.style.flexBasis = share;
+      track.append(seg);
+      const text = PARTS[i] + " " + count.format(n);
+      const name = i === 2 && giant ? stateLink(text, { component: giant.index, expanded: [] }) : node("span", text);
+      name.classList.add("net-seg-name");
+      if (i === 2 && giant)
+        name.addEventListener("click", () => $("net-component").scrollIntoView({ block: "start" }));
+      names.append(name);
+    });
+    box.replaceChildren(head, track, names);
+  }
+  bar($("net-print-bar"), printCount, printParts, [, "vorgeschlagenes Druckobjekt", "vorgeschlagene Druckobjekte"], [
+    plural(data.components.length, UNITS.komponenten) + " von Vorschlägen",
+    plural(data.inventory - printCount, UNITS.druckobjekte) + " ohne Vorschlag stehen außerhalb",
+    "Alle Vorschläge sind unbestätigt",
+  ]);
+  bar($("net-wiki-bar"), pagePart.size, wikiParts, [, "Wiki-Seite mit Vorschlag", "Wiki-Seiten mit Vorschlag"], [
+    "Eine Seite zählt beim verwickeltsten Teil, in dem eines ihrer Ziele liegt",
+    "Wiki-Seiten und Druckobjekte werden nie zusammengezählt",
+  ]);
+
+  // Why the large group exists, counted at rest beside the drawing.
+  if (giant)
+    $("net-cause").textContent =
+      "Die große Gruppe hält " +
+      Math.round((100 * giant.prints.length) / printCount) +
+      " % der vorgeschlagenen Druckobjekte. " +
+      causeText(data.components[giant.index]);
+
+  // The class or Wiki-side choice brings its own counts.
   function drawOverview() {
-    $("net-total").textContent = plural(data.components.length, UNITS.komponenten);
     const scope = [
       view.shape === null ? null : CLASSES[view.shape].label,
       view.state === null ? null : STATES[view.state],
@@ -234,22 +319,10 @@ function init(data) {
     STATES.forEach((label, index) => pick.add(new Option(label, index, false, index === view.state)));
     figure.update();
   }
-  const totalTip = () => [
-    plural(data.components.length, UNITS.komponenten),
-    plural(printCount, UNITS.druckobjekte) + " und " + plural(targetCount, UNITS.ziele) + " im Netz",
-    plural(data.inventory - printCount, UNITS.druckobjekte) + " ohne Vorschlag stehen außerhalb",
-    "Alle Vorschläge sind unbestätigt",
-  ];
-  for (const [type, fn] of [
-    ["pointerenter", () => showTip($("net-total"), totalTip())],
-    ["focus", () => showTip($("net-total"), totalTip())],
-    ["pointerleave", hideTip],
-    ["blur", hideTip],
-  ])
-    $("net-total").addEventListener(type, fn);
 
   function componentName(c) {
-    return prep.comps[data.components.indexOf(c)].name;
+    const comp = prep.comps[data.components.indexOf(c)];
+    return (comp.cls === GIANT ? CLASSES[GIANT].label + ": " : "") + comp.name;
   }
   // The two marks cut across the Wiki-side classes; name them where the class does not.
   function marks(c) {
@@ -274,6 +347,111 @@ function init(data) {
   });
   $("net-drawing").addEventListener("pointerleave", () => highlight(null));
   $("net-drawing").addEventListener("focusin", (event) => highlight(keyOf(event)));
+
+  // A print object as a node: identifier and read title, or a hollow mark
+  // where no title was read.
+  function printLink(p) {
+    const id = data.print.id[p];
+    const link = node("a", undefined, "net-node");
+    link.href = bestand("p", id);
+    link.title = volumeOf(id);
+    const title = data.print.title[p];
+    if (!title) link.classList.add("is-untitled");
+    link.append(node("strong", id), node("span", title || "ohne gelesenen Titel"));
+    return link;
+  }
+
+  // A declaration, since the overview counts with it before this line runs.
+  function whole(t) {
+    return data.targets.iri[t].startsWith("klawiter:entry/");
+  }
+  // The print objects that hold a group together, counted from its proposals:
+  // those proposed for several pages (bridges), those proposed only for whole
+  // pages (which gather many print objects on one page), those proposed for
+  // several publications of one page, and those without a read title.
+  function binding(c) {
+    const bridges = [];
+    let wholeOnly = 0;
+    let editions = 0;
+    let untitled = 0;
+    for (const p of c.print) {
+      const edges = edgesOf.print.get(p);
+      const pages = new Set(edges.map(([, t]) => data.targets.page[t]));
+      if (pages.size > 1) bridges.push([p, pages.size]);
+      if (edges.every(([, t]) => whole(t))) wholeOnly++;
+      const perPage = new Map();
+      for (const [, t] of edges)
+        if (!whole(t)) perPage.set(data.targets.page[t], (perPage.get(data.targets.page[t]) || 0) + 1);
+      if ([...perPage.values()].some((n) => n > 1)) editions++;
+      if (!data.print.title[p]) untitled++;
+    }
+    bridges.sort((a, b) => b[1] - a[1] || a[0] - b[0]);
+    return { bridges, wholeOnly, editions, untitled };
+  }
+  function causeText(c) {
+    const { bridges, wholeOnly, editions, untitled } = binding(c);
+    const parts = [
+      count.format(bridges.length) + " für mehrere Wiki-Seiten vorgeschlagen und ketten sie aneinander",
+      wholeOnly ? count.format(wholeOnly) + " nur für eine Wiki-Seite als Ganzes statt für eine ihrer Publikationen" : null,
+      editions ? count.format(editions) + " für mehrere Publikationen derselben Seite" : null,
+    ].filter(Boolean);
+    return (
+      "Von " +
+      count.format(c.print.length) +
+      (c.print.length === 1 ? " Druckobjekt sind " : " Druckobjekten sind ") +
+      parts.join(", ") +
+      "." +
+      (untitled ? " " + count.format(untitled) + " haben keinen gelesenen Titel." : "")
+    );
+  }
+
+  // What binds a group of several pages: the pages most print objects are
+  // proposed for, and the print objects proposed for most pages, before the
+  // long lists of the drawing.
+  function drawBinds(c, bySize, printsOfPage, large) {
+    const box = $("net-binds");
+    box.hidden = c.pages.length < 3;
+    if (box.hidden) return box.replaceChildren();
+    const { bridges } = binding(c);
+    const lead = node("p", causeText(c), "net-binds-lead");
+
+    const pages = node("ol", undefined, "net-binds-list");
+    const most = printsOfPage.get(bySize[0]).size;
+    for (const page of bySize.slice(0, BINDS)) {
+      const n = printsOfPage.get(page).size;
+      const targets = c.targets.filter((t) => data.targets.page[t] === page);
+      const pubs = targets.filter((t) => !whole(t)).length;
+      const kind = [
+        targets.some(whole) ? "ganze Seite" : null,
+        pubs ? plural(pubs, [, "Publikation", "Publikationen"]) : null,
+      ].filter(Boolean);
+      const li = node("li");
+      const name = large
+        ? stateLink(pageTitle(page), { expanded: [page] }, null)
+        : Object.assign(node("a", pageTitle(page)), { href: bestand("w", page) });
+      name.title = pageTitle(page);
+      const meter = node("span", undefined, "net-meter");
+      meter.style.setProperty("--share", (100 * n) / most + "%");
+      li.append(name, meter, node("span", count.format(n), "net-count-n"), node("span", kind.join(" und "), "net-meta"));
+      pages.append(li);
+    }
+    const prints = node("ol", undefined, "net-binds-list");
+    for (const [p, n] of bridges.slice(0, BINDS)) {
+      const li = node("li", undefined, "net-bridge");
+      li.append(printLink(p), node("span", "für " + plural(n, [, "Seite", "Seiten"]), "net-meta"));
+      prints.append(li);
+    }
+    const column = (head, list) => {
+      const div = node("div");
+      div.append(node("p", head, "net-binds-head"), list);
+      return div;
+    };
+    box.replaceChildren(
+      lead,
+      column("Seiten mit den meisten Druckobjekten", pages),
+      ...(bridges.length ? [column("Druckobjekte für die meisten Seiten", prints)] : []),
+    );
+  }
 
   function drawComponent() {
     const panel = $("net-component");
@@ -312,6 +490,8 @@ function init(data) {
         ...marks(c),
       ].join(", ") +
       ".";
+
+    drawBinds(c, bySize, printsOfPage, large);
 
     $("net-large").hidden = !large;
     if (large) {
@@ -391,7 +571,7 @@ function init(data) {
         } else if (typeof entry === "number") {
           const other = componentOf.targets[entry];
           li.className = "net-outside";
-          li.append(stateLink(targetLabel(entry) + ", in anderer Komponente", { component: other, expanded: [] }));
+          li.append(stateLink(targetLabel(entry) + ", in anderer Gruppe", { component: other, expanded: [] }));
         } else {
           const pub = data.pages[page].publications.find(([iri]) => iri === entry);
           li.className = "net-outside";
@@ -449,12 +629,8 @@ function init(data) {
     const leftList = node("ul");
     for (const p of leftOrder) {
       const li = node("li");
-      const link = node("a", undefined, "net-node");
-      const id = data.print.id[p];
-      link.href = bestand("p", id);
+      const link = printLink(p);
       link.dataset.key = "p" + p;
-      link.title = volumeOf(id);
-      link.append(node("strong", id), node("span", data.print.title[p] || "ohne gelesenen Titel"));
       li.append(link);
       leftList.append(li);
     }

@@ -1,0 +1,174 @@
+/* Timeline of the publications of a Wiki page (works-timeline.js), shared by
+   werke.html and the unit detail. A proposal takes the violet proposal role
+   and is always dashed, so it never looks as strong as a decision would. */
+:root {
+  --pub: #527c8f;
+  --statement: #8c8279;
+}
+.work-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.2rem;
+  margin: 0.35rem 0 0.4rem;
+  font-size: 0.86rem;
+}
+.key::before {
+  content: "";
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-inline-end: 0.35rem;
+  vertical-align: -0.05rem;
+}
+.key-pub::before {
+  border-radius: 50%;
+  background: var(--pub);
+}
+.key-proposed::before {
+  border-radius: 50%;
+  background: var(--pub);
+  box-shadow:
+    0 0 0 2px var(--paper),
+    0 0 0 3.5px var(--proposal);
+  outline: 1px dashed var(--proposal);
+  outline-offset: 4px;
+  margin-inline: 0.3rem 0.6rem;
+}
+.key-statement::before {
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 1.5px solid var(--statement);
+  transform: rotate(45deg);
+}
+.key-page::before {
+  border: 1.5px dashed var(--proposal);
+}
+.strip {
+  width: 100%;
+  height: 1.1rem;
+  background: #eee7e1;
+}
+.strip .pub {
+  fill: var(--pub);
+}
+.strip .proposed {
+  fill: var(--proposal);
+}
+.timeline-figure {
+  position: relative;
+  min-width: 0;
+}
+.timeline {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  font:
+    0.8rem "Source Sans 3",
+    "Segoe UI",
+    sans-serif;
+}
+.timeline .lane-rule {
+  stroke: var(--rule);
+}
+.timeline .tick line {
+  stroke: #e4dbd4;
+}
+.timeline text {
+  fill: var(--muted);
+}
+.timeline .lane-label {
+  fill: var(--ink);
+}
+.timeline .mark {
+  cursor: pointer;
+}
+.timeline .pub {
+  fill: var(--pub);
+}
+.timeline .ring {
+  fill: none;
+  stroke: var(--proposal);
+  stroke-width: 1.3;
+  stroke-dasharray: 2 2;
+}
+.timeline .statement {
+  fill: var(--paper);
+  stroke: var(--statement);
+  stroke-width: 1.4;
+}
+.timeline .page-print {
+  fill: var(--paper);
+  stroke: var(--proposal);
+  stroke-width: 1.3;
+  stroke-dasharray: 2 1.5;
+}
+.timeline .share {
+  fill: none;
+  stroke: var(--proposal);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+  opacity: 0.55;
+}
+.timeline .share.active {
+  opacity: 1;
+  stroke-width: 1.8;
+}
+.timeline .selected {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.timeline .mark:hover .hit {
+  fill: rgb(115 51 76 / 0.12);
+}
+.timeline .hit {
+  fill: transparent;
+}
+.timeline:focus-visible {
+  outline-offset: 4px;
+}
+.mark-detail {
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.92rem;
+  max-width: 80ch;
+}
+.mark-detail p {
+  margin: 0 0 0.4rem;
+  color: var(--ink);
+  font-size: inherit;
+}
+.mark-detail strong {
+  font-family: Georgia, serif;
+  color: var(--accent);
+}
+.mark-detail ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.mark-detail li {
+  padding-inline-start: 0.6rem;
+  border-inline-start: 2px dashed var(--proposal);
+}
+.mark-detail .muted {
+  color: var(--muted);
+}
+.mark-detail a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.mark-detail a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+.mark-detail button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+}

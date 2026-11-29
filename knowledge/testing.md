@@ -141,6 +141,8 @@ Each further page has a data test and a smoke test of its own, `tests/test_rdf_e
 
 The dashboard has three smoke tests, `rdf_explorer_dashboard_smoke.cjs` for the core, the filter column, the holdings and time panels and the dialog, and `rdf_explorer_panel_fields_smoke.cjs` and `rdf_explorer_panel_network_smoke.cjs` for the two further panels. Each asserts that the document and every panel fit the fixed sizes without scrolling, that a mark sets a criterion the other panels follow, and that the state survives a reload.
 
+Since the merge, `rdf_explorer_smoke.cjs` also asserts that an address with `k=` criteria gives the same selection on Bestand and the dashboard, that the publication timeline of the Amok page shows its five publications with the arc of one shared print object, and that the list sorts by publications. `rdf_explorer_fields_smoke.cjs` covers the three views of Felder and the forwarding of old overview addresses, and `rdf_explorer_works_smoke.cjs` the forwarding of the works page.
+
 These checks establish the rendering and the implemented counting contract. Scholarly validation of source readings, candidate accuracy and review workflow acceptance have their own checks.
 
 The comparison regression checks that source totals survive partition by period and exact pattern, that its field-pattern margins reproduce the existing statistical analysis and that a Wiki date bin agrees with the source projection. The browser smoke test also checks selection by period and source and the count scale after reloading.

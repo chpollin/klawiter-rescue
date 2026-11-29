@@ -1,7 +1,10 @@
-// Selection core of the dashboard. It loads the units once, holds the
-// dimensions and the criteria, keeps one selection mask over all units and
-// tells the panels when anything changes. Every panel narrows all panels by
-// switching categories through this core, never by filtering on its own.
+// Selection core of the dashboard and of bestand.html. It loads the units
+// once, holds the dimensions and the criteria, keeps one selection mask over
+// all units and tells the panels when anything changes. Every panel narrows
+// all panels by switching categories through this core, never by filtering on
+// its own. The filter column of both pages (filter-column.js) reads and
+// switches the same criteria, so an address with `k=` gives the same
+// selection on either page.
 //
 // PANEL CONTRACT
 //
@@ -67,6 +70,14 @@
 // change recomputes the mask, writes the URL and notifies every subscriber.
 // core.batch(fn) runs several changes in fn and notifies once at the end,
 // for a mark that chooses two dimensions at once.
+//
+// Range. core.restrict(units) narrows the selection to a Set of units a page
+// drew around (the dragged rectangle of bestand.html); core.restrict(null)
+// and core.clear() lift it, core.restricted() returns it or null. It holds for
+// every count, passes(u, except) included, and stands among the active
+// criteria, but it is no dimension and never enters the URL: its members
+// depend on the drawn layout, and a category index in the URL must keep its
+// meaning across reloads.
 //
 // Registering a dimension. core.register(dim) adds a dimension of the shape
 // above. `key` is new, lowercase, without ":" or "."; `values` has length
@@ -165,6 +176,7 @@ export function createCore(data, params) {
   const views = new Map();
   let field = data.fields.includes(params.get("merkmal")) ? params.get("merkmal") : "Verlag";
   let opener = () => {};
+  let range = null;
 
   for (const item of params.getAll("k")) {
     const [key, values] = item.split(":");
@@ -186,6 +198,7 @@ export function createCore(data, params) {
   }
 
   function passes(unit, except) {
+    if (range && !range.has(unit)) return false;
     const skip = except === undefined ? [] : [].concat(except);
     for (const [key, chosen] of criteria) {
       if (skip.includes(key)) continue;
@@ -310,8 +323,14 @@ export function createCore(data, params) {
     clear() {
       criteria.clear();
       pending.clear();
+      range = null;
       notify("criteria");
     },
+    restrict(units) {
+      range = units?.size ? new Set(units) : null;
+      notify("criteria");
+    },
+    restricted: () => range,
     batch(fn) {
       batching++;
       try {

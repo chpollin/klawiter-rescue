@@ -1,81 +1,86 @@
-// Holdings page: one cell per Wiki page and print object. Criteria combine
-// across dimensions, and every count keeps Wiki pages and print objects apart.
-import {
-  count,
-  dimensions,
-  fold,
-  fieldLabel,
-  node,
-  SOURCES,
-  unitHelpers,
-} from "./unit-model.js";
+// Holdings page (bestand.html): one cell per Wiki page and print object, the
+// filter column of the dashboard beside it, and under the map the unit detail
+// and the list of the selection. The selection core (units.js) holds every
+// criterion and the filter column (filter-column.js) switches them, as on the
+// dashboard, so an address with `k=` gives the same selection on both pages.
+// Page view states stand in the URL through the core: farbe (the colouring
+// dimension, "feld" for the field of the filter column), ordnung, auswahl and
+// sortierung. A dragged rectangle narrows the selection through
+// core.restrict and stays out of the URL, because it depends on the layout.
+import { loadCore } from "./units.js";
+import { mountFilterColumn } from "./filter-column.js";
 import { createUnitDetail } from "./unit-detail.js";
+import { count, fold, node, SOURCES } from "./unit-model.js";
+import { loadWorks, plural, strip } from "./works-timeline.js";
 
 const $ = (id) => document.getElementById(id);
+const COLORS = ["quelle", "abgleich", "zeit", "typ", "feld", "text"];
+const GROUPS = ["quelle", "abgleich", "zeit", "typ", "seite", "feld", "text", "teil"];
+const SORTS = {
+  "": "Ordnung der Karte",
+  publikationen: "Nach Publikationen",
+  spanne: "Nach Zeitspanne",
+};
+const LISTED = 12;
 
-load();
+main();
 
-async function load() {
+async function main() {
+  let core;
   try {
-    const response = await fetch("cells.json");
-    if (!response.ok) throw new Error(response.status);
-    init(await response.json());
+    core = await loadCore();
   } catch {
-    $("holdings-status").textContent =
-      "Die Bestandskarte konnte nicht geladen werden.";
+    $("holdings-status").textContent = "Die Bestandskarte konnte nicht geladen werden.";
+    return;
   }
+  $("holdings-status").hidden = true;
+  $("holdings-body").hidden = false;
+  init(core);
 }
 
-function init(data) {
-  const wikiCount = data.wiki.id.length;
-  const total = wikiCount + data.print.id.length;
-  const dims = dimensions(data, total, wikiCount);
-  const params = new URLSearchParams(location.search);
-  const view = {
-    color: "typ",
-    range: null,
-    field: data.fields.includes(params.get("merkmal"))
-      ? params.get("merkmal")
-      : "Verlag",
-    arrange: params.get("ordnung") === "farbe" ? "farbe" : "quelle",
-    compact: params.get("auswahl") === "zusammen",
-    filters: new Map(),
-    unit: null,
-    listed: 12,
-  };
-  if (dims.get(params.get("farbe"))?.cats[0].color)
-    view.color = params.get("farbe");
-  for (const item of params.getAll("k")) {
-    const [key, values] = item.split(":");
-    const dim = dims.get(key);
-    const chosen = (values || "")
-      .split(".")
-      .map(Number)
-      .filter((cat) => Number.isInteger(cat) && dim?.cats[cat]);
-    if (chosen.length) view.filters.set(key, new Set(chosen));
-  }
-
+function init(core) {
+  const data = core.data;
+  const helpers = core.helpers;
+  const { total, wikiCount } = core;
+  const { isWiki, local, title: unitTitle, meta: unitMeta, place: unitPlace, year: unitYear } =
+    helpers;
+  const source = core.dim("quelle").values;
   const canvas = $("holdings-map");
   const ctx = canvas.getContext("2d");
   const tip = $("holdings-tip");
-  const source = dims.get("quelle").values;
   const xs = new Int16Array(total);
   const ys = new Int16Array(total);
-  const selected = new Uint8Array(total);
+  const selected = core.selected;
+  const page = { unit: null, listed: LISTED, works: null };
   let cells = new Map();
   let order = [];
   let pitch = 4;
   let labels = [];
   let searchIndex = null;
-  const helpers = unitHelpers(data, dims);
-  const {
-    isWiki,
-    local,
-    title: unitTitle,
-    meta: unitMeta,
-    place: unitPlace,
-    year: unitYear,
-  } = helpers;
+
+  // The colouring: a dimension key, "feld" following the field of the filter
+  // column; an address from the dashboard may name the field dimension itself.
+  const colorChoice = () => {
+    const value = core.view("farbe");
+    if (value?.startsWith("feld-")) return "feld";
+    return COLORS.includes(value) ? value : "typ";
+  };
+  const colorKey = () => {
+    const choice = colorChoice();
+    return choice === "feld" ? "feld-" + core.field : choice;
+  };
+  const colorDim = () => core.dim(colorKey());
+  const arrange = () => (core.view("ordnung") === "farbe" ? "farbe" : "quelle");
+  const chosen = () => core.criteria().length > 0 || core.restricted() !== null;
+  const compact = () => core.view("auswahl") === "zusammen" && chosen();
+  const sorting = () => (SORTS[core.view("sortierung")] ? core.view("sortierung") : "");
+  {
+    // A field dimension named in the address sets the field it colours by.
+    const named = core.view("farbe");
+    if (named?.startsWith("feld-") && core.fields.includes(named.slice(5)))
+      core.setField(named.slice(5));
+  }
+
   const detail = createUnitDetail(
     data,
     helpers,
@@ -89,30 +94,14 @@ function init(data) {
     },
     { onUnit: (unit) => select(unit, false) },
   );
-  const colorDim = () => dims.get(view.color);
-  const facets = () => [
-    dims.get("quelle"),
-    dims.get("abgleich"),
-    dims.get("zeit"),
-    dims.get("typ"),
-    dims.get("feld-" + view.field),
-    dims.get("text"),
-    dims.get("gliederung"),
-  ];
-
-  function passes(unit, except) {
-    if (view.range && !view.range.has(unit)) return false;
-    for (const [key, chosen] of view.filters)
-      if (key !== except && !chosen.has(dims.get(key).values[unit])) return false;
-    return true;
-  }
+  core.setOpener((unit) => select(unit, true));
 
   function layout() {
     const width = canvas.parentElement.clientWidth;
     const stacked = width < 640;
-    const byColor = view.arrange === "farbe";
-    const sectionKey = byColor ? view.color : "gliederung";
-    const sectionOf = dims.get(sectionKey).values;
+    const byColor = arrange() === "farbe";
+    const sectionKey = byColor ? colorKey() : "gliederung";
+    const sectionOf = core.dim(sectionKey).values;
     const blocks = [];
     let unit = 0;
     for (const [index, name] of SOURCES.entries()) {
@@ -120,11 +109,11 @@ function init(data) {
       let size = 0;
       for (; unit < total && source[unit] === index; unit++) {
         size++;
-        if (!view.compact || selected[unit]) units.push(unit);
+        if (!compact() || selected[unit]) units.push(unit);
       }
       if (byColor) units.sort((a, b) => sectionOf[a] - sectionOf[b] || a - b);
       // A pulled-together selection gives its width to the sources it holds.
-      if (units.length || !view.compact) blocks.push({ index, name, size, units });
+      if (units.length || !compact()) blocks.push({ index, name, size, units });
     }
     // The largest cell that keeps the map on one screen; a phone reads a texture.
     const room = Math.max(360, window.innerHeight - 190);
@@ -144,15 +133,12 @@ function init(data) {
     pitch = size;
     const gap = stacked ? 0 : 18;
     const byColor = sectionKey !== "gliederung";
-    const sectionDim = dims.get(sectionKey);
+    const sectionDim = core.dim(sectionKey);
     const sectionOf = sectionDim.values;
     const shown = blocks.reduce((n, block) => n + block.units.length, 0) || 1;
     const lead = 110;
     const free =
-      width -
-      (blocks.length - 1) * gap -
-      blocks.length * lead -
-      (byColor ? 0 : blocks.length * 14);
+      width - (blocks.length - 1) * gap - blocks.length * lead - (byColor ? 0 : blocks.length * 14);
     cells = new Map();
     labels = [];
     order = [];
@@ -160,31 +146,23 @@ function init(data) {
     let top = 0;
     let height = 0;
     for (const { index, name, size: full, units } of blocks) {
-      const chosen = units.reduce((n, id) => n + selected[id], 0);
+      const inSelection = units.reduce((n, id) => n + selected[id], 0);
       const gutter = byColor || !index ? 0 : 14;
       const columns = stacked
         ? Math.floor((width - gutter) / pitch)
         : Math.ceil(lead / pitch) +
           Math.max(0, Math.floor(((free / pitch) * units.length) / shown));
       const perSection = new Map();
-      for (const id of units)
-        perSection.set(sectionOf[id], (perSection.get(sectionOf[id]) || 0) + 1);
-      const size = full;
+      for (const id of units) perSection.set(sectionOf[id], (perSection.get(sectionOf[id]) || 0) + 1);
       const left = Math.ceil((x + gutter) / pitch) * pitch;
       let y = top;
       labels.push(
-        {
-          text: name,
-          x: left,
-          y: y + 11,
-          strong: true,
-          zoom: [["quelle", index]],
-        },
+        { text: name, x: left, y: y + 11, strong: true, zoom: [["quelle", index]] },
         {
           text:
-            chosen === size
-              ? count.format(size)
-              : count.format(chosen) + " von " + count.format(size),
+            inSelection === full
+              ? count.format(full)
+              : count.format(inSelection) + " von " + count.format(full),
           x: left,
           y: y + 25,
         },
@@ -204,12 +182,7 @@ function init(data) {
           // A print section gets its name once it is tall enough to carry a line.
           if (byColor || !index || perSection.get(section) >= columns * 3) {
             y += previous === null ? 0 : 6;
-            labels.push({
-              text: sectionDim.cats[section].label,
-              x: left,
-              y: y + 9,
-              zoom,
-            });
+            labels.push({ text: sectionDim.cats[section].label, x: left, y: y + 9, zoom });
             y += 14;
           } else {
             y += previous === null ? 0 : 2;
@@ -272,161 +245,74 @@ function init(data) {
       ctx.fillText(label.text, label.x, label.y);
       label.width = ctx.measureText(label.text).width;
     }
-    if (view.unit !== null && cells.get((ys[view.unit] / pitch) * 4096 + xs[view.unit] / pitch) === view.unit) {
-      const x = xs[view.unit];
-      const y = ys[view.unit];
+    const unit = page.unit;
+    if (unit !== null && cells.get((ys[unit] / pitch) * 4096 + xs[unit] / pitch) === unit) {
+      const x = xs[unit];
+      const y = ys[unit];
       ctx.fillStyle = "#fff";
       ctx.fillRect(x - 4, y - 4, size + 8, size + 8);
-      ctx.fillStyle = cats[values[view.unit]].color;
+      ctx.fillStyle = cats[values[unit]].color;
       ctx.fillRect(x - 2, y - 2, size + 4, size + 4);
       ctx.lineWidth = 2;
       ctx.strokeStyle = ink;
       ctx.strokeRect(x - 4, y - 4, size + 8, size + 8);
     }
+    // The canvas has no text for assistive technology; the selection size does.
+    const [wiki, print] = core.size();
+    $("holdings-size").textContent =
+      "Auswahl: " + core.units(wiki, 0) + ", " + core.units(print, 1);
   }
 
-  function toggle(key, cat) {
-    const chosen = view.filters.get(key) || new Set();
-    if (chosen.has(cat)) chosen.delete(cat);
-    else chosen.add(cat);
-    if (chosen.size) view.filters.set(key, chosen);
-    else view.filters.delete(key);
-    view.listed = 12;
-    refresh(key + "-" + cat);
-  }
-
-  function drawFacets() {
-    const box = $("facets");
-    box.replaceChildren();
-    for (const dim of facets()) {
-      const base = dim.cats.map(() => [0, 0]);
-      const now = dim.cats.map(() => [0, 0]);
-      const sums = [0, 0];
-      for (let unit = 0; unit < total; unit++) {
-        const side = isWiki(unit) ? 0 : 1;
-        base[dim.values[unit]][side]++;
-        if (!passes(unit, dim.key)) continue;
-        now[dim.values[unit]][side]++;
-        sums[side]++;
-      }
-      const section = node("section", undefined, "facet");
-      const head = node("div", undefined, "facet-head");
-      // The source rows name themselves under the column header.
-      if (dim.key !== "quelle") head.append(node("h2", dim.field ? "Feld" : dim.label));
-      if (dim.field) {
-        const pick = node("select");
-        pick.setAttribute("aria-label", "Feld wählen");
-        for (const field of data.fields)
-          pick.add(new Option(fieldLabel(field), field, false, field === view.field));
-        pick.onchange = () => {
-          if (view.color === dim.key) view.color = "feld-" + pick.value;
-          view.field = pick.value;
-          refresh();
-        };
-        head.append(pick);
-      }
-      if (head.childElementCount) section.append(head);
-      const table = node("table");
-      const chosen = view.filters.get(dim.key);
-      for (const [cat, { label, color }] of dim.cats.entries()) {
-        if (!base[cat][0] && !base[cat][1]) continue;
-        const row = table.insertRow();
-        if (dim.key === "typ" && !base[cat][0] && base[cat - 1]?.[0])
-          row.className = "split";
-        const name = node("th");
-        name.scope = "row";
-        const button = node("button", label);
-        button.type = "button";
-        button.id = dim.key + "-" + cat;
-        button.setAttribute("aria-pressed", String(Boolean(chosen?.has(cat))));
-        if (view.color === dim.key) button.style.setProperty("--fill", color);
-        button.onclick = () => toggle(dim.key, cat);
-        name.append(button);
-        row.append(name);
-        for (const side of [0, 1]) {
-          const cell = row.insertCell();
-          if (!base[cat][side]) continue;
-          cell.textContent = count.format(now[cat][side]);
-          cell.style.setProperty(
-            "--share",
-            (sums[side] ? (100 * now[cat][side]) / sums[side] : 0) + "%",
-          );
-        }
-      }
-      section.append(table);
-      box.append(section);
-    }
-  }
-
-  function drawCriteria() {
-    const box = $("criteria");
-    box.replaceChildren();
-    for (const [key, chosen] of view.filters) {
-      const dim = dims.get(key);
-      const chip = node("button");
-      chip.type = "button";
-      chip.append(
-        node("span", (dim.field ? "Feld " : "") + dim.label + ": "),
-        node(
-          "strong",
-          [...chosen]
-            .sort((a, b) => a - b)
-            .map((cat) => dim.cats[cat].label)
-            .join(" oder "),
-        ),
-        node("span", " ×"),
-      );
-      chip.lastChild.setAttribute("aria-hidden", "true");
-      chip.setAttribute("aria-label", dim.label + " als Kriterium entfernen");
-      chip.onclick = () => {
-        view.filters.delete(key);
-        view.listed = 12;
-        refresh("holdings-search");
-      };
-      box.append(chip);
-    }
-    if (view.range) {
-      const chip = node("button");
-      chip.type = "button";
-      chip.append(
-        node("span", "Bereich: "),
-        node("strong", count.format(view.range.size) + " Einheiten"),
-        node("span", " ×"),
-      );
-      chip.lastChild.setAttribute("aria-hidden", "true");
-      chip.setAttribute("aria-label", "Bereich als Kriterium entfernen");
-      chip.onclick = () => {
-        view.range = null;
-        refresh("holdings-search");
-      };
-      box.append(chip);
-    }
-    $("criteria-clear").hidden = view.filters.size + (view.range ? 1 : 0) < 2;
+  function drawTools() {
     const tint = $("tint");
-    tint.replaceChildren();
-    for (const dim of facets())
-      if (dim.cats[0].color)
-        tint.add(
-          new Option(
-            (dim.field ? "Feld " : "") + dim.label,
-            dim.key,
-            false,
-            dim.key === view.color,
-          ),
-        );
-    $("compact-label").hidden = !view.filters.size && !view.range;
-    for (const id of ["arrange-quelle", "arrange-farbe"])
-      $(id).setAttribute("aria-pressed", String(id.endsWith(view.arrange)));
-    $("compact").checked = view.compact;
+    const value = colorChoice();
+    const labelOf = (key) =>
+      key === "feld" ? "Feld " + core.fieldLabel(core.field) : core.dim(key).label;
+    if ([...tint.options].map((o) => o.text).join() !== COLORS.map(labelOf).join())
+      tint.replaceChildren(...COLORS.map((key) => new Option(labelOf(key), key)));
+    tint.value = value;
+    $("compact-label").hidden = !chosen();
+    $("compact").checked = compact();
+    for (const mode of ["quelle", "farbe"])
+      $("arrange-" + mode).setAttribute("aria-pressed", String(arrange() === mode));
+    $("list-sort").value = sorting();
+  }
+
+  // Publications per Wiki page come from works.json, which loads only for a
+  // sorting that needs it.
+  function sortKey(unit) {
+    const row = page.works?.byPage.get(isWiki(unit) ? data.wiki.id[unit] : null);
+    if (!row) return [-1, -1];
+    const span = row.first === null ? 0 : row.last - row.first + 1;
+    return sorting() === "spanne" ? [span, row.pubs] : [row.pubs, span];
+  }
+
+  function listed() {
+    if (!sorting() || !page.works) return order;
+    return order
+      .map((unit) => [unit, sortKey(unit)])
+      .sort((a, b) => b[1][0] - a[1][0] || b[1][1] - a[1][1] || a[0] - b[0])
+      .map(([unit]) => unit);
+  }
+
+  async function ensureWorks() {
+    if (page.works || !sorting()) return;
+    try {
+      const works = await loadWorks();
+      page.works = { data: works, byPage: new Map(works.pages.map((row) => [row.id, row])) };
+    } catch {
+      $("list-sort").value = "";
+      return;
+    }
+    drawList();
   }
 
   function drawList() {
     const box = $("unit-list");
     box.replaceChildren();
     // The list repeats the map until something is chosen.
-    box.parentElement.hidden =
-      !view.filters.size && !view.range && view.unit === null;
-    $("list-more").hidden = order.length <= view.listed;
+    box.closest(".unit-list").hidden = !chosen() && page.unit === null;
+    $("list-more").hidden = order.length <= page.listed;
     $("list-export").disabled = !order.length;
     if (!order.length) {
       box.append(
@@ -437,9 +323,12 @@ function init(data) {
       );
       return;
     }
+    const units = listed();
+    const withPubs = Boolean(sorting() && page.works);
     const sources = new Set(order.map((unit) => source[unit]));
     const columns = ["Titel oder Adresse", "Gliederung", "Jahr", "Druckabgleich"];
     if (sources.size > 1) columns.splice(1, 0, "Quelle");
+    if (withPubs) columns.splice(1, 0, "Publikationen");
     const table = node("table");
     const head = table.createTHead().insertRow();
     for (const label of columns) {
@@ -448,17 +337,32 @@ function init(data) {
       head.append(th);
     }
     const body = table.createTBody();
-    const match = dims.get("abgleich");
-    for (const unit of order.slice(0, view.listed)) {
+    const match = core.dim("abgleich");
+    for (const unit of units.slice(0, page.listed)) {
       const row = body.insertRow();
       const name = node("th");
       name.scope = "row";
       const button = node("button", unitTitle(unit));
       button.type = "button";
-      button.setAttribute("aria-current", String(unit === view.unit));
+      button.setAttribute("aria-current", String(unit === page.unit));
       button.onclick = () => select(unit, true);
       name.append(button);
       row.append(name);
+      if (withPubs) {
+        const cell = row.insertCell();
+        const works = page.works.byPage.get(isWiki(unit) ? data.wiki.id[unit] : null);
+        if (works) {
+          const label = node("span", count.format(works.pubs));
+          label.setAttribute(
+            "aria-label",
+            plural(works.pubs, "Publikation", "Publikationen") +
+              (works.first ? ", " + works.first + " bis " + works.last : ""),
+          );
+          const pair = node("span", undefined, "list-pubs");
+          pair.append(label, strip(page.works.data, works.id));
+          cell.append(pair);
+        }
+      }
       if (sources.size > 1) row.insertCell().textContent = SOURCES[source[unit]];
       row.insertCell().textContent = unitPlace(unit);
       row.insertCell().textContent = unitYear(unit) ?? "";
@@ -467,36 +371,18 @@ function init(data) {
     box.append(table);
   }
 
-  function persist() {
+  function setUnitParam() {
     const url = new URL(location.href);
-    for (const key of ["farbe", "merkmal", "ordnung", "auswahl", "k", "einheit"])
-      url.searchParams.delete(key);
-    if (view.color !== "typ") url.searchParams.set("farbe", view.color);
-    if (view.field !== "Verlag") url.searchParams.set("merkmal", view.field);
-    if (view.arrange === "farbe") url.searchParams.set("ordnung", "farbe");
-    if (view.compact) url.searchParams.set("auswahl", "zusammen");
-    for (const [key, chosen] of view.filters)
-      url.searchParams.append("k", key + ":" + [...chosen].join("."));
-    if (view.unit !== null)
-      url.searchParams.set(
-        "einheit",
-        isWiki(view.unit)
-          ? "w" + data.wiki.id[view.unit]
-          : "p" + data.print.id[local(view.unit)],
-      );
+    if (page.unit === null) url.searchParams.delete("einheit");
+    else url.searchParams.set("einheit", core.key(page.unit));
     history.replaceState(null, "", url);
   }
 
-  function refresh(focusId) {
-    if (!view.filters.size && !view.range) view.compact = false;
-    for (let unit = 0; unit < total; unit++) selected[unit] = passes(unit) ? 1 : 0;
+  function refresh() {
     layout();
-    drawFacets();
-    drawCriteria();
     draw();
+    drawTools();
     drawList();
-    persist();
-    if (focusId) $(focusId)?.focus({ preventScroll: true });
   }
 
   function hit(event) {
@@ -520,10 +406,7 @@ function init(data) {
     );
     tip.hidden = false;
     const box = canvas.parentElement.getBoundingClientRect();
-    const left = Math.min(
-      event.clientX - box.left + 12,
-      box.width - tip.offsetWidth - 4,
-    );
+    const left = Math.min(event.clientX - box.left + 12, box.width - tip.offsetWidth - 4);
     tip.style.left = Math.max(0, left) + "px";
     tip.style.top = event.clientY - box.top + 14 + "px";
   });
@@ -543,12 +426,14 @@ function init(data) {
     );
   }
   // A label of the map zooms into its source or section: it sets the criteria
-  // and pulls the selection together, which the criteria column can do as well.
+  // and pulls the selection together, which the filter column can do as well.
   function zoom(label) {
-    for (const [key, cat] of label.zoom) view.filters.set(key, new Set([cat]));
-    view.compact = true;
-    view.listed = 12;
-    refresh("holdings-map");
+    page.listed = LISTED;
+    core.batch(() => {
+      for (const [key, cat] of label.zoom) core.setChosen(key, [cat]);
+      core.setView("auswahl", "zusammen");
+    });
+    canvas.focus({ preventScroll: true });
   }
 
   // Dragging a rectangle with the mouse selects the units under it.
@@ -602,9 +487,9 @@ function init(data) {
         range.add(id);
     }
     if (!range.size) return;
-    view.range = range;
-    view.listed = 12;
-    refresh("holdings-map");
+    page.listed = LISTED;
+    core.restrict(range);
+    canvas.focus({ preventScroll: true });
   });
   canvas.addEventListener("click", (event) => {
     if (dragged) {
@@ -617,20 +502,17 @@ function init(data) {
     if (label) zoom(label);
   });
   canvas.addEventListener("keydown", (event) => {
-    const step = {
-      ArrowLeft: [-1, 0],
-      ArrowRight: [1, 0],
-      ArrowUp: [0, -1],
-      ArrowDown: [0, 1],
-    }[event.key];
+    const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[
+      event.key
+    ];
     if (!step || event.ctrlKey || event.metaKey || event.altKey) return;
     event.preventDefault();
-    if (view.unit === null) {
+    if (page.unit === null) {
       if (order.length) select(order[0]);
       return;
     }
-    let x = xs[view.unit] / pitch;
-    let y = ys[view.unit] / pitch;
+    let x = xs[page.unit] / pitch;
+    let y = ys[page.unit] / pitch;
     for (let tries = 0; tries < 600; tries++) {
       x += step[0];
       y += step[1];
@@ -640,10 +522,10 @@ function init(data) {
   });
 
   async function select(unit, reveal) {
-    view.unit = unit;
+    page.unit = unit;
     draw();
     drawList();
-    persist();
+    setUnitParam();
     const panel = $("unit");
     panel.hidden = false;
     if (!(await detail.show(unit))) return;
@@ -657,9 +539,7 @@ function init(data) {
     hits.replaceChildren();
     hits.hidden = true;
     if (query.length < 2) return;
-    searchIndex ||= Array.from({ length: total }, (_, unit) =>
-      fold(unitTitle(unit)),
-    );
+    searchIndex ||= Array.from({ length: total }, (_, unit) => fold(unitTitle(unit)));
     let found = 0;
     for (let unit = 0; unit < total && found < 8; unit++) {
       if (!searchIndex[unit].includes(query)) continue;
@@ -667,10 +547,7 @@ function init(data) {
       const item = node("li");
       const button = node("button");
       button.type = "button";
-      button.append(
-        node("strong", unitTitle(unit)),
-        node("span", unitMeta(unit)),
-      );
+      button.append(node("strong", unitTitle(unit)), node("span", unitMeta(unit)));
       button.onclick = () => {
         hits.hidden = true;
         select(unit, true);
@@ -690,39 +567,31 @@ function init(data) {
     ["unit-next", 1],
   ])
     $(id).onclick = () => {
-      if (!order.length) return;
-      const at = order.indexOf(view.unit);
-      select(order[(Math.max(at, 0) + delta + order.length) % order.length]);
+      const units = listed();
+      if (!units.length) return;
+      const at = units.indexOf(page.unit);
+      select(units[(Math.max(at, 0) + delta + units.length) % units.length]);
     };
-  $("criteria-clear").onclick = () => {
-    view.filters.clear();
-    view.range = null;
-    view.listed = 12;
-    refresh("holdings-search");
-  };
   for (const mode of ["quelle", "farbe"])
-    $("arrange-" + mode).onclick = () => {
-      view.arrange = mode;
-      refresh("arrange-" + mode);
-    };
-  $("tint").onchange = () => {
-    view.color = $("tint").value;
-    refresh("tint");
-  };
-  $("compact").onchange = () => {
-    view.compact = $("compact").checked;
-    refresh("compact");
+    $("arrange-" + mode).onclick = () => core.setView("ordnung", mode === "farbe" ? "farbe" : null);
+  $("tint").onchange = () => core.setView("farbe", $("tint").value === "typ" ? null : $("tint").value);
+  $("compact").onchange = () => core.setView("auswahl", $("compact").checked ? "zusammen" : null);
+  const sort = $("list-sort");
+  sort.replaceChildren(...Object.entries(SORTS).map(([key, label]) => new Option(label, key)));
+  sort.onchange = () => {
+    page.listed = LISTED;
+    core.setView("sortierung", sort.value || null);
   };
   $("list-more").onclick = () => {
-    view.listed += 50;
+    page.listed += 50;
     drawList();
   };
   $("list-export").onclick = () => {
-    const match = dims.get("abgleich");
+    const match = core.dim("abgleich");
     const quote = (value) => '"' + String(value ?? "").replaceAll('"', '""') + '"';
     const rows = [
       ["Quelle", "Kennung", "Gliederung", "Titel", "Jahr", "Druckabgleich"],
-      ...order.map((unit) => [
+      ...listed().map((unit) => [
         SOURCES[source[unit]],
         isWiki(unit) ? data.wiki.id[unit] : data.print.id[local(unit)],
         unitPlace(unit),
@@ -731,10 +600,9 @@ function init(data) {
         match.cats[match.values[unit]].label,
       ]),
     ];
-    const blob = new Blob(
-      ["﻿" + rows.map((row) => row.map(quote).join(";")).join("\r\n")],
-      { type: "text/csv" },
-    );
+    const blob = new Blob(["﻿" + rows.map((row) => row.map(quote).join(";")).join("\r\n")], {
+      type: "text/csv",
+    });
     const link = node("a");
     link.href = URL.createObjectURL(blob);
     link.download = "klawiter-auswahl.csv";
@@ -742,9 +610,14 @@ function init(data) {
     URL.revokeObjectURL(link.href);
   };
 
-  $("holdings-status").hidden = true;
-  $("holdings-body").hidden = false;
+  mountFilterColumn(core, { groups: GROUPS, colorKey, colored: "swatch", heads: true });
+  core.subscribe(({ reason }) => {
+    if (reason === "criteria") page.listed = LISTED;
+    refresh();
+    ensureWorks();
+  });
   refresh();
+  ensureWorks();
   let lastWidth = canvas.parentElement.clientWidth;
   new ResizeObserver(() => {
     const width = canvas.parentElement.clientWidth;
@@ -754,6 +627,6 @@ function init(data) {
     draw();
     detail.relink();
   }).observe(canvas.parentElement);
-  const wanted = helpers.fromKey(params.get("einheit"));
+  const wanted = core.fromKey(new URLSearchParams(location.search).get("einheit"));
   if (wanted !== undefined) select(wanted, false);
 }

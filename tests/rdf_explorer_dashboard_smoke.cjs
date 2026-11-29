@@ -180,9 +180,27 @@ async function check() {
     await page.locator("#unit-text mark").first().waitFor();
     assert.equal(await page.locator("#unit-title").innerText(), "Amok. Novellen einer Leidenschaft");
     assert((await page.locator("#unit-text mark").count()) > 0);
-    assert((await page.locator("#unit-links li").count()) > 0);
-    assert((await page.locator("#unit-links line").count()) > 0);
+    // A Wiki page with publications shows their timeline beside its text.
+    const timeline = page.locator("#unit-dialog .timeline");
+    await timeline.locator(".mark").first().waitFor();
+    assert.equal(await timeline.locator(".pub").count(), 5);
+    const arc = timeline.locator('.share[data-print="I/A/1#1"]');
+    assert.deepEqual(
+      [await arc.getAttribute("data-from"), await arc.getAttribute("data-to")],
+      ["3-1950-a", "3-1956-a"],
+    );
+    await timeline.locator('.mark[data-key="3-1950-a"]').click();
+    assert((await page.locator("#unit-text .in-slice").count()) > 0);
+    assert.match(await page.locator("#unit-dialog .mark-detail").innerText(), /Hauptband A 1/);
+    assert.equal(await timeline.locator('.share.active[data-print="I/A/1#1"]').count(), 1);
+    await timeline.focus();
+    await page.keyboard.press("ArrowRight");
+    assert.match(await page.locator("#unit-dialog .mark-detail").innerText(), /^1956/);
+    // The dialog may scroll inside itself; the page behind it does not.
+    const open = await fits(page);
+    assert.equal(open.scrolls, false, "the page scrolls with the dialog open");
     await page.keyboard.press("Escape");
+    assert.equal(await page.locator("#unit-dialog").evaluate((d) => d.open), false);
 
     // Narrow screen: the panels stack and nothing scrolls sideways.
     await page.setViewportSize({ width: 360, height: 740 });

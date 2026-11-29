@@ -1,18 +1,23 @@
-// The proposal network drawn as one small figure per connected component,
-// shared by the dashboard panel (panel-network.js) and netz.html (network.js).
+// The proposal network drawn as one small figure per connected group of
+// proposals, shared by the dashboard panel (panel-network.js) and netz.html
+// (network.js).
 //
-// Every figure shows its own proposals: print objects as dots on the left,
-// targets as dots on the right (a target is one publication of a Wiki page or
-// a whole Wiki page), each proposal as a dashed line between
-// them, so a pair reads as a dash, a fan converges, a fork spreads and a
-// tangle crosses. The figures stand in a band, one class after the other from
-// clean to tangled.
+// Every small figure shows its own proposals: print objects as dots on the
+// left, targets as dots on the right (a target is one publication of a Wiki
+// page or a whole Wiki page), each proposal as a dashed line between them, so
+// a pair reads as a dash, a fan converges, a fork spreads and a tangle
+// crosses. A print object without a read title is a hollow dot. The figures
+// stand in a band, one class after the other from clean to tangled.
 //
 // Sizing rule: every print object and every Wiki target takes the same area.
 // A figure in the band is one column wide and as tall as its print objects
-// plus targets, so the area of a class is its share of all nodes. A component
-// above GIANT_NODES nodes is drawn as a disc of the same area per node; it is
-// taller than the band and breaks through the band's rules.
+// plus targets, so the area of a class is its share of all nodes. A group
+// above GIANT_NODES nodes is drawn as a disc of the same area per node. The
+// disc is cut into horizontal strips, one per Wiki page, each strip's area in
+// proportion to the print objects whose primary page it is (network.json
+// print.page), the largest pages on top and named at the side, the rest
+// gathered in one strip at the bottom. Hollow rings in a strip are its print
+// objects without a read title.
 const SVG = "http://www.w3.org/2000/svg";
 export const GIANT_NODES = 100;
 export const CLASSES = [
@@ -22,8 +27,8 @@ export const CLASSES = [
   { key: "tangle", label: "Knäuel", one: "Knäuel", def: "mehrere Druckobjekte, mehrere Ziele" },
   {
     key: "giant",
-    label: "Großkomponente",
-    one: "Großkomponente",
+    label: "Große Gruppe",
+    one: "große Gruppe",
     def: "mehr als " + GIANT_NODES + " Druckobjekte und Ziele",
   },
 ];
@@ -32,12 +37,16 @@ export const GIANT = 4;
 export const TARGET_RULE = "Ein Ziel ist eine Publikation einer Wiki-Seite oder eine ganze Wiki-Seite";
 // Tooltip line for the disc, since its size is the one encoding a reader cannot guess.
 export const AREA_RULE = "Jedes Druckobjekt und jedes Ziel nimmt in allen Figuren dieselbe Fläche ein";
+// Tooltip line for a strip of the disc, since a print object can be proposed for several pages.
+export const STRIP_RULE =
+  "Jedes Druckobjekt zählt bei einer Seite, der mit den meisten Druckobjekten unter seinen Zielen";
 // The sides of every figure, said in the tooltips rather than written on the disc.
-export const SIDE_RULE = "Druckobjekte links und dunkel, Ziele rechts und violett";
+export const SIDE_RULE = "Druckobjekte links und dunkel, Ziele rechts und violett, hohl: ohne gelesenen Titel";
 const SHAPE_CLASS = { "one-one": 0, "many-one": 1, "one-many": 2, "many-many": 3 };
 const LABEL = 15;
 const DISC_GAP = 22;
 const CHAR = 6.6;
+const LINE = 13;
 
 function el(tag, attrs, parent) {
   const node = document.createElementNS(SVG, tag);
@@ -49,7 +58,17 @@ function el(tag, attrs, parent) {
 const classOf = (component) =>
   component.print.length + component.targets.length > GIANT_NODES ? GIANT : SHAPE_CLASS[component.shape];
 
-// Components with their class, node order and local edges, in drawing order.
+// A page title short enough for a strip label: without the "(VIST)" mark and,
+// where the title has a subtitle after ". " or ": ", the main title alone.
+export function shortTitle(title) {
+  const plain = title.replace(/\s*\(VIST\)$/, "");
+  const head = plain.split(/\. |: /)[0];
+  return head.length >= 10 && head !== "Stefan Zweig" ? head : plain;
+}
+const clip = (text, chars) => (text.length > chars ? text.slice(0, Math.max(1, chars - 1)).trimEnd() + "…" : text);
+
+// Groups with their class, node order, local edges and, for the large group,
+// its strips by primary page, in drawing order.
 export function prepare(data) {
   const targetsOf = new Map();
   const degree = new Map();
@@ -59,6 +78,7 @@ export function prepare(data) {
     degree.set(t, (degree.get(t) || 0) + 1);
   }
   const pageTitle = (page) => data.pages[page]?.title ?? "Wiki-Seite " + page;
+  const untitled = (p) => !data.print.title[p];
   const comps = data.components.map((c, index) => {
     // Targets by page, print objects by the mean place of their targets, which keeps lines short.
     const targets = [...c.targets].sort((a, b) => data.targets.page[a] - data.targets.page[b] || a - b);
@@ -81,7 +101,7 @@ export function prepare(data) {
     }
     const [first] = [...weight].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0];
     const rest = c.pages.length - 1;
-    return {
+    const comp = {
       index,
       id: c.id,
       cls: classOf(c),
@@ -91,8 +111,23 @@ export function prepare(data) {
       targets,
       edges,
       pages: c.pages,
+      open: new Set(prints.flatMap((p, i) => (untitled(p) ? [i] : []))),
       name: pageTitle(first) + (rest ? " und " + rest + (rest === 1 ? " weitere Seite" : " weitere Seiten") : ""),
     };
+    if (comp.cls === GIANT) {
+      const byPage = new Map();
+      for (const p of c.print) {
+        const page = data.print.page[p];
+        if (!byPage.has(page)) byPage.set(page, { page, count: 0, untitled: 0 });
+        const strip = byPage.get(page);
+        strip.count++;
+        if (untitled(p)) strip.untitled++;
+      }
+      comp.strips = [...byPage.values()]
+        .sort((a, b) => b.count - a.count || a.page - b.page)
+        .map((strip) => ({ ...strip, title: pageTitle(strip.page) }));
+    }
+    return comp;
   });
   const order = [...comps].sort((a, b) => a.cls - b.cls || a.nodes - b.nodes || a.index - b.index);
   return { comps, order };
@@ -129,34 +164,57 @@ function pack(small, geo, band) {
   return { tiles, starts, width: small.length ? x + geo.width : 0 };
 }
 
-export function layout(prep, width, height) {
+// The band fills the height under the label row; the largest node size wins
+// at which band, discs and the room for the strip labels fit: a column of
+// labelWidth beside each disc, or `below` label rows under it with a bracket
+// of leaders at its right, which costs no width a panel cannot spare.
+export function layout(prep, width, height, labelWidth = 0, below = 0) {
   const small = prep.order.filter((c) => c.cls !== GIANT);
   const giants = prep.order.filter((c) => c.cls === GIANT);
   const tallest = Math.max(1, ...small.map((c) => c.nodes));
+  const top = LABEL + 2;
+  const band = height - top - 2;
   for (let u = 9; u >= 0.4; u -= 0.05) {
     const geo = geometry(u);
     const discs = giants.map((c) => 2 * Math.sqrt((c.nodes * geo.area) / Math.PI));
-    const largest = Math.max(0, ...discs);
-    if (largest > height - 2) continue;
-    // The band is lower than the disc, so the disc visibly leaves it.
-    const band = Math.min(height - 2 * LABEL, largest ? largest * 0.92 : Infinity);
+    if (Math.max(0, ...discs) > band - (below ? below * LINE + 4 : 0)) continue;
     if (band < tallest * u) continue;
     const packed = pack(small, geo, band);
-    const discRoom = discs.reduce((s, d) => s + d + DISC_GAP, 0);
+    const side = labelWidth + (below ? 4 + 3 * below : 0);
+    const discRoom = discs.reduce((s, d) => s + d + DISC_GAP + side, 0);
     if (packed.width + discRoom > width) continue;
-    const top = (height - band) / 2;
-    // The discs follow the band directly, so the two read as one figure.
     let left = packed.width + DISC_GAP;
     const bodies = giants.map((comp, i) => {
       const r = discs[i] / 2;
-      const body = { comp, cx: left + r, cy: height / 2, r };
-      left += discs[i] + DISC_GAP;
+      const body = { comp, cx: left + r, cy: top + r, r };
+      left += discs[i] + side + DISC_GAP;
       return body;
     });
-    const extent = bodies.length ? left - DISC_GAP : packed.width;
+    const extent = bodies.length ? left - DISC_GAP - side : packed.width;
     return { geo, band, top, width, height, extent, ...packed, bodies };
   }
   return null;
+}
+
+// Area of the cap of a circle of radius r cut at depth h from its top.
+const cap = (r, h) => r * r * Math.acos((r - h) / r) - (r - h) * Math.sqrt(Math.max(0, 2 * r * h - h * h));
+
+// Depths from the disc top at which the cumulative shares are reached.
+function stripBounds(r, shares) {
+  const whole = Math.PI * r * r;
+  let sum = 0;
+  return shares.map((share) => {
+    sum += share;
+    const goal = Math.min(1, sum) * whole;
+    let lo = 0;
+    let hi = 2 * r;
+    for (let i = 0; i < 40; i++) {
+      const mid = (lo + hi) / 2;
+      if (cap(r, mid) < goal) lo = mid;
+      else hi = mid;
+    }
+    return hi;
+  });
 }
 
 const dot = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
@@ -169,45 +227,42 @@ function glyphPaths(comp, x, y, w, h, r) {
   for (const [p, t] of comp.edges)
     lines += `M${left} ${at(p, comp.prints.length)}L${right} ${at(t, comp.targets.length)}`;
   let prints = "";
-  for (let i = 0; i < comp.prints.length; i++) prints += dot(left, at(i, comp.prints.length), r);
+  let open = "";
+  for (let i = 0; i < comp.prints.length; i++) {
+    if (comp.open.has(i)) open += dot(left, at(i, comp.prints.length), r);
+    else prints += dot(left, at(i, comp.prints.length), r);
+  }
   let targets = "";
   for (let i = 0; i < comp.targets.length; i++) targets += dot(right, at(i, comp.targets.length), r);
-  return { lines, prints, targets };
+  return { lines, prints, open, targets };
 }
 
-// Print objects on the left half circle, targets on the right, proposals as chords.
-function bodyPaths(comp, cx, cy, r) {
-  const point = (i, n, side) => {
-    const angle = Math.PI / 2 + (side * Math.PI * (i + 0.5)) / n;
-    return [cx + r * Math.cos(angle), cy - r * Math.sin(angle)];
-  };
-  let lines = "";
-  for (const [p, t] of comp.edges) {
-    const [x1, y1] = point(p, comp.prints.length, 1);
-    const [x2, y2] = point(t, comp.targets.length, -1);
-    lines += `M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}`;
-  }
-  const arc = (side) => {
-    const [x1, y1] = [cx, cy - r];
-    const [x2, y2] = [cx, cy + r];
-    return `M${x1} ${y1}A${r} ${r} 0 0 ${side > 0 ? 0 : 1} ${x2} ${y2}`;
-  };
-  return { lines, prints: arc(1), targets: arc(-1) };
-}
+let clipCount = 0;
 
 // opts: label, href(comp), open(comp, event) or null, state(comp) -> "on" | "out" | "off",
 // current(comp), pressed(comp) (a figure that switches a choice: a button with
-// aria-pressed; a modified click still follows its href), chosen(cls),
-// toggle(cls), describe(comp), describeClass(cls), tip(target, lines), hideTip().
+// aria-pressed; a modified click still follows its href), chosen(classes),
+// toggle(classes), describe(comp), describeClass(classes), tip(target, lines), hideTip().
+// groups: the class labels as [{ label, classes }], one per class by default.
+// strips: { shown, names(width), counts, restLabel, below, labelWidth(width), href(comp, strip), open(comp, strip, link),
+// current(comp, strip), describe(comp, strip) } for the strips of the large group;
+// The largest `shown` pages get a strip each and the first `names` of them a
+// label; strip.page is null for the strip of the remaining pages.
 export function createFigure(container, prep, opts) {
   const svg = el("svg", { class: "network-figure", role: "group", "aria-label": opts.label });
   container.append(svg);
+  const groups = opts.groups ?? CLASSES.map((cls, index) => ({ label: cls.label, classes: [index] }));
+  const groupOf = (cls) => groups.findIndex((g) => g.classes.includes(cls));
+  const strips = opts.strips;
   const glyphs = new Map();
+  // Focus order: every figure, then the strips of each disc; one item per tab stop.
+  let items = [];
   let classItems = [];
-  let glyphOrder = [];
   let focusClass = 0;
-  let focusGlyph = 0;
+  let focusItem = 0;
   let lastSize = null;
+  let labelWidth = 0;
+  let names = 0;
 
   function hover(node, lines) {
     node.addEventListener("pointerenter", () => opts.tip(node, lines()));
@@ -215,39 +270,134 @@ export function createFigure(container, prep, opts) {
     node.addEventListener("focus", () => opts.tip(node, lines()));
     node.addEventListener("blur", () => opts.hideTip());
   }
+  function follow(link, action) {
+    link.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.button) return;
+      event.preventDefault();
+      action();
+    });
+  }
 
   function glyph(comp, parent) {
     const link = el("a", { class: "network-glyph", href: opts.href(comp), tabindex: "-1" }, parent);
     link.setAttribute("aria-label", opts.describe(comp).join(", "));
     hover(link, () => opts.describe(comp));
-    if (opts.open)
-      link.addEventListener("click", (event) => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.button) return;
-        event.preventDefault();
-        opts.open(comp, link);
-      });
+    if (opts.open) follow(link, () => opts.open(comp, link));
     glyphs.set(comp.index, link);
+    items.push({ comp, link, cls: comp.cls });
     return link;
+  }
+
+  // The disc: strips by primary page, hollow rings for untitled print objects,
+  // the named strips labelled at the side with a short leader.
+  function disc(body, labels) {
+    const { comp, cx, cy, r } = body;
+    const id = "network-clip-" + ++clipCount;
+    const clipPath = el("clipPath", { id }, el("defs", {}, svg));
+    el("circle", { cx, cy, r }, clipPath);
+    const total = comp.prints.length;
+    const named = comp.strips.slice(0, strips.shown);
+    const rest = comp.strips.slice(named.length);
+    const parts = [...named];
+    if (rest.length)
+      parts.push({
+        page: null,
+        count: rest.reduce((s, x) => s + x.count, 0),
+        untitled: rest.reduce((s, x) => s + x.untitled, 0),
+        pages: rest.length,
+        title: "übrige " + rest.length + " Wiki-Seiten",
+        short: "übrige " + rest.length + " Seiten",
+      });
+    const bounds = stripBounds(r, parts.map((part) => part.count / total));
+    const whole = glyph(comp, svg);
+    el("circle", { class: "network-body", cx, cy, r }, whole);
+    const field = el("g", { "clip-path": `url(#${id})` }, svg);
+    const ring = Math.max(1.2, Math.min(2.4, r / 70));
+    let y0 = cy - r;
+    const placed = [];
+    parts.forEach((part, i) => {
+      const y1 = cy - r + bounds[i];
+      const link = el("a", { class: "network-strip" + (part.page === null ? " is-rest" : ""), href: strips.href(comp, part), tabindex: "-1" }, field);
+      el("rect", { class: "network-strip-fill", x: cx - r, y: y0, width: 2 * r, height: Math.max(0.5, y1 - y0) }, link);
+      const lines = () => strips.describe(comp, part);
+      link.setAttribute("aria-label", lines().join(", "));
+      hover(link, lines);
+      follow(link, () => strips.open(comp, part, link));
+      items.push({ comp, link, cls: comp.cls, part });
+      // Rings along the strip's middle, from its left edge, as many as fit.
+      const mid = (y0 + y1) / 2;
+      const half = Math.sqrt(Math.max(0, r * r - (mid - cy) ** 2));
+      if (part.untitled && y1 - y0 >= 2 * ring + 1) {
+        let d = "";
+        const step = 2 * ring + 1.5;
+        const n = Math.min(part.untitled, Math.floor((2 * half - 6) / step));
+        for (let k = 0; k < n; k++) d += dot(cx - half + 4 + ring + k * step, mid, ring);
+        el("path", { class: "network-open", d }, link);
+      }
+      if (part.page !== null || strips.restLabel) placed.push({ part, mid, edge: cx + half });
+      y0 = y1;
+    });
+    el("circle", { class: "network-body-line", cx, cy, r }, svg);
+    const label = (item, x, y, chars, anchor) => {
+      const text = el("text", { class: "network-label network-strip-label", x, y, "text-anchor": anchor }, labels);
+      const count = strips.counts ? " " + item.part.count : "";
+      const name = item.part.page === null ? item.part.short : shortTitle(item.part.title);
+      text.textContent = clip(name, chars - count.length) + count;
+    };
+    // Below the disc: one row per named strip, right-aligned under it, each
+    // reached by a leader that runs down outside the rim. The top strip takes
+    // the outer leader and the lowest row, so no two leaders cross.
+    if (strips.below) {
+      placed.slice(0, names).forEach((item, k) => {
+        const y = cy + r + LINE * (names - k) + 1;
+        const bend = cx + r + 4 + 3 * (names - k);
+        el("path", { class: "network-leader", d: `M${item.edge} ${item.mid}H${bend}V${y - 4}H${cx + r + 1}` }, labels);
+        label(item, cx + r - 1, y, Math.floor((2 * r) / CHAR), "end");
+      });
+      return;
+    }
+    // Beside the disc: labels at the strip middles, pushed apart to one line each.
+    const x = cx + r + 8;
+    const chars = Math.floor((labelWidth - 10) / CHAR);
+    let floor = -Infinity;
+    const shownLabels = labelWidth ? placed.slice(0, names).concat(placed.filter((item) => item.part.page === null)) : [];
+    for (const item of shownLabels) {
+      const y = Math.max(item.mid, floor + LINE);
+      if (y > cy + r + LINE) break;
+      floor = y;
+      el("path", { class: "network-leader", d: `M${item.edge} ${item.mid}L${x - 2} ${y - 4}` }, labels);
+      label(item, x, y, chars, "start");
+    }
   }
 
   function draw(width, height) {
     if (!width || !height) return;
     lastSize = [width, height];
     const hadFocus = svg.contains(document.activeElement)
-      ? document.activeElement.classList.contains("network-glyph")
-        ? "glyph"
-        : "class"
+      ? document.activeElement.closest(".network-class")
+        ? "class"
+        : "item"
       : null;
     svg.replaceChildren();
     glyphs.clear();
+    items = [];
     svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-    const lay = layout(prep, width, height);
+    labelWidth = strips && !strips.below ? strips.labelWidth(width) : 0;
+    names = strips ? strips.names(width) : 0;
+    // Without room for the strip labels the disc goes unlabelled rather than undrawn.
+    let lay = layout(prep, width, height, labelWidth, strips?.below ? names : 0);
+    if (!lay && (labelWidth || names)) {
+      labelWidth = 0;
+      names = 0;
+      lay = layout(prep, width, height, 0);
+    }
     if (!lay) return;
     const { geo, top, band } = lay;
     const r = Math.max(0.7, Math.min(1.8, geo.u * 0.42));
     const classLayer = el("g", {}, svg);
+    // lay.width is the width of the packed band; the rules frame the band only.
     for (const y of [top - 0.5, top + band + 0.5])
-      el("line", { class: "network-rule", x1: 0, x2: lay.extent, y1: y, y2: y }, svg);
+      el("line", { class: "network-rule", x1: 0, x2: lay.width, y1: y, y2: y }, svg);
     const field = el("g", {}, svg);
     for (const comp of prep.order) {
       const tile = lay.tiles.get(comp.index);
@@ -260,61 +410,56 @@ export function createFigure(container, prep, opts) {
       const paths = glyphPaths(comp, x, y, geo.width, h, r);
       el("path", { class: "network-lines", d: paths.lines }, g);
       el("path", { class: "network-print", d: paths.prints }, g);
+      if (paths.open) el("path", { class: "network-open", d: paths.open }, g);
       el("path", { class: "network-target", d: paths.targets }, g);
     }
-    const bodies = [];
-    for (const body of lay.bodies) {
-      const g = glyph(body.comp, svg);
-      el("circle", { class: "network-body", cx: body.cx, cy: body.cy, r: body.r }, g);
-      const paths = bodyPaths(body.comp, body.cx, body.cy, body.r);
-      el("path", { class: "network-lines is-dense", d: paths.lines }, g);
-      el("path", { class: "network-arc network-print-arc", d: paths.prints }, g);
-      el("path", { class: "network-arc network-target-arc", d: paths.targets }, g);
-      bodies.push(body);
-    }
+    const labels = el("g", { "aria-hidden": "true" }, svg);
+    for (const body of lay.bodies) disc(body, labels);
 
-    // Class labels sit above the band; a label without room moves below it.
+    // One label per class group above the band, or above the disc for the large group.
     classItems = [];
-    let lastEnd = -Infinity;
+    const spans = new Map();
     for (const start of lay.starts) {
-      const item = classButton(start.cls, classLayer);
-      el("rect", { class: "network-class-hit", x: start.x - 2, y: top - 1, width: start.end - start.x + 4, height: band + 2 }, item);
-      const text = el("text", { class: "network-label", x: start.x }, item);
-      text.textContent = CLASSES[start.cls].label;
-      const above = start.x >= lastEnd;
-      text.setAttribute("y", above ? top - 4 : top + band + 12);
-      if (above) lastEnd = start.x + CLASSES[start.cls].label.length * CHAR + 6;
+      const index = groupOf(start.cls);
+      const span = spans.get(index);
+      if (span) span.end = start.end;
+      else spans.set(index, { index, x: start.x, end: start.end, y: top, h: band });
     }
-    for (const body of bodies) {
-      const item = classButton(GIANT, svg);
-      const text = el("text", { class: "network-label network-body-label", x: body.cx, y: body.cy + 4, "text-anchor": "middle" }, item);
-      text.textContent = CLASSES[GIANT].label;
+    for (const body of lay.bodies)
+      spans.set(groupOf(GIANT), { index: groupOf(GIANT), x: body.cx - body.r, end: body.cx + body.r, y: body.cy - body.r, h: 0 });
+    let lastEnd = -Infinity;
+    for (const span of [...spans.values()].sort((a, b) => a.x - b.x)) {
+      const item = classButton(span.index, classLayer);
+      if (span.h) el("rect", { class: "network-class-hit", x: span.x - 2, y: span.y - 1, width: span.end - span.x + 4, height: span.h + 2 }, item);
+      const text = el("text", { class: "network-label", x: Math.max(span.x, lastEnd), y: top - 4 }, item);
+      text.textContent = groups[span.index].label;
+      lastEnd = Math.max(span.x, lastEnd) + groups[span.index].label.length * CHAR + 6;
     }
-    glyphOrder = prep.order.filter((c) => glyphs.has(c.index));
     focusClass = Math.min(focusClass, classItems.length - 1);
-    focusGlyph = Math.min(focusGlyph, glyphOrder.length - 1);
+    focusItem = Math.min(focusItem, items.length - 1);
     update();
-    if (hadFocus === "glyph") glyphs.get(glyphOrder[focusGlyph].index)?.focus();
+    if (hadFocus === "item") items[focusItem]?.link.focus();
     else if (hadFocus === "class") classItems[focusClass]?.node.focus();
   }
 
-  function classButton(cls, parent) {
+  function classButton(index, parent) {
+    const { label, classes } = groups[index];
     const node = el("g", { class: "network-class", role: "button", tabindex: "-1" }, parent);
-    node.setAttribute("aria-label", CLASSES[cls].label + ", " + CLASSES[cls].def);
-    node.addEventListener("click", () => opts.toggle(cls));
-    hover(node, () => opts.describeClass(cls));
-    const index = classItems.length;
-    node.addEventListener("focus", () => (focusClass = index));
-    classItems.push({ cls, node });
+    node.setAttribute("aria-label", label + ", " + classes.map((cls) => CLASSES[cls].def).join(" oder "));
+    node.addEventListener("click", () => opts.toggle(classes));
+    hover(node, () => opts.describeClass(classes));
+    const at = classItems.length;
+    node.addEventListener("focus", () => (focusClass = at));
+    classItems.push({ classes, node });
     return node;
   }
 
   function update() {
-    for (const comp of glyphOrder) {
-      const link = glyphs.get(comp.index);
+    for (const { comp, link, part } of items) {
       link.dataset.state = opts.state(comp);
-      link.setAttribute("href", opts.href(comp));
-      if (opts.current?.(comp)) link.setAttribute("aria-current", "true");
+      link.setAttribute("href", part ? strips.href(comp, part) : opts.href(comp));
+      const current = part ? strips.current?.(comp, part) : opts.current?.(comp);
+      if (current) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
       if (opts.pressed) {
         link.setAttribute("role", "button");
@@ -322,20 +467,19 @@ export function createFigure(container, prep, opts) {
       }
       link.setAttribute("tabindex", "-1");
     }
-    for (const { cls, node } of classItems) {
-      node.setAttribute("aria-pressed", String(Boolean(opts.chosen(cls))));
+    for (const { classes, node } of classItems) {
+      node.setAttribute("aria-pressed", String(Boolean(opts.chosen(classes))));
       node.setAttribute("tabindex", "-1");
     }
     classItems[focusClass]?.node.setAttribute("tabindex", "0");
-    if (glyphOrder.length) glyphs.get(glyphOrder[focusGlyph].index).setAttribute("tabindex", "0");
+    items[focusItem]?.link.setAttribute("tabindex", "0");
   }
 
-  function moveGlyph(next) {
-    focusGlyph = Math.max(0, Math.min(glyphOrder.length - 1, next));
-    for (const link of glyphs.values()) link.setAttribute("tabindex", "-1");
-    const link = glyphs.get(glyphOrder[focusGlyph].index);
-    link.setAttribute("tabindex", "0");
-    link.focus();
+  function moveItem(next) {
+    focusItem = Math.max(0, Math.min(items.length - 1, next));
+    for (const { link } of items) link.setAttribute("tabindex", "-1");
+    items[focusItem].link.setAttribute("tabindex", "0");
+    items[focusItem].link.focus();
   }
   function moveClass(next) {
     focusClass = Math.max(0, Math.min(classItems.length - 1, next));
@@ -343,18 +487,19 @@ export function createFigure(container, prep, opts) {
     classItems[focusClass].node.setAttribute("tabindex", "0");
     classItems[focusClass].node.focus();
   }
-  const firstOf = (cls) => glyphOrder.findIndex((c) => c.cls === cls);
+  const firstOf = (classes) => items.findIndex((item) => classes.includes(item.cls));
+  const isItem = (target) => target.classList?.contains("network-glyph") || target.classList?.contains("network-strip");
 
   svg.addEventListener("keydown", (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
-    const onGlyph = event.target.classList?.contains("network-glyph");
+    const onItem = isItem(event.target);
     const onClass = event.target.classList?.contains("network-class");
     if (onClass && (event.key === "Enter" || event.key === " ")) {
       event.preventDefault();
-      opts.toggle(classItems[focusClass].cls);
+      opts.toggle(classItems[focusClass].classes);
       return;
     }
-    if (onGlyph && event.key === " ") {
+    if (onItem && event.key === " ") {
       event.preventDefault();
       event.target.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
       return;
@@ -363,29 +508,29 @@ export function createFigure(container, prep, opts) {
     if (onClass) {
       if (event.key === "ArrowLeft") moveClass(focusClass - 1);
       else if (event.key === "ArrowRight") moveClass(focusClass + 1);
-      else if (event.key === "ArrowDown") moveGlyph(firstOf(classItems[focusClass].cls));
+      else if (event.key === "ArrowDown") moveItem(firstOf(classItems[focusClass].classes));
       else handled = false;
-    } else if (onGlyph) {
-      const cls = glyphOrder[focusGlyph].cls;
-      if (event.key === "ArrowRight" || event.key === "ArrowDown") moveGlyph(focusGlyph + 1);
-      else if (event.key === "ArrowLeft" || event.key === "ArrowUp") moveGlyph(focusGlyph - 1);
+    } else if (onItem) {
+      const cls = items[focusItem].cls;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") moveItem(focusItem + 1);
+      else if (event.key === "ArrowLeft" || event.key === "ArrowUp") moveItem(focusItem - 1);
       else if (event.key === "PageDown") {
-        const next = glyphOrder.findIndex((c) => c.cls > cls);
-        moveGlyph(next < 0 ? glyphOrder.length - 1 : next);
+        const next = items.findIndex((item) => item.cls > cls);
+        moveItem(next < 0 ? items.length - 1 : next);
       } else if (event.key === "PageUp") {
-        const prev = glyphOrder.findIndex((c) => c.cls === cls);
-        moveGlyph(prev === focusGlyph ? firstOf(glyphOrder[Math.max(0, prev - 1)].cls) : prev);
-      } else if (event.key === "Home") moveGlyph(0);
-      else if (event.key === "End") moveGlyph(glyphOrder.length - 1);
-      else if (event.key === "Escape") moveClass(classItems.findIndex((item) => item.cls === cls));
+        const prev = items.findIndex((item) => item.cls === cls);
+        moveItem(prev === focusItem ? firstOf([items[Math.max(0, prev - 1)].cls]) : prev);
+      } else if (event.key === "Home") moveItem(0);
+      else if (event.key === "End") moveItem(items.length - 1);
+      else if (event.key === "Escape") moveClass(classItems.findIndex((item) => item.classes.includes(cls)));
       else handled = false;
     } else handled = false;
     if (handled) event.preventDefault();
   });
   svg.addEventListener("focusin", (event) => {
-    if (!event.target.classList?.contains("network-glyph")) return;
-    const at = glyphOrder.findIndex((c) => glyphs.get(c.index) === event.target);
-    if (at >= 0) focusGlyph = at;
+    if (!isItem(event.target)) return;
+    const at = items.findIndex((item) => item.link === event.target);
+    if (at >= 0) focusItem = at;
   });
 
   return {

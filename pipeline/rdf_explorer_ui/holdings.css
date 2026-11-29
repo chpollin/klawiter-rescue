@@ -1,4 +1,6 @@
-/* Holdings page. Tokens, header and base controls come from overview.css. */
+/* Holdings page and the unit detail it shares with the dashboard dialog.
+   Tokens, header and base controls come from overview.css, the filter column
+   from filter-column.css, the publication timeline from works-timeline.css. */
 .holdings {
   display: grid;
   grid-template-columns: 19.5rem minmax(0, 1fr);
@@ -7,9 +9,6 @@
 }
 .holdings[hidden] {
   display: none;
-}
-.holdings aside {
-  font-size: 0.86rem;
 }
 @media (min-width: 60.01rem) {
   .holdings aside {
@@ -20,99 +19,6 @@
     overflow-y: auto;
     padding-inline-end: 0.4rem;
   }
-}
-.facet-columns,
-.facet table {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 4.3rem 5.2rem;
-}
-.facet-columns {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.78rem;
-  text-align: right;
-}
-.facet-columns span:first-child {
-  grid-column: 2;
-}
-.facet {
-  padding-block: 0.35rem 0.7rem;
-  border-bottom: 1px solid var(--rule);
-}
-.facet:last-child {
-  border-bottom: 0;
-}
-.facet-head {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 1.9rem;
-}
-.facet-head h2 {
-  margin-inline-end: auto;
-  font-size: 1rem;
-}
-.facet-head select {
-  padding-block: 0.1rem;
-}
-.facet tbody,
-.facet tr {
-  display: contents;
-}
-.facet th {
-  min-width: 0;
-  padding: 0;
-  font-weight: 400;
-  font-size: inherit;
-}
-.facet th button {
-  display: flex;
-  align-items: baseline;
-  gap: 0.35rem;
-  width: 100%;
-  border: 0;
-  border-radius: 0.15rem;
-  padding: 0.16rem 0.3rem;
-  text-align: left;
-}
-.facet th button::before {
-  content: "";
-  flex: none;
-  width: 0.62rem;
-  height: 0.62rem;
-  background: var(--fill, transparent);
-  outline: 1px solid rgb(48 40 38 / 0.28);
-}
-.facet th button:hover {
-  background: #f0e7e8;
-}
-.facet th button[aria-pressed="true"] {
-  background: var(--accent);
-  color: #fff;
-}
-.facet td {
-  min-width: 0;
-  padding: 0.16rem 0.3rem;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-  /* The bar carries the proportion; the count shows on hover, focus or choice. */
-  color: transparent;
-  background: linear-gradient(
-      to left,
-      #d9b9c5 var(--share, 0%),
-      #f0e9e4 var(--share, 0%)
-    )
-    no-repeat right center / calc(100% - 0.35rem) 46%;
-}
-.facet tr:is(:hover, :focus-within) td,
-.facet tr:has([aria-pressed="true"]) td {
-  color: inherit;
-  background-size: calc(100% - 0.35rem) 78%;
-}
-.facet tr.split > * {
-  margin-top: 0.3rem;
-  border-top: 1px solid var(--rule);
-  padding-top: 0.3rem;
 }
 .holdings-brush {
   position: absolute;
@@ -136,9 +42,7 @@
   margin-bottom: 0.6rem;
   font-size: 0.88rem;
 }
-.criteria,
-.holdings-tools,
-#criteria {
+.holdings-tools {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -148,17 +52,9 @@
   gap: 0.35rem 1rem;
 }
 #compact-label[hidden],
-#criteria-clear[hidden],
 #list-more[hidden] {
   display: none;
 }
-#criteria button {
-  border: 1px solid var(--accent);
-  border-radius: 1rem;
-  padding: 0.1rem 0.6rem;
-  background: #f0e7e8;
-}
-#criteria-clear,
 #list-more,
 #list-export,
 .unit-actions button {
@@ -293,6 +189,15 @@
   gap: clamp(1rem, 3vw, 2.5rem);
   margin-top: 0.7rem;
 }
+/* A Wiki page with a publication layer gives its timeline the wider column. */
+@media (min-width: 60.01rem) {
+  .unit-grid:has(.unit-works) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+}
+.unit-works .work-summary {
+  margin-top: 0;
+}
 #unit-fields {
   display: flex;
   flex-wrap: wrap;
@@ -396,6 +301,10 @@
   text-align: left;
   vertical-align: baseline;
 }
+/* One line per unit at desktop width; only the title may wrap. */
+.unit-list td {
+  white-space: nowrap;
+}
 .unit-list th[scope="row"] {
   position: static;
   width: 46%;
@@ -417,6 +326,24 @@
   display: flex;
   gap: 0.5rem;
   margin-top: 0.7rem;
+}
+#list-more {
+  margin-top: 0.7rem;
+}
+.list-pubs {
+  display: grid;
+  grid-template-columns: 2.4rem 7rem;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+/* The map is a canvas; its selection size is read out, not shown twice. */
+.holdings-size {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 @media (max-width: 60rem) {
   .holdings {

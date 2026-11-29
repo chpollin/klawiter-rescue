@@ -69,9 +69,7 @@ The corpus's 6,764 native identity proposals retain the exact print subject, Wik
 
 ### Open work
 
-- Editorial merge and Rescue Tool. Continue with the existing review evidence and the shared identifier criteria in [M2](plan.md#m2-merged-and-accepted). Verify recorded authorisations, decide individual proposals and test revision-bound export with human decisions. The local TEI corpus supplies source and proposal inputs for that step.
-- SZD staging. Use the Wiki-only preflight candidate. Check the actual data streams, rendering and search by read-back after staging ingest. Include print in release planning once its rights and editorial status are settled. [Staging procedure](tei-profile.md#local-szd-preflight)
-- Research interpretation. Field presence and candidate coverage are measured over the exported data. Accuracy and editorial acceptance remain separate. Any pair-level visualisation must disclose the restrictions and ambiguity of the comparison subset. [Quality evidence](testing.md#limits-of-what-is-asserted)
+The order of the remaining work stands in the proposed [route to version 1.0](plan.md#route-to-version-10-proposed-on-2026-11-29), and what waits for the operator in the Open section of the [Journal](journal.md). The data reviews of 29 November give the reading step its work, and two operator decisions block part of it.
 
 ## Historical data snapshot — 24 October 2026
 

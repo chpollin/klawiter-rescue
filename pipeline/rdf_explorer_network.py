@@ -7,8 +7,11 @@ twice: by its shape (how many print objects meet how many targets) and by what i
 on the Wiki side (one publication, a whole page, a page beside one of its publications,
 several publications of one page, or several pages). Both classifications partition
 the components, and each print object and each target lies in exactly one component, so
-the counts per class add up in each of the three units separately. network.json goes
-into the snapshot folder under data/print/, which Git ignores.
+the counts per class add up in each of the three units separately. Each print object
+also gets one primary Wiki page, the page among its targets that most print objects of
+its component are proposed for, so the large component splits by page into parts that
+add up to its print objects. network.json goes into the snapshot folder under
+data/print/, which Git ignores.
 
 Every proposal is `proposed`. The network shows where proposals could hold together and
 where they contradict each other; it decides nothing.
@@ -88,6 +91,27 @@ def _state(targets: list[str], page_of: dict[str, int]) -> tuple[str, bool, bool
     return state, bool(whole), competing
 
 
+def _primary_pages(
+    pairs: dict[tuple[str, str], set], page_of: dict[str, int], root: dict[str, str]
+) -> dict[str, int]:
+    """Assign each print object to the page of its targets with most print objects.
+
+    The count runs inside the print object's component; a tie goes to the lower page
+    id, so the assignment is deterministic.
+    """
+    pages_of: dict[str, set[int]] = defaultdict(set)
+    for print_id, target in pairs:
+        pages_of[print_id].add(page_of[target])
+    size: dict[tuple[str, int], int] = defaultdict(int)
+    for print_id, pages in pages_of.items():
+        for page in pages:
+            size[root[print_id], page] += 1
+    return {
+        print_id: min(pages, key=lambda page: (-size[root[print_id], page], page))
+        for print_id, pages in pages_of.items()
+    }
+
+
 def network_data(model: dict, concordance: dict) -> dict:
     """Return the components, their classes and the counts per unit."""
     page_of: dict[str, int] = {}
@@ -112,6 +136,9 @@ def network_data(model: dict, concordance: dict) -> dict:
     titles = {g["id"]: g["title"] for g in concordance["groups"]}
     page_titles = {p["id"]: p["title"] for p in model["pages"]}
     page_ids = set(page_of.values())
+    primary = _primary_pages(
+        pairs, page_of, {p: _find(parent, "p" + p) for p in prints}
+    )
 
     counts = {
         unit: {state: dict.fromkeys(SHAPES, 0) for state in STATES} for unit in UNITS
@@ -163,7 +190,11 @@ def network_data(model: dict, concordance: dict) -> dict:
         units=list(UNITS),
         volumes=list(VOLUMES),
         inventory=len(concordance["groups"]),
-        print=dict(id=prints, title=[titles[p] for p in prints]),
+        print=dict(
+            id=prints,
+            title=[titles[p] for p in prints],
+            page=[primary[p] for p in prints],
+        ),
         targets=dict(iri=targets, page=[page_of[t] for t in targets]),
         pages={
             str(page_id): dict(

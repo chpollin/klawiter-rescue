@@ -24,9 +24,106 @@
 .net-bar p {
   margin: 0;
 }
-#net-total {
-  color: var(--ink);
+/* The two bars at rest: print objects and Wiki pages, each a whole of its own
+   unit, split into pairs, small groups and the large group. */
+.net-counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.6rem 2.5rem;
+  margin-bottom: 0.7rem;
+}
+.net-count {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.net-count figcaption {
   font-weight: 600;
+  width: fit-content;
+}
+.net-track {
+  display: flex;
+}
+.net-track-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+.net-track {
+  height: 0.7rem;
+  margin-top: 0.2rem;
+}
+.net-seg {
+  border-inline-end: 2px solid var(--paper);
+}
+.net-seg-0,
+.net-seg-name:nth-child(1) {
+  --swatch: #c9b6dc;
+}
+.net-seg-1,
+.net-seg-name:nth-child(2) {
+  --swatch: #9a7bbf;
+}
+.net-seg-2,
+.net-seg-name:nth-child(3) {
+  --swatch: #583882;
+}
+.net-seg {
+  background: var(--swatch);
+}
+/* Names follow each other with the colour of their part, so they never
+   overlap where a part is narrower than its name. */
+.net-seg-name {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.net-seg-name::before {
+  content: "";
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-inline-end: 0.3rem;
+  vertical-align: -0.05rem;
+  background: var(--swatch);
+}
+a.net-seg-name {
+  color: var(--accent);
+}
+/* The reading line of the drawing: each phrase carries its mark. */
+.net-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.9rem;
+  color: var(--muted);
+}
+.net-key span::before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  margin-inline-end: 0.3rem;
+}
+.net-key-print::before,
+.net-key-target::before,
+.net-key-open::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #3f3532;
+}
+.net-key-target::before {
+  background: var(--proposal);
+}
+.net-key-open::before {
+  background: var(--paper);
+  border: 1.5px solid #3f3532;
+}
+.net-key-line::before {
+  width: 1.6rem;
+  border-top: 1.5px dashed var(--proposal);
+}
+.net-key span:last-child {
+  color: var(--ink);
 }
 #net-selection {
   margin-inline-end: auto;
@@ -42,7 +139,7 @@
 /* The figure keeps one fixed height and draws to its box, so it never scrolls. */
 .net-figure {
   position: relative;
-  height: clamp(16rem, 52vh, 30rem);
+  height: clamp(16rem, calc(100vh - 20rem), 36rem);
   margin-top: 0.5rem;
 }
 .net-figure > svg {
@@ -96,6 +193,95 @@
 }
 .net-component-head p {
   margin: 0;
+}
+.net-cause {
+  max-width: 95ch;
+  margin: 0.4rem 0 0;
+  font-size: 0.9rem;
+}
+.net-cause:empty {
+  display: none;
+}
+/* What binds an opened group, before the long lists. */
+.net-binds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 0.4rem 2.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.88rem;
+}
+.net-binds[hidden] {
+  display: none;
+}
+.net-binds-lead {
+  grid-column: 1 / -1;
+  max-width: 90ch;
+  margin: 0;
+}
+.net-binds-head {
+  margin: 0.2rem 0;
+  color: var(--muted);
+}
+.net-binds-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.15rem;
+}
+.net-binds-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4rem 2.2rem minmax(0, 1.2fr);
+  align-items: baseline;
+  gap: 0.6rem;
+}
+.net-binds-list li.net-bridge {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.net-count-n {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.net-binds-list .net-meta {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.net-binds-list > li > a:not(.net-node) {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--accent);
+}
+.net-binds-list .net-node {
+  display: flex;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.net-binds-list .net-node span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.net-meter {
+  height: 0.5rem;
+  background: linear-gradient(to right, #9a7bbf var(--share), transparent var(--share));
+}
+/* A print object without a read title carries the hollow mark of the figures. */
+.net-node.is-untitled strong::before {
+  content: "";
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-inline-end: 0.3rem;
+  border: 1.5px solid #3f3532;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+.net-node.is-untitled span {
+  font-style: italic;
 }
 .net-large {
   display: flex;
@@ -268,7 +454,7 @@
 @media (max-width: 44rem) {
   /* A narrow figure is bound by its width, so its box follows the width. */
   .net-figure {
-    height: clamp(11rem, 60vw, 30rem);
+    height: clamp(14rem, 80vw, 30rem);
   }
   .net-edges :is(th, td):nth-child(4) {
     display: none;

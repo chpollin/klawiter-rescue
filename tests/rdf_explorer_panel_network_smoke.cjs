@@ -59,6 +59,32 @@ async function check() {
     assert.equal(await page.locator(`${panel} .network-body`).count(), 1);
     assert.equal(await page.locator(`${panel} [tabindex="0"]`).count(), 2, "one tab stop for classes, one for figures");
 
+    // The labels name the three parts of netz.html, and the disc is split by
+    // Wiki page: its strips add up to the large group's print objects, and the
+    // two largest strips are named, Die Welt von Gestern among them.
+    assert.deepEqual(await page.locator(`${panel} .network-class .network-label`).allTextContents(), [
+      "Paare",
+      "kleine Gruppen",
+      "Große Gruppe",
+    ]);
+    const giant = data.components[0];
+    const strips = await page.locator(`${panel} .network-strip`).evaluateAll((links) => links.map((a) => a.getAttribute("aria-label")));
+    const sum = strips.reduce((n, label) => n + Number(/([\d.]+) Druckobjekte? der großen Gruppe/.exec(label)[1].replace(/\./g, "")), 0);
+    assert.equal(sum, giant.print.length);
+    const names = await page.locator(`${panel} .network-strip-label`).allTextContents();
+    assert.equal(names.length, 2);
+    assert(names.includes("Die Welt von Gestern"), names.join());
+    // A named strip leads to its page in netz.html; a plain click narrows to the group.
+    const welt = page.locator(`${panel} .network-strip`).first();
+    assert.match(decodeURIComponent(await welt.getAttribute("href")), new RegExp("netz\\.html\\?.*komponente=.*seiten=\\d+"));
+    await welt.click();
+    assert.match(await page.locator("#criteria").innerText(), /Gruppe: /);
+    assert.equal(await welt.getAttribute("aria-pressed"), "true");
+    await welt.click();
+    assert.doesNotMatch(await page.locator("#criteria").innerText(), /Gruppe: /);
+    // Print objects without a read title are hollow marks.
+    assert(await page.locator(`${panel} .network-open`).count() > 0);
+
     for (const size of [
       { width: 1366, height: 768 },
       { width: 1280, height: 800 },
@@ -78,17 +104,21 @@ async function check() {
     await page.locator("#f-abgleich-1").click();
     assert.equal(await figure(page, "network"), rest);
 
-    // A class of figures sets a criterion for every panel.
+    // A label chooses its classes together and sets a criterion for every panel.
     const holdingsBefore = await figure(page, "holdings");
-    const tangles = page.locator(`${panel} .network-class`, { hasText: "Knäuel" });
-    await tangles.locator(".network-label").click();
-    assert.equal(await tangles.getAttribute("aria-pressed"), "true");
-    assert.match(await page.locator("#criteria").innerText(), /Netzform: Knäuel/);
+    const small = page.locator(`${panel} .network-class`, { hasText: "kleine Gruppen" });
+    await small.locator(".network-label").click();
+    assert.equal(await small.getAttribute("aria-pressed"), "true");
+    assert.match(await page.locator("#criteria").innerText(), /Netzform: Fächer oder Gabeln oder Knäuel/);
     assert.notEqual(await figure(page, "holdings"), holdingsBefore);
     const narrowed = await figure(page, "network");
     assert.notEqual(narrowed, rest);
-    assert.match(page.url(), /k=netzform%3A3|k=netzform:3/);
-    assert.match(decodeURIComponent(await page.locator("#title-network").getAttribute("href")), /^netz\.html\?form=3$/);
+    assert.match(decodeURIComponent(page.url()), /k=netzform:1\.2\.3/);
+    assert.doesNotMatch(decodeURIComponent(await page.locator("#title-network").getAttribute("href")), /form=/);
+    const pairs = page.locator(`${panel} .network-class`, { hasText: "Paare" });
+    await pairs.locator(".network-label").click();
+    assert.match(decodeURIComponent(page.url()), /k=netzform:0\.1\.2\.3/);
+    await pairs.locator(".network-label").click();
     const crowded = await fits(page);
     assert.equal(crowded.scrolls, false);
     assert.deepEqual(crowded.overflowing, []);
@@ -100,12 +130,12 @@ async function check() {
     assert.equal(await figure(page, "network"), narrowed);
     assert.equal(await figure(page, "holdings"), holdingsChosen);
     assert.equal(
-      await page.locator(`${panel} .network-class`, { hasText: "Knäuel" }).getAttribute("aria-pressed"),
+      await page.locator(`${panel} .network-class`, { hasText: "kleine Gruppen" }).getAttribute("aria-pressed"),
       "true",
     );
 
-    // Keyboard: Enter on the focused class label releases the class again.
-    await page.locator(`${panel} .network-class`, { hasText: "Knäuel" }).focus();
+    // Keyboard: Enter on the focused class label releases the classes again.
+    await page.locator(`${panel} .network-class`, { hasText: "kleine Gruppen" }).focus();
     await page.keyboard.press("Enter");
     assert.doesNotMatch(await page.locator("#criteria").innerText(), /Netzform/);
     assert.equal(await figure(page, "network"), rest);
@@ -120,7 +150,7 @@ async function check() {
       for (const label of await page.locator(`${panel} .network-class`).all()) {
         await label.focus();
         const tip = await page.locator(".dash-tip").innerText();
-        const comps = Number(tip.match(/([\d.]+) Komponenten? in der Auswahl/)[1].replace(/\./g, ""));
+        const comps = Number(tip.match(/([\d.]+) Gruppen? in der Auswahl/)[1].replace(/\./g, ""));
         const gives = tip.match(/Wahl ergibt ([\d.]+) Druckobjekte?, ([\d.]+) Wiki-Seiten?/);
         const units = Number(gives[1].replace(/\./g, "")) + Number(gives[2].replace(/\./g, ""));
         assert.equal(comps > 0, units > 0, url + ": " + tip);
@@ -140,7 +170,7 @@ async function check() {
     await glyphs.nth(target).click();
     assert.equal(new URL(page.url()).pathname.endsWith("dashboard.html"), true, "a plain click stays on the dashboard");
     assert.equal(await glyphs.nth(target).getAttribute("aria-pressed"), "true");
-    assert.match(await page.locator("#criteria").innerText(), /Komponente: Amok/);
+    assert.match(await page.locator("#criteria").innerText(), /Gruppe: Amok/);
     const comp = data.components[amok];
     assert.equal(
       await figure(page, "holdings"),
@@ -151,10 +181,10 @@ async function check() {
     // The state survives a reload; Enter on the figure releases it.
     await page.reload();
     await ready(page);
-    assert.match(await page.locator("#criteria").innerText(), /Komponente: Amok/);
+    assert.match(await page.locator("#criteria").innerText(), /Gruppe: Amok/);
     await glyphs.nth(target).focus();
     await page.keyboard.press("Enter");
-    assert.doesNotMatch(await page.locator("#criteria").innerText(), /Komponente/);
+    assert.doesNotMatch(await page.locator("#criteria").innerText(), /Gruppe: /);
     await glyphs.nth(target).click();
 
     // The panel title leads to netz.html with the component open.
