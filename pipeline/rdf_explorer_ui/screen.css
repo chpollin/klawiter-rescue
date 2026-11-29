@@ -167,11 +167,19 @@ header span {
   justify-content: space-between;
   gap: 0.65rem;
 }
-#results button small {
+:is(#results, #mergeRows) button small {
   flex: none;
   color: var(--muted);
   font-size: 0.76rem;
   font-weight: 400;
+}
+#mergeRows button small {
+  display: block;
+  margin-block-start: 0.15rem;
+}
+:is(#results, #mergeRows, #matrix) button:focus-visible {
+  outline: 2px solid var(--wine);
+  outline-offset: -3px;
 }
 :is(#results, #mergeRows) button:hover {
   background: var(--wash);
@@ -362,6 +370,13 @@ pre {
 #matrix th {
   text-align: start;
   font-size: 0.85rem;
+}
+#matrix th:first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: var(--cream);
+  padding-inline-end: 0.4rem;
 }
 #matrix td button {
   width: 100%;

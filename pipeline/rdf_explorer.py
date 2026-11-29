@@ -86,7 +86,7 @@ def evidence(graph):
     return witnesses
 
 
-def build():
+def snapshot_data():
     path = case.ROOT / "data/output/klawiter.jsonld"
     raw = path.read_bytes()
     flat = Graph().parse(data=raw, format="json-ld", publicID=path.as_uri())
@@ -122,8 +122,14 @@ def build():
     print_record, _, _, print_fields, _, _ = case._print()
     claim = case._claim(print_record, case._wiki()[1], print_fields)
     namespace = str(case.LEGACY)
+    concordance = merge_inventory()
+    print_groups_by_page = {}
+    for index, group in enumerate(concordance["groups"]):
+        for page_id in {claim["page"] for claim in group["claims"]}:
+            print_groups_by_page.setdefault(page_id, []).append(index)
     model = dict(
         pages=pages,
+        printGroupsByPage=print_groups_by_page,
         editionCounts=json.loads(
             (case.ROOT / "data/output/editions/manifest.json").read_bytes()
         )["counts"],
@@ -140,6 +146,13 @@ def build():
         rule=str(graph.value(rule, DCTERMS.identifier)),
         matched=sorted(str(v) for v in graph.objects(proposal, case.CUR.matchedField)),
     )
+    turtle = graph.serialize(format="turtle", encoding="utf-8")
+    model["caseHash"] = hashlib.sha256(turtle).hexdigest()
+    return model, concordance, turtle
+
+
+def build():
+    model, concordance, turtle = snapshot_data()
     parent = case.PRINT / "rdf-explorer"
     parent.mkdir(exist_ok=True)
     output = Path(mkdtemp(prefix="run-", dir=parent))
@@ -147,12 +160,9 @@ def build():
         if asset.is_file():
             shutil.copyfile(asset, output / asset.name)
     (output / "concordance.json").write_text(
-        json.dumps(merge_inventory(), ensure_ascii=False), encoding="utf8"
+        json.dumps(concordance, ensure_ascii=False), encoding="utf8"
     )
-    graph.serialize(output / "case-529.ttl", format="turtle")
-    model["caseHash"] = hashlib.sha256(
-        (output / "case-529.ttl").read_bytes()
-    ).hexdigest()
+    (output / "case-529.ttl").write_bytes(turtle)
     (output / "explorer.json").write_text(
         json.dumps(model, ensure_ascii=False), encoding="utf8"
     )

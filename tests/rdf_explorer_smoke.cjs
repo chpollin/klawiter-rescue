@@ -14,12 +14,44 @@ async function check() {
   try {
     const page = await browser.newPage();
     const errors = [];
+    let concordanceRequests = 0;
+    page.on("request", (r) => {
+      if (new URL(r.url()).pathname === "/concordance.json")
+        concordanceRequests++;
+    });
     page.on("pageerror", (error) => errors.push(error.message));
     const base = "http://127.0.0.1:8774/";
     await page.goto(base + "?page=529&read=Verlag");
     const field = page.locator('.field-row[data-field="Verlag"]');
     await field.locator("mark").waitFor();
     assert.equal(await field.locator("mark").textContent(), "Monokkel");
+    const journal = page.locator("#journal");
+    await journal.locator("summary").click();
+    await page.locator("#memo").fill("Verlagslesung prüfen");
+    const place = page.locator('.field-row[data-field="Ort"] > summary');
+    await place.click();
+    await journal.locator("summary").click();
+    assert.equal(await page.locator("#memo").inputValue(), "");
+    await field.locator("summary").first().click();
+    await journal.locator("summary").click();
+    assert.equal(
+      await page.locator("#memo").inputValue(),
+      "Verlagslesung prüfen",
+    );
+    await page.reload();
+    await journal.locator("summary").click();
+    assert.equal(
+      await page.locator("#memo").inputValue(),
+      "Verlagslesung prüfen",
+    );
+    await page
+      .locator("#note button[type=submit], #note button:not([type])")
+      .click();
+    assert.match(
+      await page.locator("#notes").innerText(),
+      /Verlagslesung prüfen/,
+    );
+    assert.equal(await page.locator("#memo").inputValue(), "");
     await page.locator("#overviewToggle").click();
     await page
       .locator('#matrix [data-kind="edition-page"][data-field="Verlag"]')
@@ -33,7 +65,31 @@ async function check() {
         .textContent(),
       /Tallinn/,
     );
+    assert.equal(concordanceRequests, 0);
     await page.locator(".print-match > summary").click();
+    const proposal = page.locator(".print-match [data-claim]").first();
+    await proposal.locator("summary").click();
+    assert.equal(concordanceRequests, 1);
+    await proposal.locator("textarea").fill("Drucklesung prüfen");
+    await page.reload();
+    await page.locator(".print-match > summary").click();
+    await proposal.locator("summary").click();
+    assert.equal(
+      await proposal.locator("textarea").inputValue(),
+      "Drucklesung prüfen",
+    );
+    await proposal.getByText("Beobachtung speichern").click();
+    const downloaded = page.waitForEvent("download");
+    await proposal.getByText("Notizen als JSON").click();
+    const saved = JSON.parse(
+      await require("node:fs/promises").readFile(
+        await (await downloaded).path(),
+        "utf8",
+      ),
+    );
+    assert.equal(saved.length, 2);
+    assert.equal(saved.filter((n) => n.proposal && !n.property).length, 1);
+    assert.equal(saved.filter((n) => n.property && !n.proposal).length, 1);
     assert.equal(await page.locator(".witness-pair mark").count(), 2);
     await page.setViewportSize({ width: 360, height: 740 });
     await page.locator("#back").click();
@@ -51,6 +107,18 @@ async function check() {
     assert.equal(await page.locator("#comparison article").count(), 2);
     await page.reload();
     await page.locator("#comparison article").first().waitFor();
+    await page.goto(base + "?view=merge&print=absent");
+    await page.getByText(/Verlinkter Druckbeleg hier nicht gefunden/).waitFor();
+    assert(await page.locator("#comparison").isHidden());
+    assert.equal(new URL(page.url()).searchParams.get("print"), "absent");
+    await page.goto(base + "?page=absent");
+    await page.getByText(/Verlinkter Eintrag hier nicht gefunden/).waitFor();
+    assert(await page.locator("#detail").isHidden());
+    await page.locator("#search").fill("529");
+    assert.equal(
+      await page.locator("#results button").first().getAttribute("data-page"),
+      "529",
+    );
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();

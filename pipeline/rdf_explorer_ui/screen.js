@@ -29,15 +29,8 @@ function selectCell(k, f, close = true) {
   limit = 30;
   $("kindChoice").value = kind;
   $("fieldChoice").value = field;
-  for (const b of $("matrix").querySelectorAll("button"))
-    b.setAttribute(
-      "aria-pressed",
-      String(b.dataset.kind === k && b.dataset.field === f),
-    );
   if (close) {
     $("missing").checked = false;
-    $("method").value = "";
-    $("source").value = "";
     toggleOverview(false);
     document.body.classList.remove("reading");
   }
@@ -50,15 +43,21 @@ function selectCell(k, f, close = true) {
 function matrix() {
   const table = element("table"),
     head = table.createTHead().insertRow();
-  for (const title of ["Seitenfunktion", ...Object.keys(db.fields)])
-    head.append(element("th", title));
+  for (const title of ["Seitenfunktion", ...Object.keys(db.fields)]) {
+    const th = element("th", title);
+    th.scope = "col";
+    head.append(th);
+  }
   const body = table.createTBody();
   for (const [k, label] of Object.entries(kinds)) {
     const pages = db.pages.filter((p) => p.kind === k),
       row = body.insertRow();
-    row.append(
-      element("th", label + " (" + pages.length.toLocaleString("de") + ")"),
+    const th = element(
+      "th",
+      label + " (" + pages.length.toLocaleString("de") + ")",
     );
+    th.scope = "row";
+    row.append(th);
     for (const f of Object.keys(db.fields)) {
       const n = pages.filter((p) => p.values[f]).length;
       const ratio = pages.length ? n / pages.length : 0;
@@ -95,10 +94,20 @@ function list(preferredId) {
       return false;
     return !needle || searchIndex.get(page.id).includes(needle);
   });
+  const exact = rows.findIndex((page) => String(page.id) === needle);
+  if (exact > 0) rows.unshift(rows.splice(exact, 1)[0]);
   const selected =
-    rows.find((p) => p.id === preferredId) ||
-    rows.find((p) => p === active) ||
-    rows[0];
+    preferredId !== undefined
+      ? rows.find((p) => p.id === preferredId)
+      : exact >= 0
+        ? rows[0]
+        : rows.find((p) => p === active) || rows[0];
+  for (const button of $("matrix").querySelectorAll("button")) {
+    button.setAttribute(
+      "aria-pressed",
+      String(button.dataset.kind === kind && button.dataset.field === field),
+    );
+  }
   const context = [
     kinds[kind],
     field,
@@ -110,24 +119,28 @@ function list(preferredId) {
     rows.length.toLocaleString("de") +
     " Treffer" +
     (context.length ? " / " + context.join(", ") : "");
+  if (preferredId !== undefined && !selected)
+    $("count").textContent += " / Verlinkter Eintrag hier nicht gefunden";
   const visible = rows.slice(0, limit);
   if (selected && !visible.includes(selected)) visible.unshift(selected);
   $("results").replaceChildren(
     ...visible.map((page) => {
       const button = action(page.title, () => show(page, field || "Verlag"));
       button.dataset.page = page.id;
+      if (page === selected) button.setAttribute("aria-current", "true");
       button.append(element("small", "Wiki " + page.id));
       return button;
     }),
   );
   $("more").hidden = rows.length <= limit;
-  if (selected)
-    show(
-      selected,
-      selected === active && readField ? readField : field || "Verlag",
-      false,
-    );
-  else {
+  if (selected) {
+    if (selected !== active || $("detail").hidden)
+      show(
+        selected,
+        selected === active && readField ? readField : field || "Verlag",
+        false,
+      );
+  } else {
     active = null;
     $("detail").hidden = true;
     document.body.classList.remove("reading");
@@ -273,7 +286,6 @@ function show(p, selectedField = field, focus = true) {
   const initial = Object.hasOwn(db.fields, selectedField)
     ? selectedField
     : "Verlag";
-  if (active !== p || readField !== initial) $("memo").value = "";
   active = p;
   readField = initial;
   $("detail").hidden = false;
@@ -349,10 +361,15 @@ function show(p, selectedField = field, focus = true) {
       for (const other of box.querySelectorAll(".field-row[open]")) {
         if (other !== row) other.open = false;
       }
-      if (readField !== name) $("memo").value = "";
       readField = name;
       journal.open = false;
       body.append(journal);
+      bindDraft($("memo"), [
+        p.iri,
+        db.fields[name],
+        db.flatHash,
+        db.projectionHash,
+      ]);
       $("saved").textContent = "";
       renderNotes();
       keepView();
@@ -370,6 +387,42 @@ function show(p, selectedField = field, focus = true) {
   if (focus) $("title").focus({ preventScroll: true });
 }
 const notesPrefix = "klawiter-rdf-note/v1/";
+// Drafts follow the field or proposal within this tab and this data revision.
+const draftFallback = new Map();
+function bindDraft(input, identity) {
+  const key = "klawiter-rdf-draft/v1/" + JSON.stringify(identity);
+  let value;
+  try {
+    value = sessionStorage.getItem(key);
+  } catch {
+    // Storage can be disabled for localhost. Keep edits during navigation.
+  }
+  input.value = draftFallback.get(key) ?? value ?? "";
+  input.oninput = () => {
+    if (input.value) draftFallback.set(key, input.value);
+    else draftFallback.delete(key);
+    try {
+      if (input.value) sessionStorage.setItem(key, input.value);
+      else sessionStorage.removeItem(key);
+    } catch {
+      // Keep an empty override if an earlier persisted draft cannot be cleared.
+      draftFallback.set(key, input.value);
+    }
+  };
+}
+function clearDraft(input) {
+  input.value = "";
+  input.oninput();
+}
+function saveNote(text, context) {
+  const entry = {
+    id: crypto.randomUUID(),
+    time: new Date().toISOString(),
+    text,
+    ...context,
+  };
+  localStorage.setItem(notesPrefix + entry.id, JSON.stringify(entry));
+}
 function notes() {
   return Object.keys(localStorage)
     .filter((k) => k.startsWith(notesPrefix))
@@ -394,9 +447,6 @@ $("note").addEventListener("submit", (e) => {
   const text = $("memo").value.trim();
   if (!active || !text) return;
   const record = {
-    id: crypto.randomUUID(),
-    time: new Date().toISOString(),
-    text,
     page: active.iri,
     property: db.fields[readField],
     graph: "data/output/klawiter.jsonld",
@@ -406,12 +456,11 @@ $("note").addEventListener("submit", (e) => {
   if (db.aliases.wiki[active.iri])
     Object.assign(record, {
       witness: db.aliases.wiki[active.iri],
-      proposal: db.proposal,
       curationSha256: db.caseHash,
     });
   try {
-    localStorage.setItem(notesPrefix + record.id, JSON.stringify(record));
-    $("memo").value = "";
+    saveNote(text, record);
+    clearDraft($("memo"));
     renderNotes();
     $("saved").textContent = "Mapping-Notiz lokal gespeichert.";
   } catch {
@@ -419,7 +468,7 @@ $("note").addEventListener("submit", (e) => {
       "Speichern fehlgeschlagen. Der Text bleibt im Eingabefeld.";
   }
 });
-$("download").onclick = () => {
+function exportNotes(status) {
   try {
     const url = URL.createObjectURL(
       new Blob([JSON.stringify(notes(), null, 2)], {
@@ -432,9 +481,10 @@ $("download").onclick = () => {
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
   } catch {
-    $("saved").textContent = "Notizexport fehlgeschlagen.";
+    status.textContent = "Notizexport fehlgeschlagen.";
   }
-};
+}
+$("download").onclick = () => exportNotes($("saved"));
 function refilter() {
   limit = 30;
   list();

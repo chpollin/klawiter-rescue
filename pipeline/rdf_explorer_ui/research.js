@@ -21,12 +21,9 @@ let mode = "fields",
   mergeData,
   mergeRequest,
   mergeLimit = 25;
-function option(select, value, label) {
-  select.add(new Option(label, value));
-}
 function choices(select, items) {
   select.replaceChildren();
-  for (const [key, label] of items) option(select, key, label);
+  for (const [key, label] of items) select.add(new Option(label, key));
 }
 function nfmt(n) {
   return n.toLocaleString("de");
@@ -110,7 +107,7 @@ function keepView() {
           view: mode,
           group: $("multiplicity").value,
           q: $("mergeSearch").value,
-          print: chosenPrint?.id,
+          print: chosenPrint?.id || requestedPrint,
         }
       : {
           kind,
@@ -137,12 +134,6 @@ function inventory() {
       .then(async (response) => {
         if (!response.ok) throw Error(response.status);
         const data = await response.json();
-        for (const group of data.groups) {
-          for (const page of new Set(group.claims.map((c) => c.page))) {
-            if (!byWiki.has(page)) byWiki.set(page, []);
-            byWiki.get(page).push(group);
-          }
-        }
         mergeData = data;
         return data;
       })
@@ -153,57 +144,57 @@ function inventory() {
   }
   return mergeRequest;
 }
-const byWiki = new Map();
-async function relatedPrint(page, box) {
-  const row = element("details");
-  row.className = "print-match";
-  const head = element("summary", "Druckbelege laden …");
+function relatedPrint(page, box) {
+  const indices = db.printGroupsByPage[page.id] || [];
   const pilot = Boolean(db.aliases.wiki[page.iri]);
+  if (!indices.length) {
+    if (!pilot)
+      box.append(element("small", "Kein Zuordnungsvorschlag zum Druck"));
+    return;
+  }
+  const host = pilot ? box.querySelector(".print-match") : element("details");
   if (!pilot) {
-    row.append(head);
-    box.append(row);
+    host.className = "print-match";
+    host.append(element("summary", "Druckbelege (" + indices.length + ")"));
+    box.append(host);
   }
-  try {
-    await inventory();
-    if (active !== page || !box.isConnected) return;
-    const groups = byWiki.get(page.id) || [];
-    const host = pilot ? box.querySelector(".print-match") : row;
-    if (!host || !host.isConnected) return;
-    if (!pilot) {
-      head.textContent = groups.length
-        ? "Druckbelege (" + groups.length + ")"
-        : "Kein Zuordnungsvorschlag zum Druck";
-      if (!groups.length) {
-        row.replaceWith(element("small", head.textContent));
-        return;
-      }
-    }
-    for (const group of groups) {
-      for (const c of group.claims.filter((c) => c.page === page.id)) {
-        if (!pilot) {
-          const link = element("a", group.id + " / " + c.status);
-          link.href =
-            "?" +
-            new URLSearchParams({
-              view: "merge",
-              group: "all",
-              q: group.id,
-              print: group.id,
-            });
-          host.append(link, element("br"));
+  const content = element("div");
+  host.append(content);
+  async function populate() {
+    if (!host.open) return;
+    host.removeEventListener("toggle", populate);
+    content.textContent = "Vorschläge werden geladen …";
+    try {
+      const data = await inventory();
+      if (!host.isConnected) return;
+      content.replaceChildren();
+      for (const index of indices) {
+        const group = data.groups[index];
+        for (const claim of group.claims.filter((c) => c.page === page.id)) {
+          if (!pilot) {
+            const link = element("a", group.id + " / " + claim.status);
+            link.href =
+              "?" +
+              new URLSearchParams({
+                view: "merge",
+                group: "all",
+                q: group.id,
+                print: group.id,
+              });
+            content.append(link);
+          }
+          const note = proposalNotebook(group, claim);
+          note.dataset.claim = claim.id;
+          if (!pilot)
+            note.querySelector("summary").textContent += " / " + claim.target;
+          content.append(note);
         }
-        if (pilot && host.querySelector("[data-claim]")?.dataset.claim === c.id)
-          continue;
-        const note = proposalNotebook(group, c);
-        note.dataset.claim = c.id;
-        if (!pilot)
-          note.querySelector("summary").textContent += " / " + c.target;
-        host.append(note);
       }
+    } catch {
+      content.replaceChildren(action("Druckabgleich erneut laden", populate));
     }
-  } catch {
-    if (head.isConnected) head.textContent = "Druckabgleich nicht verfügbar";
   }
+  host.addEventListener("toggle", populate);
 }
 async function loadMerge() {
   try {
@@ -244,8 +235,15 @@ function mergeList() {
         )),
   );
   $("mergeCount").textContent = nfmt(found.length) + " Druckobjekte";
+  const direct = requestedPrint && found.find((r) => r.id === requestedPrint);
+  const exact = q && found.find((r) => fold(r.id) === q);
+  const selected = requestedPrint
+    ? direct
+    : exact || (found.includes(chosenPrint) && chosenPrint) || found[0];
+  const visible = found.slice(0, mergeLimit);
+  if (selected && !visible.includes(selected)) visible.unshift(selected);
   $("mergeRows").replaceChildren(
-    ...found.slice(0, mergeLimit).map((r) => {
+    ...visible.map((r) => {
       const button = action(r.title || r.id, () => compare(r));
       button.dataset.print = r.id;
       button.setAttribute("aria-current", String(chosenPrint === r));
@@ -259,13 +257,12 @@ function mergeList() {
     }),
   );
   $("mergeMore").hidden = found.length <= mergeLimit;
-  const direct = requestedPrint && found.find((r) => r.id === requestedPrint);
-  requestedPrint = null;
-  const selected =
-    direct || (found.includes(chosenPrint) && chosenPrint) || found[0];
   if (selected) compare(selected, Boolean(direct) && !restoreList);
   else {
     chosenPrint = null;
+    if (requestedPrint)
+      $("mergeCount").textContent +=
+        " / Verlinkter Druckbeleg hier nicht gefunden";
     $("comparison").hidden = true;
     keepView();
   }
@@ -277,7 +274,7 @@ function proposalNotebook(group, claim) {
   function refresh() {
     previous.replaceChildren(
       ...notes()
-        .filter((n) => n.proposal === claim.id)
+        .filter((n) => !n.property && n.proposal === claim.id)
         .map((n) => element("li", n.text + " / " + n.time.slice(0, 10))),
     );
   }
@@ -286,6 +283,7 @@ function proposalNotebook(group, claim) {
   const status = element("p");
   status.setAttribute("role", "status");
   input.maxLength = 8000;
+  bindDraft(input, [claim.id, mergeData.hash]);
   label.append(input);
   pane.addEventListener("toggle", () => {
     if (pane.open) {
@@ -306,9 +304,6 @@ function proposalNotebook(group, claim) {
         return;
       }
       const entry = {
-        id: crypto.randomUUID(),
-        time: new Date().toISOString(),
-        text,
         proposal: claim.id,
         printObject: group.id,
         target: claim.target,
@@ -317,20 +312,21 @@ function proposalNotebook(group, claim) {
         concordanceSha256: mergeData.hash,
       };
       try {
-        localStorage.setItem(notesPrefix + entry.id, JSON.stringify(entry));
+        saveNote(text, entry);
+        clearDraft(input);
         refresh();
-        input.value = "";
         status.textContent = "Lokal als Beobachtung gespeichert.";
       } catch {
         status.textContent = "Speichern fehlgeschlagen.";
       }
     }),
-    action("Notizen als JSON", () => $("download").click()),
+    action("Notizen als JSON", () => exportNotes(status)),
     status,
   );
   return pane;
 }
 function compare(r, focus = true) {
+  requestedPrint = null;
   chosenPrint = r;
   if (focus) document.body.classList.add("reading");
   keepView();
@@ -390,7 +386,9 @@ function toggleOverview(open) {
 function backToResults() {
   document.body.classList.remove("reading");
   keepView();
-  const selected = document.querySelector("#catalogue [aria-current=true]");
+  const selected = $(mode === "merge" ? "mergeRows" : "results").querySelector(
+    "[aria-current=true]",
+  );
   (selected || $(mode === "merge" ? "mergeSearch" : "search")).focus();
 }
 function initResearch() {
@@ -448,7 +446,28 @@ function initResearch() {
   restoreList = params.get("list") === "1";
   limit = 30;
   const pilot = params.get("view") === "model" || location.hash === "#529";
-  setMode(merge ? "merge" : "fields", Number(params.get("page")) || 529);
+  const pageKey = params.get("page");
+  const requestedPage =
+    pageKey === null
+      ? undefined
+      : db.pages.find(
+          (p) =>
+            String(p.id) === pageKey ||
+            p.iri === pageKey ||
+            db.aliases.wiki[p.iri] === pageKey,
+        );
+  const initialId =
+    pageKey !== null
+      ? (requestedPage?.id ?? null)
+      : pilot || !params.size
+        ? 529
+        : undefined;
+  setMode(merge ? "merge" : "fields", initialId);
+  if (!merge && pageKey !== null && !active) {
+    const url = new URL(location.href);
+    url.searchParams.set("page", pageKey);
+    history.replaceState(null, "", url);
+  }
   if (!merge && active && (params.has("page") || pilot || params.has("read"))) {
     document.body.classList.toggle("reading", !restoreList);
     show(
@@ -478,6 +497,7 @@ $("mergeMore").onclick = () => {
   mergeList();
 };
 function resetMerge() {
+  requestedPrint = null;
   chosenPrint = null;
   document.body.classList.remove("reading");
   mergeLimit = 25;
