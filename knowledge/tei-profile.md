@@ -72,7 +72,19 @@ The output separates `ingest/SZDKLA.xml` from the local HTML, RDF and checksum r
 
 The local pilot for Wiki pages 212, 54 and 5746 uses a [registry](../data/provenance/szd-pilot-edition-ids.json) keyed by the source publication, or by the Wiki edition page where it supplies the only publication. The identifiers use the existing GAMS anchors at the time of assignment. The registered assignment survives a change of order. An unknown source key or duplicate identifier fails validation and needs an explicit registry decision. The registry is scoped to these pages.
 
-The pilot saves the Wiki records, scoped publication layers, registered identifiers and input hashes in one selection file. The TEI exporter reads that file. The unchanged SZD Klawiter transform generates RDF from the resulting TEI, and the pilot compares their identifiers, titles, dates, places, publishers, credits and languages. The TEI keeps the source references and the organisation role. For an organisation translator such as page 5746, the existing SZD RDF mapping outputs its name under the translator property. The same TEI produces a separate standards graph with the official `lrm:E4` type, `dcterms:title` and `dcterms:issued`. The search file remains the output of the SZD transformation. Each file has its own SHACL profile. The standards shape limits the graph to the supported predicates and the search shape reserves the two Dublin Core fields and the LRM type for the standards graph. A comparison checks the same edition identifiers, titles and publication years in the two files. The pilot's authority register records the operator's assignment of the translator in Wiki revision 4392 to the existing SZD person SZDPER.1153. Its selected record supplies the translator's `persName/@ref`. The same element's `@source` points to the exact Wiki wording and its `@ana` continues to describe review of the bibliographic value. The standards graph derives `schema:translator` from that `@ref` and the standards shape requires the registered person IRI for the selected edition. The search transform continues to use the credit name.
+The pilot saves the Wiki records, scoped publication layers, registered identifiers and input hashes in `selection.json`. It creates one `SZDKLA.xml`. The existing SZD transformation produces `rdf/pilot/SZDKLA.rdf.xml` and the standards writer produces a separate `SZDKLA.rdf.xml` from that same TEI. The compact graph emits `lrm:E4`, titles and years where the TEI supplies them, and the source-bound person IRI for 212. The search graph exposes the SZDO fields used by the existing search and represents translation credits by name, including the organisation credited on page 5746.
+
+The checks answer distinct questions.
+
+- The TEI and search comparison checks identifiers, titles, years, places, publishers, credit names and languages.
+- The graph parity check compares edition IRIs, titles and publication years. Both graphs preserve the absence of a title where the selected TEI has a gap.
+- Separate SHACL profiles check each graph's contract. The standards profile requires the registered translator IRI for 212.
+
+The [register](../data/provenance/szd-pilot-edition-ids.json) records the operator's assignment of the translator in Wiki revision 4392 to SZD person `SZDPER.1153`. The TEI's `persName/@ref` identifies the person, `@source` identifies the Wiki wording that supplies the role, and `@ana` reports the bibliographic field's review state. The standards writer derives `schema:translator` from `@ref`.
+
+```turtle
+kla:SZDKLA.212.1 schema:translator person:SZDPER.1153 .
+```
 
 An optional entry-212 journal is read against its pinned Wiki projection. The selection consumes only Wiki readings. The local comparison graph retains the two print proposals and their evidence under `data/print/`. TEI source checks, the project and pinned P5 schemas and the separate [search](../data/schema/szd-pilot-shapes.ttl) and [standards](../data/schema/szd-pilot-standard-shapes.ttl) RDF shapes apply before the checksums are recorded. The output is a staging candidate. [Command](../pipeline/README.md#three-page-szd-pilot)
 
@@ -97,9 +109,40 @@ For the local staging candidate for 212, the selected Wiki year is represented i
 
 ## Role pilot
 
+The separate role command emits `roles.xml` and `roles.ttl` as a pair. The Turtle uses relative links to the companion TEI. Keep the files together when reading the graph. The selection for this research export is independent of the edition pilot's `SZDKLA.xml` selection.
+
 The [role selection](../data/provenance/role-pilot-selection.json) binds each credited person and MARC relator to a unique passage within a scoped part of a pinned Wiki revision. Entry 212 uses the registered publication and the authorised SZD person IRI. Entry 11 distinguishes the 1910 and revised 1913 editions and records their separate cover credits. Entry 2035 distinguishes the adaptation text and the 2010 stage production. Its editorial programme and reviews are outside the production credit scope. The stage production groups performances of the same co-production. The local TEI person identifiers preserve the source names for the other credits.
 
-Each TEI responsibility statement identifies its target by containment, records the relator and agent pointers, and links through `@source` to an exact quotation with offsets into the selected Wiki text. The RDF projection derives each BIBFRAME Contribution from that statement and links its source to the same TEI fragment. The pilot uses package-relative IRIs for new objects and people and the recorded SZD IRIs for 212 and its translator. The role readings carry the existing Proposed status. The code checks TEI P5, quotations, role and person links, the Turtle round trip and the [role shapes](../data/schema/role-pilot-shapes.ttl). The role pilot is a local research export.
+Each TEI responsibility statement identifies its target by containment, records the relator and agent pointers, and links through `@source` to an exact quotation with offsets into the selected Wiki text. The RDF projection derives each BIBFRAME Contribution from that statement and links its source to the same TEI fragment. The pilot uses package-relative IRIs for new objects and people and the recorded SZD IRIs for 212 and its translator. The role readings carry the existing Proposed status. The code checks TEI P5, quotations, role and person links, the Turtle round trip and the [role shapes](../data/schema/role-pilot-shapes.ttl). The role pilot is a local research export. Its readings describe the shared production and keep the individual Salzburg and Munich premieres outside the selected data.
+
+The TEI role statement for the stage director gives the role, agent and exact source. Its parent is the production.
+
+```xml
+<respStmt xml:id="credit-production-2035-sgd-wieler"
+          source="#evidence-production-2035-sgd"
+          ana="https://chpollin.github.io/klawiter-rescue/vocab/curation.ttl#Proposed">
+  <resp><ref target="http://id.loc.gov/vocabulary/relators/sgd">Directed by</ref></resp>
+  <persName ref="#agent-wieler">Jossi Wieler</persName>
+</respStmt>
+```
+
+Together with the production's `bf:contribution` link, the RDF records the same four pointers.
+
+```turtle
+<roles.xml#credit-production-2035-sgd-wieler> a bf:Contribution ;
+    bf:agent <roles.xml#agent-wieler> ;
+    bf:role marc:sgd ;
+    dcterms:source <roles.xml#evidence-production-2035-sgd> ;
+    k:reviewStatus k:Proposed .
+```
+
+### Role properties and their evidence
+
+A compact export can use an existing direct property when its semantics cover the credit. Schema.org provides `translator`, `editor`, `director` and `actor`. Dublin Core `contributor` expresses the more general relationship. In the current edition pilot, the person link at 212 serves as a compact publication-level projection. A distinct expression can receive the translation role once that expression is identified. The publisher, language and other bibliographic fields in TEI have their own links to source evidence. [Schema.org CreativeWork](https://schema.org/CreativeWork) [Schema.org TheaterEvent](https://schema.org/TheaterEvent) [DCMI Metadata Terms](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/)
+
+The BIBFRAME and MARC pattern is useful when the role, its exact source and its review status must be queried in RDF. Entry 11 uses separate contribution identifiers for the 1910 and 1913 cover credits. They share a local person identifier and have distinct evidence fragments. In 2035 the adaptation credit stays on the text. The production credits describe the co-production at the scope of the Wiki credit list. The source binds the music credit at the level of music contribution, and the scope of the lighting credit remains a proposed interpretation. The full graph identifies the production as an event series and links it to the performed text. [BIBFRAME role model](https://www.loc.gov/bibframe/docs/pdf/bf2-roles-march2017.pdf) [MARC relators](https://www.loc.gov/marc/relators/relaterm.html)
+
+A proposed SZDO extension would add a direct property for cover design when that precise relation is needed in SZD. The current SZDO hierarchy attaches `partyInvolved` to `szdo:Record`. Making a production role a subproperty would also entail that the production is a record. Check the expected subject and object types before choosing the parent property. Review the relevant RDA property and its domain first for costume, lighting and dedicatee. The RDA–MARC alignment distinguishes cover design from the broader responsibility for overall book design. A dedication describes a relation in its own right. [SZDO ontology](https://chpollin.github.io/SZD/) [RDA–MARC alignment](https://www.rdaregistry.info/Aligns/alignUnc2MRC.html) [RDF Schema](https://www.w3.org/TR/rdf-schema/#ch_subpropertyof)
 
 ## Decision provenance in the local pilot
 

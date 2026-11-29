@@ -9,7 +9,7 @@ method:
 status: maintained
 language: en
 created: 2026-09-05
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # Current project status
@@ -28,6 +28,12 @@ This snapshot records current evidence and its limits. [Plan](plan.md) owns mile
 | Concordance | The local run proposes an edition identity for 3,538 of 30,137 eligible print objects (11.7%). The separate stratified agent pilot reviewed 90 objects and produced 48 review tasks. The handoff packages the evidence and provides a blank decision sheet with an import validator. In the group without an identity proposal, three of 30 blind searches found a plausible counterpart. In the group with one proposal, six of 30 readings gave a previously unproposed part-whole relationship. [Blind pilot](print-wiki-merge.md#blind-agent-pilot-for-publication-identity) | The agent pilot identifies classes of cases to check. It gives no estimate of corpus-wide precision or recall. A human review and a release decision remain open. [Measurement](print-wiki-merge.md#measurement) |
 | Statistical exploration | The local analyses compute counts and denominators and use the same aggregates for figures. Year, place, publisher and extent are all present on 519 of 1,017 Wiki book pages (51.0%) and in 3,847 of 6,848 print book objects (56.2%). [Analysis contract](data.md#statistical-exploration) | The two counts use separate source populations. Field presence, agreement in selected pairs and scholarly correctness answer different questions. [Testing](testing.md#limits-of-what-is-asserted) |
 | Delivery | The Wiki TEI is checked against the project profile and the pinned TEI P5 schema. The local SZD preflight builds the transfer file and checks the rendered publication category in both languages and the RDF publication inventory. The entry-212 projection exercises decision history and retains references to the print witnesses. [TEI profile](tei-profile.md#state-of-the-export) | The sample for profile acceptance, canonical propagation of released editorial decisions, identifiers and a tested staging ingest remain open. [Plan](plan.md#program-from-2026-10-30) |
+
+## Delivery pilots verified on 29 November 2026
+
+- The Wiki selection for entries 212, 54 and 5746 produces TEI and separate standards and search RDF. Edition identifiers, titles and years agree within the selected export. The standards graph includes the authority link for the translator in 212. [Edition pilot](tei-profile.md#registered-editions-and-selected-values)
+- The separate roles pilot for entries 212, 11 and 2035 produces TEI and BIBFRAME/MARC Turtle. It exercises the two cover credits, distinct text and production roles and a documented SZD person IRI. Its proposed role readings and other local person identifiers have pilot scope. [Role pilot](tei-profile.md#role-pilot)
+- These are local verification results. The GAMS Staging ingest and read-back, corpus editorial acceptance and the design choice for a broader roles export remain open. [Delivery checks](tei-profile.md#local-szd-preflight) [Discovery trials](specification.md#szd-discovery-trials)
 
 ## Historical data snapshot — 24 October 2026
 

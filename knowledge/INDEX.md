@@ -9,7 +9,7 @@ method:
 status: maintained
 language: en
 created: 2026-04-12
-updated: 2026-11-28
+updated: 2026-11-29
 template:
   name: Vorlage Index
   version: 0.4
@@ -83,6 +83,7 @@ These are dated observations. Follow their status links before acting on an old 
 
 - Re-entry: [Status](status.md) → Open in [Journal](journal.md) → [Plan](plan.md) → latest journal entry → `git status -sb`.
 - Data work: [Data and model](data.md) → [Pipeline architecture](pipeline-architecture.md) → [Testing](testing.md).
+- SZD delivery: [Manifestation and impression](data.md#manifestation-and-impression) → [TEI profile](tei-profile.md#registered-editions-and-selected-values) → [Roles](tei-profile.md#role-pilot) → [Discovery trials](specification.md#szd-discovery-trials).
 - Interface work: [Specification](specification.md) → [Design](design.md) → [Frontend architecture](frontend-architecture.md) → [Testing](testing.md).
 - Print volumes: [Merged bibliography](print-wiki-merge.md) → [Print volumes](print-volumes.md) → [Print pipeline](print-pipeline.md) → [Data and model](data.md) → [Design](design.md#card-workbench).
 - Acceptance and authority: [Governance](governance.md#what-the-operator-accepts) → [Merged bibliography](print-wiki-merge.md#goal) → [Status](status.md).

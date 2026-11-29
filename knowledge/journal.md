@@ -27,7 +27,7 @@ Results that arrived from agents, sessions or research and still wait to be chec
 
 - Decisions E5 to E7 of the acceptance view (`pipeline/acceptance.py`, ACCEPTANCE, each with reason, recommendation and sample page) have no recorded answer. Answers go into `pipeline/data/acceptance-decisions.json`. Source: the guided session of 2026-10-30; target: [Plan](plan.md), Program from 2026-10-30.
 - Drafts for the Promptotyping case study and chapter 3, for the DIA-XAI proposal (RQ3 to RQ5) and an observation log of the session of 2026-10-30 await the operator's acceptance as statement lists. They lay in that session's scratchpad (`audit-pipeline/`, beside the notes and harness of the pipeline audit), outside the repository; whether they still exist there is unchecked. Target: [Plan](plan.md), Program from 2026-10-30, statement lists per milestone.
-- Audit of the GAMS and Stefan Zweig Digital requirements, received 2026-10-30, durable findings still to be placed in [TEI profile](tei-profile.md) and [Plan](plan.md), D1 and D3. Source: read-only agent over the repositories `SZD-split` (branch `gams-www-split`, the current knowledge of the presentation layer), `ZIMLAB/szd` at 499a28a, the vault and the public GAMS documentation; GAMS read only by GET on public data streams. The local `SZD` master had diverged from origin (three commits ahead, three behind), so line references hold for `SZD-split`. Findings, with their kind of evidence:
+- Audit of the GAMS and Stefan Zweig Digital requirements, received 2026-10-30. The findings below describe that date. The [local preflight](tei-profile.md#local-szd-preflight) now exercises the PID, TEI schemas, rendering and the RDF branch. GAMS Staging ingest and read-back remain open under [Plan](plan.md), D3. Source: read-only agent over the repositories `SZD-split` (branch `gams-www-split`, the current knowledge of the presentation layer), `ZIMLAB/szd` at 499a28a, the vault and the public GAMS documentation; GAMS read only by GET on public data streams. The local `SZD` master had diverged from origin (three commits ahead, three behind), so line references hold for `SZD-split`. Findings, with their kind of evidence:
   - GAMS validates against TEI P5 at ingest and fails an invalid file (documented); how strictly is open, because two productive konvolut files are invalid against tei_all 4.12.0. The sample breaks only at `application/@version`; a version number belongs there and the timestamp in `@when`.
   - The PID stands once in `fileDesc/publicationStmt/idno[@type='PID']` (met); `o:szd.klawiter` is free on production (404 on 2026-10-30), staging unchecked without VPN.
   - A new object under `cirilo:TEI.szd` inherits the generic stylesheet; the operator sets `STYLESHEET` and `TORDF` in Cirilo after the ingest.
@@ -41,13 +41,19 @@ Results that arrived from agents, sessions or research and still wait to be chec
 
 ## Entries
 
+### 2026-11-29 — Cataloguing boundaries and role projections
+
+- Curated the model and delivery documents against the pilot code, the Wiki passages and the cited cataloguing and RDF specifications. The [data model](data.md#manifestation-and-impression) records the distinction between a reprint statement, a documented manifestation and a particular exemplar. The 1910 impression of entry 11 remains a scoped reading.
+- Recorded the operator-authorised authority link for 212 and the implemented TEI-to-BIBFRAME projection for 212, 11 and 2035. A direct role property and a provenance-bearing contribution are documented as export options where the requirements differ. The suggested SZDO property and intended discovery trials remain proposed.
+- An independent read-only review compared the pilot files with their projections, tests and shapes. Corrected the account of the checks. Per-graph SHACL conformance, comparison with TEI, parity of selected fields between graphs, source validation and actual staging ingest have separate evidence. [TEI profile](tei-profile.md#registered-editions-and-selected-values) [Testing](testing.md#limits-of-what-is-asserted).
+
 ### 2026-11-29 — Separate standards and search RDF files
 
 - The operator chose a separate LRM and Dublin Core graph for reuse. The SZDO and GAMS search graph is the output of the existing transformation. Both files use the same selected TEI. Each is validated against its own SHACL profile, and a comparison checks their edition identifiers, titles and publication years. [TEI profile](tei-profile.md#registered-editions-and-selected-values)
 
 ### 2026-11-29 — Standard bibliographic terms in the SZD pilot
 
-- The operator approved using the official IFLA LRM manifestation class and Dublin Core title and issuance date alongside the existing SZDO search statements. Both vocabulary views now come from the same pilot TEI. SHACL checks agreement, and a graph comparison checks the search statements against the original SZD transform. [TEI profile](tei-profile.md#registered-editions-and-selected-values)
+- The operator approved using the official IFLA LRM manifestation class and Dublin Core title and issuance date alongside the existing SZDO search statements. Both vocabulary views now come from the same pilot TEI. SHACL checks graph conformance, and a graph comparison checks the retained search statements against the original SZD transform. [TEI profile](tei-profile.md#registered-editions-and-selected-values)
 
 ### 2026-11-29 — Registered editions and shared SZD selection
 

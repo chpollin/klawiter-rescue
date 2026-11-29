@@ -6,7 +6,7 @@ project:
 status: active
 language: en
 created: 2026-10-24
-updated: 2026-11-28
+updated: 2026-11-29
 generated-with: Claude Code (Claude Opus 5.5)
 method:
   name: Promptotyping
@@ -214,6 +214,7 @@ The coordinator reports to the operator as a short presentation per milestone re
 - The operator's acceptances and decisions are listed in [Governance](governance.md), What the operator accepts. Before M2 the operator decides the unit of a group and the provenance model of claims (who asserts and by what means, apart from who decides), and the identifier scheme.
 - Every change of a reading rule or a proposal comes before the first review decision of the human round.
 - The shared claim schema follows the wiki data batch, because both touch the reconciliation layer.
+- The edition and role pilots supply local evidence for delivery. Determine remaining manifestation boundaries from the [data model](data.md#manifestation-and-impression) and the actual source descriptions. Use the [SZD discovery trials](specification.md#szd-discovery-trials) to compare concrete user routes before proposing a navigation decision. Broader role export, catalogue granularity for impressions, changes to SZDO and GAMS delivery acceptance each need their own evidence. The current variants are described in the [TEI profile](tei-profile.md#role-properties-and-their-evidence).
 
 ## Deviations
 

@@ -9,7 +9,7 @@ method:
 status: draft
 language: en
 created: 2026-10-24
-updated: 2026-10-24
+updated: 2026-11-29
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 template:
@@ -280,6 +280,16 @@ Each requirement names an observable check and the sources that carry it. The ch
 | R17 | A person's decision on a wiki value reaches every canonical artifact as a patch with the producer person. | end-to-end replay of one released patch, not built | [Governance](governance.md#acceptance-matrix), Canonical curation; [Plan](plan.md#release-backlog-of-the-wiki-edition) | T18 |
 
 The independent review on real tasks that [Plan](plan.md#m2-merged-and-accepted), Interface acceptance, names works through the adopted tasks on the running interface, and the operator's acceptance stays separate from it.
+
+## SZD discovery trials
+
+The draft trials compare work-level discovery, direct edition lookup and access to related objects using the current SZD search and category paths as the reference. They supply evidence for choosing navigation and search fields. The production display follows the [TEI delivery decisions](tei-profile.md#delivery-decisions), and source and review details are inspected in the local curation view.
+
+- A work query for *Ungeduld des Herzens* exposes the editions linked to the work. A query scoped to 1939 reaches that edition directly and identifies it independently of the Wiki page.
+- A person query for the identified translator in entry 212 reaches the credited publication. The local curation view reaches the exact Wiki wording and shows the independent print candidates.
+- A query for the *Angst* production reaches the production credits and the performed adaptation. The cases of an adaptation text and a review exercise the target distinction.
+
+For each trial, record the route, the object actually reached, the scope of its displayed fields and any query that gives a misleading or incomplete result. Test the data and navigation before asking the operator to choose research-facing priorities. The trials are a proposal for acceptance, with the local output and GAMS Staging checked as separate environments. [Plan](plan.md#open-decisions-and-dependencies)
 
 ## Card workbench requirements
 
