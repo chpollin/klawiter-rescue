@@ -167,4 +167,5 @@ The Wiki projection preserves an explicitly credited translating organisation as
 - A stable registry is approved and seeded for the three-page pilot. Registry maintenance through changed source keys, joins and splits, and applying the registry beyond the pilot, remain open ([Plan](plan.md), M2 Identifiers).
 - Proposed and confirmed authority links (place, person, work), as `relation` while proposed and `@ref` once confirmed, and the link to the work index of Stefan Zweig Digital.
 - Normalised forms beside the source spelling (`choice` with `orig` and `reg`).
+- A review state passes from the flat record to a value of the publication layer only where both strings are equal (`export_tei.py`), so a contested place whose layer value adds a country is exported as not reviewed, and a contested place on an author page reaches no publication. The acceptance check computes its expectation with the same rule and cannot catch this ([export review](../snapshots/data-review-2026-11-29/exports.md)).
 - The sample object on which the profile is agreed; page 212 is the first, page 54 the one [Merged bibliography](print-wiki-merge.md) named.

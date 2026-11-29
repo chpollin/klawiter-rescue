@@ -80,6 +80,19 @@ The local handoff preserves the comparison and prepares evidence for adjudicatio
 
 The audit is an agent reading of selected cases. The existing human-review protocol remains the source of any release decision or independently measured precision and recall. Preserve these cases for evaluation and use separate development cases to change extraction or linking rules. The [commands](../pipeline/README.md#blind-comparison-of-proposed-publication-identities) reproduce the files and counts.
 
+## Agent review of the concordance, 29 November
+
+An agent read a stratified sample of identity proposals per network class, drawn outside every held-out sample, against print entries and Wiki pages. Its readings confirm nothing and close no claim. Pairs and fans were mostly right at the level of the Wiki line, and their errors were editions or printings of the same work. Forks, tangles and the large component added different publications such as review lines, See notes and dedications. A sizeable share of right lines named a whole page instead of the publication on it. The counts per class and their wide intervals stand in the local review under `data/print/derived/reviews/2026-11-29/`, which quotes print text and stays local.
+
+The review traced the large component to four mechanisms in `pipeline/print_volumes/p07_concordance.py`, each checked against the code by the main session where noted.
+
+- A match outside a verified publication slice falls back to the whole Wiki page as target (`klawiter:entry/{page}`), and a page target joins every print object matched anywhere on that page. More than half of all identity proposals point to a whole page (counted by the main session).
+- The title key (`_title_key`) has no guard against over-general titles. Print objects titled only with the author's name match many pages and bridge them (counted by the main session).
+- The second field counts tokens (`_field_tokens`, `_second_field_agrees`), so a multi-word place counts as two agreeing fields.
+- A title line pairs with the nearest year line in either direction (`_field_matches`), which can join the title of one publication with the year header of the next.
+
+Untitled print objects are rare in the large component, so the cause is generality of titles rather than missing titles. Tried as filters over the existing claims, requiring more than a place as second field, dropping the author's name as a title key and requiring the year inside the target's slice shrank the large component substantially at the cost of one right case of the sample, while dropping page targets altogether lost most of the silver pairs. These estimates are post hoc filters and do not replace a rerun of the rule. Every change of the rule must come before the first review decision of the human round.
+
 ## Merged bibliography and delivery
 
 The merged bibliography is a projection from claims and documented rules, rebuilt on every run. It shows each group with its member records and the source of every value, the deviations between sources side by side, and the open claims as open. One reading with filters by source and state serves the known uses. For statements of the main volume the state in which they arose cannot always be told, because its file is a working state after 1991 with insertions and partly applied errata; such statements carry the volume without a finer state.

@@ -75,6 +75,8 @@ The print documents carry no print text and paraphrase with PDF pages instead.
 | [Test review](../snapshots/evaluations/2026-09-05/test-review.md) | independent review of the test refactoring of 5 September, with its file links made repository-relative |
 | [Blog claim check](../snapshots/evaluations/2026-10-23/blog-v4-claims.md) | every statement of the blog post v4 against the repository at b0c63ea, German, with operator slots |
 | [Print viewer review](../snapshots/evaluations/2026-10-24/print-viewer-review.md) | independent review of the print viewer and card board, with the findings that endanger the measurement |
+| [Data review of the Wiki](../snapshots/data-review-2026-11-29/wiki.md) | completeness recounted from the dump, stratified field judgements, header grammar, LLM values |
+| [Data review of the exports](../snapshots/data-review-2026-11-29/exports.md) | completeness, fidelity and provenance across projection, JSON-LD, TEI and explorer indexes |
 | [Wiki semantic source review](../snapshots/semantic-source-review-2026-11-28.md) | exact scope of the corrected cases, the remaining dissertation fields and the PDF text-layer counterexample |
 
 These are dated observations. Follow their status links before acting on an old finding.
@@ -86,7 +88,7 @@ These are dated observations. Follow their status links before acting on an old 
 - SZD delivery: [Manifestation and impression](data.md#manifestation-and-impression) → [TEI profile](tei-profile.md#registered-editions-and-selected-values) → [Roles](tei-profile.md#role-pilot) → [Discovery trials](specification.md#szd-discovery-trials).
 - Interface work: [Specification](specification.md) → [Design](design.md) → [Frontend architecture](frontend-architecture.md) → [Testing](testing.md).
 - Session handoff: [Research workspace, TEI and open steps](status.md#promptotyping-handoff-on-29-november-2026) → [Journal Open](journal.md#open).
-- RDF explorer: [Counting rules](data.md#rdf-explorer-counting-rules) → [Layout](design.md#local-rdf-explorer) → [Local routes and exports](frontend-architecture.md#local-rdf-explorer) → [Checks](testing.md#local-rdf-explorer).
+- Explorer and dashboard: [Dashboard counting](data.md#dashboard-in-the-explorer) → [Dashboard](design.md#dashboard) → [Consolidation](design.md#consolidation-of-the-explorer-pages) → [Counting rules](data.md#rdf-explorer-counting-rules) → [Layout](design.md#local-rdf-explorer) → [Local routes and exports](frontend-architecture.md#local-rdf-explorer) → [Checks](testing.md#local-rdf-explorer).
 - RDF comparison: [Source-bound RDF model](data.md#source-bound-rdf-pilot) → [Proposal provenance](print-wiki-merge.md#rdf-proposals-and-provenance) → [Local command](../pipeline/README.md#local-rdf-case-529).
 - Print volumes: [Merged bibliography](print-wiki-merge.md) → [Print volumes](print-volumes.md) → [Print pipeline](print-pipeline.md) → [Data and model](data.md) → [Design](design.md#card-workbench).
 - Acceptance and authority: [Governance](governance.md#what-the-operator-accepts) → [Merged bibliography](print-wiki-merge.md#goal) → [Status](status.md).

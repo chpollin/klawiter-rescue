@@ -225,6 +225,8 @@ Before freezing evidence on an existing Windows checkout, inspect referenced tra
 
 ## Limits of What Is Asserted
 
+The leak check of `p14_gate.py` scans the versioned files of its scope, and that scope leaves out `docs/data`, `data/output`, `data/provenance` and `data/reconciliation`. No print-derived value stands there today, but a future one would pass unnoticed. The acceptance check of the TEI computes some expectations with the same rule as the exporter, so a fault of that rule passes it ([export review](../snapshots/data-review-2026-11-29/exports.md)).
+
 The automatic checks document the record census, schema conformance, known bounds, selector integrity, decision separation and repeatability against fixed inputs. In the PDF strand, the input gate checks file identity and page inventory. The character-to-line check compares the number of non-space characters received from the PDF parser with the number retained in the generated lines. The object validator checks fields against their text spans. The [PDF verification boundary](print-pipeline.md#pdf-verification-boundary) explains what the visible page can still contradict.
 
 The edition pilot compares the existing search export against TEI for its supported fields. It separately compares edition IRIs, titles and years between the search and standards graphs. Each graph has its own SHACL shapes. Tests preserve the registered identifiers when the page-54 layer is reordered and reject an inconsistent year, an incorrect Relgis authority IRI and properties from the wrong export profile. Title and year may be absent where the TEI selection has a gap. [TEI profile](tei-profile.md#registered-editions-and-selected-values) [Edition pilot tests](../tests/test_szd_pilot.py)

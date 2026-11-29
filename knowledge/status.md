@@ -37,7 +37,19 @@ This snapshot records current evidence and its limits. [Plan](plan.md) owns mile
 
 The local 529 export validates the real Wiki and print witnesses, retention of the terminal print notation as an unresolved literal and the open assignment proposal. It produces equivalent Turtle and JSON-LD and a private IRI migration map. The SZD registry assignment, the publisher authority and the permanent curation namespace remain open. [Data model](data.md#source-bound-rdf-pilot) [Delivery boundary](tei-profile.md#local-case-529-and-the-szd-boundary)
 
-The local RDF explorer now opens on three linked aggregate charts. The checked path used the multiple-target print selection and publisher coverage for Wiki edition pages. Its displayed numerator agreed with the sum across extraction methods, and both scale modes and the mobile field selector were exercised in Edge. This is technical verification of the local exploration surface. The integrated editorial review workflow remains tracked under joint curation. [Explorer checks](testing.md#local-rdf-explorer)
+The local explorer opens on a dashboard with a filter column and four linked panels and has deep pages for the holdings, the field route and the proposal network. Smoke tests, data tests and the density check pass, and an independent review recomputed the panel figures in several states without a numerical difference. The operator has accepted none of the pages yet, and the merge of the pages into four destinations that he decided is in progress. [Design](design.md#dashboard) [Explorer checks](testing.md#local-rdf-explorer)
+
+## Data review on 29 November 2026
+
+Four independent agent reviews asked whether the data are captured completely and correctly. Their readings are evidence and confirm nothing.
+
+| Strand | Holds | Does not hold | Review |
+|---|---|---|---|
+| Wiki | every current page of the dump present once, slice hashes reproducible, no mojibake in any value | about one field judgement in twenty wrong in a stratified sample of 60 pages, worst for extent; page locators read as extents; headers outside the supported grammar on 90 pages; flat records that join two publications; some LLM values verbatim but the wrong thing | [wiki](../snapshots/data-review-2026-11-29/wiki.md) |
+| Exports | completeness and value fidelity between projection, JSON-LD and TEI, no confirmed state or `sameAs` from an agent, valid and reproducible | LLM values unmarked in the flat JSON-LD; Zweig's historical studies without Zweig as author (doubted); contested places lost in the TEI by string equality; imprints missing in the edition graph; leak scope blind to published data | [exports](../snapshots/data-review-2026-11-29/exports.md) |
+| Concordance | pairs and fans mostly right at the Wiki line | whole-page targets, over-general title keys, token counting and year pairing build the large component | local under `data/print/derived/reviews/2026-11-29/`, summary in [Merged bibliography](print-wiki-merge.md#agent-review-of-the-concordance-29-november) |
+| Print | | review running | local under `data/print/derived/reviews/2026-11-29/` |
+
 
 ## Promptotyping handoff on 29 November 2026
 
