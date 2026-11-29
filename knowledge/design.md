@@ -157,6 +157,14 @@ The case runs under the work density profile with the existing no-build stack. I
 
 A row per field in the existing entry view would show the value proposed for export and the evidence that agrees with it. The reviewer would open an individual passage or facsimile for inspection. A conflicting value and an undecided identity would be visible without opening a source. The acceptance trial would use a conflict as well as entry 212's agreeing extent. The reviewer must be able to identify the selected export value, inspect the exact readable passage and see the decision's effect at the same saved revision. This layout is a proposal derived from the feedback on the trial page.
 
+## Local RDF explorer
+
+The workspace pairs a searchable list with the selected entry. Each field occupies one row. Opening the row reveals its recorded extraction method and evidence. RDF terms, source locators and local notes are available at that field. The print row on the pilot entry compares the two witnesses and identifies the open identity proposal. Aggregate coverage, matching filters and export counts belong to the collection overview. On narrow screens a return control restores the filtered list.
+
+### Operator feedback
+
+On 29 November 2026 the operator described the earlier explorer as “zu viele Ebenen, das User Interface passt nicht, zu viel Text”. The revised entry puts the selected field and its source in the first viewport and moves corpus totals into the overview. The field-centred layout is implemented for local review.
+
 ## Page check tool
 
 The page check tool shows one PDF page of a print volume beside everything read from it. The page stands on one side at a readable size, and on the other side stand the lines read from it in reading order, each with its line position and the address of its record, and under each line the values read from it with their fields. A line no record covers and a value without a line stand out by a word. Selecting a line or a value marks the other side. The tool runs only on the local review server over `data/print/`, and nothing it shows reaches a versioned file. While the blind sheets are incomplete, it withholds the readings of their pages ([Specification](specification.md), T19). The tool is increment 1 of the record desk, and this layout is a proposal.

@@ -22,29 +22,30 @@ function action(label, fn) {
 function fold(text) {
   return text.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase("de");
 }
-function selectCell(k, f, focus = true) {
+function selectCell(k, f, close = true) {
   kind = k;
   field = f;
   active = null;
   limit = 30;
-  $("detail").hidden = true;
-  $("slice").hidden = false;
-  $("search").value = "";
-  $("missing").checked = false;
-  $("selection").textContent = kinds[k] + " / " + f;
+  $("kindChoice").value = kind;
+  $("fieldChoice").value = field;
   for (const b of $("matrix").querySelectorAll("button"))
     b.setAttribute(
       "aria-pressed",
       String(b.dataset.kind === k && b.dataset.field === f),
     );
-  $("kindChoice").value = k;
-  $("fieldChoice").value = f;
-  $("method").value = "";
-  $("source").value = "";
+  if (close) {
+    $("missing").checked = false;
+    $("method").value = "";
+    $("source").value = "";
+    toggleOverview(false);
+    document.body.classList.remove("reading");
+  }
   profileFilters();
-  updateMetrics();
   list();
-  if (focus) $("selection").focus();
+  if (close) {
+    $("search").focus();
+  }
 }
 function matrix() {
   const table = element("table"),
@@ -80,44 +81,76 @@ function matrix() {
   }
   $("matrix").replaceChildren(table);
 }
-function list() {
-  const absent = $("missing").checked,
-    needle = fold($("search").value.trim());
-  const set = db.pages.filter(
-    (p) => p.kind === kind && Boolean(p.values[field]) !== absent,
-  );
-  const visible = set.filter((p) => {
-    const profile = p.profiles[field];
-    return (
-      (!$("method").value || profile.method === $("method").value) &&
-      (!$("source").value || profile.source === $("source").value) &&
-      fold([p.title, p.id, ...profile.labels].join(" ")).includes(needle)
-    );
+function list(preferredId) {
+  const needle = fold($("search").value.trim());
+  const rows = db.pages.filter((page) => {
+    if (kind && page.kind !== kind) return false;
+    const v = page.profiles[field];
+    if (
+      v &&
+      (Boolean(page.values[field]) === $("missing").checked ||
+        ($("method").value && v.method !== $("method").value) ||
+        ($("source").value && v.source !== $("source").value))
+    )
+      return false;
+    return !needle || searchIndex.get(page.id).includes(needle);
   });
+  const selected =
+    rows.find((p) => p.id === preferredId) ||
+    rows.find((p) => p === active) ||
+    rows[0];
+  const context = [
+    kinds[kind],
+    field,
+    $("method").selectedOptions[0]?.value && methods[$("method").value],
+    $("source").value && sources[$("source").value],
+    $("missing").checked && "ohne Wert",
+  ].filter(Boolean);
   $("count").textContent =
-    visible.length.toLocaleString("de") +
+    rows.length.toLocaleString("de") +
     " Treffer" +
-    (visible.length !== set.length
-      ? " von " + set.length.toLocaleString("de")
-      : "");
-  $("results").replaceChildren(resultTable(visible.slice(0, limit)));
-  keepView();
-  $("more").hidden = visible.length <= limit;
-  const pred = "<" + db.fields[field] + ">";
-  const condition = absent
-    ? "FILTER NOT EXISTS { ?seite " + pred + " ?wert }"
-    : "?seite " + pred + " ?wert .";
+    (context.length ? " / " + context.join(", ") : "");
+  const visible = rows.slice(0, limit);
+  if (selected && !visible.includes(selected)) visible.unshift(selected);
+  $("results").replaceChildren(
+    ...visible.map((page) => {
+      const button = action(page.title, () => show(page, field || "Verlag"));
+      button.dataset.page = page.id;
+      button.append(element("small", "Wiki " + page.id));
+      return button;
+    }),
+  );
+  $("more").hidden = rows.length <= limit;
+  if (selected)
+    show(
+      selected,
+      selected === active && readField ? readField : field || "Verlag",
+      false,
+    );
+  else {
+    active = null;
+    $("detail").hidden = true;
+    document.body.classList.remove("reading");
+  }
+  updateMetrics();
+  const scope = kind
+    ? "?seite <" + db.kindProperty + '> "' + kind + '" .'
+    : "?seite <" + db.kindProperty + "> ?funktion .";
+  const condition = !field
+    ? ""
+    : $("missing").checked
+      ? "FILTER NOT EXISTS { ?seite <" + db.fields[field] + "> ?wert }"
+      : "?seite <" + db.fields[field] + "> ?wert .";
   $("query").textContent =
-    "SELECT DISTINCT ?seite WHERE {\n  ?seite <" +
-    db.kindProperty +
-    '> "' +
-    kind +
-    '" .\n  ' +
+    "Seitenfunktion und Feldbelegung\nSELECT DISTINCT ?seite WHERE {\n  " +
+    scope +
+    "\n  " +
     condition +
-    "\n}\n\nWiki: data/output/klawiter.jsonld\nSHA-256: " +
+    "\n}\nWiki-RDF SHA-256: " +
     db.flatHash +
-    "\nFeldnachweise: docs/data/klawiter.json\nSHA-256: " +
+    "\nFeldnachweise SHA-256: " +
     db.projectionHash;
+  keepView();
 }
 function part(label, txt, parent) {
   const d = element("details");
@@ -125,112 +158,216 @@ function part(label, txt, parent) {
   parent.append(d);
   return d;
 }
-function show(p) {
-  active = p;
-  $("detail").hidden = false;
-  $("title").textContent = p.title + " / " + p.id;
-  const box = $("record");
-  box.replaceChildren(element("h3", "Wiki-RDF / " + field));
-  const vals = p.values[field] || [];
-  if (mode === "model") {
-    const totals = db.editionCounts;
-    const metrics = element("div");
-    metrics.className = "modelMetrics";
-    metrics.append(
-      metric(totals.works, "Werke im Werk-Ausgaben-Export"),
-      metric(totals.editions, "Modellierte Ausgaben"),
-      metric(totals.confirmedEditions, "Bestätigte Ausgaben", totals.editions),
-      metric(totals.contestedEditions, "Strittige Ausgaben", totals.editions),
+let readField;
+const languageNames = new Intl.DisplayNames(["de"], { type: "language" });
+function fieldValue(name, labels) {
+  if (!labels.length) return "Kein Wert im Wiki-RDF";
+  return labels
+    .map((value) => {
+      if (name !== "Sprache") return value;
+      try {
+        return languageNames.of(value) || value;
+      } catch {
+        return value;
+      }
+    })
+    .join(", ");
+}
+function excerpt(text, start, end) {
+  const quote = element("blockquote");
+  const chars = Array.from(text);
+  if (
+    Number.isInteger(start) &&
+    start >= 0 &&
+    end > start &&
+    end <= chars.length
+  ) {
+    quote.append(
+      document.createTextNode(chars.slice(0, start).join("")),
+      element("mark", chars.slice(start, end).join("")),
+      document.createTextNode(chars.slice(end).join("")),
     );
-    box.prepend(metrics);
-  }
-  box.append(
-    element(
-      "pre",
-      vals.length
-        ? vals
-            .map(
-              (v) => "<" + p.iri + "> <" + db.fields[field] + "> " + v + " .",
-            )
-            .join("\n")
-        : "Kein Tripel mit diesem Prädikat im Wiki-Export.",
+  } else quote.textContent = text;
+  return quote;
+}
+function spanWith(name, value) {
+  const span = element("span", value);
+  span.className = name;
+  return span;
+}
+function printComparison(p) {
+  const comparison = element("details");
+  comparison.className = "print-match";
+  const heading = element("summary");
+  const wiki = db.witnesses.find((w) => w.iri === db.aliases.wiki[p.iri]);
+  const print = db.witnesses.find((w) => w !== wiki);
+  const place = print.label
+    .split(" / ")[0]
+    .replace("PDF-Seite ", "S. ")
+    .replace("ab Zeile ", "Z. ");
+  heading.append(
+    spanWith("field-name", "Druckbeleg"),
+    spanWith("field-value", place),
+    spanWith(
+      "match-status",
+      db.status === "proposed" ? "Zuordnung offen" : db.status,
     ),
   );
-  const profile = p.profiles[field];
-  box.append(
+  comparison.append(heading);
+  const pair = element("div");
+  pair.className = "witness-pair";
+  for (const w of [wiki, print]) {
+    const figure = element("figure");
+    const start = Array.from(w.text.slice(0, w.text.indexOf(w.passage))).length;
+    figure.append(
+      element("figcaption", w === print ? place : "Wiki " + p.id),
+      excerpt(w.text, start, start + Array.from(w.passage).length),
+    );
+    pair.append(figure);
+  }
+  comparison.append(
+    pair,
     element(
       "p",
-      (methods[profile.method] || profile.method) +
-        " / " +
-        (sources[profile.source] || profile.source),
+      "Titel und Jahr stimmen laut Regel " +
+        db.rule +
+        " überein. Weitere übereinstimmende Werte: " +
+        db.comparedTokens.join(", ") +
+        ".",
     ),
   );
-  if (profile.excerpt) box.append(element("blockquote", profile.excerpt));
-  if (profile.locator)
-    box.append(
-      element(
-        "small",
-        "Feldnachweis der Wiki-Projektion / Zeichen " + profile.locator,
-      ),
-    );
-  if (db.aliases.wiki[p.iri]) {
-    box.append(element("h3", "Zuordnung der Ressourcen"));
-    box.append(element("pre", p.iri + "\n→ " + db.aliases.wiki[p.iri]));
-    for (const w of db.witnesses) {
-      box.append(
-        element(
-          "h3",
-          "Übersetzungsnachweis / " +
-            (w.iri === db.aliases.wiki[p.iri] ? "Wiki" : "Druck"),
-        ),
-      );
-      box.append(element("p", w.label));
-      const quote = element("blockquote");
-      const index = w.text.indexOf(w.passage);
-      quote.append(
-        document.createTextNode(w.text.slice(0, index)),
-        element("mark", w.passage),
-        document.createTextNode(w.text.slice(index + w.passage.length)),
-      );
-      box.append(quote);
-      part("RDF-Pfad und Quellennachweis", w.triples, box);
-    }
-    box.append(element("h3", "Ausgabenabgleich / " + db.status));
-    box.append(
-      element(
-        "p",
-        "Die Regel " +
-          db.rule +
-          " schlägt vor, dass beide Quellen dieselbe Ausgabe beschreiben.",
-      ),
-    );
-    part(
-      "Vorschlags-IRI, Beziehung und verglichene Properties",
-      [db.proposal, db.predicate, ...db.matched].join("\n"),
-      box,
-    );
-    box.append(
-      element(
-        "p",
-        "Verglichene Merkmale laut Konkordanz: " + db.comparedTokens.join(", "),
-      ),
-    );
-    const link = element("a", "Kurationsgraph als Turtle");
-    link.href = "case-529.ttl";
-    link.download = "case-529.ttl";
-    box.append(link);
-  } else {
-    box.append(
-      element(
-        "p",
-        "Für diese Seite ist kein lokaler Wiki-Druck-Beleggraph eingebunden.",
-      ),
-    );
+  const details = part(
+    "RDF und Fundstellen",
+    [
+      p.iri + " → " + db.aliases.wiki[p.iri],
+      db.proposal,
+      db.predicate,
+      ...db.matched,
+      ...db.witnesses.flatMap((w) => [w.label, w.triples]),
+    ].join("\n"),
+    comparison,
+  );
+  const turtle = element("a", "Turtle herunterladen");
+  turtle.href = "case-529.ttl";
+  turtle.download = "case-529.ttl";
+  details.append(turtle);
+  const legacyId = Object.keys(db.aliases.print).find(
+    (key) => db.aliases.print[key] === print.iri,
+  );
+  if (legacyId) {
+    const link = element("a", "Zuordnung prüfen");
+    link.href =
+      "?" +
+      new URLSearchParams({
+        view: "merge",
+        group: "all",
+        q: legacyId.split("/print/").pop(),
+      });
+    comparison.append(link);
   }
-  $("memo").value = "";
-  $("saved").textContent = "";
-  renderNotes();
-  $("title").focus();
+  return comparison;
+}
+function show(p, selectedField = field, focus = true) {
+  const journal = $("journal"),
+    box = $("record");
+  const initial = Object.hasOwn(db.fields, selectedField)
+    ? selectedField
+    : "Verlag";
+  if (active !== p || readField !== initial) $("memo").value = "";
+  active = p;
+  readField = initial;
+  $("detail").hidden = false;
+  if (focus) document.body.classList.add("reading");
+  $("title").textContent = p.title;
+  $("pageId").textContent = "Wiki " + p.id;
+  for (const item of $("results").querySelectorAll("[data-page]")) {
+    if (item.dataset.page === String(p.id))
+      item.setAttribute("aria-current", "true");
+    else item.removeAttribute("aria-current");
+  }
+  box.replaceChildren();
+  for (const name of Object.keys(db.fields)) {
+    const row = element("details");
+    row.className = "field-row";
+    row.dataset.field = name;
+    const head = element("summary"),
+      profile = p.profiles[name];
+    const value = spanWith("field-value", fieldValue(name, profile.labels));
+    if (!profile.labels.length) value.classList.add("missing");
+    head.append(spanWith("field-name", name), value);
+    const body = element("div");
+    body.className = "field-evidence";
+    const meta = element(
+      "small",
+      [
+        methods[profile.method] || profile.method,
+        sources[profile.source] || profile.source,
+      ].join(" / "),
+    );
+    meta.className = "field-meta";
+    body.append(meta);
+    if (profile.excerpt) {
+      const range = /^(\d+)–(\d+)$/.exec(profile.locator);
+      const start = range ? Math.min(45, Number(range[1])) : -1;
+      const end = range ? start + Number(range[2]) - Number(range[1]) : -1;
+      const wiki = db.witnesses.find((w) => w.iri === db.aliases.wiki[p.iri]);
+      const offset = wiki && range ? wiki.text.indexOf(profile.excerpt) : -1;
+      if (offset >= 0) {
+        const prefix = Array.from(wiki.text.slice(0, offset)).length;
+        body.append(excerpt(wiki.text, prefix + start, prefix + end));
+      } else {
+        const quote = excerpt(profile.excerpt, start, end);
+        if (range && Number(range[1]) > start) {
+          const leading = quote.firstChild;
+          if (leading?.nodeType === Node.TEXT_NODE)
+            leading.textContent =
+              "… " + leading.textContent.replace(/^\S*\s+/, "");
+        }
+        body.append(quote);
+      }
+    } else if (db.aliases.wiki[p.iri] && !profile.labels.length) {
+      const wiki = db.witnesses.find((w) => w.iri === db.aliases.wiki[p.iri]);
+      body.append(
+        element("small", "Wiki-Text"),
+        element("blockquote", wiki.text),
+      );
+    }
+    const triples = (p.values[name] || []).map(
+      (v) => "<" + p.iri + "> <" + db.fields[name] + "> " + v + " .",
+    );
+    if (!triples.length)
+      triples.push(
+        "Kein Tripel mit diesem Prädikat im Wiki-RDF.",
+        db.fields[name],
+      );
+    if (profile.locator)
+      triples.push("Wiki-Fundstelle: Zeichen " + profile.locator);
+    part("RDF ansehen", triples.join("\n"), body).className = "rdf-evidence";
+    row.append(head, body);
+    box.append(row);
+    function activate() {
+      for (const other of box.querySelectorAll(".field-row[open]")) {
+        if (other !== row) other.open = false;
+      }
+      if (readField !== name) $("memo").value = "";
+      readField = name;
+      journal.open = false;
+      body.append(journal);
+      $("saved").textContent = "";
+      renderNotes();
+      keepView();
+    }
+    if (name === initial) {
+      row.open = true;
+      activate();
+    }
+    row.addEventListener("toggle", () => {
+      if (row.open && row.isConnected && !body.contains(journal)) activate();
+    });
+  }
+  if (db.aliases.wiki[p.iri]) box.append(printComparison(p));
+  relatedPrint(p, box);
+  if (focus) $("title").focus({ preventScroll: true });
 }
 const notesPrefix = "klawiter-rdf-note/v1/";
 function notes() {
@@ -243,7 +380,9 @@ function renderNotes() {
   try {
     $("notes").replaceChildren(
       ...notes()
-        .filter((n) => n.page === active.iri && n.property === db.fields[field])
+        .filter(
+          (n) => n.page === active.iri && n.property === db.fields[readField],
+        )
         .map((n) => element("li", n.text + " / " + n.time.slice(0, 10))),
     );
   } catch {
@@ -259,7 +398,7 @@ $("note").addEventListener("submit", (e) => {
     time: new Date().toISOString(),
     text,
     page: active.iri,
-    property: db.fields[field],
+    property: db.fields[readField],
     graph: "data/output/klawiter.jsonld",
     sha256: db.flatHash,
     fieldEvidenceSha256: db.projectionHash,
@@ -298,8 +437,6 @@ $("download").onclick = () => {
 };
 function refilter() {
   limit = 30;
-  active = null;
-  $("detail").hidden = true;
   list();
 }
 $("search").oninput = refilter;

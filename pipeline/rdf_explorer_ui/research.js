@@ -16,6 +16,7 @@ const sources = {
   "page-title": "Seitentitel",
   none: "Ohne Feldnachweis",
 };
+let chosenPrint, requestedPrint, restoreList;
 let mode = "fields",
   mergeData,
   mergeRequest,
@@ -37,7 +38,9 @@ function metric(n, label, total) {
   return item;
 }
 function updateMetrics() {
-  const pages = db.pages.filter((p) => p.kind === kind),
+  $("metrics").hidden = !field;
+  if (!field) return;
+  const pages = db.pages.filter((p) => !kind || p.kind === kind),
     defined = pages.filter((p) => p.values[field]);
   const proof = defined.filter((p) =>
     ["passage", "category-markup"].includes(p.profiles[field].source),
@@ -57,8 +60,16 @@ function updateMetrics() {
   );
 }
 function profileFilters() {
+  for (const id of ["method", "source", "missing"]) $(id).disabled = !field;
+  if (!field) {
+    $("missing").checked = false;
+    for (const id of ["method", "source"]) choices($(id), [["", "Alle"]]);
+    return;
+  }
   const pages = db.pages.filter(
-    (p) => p.kind === kind && Boolean(p.values[field]) !== $("missing").checked,
+    (p) =>
+      (!kind || p.kind === kind) &&
+      Boolean(p.values[field]) !== $("missing").checked,
   );
   for (const [id, labels] of [
     ["method", methods],
@@ -80,85 +91,123 @@ function profileFilters() {
     if (counts.has(selected)) $(id).value = selected;
   }
 }
-function resultTable(rows) {
-  const t = element("table");
-  t.className = "readings";
-  const head = t.createTHead().insertRow();
-  for (const label of ["Wiki-Seite", "Feldwert", "Verfahren", "Quellenbezug"])
-    head.append(element("th", label));
-  const body = t.createTBody();
-  for (const p of rows) {
-    const row = body.insertRow(),
-      v = p.profiles[field];
-    row.insertCell().append(action(p.title + " / " + p.id, () => show(p)));
-    row.insertCell().textContent = v.labels.join(", ") || "—";
-    row.insertCell().textContent = methods[v.method] || v.method;
-    row.insertCell().textContent = sources[v.source] || v.source;
-  }
-  return t;
-}
-function setMode(next) {
+function setMode(next, preferred) {
   mode = next;
-  for (const tab of ["fields", "model", "merge"])
-    $("tab-" + tab).setAttribute("aria-pressed", String(tab === mode));
-  $("fieldView").hidden = mode !== "fields";
-  $("mergeView").hidden = mode !== "merge";
-  $("detail").hidden = true;
-  $("summary").textContent =
-    mode === "fields"
-      ? "Wiki-RDF und Feldnachweise / " +
-        nfmt(db.pages.length) +
-        " Inhaltsseiten"
-      : mode === "model"
-        ? "Übersetzungsrolle / Wiki-Eintrag, Expression und Beleg"
-        : "Konkordanz / vorgeschlagene Ausgabenidentität";
-  if (mode === "model") {
-    const p = db.pages.find((p) => db.aliases.wiki[p.iri]);
-    if (p) {
-      selectCell(p.kind, "Übersetzer", false);
-      show(p);
-    }
-  }
-  if (mode === "fields")
-    selectCell(
-      $("kindChoice").value || "edition-page",
-      $("fieldChoice").value || "Sprache",
-      false,
-    );
-  if (mode === "merge") loadMerge();
-  keepView();
+  $("collection").value = next;
+  $("fieldView").hidden = $("wikiAnalysis").hidden = next !== "fields";
+  $("mergeView").hidden = $("printAnalysis").hidden = next !== "merge";
+  $("detail").hidden = $("comparison").hidden = true;
+  document.body.classList.remove("reading");
+  if (mode === "fields") list(preferred);
+  else loadMerge();
 }
 function keepView() {
-  if (!db) return;
   const u = new URL(location.href);
-  u.hash = "";
-  u.search = "";
+  u.hash = u.search = "";
   const settings =
-    mode === "fields"
+    mode === "merge"
       ? {
+          view: mode,
+          group: $("multiplicity").value,
+          q: $("mergeSearch").value,
+          print: chosenPrint?.id,
+        }
+      : {
           kind,
           field,
           q: $("search").value,
           method: $("method").value,
           source: $("source").value,
           empty: $("missing").checked ? "1" : "",
-        }
-      : mode === "merge"
-        ? { group: $("multiplicity").value, q: $("mergeSearch").value }
-        : {};
-  u.searchParams.set("view", mode);
+          page: active?.id,
+          read: active ? readField : "",
+        };
   for (const [k, v] of Object.entries(settings))
     if (v) u.searchParams.set(k, v);
+  if (
+    !document.body.classList.contains("reading") &&
+    matchMedia("(max-width: 46rem)").matches
+  )
+    u.searchParams.set("list", "1");
   history.replaceState(null, "", u);
+}
+function inventory() {
+  if (!mergeRequest) {
+    mergeRequest = fetch("concordance.json")
+      .then(async (response) => {
+        if (!response.ok) throw Error(response.status);
+        const data = await response.json();
+        for (const group of data.groups) {
+          for (const page of new Set(group.claims.map((c) => c.page))) {
+            if (!byWiki.has(page)) byWiki.set(page, []);
+            byWiki.get(page).push(group);
+          }
+        }
+        mergeData = data;
+        return data;
+      })
+      .catch((error) => {
+        mergeRequest = null;
+        throw error;
+      });
+  }
+  return mergeRequest;
+}
+const byWiki = new Map();
+async function relatedPrint(page, box) {
+  const row = element("details");
+  row.className = "print-match";
+  const head = element("summary", "Druckbelege laden …");
+  const pilot = Boolean(db.aliases.wiki[page.iri]);
+  if (!pilot) {
+    row.append(head);
+    box.append(row);
+  }
+  try {
+    await inventory();
+    if (active !== page || !box.isConnected) return;
+    const groups = byWiki.get(page.id) || [];
+    const host = pilot ? box.querySelector(".print-match") : row;
+    if (!host || !host.isConnected) return;
+    if (!pilot) {
+      head.textContent = groups.length
+        ? "Druckbelege (" + groups.length + ")"
+        : "Kein Zuordnungsvorschlag zum Druck";
+      if (!groups.length) {
+        row.replaceWith(element("small", head.textContent));
+        return;
+      }
+    }
+    for (const group of groups) {
+      for (const c of group.claims.filter((c) => c.page === page.id)) {
+        if (!pilot) {
+          const link = element("a", group.id + " / " + c.status);
+          link.href =
+            "?" +
+            new URLSearchParams({
+              view: "merge",
+              group: "all",
+              q: group.id,
+              print: group.id,
+            });
+          host.append(link, element("br"));
+        }
+        if (pilot && host.querySelector("[data-claim]")?.dataset.claim === c.id)
+          continue;
+        const note = proposalNotebook(group, c);
+        note.dataset.claim = c.id;
+        if (!pilot)
+          note.querySelector("summary").textContent += " / " + c.target;
+        host.append(note);
+      }
+    }
+  } catch {
+    if (head.isConnected) head.textContent = "Druckabgleich nicht verfügbar";
+  }
 }
 async function loadMerge() {
   try {
-    if (!mergeRequest)
-      mergeRequest = fetch("concordance.json").then((r) => {
-        if (!r.ok) throw Error(r.status);
-        return r.json();
-      });
-    mergeData = await mergeRequest;
+    await inventory();
     if (mode !== "merge") return;
     const rows = mergeData.groups,
       found = rows.filter((r) => r.targets);
@@ -196,21 +245,30 @@ function mergeList() {
   );
   $("mergeCount").textContent = nfmt(found.length) + " Druckobjekte";
   $("mergeRows").replaceChildren(
-    ...found
-      .slice(0, mergeLimit)
-      .map((r) =>
-        action(
-          (r.title ? r.title + " / " : "") +
-            r.id +
-            "  /  " +
-            r.targets +
-            " Wiki-Ziele",
-          () => compare(r),
+    ...found.slice(0, mergeLimit).map((r) => {
+      const button = action(r.title || r.id, () => compare(r));
+      button.dataset.print = r.id;
+      button.setAttribute("aria-current", String(chosenPrint === r));
+      button.append(
+        element(
+          "small",
+          (r.title ? r.id + " / " : "") + r.targets + " Wiki-Ziele",
         ),
-      ),
+      );
+      return button;
+    }),
   );
   $("mergeMore").hidden = found.length <= mergeLimit;
-  keepView();
+  const direct = requestedPrint && found.find((r) => r.id === requestedPrint);
+  requestedPrint = null;
+  const selected =
+    direct || (found.includes(chosenPrint) && chosenPrint) || found[0];
+  if (selected) compare(selected, Boolean(direct) && !restoreList);
+  else {
+    chosenPrint = null;
+    $("comparison").hidden = true;
+    keepView();
+  }
 }
 function proposalNotebook(group, claim) {
   const pane = element("details");
@@ -272,12 +330,19 @@ function proposalNotebook(group, claim) {
   );
   return pane;
 }
-function compare(r) {
+function compare(r, focus = true) {
+  chosenPrint = r;
+  if (focus) document.body.classList.add("reading");
+  keepView();
+  for (const button of $("mergeRows").querySelectorAll("button"))
+    button.setAttribute("aria-current", String(button.dataset.print === r.id));
   const box = $("comparison");
   box.hidden = false;
   const h = element("h2", (r.title || "Druckobjekt") + " / " + r.id);
   h.tabIndex = -1;
-  box.replaceChildren(h);
+  const back = action("Zurück zur Trefferliste", backToResults);
+  back.dataset.back = "";
+  box.replaceChildren(back, h);
   if (!r.claims.length)
     box.append(
       element(
@@ -287,61 +352,123 @@ function compare(r) {
     );
   for (const c of r.claims) {
     const article = element("article");
+    const title = element("h3");
+    const link = element("a", titles.get(c.page) || "Wiki " + c.page);
+    link.href = "?" + new URLSearchParams({ page: c.page, read: "Jahr" });
+    title.append(link);
+    const status = c.status === "proposed" ? "Zuordnung offen" : c.status;
     article.append(
-      element(
-        "h3",
-        (titles.get(c.page) || "Wiki-Seite " + c.page) + " / " + c.target,
-      ),
-      element("p", c.status + " / " + c.rule),
+      title,
+      element("small", status + " / Wiki " + c.page),
       element("blockquote", c.line || "Keine Trefferzeile protokolliert."),
     );
-    if (c.titleLine)
-      article.append(element("p", "Titelzeile im Wiki: " + c.titleLine));
     part(
-      "Vorschlag und Vergleichsmerkmale",
-      [c.id, c.target, ...c.fields, ...c.tokens].join("\n"),
+      "Abgleichbegründung",
+      [
+        c.titleLine,
+        c.rule,
+        c.fields.join(", "),
+        c.tokens.join(", "),
+        c.id,
+        c.target,
+      ]
+        .filter(Boolean)
+        .join("\n"),
       article,
     );
     article.append(proposalNotebook(r, c));
     box.append(article);
   }
-  h.focus();
+  if (focus) h.focus();
 }
 const titles = new Map();
+const searchIndex = new Map();
+function toggleOverview(open) {
+  $("overview").hidden = !open;
+  $("overviewToggle").setAttribute("aria-expanded", String(open));
+}
+function backToResults() {
+  document.body.classList.remove("reading");
+  keepView();
+  const selected = document.querySelector("#catalogue [aria-current=true]");
+  (selected || $(mode === "merge" ? "mergeSearch" : "search")).focus();
+}
 function initResearch() {
-  const params = new URLSearchParams(location.search),
-    direct = location.hash === "#529";
-  db.pages.forEach((p) => titles.set(p.id, p.title));
-  choices($("kindChoice"), Object.entries(kinds));
-  choices(
-    $("fieldChoice"),
-    Object.keys(db.fields).map((f) => [f, f]),
-  );
-  $("kindChoice").value = Object.hasOwn(kinds, params.get("kind"))
-    ? params.get("kind")
-    : "edition-page";
-  $("fieldChoice").value = Object.hasOwn(db.fields, params.get("field"))
+  const params = new URLSearchParams(location.search);
+  for (const p of db.pages) {
+    titles.set(p.id, p.title);
+    searchIndex.set(
+      p.id,
+      fold(
+        [
+          p.title,
+          p.id,
+          p.profiles.Sprache.labels.length
+            ? fieldValue("Sprache", p.profiles.Sprache.labels)
+            : "",
+          ...Object.values(p.profiles).flatMap((v) => v.labels),
+        ].join(" "),
+      ),
+    );
+  }
+  choices($("kindChoice"), [["", "Alle"], ...Object.entries(kinds)]);
+  choices($("fieldChoice"), [
+    ["", "Alle"],
+    ...Object.keys(db.fields).map((f) => [f, f]),
+  ]);
+  kind = Object.hasOwn(kinds, params.get("kind")) ? params.get("kind") : "";
+  field = Object.hasOwn(db.fields, params.get("field"))
     ? params.get("field")
-    : "Sprache";
-  const initial = direct ? "model" : params.get("view");
+    : "";
+  $("kindChoice").value = kind;
+  $("fieldChoice").value = field;
+  $("missing").checked = !!field && params.get("empty") === "1";
+  profileFilters();
+  for (const id of ["method", "source"])
+    if (Array.from($(id).options).some((o) => o.value === params.get(id)))
+      $(id).value = params.get(id);
+  const merge = params.get("view") === "merge";
+  $(merge ? "mergeSearch" : "search").value = params.get("q") || "";
   if (["zero", "one", "many", "all"].includes(params.get("group")))
     $("multiplicity").value = params.get("group");
-  $("mergeSearch").value = initial === "merge" ? params.get("q") || "" : "";
-  setMode(["merge", "model"].includes(initial) ? initial : "fields");
-  if (mode === "fields") {
-    $("missing").checked = params.get("empty") === "1";
-    profileFilters();
-    for (const id of ["method", "source"])
-      if (Array.from($(id).options).some((o) => o.value === params.get(id)))
-        $(id).value = params.get(id);
-    $("search").value = params.get("q") || "";
-    list();
+  const totals = db.editionCounts;
+  $("editionCounts").textContent =
+    nfmt(totals.works) +
+    " Werke, " +
+    nfmt(totals.editions) +
+    " modellierte Ausgaben, davon " +
+    totals.confirmedEditions +
+    " bestätigt und " +
+    totals.contestedEditions +
+    " strittig (Werk-Ausgaben-Export).";
+  $("workspace").hidden = false;
+  $("overviewToggle").disabled = false;
+  $("summary").hidden = true;
+  requestedPrint = params.get("print");
+  restoreList = params.get("list") === "1";
+  limit = 30;
+  const pilot = params.get("view") === "model" || location.hash === "#529";
+  setMode(merge ? "merge" : "fields", Number(params.get("page")) || 529);
+  if (!merge && active && (params.has("page") || pilot || params.has("read"))) {
+    document.body.classList.toggle("reading", !restoreList);
+    show(
+      active,
+      Object.hasOwn(db.fields, params.get("read"))
+        ? params.get("read")
+        : pilot
+          ? "Übersetzer"
+          : field || "Verlag",
+      false,
+    );
   }
 }
-for (const tab of ["fields", "model", "merge"])
-  $("tab-" + tab).onclick = () => {
-    if (db) setMode(tab);
-  };
+$("overviewToggle").onclick = () => toggleOverview($("overview").hidden);
+$("back").onclick = backToResults;
+$("collection").onchange = () => setMode($("collection").value);
+$("reset").onclick = () => {
+  $("search").value = "";
+  selectCell("", "");
+};
 for (const id of ["kindChoice", "fieldChoice"])
   $(id).onchange = () =>
     selectCell($("kindChoice").value, $("fieldChoice").value, false);
@@ -351,6 +478,8 @@ $("mergeMore").onclick = () => {
   mergeList();
 };
 function resetMerge() {
+  chosenPrint = null;
+  document.body.classList.remove("reading");
   mergeLimit = 25;
   $("comparison").hidden = true;
   mergeList();

@@ -8,82 +8,101 @@
   </head>
   <body>
     <main>
-      <header><strong>Klawiter</strong><span>RDF-Explorer</span></header>
-      <nav aria-label="Arbeitsansichten">
-        <button id="tab-fields">Feldprüfung</button
-        ><button id="tab-model">Quellenmapping</button
-        ><button id="tab-merge">Ausgabenabgleich</button>
-      </nav>
-      <p id="summary" role="status">Lokaler Datenstand wird geladen …</p>
-      <div id="fieldView">
-        <div class="controls">
-          <label>Seitenfunktion<select id="kindChoice"></select></label
-          ><label>RDF-Feld<select id="fieldChoice"></select></label>
-        </div>
-        <div id="metrics"></div>
-        <details>
-          <summary>Feldbelegung aller Seitenfunktionen</summary>
+      <header class="brand">
+        <span><strong>Klawiter</strong> / RDF-Explorer</span
+        ><button
+          id="overviewToggle"
+          disabled
+          aria-expanded="false"
+          aria-controls="overview"
+        >
+          Bestand &amp; Filter
+        </button>
+      </header>
+      <p id="summary" role="status">Daten werden geladen …</p>
+      <section id="overview" hidden aria-label="Bestand und Filter">
+        <div id="wikiAnalysis">
           <div class="scroll" id="matrix"></div>
-        </details>
-        <section id="slice" hidden>
-          <h2 tabindex="-1" id="selection"></h2>
           <div class="controls">
-            <label
-              >Titel, Seiten-ID oder Wert<input id="search" type="search"
-            /></label>
-            <label>Verfahren<select id="method"></select></label
-            ><label>Quellenbezug<select id="source"></select></label>
+            <label>Seitenfunktion<select id="kindChoice"></select></label>
+            <label>Feld<select id="fieldChoice"></select></label>
+            <label>Verfahren<select id="method"></select></label>
+            <label>Nachweis<select id="source"></select></label>
             <label><input id="missing" type="checkbox" /> Ohne RDF-Wert</label>
+            <button id="reset">Alle Wiki-Seiten</button>
           </div>
-          <p id="count" aria-live="polite"></p>
-          <div id="results"></div>
-          <button id="more">Weitere Treffer</button>
+          <div id="metrics"></div>
           <details>
-            <summary>RDF-Abfrage und Datenstand</summary>
+            <summary>Datenstand und Abfrage</summary>
+            <p id="editionCounts"></p>
             <pre id="query"></pre>
           </details>
-        </section>
-      </div>
-      <div id="mergeView" hidden>
-        <div id="mergeMetrics"></div>
-        <div class="controls">
-          <label
-            >Wiki-Ziele je Druckobjekt<select id="multiplicity">
-              <option value="many">Mehrere</option>
-              <option value="one">Genau eines</option>
-              <option value="zero">Keines</option>
-              <option value="all">Alle</option>
-            </select></label
-          ><label
-            >Druck-ID, Wiki-Titel oder Ziel-IRI<input
-              type="search"
-              id="mergeSearch"
-          /></label>
         </div>
-        <p id="mergeCount" aria-live="polite"></p>
-        <div id="mergeRows"></div>
-        <button id="mergeMore">Weitere Druckobjekte</button>
-        <section id="comparison" hidden></section>
-      </div>
-      <section id="detail" hidden>
-        <h2 tabindex="-1" id="title"></h2>
-        <div id="record"></div>
-        <details id="journal">
-          <summary>Mapping dokumentieren</summary>
-          <form id="note">
-            <label
-              >Beobachtung oder Änderungsvorschlag<textarea
-                required
-                maxlength="8000"
-                id="memo"
-              ></textarea></label
-            ><button>Notiz lokal speichern</button>
-            <button type="button" id="download">Notizen als JSON</button>
-          </form>
-          <p id="saved" role="status"></p>
-          <ul id="notes"></ul>
-        </details>
+        <div id="printAnalysis" hidden><div id="mergeMetrics"></div></div>
       </section>
+      <div class="workspace" id="workspace" hidden>
+        <aside id="catalogue" aria-label="Trefferliste">
+          <select id="collection" aria-label="Datenbestand">
+            <option value="fields">Wiki-Einträge</option>
+            <option value="merge">Druckbelege</option>
+          </select>
+          <div id="fieldView">
+            <input
+              id="search"
+              type="search"
+              aria-label="Wiki durchsuchen"
+              placeholder="Titel, Wert oder Wiki-ID suchen"
+            />
+            <p id="count" role="status"></p>
+            <div id="results"></div>
+            <button id="more">Weitere Treffer</button>
+          </div>
+          <div id="mergeView" hidden>
+            <input
+              id="mergeSearch"
+              type="search"
+              aria-label="Druckbelege durchsuchen"
+              placeholder="Titel, Ziel oder Druck-ID suchen"
+            />
+            <label
+              >Wiki-Ziele<select id="multiplicity">
+                <option value="all">Alle</option>
+                <option value="many">Mehrere</option>
+                <option value="one">Genau eines</option>
+                <option value="zero">Keines</option>
+              </select></label
+            >
+            <p id="mergeCount" role="status"></p>
+            <div id="mergeRows"></div>
+            <button id="mergeMore">Weitere Druckbelege</button>
+          </div>
+        </aside>
+        <section id="detail" hidden aria-labelledby="title">
+          <button id="back">Zurück zur Trefferliste</button>
+          <div class="recordHead">
+            <h1 id="title" tabindex="-1"></h1>
+            <span id="pageId"></span>
+          </div>
+          <div id="record"></div>
+          <details id="journal">
+            <summary>Notiz zum Feld</summary>
+            <form id="note">
+              <label
+                >Beobachtung<textarea
+                  required
+                  maxlength="8000"
+                  id="memo"
+                ></textarea>
+              </label>
+              <button>Notiz speichern</button
+              ><button type="button" id="download">Notizen als JSON</button>
+            </form>
+            <p id="saved" role="status"></p>
+            <ul id="notes"></ul>
+          </details>
+        </section>
+        <section id="comparison" hidden aria-label="Ausgabenabgleich"></section>
+      </div>
     </main>
     <script src="screen.js" defer></script>
     <script src="research.js" defer></script>
