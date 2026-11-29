@@ -38,6 +38,15 @@ async function check() {
     assert.equal(await page.locator("#scale").inputValue(), "share");
     await page.locator("#reset").click();
     assert.equal(await page.locator("#population").innerText(), population);
+    await page.setViewportSize({ width: 360, height: 740 });
+    assert.equal(await page.locator("#coverage td:visible").count(), 5);
+    await page.locator("#mobile-field").selectOption("Sprache");
+    assert.match(await page.locator("#selection").innerText(), /Sprache/);
+    await page.locator("#full-matrix").check();
+    assert.equal(await page.locator("#coverage td:visible").count(), 30);
+    await page.locator("#scale").selectOption("share");
+    assert.match(await page.locator(".axis-labels").innerText(), /100 %/);
+    await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto(base + "?page=529&read=Verlag");
     const field = page.locator('.field-row[data-field="Verlag"]');
     await field.locator("mark").waitFor();

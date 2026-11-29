@@ -36,12 +36,13 @@ const sources = {
   passage: ["Textstelle", "#306763"],
   "category-markup": ["Wiki-Kategorie", "#6082a7"],
   "page-title": ["Seitentitel", "#576791"],
-  repeated: ["Mehrere Textstellen", "#ab6c28"],
+  repeated: ["Mehrere mögliche Fundstellen", "#ab6c28"],
   "not-verbatim": ["Kein wörtlicher Treffer", "#99516a"],
   "not-displayed": ["Im Lesetext ausgeblendet", "#776686"],
   none: ["Ohne Feldnachweis", "#7b726b"],
 };
 const groups = { zero: "Kein Ziel", one: "Ein Ziel", many: "Mehrere Ziele" };
+const fieldLabel = (field) => (field === "Seitenzahl" ? "Umfang" : field);
 const $ = (id) => document.getElementById(id);
 const count = new Intl.NumberFormat("de");
 const percent = new Intl.NumberFormat("de", {
@@ -83,6 +84,13 @@ function init(data) {
     state.field = params.get("merkmal");
   if (params.get("skala") === "anteil") $("scale").value = "share";
 
+  const mobileField = $("mobile-field");
+  for (const field of data.fields)
+    mobileField.add(new Option(fieldLabel(field), field));
+  const table = $("coverage");
+  const fullMatrix = $("full-matrix");
+  fullMatrix.checked = params.get("matrix") === "alle";
+
   function persist() {
     const url = new URL(location.href);
     url.search = "";
@@ -92,6 +100,7 @@ function init(data) {
     if (state.field !== defaults.field)
       url.searchParams.set("merkmal", state.field);
     if ($("scale").value === "share") url.searchParams.set("skala", "anteil");
+    if (fullMatrix.checked) url.searchParams.set("matrix", "alle");
     $("reset").disabled = !url.search;
     history.replaceState(null, "", url);
   }
@@ -107,13 +116,19 @@ function init(data) {
       " Wiki-Seiten" +
       (state.scope === "all"
         ? ""
-        : " mit Vorschlägen aus „" + groups[state.scope] + "“");
+        : state.scope === "one"
+          ? " aus Druckobjekten mit einem vorgeschlagenen Ziel"
+          : " aus Druckobjekten mit mehreren vorgeschlagenen Zielen");
 
-    const table = $("coverage");
+    mobileField.value = state.field;
+    table.classList.toggle("full-matrix", fullMatrix.checked);
+    $("all-wiki").setAttribute("aria-pressed", String(state.scope === "all"));
     const head = node("thead");
     const headings = head.insertRow();
     for (const label of ["Seitenfunktion", ...data.fields]) {
-      const cell = node("th", label === "Seitenzahl" ? "Umfang" : label);
+      const cell = node("th", fieldLabel(label));
+      if (label === "Seitenfunktion") cell.className = "row-heading";
+      else setColumn(cell, label);
       cell.scope = "col";
       headings.append(cell);
     }
@@ -144,19 +159,20 @@ function init(data) {
         const spoken =
           label +
           ", " +
-          field +
+          fieldLabel(field) +
           ", " +
           count.format(n) +
           " von " +
           count.format(total);
         button.setAttribute("aria-label", spoken);
-        button.title = spoken;
         button.onclick = () => {
           state.kind = kind;
           state.field = field;
           render(button.id);
         };
-        row.insertCell().append(button);
+        const cell = row.insertCell();
+        setColumn(cell, field);
+        cell.append(button);
       }
     }
     table.replaceChildren(head, body);
@@ -166,14 +182,18 @@ function init(data) {
     if (focusId) $(focusId)?.focus({ preventScroll: true });
   }
 
+  function setColumn(cell, field) {
+    cell.dataset.column = field;
+    cell.toggleAttribute("data-current", state.field === field);
+  }
+
   function drawProvenance(section) {
     const stats = section?.fields[state.field] || {};
     const total = fieldCount(stats);
-    const fieldLabel = state.field === "Seitenzahl" ? "Umfang" : state.field;
     $("selection").textContent =
       kinds[state.kind] +
       " / " +
-      fieldLabel +
+      fieldLabel(state.field) +
       " / " +
       count.format(total) +
       " von " +
@@ -187,6 +207,17 @@ function init(data) {
     }
     const entries = Object.entries(stats);
     const sharedMax = Math.max(...entries.map(([, evidence]) => sum(evidence)));
+    const share = $("scale").value === "share";
+    const axis = node("div");
+    axis.className = "bar-row axis";
+    const ticks = node("span");
+    ticks.className = "axis-labels";
+    ticks.append(
+      node("span", share ? "0 %" : "0"),
+      node("span", share ? "100 %" : count.format(sharedMax)),
+    );
+    axis.append(ticks);
+    plot.append(axis);
     for (const [method, evidence] of entries) {
       const row = node("div");
       row.className = "bar-row";
@@ -198,10 +229,15 @@ function init(data) {
       const label = [];
       const breakdown = node("ul");
       breakdown.className = "legend";
-      for (const [source, n] of Object.entries(evidence)) {
+      const evidenceOrder = new Set([
+        ...Object.keys(sources),
+        ...Object.keys(evidence),
+      ]);
+      for (const source of evidenceOrder) {
+        const n = evidence[source];
+        if (!n) continue;
         const [text, color] = sources[source] || [source, "#7b726b"];
         const segment = node("span");
-        const share = $("scale").value === "share";
         segment.style.setProperty(
           "--width",
           (100 * n) / (share ? values : sharedMax) + "%",
@@ -222,9 +258,8 @@ function init(data) {
       }
       bar.setAttribute("aria-label", methodLabel + ", " + label.join("; "));
       row.append(
-        node("span", methodLabel),
+        node("span", methodLabel + " (" + count.format(values) + ")"),
         bar,
-        node("strong", count.format(values)),
       );
       plot.append(row, breakdown);
     }
@@ -232,7 +267,8 @@ function init(data) {
 
   function drawMatches() {
     const total = sum(data.printCounts);
-    $("print-total").textContent = count.format(total) + " Druckobjekte";
+    $("print-total").textContent =
+      count.format(total) + " Druckobjekte / vorgeschlagene Ziele";
     const buttons = $("matches");
     buttons.replaceChildren();
     for (const [key, label] of Object.entries(groups)) {
@@ -266,14 +302,22 @@ function init(data) {
       }
       buttons.append(button);
     }
-    $("match-note").textContent =
-      "Vorgeschlagene Ziele. Druckobjekte ohne Ziel haben keine zugehörigen Wiki-Seiten.";
   }
 
+  $("all-wiki").onclick = () => {
+    state.scope = "all";
+    render();
+  };
+  mobileField.onchange = () => {
+    state.field = mobileField.value;
+    render();
+  };
+  fullMatrix.onchange = () => render();
   $("reset").onclick = () => {
     Object.assign(state, defaults);
     $("scale").value = "count";
-    render("cell-edition-page-" + data.fields.indexOf("Verlag"));
+    fullMatrix.checked = false;
+    render("all-wiki");
   };
   $("scale").onchange = () => {
     drawProvenance(data.scopes[state.scope][state.kind]);

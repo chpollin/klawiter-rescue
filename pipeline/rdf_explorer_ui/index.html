@@ -11,44 +11,77 @@
     <main>
       <header>
         <h1>Klawiter <span>RDF-Explorer</span></h1>
-        <button id="reset" type="button" disabled>Auswahl zurücksetzen</button>
+        <button id="reset" type="button" disabled>
+          <span aria-hidden="true">↶</span> Auswahl zurücksetzen
+        </button>
       </header>
       <p id="loading" role="status">Bestand wird geladen …</p>
       <div id="charts" hidden>
-        <section aria-labelledby="coverage-title">
-          <div class="heading">
-            <h2 id="coverage-title">Feldbelegung</h2>
-            <p id="population" aria-live="polite"></p>
-          </div>
-          <div
-            class="matrix"
-            tabindex="0"
-            role="region"
-            aria-label="Feldbelegung nach Seitenfunktion"
-          >
-            <table id="coverage"></table>
-          </div>
-        </section>
-        <div class="charts">
-          <section aria-labelledby="provenance-title">
-            <div class="heading">
-              <h2 id="provenance-title">Erfassung und Beleg</h2>
-              <select id="scale" aria-label="Skala der Erfassungsbalken">
-                <option value="count">Anzahl</option>
-                <option value="share">Anteil je Verfahren</option>
-              </select>
-            </div>
-            <p id="selection" aria-live="polite"></p>
-            <div id="provenance"></div>
-          </section>
-          <section aria-labelledby="match-title">
-            <div class="heading">
-              <h2 id="match-title">Wiki-Ziele je Druckobjekt</h2>
-            </div>
+        <div class="dashboard">
+          <section class="match-panel" aria-labelledby="match-title">
+            <h2 id="match-title">Wiki-Ziele je Druckobjekt</h2>
             <p id="print-total"></p>
             <div id="matches"></div>
-            <p id="match-note"></p>
+            <button id="all-wiki" type="button" aria-pressed="true">
+              Alle Wiki-Seiten
+            </button>
           </section>
+          <div class="analysis">
+            <section aria-labelledby="coverage-title">
+              <div class="heading">
+                <h2 id="coverage-title">Feldbelegung</h2>
+                <p id="population" aria-live="polite"></p>
+              </div>
+              <div class="mobile-fields">
+                <label
+                  >Feld
+                  <select id="mobile-field"></select
+                ></label>
+                <label
+                  ><input id="full-matrix" type="checkbox" /> Alle Felder</label
+                >
+              </div>
+              <div
+                class="matrix"
+                tabindex="0"
+                role="region"
+                aria-label="Feldbelegung nach Seitenfunktion"
+              >
+                <table id="coverage"></table>
+              </div>
+            </section>
+            <section class="provenance" aria-labelledby="provenance-title">
+              <div class="heading">
+                <h2 id="provenance-title">Erfassung und Beleg</h2>
+                <select id="scale" aria-label="Skala der Erfassungsbalken">
+                  <option value="count">Anzahl</option>
+                  <option value="share">Anteil je Verfahren</option>
+                </select>
+              </div>
+              <p id="selection" aria-live="polite"></p>
+              <div id="provenance"></div>
+            </section>
+            <details class="counting">
+              <summary><span aria-hidden="true">ⓘ</span> Zählweise</summary>
+              <ul>
+                <li>
+                  Der Druckabgleich zählt verschiedene vorgeschlagene Wiki-Ziele
+                  je Druckobjekt. Die Wiki-Auswahl zählt jede Seite einmal. Eine
+                  Wiki-Seite kann in beiden auswählbaren Druckgruppen vorkommen.
+                </li>
+                <li>
+                  Die Heatmap zeigt den Anteil der Wiki-Seiten mit einem
+                  RDF-Wert je Seitenfunktion. „—“ steht für eine leere Gruppe.
+                </li>
+                <li>
+                  Die Beleganteile beziehen sich jeweils auf die Wiki-Seiten mit
+                  Wert desselben Erfassungsverfahrens. Mehrere mögliche
+                  Fundstellen bedeuten, dass der Wert keiner einzelnen
+                  Fundstelle zugeordnet wurde.
+                </li>
+              </ul>
+            </details>
+          </div>
         </div>
       </div>
     </main>
