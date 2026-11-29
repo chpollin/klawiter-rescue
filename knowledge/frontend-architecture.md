@@ -140,6 +140,8 @@ Overview uses a full-width panel layout rather than duplicating ranked chart fil
 
 The root at port 8774 loads the aggregate file and renders linked charts and the field-pattern matrix. The viewport determines the arrangement and the compact matrix presentation. Query parameters `druck`, `seite`, `merkmal`, `skala`, `matrix` and `belegung` restore the selection and display options. Links with the earlier `ansicht=kombinationen` option still resolve to the same results. The combinations are always visible. Legacy links using the record parameters or `#529` resolve to `entry.html`. That local workspace reads `explorer.json` and loads `concordance.json` on demand for print comparisons. Its drafts stay in the tab and saved notes in the browser. JSON download exports observations. The editorial journal and revision-bound exports belong to the curation workflow.
 
+`comparison.json` holds a counts array by source, period and exact four-field mask. The Explorer builds it from the live Wiki projection and private structured print records using the existing statistics definitions. The browser compares counts without reading a PDF, record text or the raw print records. Query parameters `zeitraum`, `quelle` and `zeitmass` preserve the selection independently of the overview filters.
+
 ## Data Quality Workbench (`#data/quality`)
 
 The workbench prioritizes curation from the published artifacts; its counters do not establish that all data is correct:

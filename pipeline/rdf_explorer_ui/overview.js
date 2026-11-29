@@ -101,7 +101,15 @@ function init(data) {
 
   function persist() {
     const url = new URL(location.href);
-    url.search = "";
+    for (const key of [
+      "druck",
+      "seite",
+      "merkmal",
+      "skala",
+      "matrix",
+      "belegung",
+    ])
+      url.searchParams.delete(key);
     if (state.scope !== defaults.scope)
       url.searchParams.set("druck", state.scope);
     if (state.kind !== defaults.kind) url.searchParams.set("seite", state.kind);
@@ -111,7 +119,14 @@ function init(data) {
     if (fullMatrix.checked) url.searchParams.set("matrix", "alle");
     if (combinationFilter.value !== "all")
       url.searchParams.set("belegung", combinationFilter.value);
-    $("reset").disabled = !url.search;
+    $("reset").disabled = ![
+      "druck",
+      "seite",
+      "merkmal",
+      "skala",
+      "matrix",
+      "belegung",
+    ].some((key) => url.searchParams.has(key));
     history.replaceState(null, "", url);
   }
 

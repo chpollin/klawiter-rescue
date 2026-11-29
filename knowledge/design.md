@@ -169,6 +169,10 @@ The compatibility workspace pairs a searchable list with the selected entry. Eac
 
 On 29 November 2026 the operator described the earlier explorer as “zu viele Ebenen, das User Interface passt nicht, zu viel Text”. The revised entry puts the selected field and its source in the first viewport and moves corpus totals into the overview. That response produced a field-centred local prototype. In the subsequent discussion the operator limited the explorer to aggregate visualisation and assigned record-level review, correction and export to the Rescue Tool. The prototype remains available through existing record links. The approved layout uses the full desktop width, places the print comparison to the left and offers a field selector on mobile. The generated layout images illustrate design only. The browser uses the local data export.
 
+### Book comparison
+
+The source-comparison anchor opens an adjacent analysis on the overview page. The chronological matrix compares recorded years by source and switches between source shares and a common absolute scale. Selecting a cell selects both the source and the period. The field matrix compares the resulting source cohorts, while the pattern matrix shows exact combinations for the selected source. All plots stay visible. On narrow screens the wide matrices scroll within their own region.
+
 ## Page check tool
 
 The page check tool shows one PDF page of a print volume beside everything read from it. The page stands on one side at a readable size, and on the other side stand the lines read from it in reading order, each with its line position and the address of its record, and under each line the values read from it with their fields. A line no record covers and a value without a line stand out by a word. Selecting a line or a value marks the other side. The tool runs only on the local review server over `data/print/`, and nothing it shows reaches a versioned file. While the blind sheets are incomplete, it withholds the readings of their pages ([Specification](specification.md), T19). The tool is increment 1 of the record desk, and this layout is a proposal.

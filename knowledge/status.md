@@ -39,6 +39,28 @@ The local 529 export validates the real Wiki and print witnesses, retention of t
 
 The local RDF explorer now opens on three linked aggregate charts. The checked path used the multiple-target print selection and publisher coverage for Wiki edition pages. Its displayed numerator agreed with the sum across extraction methods, and both scale modes and the mobile field selector were exercised in Edge. This is technical verification of the local exploration surface. The integrated editorial review workflow remains tracked under joint curation. [Explorer checks](testing.md#local-rdf-explorer)
 
+## Promptotyping handoff on 29 November 2026
+
+### Research workspace
+
+Klawiter has two working surfaces. The loopback RDF Explorer supports corpus-level exploration. The Rescue Tool is the intended working surface for source comparison, editorial corrections and decisions about publication identity. The former individual record view remains reachable through its existing links. Browser observations stay in the browser or JSON download. The editorial journal records decisions.
+
+The Explorer links the Wiki field matrix, extraction method and evidence, exact field patterns and the distribution and overlap of print proposals. Its book comparison adds a joint view of recorded publication periods and four fields across Wiki, the main volume, Addendum I and Addendum II. Selecting a period compares the four source populations with that period applied. Selecting a source shows its exact field patterns. An unknown year is its own category. The denominator belongs to each source, and Wiki pages and print objects retain their units. The source classification in print can depend on available imprint or extent evidence, so the comparison describes the projections. See [counting rules](data.md#book-comparison-in-the-explorer).
+
+In the checked snapshot Addendum I has 465 of 681 classified book objects in 1980–1999. Of those, 335 have year, place, publisher and extent. The browser trial checked both scales, an unknown date, a zero-member selection, exact patterns and restoration through the URL. Open the [example](http://127.0.0.1:8774/?zeitraum=3&quelle=A1#quellenvergleich) after starting the [local explorer](../README.md#local-rdf-explorer).
+
+### Local corpus and SZD delivery
+
+The private TEI corpus joins the supplied structured Wiki and print inventories under one corpus root. It retains source files with checksums, separate bibliographic descriptions and stand-off proposals. The pinned TEI P5 validation, pointer checks and archive read-back passed. The local output is `data/print/derived/tei/joint/klawiter-wiki-print.xml` with its manifest. The joint XML and print-derived payloads stay in the ignored print tree. The separate Wiki-only candidate passed the local project schema, pinned TEI P5, PID and SZD data checks, both language renders and the RDF publication-inventory check. [Local corpus and staging scope](tei-profile.md#local-joint-research-corpus)
+
+The corpus's 6,764 native identity proposals retain the exact print subject, Wiki publication or page target, rule and proposed state. The print gate passed and the review report has no effective decisions. Its rule authorisations need review against the current code fingerprints. A verified source reading and an accepted identity support different editorial decisions, as the 529 pilot demonstrates. [Model and record states](data.md#source-bound-rdf-pilot)
+
+### Open work
+
+- Editorial merge and Rescue Tool. Continue with the existing review evidence and the shared identifier criteria in [M2](plan.md#m2-merged-and-accepted). Verify recorded authorisations, decide individual proposals and test revision-bound export with human decisions. The local TEI corpus supplies source and proposal inputs for that step.
+- SZD staging. Use the Wiki-only preflight candidate. Check the actual data streams, rendering and search by read-back after staging ingest. Include print in release planning once its rights and editorial status are settled. [Staging procedure](tei-profile.md#local-szd-preflight)
+- Research interpretation. Field presence and candidate coverage are measured over the exported data. Accuracy and editorial acceptance remain separate. Any pair-level visualisation must disclose the restrictions and ambiguity of the comparison subset. [Quality evidence](testing.md#limits-of-what-is-asserted)
+
 ## Historical data snapshot — 24 October 2026
 
 The historical assessment from 24 October was approximately 6/10 as a completed scholarly research product. The snapshot follows commit 64cbaea of that date. Since 71a0fe0 every decision of an LLM agent is a proposal, so no link is published and no edition or claim is confirmed until a person or an exact rule decides, flat values no rule binds are gaps by rule, and 181 pages carry translation statements. 64cbaea dates every page by its first and last human revision, keeps a gap by rule apart from a source gap, resolves redirects in the main namespace and reports 74 broken ones in `data/output/unresolved-redirects.json`, and moves Gate 1 to algorithm 1.5, which takes page 3757 out of the multi-edition corpus. Earlier rounds stand in the [Journal](journal.md).

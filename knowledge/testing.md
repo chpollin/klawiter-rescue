@@ -137,6 +137,8 @@ Run `python -m uv run pytest -q tests/test_rdf_explorer.py` with the local print
 
 These checks establish the rendering and the implemented counting contract. Scholarly validation of source readings, candidate accuracy and review workflow acceptance have their own checks.
 
+The comparison regression checks that source totals survive partition by period and exact pattern, that its field-pattern margins reproduce the existing statistical analysis and that a Wiki date bin agrees with the source projection. The browser smoke test also checks selection by period and source and the count scale after reloading.
+
 ### Frontend Logic
 
 `tests/test_frontend_logic.py` automatically discovers every `tests/*.test.js` behavior file and runs `node --check` for every `docs/js/*.js` module. Adding a file needs no manual Python bridge entry.

@@ -1,6 +1,7 @@
 """The explorer must count distinct pages and resolve the actual pilot evidence."""
 
 import hashlib
+import json
 
 import pytest
 import rdf_explorer as explorer
@@ -87,3 +88,48 @@ def test_local_explorer_snapshot():
     assert sum(sum(counts.values()) for counts in publisher_breakdown.values()) == sum(
         "Verlag" in p["values"] for p in pages
     )
+
+
+def test_book_comparison_reconciles_date_and_pattern_counts(frontend_data):
+    records = explorer.case.PRINT / "records"
+    if not (records / "entries-I.jsonl").is_file():
+        pytest.skip("The rights-restricted print records are available only locally")
+
+    data = explorer.comparison_data(
+        json.dumps(frontend_data).encode("utf-8"), explorer.case.PRINT
+    )
+
+    from explore_statistics import _gap_metrics
+    from p08_field_check import _entries
+
+    wiki, *print_volumes = data["sources"]
+    books = [
+        row
+        for row in frontend_data["entries"]
+        if row.get("pageNamespace") == 0
+        and row.get("wikiPageKind") == "edition-page"
+        and "schema:Book" in row["@type"]
+    ]
+    expected = {
+        (m.unit, int(m.category, 2)): m.numerator
+        for m in _gap_metrics(books, _entries())
+    }
+    assert [source["id"] for source in print_volumes] == ["I", "A1", "A2"]
+    assert len(data["periods"]) == 6
+    assert data["periods"][-1] == "Unbekannt"
+    assert wiki["total"] == len(books)
+    assert sum(wiki["counts"][4]) == sum(
+        type(row.get("year")) is int and row["year"] >= 2000 for row in books
+    )
+    for source in data["sources"]:
+        assert len(source["counts"]) == len(data["periods"])
+        assert all(len(row) == 16 for row in source["counts"])
+        assert all(n >= 0 for row in source["counts"] for n in row)
+        assert sum(map(sum, source["counts"])) == source["total"]
+
+    for mask in range(16):
+        assert sum(row[mask] for row in wiki["counts"]) == expected["wiki_page", mask]
+        assert (
+            sum(row[mask] for source in print_volumes for row in source["counts"])
+            == expected["print_object", mask]
+        )

@@ -23,6 +23,23 @@ async function check() {
     const base = "http://127.0.0.1:8774/";
     await page.goto(base);
     await page.locator("#coverage tbody").waitFor();
+    await page.locator("#date-matrix tbody").waitFor();
+    assert.equal(await page.locator("#date-matrix tbody tr").count(), 4);
+    await page.locator("#period-A1-3").press("Enter");
+    assert.equal(await page.locator("#comparison-period").inputValue(), "3");
+    assert.equal(await page.locator("#comparison-source").inputValue(), "A1");
+    assert.match(await page.locator("#source-cohort").innerText(), /465/);
+    await page.locator("#comparison-date-scale").selectOption("count");
+    assert.equal(await page.locator("#period-A1-3").innerText(), "465");
+    await page.reload();
+    await page.locator("#date-matrix tbody").waitFor();
+    await page.locator("#coverage tbody").waitFor();
+    assert.equal(
+      await page.locator("#comparison-date-scale").inputValue(),
+      "count",
+    );
+    assert.equal(await page.locator("#comparison-source").inputValue(), "A1");
+    await page.locator("#comparison-period").selectOption("all");
     await page.locator("#combination-results tbody").waitFor();
     assert.equal(await page.locator("#charts details").count(), 0);
     assert.equal(await page.locator("#reach button").count(), 5);

@@ -10,6 +10,7 @@ from pathlib import Path
 from tempfile import mkdtemp
 
 import curation_case_529 as case
+from rdf_explorer_comparison import comparison_data
 from rdf_explorer_evidence import field_profiles, merge_inventory
 from rdflib import DCTERMS, PROV, RDF, Graph
 
@@ -86,11 +87,12 @@ def evidence(graph):
     return witnesses
 
 
-def snapshot_data():
+def snapshot_data(projection_raw: bytes | None = None):
     path = case.ROOT / "data/output/klawiter.jsonld"
     raw = path.read_bytes()
     flat = Graph().parse(data=raw, format="json-ld", publicID=path.as_uri())
-    projection_raw = (case.ROOT / "docs/data/klawiter.json").read_bytes()
+    if projection_raw is None:
+        projection_raw = (case.ROOT / "docs/data/klawiter.json").read_bytes()
     projection = {
         row["sourcePageId"]: row for row in json.loads(projection_raw)["entries"]
     }
@@ -199,7 +201,9 @@ def overview_data(model, concordance):
 
 
 def build():
-    model, concordance, turtle = snapshot_data()
+    projection_raw = (case.ROOT / "docs/data/klawiter.json").read_bytes()
+    model, concordance, turtle = snapshot_data(projection_raw)
+    comparison = comparison_data(projection_raw, case.PRINT)
     parent = case.PRINT / "rdf-explorer"
     parent.mkdir(exist_ok=True)
     output = Path(mkdtemp(prefix="run-", dir=parent))
@@ -212,6 +216,9 @@ def build():
     (output / "overview.json").write_text(
         json.dumps(overview_data(model, concordance), ensure_ascii=False),
         encoding="utf8",
+    )
+    (output / "comparison.json").write_text(
+        json.dumps(comparison, ensure_ascii=False), encoding="utf8"
     )
     (output / "case-529.ttl").write_bytes(turtle)
     (output / "explorer.json").write_text(

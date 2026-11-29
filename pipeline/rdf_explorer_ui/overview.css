@@ -401,3 +401,108 @@ td {
     width: 3.35rem;
   }
 }
+
+.source-comparison {
+  border-top: 1px solid var(--rule);
+  margin-top: 1rem;
+  scroll-margin-top: 0.8rem;
+}
+.source-comparison section {
+  padding-block: 0.7rem;
+}
+.source-comparison h3 {
+  margin: 0;
+  font:
+    600 1.05rem Georgia,
+    serif;
+}
+.source-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--rule);
+}
+.source-comparison table {
+  border-spacing: 0.16rem;
+}
+.source-comparison :is(th, td) {
+  padding: 0.32rem 0.25rem;
+}
+.source-comparison td {
+  min-width: 3.25rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.source-comparison th[scope="row"] {
+  min-width: 7.65rem;
+}
+#date-matrix td {
+  padding: 0;
+  min-width: 5.3rem;
+}
+.comparison-period {
+  width: 100%;
+  padding: 0.5rem 0.2rem;
+  border: 1px solid transparent;
+  background: linear-gradient(
+    90deg,
+    #dfc9d2 var(--share, 0%),
+    #f2ebe6 var(--share, 0%)
+  );
+}
+.comparison-period[aria-pressed="true"] {
+  border-color: var(--accent);
+  font-weight: 700;
+}
+.source-share {
+  background: linear-gradient(
+    90deg,
+    #e4d6dd var(--share, 0%),
+    #f4ede9 var(--share, 0%)
+  );
+}
+#source-patterns table {
+  table-layout: fixed;
+}
+#source-patterns :is(td, th) {
+  text-align: center;
+  min-width: 0;
+}
+.source-dot {
+  color: var(--accent);
+}
+.source-empty {
+  color: var(--muted);
+}
+header a {
+  color: var(--accent);
+  font-size: 0.88rem;
+}
+header .header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+}
+@media (max-width: 56rem) {
+  .source-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+@media (max-width: 25rem) {
+  #source-patterns :is(th, td) {
+    font-size: 0.76rem;
+    padding-inline: 0;
+  }
+}
+
+.source-comparison .matrix {
+  scroll-padding-inline-start: 8rem;
+}
+.source-comparison th:first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: var(--paper);
+}

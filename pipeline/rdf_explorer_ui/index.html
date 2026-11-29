@@ -6,14 +6,18 @@
     <title>Klawiter | RDF-Explorer</title>
     <link rel="stylesheet" href="overview.css" />
     <script type="module" src="overview.js"></script>
+    <script type="module" src="comparison.js"></script>
   </head>
   <body>
     <main>
       <header>
         <h1>Klawiter <span>RDF-Explorer</span></h1>
-        <button id="reset" type="button" disabled>
-          <span aria-hidden="true">↶</span> Auswahl zurücksetzen
-        </button>
+        <div class="header-actions">
+          <a href="#quellenvergleich">Quellenvergleich</a>
+          <button id="reset" type="button" disabled>
+            <span aria-hidden="true">↶</span> Auswahl zurücksetzen
+          </button>
+        </div>
       </header>
       <p id="loading" role="status">Bestand wird geladen …</p>
       <div id="charts" hidden>
@@ -91,6 +95,73 @@
           </div>
         </div>
       </div>
+      <section
+        id="quellenvergleich"
+        class="source-comparison"
+        aria-labelledby="source-title"
+      >
+        <div class="heading">
+          <h2 id="source-title">Buchbestand im Quellenvergleich</h2>
+          <label
+            >Zeitraum
+            <select id="comparison-period" disabled></select
+          ></label>
+        </div>
+        <p id="comparison-status" role="status">
+          Quellenvergleich wird geladen …
+        </p>
+        <div id="comparison-charts" hidden>
+          <section aria-labelledby="date-title">
+            <div class="heading">
+              <h3 id="date-title">Erfasste Erscheinungsjahre</h3>
+              <select
+                id="comparison-date-scale"
+                aria-label="Skala der Erscheinungsjahre"
+              >
+                <option value="share">Anteil je Quelle</option>
+                <option value="count">Anzahl</option>
+              </select>
+            </div>
+            <div
+              class="matrix"
+              tabindex="0"
+              role="region"
+              aria-label="Publikationszeiträume nach Quelle"
+            >
+              <table id="date-matrix"></table>
+            </div>
+            <p class="chart-note">
+              Wiki-Buchseiten und Druck-Buchobjekte. Der Druckbuchtyp nutzt
+              vorhandene Angaben.
+            </p>
+          </section>
+          <div class="source-grid">
+            <section aria-labelledby="source-fields-title">
+              <h3 id="source-fields-title">Feldbelegung je Quelle</h3>
+              <p id="comparison-cohort" aria-live="polite"></p>
+              <div
+                class="matrix"
+                tabindex="0"
+                role="region"
+                aria-label="Feldbelegung nach Quelle"
+              >
+                <table id="source-fields"></table>
+              </div>
+            </section>
+            <section aria-labelledby="source-patterns-title">
+              <div class="heading">
+                <h3 id="source-patterns-title">Belegungsmuster</h3>
+                <select
+                  id="comparison-source"
+                  aria-label="Quelle für Belegungsmuster"
+                ></select>
+              </div>
+              <p id="source-cohort" aria-live="polite"></p>
+              <div id="source-patterns"></div>
+            </section>
+          </div>
+        </div>
+      </section>
     </main>
   </body>
 </html>
