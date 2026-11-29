@@ -171,6 +171,12 @@ def overview_data(model, concordance):
                 page["kind"], {"total": 0, "fields": {}, "combinations": {}}
             )
             section["total"] += 1
+            if key == "all":
+                reach = (page["id"] in targets["one"]) + 2 * (
+                    page["id"] in targets["many"]
+                )
+                coverage = section.setdefault("printReach", [0, 0, 0, 0])
+                coverage[reach] += 1
             mask = sum(
                 1 << index
                 for index, field in enumerate(model["fields"])

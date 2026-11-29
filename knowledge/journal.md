@@ -41,6 +41,10 @@ Results that arrived from agents, sessions or research and still wait to be chec
 
 ## Entries
 
+### 2026-11-29 — Wiki reach and field patterns
+
+The combinations table now encodes presence in aligned field columns. A second chart compares the reach of print proposals by Wiki page function. In the verified snapshot, 170 Wiki edition pages occur in both proposed-target groups. The chart shows the intersection once and retains the full Wiki denominator for comparison. Selecting a bar changes the page function used by the heatmap and the other analyses. Aggregate tests reconcile the segments against the existing filter populations.
+
 ### 2026-11-29 — Exact field combinations in the Explorer
 
 The active print selection now shows its Wiki page count alongside the full Wiki content population. The optional combinations view groups pages by their complete pattern of occupied fields. Filtering by the active field narrows the list and preserves its denominator. The [counting rules](data.md#rdf-explorer-counting-rules) define both the partition and its percentages. The aggregate tests verify that the partition reproduces every matrix numerator and denominator.

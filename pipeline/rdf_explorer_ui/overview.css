@@ -308,12 +308,6 @@ td {
   padding: 0.38rem 0.3rem;
   border-bottom: 1px solid var(--rule);
 }
-.combinations :is(th, td):not(:first-child) {
-  text-align: right;
-  min-width: 0;
-  width: 4.5rem;
-  font-variant-numeric: tabular-nums;
-}
 
 .combination-share {
   background: linear-gradient(
@@ -327,4 +321,83 @@ td {
   max-width: 70ch;
   margin-block: 0.55rem 0;
   font-size: 0.82rem;
+}
+
+.reach-panel {
+  margin-top: 1.4rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 0.85rem;
+}
+.reach-panel h2 {
+  margin-bottom: 0.4rem;
+}
+#reach {
+  display: grid;
+  gap: 0.15rem;
+}
+.reach-row {
+  border: 1px solid transparent;
+  text-align: left;
+  padding: 0.28rem 0.3rem;
+  display: grid;
+  gap: 0.22rem;
+  font-size: 0.85rem;
+}
+.reach-row[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+.reach-row .bar {
+  height: 0.55rem;
+}
+#reach-counts {
+  font-size: 0.8rem;
+}
+#reach-counts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+#reach-counts dt::before {
+  content: "";
+  display: inline-block;
+  width: 0.62rem;
+  height: 0.62rem;
+  margin-right: 0.3rem;
+  background: var(--fill);
+}
+#reach-counts dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.combinations table {
+  table-layout: fixed;
+}
+.combinations :is(td, th) {
+  text-align: center;
+  min-width: 0;
+  padding-inline: 0.12rem;
+}
+.combinations :is(td, th):nth-last-child(-n + 2) {
+  width: 4.15rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.combinations .dot {
+  text-align: center;
+  min-width: 0;
+  width: auto;
+}
+.dot {
+  color: var(--accent);
+}
+.dot[aria-label="Leer"] {
+  color: var(--muted);
+}
+.combinations .selected-field {
+  background: #f0e7e8;
+}
+@media (max-width: 44rem) {
+  .combinations :is(td, th):nth-last-child(-n + 2) {
+    width: 3.35rem;
+  }
 }

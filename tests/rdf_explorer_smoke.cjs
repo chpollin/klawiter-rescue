@@ -25,7 +25,13 @@ async function check() {
     await page.locator("#coverage tbody").waitFor();
     await page.locator("#combination-results tbody").waitFor();
     assert.equal(await page.locator("#charts details").count(), 0);
-    assert.equal(await page.locator(".chart-note:visible").count(), 3);
+    assert.equal(await page.locator("#reach button").count(), 5);
+    await page.locator("#reach-work-hub").click();
+    assert.match(
+      await page.locator("#selection").innerText(),
+      /Werkübersichten/,
+    );
+    await page.locator("#reach-edition-page").click();
     const population = await page.locator("#population").innerText();
     await page.locator("#match-many").press("Enter");
     assert.notEqual(await page.locator("#population").innerText(), population);
@@ -45,8 +51,10 @@ async function check() {
     );
     assert(
       (
-        await page.locator("#combination-results tbody th").allTextContents()
-      ).every((label) => !label.includes("Verlag")),
+        await page
+          .locator("#combination-results tbody td.selected-field")
+          .allTextContents()
+      ).every((label) => label === "·"),
     );
     await page.reload();
     await page.locator("#combination-results tbody").waitFor();

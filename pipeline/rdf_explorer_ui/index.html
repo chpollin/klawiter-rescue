@@ -19,16 +19,17 @@
       <div id="charts" hidden>
         <div class="dashboard">
           <section class="match-panel" aria-labelledby="match-title">
-            <h2 id="match-title">Wiki-Ziele je Druckobjekt</h2>
+            <h2 id="match-title">Druckabgleich</h2>
             <p id="print-total"></p>
             <div id="matches"></div>
             <button id="all-wiki" type="button" aria-pressed="true">
               Alle Wiki-Seiten
             </button>
-            <p class="chart-note">
-              Jedes Druckobjekt zählt einmal. Eine Wiki-Seite kann in beiden
-              auswählbaren Gruppen vorkommen.
-            </p>
+            <div class="reach-panel" aria-labelledby="reach-title">
+              <h2 id="reach-title">Wiki-Seiten je Druckgruppe</h2>
+              <div id="reach"></div>
+              <dl id="reach-counts" aria-live="polite"></dl>
+            </div>
           </section>
           <div class="analysis">
             <section aria-labelledby="coverage-title">
@@ -53,10 +54,6 @@
               >
                 <table id="coverage"></table>
               </div>
-              <p class="chart-note">
-                Anteil der Seiten mit RDF-Wert je Seitenfunktion. Ein
-                Gedankenstrich zeigt eine leere Gruppe.
-              </p>
             </section>
             <section class="provenance" aria-labelledby="provenance-title">
               <div class="heading">
@@ -68,11 +65,6 @@
               </div>
               <p id="selection" aria-live="polite"></p>
               <div id="provenance"></div>
-              <p class="chart-note">
-                Beleganteile beziehen sich auf die Seiten mit Wert je
-                Erfassungsverfahren. Mehrere mögliche Fundstellen bleiben ohne
-                eindeutige Zuordnung.
-              </p>
             </section>
             <section
               class="combinations"
@@ -83,18 +75,17 @@
               <div class="heading">
                 <p id="combination-scope" aria-live="polite"></p>
                 <label
-                  >Auswahl
-                  <select id="combination-filter">
+                  ><select
+                    id="combination-filter"
+                    aria-label="Feldkombinationen filtern"
+                  >
                     <option value="all">Alle Kombinationen</option>
                     <option value="with">Mit gewähltem Feld</option>
                     <option value="without">Ohne gewähltes Feld</option>
                   </select></label
                 >
               </div>
-              <p>
-                Aufgeführt sind die belegten Felder. Alle übrigen Felder sind in
-                dieser Gruppe leer.
-              </p>
+              <p class="chart-note">● Belegt / · Leer</p>
               <div id="combination-results"></div>
             </section>
           </div>

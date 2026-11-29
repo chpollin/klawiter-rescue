@@ -41,7 +41,11 @@ const sources = {
   "not-displayed": ["Im Lesetext ausgeblendet", "#776686"],
   none: ["Ohne Feldnachweis", "#7b726b"],
 };
-const groups = { zero: "Kein Ziel", one: "Ein Ziel", many: "Mehrere Ziele" };
+const groups = {
+  zero: "Ohne Vorschlag",
+  one: "Ein Zielvorschlag",
+  many: "Mehrere Zielvorschläge",
+};
 const fieldLabel = (field) => (field === "Seitenzahl" ? "Umfang" : field);
 const $ = (id) => document.getElementById(id);
 const count = new Intl.NumberFormat("de");
@@ -187,6 +191,7 @@ function init(data) {
     table.replaceChildren(head, body);
     drawProvenance(scope[state.kind]);
     drawMatches();
+    drawReach();
     drawCombinations(scope[state.kind]);
     persist();
     if (focusId) $(focusId)?.focus({ preventScroll: true });
@@ -306,35 +311,119 @@ function init(data) {
       return;
     }
     const table = node("table");
+    table.setAttribute("aria-label", "Exakte Belegung der sechs RDF-Felder");
     const head = table.createTHead().insertRow();
-    for (const label of ["Belegte Felder", "Seiten", "Anteil"]) {
+    const shortLabels = {
+      Sprache: "Spr.",
+      Verlag: "Verl.",
+      Übersetzer: "Übers.",
+      Seitenzahl: "Umf.",
+    };
+    for (const field of data.fields) {
+      const th = node("th", shortLabels[field] || field);
+      th.scope = "col";
+      th.setAttribute("aria-label", fieldLabel(field));
+      th.classList.toggle("selected-field", field === state.field);
+      head.append(th);
+    }
+    for (const label of ["Seiten", "Anteil"]) {
       const th = node("th", label);
       th.scope = "col";
+      if (label === "Anteil")
+        th.setAttribute(
+          "aria-label",
+          "Anteil an allen Seiten dieser Seitenfunktion im Ausschnitt",
+        );
       head.append(th);
     }
     const body = table.createTBody();
     for (const [mask, pages] of rows) {
-      const fields = data.fields.filter(
-        (field, index) => Number(mask) & (1 << index),
-      );
       const row = body.insertRow();
-      const labels = node(
-        "th",
-        fields.map(fieldLabel).join(", ") || "Keines der sechs Felder",
-      );
-      labels.scope = "row";
+      for (const [index, field] of data.fields.entries()) {
+        const present = Boolean(Number(mask) & (1 << index));
+        const cell = row.insertCell();
+        cell.className = "dot";
+        cell.classList.toggle("selected-field", field === state.field);
+        cell.setAttribute("aria-label", present ? "Belegt" : "Leer");
+        const mark = node("span", present ? "●" : "·");
+        mark.setAttribute("aria-hidden", "true");
+        cell.append(mark);
+      }
       const share = node("td", percent.format(pages / total));
       share.className = "combination-share";
       share.style.setProperty("--share", (100 * pages) / total + "%");
-      row.append(labels, node("td", count.format(pages)), share);
+      row.append(node("td", count.format(pages)), share);
     }
     plot.append(table);
   }
 
+  function drawReach() {
+    const all = data.scopes.all;
+    const labels = [
+      "Ohne Vorschlag",
+      "Nur Ein-Ziel-Gruppe",
+      "Nur Mehrziel-Gruppe",
+      "Beide Gruppen",
+    ];
+    const colors = ["#e2d9d1", "#527c8f", "#9a5b75", "#604a75"];
+    const list = $("reach");
+    list.replaceChildren();
+    for (const [kind, label] of Object.entries(kinds)) {
+      const section = all[kind];
+      if (!section?.total) continue;
+      const button = node("button");
+      button.id = "reach-" + kind;
+      button.type = "button";
+      button.className = "reach-row";
+      button.setAttribute("aria-pressed", String(kind === state.kind));
+      const bar = node("span");
+      bar.className = "bar";
+      bar.setAttribute("aria-hidden", "true");
+      const reach = section.printReach;
+      for (const [index, n] of reach.entries()) {
+        const segment = node("span");
+        segment.style.setProperty("--fill", colors[index]);
+        segment.style.setProperty("--width", (100 * n) / section.total + "%");
+        bar.append(segment);
+      }
+      button.append(
+        node("span", label + " (" + count.format(section.total) + ")"),
+        bar,
+      );
+      button.onclick = () => {
+        state.kind = kind;
+        render(button.id);
+      };
+      list.append(button);
+    }
+    const selected = all[state.kind];
+    const counts = $("reach-counts");
+    counts.replaceChildren();
+    if (!selected?.total) return;
+    for (const [index, n] of selected.printReach.entries()) {
+      const row = node("div");
+      row.style.setProperty("--fill", colors[index]);
+      row.append(
+        node("dt", labels[index]),
+        node(
+          "dd",
+          count.format(n) + " / " + percent.format(n / selected.total),
+        ),
+      );
+      counts.append(row);
+    }
+    counts.setAttribute(
+      "aria-label",
+      kinds[state.kind] +
+        ", alle " +
+        count.format(selected.total) +
+        " Wiki-Seiten",
+    );
+  }
+
   function drawMatches() {
     const total = sum(data.printCounts);
-    $("print-total").textContent =
-      count.format(total) + " Druckobjekte / vorgeschlagene Ziele";
+    $("print-total").textContent = count.format(total) + " Druckobjekte";
     const buttons = $("matches");
     buttons.replaceChildren();
     for (const [key, label] of Object.entries(groups)) {

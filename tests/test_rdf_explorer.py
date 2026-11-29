@@ -78,6 +78,11 @@ def test_local_explorer_snapshot():
                     sum(evidence.values())
                     for evidence in section["fields"].get(field, {}).values()
                 )
+    for kind, section in overview["scopes"]["all"].items():
+        none, one, many, both = section["printReach"]
+        assert none + one + many + both == section["total"]
+        assert one + both == overview["scopes"]["one"].get(kind, {}).get("total", 0)
+        assert many + both == overview["scopes"]["many"].get(kind, {}).get("total", 0)
     publisher_breakdown = overview["scopes"]["all"]["edition-page"]["fields"]["Verlag"]
     assert sum(sum(counts.values()) for counts in publisher_breakdown.values()) == sum(
         "Verlag" in p["values"] for p in pages
