@@ -5,6 +5,7 @@ import json
 
 import pytest
 import rdf_explorer as explorer
+from rdf_explorer_cells import build_cells
 
 
 def test_local_explorer_snapshot():
@@ -133,3 +134,44 @@ def test_book_comparison_reconciles_date_and_pattern_counts(frontend_data):
             sum(row[mask] for source in print_volumes for row in source["counts"])
             == expected["print_object", mask]
         )
+
+
+def test_holdings_cells_partition_both_sources(tmp_path):
+    if not (explorer.case.PRINT / "claims/concordance.jsonl").is_file():
+        pytest.skip("The rights-restricted print inputs are available only locally")
+    raw = (explorer.case.ROOT / "docs/data/klawiter.json").read_bytes()
+    model, concordance, _ = explorer.snapshot_data(raw)
+    projection = {row["sourcePageId"]: row for row in json.loads(raw)["entries"]}
+    index = build_cells(model, concordance, projection, tmp_path)
+    overview = explorer.overview_data(model, concordance)
+
+    wiki, printed = index["wiki"], index["print"]
+    assert len(set(wiki["id"])) == len(wiki["id"]) == len(model["pages"])
+    assert len(set(printed["id"])) == len(printed["id"])
+    groups = [min(n, 2) for n in printed["targets"]]
+    assert [groups.count(n) for n in range(3)] == [
+        overview["printCounts"][key] for key in ("zero", "one", "many")
+    ]
+    for number, kind in enumerate(index["kinds"]):
+        reach = [
+            r for r, k in zip(wiki["reach"], wiki["kind"], strict=True) if k == number
+        ]
+        assert [reach.count(n) for n in range(4)] == overview["scopes"]["all"][kind][
+            "printReach"
+        ]
+
+    # A located value must lie inside the text the page shows beside it.
+    position = wiki["id"].index(3)
+    shard = json.loads(
+        (tmp_path / f"detail/wiki-{position // index['shard']}.json").read_bytes()
+    )
+    for item in shard:
+        assert all(0 <= s < e <= len(item["text"]) for s, e, _ in item["spans"])
+    amok = shard[position % index["shard"]]
+    assert amok["id"] == 3
+    targets = {p["target"] for p in amok["proposals"] if p["print"] == "I/A/1#1"}
+    assert targets == {
+        "klawiter:publication/3-1950-a",
+        "klawiter:publication/3-1956-a",
+    }
+    assert targets <= {pub["id"] for pub in amok["publications"]}

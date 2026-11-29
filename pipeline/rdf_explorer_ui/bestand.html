@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Klawiter | Bestand</title>
+    <link rel="stylesheet" href="overview.css" />
+    <link rel="stylesheet" href="holdings.css" />
+    <script type="module" src="holdings.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Klawiter <span>Bestand</span></h1>
+        <nav class="header-actions" aria-label="Ansichten">
+          <a href="index.html">Auswertungen</a>
+          <a href="bestand.html" aria-current="page">Bestand</a>
+        </nav>
+      </header>
+      <p id="holdings-status" role="status">Bestand wird geladen …</p>
+      <div id="holdings-body" class="holdings" hidden>
+        <aside aria-label="Kriterien">
+          <p class="facet-columns" aria-hidden="true">
+            <span>Wiki-Seiten</span><span>Druckobjekte</span>
+          </p>
+          <div id="facets"></div>
+        </aside>
+        <div class="holdings-main">
+          <div class="holdings-bar">
+            <div class="criteria">
+              <span id="criteria"></span>
+              <button id="criteria-clear" type="button" hidden>
+                Alle entfernen
+              </button>
+            </div>
+            <div class="holdings-tools">
+              <label>Färbung <select id="tint"></select></label>
+              <div role="group" aria-label="Anordnung der Zellen">
+                <button id="arrange-quelle" type="button">Nach Gliederung</button
+                ><button id="arrange-farbe" type="button">Nach Färbung</button>
+              </div>
+              <label id="compact-label" hidden
+                ><input id="compact" type="checkbox" /> Auswahl
+                zusammenziehen</label
+              >
+              <div class="holdings-search">
+                <input
+                  id="holdings-search"
+                  type="search"
+                  autocomplete="off"
+                  aria-label="Titel oder Druckadresse suchen"
+                  placeholder="Titel oder Druckadresse"
+                />
+                <ul id="holdings-hits" hidden></ul>
+              </div>
+            </div>
+          </div>
+          <div class="holdings-figure">
+            <canvas
+              id="holdings-map"
+              tabindex="0"
+              role="application"
+              aria-label="Bestandskarte, eine Zelle je Wiki-Seite und Druckobjekt. Pfeiltasten wählen eine Zelle."
+            ></canvas>
+            <div id="holdings-tip" hidden></div>
+          </div>
+          <div id="unit" aria-live="polite" hidden>
+            <div class="unit-head">
+              <p>
+                <strong id="unit-title"></strong>
+                <span id="unit-meta"></span>
+              </p>
+              <div class="unit-actions">
+                <a id="unit-open" href="entry.html">Eintrag öffnen</a>
+                <button id="unit-previous" type="button">
+                  <span aria-hidden="true">‹</span> Vorherige
+                </button>
+                <button id="unit-next" type="button">
+                  Nächste <span aria-hidden="true">›</span>
+                </button>
+              </div>
+            </div>
+            <div class="unit-grid">
+              <div>
+                <div
+                  id="unit-fields"
+                  role="group"
+                  aria-label="Gelesene Felder, wählbar zur Hervorhebung"
+                ></div>
+                <p
+                  id="unit-text"
+                  tabindex="0"
+                  role="region"
+                  aria-label="Quelltext mit markierten gelesenen Stellen"
+                ></p>
+              </div>
+              <div id="unit-links"></div>
+            </div>
+          </div>
+          <section class="unit-list" aria-label="Einheiten der Auswahl">
+            <div id="unit-list"></div>
+            <div class="list-actions">
+              <button id="list-more" type="button" hidden>Weitere zeigen</button>
+              <button id="list-export" type="button">Auswahl als CSV</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

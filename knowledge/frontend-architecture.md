@@ -142,6 +142,8 @@ The root at port 8774 loads the aggregate file and renders linked charts and the
 
 `comparison.json` holds a counts array by source, period and exact four-field mask. The Explorer builds it from the live Wiki projection and private structured print records using the existing statistics definitions. The browser compares counts without reading a PDF, record text or the raw print records. Query parameters `zeitraum`, `quelle` and `zeitmass` preserve the selection independently of the overview filters.
 
+`bestand.html` is the holdings page. `pipeline/rdf_explorer_cells.py` writes its index `cells.json`, with one row per Wiki content page and per print object in columns, and detail files under `detail/` that hold the text of a unit, its located values, the publications of a Wiki page and the proposals between print and Wiki. The page loads a detail file when a unit is opened. The builder fails when the units do not match the pages and the print inventory the overview counts. `holdings.js` computes the categories of every criterion once, filters in the browser and draws the cells on a canvas, with arrow keys moving the selected cell. Query parameters `farbe`, `merkmal`, `ordnung`, `auswahl`, the repeated `k` and `einheit` restore colouring, field, arrangement, the pulled-together selection, the criteria and the open unit. The [counting rules](data.md#holdings-map-in-the-explorer) define the criteria.
+
 ## Data Quality Workbench (`#data/quality`)
 
 The workbench prioritizes curation from the published artifacts; its counters do not establish that all data is correct:

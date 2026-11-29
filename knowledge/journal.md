@@ -39,9 +39,16 @@ Results that arrived from agents, sessions or research and still wait to be chec
   - Next action: take the automatable checks (tei_all, single PID, `check_data.py`, a Dublin Core simulation, identifier register, package hygiene) into D1 and D3; ask the operator about the strictness of validation in GAMS, the RDF branch for search, the menu link and the i18n keys. The menu question is partly answered by E2 in `pipeline/data/acceptance-decisions.json` (no own top-level entry; the existing menu item Bibliography under Index points internally to `o:szd.klawiter`).
 - Identifier and citation practice, received 2026-10-24, waiting for the operator's decision on the identifier scheme; the recommendation is durable knowledge still to be placed in [Merged bibliography](print-wiki-merge.md), Record model. Source: research agent on GW, ISTC, VD16 to VD18, ESTC, RISM, the Köchel catalogue online, Darwin Online, and persistent identifier practice. Target: [Merged bibliography](print-wiki-merge.md), Record model; [Plan](plan.md), M2 Identifiers. RISM is the closest precedent (its own identifier first, the printed catalogue numbers as cited references that can name several records); the recommendation is an opaque group identifier under a host-independent namespace, aliases that resolve to source records, redirects on joins and successor pages on splits, and a dataset DOI per release.
 
+- The holdings page exceeds the text-element limit of the density check at the wide size, and the operator has not accepted it. Source: density run of 2026-11-29; target: [Design](design.md#holdings-page). Candidates for the next step are a component view of the proposal network and the route of a field from passage to export.
 - Local record-to-export work continues with the [TEI corpus and handoff](status.md#promptotyping-handoff-on-29-november-2026). Use the local review evidence and [M2](plan.md#m2-merged-and-accepted) for identity and curation. The GAMS step uses the separate Wiki-only candidate. Keep print materials under `data/print/`.
 
 ## Entries
+
+### 2026-11-29 — Holdings page of the explorer
+
+- The operator asked for interactive views of the whole stock that follow from the data and, after the first cut, for a page of its own with combinable criteria. The explorer now has `bestand.html`, with one cell per Wiki content page and per print object, criteria counted per source, colouring and arrangement by criterion, a pulled-together selection, the source text of a unit with its located values and the proposed print links. [Counting](data.md#holdings-map-in-the-explorer) [Design](design.md#holdings-page) [Routes](frontend-architecture.md#local-rdf-explorer)
+- Verified: the cell test reconciles the units with the overview counts and checks the Amok proposals, and the browser smoke test passed against the running explorer in Edge at the wide and the narrow size. The project checks ran before the commit.
+- The interface plan was not presented before the build, on the operator's instruction to build and let him choose. The first-reader test of the show gate did not run.
 
 ### 2026-11-29 — In-browser source comparison and handoff
 

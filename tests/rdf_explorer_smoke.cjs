@@ -20,7 +20,7 @@ async function check() {
         concordanceRequests++;
     });
     page.on("pageerror", (error) => errors.push(error.message));
-    const base = "http://127.0.0.1:8774/";
+    const base = process.env.EXPLORER_URL || "http://127.0.0.1:8774/";
     await page.goto(base);
     await page.locator("#coverage tbody").waitFor();
     await page.locator("#date-matrix tbody").waitFor();
@@ -193,6 +193,63 @@ async function check() {
     assert.equal(
       await page.locator("#results button").first().getAttribute("data-page"),
       "529",
+    );
+    // Holdings page: criteria combine, counts stay per source, a unit opens its text.
+    await page.goto(base + "bestand.html");
+    await page.locator("#facets table").first().waitFor();
+    const sourceRow = page.locator("#quelle-0").locator("xpath=ancestor::tr");
+    assert.equal(await sourceRow.locator("td").first().innerText(), "4.758");
+    await page.locator("#abgleich-2").click();
+    await page.locator("#abgleich-3").press("Enter");
+    assert.match(await page.locator("#criteria").innerText(), /Mehrere Ziele oder/);
+    assert.equal(await sourceRow.locator("td").first().innerText(), "747");
+    assert.equal(await page.locator("#abgleich-2").getAttribute("aria-pressed"), "true");
+    assert(await page.locator("#compact-label").isVisible());
+    await page.locator("#tint").selectOption("zeit");
+    await page.locator("#arrange-farbe").click();
+    await page.locator("#compact").check();
+    const state = new URL(page.url()).searchParams;
+    assert.equal(state.get("farbe"), "zeit");
+    assert.equal(state.get("ordnung"), "farbe");
+    assert.equal(state.get("auswahl"), "zusammen");
+    assert.equal(state.get("k"), "abgleich:2.3");
+    await page.reload();
+    await page.locator("#facets table").first().waitFor();
+    assert.equal(await page.locator("#tint").inputValue(), "zeit");
+    assert.equal(await sourceRow.locator("td").first().innerText(), "747");
+    await page.locator("#holdings-map").focus();
+    await page.keyboard.press("ArrowRight");
+    await page.locator("#unit-text mark").first().waitFor();
+    assert.match(new URL(page.url()).searchParams.get("einheit"), /^w\d+$/);
+    await page.goto(base + "bestand.html?einheit=w3");
+    await page.locator("#unit-text mark").first().waitFor();
+    assert.match(await page.locator("#unit-title").innerText(), /^Amok/);
+    assert.equal(await page.locator(".links div:first-child button").count(), 5);
+    assert(
+      (await page.locator('.links [data-key="I/A/1#1"]').count()) === 1 &&
+        (await page.locator(".links line").count()) >= 2,
+    );
+    await page.locator('.links [data-key="klawiter:publication/3-1956-a"]').click();
+    assert((await page.locator("#unit-text .in-slice").count()) > 0);
+    await page.locator('.links [data-key="I/A/1#1"]').click();
+    await page.getByText(/PDF-Seite/).waitFor();
+    assert.equal(new URL(page.url()).searchParams.get("einheit"), "pI/A/1#1");
+    assert.equal(await page.locator(".links div:first-child button").count(), 2);
+    await page.locator("#holdings-search").fill("schachnovelle");
+    await page.locator("#holdings-hits button").first().waitFor();
+    await page.goto(base + "bestand.html?k=quelle:0&k=zeit:0&k=feld-Sprache:0");
+    await page.locator("#facets table").first().waitFor();
+    assert.equal(await page.locator("#criteria button").count(), 3);
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto(base + "bestand.html?k=abgleich:2.3&einheit=w3");
+    await page.locator("#unit-text mark").first().waitFor();
+    assert.equal(
+      await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+      ),
+      0,
     );
     assert.deepEqual(errors, []);
   } finally {

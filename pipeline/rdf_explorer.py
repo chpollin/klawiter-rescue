@@ -10,6 +10,7 @@ from pathlib import Path
 from tempfile import mkdtemp
 
 import curation_case_529 as case
+from rdf_explorer_cells import build_cells
 from rdf_explorer_comparison import comparison_data
 from rdf_explorer_evidence import field_profiles, merge_inventory
 from rdflib import DCTERMS, PROV, RDF, Graph
@@ -220,6 +221,10 @@ def build():
     (output / "comparison.json").write_text(
         json.dumps(comparison, ensure_ascii=False), encoding="utf8"
     )
+    projection = {
+        row["sourcePageId"]: row for row in json.loads(projection_raw)["entries"]
+    }
+    build_cells(model, concordance, projection, output)
     (output / "case-529.ttl").write_bytes(turtle)
     (output / "explorer.json").write_text(
         json.dumps(model, ensure_ascii=False), encoding="utf8"
