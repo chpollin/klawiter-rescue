@@ -1,0 +1,177 @@
+{
+  "revisions": {
+    "11": 56988,
+    "212": 4392,
+    "2035": 46602
+  },
+  "agents": {
+    "relgis": "Eugen Relgis",
+    "weiss": "E. R. Weiß",
+    "tachelet": "Koen Tachelet",
+    "wieler": "Jossi Wieler",
+    "rabes": "Anja Rabes",
+    "siuda": "Wolfgang Siuda",
+    "finn": "David Finn",
+    "buerkle": "Katja Bürkle",
+    "de-brauw": "Elsie de Brauw",
+    "anderle": "Lena Anderle",
+    "merki": "Hanna Merki",
+    "hunstein": "Stefan Hunstein",
+    "geller": "Johannes Geller",
+    "olivi": "Julian Olivi",
+    "jung": "André Jung"
+  },
+  "objects": [
+    {
+      "id": "SZDKLA.212.1",
+      "page": 212,
+      "type": "edition",
+      "title": "Tolstoi, Nietzsche: Studii",
+      "year": "1996",
+      "scope": [
+        "Translated by Eugen Relgis.",
+        "[See H 670"
+      ],
+      "credits": [
+        {
+          "code": "trl",
+          "label": "Translated by",
+          "quote": "Translated by Eugen Relgis.",
+          "agents": [
+            "relgis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edition-11-1910",
+      "page": 11,
+      "type": "edition",
+      "title": "Emile Verhaeren",
+      "year": "1910",
+      "scope": [
+        "[1910]: Insel Verlag, Leipzig",
+        "Contents: [1913 edition]"
+      ],
+      "credits": [
+        {
+          "code": "cov",
+          "label": "Cover design",
+          "quote": "Emile Verhaeren. 218/(1)p. Cover design by E. R. Weiß.",
+          "agents": [
+            "weiss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edition-11-1913",
+      "page": 11,
+      "type": "edition",
+      "title": "Emile Verhaeren",
+      "year": "1913",
+      "scope": [
+        "[1910]: Insel Verlag, Leipzig",
+        "Contents: [1913 edition]"
+      ],
+      "credits": [
+        {
+          "code": "cov",
+          "label": "Cover design",
+          "quote": "2nd, revised edition 222/(2)p. Cover design by E. R. Weiß. 1913",
+          "agents": [
+            "weiss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "text-2035",
+      "page": 2035,
+      "type": "stage-text",
+      "title": "Angst (Dramatisierung)",
+      "scope": [
+        "Angst. A dramatized version",
+        "Directed by Jossi Wieler."
+      ],
+      "credits": [
+        {
+          "code": "adp",
+          "label": "Text by",
+          "quote": "A dramatized version based on Zweig’s novella. Text by Koen Tachelet.",
+          "agents": [
+            "tachelet"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "production-2035",
+      "page": 2035,
+      "type": "stage-production",
+      "title": "Angst (Bühnenproduktion 2010)",
+      "performed": "text-2035",
+      "scope": [
+        "Directed by Jossi Wieler.",
+        "The program:"
+      ],
+      "credits": [
+        {
+          "code": "sgd",
+          "label": "Directed by",
+          "quote": "Directed by Jossi Wieler.",
+          "agents": [
+            "wieler"
+          ]
+        },
+        {
+          "code": "std",
+          "label": "Stage scenery",
+          "quote": "Stage scenery and costumes by Anja Rabes.",
+          "agents": [
+            "rabes"
+          ]
+        },
+        {
+          "code": "cst",
+          "label": "Costumes",
+          "quote": "Stage scenery and costumes by Anja Rabes.",
+          "agents": [
+            "rabes"
+          ]
+        },
+        {
+          "code": "mus",
+          "label": "Music by",
+          "quote": "Music by Wolfgang Siuda.",
+          "agents": [
+            "siuda"
+          ]
+        },
+        {
+          "code": "lgd",
+          "label": "Lighting by",
+          "quote": "Lighting by David Finn.",
+          "agents": [
+            "finn"
+          ]
+        },
+        {
+          "code": "act",
+          "label": "Starring",
+          "quote": "Starring Katja Bürkle, Elsie de Brauw, Lena Anderle, Hanna Merki, Stefan Hunstein, Johannes Geller, Julian Olivi and André Jung.",
+          "agents": [
+            "buerkle",
+            "de-brauw",
+            "anderle",
+            "merki",
+            "hunstein",
+            "geller",
+            "olivi",
+            "jung"
+          ]
+        }
+      ]
+    }
+  ]
+}

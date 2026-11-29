@@ -87,6 +87,10 @@ After all answers are saved, the comparison reads the key, checks the frozen sou
 
 The first command builds the local packet and a blank form with one row per review task. It checks the frozen inputs and retains each original claim. The response command validates the run ID, case, evidence, scope and direction, and writes a separate local handoff for the named reviewer. For a newly found Wiki counterpart, enter `klawiter:entry/<ID>` and copy at least eight words identifying the edition. The validator checks the excerpt in the frozen Wiki page, and the response retains that page as the evidence scope.
 
+## Role pilot
+
+Run `uv run --locked python pipeline/role_pilot.py` to build the TEI and Turtle for Wiki entries 212, 11 and 2035 in a fresh directory under `data/cache/role-pilot/`. Keep `roles.xml` and `roles.ttl` together so their relative fragment IRIs resolve. The command validates TEI P5, exact Wiki selectors and SHACL. See the [role pilot profile](../knowledge/tei-profile.md#role-pilot).
+
 ## Three-page SZD pilot
 
     uv run --locked python pipeline/szd_pilot.py

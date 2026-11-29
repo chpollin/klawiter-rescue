@@ -95,6 +95,12 @@ For the local staging candidate for 212, the selected Wiki year is represented i
     szdo:dateOfPublication "1996"^^xsd:gYear .
 ```
 
+## Role pilot
+
+The [role selection](../data/provenance/role-pilot-selection.json) binds each credited person and MARC relator to a unique passage within a scoped part of a pinned Wiki revision. Entry 212 uses the registered publication and the authorised SZD person IRI. Entry 11 distinguishes the 1910 and revised 1913 editions and records their separate cover credits. Entry 2035 distinguishes the adaptation text and the 2010 stage production. Its editorial programme and reviews are outside the production credit scope. The stage production groups performances of the same co-production. The local TEI person identifiers preserve the source names for the other credits.
+
+Each TEI responsibility statement identifies its target by containment, records the relator and agent pointers, and links through `@source` to an exact quotation with offsets into the selected Wiki text. The RDF projection derives each BIBFRAME Contribution from that statement and links its source to the same TEI fragment. The pilot uses package-relative IRIs for new objects and people and the recorded SZD IRIs for 212 and its translator. The role readings carry the existing Proposed status. The code checks TEI P5, quotations, role and person links, the Turtle round trip and the [role shapes](../data/schema/role-pilot-shapes.ttl). The role pilot is a local research export.
+
 ## Decision provenance in the local pilot
 
 The entry-212 projection reads the saved case graph. In that pilot, `revisionDesc/change` records each decision, including the selected statement or claim, date, reviewer and resulting value or status. A corrected Wiki field changes the bibliographic element. A corrected print reading remains at the witness level in JSON-LD and appears in the TEI decision history. A rejected identity omits the asserted relation while retaining its witness reference and recorded decision. The corpus delivery has its own editorial and ingest acceptance. [Local review journal](data.md#local-review-journal)

@@ -1,0 +1,74 @@
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix k: <https://chpollin.github.io/klawiter-rescue/vocab/curation.ttl#> .
+@prefix lrm: <http://iflastandards.info/ns/lrm/lrmer/> .
+@prefix marc: <http://id.loc.gov/vocabulary/relators/> .
+@prefix pilot: <urn:klawiter:role-pilot:> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+pilot:Contribution a sh:NodeShape ;
+    sh:targetObjectsOf bf:contribution ;
+    sh:targetClass bf:Contribution ;
+    sh:nodeKind sh:IRI ;
+    sh:class bf:Contribution ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [
+        sh:path [ sh:inversePath bf:contribution ] ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:or ( [ sh:class lrm:E4 ] [ sh:class schema:CreativeWork ] [ sh:class schema:EventSeries ] )
+    ] ;
+    sh:property [
+        sh:path bf:agent ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+        sh:or ( [ sh:class bf:Person ] [ sh:in ( <https://gams.uni-graz.at/o:szd.personen#SZDPER.1153> ) ] )
+    ] ;
+    sh:property [
+        sh:path bf:role ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( marc:trl marc:cov marc:adp marc:sgd marc:std marc:cst marc:mus marc:lgd marc:act )
+    ] ;
+    sh:property [
+        sh:path dcterms:source ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class prov:Entity ;
+        sh:node [ sh:property [
+            sh:path dcterms:isPartOf ;
+            sh:minCount 1 ; sh:maxCount 1 ; sh:class prov:Entity
+        ] ]
+    ] ;
+    sh:property [
+        sh:path k:reviewStatus ;
+        sh:hasValue k:Proposed ; sh:maxCount 1
+    ] .
+
+pilot:Edition a sh:NodeShape ;
+    sh:targetClass lrm:E4 ;
+    sh:property [ sh:path bf:contribution ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ( bf:contribution bf:role ) ; sh:in ( marc:trl marc:cov ) ] .
+
+pilot:Translation a sh:NodeShape ;
+    sh:targetNode <https://gams.uni-graz.at/o:szd.klawiter#SZDKLA.212.1> ;
+    sh:class lrm:E4 ;
+    sh:property [ sh:path ( bf:contribution bf:role ) ; sh:hasValue marc:trl ] ;
+    sh:property [
+        sh:path ( bf:contribution bf:agent ) ;
+        sh:hasValue <https://gams.uni-graz.at/o:szd.personen#SZDPER.1153>
+    ] .
+
+pilot:StageText a sh:NodeShape ;
+    sh:targetClass schema:CreativeWork ;
+    sh:property [ sh:path bf:contribution ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ( bf:contribution bf:role ) ; sh:hasValue marc:adp ] .
+
+pilot:StageProduction a sh:NodeShape ;
+    sh:targetClass schema:EventSeries ;
+    sh:property [ sh:path schema:workPerformed ; sh:minCount 1 ; sh:maxCount 1 ; sh:class schema:CreativeWork ] ;
+    sh:property [ sh:path bf:contribution ; sh:minCount 13 ; sh:maxCount 13 ] ;
+    sh:property [
+        sh:path ( bf:contribution bf:role ) ;
+        sh:in ( marc:sgd marc:std marc:cst marc:mus marc:lgd marc:act ) ;
+        sh:hasValue marc:sgd, marc:std, marc:cst, marc:mus, marc:lgd, marc:act
+    ] .
