@@ -91,6 +91,10 @@ The first command builds the local packet and a blank form with one row per revi
 
 Run `uv run --locked python pipeline/role_pilot.py` to build the TEI and Turtle for Wiki entries 212, 11 and 2035 in a fresh directory under `data/cache/role-pilot/`. Keep `roles.xml` and `roles.ttl` together so their relative fragment IRIs resolve. The command validates TEI P5, exact Wiki selectors and SHACL. See the [role pilot profile](../knowledge/tei-profile.md#role-pilot).
 
+## Local RDF case 529
+
+Run `uv run --locked python pipeline/curation_case_529.py` after generating the Wiki entry JSON-LD, the full Wiki-only TEI and the local structured print exports. The command reads the two witnesses and the existing concordance result. It writes checked Turtle, graph-equivalent JSON-LD and an IRI migration map under `data/print/derived/curation/entry-529/`. The local case instantiates the [source-bound RDF model](../knowledge/data.md#source-bound-rdf-pilot) and records no review decision. The output remains in the ignored print tree.
+
 ## Three-page SZD pilot
 
     uv run --locked python pipeline/szd_pilot.py

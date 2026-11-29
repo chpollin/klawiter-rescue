@@ -1,0 +1,114 @@
+@prefix klawiter: <https://chpollin.github.io/klawiter-rescue/id/> .
+@prefix cur: <https://example.invalid/klawiter-curation#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix lrm: <http://iflastandards.info/ns/lrm/lrmer/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+cur:samePublicationAs a rdf:Property ;
+    rdfs:comment "Relates two descriptions scoped to the same bibliographic manifestation. An open proposal records this as the reified predicate."@en .
+
+cur:reviewStatus a rdf:Property ;
+    rdfs:comment "Current editorial review state of a proposal."@en .
+
+cur:matchedField a rdf:Property ;
+    rdfs:range rdf:Property ;
+    rdfs:comment "Identifies a bibliographic property for which the matching rule reported agreement."@en .
+
+cur:WitnessShape a sh:NodeShape ;
+    sh:targetClass dcterms:BibliographicResource ;
+    sh:property [ sh:path schema:about ; sh:minCount 1 ; sh:class lrm:E4 ] .
+
+cur:WikiCategoryShape a sh:NodeShape ;
+    sh:targetSubjectsOf schema:keywords ;
+    sh:property [
+        sh:path schema:keywords ;
+        sh:class skos:Concept ;
+        sh:minCount 1 ;
+        sh:node [
+            sh:property [ sh:path skos:prefLabel ; sh:minCount 1 ] ;
+            sh:property [ sh:path skos:inScheme ; sh:hasValue klawiter:wiki-categories ]
+        ]
+    ] .
+
+cur:EditionShape a sh:NodeShape ;
+    sh:targetClass lrm:E4 ;
+    sh:property [ sh:path dcterms:title ; sh:minCount 1 ] ;
+    sh:property [ sh:path dcterms:issued ; sh:minCount 1 ; sh:datatype xsd:gYear ] ;
+    sh:property [ sh:path dcterms:extent ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path schema:publisher ; sh:minCount 1 ; sh:class schema:Organization ] ;
+    sh:property [ sh:path ( schema:publication schema:location ) ; sh:minCount 1 ] .
+
+cur:ExpressionShape a sh:NodeShape ;
+    sh:targetClass lrm:E3 ;
+    sh:property [ sh:path lrm:R3 ; sh:minCount 1 ; sh:class lrm:E4 ] ;
+    sh:property [ sh:path lrm:R2i ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path schema:translator ; sh:minCount 1 ; sh:class schema:Person ] ;
+    sh:sparql [
+        sh:message "Every direct translation credit must have a source-bound statement." ;
+        sh:select """
+            PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+            PREFIX dcterms: <http://purl.org/dc/terms/>
+            PREFIX schema: <https://schema.org/>
+            SELECT $this WHERE {
+                $this schema:translator ?agent .
+                FILTER NOT EXISTS {
+                    ?statement rdf:subject $this ;
+                        rdf:predicate schema:translator ;
+                        rdf:object ?agent ;
+                        dcterms:source ?source .
+                }
+            }
+        """
+    ] .
+
+cur:ProposalShape a sh:NodeShape ;
+    sh:targetSubjectsOf cur:reviewStatus ;
+    sh:class prov:Entity ;
+    sh:nodeKind sh:IRI ;
+    sh:property [
+        sh:path rdf:subject ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class lrm:E4 ; sh:disjoint rdf:object
+    ] ;
+    sh:property [ sh:path rdf:predicate ; sh:hasValue cur:samePublicationAs ; sh:maxCount 1 ] ;
+    sh:property [ sh:path rdf:object ; sh:minCount 1 ; sh:maxCount 1 ; sh:class lrm:E4 ] ;
+    sh:property [ sh:path cur:reviewStatus ; sh:maxCount 1 ; sh:hasValue "proposed" ] ;
+    sh:property [
+        sh:path prov:wasDerivedFrom ; sh:minCount 2 ; sh:maxCount 2 ;
+        sh:class dcterms:BibliographicResource
+    ] ;
+    sh:property [ sh:path cur:matchedField ; sh:hasValue dcterms:title ] ;
+    sh:property [ sh:path cur:matchedField ; sh:hasValue dcterms:issued ] ;
+    sh:property [ sh:path cur:matchedField ; sh:nodeKind sh:IRI ] ;
+    sh:property [
+        sh:path ( prov:wasGeneratedBy prov:qualifiedAssociation prov:agent ) ;
+        sh:minCount 1 ; sh:class prov:SoftwareAgent
+    ] ;
+    sh:property [
+        sh:path ( prov:wasGeneratedBy prov:qualifiedAssociation prov:hadPlan ) ;
+        sh:minCount 1 ; sh:class prov:Plan
+    ] ;
+    sh:sparql [
+        sh:message "Each proposed edition needs its source witness. An open proposal cannot assert the relation." ;
+        sh:select """
+            PREFIX cur: <https://example.invalid/klawiter-curation#>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
+            PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+            PREFIX schema: <https://schema.org/>
+            PREFIX owl: <http://www.w3.org/2002/07/owl#>
+            SELECT $this WHERE {
+                $this rdf:subject ?print ; rdf:object ?wiki .
+                FILTER (
+                    NOT EXISTS { $this prov:wasDerivedFrom/schema:about ?print } ||
+                    NOT EXISTS { $this prov:wasDerivedFrom/schema:about ?wiki } ||
+                    EXISTS { ?print (cur:samePublicationAs|owl:sameAs) ?wiki } ||
+                    EXISTS { ?wiki (cur:samePublicationAs|owl:sameAs) ?print }
+                )
+            }
+        """
+    ] .

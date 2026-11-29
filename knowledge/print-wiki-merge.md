@@ -52,6 +52,12 @@ Every claim names its producer, and the producer's class keeps three kinds of st
 
 The claim schema of the reconciliation layer serves two entity types today and exists in two forms. A shared schema keyed by claim, with subject, predicate, object, evidence selector and hash, typed producer, the state `proposed` and the decision chain, precedes the first claims between records.
 
+## RDF proposals and provenance
+
+A pending publication match is a `prov:Entity` with an IRI under the project data namespace. The RDF subject, predicate and object describe the proposed relationship. The graph leaves the relationship unasserted. `prov:wasDerivedFrom` identifies the two exact source witnesses. A qualified PROV association identifies the generating software and the rule it applied as a `prov:Plan`. Software and rule IRIs can be reused across proposals. The `prov:used` property is available when inputs of a complete shared run are recorded. A later review can refer to the proposal IRI to record its own decision.
+
+The provisional curation namespace defines `samePublicationAs`, `reviewStatus` and `matchedField`. The last property identifies the RDF field for which the concordance reported agreement, including title, year and the qualifying secondary evidence. The comparison concerns the publications described by the witnesses. In the 529 local trial, each translation credit points to its own source, and the terminal bracketed notation from the print witness remains literal and unresolved. The generated Turtle, graph-equivalent JSON-LD and IRI migration map stay in the ignored print tree. See the [local command](../pipeline/README.md#local-rdf-case-529).
+
 ## Local merge experiment
 
 The [merge lab](../pipeline/README.md#local-merge-experiment) reads the current Wiki publication layer, the local print objects and p07 claims. It checks source-key uniqueness and reports same-source candidates under two blocking rules. Title and year provide the broader block. Requiring place and publisher narrows it to records with all four values. The Wiki uses scoped publications where available and page records elsewhere. Print requires one unambiguous local imprint for the strict block. The report keeps differing readings of subtitle, extent, language and printing visible. A candidate block is a search aid and confers no bibliographic identity.

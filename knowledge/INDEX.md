@@ -85,6 +85,7 @@ These are dated observations. Follow their status links before acting on an old 
 - Data work: [Data and model](data.md) → [Pipeline architecture](pipeline-architecture.md) → [Testing](testing.md).
 - SZD delivery: [Manifestation and impression](data.md#manifestation-and-impression) → [TEI profile](tei-profile.md#registered-editions-and-selected-values) → [Roles](tei-profile.md#role-pilot) → [Discovery trials](specification.md#szd-discovery-trials).
 - Interface work: [Specification](specification.md) → [Design](design.md) → [Frontend architecture](frontend-architecture.md) → [Testing](testing.md).
+- RDF comparison: [Source-bound RDF model](data.md#source-bound-rdf-pilot) → [Proposal provenance](print-wiki-merge.md#rdf-proposals-and-provenance) → [Local command](../pipeline/README.md#local-rdf-case-529).
 - Print volumes: [Merged bibliography](print-wiki-merge.md) → [Print volumes](print-volumes.md) → [Print pipeline](print-pipeline.md) → [Data and model](data.md) → [Design](design.md#card-workbench).
 - Acceptance and authority: [Governance](governance.md#what-the-operator-accepts) → [Merged bibliography](print-wiki-merge.md#goal) → [Status](status.md).
 

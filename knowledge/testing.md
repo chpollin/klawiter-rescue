@@ -127,6 +127,10 @@ Gate 2 checks:
 
 `tests/test_rdf_field_preservation.py` expands JSON-LD with RDFLib and asserts the exact nested source-summary and contested-evidence literals, links and registered vocabulary terms, including the `klawiter:hasContestedClaim` reference of a flat place node under an open claim. A valid top-level JSON document alone does not detect a child property silently dropped during RDF expansion.
 
+### Source-bound RDF case 529
+
+Run the [local export](../pipeline/README.md#local-rdf-case-529) with the real Wiki and print exports available. It validates source anchors, the print record checksum, concordance evidence and SHACL, then checks that both Turtle and JSON-LD round-trip to the same graph. The regression test rejects an asserted identity for an open proposal and checks the separate witnesses, SKOS category and IRI migration map. The local print test is skipped when the rights-restricted inputs are absent.
+
 ### Frontend Logic
 
 `tests/test_frontend_logic.py` automatically discovers every `tests/*.test.js` behavior file and runs `node --check` for every `docs/js/*.js` module. Adding a file needs no manual Python bridge entry.

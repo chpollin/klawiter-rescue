@@ -41,6 +41,11 @@ Results that arrived from agents, sessions or research and still wait to be chec
 
 ## Entries
 
+### 2026-11-29 — Source-bound RDF case 529
+
+- Built a local projection for the Wiki and print witnesses, their independently described editions and their source-backed translation credits. It uses SKOS for the original Wiki category and PROV for the machine-generated publication match. Both serializations implement the same graph, and an IRI migration map preserves the previous export identifiers.
+- Kept the unresolved print notation literal. No review event, SZD organisation match for the publisher or registry entry for the edition was created. The [data model](data.md#source-bound-rdf-pilot), [merge profile](print-wiki-merge.md#rdf-proposals-and-provenance) and [local command](../pipeline/README.md#local-rdf-case-529) record the implementation and the rights boundary.
+
 ### 2026-11-29 — Cataloguing boundaries and role projections
 
 - Curated the model and delivery documents against the pilot code, the Wiki passages and the cited cataloguing and RDF specifications. The [data model](data.md#manifestation-and-impression) records the distinction between a reprint statement, a documented manifestation and a particular exemplar. The 1910 impression of entry 11 remains a scoped reading.

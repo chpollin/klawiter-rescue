@@ -107,6 +107,10 @@ For the local staging candidate for 212, the selected Wiki year is represented i
     szdo:dateOfPublication "1996"^^xsd:gYear .
 ```
 
+## Local case 529 and the SZD boundary
+
+The [source-bound RDF case](data.md#source-bound-rdf-pilot) adds a local comparison of two witnesses, direct expression roles, a SKOS concept for the Wiki category and a pending PROV proposal. This case sits outside the Wiki-only SZD delivery. A synthetic TEI anchor in the full Wiki export does not register a SZD edition. Page 529 has no assigned PID fragment in the edition pilot register. The registered edition and person links and the two pilot projections from the same TEI remain in force, including the direct translation credit for 212. Any later ingest follows the Wiki-only GAMS Staging path and requires read-back. No print statements or match proposals from 529 enter the ingest package.
+
 ## Role pilot
 
 The separate role command emits `roles.xml` and `roles.ttl` as a pair. The Turtle uses relative links to the companion TEI. Keep the files together when reading the graph. The selection for this research export is independent of the edition pilot's `SZDKLA.xml` selection.
