@@ -61,8 +61,27 @@
               <p id="selection" aria-live="polite"></p>
               <div id="provenance"></div>
             </section>
+            <details class="counting combinations" id="combinations">
+              <summary>Exakte Feldkombinationen</summary>
+              <div class="heading">
+                <p id="combination-scope" aria-live="polite"></p>
+                <label
+                  >Auswahl
+                  <select id="combination-filter">
+                    <option value="all">Alle Kombinationen</option>
+                    <option value="with">Mit gewähltem Feld</option>
+                    <option value="without">Ohne gewähltes Feld</option>
+                  </select></label
+                >
+              </div>
+              <p>
+                Aufgeführt sind die belegten Felder. Alle übrigen Felder sind in
+                dieser Gruppe leer.
+              </p>
+              <div id="combination-results"></div>
+            </details>
             <details class="counting">
-              <summary><span aria-hidden="true">ⓘ</span> Zählweise</summary>
+              <summary>Zählweise</summary>
               <ul>
                 <li>
                   Der Druckabgleich zählt verschiedene vorgeschlagene Wiki-Ziele

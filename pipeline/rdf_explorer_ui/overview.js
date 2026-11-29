@@ -91,6 +91,12 @@ function init(data) {
   const fullMatrix = $("full-matrix");
   fullMatrix.checked = params.get("matrix") === "alle";
 
+  const combinationPanel = $("combinations");
+  const combinationFilter = $("combination-filter");
+  combinationPanel.open = params.get("ansicht") === "kombinationen";
+  if (["with", "without"].includes(params.get("belegung")))
+    combinationFilter.value = params.get("belegung");
+
   function persist() {
     const url = new URL(location.href);
     url.search = "";
@@ -101,6 +107,9 @@ function init(data) {
       url.searchParams.set("merkmal", state.field);
     if ($("scale").value === "share") url.searchParams.set("skala", "anteil");
     if (fullMatrix.checked) url.searchParams.set("matrix", "alle");
+    if (combinationPanel.open) url.searchParams.set("ansicht", "kombinationen");
+    if (combinationFilter.value !== "all")
+      url.searchParams.set("belegung", combinationFilter.value);
     $("reset").disabled = !url.search;
     history.replaceState(null, "", url);
   }
@@ -111,14 +120,17 @@ function init(data) {
       (n, section) => n + section.total,
       0,
     );
+    const allPages = Object.values(data.scopes.all).reduce(
+      (n, section) => n + section.total,
+      0,
+    );
     $("population").textContent =
-      count.format(scopedTotal) +
-      " Wiki-Seiten" +
-      (state.scope === "all"
-        ? ""
-        : state.scope === "one"
-          ? " aus Druckobjekten mit einem vorgeschlagenen Ziel"
-          : " aus Druckobjekten mit mehreren vorgeschlagenen Zielen");
+      state.scope === "all"
+        ? count.format(scopedTotal) + " Wiki-Seiten"
+        : count.format(scopedTotal) +
+          " von " +
+          count.format(allPages) +
+          " Wiki-Seiten";
 
     mobileField.value = state.field;
     table.classList.toggle("full-matrix", fullMatrix.checked);
@@ -178,6 +190,7 @@ function init(data) {
     table.replaceChildren(head, body);
     drawProvenance(scope[state.kind]);
     drawMatches();
+    if (combinationPanel.open) drawCombinations(scope[state.kind]);
     persist();
     if (focusId) $(focusId)?.focus({ preventScroll: true });
   }
@@ -265,6 +278,62 @@ function init(data) {
     }
   }
 
+  function drawCombinations(section) {
+    const total = section?.total || 0;
+    const bit = 1 << data.fields.indexOf(state.field);
+    const filter = combinationFilter.value;
+    const rows = Object.entries(section?.combinations || {})
+      .filter(
+        ([mask]) =>
+          filter === "all" ||
+          Boolean(Number(mask) & bit) === (filter === "with"),
+      )
+      .sort(
+        ([a, countA], [b, countB]) => countB - countA || Number(a) - Number(b),
+      );
+    const shown = rows.reduce((n, [, pages]) => n + pages, 0);
+    const label = fieldLabel(state.field);
+    combinationFilter.options[1].text = "Mit " + label;
+    combinationFilter.options[2].text = "Ohne " + label;
+    $("combination-scope").textContent =
+      kinds[state.kind] +
+      " / " +
+      count.format(shown) +
+      " von " +
+      count.format(total) +
+      " Wiki-Seiten";
+    const plot = $("combination-results");
+    plot.replaceChildren();
+    if (!rows.length) {
+      plot.append(node("p", "Keine Wiki-Seiten für diese Auswahl."));
+      return;
+    }
+    const table = node("table");
+    const head = table.createTHead().insertRow();
+    for (const label of ["Belegte Felder", "Seiten", "Anteil"]) {
+      const th = node("th", label);
+      th.scope = "col";
+      head.append(th);
+    }
+    const body = table.createTBody();
+    for (const [mask, pages] of rows) {
+      const fields = data.fields.filter(
+        (field, index) => Number(mask) & (1 << index),
+      );
+      const row = body.insertRow();
+      const labels = node(
+        "th",
+        fields.map(fieldLabel).join(", ") || "Keines der sechs Felder",
+      );
+      labels.scope = "row";
+      const share = node("td", percent.format(pages / total));
+      share.className = "combination-share";
+      share.style.setProperty("--share", (100 * pages) / total + "%");
+      row.append(labels, node("td", count.format(pages)), share);
+    }
+    plot.append(table);
+  }
+
   function drawMatches() {
     const total = sum(data.printCounts);
     $("print-total").textContent =
@@ -317,7 +386,18 @@ function init(data) {
     Object.assign(state, defaults);
     $("scale").value = "count";
     fullMatrix.checked = false;
+    combinationPanel.open = false;
+    combinationFilter.value = "all";
     render("all-wiki");
+  };
+  combinationPanel.ontoggle = () => {
+    if (combinationPanel.open)
+      drawCombinations(data.scopes[state.scope][state.kind]);
+    persist();
+  };
+  combinationFilter.onchange = () => {
+    drawCombinations(data.scopes[state.scope][state.kind]);
+    persist();
   };
   $("scale").onchange = () => {
     drawProvenance(data.scopes[state.scope][state.kind]);

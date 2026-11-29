@@ -41,6 +41,10 @@ Results that arrived from agents, sessions or research and still wait to be chec
 
 ## Entries
 
+### 2026-11-29 — Exact field combinations in the Explorer
+
+The active print selection now shows its Wiki page count alongside the full Wiki content population. The optional combinations view groups pages by their complete pattern of occupied fields. Filtering by the active field narrows the list and preserves its denominator. The [counting rules](data.md#rdf-explorer-counting-rules) define both the partition and its percentages. The aggregate tests verify that the partition reproduces every matrix numerator and denominator.
+
 ### 2026-11-29 — Aggregate RDF explorer and knowledge reconciliation
 
 - Decision: the RDF explorer is for Distant Reading. Record-level comparison, correction and export are requirements for the Rescue Tool. The earlier individual-record prototype remains reachable through its existing links.

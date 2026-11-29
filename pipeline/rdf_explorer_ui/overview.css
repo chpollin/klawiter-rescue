@@ -302,3 +302,31 @@ td {
     width: 9rem;
   }
 }
+
+.combinations .heading {
+  margin-top: 0.6rem;
+}
+.combinations th[scope="row"] {
+  position: static;
+}
+.combinations table {
+  border-spacing: 0;
+}
+.combinations :is(th, td) {
+  padding: 0.38rem 0.3rem;
+  border-bottom: 1px solid var(--rule);
+}
+.combinations :is(th, td):not(:first-child) {
+  text-align: right;
+  min-width: 0;
+  width: 4.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.combination-share {
+  background: linear-gradient(
+    to right,
+    #ecdee3 var(--share),
+    transparent var(--share)
+  );
+}

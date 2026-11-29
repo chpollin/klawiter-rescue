@@ -65,6 +65,19 @@ def test_local_explorer_snapshot():
         assert sum(row["total"] for row in overview["scopes"][scope].values()) == sum(
             p["id"] in target_ids for p in model["pages"]
         )
+    for scope in overview["scopes"].values():
+        for section in scope.values():
+            assert sum(section["combinations"].values()) == section["total"]
+            for index, field in enumerate(overview["fields"]):
+                measured = sum(
+                    pages
+                    for mask, pages in section["combinations"].items()
+                    if mask & (1 << index)
+                )
+                assert measured == sum(
+                    sum(evidence.values())
+                    for evidence in section["fields"].get(field, {}).values()
+                )
     publisher_breakdown = overview["scopes"]["all"]["edition-page"]["fields"]["Verlag"]
     assert sum(sum(counts.values()) for counts in publisher_breakdown.values()) == sum(
         "Verlag" in p["values"] for p in pages

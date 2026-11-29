@@ -30,6 +30,29 @@ async function check() {
       await page.locator("#match-many").getAttribute("aria-pressed"),
       "true",
     );
+    assert.match(
+      await page.locator("#population").innerText(),
+      /von .* Wiki-Seiten/,
+    );
+    await page.locator("#combinations summary").click();
+    const combined = await page.locator("#combination-scope").innerText();
+    await page.locator("#combination-filter").selectOption("without");
+    assert.notEqual(
+      await page.locator("#combination-scope").innerText(),
+      combined,
+    );
+    assert(
+      (
+        await page.locator("#combination-results tbody th").allTextContents()
+      ).every((label) => !label.includes("Verlag")),
+    );
+    await page.reload();
+    await page.locator("#combination-results tbody").waitFor();
+    assert.equal(
+      await page.locator("#combination-filter").inputValue(),
+      "without",
+    );
+    await page.locator("#combinations summary").click();
     await page.locator("#cell-edition-page-1").click();
     assert.match(await page.locator("#selection").innerText(), /Sprache/);
     await page.locator("#scale").selectOption("share");

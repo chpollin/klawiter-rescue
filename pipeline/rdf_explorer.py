@@ -167,8 +167,17 @@ def overview_data(model, concordance):
         for page in model["pages"]:
             if key != "all" and page["id"] not in targets[key]:
                 continue
-            section = sections.setdefault(page["kind"], {"total": 0, "fields": {}})
+            section = sections.setdefault(
+                page["kind"], {"total": 0, "fields": {}, "combinations": {}}
+            )
             section["total"] += 1
+            mask = sum(
+                1 << index
+                for index, field in enumerate(model["fields"])
+                if field in page["values"]
+            )
+            combinations = section["combinations"]
+            combinations[mask] = combinations.get(mask, 0) + 1
             for field in page["values"]:
                 values = section["fields"].setdefault(field, {})
                 profile = page["profiles"][field]
