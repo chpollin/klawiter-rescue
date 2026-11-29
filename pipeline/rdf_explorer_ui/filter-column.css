@@ -1,29 +1,42 @@
 /* Filter column of the dashboard and bestand.html (filter-column.js) and the
    tooltip of the selection core. Tokens come from overview.css. */
 .filters {
+  --wiki-bar: #6f6460;
+  --print-bar: #9b8f88;
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
   min-height: 0;
   font-size: 0.84rem;
 }
 .filter-head,
-.filter-row {
+.filter-dim.is-open .filter-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 4.2rem 4.2rem;
+  grid-template-columns: minmax(0, 1fr) 4.6rem 4.6rem;
   column-gap: 0.4rem;
   align-items: center;
 }
-/* The head line holds the active criteria at the left and the two column
-   heads at the right; it keeps one line's height whatever is chosen. */
+/* The head line holds the active criteria at the left and the key of the two
+   bars at the right; it keeps one line's height whatever is chosen. */
 .filter-head {
   position: relative;
   min-height: 1.5rem;
 }
 .filter-units {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
   color: var(--muted);
   font-size: 0.7rem;
-  text-align: center;
+}
+.filter-units::before {
+  content: "";
+  flex: none;
+  width: 0.3rem;
+  height: 0.6rem;
+  background: var(--wiki-bar);
+}
+.filter-units + .filter-units::before {
+  background: var(--print-bar);
 }
 .filter-criteria {
   min-width: 0;
@@ -95,70 +108,183 @@
 .filter-criteria.is-open #criteria button {
   white-space: normal;
 }
+
+/* A line at rest: the name, then one switch per category in a strip. */
 .filter-dim {
   display: grid;
-  padding-block: 0.25rem 0.35rem;
-  border-bottom: 1px solid var(--rule);
+  grid-template-columns: 7.4rem minmax(0, 1fr);
+  column-gap: 0.4rem;
+  align-items: center;
+  padding-block: 0.12rem;
+  border-top: 1px solid var(--rule);
 }
-.filter-dim:last-child {
-  border-bottom: 0;
+.filter-dim.is-open {
+  grid-template-columns: minmax(0, 1fr);
+  padding-bottom: 0.25rem;
 }
 .filter-name {
   display: flex;
   align-items: center;
-  min-height: 1.55rem;
+  min-width: 0;
+  min-height: 1.4rem;
+}
+.filter-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+  border: 0;
+  padding: 0 0.15rem 0 0;
   font-weight: 600;
+  text-align: left;
+}
+.filter-toggle::before {
+  content: "▸";
+  flex: none;
+  width: 0.7rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+.filter-toggle[aria-expanded="true"]::before {
+  content: "▾";
+}
+.filter-toggle[aria-disabled="true"] {
+  cursor: default;
+}
+.filter-toggle[aria-disabled="true"]::before {
+  color: var(--rule);
+}
+.filter-toggle > span {
+  line-height: 1.15;
+}
+.filter-toggle:not([aria-disabled="true"]):hover > span {
+  text-decoration: underline;
 }
 .filter-name select {
-  padding-block: 0.05rem;
+  min-width: 0;
+  max-width: 100%;
+  padding-block: 0.02rem;
+  padding-inline: 0.25rem;
   font-size: 0.84rem;
   font-weight: 600;
 }
+.filter-dim.is-open .filter-name select {
+  max-width: 14rem;
+}
+.filter-toggle[hidden],
+.filter-rows[hidden],
+.filter-dim[hidden] {
+  display: none;
+}
+.filter-rows {
+  display: flex;
+  gap: 1px;
+  min-width: 0;
+  height: 1.15rem;
+  overflow: hidden;
+}
+.filter-dim.is-open .filter-rows {
+  display: grid;
+  height: auto;
+  overflow: visible;
+}
 .filter-row {
-  width: 100%;
-  border: 0;
-  border-radius: 0.15rem;
-  padding: 0.06rem 0.3rem;
-  font-size: inherit;
-  line-height: 1.25;
-  text-align: left;
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 1px;
+  min-width: 0;
+  padding: 0.08rem 0.1rem;
+  border-radius: 0.12rem;
+  background: #f1ece6;
+  cursor: pointer;
 }
 .filter-row.side-break {
-  margin-top: 0.3rem;
-  box-shadow: 0 -0.15rem 0 -0.08rem var(--rule);
+  margin-inline-start: 0.25rem;
+}
+/* At rest the name of a switch is read out and shown in its tooltip. */
+.filter-row .filter-label.visually-hidden {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.filter-row .filter-bar {
+  flex: none;
+  width: 0.22rem;
+  height: var(--h, 0%);
+  min-height: 1px;
+  background: var(--wiki-bar);
+}
+.filter-row .filter-bar + .filter-bar {
+  background: var(--print-bar);
 }
 .filter-row:hover {
-  background: #f0e7e8;
+  background: #e8dcde;
 }
 .filter-row[aria-pressed="true"] {
   background: var(--accent);
+}
+.filter-row[aria-pressed="true"] .filter-bar {
+  background: #fff;
+}
+
+/* An open line: one row per category with its name and two bars. */
+.filter-dim.is-open .filter-row {
+  padding: 0.02rem 0.3rem;
+  background: transparent;
+  line-height: 1.2;
+}
+.filter-dim.is-open .filter-row.side-break {
+  margin: 0.2rem 0 0;
+  box-shadow: 0 -0.12rem 0 -0.06rem var(--rule);
+}
+.filter-dim.is-open .filter-row:hover {
+  background: #f0e7e8;
+}
+.filter-dim.is-open .filter-row[aria-pressed="true"] {
+  background: var(--accent);
   color: #fff;
 }
-.filter-label {
+.filter-dim.is-open .filter-label {
+  position: static;
   display: flex;
+  width: auto;
+  height: auto;
   min-width: 0;
+  clip-path: none;
 }
-.filter-label > span {
+.filter-dim.is-open .filter-label > span {
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.filter-row[hidden],
-.filter-dim[hidden] {
-  display: none;
-}
 /* The bars only count, so they take the neutral count role, not a category hue. */
-.filter-bar {
-  height: 0.5rem;
+.filter-dim.is-open .filter-bar {
+  width: auto;
+  height: 0.45rem;
   background: linear-gradient(
       to right,
-      #877b74 var(--w, 0%),
+      var(--wiki-bar) var(--w, 0%),
       transparent var(--w, 0%)
     ),
     #eee7e1;
 }
-.filter-row[aria-pressed="true"] .filter-bar {
+.filter-dim.is-open .filter-bar + .filter-bar {
+  background: linear-gradient(
+      to right,
+      var(--print-bar) var(--w, 0%),
+      transparent var(--w, 0%)
+    ),
+    #eee7e1;
+}
+.filter-dim.is-open .filter-row[aria-pressed="true"] .filter-bar {
   background: linear-gradient(
       to right,
       #fff var(--w, 0%),
@@ -166,17 +292,10 @@
     ),
     rgb(255 255 255 / 0.12);
 }
-/* bestand.html keeps the rows of the colouring dimension and puts its colour
-   at each row, so the legend stands in the control that filters. */
-.filter-dim.is-swatched .filter-label::before {
-  content: "";
-  flex: none;
-  align-self: center;
-  width: 0.62rem;
-  height: 0.62rem;
-  margin-inline-end: 0.35rem;
-  background: var(--fill, transparent);
-  outline: 1px solid rgb(48 40 38 / 0.28);
+.filter-row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  z-index: 1;
 }
 .dash-tip {
   position: fixed;

@@ -14,7 +14,21 @@
   <body>
     <main>
       <header>
-        <h1>Klawiter <span>Bestand</span></h1>
+        <!-- The title line carries the path of the zoomed map (Bestand ›
+             Hauptband › F Fiction); its segments return to the wider view. -->
+        <h1>Klawiter <span id="crumb-root">Bestand</span></h1>
+        <nav id="crumbs" class="crumbs" aria-label="Ausschnitt der Karte" hidden></nav>
+        <!-- The search finds a unit and opens the page of the map that holds it. -->
+        <div class="holdings-search" role="search">
+          <input
+            id="holdings-search"
+            type="search"
+            autocomplete="off"
+            aria-label="Titel oder Druckadresse suchen"
+            placeholder="Titel oder Druckadresse"
+          />
+          <ul id="holdings-hits" hidden></ul>
+        </div>
         <nav class="header-actions" aria-label="Ansichten">
           <a href="dashboard.html">Dashboard</a>
           <a href="bestand.html" aria-current="page">Bestand</a>
@@ -41,43 +55,30 @@
                 <button id="criteria-clear" type="button" hidden>Alle entfernen</button>
               </div>
             </div>
-            <span class="filter-units" aria-hidden="true">Wiki-Seiten</span>
-            <span class="filter-units" aria-hidden="true">Druckobjekte</span>
+            <span class="filter-units">Wiki-Seiten</span>
+            <span class="filter-units">Druckobjekte</span>
           </div>
           <div id="filter-dims"></div>
         </aside>
         <div class="holdings-main">
+          <!-- One row: the colouring, the arrangement of the cells and the
+               key, whose categories highlight and switch their cells. -->
           <div class="holdings-bar">
-            <div class="holdings-tools">
-              <label>Färbung <select id="tint"></select></label>
-              <div role="group" aria-label="Anordnung der Zellen">
-                <button id="arrange-quelle" type="button">Nach Gliederung</button
-                ><button id="arrange-farbe" type="button">Nach Färbung</button>
-              </div>
-              <label id="compact-label" hidden
-                ><input id="compact" type="checkbox" /> Auswahl zusammenziehen</label
-              >
+            <select id="tint" aria-label="Färbung der Karte"></select>
+            <div role="group" aria-label="Anordnung der Zellen">
+              <button id="arrange-quelle" type="button">Nach Gliederung</button
+              ><button id="arrange-farbe" type="button">Nach Farbe</button>
             </div>
-            <div class="holdings-search">
-              <input
-                id="holdings-search"
-                type="search"
-                autocomplete="off"
-                aria-label="Titel oder Druckadresse suchen"
-                placeholder="Titel oder Druckadresse"
-              />
-              <ul id="holdings-hits" hidden></ul>
-            </div>
+            <label id="compact-label" hidden
+              ><input id="compact" type="checkbox" /> Nur Auswahl</label
+            >
+            <span id="holdings-legend" role="toolbar" aria-label="Farben der Karte"></span>
+            <span id="holdings-hint" class="holdings-hint"></span>
           </div>
           <div class="holdings-figure">
-            <canvas
-              id="holdings-map"
-              tabindex="0"
-              role="application"
-              aria-label="Bestandskarte, eine Zelle je Wiki-Seite und Druckobjekt. Pfeiltasten wählen eine Zelle."
-              aria-describedby="holdings-size"
-            ></canvas>
+            <canvas id="holdings-map" tabindex="0" role="application" aria-describedby="holdings-size"></canvas>
             <span id="holdings-size" class="holdings-size" aria-live="polite"></span>
+            <span id="holdings-focus" class="holdings-size" aria-live="polite"></span>
             <div id="holdings-tip" hidden></div>
           </div>
           <div id="unit" aria-live="polite" hidden>

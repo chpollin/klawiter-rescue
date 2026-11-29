@@ -3,9 +3,51 @@
    from filter-column.css, the publication timeline from works-timeline.css. */
 .holdings {
   display: grid;
-  grid-template-columns: 19.5rem minmax(0, 1fr);
+  grid-template-columns: 18rem minmax(0, 1fr);
   gap: clamp(1rem, 2.4vw, 2.2rem);
-  padding-top: 0.9rem;
+  padding-top: 0.6rem;
+}
+/* The path of the zoomed map continues the title line; the search stands
+   before the views. */
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  margin-inline-start: -0.5rem;
+  color: var(--accent);
+  font:
+    400 0.95rem "Segoe UI",
+    sans-serif;
+}
+.crumbs[hidden] {
+  display: none;
+}
+h1 a,
+.crumbs a {
+  color: var(--accent);
+}
+.crumbs [aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.crumb-step {
+  color: var(--muted);
+}
+.crumb-page {
+  border: 0;
+  padding: 0 0.2rem;
+  color: var(--accent);
+  font-size: 1.05rem;
+  line-height: 1;
+}
+.crumb-page:disabled {
+  color: var(--rule);
+  opacity: 1;
+}
+.crumb-sheet {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 .holdings[hidden] {
   display: none;
@@ -33,23 +75,57 @@
 .holdings-main {
   min-width: 0;
 }
+/* One row: colouring, arrangement and the key of the colouring, which stands
+   in the control that chooses it. */
 .holdings-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.45rem 1.2rem;
-  margin-bottom: 0.6rem;
-  font-size: 0.88rem;
+  gap: 0.3rem 0.55rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.84rem;
 }
-.holdings-tools {
-  display: flex;
-  flex-wrap: wrap;
+.holdings-bar select {
+  max-width: 12rem;
+  padding-block: 0.1rem;
+  font-size: 0.84rem;
+}
+.holdings-bar label {
+  white-space: nowrap;
+}
+#holdings-legend {
+  display: contents;
+}
+.holdings-hint {
+  margin-inline-start: auto;
+  color: var(--muted);
+}
+.holdings-hint:empty {
+  display: none;
+}
+.key-item {
+  display: inline-flex;
   align-items: center;
-  gap: 0.35rem 0.5rem;
+  gap: 0.3rem;
+  border-radius: 0.15rem;
+  padding: 0.02rem 0.25rem;
+  white-space: nowrap;
+  cursor: pointer;
 }
-.holdings-tools {
-  gap: 0.35rem 1rem;
+.key-item::before {
+  content: "";
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--fill, transparent);
+  outline: 1px solid rgb(48 40 38 / 0.28);
+}
+.key-item:hover {
+  background: #f0e7e8;
+}
+.key-item[aria-pressed="true"] {
+  background: var(--accent);
+  color: #fff;
 }
 #compact-label[hidden],
 #list-more[hidden] {
@@ -62,30 +138,35 @@
   border-radius: 0.2rem;
   padding: 0.2rem 0.55rem;
 }
-.holdings-tools [role="group"] button {
-  border: 1px solid #9f9089;
-  padding: 0.24rem 0.6rem;
+.holdings-bar [role="group"] {
+  display: flex;
 }
-.holdings-tools [role="group"] button:first-child {
+.holdings-bar [role="group"] button {
+  border: 1px solid #9f9089;
+  padding: 0.1rem 0.45rem;
+  white-space: nowrap;
+}
+.holdings-bar [role="group"] button:first-child {
   border-radius: 0.2rem 0 0 0.2rem;
   border-inline-end: 0;
 }
-.holdings-tools [role="group"] button:last-child {
+.holdings-bar [role="group"] button:last-child {
   border-radius: 0 0.2rem 0.2rem 0;
 }
-.holdings-tools [role="group"] button[aria-pressed="true"] {
+.holdings-bar [role="group"] button[aria-pressed="true"] {
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
 }
 .holdings-search {
   position: relative;
+  margin-inline-start: auto;
 }
 .holdings-search input {
   font: inherit;
-  font-size: 1rem;
-  width: min(15rem, 62vw);
-  padding: 0.22rem 0.5rem;
+  font-size: 0.9rem;
+  width: min(14rem, 62vw);
+  padding: 0.1rem 0.45rem;
   border: 1px solid #9f9089;
   border-radius: 0.2rem;
   background: #fff;
@@ -354,6 +435,7 @@
   }
   .holdings-bar {
     order: 1;
+    flex-wrap: wrap;
   }
   .holdings-figure {
     order: 2;

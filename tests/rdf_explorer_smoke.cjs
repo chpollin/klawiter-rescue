@@ -138,8 +138,10 @@ async function check() {
     await page.locator("#tint").selectOption("zeit");
     await page.locator("#arrange-farbe").click();
     await page.locator("#compact").check();
-    // The colouring keeps its rows in the filter column and marks them with its colours.
-    assert(await page.locator('.filter-dim.is-swatched [data-key="zeit"]').first().isVisible());
+    // The key at the map names the colouring's categories; the filter column
+    // leaves that dimension out rather than repeat it.
+    assert.match(await page.locator("#holdings-legend").innerText(), /1920–1949/);
+    assert(await page.locator("#filter-rows-zeit").isHidden());
     const state = new URL(page.url()).searchParams;
     assert.equal(state.get("farbe"), "zeit");
     assert.equal(state.get("ordnung"), "farbe");
@@ -149,10 +151,122 @@ async function check() {
     await page.locator("#filter-dims .filter-row").first().waitFor();
     assert.equal(await page.locator("#tint").inputValue(), "zeit");
     assert.match(await size(), /^Auswahl: 747 Wiki-Seiten, /);
+    // By keyboard: Enter opens the source, Enter its first part (here a
+    // colour, because the cells stand by colour), an arrow key a unit.
     await page.locator("#holdings-map").focus();
+    await page.keyboard.press("Enter");
+    assert.equal(new URL(page.url()).searchParams.get("zoom"), "0");
+    await page.keyboard.press("Enter");
+    assert.match(new URL(page.url()).searchParams.get("zoom"), /^0\.\d$/);
     await page.keyboard.press("ArrowRight");
     await page.locator("#unit-text mark").first().waitFor();
     assert.match(new URL(page.url()).searchParams.get("einheit"), /^w\d+$/);
+    // Zooming set no criterion.
+    assert.equal(new URL(page.url()).searchParams.get("k"), "abgleich:2.3");
+
+    // Zoom: the map opens a source and a section; the cells of a section are
+    // readable entries, the path in the title line and the back button return.
+    const map = page.locator("#holdings-map");
+    const drawing = () => map.evaluate((canvas) => canvas.drawing());
+    const level = async () => (await drawing()).level;
+    const clickLabel = async (text) => {
+      const label = (await drawing()).labels.find((l) => l.zooms && l.text === text);
+      assert(label, "no label " + text);
+      await map.click({ position: { x: label.x + 4, y: label.y - 4 } });
+    };
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(base + "bestand.html");
+    await page.locator("#filter-dims .filter-row").first().waitFor();
+    assert.equal(await level(), 0);
+    // The filter column fits a stated height at rest: one line per dimension.
+    const column = await page.evaluate(
+      () => document.querySelector("#filter-dims").getBoundingClientRect().bottom - document.querySelector(".filters").getBoundingClientRect().top,
+    );
+    assert(column <= 240, "filter column at rest: " + column);
+    // The key names the categories of the colouring and highlights them on hover.
+    const key = await page.locator("#holdings-legend .key-item").allTextContents();
+    assert(key.includes("Sekundärliteratur") && key.includes("Buchausgabe"), key.join());
+    const book = page.locator("#holdings-legend .key-item", { hasText: "Buchausgabe" });
+    const bookCat = Number(await book.getAttribute("data-cat"));
+    const other = (await drawing()).cells.find((c) => c.cat !== bookCat);
+    const pixel = () =>
+      map.evaluate(
+        (canvas, c) => {
+          const ratio = canvas.width / canvas.clientWidth;
+          return [...canvas.getContext("2d").getImageData(Math.round((c.x + 0.5) * ratio), Math.round((c.y + 0.5) * ratio), 1, 1).data];
+        },
+        other,
+      );
+    const before = await pixel();
+    await book.hover();
+    assert.equal((await drawing()).hot, bookCat);
+    assert.notDeepEqual(await pixel(), before, "the hover dims the other categories");
+    await page.mouse.move(5, 5);
+    assert.equal((await drawing()).hot, null);
+    // A click on the name of a source opens it.
+    await clickLabel("Hauptband");
+    assert.equal(new URL(page.url()).searchParams.get("zoom"), "1");
+    assert.equal(await level(), 1);
+    assert.equal(await page.locator('#crumbs [aria-current="location"]').innerText(), "Hauptband");
+    assert(!(await page.locator("#holdings-legend").innerText()).includes("Sekundärliteratur"));
+    // A click on the name of a section opens its first page of entries.
+    await clickLabel("F Fiction");
+    assert.equal(new URL(page.url()).searchParams.get("zoom"), "1.F");
+    assert.equal(await page.locator('#crumbs [aria-current="location"]').innerText(), "F Fiction");
+    assert.match(await page.locator("#crumbs").innerText(), /Hauptband/);
+    let deep = await drawing();
+    assert.equal(deep.level, 2);
+    assert(deep.cells.length > 20 && deep.cells.length <= 60);
+    assert(deep.cells.every((c) => c.w >= 150 && c.h >= 36 && c.lines[0] && c.lines[1]), "cells too small for text");
+    assert(deep.cells.some((c) => /^F \d+/.test(c.lines[0])), "no address of section F");
+    assert(deep.cells.every((c) => c.key.startsWith("pI/F/")));
+    // The criteria stay untouched by the zoom.
+    assert.equal(new URL(page.url()).searchParams.get("k"), null);
+    // The next page by keyboard replaces the entry, the back button walks the zoom.
+    await map.focus();
+    await page.keyboard.press("PageDown");
+    assert.equal(new URL(page.url()).searchParams.get("zoom"), "1.F.2");
+    await page.goBack();
+    assert.equal(new URL(page.url()).searchParams.get("zoom"), "1");
+    assert.equal(await level(), 1);
+    await page.goBack();
+    assert.equal(new URL(page.url()).searchParams.get("zoom"), null);
+    assert.equal(await level(), 0);
+    assert(await page.locator("#crumbs").isHidden());
+    // The keyboard zooms as well: an arrow key chooses the source, Enter opens it.
+    await map.focus();
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("Enter");
+    assert.equal(new URL(page.url()).searchParams.get("zoom"), "1");
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("Enter");
+    assert.equal(new URL(page.url()).searchParams.get("zoom"), "1.B");
+    await page.keyboard.press("Escape");
+    assert.equal(new URL(page.url()).searchParams.get("zoom"), "1");
+    // The path in the title line returns to the whole stock.
+    await page.locator("#crumb-root a").click();
+    assert.equal(await level(), 0);
+    // A pinch or a wheel with the control key zooms into the block under the pointer.
+    const hauptband = (await drawing()).regions.find((r) => r.name === "Hauptband").rects[0];
+    const box = await map.boundingBox();
+    await page.mouse.move(box.x + hauptband[0] + hauptband[2] / 2, box.y + hauptband[1] + hauptband[3] / 2);
+    await page.keyboard.down("Control");
+    await page.mouse.wheel(0, -120);
+    await page.keyboard.up("Control");
+    assert.equal(new URL(page.url()).searchParams.get("zoom"), "1");
+    // The zoom survives a reload, and at the deepest level a cell opens the unit.
+    await page.goto(base + "bestand.html?zoom=1.F.2");
+    await page.locator("#filter-dims .filter-row").first().waitFor();
+    await page.reload();
+    await page.locator("#filter-dims .filter-row").first().waitFor();
+    deep = await drawing();
+    assert.equal(deep.level, 2);
+    assert.match(await page.locator("#crumbs").innerText(), /Blatt 2 von \d+/);
+    const cell = deep.cells.find((c) => c.lines[1] !== "ohne gelesenen Titel") || deep.cells[0];
+    await map.click({ position: { x: cell.x + cell.w / 2, y: cell.y + cell.h / 2 } });
+    await page.locator("#unit:not([hidden]) #unit-text").waitFor();
+    assert.equal(new URL(page.url()).searchParams.get("einheit"), cell.key);
+    assert.equal(new URL(page.url()).searchParams.get("zoom"), "1.F.2");
 
     // The same address gives the same selection on both pages.
     const address = "?k=typ:2.3&k=zeit:1.2&k=abgleich:0";

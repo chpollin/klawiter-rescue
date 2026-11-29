@@ -125,3 +125,84 @@
   stroke: var(--ink);
   stroke-width: 1.5;
 }
+/* The icon family of the proposal pages (ICONS in network-figure.js), the
+   same marks as the figures: dark print object, violet target, dashed line. */
+.i-print {
+  fill: #3f3532;
+}
+.i-target {
+  fill: var(--proposal);
+}
+.i-line {
+  fill: none;
+  stroke: var(--proposal);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 1.4;
+}
+.i-open {
+  fill: var(--paper);
+  stroke: #3f3532;
+  stroke-width: 1.3;
+}
+.i-none {
+  fill: none;
+  stroke: var(--proposal);
+  stroke-width: 1.1;
+  stroke-dasharray: 1.6 1.2;
+}
+.i-page,
+.i-rule {
+  fill: var(--paper);
+  stroke: var(--muted);
+  stroke-width: 1;
+}
+.i-page.is-whole {
+  fill: #ddd0e8;
+  stroke: var(--proposal);
+}
+.i-disc {
+  fill: #e8dff0;
+  stroke: var(--proposal);
+  stroke-width: 1;
+  stroke-dasharray: 2 1.4;
+}
+.i-strip {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 1;
+}
+.i-stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* A class icon above the band: underlined like a choosable label, marked when chosen. */
+.network-class .network-class-icon {
+  overflow: visible;
+}
+.network-class[aria-pressed="true"] .network-class-icon .i-disc,
+.network-class:focus-visible .network-class-icon .i-disc {
+  stroke-width: 1.6;
+}
+/* The share of a strip held by the chosen cause, darker than the strip, still a proposal tint. */
+.network-strip-mark {
+  fill: #a688c4;
+  pointer-events: none;
+}
+.network-class-mark,
+.network-icon-hit {
+  fill: transparent;
+}
+.network-class:hover .network-class-mark {
+  fill: var(--rule);
+}
+.network-class:is([aria-pressed="true"], :focus-visible) .network-class-mark {
+  fill: var(--accent);
+}
+.network-caption {
+  fill: var(--muted);
+  font-size: 12px;
+  pointer-events: none;
+}

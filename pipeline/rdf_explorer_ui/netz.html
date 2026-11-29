@@ -25,25 +25,37 @@
       <p id="net-status" role="status">Vorschlagsnetz wird geladen …</p>
       <div id="net-body" class="net" hidden>
         <section class="net-overview" aria-label="Gruppen von Vorschlägen">
-          <div class="net-counts">
-            <figure id="net-print-bar" class="net-count"></figure>
-            <figure id="net-wiki-bar" class="net-count"></figure>
-          </div>
-          <div class="net-bar">
-            <p class="net-key">
-              <span class="net-key-print">Druckobjekt links</span>
-              <span class="net-key-line">vorgeschlagen</span>
-              <span class="net-key-target">Wiki-Ziel rechts</span>
-              <span class="net-key-open">ohne gelesenen Titel</span>
-              <span>Nichts ist bestätigt.</span>
-            </p>
+          <div class="net-tools">
+            <span id="net-total" class="net-total" tabindex="0"></span>
+            <span id="net-key" class="net-key"></span>
             <p id="net-selection" aria-live="polite"></p>
-            <label
-              >Wiki-Ziele <select id="net-state"></select
-            ></label>
+            <span class="net-pick"
+              ><span id="net-state-icon"></span
+              ><select id="net-state" aria-label="Wiki-Ziele"></select
+            ></span>
           </div>
-          <p id="net-cause" class="net-cause"></p>
-          <div id="net-figure" class="net-figure"></div>
+          <div class="net-stage">
+            <div id="net-figure" class="net-figure"></div>
+            <aside
+              id="net-cause"
+              class="net-cause"
+              aria-labelledby="net-cause-title"
+              hidden
+            >
+              <div class="net-cause-head">
+                <h2 id="net-cause-title" tabindex="-1">Große Gruppe</h2>
+                <span id="net-cause-close"></span>
+              </div>
+              <p id="net-cause-share" class="net-cause-share"></p>
+              <p class="net-cause-lead">Zusammengehalten von Druckobjekten</p>
+              <div id="net-cause-list" class="net-cause-list"></div>
+              <p class="net-cause-note">
+                Im Kreis gefüllt: dieser Anteil je Wiki-Seite. Ein Druckobjekt
+                kann in mehreren Zeilen zählen.
+              </p>
+              <a id="net-cause-open" class="net-cause-open">Gruppe öffnen</a>
+            </aside>
+          </div>
         </section>
         <section
           id="net-component"
@@ -52,14 +64,15 @@
           hidden
         >
           <div class="net-component-head">
+            <span id="net-component-meta"></span>
             <h2 id="net-component-title" tabindex="-1"></h2>
-            <p id="net-component-meta"></p>
           </div>
           <div id="net-binds" class="net-binds" hidden></div>
           <div id="net-large" class="net-large" hidden>
-            <label
-              >Seite aufklappen <select id="net-expand"></select
-            ></label>
+            <span class="net-pick"
+              ><span id="net-expand-icon"></span
+              ><select id="net-expand" aria-label="Seite aufklappen"></select
+            ></span>
             <span id="net-shown"></span>
           </div>
           <div id="net-drawing" class="net-drawing"></div>

@@ -43,6 +43,45 @@ export const STRIP_RULE =
 // The sides of every figure, said in the tooltips rather than written on the disc.
 export const SIDE_RULE = "Druckobjekte links und dunkel, Ziele rechts und violett, hohl: ohne gelesenen Titel";
 const SHAPE_CLASS = { "one-one": 0, "many-one": 1, "one-many": 2, "many-many": 3 };
+
+// One icon family for the proposal pages, drawn in a 20 x 14 box: a dark dot
+// is a print object, a violet dot a target, a dashed line a proposal, an
+// outlined sheet a Wiki page. The class icons repeat the shape of their
+// figures, so an icon reads as the figures it labels. Static markup only.
+const P = (x, y) => `<circle class="i-print" cx="${x}" cy="${y}" r="2.1"/>`;
+const T = (x, y) => `<circle class="i-target" cx="${x}" cy="${y}" r="2.1"/>`;
+const L = (...xy) => `<path class="i-line" d="${xy.map((v, i) => (i % 4 === 0 ? "M" : i % 4 === 2 ? "L" : "") + v).join(" ")}"/>`;
+const SHEET = (x, y, w, h) => `<rect class="i-page" x="${x}" y="${y}" width="${w}" height="${h}" rx="0.8"/>`;
+export const ICONS = {
+  pair: L(4, 7, 16, 7) + P(4, 7) + T(16, 7),
+  fan: L(4, 3, 16, 7, 4, 11, 16, 7) + P(4, 3) + P(4, 11) + T(16, 7),
+  fork: L(4, 7, 16, 3, 4, 7, 16, 11) + P(4, 7) + T(16, 3) + T(16, 11),
+  tangle: L(4, 3, 16, 3, 4, 3, 16, 11, 4, 11, 16, 3, 4, 11, 16, 11) + P(4, 3) + P(4, 11) + T(16, 3) + T(16, 11),
+  giant:
+    '<circle class="i-disc" cx="10" cy="7" r="6"/><path class="i-strip" d="M4.6 4.5H15.4M4 7.5H16M4.8 10.2H15.2"/>',
+  open: '<circle class="i-open" cx="10" cy="7" r="3"/>',
+  bridge: L(4, 7, 14, 3.5, 4, 7, 14, 10.5) + SHEET(12.5, 0.8, 6, 5.2) + SHEET(12.5, 8, 6, 5.2) + P(4, 7),
+  whole: L(4, 7, 11.5, 7) + '<rect class="i-page is-whole" x="11.5" y="1.5" width="7" height="11" rx="0.8"/>' + P(4, 7),
+  editions: L(4, 7, 15, 4.3, 4, 7, 15, 9.7) + SHEET(11.5, 0.8, 7, 12.4) + P(4, 7) + T(15, 4.3) + T(15, 9.7),
+  page: SHEET(5.5, 1, 9, 12) + '<path class="i-rule" d="M7.5 4.5H12.5M7.5 7H12.5"/>' + T(10, 10.2),
+  expand: '<path class="i-stroke" d="M10 3V11M6 7H14"/>',
+  collapse: '<path class="i-stroke" d="M6 7H14"/>',
+  close: '<path class="i-stroke" d="M6 3L14 11M14 3L6 11"/>',
+  elsewhere: '<path class="i-stroke" d="M4 7H15M11.5 3.5L15 7L11.5 10.5"/>',
+  none: '<circle class="i-none" cx="10" cy="7" r="3.2"/>',
+};
+// An icon as an inline SVG element, hidden from assistive technology: its
+// name lies on the element that carries it.
+export function iconSvg(name) {
+  const svg = document.createElementNS(SVG, "svg");
+  svg.setAttribute("viewBox", "0 0 20 14");
+  svg.setAttribute("class", "net-icon-svg");
+  svg.setAttribute("aria-hidden", "true");
+  svg.innerHTML = ICONS[name];
+  return svg;
+}
+const ICON_W = 20;
+const ICON_H = 14;
 const LABEL = 15;
 const DISC_GAP = 22;
 const CHAR = 6.6;
@@ -168,11 +207,11 @@ function pack(small, geo, band) {
 // at which band, discs and the room for the strip labels fit: a column of
 // labelWidth beside each disc, or `below` label rows under it with a bracket
 // of leaders at its right, which costs no width a panel cannot spare.
-export function layout(prep, width, height, labelWidth = 0, below = 0) {
+export function layout(prep, width, height, labelWidth = 0, below = 0, extraTop = 0) {
   const small = prep.order.filter((c) => c.cls !== GIANT);
   const giants = prep.order.filter((c) => c.cls === GIANT);
   const tallest = Math.max(1, ...small.map((c) => c.nodes));
-  const top = LABEL + 2;
+  const top = LABEL + 2 + extraTop;
   const band = height - top - 2;
   for (let u = 9; u >= 0.4; u -= 0.05) {
     const geo = geometry(u);
@@ -243,15 +282,19 @@ let clipCount = 0;
 // current(comp), pressed(comp) (a figure that switches a choice: a button with
 // aria-pressed; a modified click still follows its href), chosen(classes),
 // toggle(classes), describe(comp), describeClass(classes), tip(target, lines), hideTip().
-// groups: the class labels as [{ label, classes }], one per class by default.
+// groups: the class labels as [{ label, classes, icon }], one per class by default;
+// icons: true draws each default class label as its icon from ICONS instead of its word.
+// captions: { class index: word } names a part in a row above the icon of its first class where room allows.
 // strips: { shown, names(width), counts, restLabel, below, labelWidth(width), href(comp, strip), open(comp, strip, link),
-// current(comp, strip), describe(comp, strip) } for the strips of the large group;
+// current(comp, strip), describe(comp, strip), share(comp, strip) } for the strips of the large group,
+// share giving the part of a strip to fill (0 to 1) or null; strip.ids lists the pages of the rest strip.
 // The largest `shown` pages get a strip each and the first `names` of them a
 // label; strip.page is null for the strip of the remaining pages.
 export function createFigure(container, prep, opts) {
   const svg = el("svg", { class: "network-figure", role: "group", "aria-label": opts.label });
   container.append(svg);
-  const groups = opts.groups ?? CLASSES.map((cls, index) => ({ label: cls.label, classes: [index] }));
+  const groups =
+    opts.groups ?? CLASSES.map((cls, index) => ({ label: cls.label, classes: [index], icon: opts.icons ? cls.key : null }));
   const groupOf = (cls) => groups.findIndex((g) => g.classes.includes(cls));
   const strips = opts.strips;
   const glyphs = new Map();
@@ -264,10 +307,12 @@ export function createFigure(container, prep, opts) {
   let labelWidth = 0;
   let names = 0;
 
+  // Focus given back after a redraw opens no tooltip; the reader did not move.
+  let restoring = false;
   function hover(node, lines) {
     node.addEventListener("pointerenter", () => opts.tip(node, lines()));
     node.addEventListener("pointerleave", () => opts.hideTip());
-    node.addEventListener("focus", () => opts.tip(node, lines()));
+    node.addEventListener("focus", () => restoring || opts.tip(node, lines()));
     node.addEventListener("blur", () => opts.hideTip());
   }
   function follow(link, action) {
@@ -305,6 +350,7 @@ export function createFigure(container, prep, opts) {
         count: rest.reduce((s, x) => s + x.count, 0),
         untitled: rest.reduce((s, x) => s + x.untitled, 0),
         pages: rest.length,
+        ids: rest.map((x) => x.page),
         title: "übrige " + rest.length + " Wiki-Seiten",
         short: "übrige " + rest.length + " Seiten",
       });
@@ -323,10 +369,15 @@ export function createFigure(container, prep, opts) {
       link.setAttribute("aria-label", lines().join(", "));
       hover(link, lines);
       follow(link, () => strips.open(comp, part, link));
-      items.push({ comp, link, cls: comp.cls, part });
-      // Rings along the strip's middle, from its left edge, as many as fit.
       const mid = (y0 + y1) / 2;
       const half = Math.sqrt(Math.max(0, r * r - (mid - cy) ** 2));
+      // A share of the strip, filled from its left rim at the strip's middle
+      // chord, set by strips.share in update(); empty while no share is asked.
+      const mark = strips.share
+        ? el("rect", { class: "network-strip-mark", x: cx - half, y: y0, width: 0, height: Math.max(0.5, y1 - y0) }, link)
+        : null;
+      items.push({ comp, link, cls: comp.cls, part, mark, chord: 2 * half });
+      // Rings along the strip's middle, from its left edge, as many as fit.
       if (part.untitled && y1 - y0 >= 2 * ring + 1) {
         let d = "";
         const step = 2 * ring + 1.5;
@@ -385,11 +436,12 @@ export function createFigure(container, prep, opts) {
     labelWidth = strips && !strips.below ? strips.labelWidth(width) : 0;
     names = strips ? strips.names(width) : 0;
     // Without room for the strip labels the disc goes unlabelled rather than undrawn.
-    let lay = layout(prep, width, height, labelWidth, strips?.below ? names : 0);
+    const captionRow = opts.captions ? LINE : 0;
+    let lay = layout(prep, width, height, labelWidth, strips?.below ? names : 0, captionRow);
     if (!lay && (labelWidth || names)) {
       labelWidth = 0;
       names = 0;
-      lay = layout(prep, width, height, 0);
+      lay = layout(prep, width, height, 0, 0, captionRow);
     }
     if (!lay) return;
     const { geo, top, band } = lay;
@@ -428,18 +480,42 @@ export function createFigure(container, prep, opts) {
     for (const body of lay.bodies)
       spans.set(groupOf(GIANT), { index: groupOf(GIANT), x: body.cx - body.r, end: body.cx + body.r, y: body.cy - body.r, h: 0 });
     let lastEnd = -Infinity;
-    for (const span of [...spans.values()].sort((a, b) => a.x - b.x)) {
+    const sorted = [...spans.values()].sort((a, b) => a.x - b.x);
+    const captions = el("g", { class: "network-captions", "aria-hidden": "true" }, svg);
+    sorted.forEach((span, k) => {
       const item = classButton(span.index, classLayer);
       if (span.h) el("rect", { class: "network-class-hit", x: span.x - 2, y: span.y - 1, width: span.end - span.x + 4, height: span.h + 2 }, item);
-      const text = el("text", { class: "network-label", x: Math.max(span.x, lastEnd), y: top - 4 }, item);
-      text.textContent = groups[span.index].label;
-      lastEnd = Math.max(span.x, lastEnd) + groups[span.index].label.length * CHAR + 6;
-    }
+      const x = Math.max(span.x, lastEnd);
+      const icon = groups[span.index].icon;
+      if (icon) {
+        // The icon replaces the word; its name stays in aria-label and the tooltip.
+        // A transparent backing makes the whole icon box a click target.
+        el("rect", { class: "network-icon-hit", x: x - 2, y: top - ICON_H - 4, width: ICON_W + 4, height: ICON_H + 4 }, item);
+        const box = el("svg", { class: "network-class-icon", x, y: top - ICON_H - 3, width: ICON_W, height: ICON_H, viewBox: "0 0 20 14" }, item);
+        box.innerHTML = ICONS[icon];
+        el("rect", { class: "network-class-mark", x: x - 1, y: top - 3, width: ICON_W + 2, height: 2.5 }, item);
+        lastEnd = x + ICON_W + 8;
+        // A part name in its own row above the first icon of its part, where it
+        // fits before the next part's name.
+        const caption = opts.captions?.[groups[span.index].classes[0]];
+        const next = sorted.slice(k + 1).find((other) => opts.captions[groups[other.index].classes[0]]);
+        if (caption && caption.length * CHAR <= (next?.x ?? width) - x) {
+          const text = el("text", { class: "network-caption", x, y: top - ICON_H - 6 }, captions);
+          text.textContent = caption;
+        }
+      } else {
+        const text = el("text", { class: "network-label", x, y: top - 4 }, item);
+        text.textContent = groups[span.index].label;
+        lastEnd = x + groups[span.index].label.length * CHAR + 6;
+      }
+    });
     focusClass = Math.min(focusClass, classItems.length - 1);
     focusItem = Math.min(focusItem, items.length - 1);
     update();
+    restoring = true;
     if (hadFocus === "item") items[focusItem]?.link.focus();
     else if (hadFocus === "class") classItems[focusClass]?.node.focus();
+    restoring = false;
   }
 
   function classButton(index, parent) {
@@ -455,7 +531,8 @@ export function createFigure(container, prep, opts) {
   }
 
   function update() {
-    for (const { comp, link, part } of items) {
+    for (const { comp, link, part, mark, chord } of items) {
+      if (mark) mark.setAttribute("width", Math.max(0, (strips.share(comp, part) ?? 0) * chord));
       link.dataset.state = opts.state(comp);
       link.setAttribute("href", part ? strips.href(comp, part) : opts.href(comp));
       const current = part ? strips.current?.(comp, part) : opts.current?.(comp);

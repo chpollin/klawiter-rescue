@@ -19,7 +19,7 @@
 }
 .dash {
   display: grid;
-  grid-template-columns: 19rem minmax(0, 1fr);
+  grid-template-columns: 18rem minmax(0, 1fr);
   gap: 1.3rem;
   min-height: 0;
   padding-top: 0.6rem;

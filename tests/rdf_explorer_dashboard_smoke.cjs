@@ -56,6 +56,30 @@ async function check() {
       assert.deepEqual(result.overflowing, [], "region needs scrolling at " + size.width);
       assert(result.filtersBottom <= size.height, "filter column runs below the screen");
     }
+    // At rest the filter column is one line per dimension and fits a stated height.
+    const column = await page.evaluate(
+      () => document.querySelector("#filter-dims").getBoundingClientRect().bottom - document.querySelector(".filters").getBoundingClientRect().top,
+    );
+    assert(column <= 120, "filter column at rest: " + column);
+    assert.equal(await page.locator(".filter-dim.is-open").count(), 0);
+    // Every category stays a switch in its line; choosing one opens the line, and it stays open while in use.
+    await page.locator("#f-abgleich-1").click();
+    assert.equal(await page.locator("#filter-abgleich").getAttribute("aria-expanded"), "true");
+    assert.equal(await page.locator("#filter-abgleich").getAttribute("aria-disabled"), "true");
+    await page.locator("#filter-abgleich").click({ force: true });
+    assert.equal(await page.locator("#filter-abgleich").getAttribute("aria-expanded"), "true");
+    await page.locator("#f-abgleich-1").press("Enter");
+    assert.equal(await page.locator("#filter-abgleich").getAttribute("aria-expanded"), "false");
+    // A line opens and closes by its name; its switches are one tab stop with arrow keys.
+    await page.locator("#filter-seite").click();
+    assert(await page.locator("#filter-rows-seite .filter-label").first().isVisible());
+    await page.locator("#filter-rows-seite [tabindex='0']").focus();
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Space");
+    assert.match(await page.locator("#criteria").innerText(), /Seitenfunktion: Werkübersichten/);
+    await page.locator("#criteria button").first().click();
+    await page.locator("#filter-seite").click();
+    assert.equal(await page.locator(".filter-dim.is-open").count(), 0);
 
     // A segment of the Bestand panel narrows both panels.
     const holdingsBefore = await figure(page, "holdings");

@@ -1,24 +1,29 @@
-// Filter column shared by the dashboard and bestand.html. It draws one group
-// of rows per dimension, each row a switch with two thin bars, Wiki pages and
-// print objects, whose counts appear on hover or focus, and it holds the
-// active criteria in its head line. It reads and switches the selection core
-// (units.js) only, so a criterion means the same on both pages.
+// Filter column shared by the dashboard and bestand.html. Each dimension is
+// one line at rest: its name and a strip with one switch per category, whose
+// two small bars show the Wiki pages and the print objects the category holds
+// (each side against its own largest category). A line opens into one row per
+// category with the name and two bars against the side's total. A line whose
+// dimension carries a criterion stays open, so what is in use never sits in a
+// closed line; any other line opens and closes by its name. Counts appear on
+// hover or focus. The head line holds the active criteria.
+//
+// The switches of one line are one tab stop (roving tabindex): arrow keys move,
+// Enter or Space switches. They are elements with role="button" rather than
+// <button>, like the focusable marks of the dashboard panels, so the strips do
+// not multiply the controls of the first screen; every switch keeps its name,
+// its pressed state and its tooltip.
 //
 // mountFilterColumn(core, { groups, colorKey, colored })
 //   groups   names of the groups in order: a built-in dimension key ("quelle",
 //            "abgleich", "zeit", "typ", "text"), "feld" for the state of the
-//            field of the core (its head is the field select), "seite" for
+//            field of the core (its line carries the field select), "seite" for
 //            the page functions and "teil" for the print sections, the two
 //            parts of the dimension gliederung, so their criteria keep the
 //            address form k=gliederung:<cat>.
 //   colorKey function returning the key of the dimension that colours the
 //            page's main figure, or null.
-//   colored  "hide" leaves that dimension's rows out, because the figure names
-//            its categories already (the dashboard); "swatch" keeps them and
-//            puts its colour at each row, so the legend stands in the control
-//            that filters (bestand.html).
-//   heads    true names every group above its rows; false names only the
-//            groups whose rows need it, as the dashboard's text budget asks.
+//   colored  "hide" leaves that dimension's switches out, because the figure
+//            or its key names and switches its categories already.
 // The markup is that of the two pages: #filter-dims for the groups, and in
 // the head line #criteria, #criteria-more, #criteria-clear inside .filter-criteria.
 import { node } from "./unit-model.js";
@@ -26,12 +31,10 @@ import { node } from "./unit-model.js";
 const PAGE_FUNCTIONS = 5;
 const GROUP_LABELS = { seite: "Seitenfunktion", teil: "Teil im Druck" };
 
-export function mountFilterColumn(
-  core,
-  { groups: names, colorKey = () => null, colored = "hide", heads = false },
-) {
+export function mountFilterColumn(core, { groups: names, colorKey = () => null, colored = "hide" }) {
   const $ = (id) => document.getElementById(id);
   const box = $("filter-dims");
+  const opened = new Set();
   const dimKey = (name) =>
     name === "feld"
       ? "feld-" + core.field
@@ -40,30 +43,49 @@ export function mountFilterColumn(
         : name;
   const keeps = (name, cat) =>
     name === "seite" ? cat < PAGE_FUNCTIONS : name === "teil" ? cat >= PAGE_FUNCTIONS : true;
+  const inUse = (entry) => {
+    const chosen = core.chosen(dimKey(entry.name));
+    return Boolean(chosen && [...chosen].some((cat) => keeps(entry.name, cat)));
+  };
+
   const groups = names.map((name) => {
+    const label = GROUP_LABELS[name] || core.dim(dimKey(name)).label;
     const group = node("div", undefined, "filter-dim");
     group.setAttribute("role", "group");
     const head = node("div", undefined, "filter-name");
-    const label = GROUP_LABELS[name] || core.dim(dimKey(name)).label;
+    const toggle = node("button", undefined, "filter-toggle");
+    toggle.type = "button";
+    toggle.id = "filter-" + name;
+    const rows = node("div", undefined, "filter-rows");
+    rows.id = "filter-rows-" + name;
+    rows.setAttribute("role", "toolbar");
+    toggle.setAttribute("aria-controls", rows.id);
+    head.append(toggle);
+    let pick = null;
     if (name === "feld") {
-      const pick = node("select");
+      // The select names the field; the toggle is the chevron alone.
+      toggle.setAttribute("aria-label", "Zustände des Felds als Zeilen");
+      pick = node("select");
       pick.setAttribute("aria-label", "Feld wählen");
       pick.onchange = () => core.setField(pick.value);
       head.append(pick);
       group.setAttribute("aria-label", "Zustand eines Felds");
-    } else if (heads ? name === "quelle" : name === "seite" || name === "typ") {
-      // The rows name sources, page functions and types themselves; the group
-      // keeps its name for assistive technology only.
-      group.setAttribute("aria-label", label);
+      rows.setAttribute("aria-label", "Zustand des Felds");
     } else {
-      const title = node("span", label);
-      title.id = "filter-" + name;
-      head.append(title);
-      group.setAttribute("aria-labelledby", title.id);
+      toggle.append(node("span", label));
+      group.setAttribute("aria-labelledby", toggle.id);
+      rows.setAttribute("aria-label", label);
     }
-    if (head.childElementCount) group.append(head);
+    group.append(head, rows);
     box.append(group);
-    return { name, group, rows: [], pick: head.querySelector("select") };
+    const entry = { name, group, rows, toggle, pick, items: [], key: null };
+    toggle.onclick = () => {
+      if (inUse(entry)) return;
+      if (opened.has(name)) opened.delete(name);
+      else opened.add(name);
+      draw();
+    };
+    return entry;
   });
 
   // Which sources each category occurs in, once per dimension: a category
@@ -87,43 +109,67 @@ export function mountFilterColumn(
   }
 
   function buildRows(entry, dim) {
-    for (const row of entry.rows) row.remove();
-    entry.rows = [];
+    entry.rows.replaceChildren();
+    entry.items = [];
     entry.key = dim.key;
     const seen = occurs(dim);
     for (const [cat, category] of dim.cats.entries()) {
       if (category.inapplicable || (!seen[cat][0] && !seen[cat][1])) continue;
       if (!keeps(entry.name, cat)) continue;
-      const row = node("button", undefined, "filter-row");
-      row.type = "button";
+      const row = node("span", undefined, "filter-row");
+      row.setAttribute("role", "button");
+      row.tabIndex = -1;
       row.dataset.key = dim.key;
       row.dataset.cat = cat;
       row.id = "f-" + dim.key + "-" + cat;
-      // The text truncates with an ellipsis; the button keeps the full name.
       const label = node("span", undefined, "filter-label");
       label.append(node("span", category.label));
       row.append(label, node("span", undefined, "filter-bar"), node("span", undefined, "filter-bar"));
-      row.style.setProperty("--fill", category.color || "transparent");
-      row.onclick = () => core.toggle(row.dataset.key, Number(row.dataset.cat));
       const show = () => {
         const current = core.dim(row.dataset.key);
         core.showTip(row, tipLines(current, Number(row.dataset.cat), core.tally(current.key)));
       };
+      row.addEventListener("click", () => core.toggle(row.dataset.key, Number(row.dataset.cat)));
       row.addEventListener("pointerenter", show);
       row.addEventListener("focus", show);
       row.addEventListener("pointerleave", () => core.hideTip());
       row.addEventListener("blur", () => core.hideTip());
-      // A hairline parts the categories only Wiki pages hold from those only print objects hold.
-      const previous = entry.rows.at(-1);
+      // A gap parts the categories only Wiki pages hold from those only print objects hold.
+      const previous = entry.items.at(-1);
       if (previous && seen[cat][1] && !seen[cat][0] && !seen[previous.dataset.cat][1])
         row.classList.add("side-break");
-      entry.group.append(row);
-      entry.rows.push(row);
+      entry.rows.append(row);
+      entry.items.push(row);
     }
+    entry.items[0] && (entry.items[0].tabIndex = 0);
   }
+
+  // One tab stop per line; the arrow keys move inside it.
+  box.addEventListener("keydown", (event) => {
+    const row = event.target.closest?.(".filter-row");
+    if (!row) return;
+    const entry = groups.find((g) => g.rows.contains(row));
+    const items = entry.items;
+    const at = items.indexOf(row);
+    const step = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[event.key];
+    let next = null;
+    if (step) next = items[(at + step + items.length) % items.length];
+    else if (event.key === "Home") next = items[0];
+    else if (event.key === "End") next = items.at(-1);
+    else if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      core.toggle(row.dataset.key, Number(row.dataset.cat));
+      return;
+    }
+    if (!next) return;
+    event.preventDefault();
+    for (const item of items) item.tabIndex = item === next ? 0 : -1;
+    next.focus();
+  });
 
   function draw() {
     const coloring = colorKey();
+    const focused = document.activeElement?.closest?.(".filter-row")?.id;
     for (const entry of groups) {
       const dim = core.dim(dimKey(entry.name));
       if (entry.pick && entry.pick.value !== core.field) {
@@ -133,41 +179,53 @@ export function mountFilterColumn(
           ),
         );
       }
-      const isColored = coloring === dim.key;
-      const hidden = isColored && colored === "hide";
-      entry.group.classList.toggle("is-colored", isColored);
-      entry.group.classList.toggle("is-swatched", isColored && colored === "swatch");
+      const hidden = coloring === dim.key && colored === "hide";
       if (hidden && entry.name !== "feld") {
         entry.group.hidden = true;
         continue;
       }
       entry.group.hidden = false;
+      if (entry.key !== dim.key) buildRows(entry, dim);
+      entry.rows.hidden = hidden;
+      entry.toggle.hidden = hidden;
+      const used = inUse(entry);
+      const open = !hidden && (used || opened.has(entry.name));
+      entry.group.classList.toggle("is-open", open);
+      entry.toggle.setAttribute("aria-expanded", String(open));
+      entry.toggle.setAttribute("aria-disabled", String(used));
+      entry.rows.setAttribute("aria-orientation", open ? "vertical" : "horizontal");
+      if (hidden) continue;
       const tally = core.tally(dim.key);
       // Wiki pages and print objects each have their own denominator; no bar adds the two.
       const sums = [0, 1].map((side) => tally.reduce((n, row) => n + row[side], 0));
+      const peaks = [0, 1].map((side) => Math.max(...tally.map((row) => row[side])));
       const chosen = core.chosen(dim.key);
       const seen = occurs(dim);
-      if (entry.key !== dim.key) buildRows(entry, dim);
-      for (const row of entry.rows) {
+      for (const row of entry.items) {
         const cat = Number(row.dataset.cat);
         row.setAttribute("aria-pressed", String(Boolean(chosen?.has(cat))));
-        row.hidden = hidden;
+        // In a line at rest the name is read out and shown in the tooltip only.
+        row.firstChild.classList.toggle("visually-hidden", !open);
         const bars = row.querySelectorAll(".filter-bar");
         for (const side of [0, 1]) {
-          // Keep the grid column of an absent bar, so both bar columns stay aligned.
+          // Keep the place of an absent bar, so both bar columns stay aligned.
           bars[side].style.visibility = seen[cat][side] ? "" : "hidden";
           bars[side].style.setProperty(
             "--w",
             (sums[side] ? (100 * tally[cat][side]) / sums[side] : 0) + "%",
           );
+          bars[side].style.setProperty(
+            "--h",
+            (peaks[side] ? (100 * tally[cat][side]) / peaks[side] : 0) + "%",
+          );
         }
       }
     }
+    if (focused) $(focused)?.focus();
     drawCriteria();
   }
 
-  const firstRow = () =>
-    box.querySelector(".filter-dim:not([hidden]) .filter-row:not([hidden])");
+  const firstRow = () => box.querySelector(".filter-dim:not([hidden]) .filter-row[tabindex='0']");
   const more = $("criteria-more");
   const holder = document.querySelector(".filter-criteria");
   // One criterion stands as a chip in the head line; two or more fold into a
