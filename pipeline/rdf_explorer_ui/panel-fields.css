@@ -1,0 +1,103 @@
+/* Feldweg panel. A loss is the one strong mark: burgundy, solid for a rule
+   value and hatched for an LLM value. The ordinary case stays quiet in the
+   origin's colour, a gap stays light and its node hollow. */
+.fields-toggle {
+  padding: 0.02rem 0.45rem;
+  border: 1px solid #9f9089;
+  border-radius: 0.2rem;
+  background: transparent;
+  font-size: 0.78rem;
+}
+.fields-toggle[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.fields-note {
+  margin: 0.4rem 0;
+  color: var(--muted);
+}
+.fields-note:empty {
+  display: none;
+}
+.fields-label {
+  fill: var(--ink);
+  font-size: 12px;
+  pointer-events: none;
+}
+.fields-label.is-loss {
+  fill: var(--accent);
+}
+.fields-flow {
+  cursor: pointer;
+  outline: none;
+}
+.fields-flow.is-gap {
+  fill: #ddd3c9;
+  fill-opacity: 0.5;
+}
+.fields-flow.is-plain {
+  fill: #527c8f;
+  fill-opacity: 0.3;
+}
+.fields-flow.is-plain.is-open {
+  fill: #776686;
+}
+.fields-flow.is-plain.is-llm {
+  fill: url(#fields-hatch-llm);
+  fill-opacity: 0.45;
+}
+.fields-flow.is-gain {
+  fill: #8c8279;
+  fill-opacity: 0.45;
+}
+.fields-flow.is-loss {
+  fill: var(--accent);
+  fill-opacity: 0.85;
+}
+.fields-flow.is-loss.is-llm {
+  fill: url(#fields-hatch-loss);
+  fill-opacity: 1;
+}
+.fields-flow.is-out {
+  opacity: 0.25;
+}
+.fields-flow:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+.fields-node {
+  cursor: pointer;
+  outline: none;
+}
+.fields-hit {
+  fill: transparent;
+}
+.fields-node:hover .fields-hit,
+.fields-node[aria-pressed="true"] .fields-hit {
+  fill: #f0e7e8;
+}
+.fields-node:focus-visible .fields-hit {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.fields-node.is-out {
+  opacity: 0.35;
+}
+.fields-bar {
+  fill: #6f6460;
+}
+.fields-bar.is-o2 {
+  fill: #527c8f;
+}
+.fields-bar.is-o3 {
+  fill: url(#fields-hatch-llm);
+}
+.fields-bar.is-o4 {
+  fill: #776686;
+}
+.fields-bar:is(.is-o0, .is-o1) {
+  fill: var(--paper);
+  stroke: #a89a8e;
+  stroke-width: 1;
+}

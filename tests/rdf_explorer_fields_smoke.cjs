@@ -73,6 +73,44 @@ async function check() {
     await page.locator("#unit-title").waitFor();
     assert.match(new URL(page.url()).searchParams.get("einheit"), /^w\d+$/);
 
+    // Lost values run as strands through their links; the figure fits its
+    // region at this width even with the list below it, so nothing scrolls sideways.
+    await page.goto(base + "felder.html?merkmal=Ort&wahl=3.4");
+    await page.locator("#pick-table tbody tr").first().waitFor();
+    assert((await page.locator("#route .flow-lost").count()) > 0);
+    // Headless browsers hide scrollbars; the late page scrollbar that once
+    // narrowed the region needs classic ones, so this check runs in its own browser.
+    const classic = await chromium.launch({
+      channel: process.env.PLAYWRIGHT_CHANNEL,
+      ignoreDefaultArgs: ["--hide-scrollbars"],
+    });
+    try {
+      const wide = await classic.newPage({ viewport: { width: 1920, height: 900 } });
+      await wide.goto(base + "felder.html?merkmal=Ort&wahl=3.4");
+      await wide.locator("#pick-table tbody tr").first().waitFor();
+      await wide.waitForTimeout(300);
+      const region = await wide.locator(".route-scroll").evaluate((el) => [el.scrollWidth, el.clientWidth]);
+      assert(region[0] <= region[1], "route region scrolls sideways: " + region);
+    } finally {
+      await classic.close();
+    }
+
+    // The switch hides the pairs without a value; the columns still partition the pairs.
+    const gapKeys = '#route .node rect[data-key="0.2"], #route .node rect[data-key="0.3"]';
+    assert((await page.locator(gapKeys).count()) > 0);
+    await page.locator("#route-values").click();
+    assert.equal(await page.locator("#route-values").getAttribute("aria-pressed"), "true");
+    assert.equal(new URL(page.url()).searchParams.get("werte"), "1");
+    assert.match(await page.locator("#route-total").innerText(), /mit Wert$/);
+    assert.equal(await page.locator(gapKeys).count(), 0);
+    const valued = number((await page.locator("#route-total").innerText()).match(/^[\d.]+/)[0]);
+    assert(valued < perField);
+    for (const col of [0, 1, 2, 3]) assert.equal(await column(page, col), valued);
+    await page.reload();
+    await page.locator("#route .node rect").first().waitFor();
+    assert.equal(await page.locator("#route-values").getAttribute("aria-pressed"), "true");
+    assert.equal(await page.locator(gapKeys).count(), 0);
+
     await page.setViewportSize({ width: 360, height: 740 });
     await page.goto(base + "felder.html?wahl=3.4");
     await page.locator("#pick-table tbody tr").first().waitFor();

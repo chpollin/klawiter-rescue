@@ -1,14 +1,13 @@
-/* Proposal network. Tokens, header, .cell and .chart-note come from overview.css. */
+/* Proposal network page. Tokens and header come from overview.css, the figure from panel-network.css. */
 .net {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(16rem, 1fr);
-  gap: 0 clamp(1rem, 3vw, 3rem);
+  grid-template-columns: minmax(0, 1fr);
   padding-top: 0.6rem;
 }
 .net[hidden],
 .net-component[hidden],
 .net-large[hidden],
-#net-more[hidden],
+.net-tip[hidden],
 #net-edges-more[hidden] {
   display: none;
 }
@@ -24,111 +23,54 @@
 }
 .net-bar p {
   margin: 0;
+}
+#net-total {
+  color: var(--ink);
+  font-weight: 600;
+}
+#net-selection {
   margin-inline-end: auto;
-  color: var(--ink);
-  font-weight: 600;
-}
-.net-shape-pick {
-  display: none;
-}
-.net-matrix {
-  overflow-x: auto;
-  margin-top: 0.4rem;
-}
-#net-matrix {
-  table-layout: fixed;
-  border-spacing: 0.2rem;
-  font-size: 0.88rem;
-}
-#net-matrix th {
-  font-weight: 400;
   color: var(--muted);
-  vertical-align: bottom;
-}
-#net-matrix th[scope="row"] {
-  width: clamp(9rem, 14vw, 13rem);
-  min-width: 0;
-  vertical-align: middle;
-  color: var(--ink);
-}
-#net-matrix .net-groups th {
-  border-bottom: 1px solid #9f9089;
-  color: var(--ink);
-  font-weight: 600;
-  text-align: center;
-}
-#net-matrix td {
-  min-width: 0;
-  height: 2.4rem;
-}
-#net-matrix th a {
-  color: inherit;
-  text-decoration: none;
-}
-#net-matrix th a:is(:hover, :focus-visible) {
-  text-decoration: underline;
-}
-#net-matrix a[aria-current="true"] {
-  color: var(--accent);
-  font-weight: 650;
-}
-.net-corner {
-  text-align: left;
-}
-.net-inline-group {
-  display: none;
-}
-.net-cell {
-  height: 100%;
-  text-align: center;
-  text-decoration: none;
-}
-.net-cell[aria-current="true"] {
-  border-color: var(--ink);
-  box-shadow: inset 0 0 0 1px var(--ink);
-}
-#net-matrix .net-cell.dark[aria-current="true"],
-#net-matrix .net-cell.dark {
-  color: #fff;
-}
-#net-matrix :is(.net-total, tfoot td) {
-  text-align: center;
   font-variant-numeric: tabular-nums;
 }
-#net-matrix tfoot :is(th, td) {
-  border-top: 1px solid #9f9089;
-  padding-top: 0.3rem;
+#net-selection:empty {
+  display: none;
 }
-.net-list {
-  min-width: 0;
+.net-bar label {
+  margin-inline-start: auto;
 }
-.net-list h2 {
-  font-size: 1.05rem;
+/* The figure keeps one fixed height and draws to its box, so it never scrolls. */
+.net-figure {
+  position: relative;
+  height: clamp(16rem, 52vh, 30rem);
+  margin-top: 0.5rem;
 }
-#net-components {
-  list-style: none;
-  margin: 0.4rem 0 0;
-  padding: 0;
+.net-figure > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
-#net-components a {
+.net-tip {
+  position: fixed;
+  z-index: 10;
   display: grid;
-  padding: 0.3rem 0.4rem;
-  border-bottom: 1px solid var(--rule);
-  color: var(--accent);
-  text-decoration: none;
+  max-width: 24rem;
+  padding: 0.3rem 0.5rem;
+  background: #fff;
+  border: 1px solid var(--rule);
+  box-shadow: 0 6px 18px rgb(48 40 38 / 0.14);
+  font-size: 0.84rem;
+  pointer-events: none;
 }
-#net-components a:is(:hover, :focus-visible) .net-name {
-  text-decoration: underline;
-}
-#net-components a[aria-current="true"] {
-  box-shadow: inset 3px 0 var(--accent);
-  background: #f0e7e8;
+.net-tip span {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 .net-meta {
   color: var(--muted);
   font-size: 0.82rem;
 }
-#net-more,
 #net-edges-more,
 .net-page-head button {
   margin-top: 0.5rem;
@@ -323,26 +265,10 @@
   text-align: left;
   vertical-align: baseline;
 }
-@media (max-width: 60rem) {
-  .net {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
 @media (max-width: 44rem) {
-  .net-shape-pick {
-    display: inline;
-  }
-  .net-groups {
-    display: none;
-  }
-  .net-inline-group {
-    display: inline;
-  }
-  #net-matrix [data-shape]:not([data-current]) {
-    display: none;
-  }
-  #net-matrix th[scope="row"] {
-    width: 11rem;
+  /* A narrow figure is bound by its width, so its box follows the width. */
+  .net-figure {
+    height: clamp(11rem, 60vw, 30rem);
   }
   .net-edges :is(th, td):nth-child(4) {
     display: none;

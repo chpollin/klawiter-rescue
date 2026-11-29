@@ -16,6 +16,7 @@
       <header>
         <h1>Klawiter <span>Feldweg</span></h1>
         <nav class="header-actions" aria-label="Ansichten">
+          <a href="dashboard.html">Dashboard</a>
           <a href="index.html">Auswertungen</a>
           <a href="bestand.html">Bestand</a>
           <a href="netz.html">Vorschlagsnetz</a>
@@ -28,6 +29,14 @@
         <div class="route-bar">
           <label>Feld <select id="route-field"></select></label>
           <label>Seitenfunktion <select id="route-kind"></select></label>
+          <button
+            id="route-values"
+            type="button"
+            aria-pressed="false"
+            title="Paare ohne Wert im Feld ausblenden"
+          >
+            Nur Werte
+          </button>
           <p id="route-total"></p>
         </div>
         <div class="route-scroll">

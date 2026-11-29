@@ -21,11 +21,26 @@
   color: var(--ink);
   font-size: 0.88rem;
 }
+.route-bar button {
+  border: 1px solid #9f9089;
+  border-radius: 0.2rem;
+  padding: 0.1rem 0.55rem;
+}
+.route-bar button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+/* The figure takes the region's width; only below its minimum does the
+   region scroll sideways. */
 .route-scroll {
   overflow-x: auto;
 }
 #route {
   display: block;
+  width: 100%;
+  min-width: 680px;
+  height: auto;
 }
 #route text {
   fill: var(--ink);
@@ -39,17 +54,30 @@
 #route .route-column {
   font-weight: 600;
 }
+/* Ordinary links stay quiet and gap links quieter still; the strong mark is
+   the burgundy strand of the lost values. */
 .flow {
   fill: none;
-  stroke-opacity: 0.5;
+  stroke-opacity: 0.32;
   cursor: pointer;
 }
 .flow.llm {
-  stroke-opacity: 0.75;
+  stroke-opacity: 0.5;
+}
+.flow.gap {
+  stroke-opacity: 0.28;
 }
 .flow:hover,
 .flow:focus-visible {
   stroke-opacity: 0.85;
+}
+.flow-lost {
+  fill: none;
+  stroke-opacity: 0.85;
+  pointer-events: none;
+}
+.has-pick .flow-lost {
+  stroke-opacity: 0.25;
 }
 .has-pick .flow {
   stroke-opacity: 0.16;

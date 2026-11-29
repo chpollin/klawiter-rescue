@@ -21,49 +21,62 @@ async function check() {
     page.on("pageerror", (error) => errors.push(error.message));
     const base = process.env.EXPLORER_URL || "http://127.0.0.1:8781/";
     await page.goto(base + "netz.html");
-    await page.locator("#net-matrix tbody tr").first().waitFor();
+    await page.locator("#net-figure .network-glyph").first().waitFor();
     const data = await page.evaluate(() =>
       fetch("network.json").then((r) => r.json()),
     );
-    assert.equal(await page.locator("#net-matrix tbody tr").count(), 5);
-
-    // Every unit: the row totals add up to the grand total of that unit alone.
-    const totals = {
-      komponenten: data.components.length,
-      druckobjekte: data.print.id.length,
-      ziele: data.targets.iri.length,
-    };
+    // One figure per component, and one total at rest.
+    assert.equal(
+      await page.locator("#net-figure .network-glyph").count(),
+      data.components.length,
+    );
     // The first figure of a text, with German thousands separators.
     const number = (text) => Number(/[\d.]+/.exec(text)[0].replace(/\./g, ""));
-    for (const [unit, expected] of Object.entries(totals)) {
-      await page.locator("#net-unit").selectOption(unit);
-      const rows = await page.locator("#net-matrix .net-total").allInnerTexts();
-      assert.equal(rows.map(number).reduce((a, b) => a + b, 0), expected);
-      const grand = await page
-        .locator("#net-matrix tfoot td")
-        .last()
-        .innerText();
-      assert.equal(number(grand), expected);
-    }
-    await page.locator("#net-unit").selectOption("komponenten");
-
-    // A cell selects its class, and the state comes back from the URL.
-    const cell = page.locator(".net-cell").first();
-    const id = await cell.getAttribute("id");
-    const listed = number(await cell.innerText());
-    await cell.click();
-    const url = new URL(page.url());
-    assert(url.searchParams.has("form") && url.searchParams.has("ziele"));
     assert.equal(
-      number(await page.locator("#net-list-title").innerText()),
+      number(await page.locator("#net-total").innerText()),
+      data.components.length,
+    );
+    assert.equal(await page.locator("#net-selection").innerText(), "");
+
+    // Every unit: the classes add up to the total of that unit alone.
+    const totals = [
+      data.components.length,
+      data.print.id.length,
+      data.targets.iri.length,
+    ];
+    // Labels are the click targets; the figures inside a class open components.
+    const classes = page.locator("#net-figure .network-class .network-label");
+    const sums = [0, 0, 0];
+    for (let i = 0; i < (await classes.count()); i++) {
+      await classes.nth(i).click();
+      const text = await page.locator("#net-selection").innerText();
+      const figures = [...text.matchAll(/([\d.]+) (Komponente|Druckobjekt|Wiki-Ziel)/g)];
+      assert.equal(figures.length, 3, text);
+      figures.forEach((m, unit) => (sums[unit] += Number(m[1].replace(/\./g, ""))));
+      await classes.nth(i).click();
+    }
+    assert.deepEqual(sums, totals);
+
+    // A class selects its figures, and the state comes back from the URL.
+    const fans = page.locator("#net-figure .network-class", { hasText: "Fächer" });
+    await fans.locator(".network-label").click();
+    assert.equal(new URL(page.url()).searchParams.get("form"), "1");
+    const listed = number(await page.locator("#net-selection").innerText());
+    assert.equal(
+      await page
+        .locator('#net-figure .network-glyph[data-state="on"]')
+        .count(),
       listed,
     );
     await page.reload();
-    await page.locator("#" + id).waitFor();
+    await page.locator("#net-figure .network-glyph").first().waitFor();
     assert.equal(
-      await page.locator("#" + id).getAttribute("aria-current"),
+      await page
+        .locator("#net-figure .network-class", { hasText: "Fächer" })
+        .getAttribute("aria-pressed"),
       "true",
     );
+    assert.equal(number(await page.locator("#net-selection").innerText()), listed);
 
     // Amok: one print object proposed for two publications of page 3.
     await page.goto(base + "netz.html?komponente=I%2FA%2F1%231");
@@ -95,9 +108,12 @@ async function check() {
       .evaluateAll((links) => links.map((a) => a.getAttribute("href"))))
       assert.match(href, /^bestand\.html\?einheit=[wp]/);
 
-    // The largest component opens page by page.
+    // The largest component, drawn as a disc, opens page by page.
     await page.goto(base + "netz.html");
-    await page.locator("#net-components a").first().click();
+    // Off centre, since the class label sits in the middle of the disc.
+    const disc = page.locator("#net-figure .network-body");
+    const box = await disc.boundingBox();
+    await disc.click({ position: { x: box.width * 0.3, y: box.height * 0.7 } });
     await page.locator("#net-large").waitFor();
     const shown = await page.locator("#net-shown").innerText();
     assert.match(shown, /^1 von /);

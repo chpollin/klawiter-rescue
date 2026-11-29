@@ -6,6 +6,7 @@
     <title>Klawiter | Vorschlagsnetz</title>
     <link rel="stylesheet" href="overview.css" />
     <link rel="stylesheet" href="holdings.css" />
+    <link rel="stylesheet" href="panel-network.css" />
     <link rel="stylesheet" href="network.css" />
     <script type="module" src="network.js"></script>
   </head>
@@ -14,6 +15,7 @@
       <header>
         <h1>Klawiter <span>Vorschlagsnetz</span></h1>
         <nav class="header-actions" aria-label="Ansichten">
+          <a href="dashboard.html">Dashboard</a>
           <a href="index.html">Auswertungen</a>
           <a href="bestand.html">Bestand</a>
           <a href="netz.html" aria-current="page">Vorschlagsnetz</a>
@@ -23,30 +25,15 @@
       </header>
       <p id="net-status" role="status">Vorschlagsnetz wird geladen …</p>
       <div id="net-body" class="net" hidden>
-        <section class="net-overview" aria-label="Zusammensetzung">
+        <section class="net-overview" aria-label="Komponenten nach Form">
           <div class="net-bar">
-            <p id="net-caption"></p>
+            <p id="net-total" tabindex="0"></p>
+            <p id="net-selection" aria-live="polite"></p>
             <label
-              >Zählen nach
-              <select id="net-unit">
-                <option value="komponenten">Komponenten</option>
-                <option value="druckobjekte">Druckobjekten</option>
-                <option value="ziele">Wiki-Zielen</option>
-              </select></label
-            >
-            <label class="net-shape-pick"
-              >Druckobjekte und Ziele <select id="net-shape"></select
+              >Wiki-Ziele <select id="net-state"></select
             ></label>
           </div>
-          <div class="net-matrix">
-            <table id="net-matrix"></table>
-          </div>
-          <p id="net-outside" class="chart-note"></p>
-        </section>
-        <section class="net-list" aria-labelledby="net-list-title">
-          <h2 id="net-list-title"></h2>
-          <ol id="net-components"></ol>
-          <button id="net-more" type="button" hidden>Weitere zeigen</button>
+          <div id="net-figure" class="net-figure"></div>
         </section>
         <section
           id="net-component"
@@ -55,7 +42,7 @@
           hidden
         >
           <div class="net-component-head">
-            <h2 id="net-component-title"></h2>
+            <h2 id="net-component-title" tabindex="-1"></h2>
             <p id="net-component-meta"></p>
           </div>
           <div id="net-large" class="net-large" hidden>
@@ -72,6 +59,7 @@
           </button>
         </section>
       </div>
+      <div id="net-tip" class="net-tip" role="status" hidden></div>
     </main>
   </body>
 </html>

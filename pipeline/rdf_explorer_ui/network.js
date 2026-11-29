@@ -1,6 +1,11 @@
 // Proposal network: connected components over print objects and Wiki targets.
-// The matrix partitions the components by shape and by what they hold on the
-// Wiki side; components, print objects and targets are counted apart.
+// The main figure draws every component as a small figure by class, from
+// pairs to tangles, with the one very large component as a disc of the same
+// area per node (network-figure.js). A class is chosen at its label, a
+// component opens below as print objects left and Wiki targets right.
+// Components, print objects and targets are counted apart and never added.
+import { AREA_RULE, CLASSES, GIANT, createFigure, prepare } from "./network-figure.js";
+
 const $ = (id) => document.getElementById(id);
 const count = new Intl.NumberFormat("de");
 const UNITS = {
@@ -32,7 +37,6 @@ const FIELDS = {
 const LARGE_PAGES = 6;
 const LARGE_PRINT = 60;
 const NEIGHBOURS = 10;
-const LIST_STEP = 5;
 const EDGE_STEP = 15;
 
 function node(tag, text, className) {
@@ -54,7 +58,8 @@ async function load() {
     const response = await fetch("network.json");
     if (!response.ok) throw new Error(response.status);
     init(await response.json());
-  } catch {
+  } catch (error) {
+    console.error(error);
     $("net-status").textContent =
       "Das Vorschlagsnetz konnte nicht geladen werden.";
   }
@@ -81,19 +86,20 @@ function init(data) {
   const byId = new Map(data.components.map((c, index) => [c.id, index]));
   const printIndex = new Map(data.print.id.map((id, index) => [id, index]));
   const targetIndex = new Map(data.targets.iri.map((iri, index) => [iri, index]));
+  const prep = prepare(data);
 
   const params = new URLSearchParams(location.search);
   const pickIndex = (value, length) => {
     const n = Number(value);
-    return value !== null && Number.isInteger(n) && n >= 0 && n < length ? n : null;
+    return value !== null && value !== "" && Number.isInteger(n) && n >= 0 && n < length ? n : null;
   };
+  // `form` is the figure class (0 to 3 the shapes, 4 the very large component),
+  // `ziele` the Wiki-side class.
   const view = {
-    unit: UNITS[params.get("zaehlen")] ? params.get("zaehlen") : "komponenten",
-    shape: pickIndex(params.get("form"), SHAPES.length),
+    shape: pickIndex(params.get("form"), CLASSES.length),
     state: pickIndex(params.get("ziele"), STATES.length),
     component: null,
     expanded: [],
-    listed: LIST_STEP,
     edges: EDGE_STEP,
   };
   // A print object identifier opens the component that holds it.
@@ -108,14 +114,6 @@ function init(data) {
       .map(Number)
       .filter((page) => data.components[view.component].pages.includes(page));
 
-  const unitKey = () => UNITS[view.unit][0];
-  const sizeOf = (c) => ({ components: 1, print: c.print.length, targets: c.targets.length })[unitKey()];
-  const selected = () =>
-    data.components.filter(
-      (c) =>
-        (view.shape === null || data.shapes[view.shape] === c.shape) &&
-        (view.state === null || data.states[view.state] === c.state),
-    );
   const pageTitle = (page) => data.pages[page]?.title ?? "Wiki-Seite " + page;
   const volumeOf = (id) => VOLUMES[id.split("/")[0]] ?? "";
   const targetLabel = (t) => {
@@ -136,7 +134,6 @@ function init(data) {
   function href(change) {
     const next = { ...view, ...change };
     const url = new URLSearchParams();
-    if (next.unit !== "komponenten") url.set("zaehlen", next.unit);
     if (next.shape !== null) url.set("form", next.shape);
     if (next.state !== null) url.set("ziele", next.state);
     if (next.component !== null) {
@@ -165,127 +162,92 @@ function init(data) {
     return link;
   }
 
-  function drawCaption() {
-    const total = data.components.length;
-    $("net-caption").textContent =
-      plural(total, UNITS.komponenten) + ", also durch Vorschläge verbundene Gruppen," +
-      " aus " +
-      count.format(printCount) +
-      " Druckobjekten und " +
-      count.format(targetCount) +
-      " Wiki-Zielen";
-    $("net-outside").textContent =
-      plural(data.inventory - printCount, UNITS.druckobjekte) +
-      " ohne Vorschlag stehen außerhalb des Netzes. Alle Vorschläge sind unbestätigt.";
-    $("net-unit").value = view.unit;
-    const shape = $("net-shape");
-    shape.replaceChildren(new Option("Alle Formen", ""));
-    SHAPES.forEach((_, index) =>
-      shape.add(new Option(shapeText(index), index, false, index === view.shape)),
-    );
+  const tip = $("net-tip");
+  function showTip(target, lines) {
+    tip.replaceChildren(...lines.map((line, index) => node(index ? "span" : "strong", line)));
+    tip.hidden = false;
+    const box = target.getBoundingClientRect();
+    const left = Math.min(box.left, innerWidth - tip.offsetWidth - 6);
+    let top = box.bottom + 8;
+    if (top + tip.offsetHeight > innerHeight - 4) top = box.top - tip.offsetHeight - 8;
+    tip.style.left = Math.max(4, left) + "px";
+    tip.style.top = Math.max(4, top) + "px";
   }
+  const hideTip = () => (tip.hidden = true);
 
-  function drawMatrix() {
-    const table = $("net-matrix");
-    table.replaceChildren();
-    const counts = data.counts[unitKey()];
-    const cell = (s, shape) => counts[data.states[s]][data.shapes[shape]];
-    const rowTotal = (s) => data.shapes.reduce((n, _, shape) => n + cell(s, shape), 0);
-    const colTotal = (shape) => data.states.reduce((n, _, s) => n + cell(s, shape), 0);
-    const total = data.states.reduce((n, _, s) => n + rowTotal(s), 0);
-    let largest = 1;
-    for (let s = 0; s < STATES.length; s++)
-      for (let shape = 0; shape < SHAPES.length; shape++)
-        largest = Math.max(largest, cell(s, shape));
-    table.classList.toggle("one-shape", view.shape !== null);
-
-    const head = table.createTHead();
-    const groups = head.insertRow();
-    groups.className = "net-groups";
-    groups.append(node("td"));
-    for (const label of ["Ein Wiki-Ziel", "Mehrere Wiki-Ziele"]) {
-      const th = node("th", label);
-      th.colSpan = 2;
-      th.scope = "colgroup";
-      groups.append(th);
-    }
-    groups.append(node("td"));
-    const shapes = head.insertRow();
-    const corner = node("th", "Die Wiki-Ziele sind", "net-corner");
-    corner.scope = "col";
-    shapes.append(corner);
-    SHAPES.forEach(([targets, prints], shape) => {
-      const th = node("th");
-      th.scope = "col";
-      th.dataset.shape = shape;
-      if (shape === view.shape) th.dataset.current = "";
-      const link = stateLink("", { shape: shape === view.shape ? null : shape, listed: LIST_STEP }, "net-shape-" + shape);
-      link.append(node("span", targets + ", ", "net-inline-group"), prints);
-      if (shape === view.shape) link.setAttribute("aria-current", "true");
-      th.append(link);
-      shapes.append(th);
-    });
-    const sum = node("th", "Zusammen");
-    sum.scope = "col";
-    shapes.append(sum);
-
-    const body = table.createTBody();
-    STATES.forEach((label, s) => {
-      const row = body.insertRow();
-      const th = node("th");
-      th.scope = "row";
-      const link = stateLink(label, { state: s === view.state ? null : s, listed: LIST_STEP }, "net-state-" + s);
-      if (s === view.state) link.setAttribute("aria-current", "true");
-      th.append(link);
-      row.append(th);
-      SHAPES.forEach((_, shape) => {
-        const td = row.insertCell();
-        td.dataset.shape = shape;
-        if (shape === view.shape) td.dataset.current = "";
-        const n = cell(s, shape);
-        if (!n) return;
-        const current = s === view.state && shape === view.shape;
-        const link = stateLink(
-          count.format(n),
-          current ? { state: null, shape: null, listed: LIST_STEP } : { state: s, shape, listed: LIST_STEP },
-          "net-cell-" + s + "-" + shape,
-        );
-        link.className = "cell net-cell";
-        const strength = 8 + Math.round((82 * n) / largest);
-        link.style.setProperty("--tile", `color-mix(in srgb, var(--accent) ${strength}%, #f4eee9)`);
-        if (strength > 48) link.classList.add("dark");
-        if (current) link.setAttribute("aria-current", "true");
-        link.setAttribute(
-          "aria-label",
-          plural(n, UNITS[view.unit]) + ": " + SHAPES[shape].join(", ") + ", " + label,
-        );
-        td.append(link);
-      });
-      row.insertCell().textContent = count.format(rowTotal(s));
-      row.lastChild.className = "net-total";
-    });
-    const foot = table.createTFoot().insertRow();
-    const label = node("th", "Zusammen");
-    label.scope = "row";
-    foot.append(label);
-    SHAPES.forEach((_, shape) => {
-      const td = foot.insertCell();
-      td.dataset.shape = shape;
-      if (shape === view.shape) td.dataset.current = "";
-      td.textContent = count.format(colTotal(shape));
-    });
-    foot.insertCell().textContent = count.format(total);
+  const inState = (comp) => view.state === null || data.states[view.state] === comp.state;
+  const inClass = (comp) => view.shape === null || comp.cls === view.shape;
+  // Each unit is summed on its own over the components of one class.
+  function sums(members) {
+    return [
+      plural(members.length, UNITS.komponenten),
+      plural(members.reduce((n, c) => n + c.prints.length, 0), UNITS.druckobjekte) +
+        ", " +
+        plural(members.reduce((n, c) => n + c.targets.length, 0), UNITS.ziele),
+    ];
   }
+  const figure = createFigure($("net-figure"), prep, {
+    label:
+      "Alle Komponenten als Figuren, Druckobjekte links, Wiki-Ziele rechts, von Paaren bis Knäueln. " +
+      "Pfeiltasten wechseln, Eingabe wählt eine Klasse oder öffnet eine Komponente.",
+    href: (comp) => href({ component: comp.index, expanded: [] }),
+    open: (comp) => {
+      go({ component: comp.index, expanded: [] }, "net-component-title");
+      $("net-component").scrollIntoView({ block: "start" });
+    },
+    state: (comp) => (inClass(comp) && inState(comp) ? "on" : "out"),
+    current: (comp) => comp.index === view.component,
+    chosen: (cls) => cls === view.shape,
+    toggle: (cls) => go({ shape: cls === view.shape ? null : cls }),
+    describe: (comp) => [
+      comp.name,
+      plural(comp.prints.length, UNITS.druckobjekte) +
+        ", " +
+        plural(comp.targets.length, UNITS.ziele) +
+        " auf " +
+        plural(comp.pages.length, [, "Wiki-Seite", "Wiki-Seiten"]),
+      CLASSES[comp.cls].one + ", " + lowerFirst(STATES[data.states.indexOf(comp.state)]),
+    ],
+    describeClass: (cls) => [
+      CLASSES[cls].label + ": " + CLASSES[cls].def,
+      ...sums(prep.comps.filter((c) => c.cls === cls && inState(c))),
+      ...(cls === GIANT ? [AREA_RULE] : []),
+    ],
+    tip: showTip,
+    hideTip,
+  });
+
+  // One total at rest; the class or Wiki-side choice brings its own counts.
+  function drawOverview() {
+    $("net-total").textContent = plural(data.components.length, UNITS.komponenten);
+    const scope = [
+      view.shape === null ? null : CLASSES[view.shape].label,
+      view.state === null ? null : STATES[view.state],
+    ].filter(Boolean);
+    $("net-selection").textContent = scope.length
+      ? scope.join(", ") + ": " + sums(prep.comps.filter((c) => inClass(c) && inState(c))).join(", ")
+      : "";
+    const pick = $("net-state");
+    pick.replaceChildren(new Option("alle", ""));
+    STATES.forEach((label, index) => pick.add(new Option(label, index, false, index === view.state)));
+    figure.update();
+  }
+  const totalTip = () => [
+    plural(data.components.length, UNITS.komponenten),
+    plural(printCount, UNITS.druckobjekte) + " und " + plural(targetCount, UNITS.ziele) + " im Netz",
+    plural(data.inventory - printCount, UNITS.druckobjekte) + " ohne Vorschlag stehen außerhalb",
+    "Alle Vorschläge sind unbestätigt",
+  ];
+  for (const [type, fn] of [
+    ["pointerenter", () => showTip($("net-total"), totalTip())],
+    ["focus", () => showTip($("net-total"), totalTip())],
+    ["pointerleave", hideTip],
+    ["blur", hideTip],
+  ])
+    $("net-total").addEventListener(type, fn);
 
   function componentName(c) {
-    const weight = new Map();
-    for (const t of c.targets) {
-      const page = data.targets.page[t];
-      weight.set(page, (weight.get(page) || 0) + (edgesOf.targets.get(t)?.length || 0));
-    }
-    const [first] = [...weight].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0];
-    const rest = c.pages.length - 1;
-    return pageTitle(first) + (rest ? " und " + plural(rest, [, "weitere Seite", "weitere Seiten"]) : "");
+    return prep.comps[data.components.indexOf(c)].name;
   }
   // The two marks cut across the Wiki-side classes; name them where the class does not.
   function marks(c) {
@@ -295,35 +257,6 @@ function init(data) {
     if (c.competing && c.state !== "competing")
       found.push("mit konkurrierenden Publikationen einer Seite");
     return found;
-  }
-  function componentMeta(c) {
-    return [
-      plural(c.print.length, UNITS.druckobjekte),
-      plural(c.targets.length, UNITS.ziele),
-      ...marks(c),
-    ].join(", ");
-  }
-
-  function drawList() {
-    const list = selected().sort((a, b) => sizeOf(b) - sizeOf(a) || b.print.length - a.print.length || (a.id < b.id ? -1 : 1));
-    const scope = [
-      view.shape === null ? null : shapeText(view.shape),
-      view.state === null ? null : lowerFirst(STATES[view.state]),
-    ].filter(Boolean);
-    $("net-list-title").textContent =
-      plural(list.length, UNITS.komponenten) + (scope.length ? ": " + scope.join(", ") : "");
-    const box = $("net-components");
-    box.replaceChildren();
-    for (const c of list.slice(0, view.listed)) {
-      const index = data.components.indexOf(c);
-      const item = node("li");
-      const link = stateLink("", { component: index, expanded: [] }, "net-c-" + index);
-      link.append(node("span", componentName(c), "net-name"), node("span", componentMeta(c), "net-meta"));
-      if (index === view.component) link.setAttribute("aria-current", "true");
-      item.append(link);
-      box.append(item);
-    }
-    $("net-more").hidden = list.length <= view.listed;
   }
 
   let relink = () => {};
@@ -606,23 +539,17 @@ function init(data) {
     $("net-edges-more").hidden = lines.length <= view.edges;
   }
 
+
   function render() {
-    drawCaption();
-    drawMatrix();
-    drawList();
+    drawOverview();
     drawComponent();
   }
 
-  $("net-unit").onchange = () => go({ unit: $("net-unit").value }, "net-unit");
-  $("net-shape").onchange = () =>
-    go({ shape: pickIndex($("net-shape").value || null, SHAPES.length), listed: LIST_STEP }, "net-shape");
+  $("net-state").onchange = () =>
+    go({ state: pickIndex($("net-state").value || null, STATES.length) }, "net-state");
   $("net-expand").onchange = () => {
     const page = Number($("net-expand").value);
     if (page) go({ expanded: [...view.expanded, page] }, "net-expand");
-  };
-  $("net-more").onclick = () => {
-    view.listed += 25;
-    drawList();
   };
   $("net-edges-more").onclick = () => {
     view.edges += 50;
@@ -631,6 +558,8 @@ function init(data) {
 
   $("net-status").hidden = true;
   $("net-body").hidden = false;
+  const box = $("net-figure");
+  figure.draw(box.clientWidth, box.clientHeight);
   render();
   let lastWidth = $("net-drawing").clientWidth;
   new ResizeObserver(() => {
@@ -639,4 +568,11 @@ function init(data) {
     lastWidth = width;
     relink();
   }).observe($("net-drawing"));
+  let lastFigure = [box.clientWidth, box.clientHeight].join();
+  new ResizeObserver(() => {
+    const size = [box.clientWidth, box.clientHeight].join();
+    if (size === lastFigure) return;
+    lastFigure = size;
+    figure.draw(box.clientWidth, box.clientHeight);
+  }).observe(box);
 }

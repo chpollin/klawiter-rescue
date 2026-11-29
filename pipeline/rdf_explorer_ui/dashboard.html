@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Klawiter | Dashboard</title>
+    <link rel="stylesheet" href="overview.css" />
+    <link rel="stylesheet" href="holdings.css" />
+    <link rel="stylesheet" href="dashboard.css" />
+    <script type="module" src="dashboard.js"></script>
+  </head>
+  <body>
+    <main class="dash-main">
+      <header>
+        <h1>Klawiter <span>Dashboard</span></h1>
+        <nav class="header-actions" aria-label="Ansichten">
+          <a href="dashboard.html" aria-current="page">Dashboard</a>
+          <a href="index.html">Auswertungen</a>
+          <a href="bestand.html">Bestand</a>
+          <a href="netz.html">Vorschlagsnetz</a>
+          <a href="felder.html">Feldweg</a>
+          <a href="werke.html">Werke</a>
+        </nav>
+      </header>
+      <p id="dash-status" class="dash-status" role="status">Bestand wird geladen …</p>
+      <div id="dash" class="dash" hidden>
+        <aside class="filters" aria-label="Filter">
+          <div class="filter-criteria">
+            <span id="criteria" role="group" aria-label="Aktive Kriterien"></span>
+            <button id="criteria-clear" type="button" hidden>Alle entfernen</button>
+          </div>
+          <p class="filter-units" aria-hidden="true">
+            <span>Wiki-Seiten</span><span>Druckobjekte</span>
+          </p>
+          <div id="filter-dims"></div>
+        </aside>
+        <div class="panels">
+          <section class="panel" data-panel="holdings" aria-labelledby="title-holdings">
+            <div class="panel-head">
+              <a id="title-holdings" class="panel-title" href="bestand.html">Bestand</a>
+              <span class="panel-figure" aria-live="polite"></span>
+              <span class="panel-tools"></span>
+            </div>
+            <div class="panel-body"></div>
+          </section>
+          <section class="panel" data-panel="time" aria-labelledby="title-time">
+            <div class="panel-head">
+              <a id="title-time" class="panel-title" href="bestand.html">Zeit</a>
+              <span class="panel-figure" aria-live="polite"></span>
+              <span class="panel-tools"></span>
+            </div>
+            <div class="panel-body"></div>
+          </section>
+          <section class="panel" data-panel="fields" aria-labelledby="title-fields">
+            <div class="panel-head">
+              <a id="title-fields" class="panel-title" href="felder.html">Feldweg</a>
+              <span class="panel-figure" aria-live="polite"></span>
+              <span class="panel-tools"></span>
+            </div>
+            <div class="panel-body"></div>
+          </section>
+          <section class="panel" data-panel="network" aria-labelledby="title-network">
+            <div class="panel-head">
+              <a id="title-network" class="panel-title" href="netz.html">Druckvorschläge</a>
+              <span class="panel-figure" aria-live="polite"></span>
+              <span class="panel-tools"></span>
+            </div>
+            <div class="panel-body"></div>
+          </section>
+        </div>
+      </div>
+      <dialog id="unit-dialog" class="unit-dialog" aria-labelledby="unit-title">
+        <div class="unit-head">
+          <p>
+            <strong id="unit-title"></strong>
+            <span id="unit-meta"></span>
+          </p>
+          <div class="unit-actions">
+            <a id="unit-open" href="entry.html">Eintrag öffnen</a>
+            <a id="unit-holdings" href="bestand.html">Im Bestand</a>
+            <form method="dialog">
+              <button id="unit-close" type="submit">Schließen</button>
+            </form>
+          </div>
+        </div>
+        <div class="unit-grid">
+          <div>
+            <div
+              id="unit-fields"
+              role="group"
+              aria-label="Gelesene Felder, wählbar zur Hervorhebung"
+            ></div>
+            <p
+              id="unit-text"
+              tabindex="0"
+              role="region"
+              aria-label="Quelltext mit markierten gelesenen Stellen"
+            ></p>
+          </div>
+          <div id="unit-links"></div>
+        </div>
+      </dialog>
+    </main>
+  </body>
+</html>

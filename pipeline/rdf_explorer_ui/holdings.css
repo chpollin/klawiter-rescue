@@ -95,12 +95,34 @@
   padding: 0.16rem 0.3rem;
   text-align: right;
   font-variant-numeric: tabular-nums;
+  /* The bar carries the proportion; the count shows on hover, focus or choice. */
+  color: transparent;
   background: linear-gradient(
       to left,
-      #ecdee3 var(--share, 0%),
-      transparent var(--share, 0%)
+      #d9b9c5 var(--share, 0%),
+      #f0e9e4 var(--share, 0%)
     )
-    no-repeat right center / calc(100% - 0.35rem) 78%;
+    no-repeat right center / calc(100% - 0.35rem) 46%;
+}
+.facet tr:is(:hover, :focus-within) td,
+.facet tr:has([aria-pressed="true"]) td {
+  color: inherit;
+  background-size: calc(100% - 0.35rem) 78%;
+}
+.facet tr.split > * {
+  margin-top: 0.3rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 0.3rem;
+}
+.holdings-brush {
+  position: absolute;
+  border: 1px solid var(--accent);
+  background: rgb(115 51 76 / 0.12);
+  pointer-events: none;
+}
+.holdings-brush[hidden],
+.unit-list[hidden] {
+  display: none;
 }
 .holdings-main {
   min-width: 0;

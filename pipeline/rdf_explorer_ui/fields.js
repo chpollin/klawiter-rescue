@@ -1,7 +1,10 @@
 // Field route page: every pair of one Wiki page and one field takes exactly
 // one path through four stages, so the widths of each column add up to the
-// pairs in the selection. Links keep the colour of the pair's origin, and an
-// LLM value is drawn hatched so that it never looks stronger than a rule value.
+// pairs in the selection. Links keep the colour of the pair's origin, quietly,
+// and an LLM value is drawn hatched so that it never looks stronger than a rule
+// value. The one strong mark is a loss: the share of a link whose value existed
+// and does not reach the TEI unchanged runs through it as a burgundy strand, as
+// in the Feldweg panel of the dashboard.
 const $ = (id) => document.getElementById(id);
 const count = new Intl.NumberFormat("de");
 const SVG = "http://www.w3.org/2000/svg";
@@ -161,6 +164,10 @@ function init(data) {
         code % 10,
       ]);
   const catKey = (col, index) => stageKeys[col][index];
+  const gaps = new Set(["rule-gap", "missing"].map((key) => data.stages.origin.indexOf(key)));
+  const lossStates = new Set(["different", "absent", "no-publication"].map((key) => data.stages.tei.indexOf(key)));
+  // A value existed and the TEI lacks it, holds another one or has no publication for the page.
+  const lost = (unit) => !gaps.has(unit[2]) && lossStates.has(unit[5]);
   const label = (col, index) => STAGES[col].cats[catKey(col, index)]?.[0] ?? catKey(col, index);
 
   // A flow out of the first column is named by its origin already.
@@ -172,6 +179,7 @@ function init(data) {
     field: data.fields.includes(params.get("merkmal")) ? params.get("merkmal") : "",
     kind: Object.hasOwn(KINDS, params.get("seite")) ? params.get("seite") : "",
     pick: parsePick(params.get("wahl")),
+    onlyValues: params.get("werte") === "1",
     listed: PAGE_SIZE,
   };
 
@@ -212,28 +220,34 @@ function init(data) {
     const f = state.field ? data.fields.indexOf(state.field) : -1;
     const k = state.kind ? data.kinds.indexOf(state.kind) : -1;
     return units.filter(
-      (unit) => (f < 0 || unit[1] === f) && (k < 0 || data.pages.kind[unit[0]] === k),
+      (unit) =>
+        (f < 0 || unit[1] === f) &&
+        (k < 0 || data.pages.kind[unit[0]] === k) &&
+        !(state.onlyValues && gaps.has(unit[2])),
     );
   }
 
   function persist() {
     const url = new URL(location.href);
-    for (const key of ["merkmal", "seite", "wahl"]) url.searchParams.delete(key);
+    for (const key of ["merkmal", "seite", "wahl", "werte"]) url.searchParams.delete(key);
     if (state.field) url.searchParams.set("merkmal", state.field);
     if (state.kind) url.searchParams.set("seite", state.kind);
     if (state.pick) url.searchParams.set("wahl", pickKey(state.pick));
+    if (state.onlyValues) url.searchParams.set("werte", "1");
     history.replaceState(null, "", url);
   }
 
   function render(focusKey) {
     fieldSelect.value = state.field;
     kindSelect.value = state.kind;
+    $("route-values").setAttribute("aria-pressed", String(state.onlyValues));
     const scope = scoped();
     if (state.pick && !scope.some((unit) => inPick(unit, state.pick))) state.pick = null;
     $("route-total").textContent =
       pairs(scope.length) +
       " aus Wiki-Seite und Feld" +
-      (state.field ? "" : ", sechs Felder je Seite");
+      (state.onlyValues ? " mit Wert" : "") +
+      (state.field || state.onlyValues ? "" : ", sechs Felder je Seite");
     draw(scope);
     list(scope);
     persist();
@@ -245,8 +259,10 @@ function init(data) {
     const nodeValue = new Map();
     const linkValue = new Map();
     const picked = new Map();
+    const lostValue = new Map();
     for (const unit of scope) {
       const chosen = state.pick && inPick(unit, state.pick);
+      const loss = lost(unit);
       for (let col = 0; col < 4; col++) {
         const id = col + "." + unit[2 + col];
         nodeValue.set(id, (nodeValue.get(id) || 0) + 1);
@@ -254,23 +270,29 @@ function init(data) {
         const key = [col, unit[2 + col], unit[3 + col], unit[2]].join(".");
         linkValue.set(key, (linkValue.get(key) || 0) + 1);
         if (chosen) picked.set(key, (picked.get(key) || 0) + 1);
+        if (loss) lostValue.set(key, (lostValue.get(key) || 0) + 1);
       }
     }
     const host = $("route");
-    const width = Math.max(host.parentElement.clientWidth, 680);
+    // The figure scales to its region (CSS width 100 %), so it never overflows
+    // by a rounded pixel or a late scrollbar; only below 680 px does it scroll.
+    const width = Math.max(Math.floor(host.parentElement.getBoundingClientRect().width), 680);
     const height = width < 760 ? 420 : 470;
     host.setAttribute("viewBox", "0 0 " + width + " " + height);
-    host.setAttribute("width", width);
-    host.setAttribute("height", height);
     host.replaceChildren();
     const defs = svg("defs", {}, host);
-    const hatch = svg(
-      "pattern",
-      { id: "hatch-llm", width: 5, height: 5, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" },
-      defs,
-    );
-    svg("rect", { width: 5, height: 5, fill: "#f3e3d2" }, hatch);
-    svg("line", { x1: 0, y1: 0, x2: 0, y2: 5, stroke: "#ab6c28", "stroke-width": 2.4 }, hatch);
+    for (const [id, color, ground] of [
+      ["hatch-llm", "#ab6c28", "#f3e3d2"],
+      ["hatch-loss", "#73334c", "#f3e7ea"],
+    ]) {
+      const hatch = svg(
+        "pattern",
+        { id, width: 5, height: 5, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" },
+        defs,
+      );
+      svg("rect", { width: 5, height: 5, fill: ground }, hatch);
+      svg("line", { x1: 0, y1: 0, x2: 0, y2: 5, stroke: color, "stroke-width": 2.4 }, hatch);
+    }
 
     const nodes = [...nodeValue.keys()].map((id) => {
       const [col, cat] = id.split(".").map(Number);
@@ -311,26 +333,50 @@ function init(data) {
 
     const path = d3.sankeyLinkHorizontal();
     const flows = svg("g", { class: "flows" }, host);
+    const losses = svg("g", { class: "losses", "aria-hidden": "true" }, host);
     const overlay = svg("g", { class: "picked", "aria-hidden": "true" }, host);
-    for (const link of graph.links) {
+    // Gap links first, so their broad bands lie under the links that carry a value.
+    const ordered = [...graph.links].sort((a, b) => gaps.has(b.origin) - gaps.has(a.origin));
+    for (const link of ordered) {
       const origin = catKey(0, link.origin);
       const d = path(link);
+      const loss = lostValue.get(link.key) || 0;
       const flow = svg(
         "path",
         {
           d,
-          class: "flow" + (origin === "llm" ? " llm" : ""),
+          class: "flow" + (origin === "llm" ? " llm" : "") + (gaps.has(link.origin) ? " gap" : ""),
           stroke: ORIGIN_FILL[origin],
           "stroke-width": Math.max(1, link.width),
           tabindex: 0,
           role: "button",
           "data-key": link.key,
-          "aria-label": flowName(link) + ", " + pairs(link.value),
+          "aria-label":
+            flowName(link) +
+            ", " +
+            pairs(link.value) +
+            (loss ? ", davon im TEI verloren oder abweichend: " + count.format(loss) : ""),
           "aria-pressed": String(pickKey(state.pick) === link.key),
         },
         flows,
       );
       svg("title", {}, flow).textContent = flow.getAttribute("aria-label");
+      if (loss) {
+        // A hatched strand needs some width for its hatching to read at all.
+        const strand = Math.max(origin === "llm" ? 2.5 : 1.5, (link.width * loss) / link.value);
+        // The strand runs along the lower edge of its link, clear of the node labels at the centre.
+        svg(
+          "path",
+          {
+            d,
+            class: "flow-lost",
+            stroke: origin === "llm" ? "url(#hatch-loss)" : "#73334c",
+            "stroke-width": strand,
+            transform: "translate(0 " + Math.max(0, (link.width - strand) / 2) + ")",
+          },
+          losses,
+        );
+      }
       const share = picked.get(link.key);
       if (share)
         svg(
@@ -460,6 +506,11 @@ function init(data) {
     state.listed = PAGE_SIZE;
     render();
   };
+  $("route-values").onclick = () => {
+    state.onlyValues = !state.onlyValues;
+    state.listed = PAGE_SIZE;
+    render();
+  };
   $("pick-more").onclick = () => {
     state.listed += PAGE_SIZE * 5;
     render();
@@ -474,11 +525,21 @@ function init(data) {
   $("route-status").hidden = true;
   $("route-body").hidden = false;
   render();
-  let lastWidth = host.parentElement.clientWidth;
+  // The observer's first call comes after the list below the figure has filled
+  // the page, so a vertical scrollbar that narrowed the region is caught here.
+  let lastWidth = null;
   new ResizeObserver(() => {
     const width = host.parentElement.clientWidth;
     if (width === lastWidth) return;
     lastWidth = width;
+    // A redraw replaces the marks, so the focused one is found again by its key.
+    const focused = host.contains(document.activeElement)
+      ? document.activeElement.dataset.key
+      : null;
     draw(scoped());
+    if (focused)
+      host
+        .querySelector('[data-key="' + focused + '"]')
+        ?.focus({ preventScroll: true });
   }).observe(host.parentElement);
 }

@@ -1,101 +1,17 @@
 // Holdings page: one cell per Wiki page and print object. Criteria combine
 // across dimensions, and every count keeps Wiki pages and print objects apart.
-const $ = (id) => document.getElementById(id);
-const count = new Intl.NumberFormat("de");
-const SOURCES = ["Wiki-Seiten", "Hauptband", "Addendum I", "Addendum II"];
-const KINDS = [
-  "Ausgabenseiten",
-  "Werkübersichten",
-  "Autorenseiten",
-  "Sonstige Seiten",
-  "Unbestimmte Seitenfunktion",
-];
-const SECTIONS = "ABCDEFGHIJKLMNOPQR".split("");
-const PERIODS = [
-  ["Vor 1920", 1919],
-  ["1920–1949", 1949],
-  ["1950–1979", 1979],
-  ["1980–1999", 1999],
-  ["Ab 2000", Infinity],
-];
-const WIKI_TYPES = {
-  "secondary-literature": "Sekundärliteratur",
-  fiction: "Erzählende Prosa",
-  essay: "Essay",
-  "historical-study": "Historische Studie",
-  poetry: "Lyrik",
-};
-const PRINT_TYPES = {
-  collection_contribution: "Beitrag in Sammelwerk",
-  periodical_contribution: "Beitrag in Periodikum",
-  book_edition: "Buchausgabe",
-  holding: "Bestandsnachweis",
-  reference: "Verweis",
-  "": "Ohne gelesenen Typ",
-};
-const PALETTE = [
-  "#527c8f",
-  "#ab6c28",
-  "#306763",
-  "#9a5b75",
-  "#604a75",
-  "#8a8f3c",
-  "#576791",
-  "#b05d4a",
-  "#8c8279",
-];
-const FIELD_NAMES = {
-  year: "Jahr",
-  yearRaw: "Jahr",
-  allYears: "Weitere Jahre",
-  title: "Titel",
-  subtitle: "Untertitel",
-  originalTitle: "Originaltitel",
-  imprint: "Impressum",
-  imprints: "Impressum",
-  publisher: "Verlag",
-  places: "Ort",
-  location: "Ort",
-  allLocations: "Weitere Orte",
-  extent: "Umfang",
-  pageCount: "Umfang",
-  editionStatement: "Ausgabebezeichnung",
-  edition_notes: "Auflagenvermerk",
-  series: "Reihe",
-  seriesVolume: "Reihenband",
-  credits: "Beteiligte",
-  persons: "Beteiligte",
-  translator: "Übersetzer",
-  contributions: "Beiträge",
-  contents: "Inhalt",
-  contentItems: "Inhalt",
-  language: "Sprache",
-  note: "Anmerkung",
-  notes: "Anmerkung",
-  references: "Verweise",
-  hosts: "Trägerwerk",
-  periodicals: "Zeitschrift",
-  informants: "Gewährsleute",
-  holdings: "Bestandsnachweis",
-  work_refs: "Werkverweis",
-  relation: "Beziehung",
-  container: "Trägerwerk",
-  online: "Online",
-};
-const fieldLabel = (field) => (field === "Seitenzahl" ? "Umfang" : field);
+import {
+  count,
+  dimensions,
+  fold,
+  fieldLabel,
+  node,
+  SOURCES,
+  unitHelpers,
+} from "./unit-model.js";
+import { createUnitDetail } from "./unit-detail.js";
 
-function node(tag, text, className) {
-  const el = document.createElement(tag);
-  if (text !== undefined) el.textContent = text;
-  if (className) el.className = className;
-  return el;
-}
-const fold = (text) =>
-  text
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/ß/g, "ss");
+const $ = (id) => document.getElementById(id);
 
 load();
 
@@ -110,120 +26,14 @@ async function load() {
   }
 }
 
-function dimensions(data, total, wikiCount) {
-  const wiki = data.wiki;
-  const print = data.print;
-  const fill = (pick) => {
-    const values = new Uint8Array(total);
-    for (let unit = 0; unit < total; unit++)
-      values[unit] = pick(unit < wikiCount, unit < wikiCount ? unit : unit - wikiCount);
-    return values;
-  };
-  const cats = (labels, colors) =>
-    labels.map((label, index) => ({ label, color: colors?.[index] }));
-  const period = (year) =>
-    year === null ? 5 : PERIODS.findIndex(([, end]) => year <= end);
-  const typeLabels = [
-    ...Object.values(WIKI_TYPES),
-    "Weitere Wiki-Typen",
-    ...Object.values(PRINT_TYPES),
-    "Weitere Drucktypen",
-  ];
-  const wikiKeys = Object.keys(WIKI_TYPES);
-  const printKeys = Object.keys(PRINT_TYPES);
-  const list = [
-    {
-      key: "quelle",
-      label: "Quelle",
-      cats: cats(SOURCES, ["#604a75", "#527c8f", "#ab6c28", "#306763"]),
-      values: fill((isWiki, i) => (isWiki ? 0 : 1 + print.volume[i])),
-    },
-    {
-      key: "abgleich",
-      label: "Druckabgleich",
-      cats: cats(
-        ["Ohne Vorschlag", "Ein Ziel", "Mehrere Ziele", "Ein und mehrere Ziele"],
-        ["#e2d9d1", "#527c8f", "#9a5b75", "#604a75"],
-      ),
-      values: fill((isWiki, i) =>
-        isWiki ? wiki.reach[i] : Math.min(print.targets[i], 2),
-      ),
-    },
-    {
-      key: "zeit",
-      label: "Zeitraum",
-      cats: cats(
-        [...PERIODS.map(([label]) => label), "Ohne Jahr"],
-        ["#d3e3e0", "#a5c6c1", "#73a39d", "#467d77", "#27544f", "#cfc9c3"],
-      ),
-      values: fill((isWiki, i) => period((isWiki ? wiki : print).year[i])),
-    },
-    {
-      key: "typ",
-      label: "Typ",
-      cats: cats(typeLabels, [
-        ...PALETTE.slice(0, wikiKeys.length + 1),
-        ...PALETTE.slice(0, printKeys.length - 1),
-        "#cfc9c3",
-        PALETTE[8],
-      ]),
-      values: fill((isWiki, i) => {
-        if (isWiki) {
-          const at = wikiKeys.indexOf(wiki.type[i]);
-          return at < 0 ? wikiKeys.length : at;
-        }
-        const at = printKeys.indexOf(print.type[i]);
-        return wikiKeys.length + 1 + (at < 0 ? printKeys.length : at);
-      }),
-    },
-    ...data.fields.map((field) => ({
-      key: "feld-" + field,
-      field,
-      label: fieldLabel(field),
-      cats: cats(
-        [
-          "Leer",
-          "Lücke nach Regel",
-          "Regelbasiert",
-          "LLM-Ergänzung",
-          "Verfahren offen",
-          "Im Druck kein Feld",
-        ],
-        ["#ddd3c9", "#c4a98f", "#527c8f", "#ab6c28", "#776686", "#f1ece5"],
-      ),
-      values: fill((isWiki, i) => (isWiki ? wiki : print).fields[field][i]),
-    })),
-    {
-      key: "text",
-      label: "Text ohne gelesenen Wert",
-      cats: cats(
-        ["0–19 %", "20–39 %", "40–59 %", "60–79 %", "80–100 %", "Ohne Text"],
-        ["#eadfe3", "#d3b9c3", "#b68b9c", "#955f75", "#6c3a50", "#cfc9c3"],
-      ),
-      values: fill((isWiki, i) => {
-        const share = (isWiki ? wiki : print).unread[i];
-        return share < 0 ? 5 : Math.min(4, Math.floor(share / 20));
-      }),
-    },
-    {
-      key: "gliederung",
-      label: "Gliederung",
-      cats: cats([...KINDS, ...SECTIONS.map((letter) => "Sektion " + letter)]),
-      values: fill((isWiki, i) =>
-        isWiki ? wiki.kind[i] : KINDS.length + SECTIONS.indexOf(print.part[i]),
-      ),
-    },
-  ];
-  return new Map(list.map((dim) => [dim.key, dim]));
-}
-
 function init(data) {
   const wikiCount = data.wiki.id.length;
   const total = wikiCount + data.print.id.length;
   const dims = dimensions(data, total, wikiCount);
   const params = new URLSearchParams(location.search);
   const view = {
-    color: "abgleich",
+    color: "typ",
+    range: null,
     field: data.fields.includes(params.get("merkmal"))
       ? params.get("merkmal")
       : "Verlag",
@@ -231,8 +41,6 @@ function init(data) {
     compact: params.get("auswahl") === "zusammen",
     filters: new Map(),
     unit: null,
-    activeField: null,
-    slice: null,
     listed: 12,
   };
   if (dims.get(params.get("farbe"))?.cats[0].color)
@@ -259,12 +67,28 @@ function init(data) {
   let pitch = 4;
   let labels = [];
   let searchIndex = null;
-  let relink = () => {};
-  const shards = new Map();
-  const printIndex = new Map(data.print.id.map((id, i) => [id, i]));
-  const wikiIndex = new Map(data.wiki.id.map((id, i) => [id, i]));
-  const isWiki = (unit) => unit < wikiCount;
-  const local = (unit) => (isWiki(unit) ? unit : unit - wikiCount);
+  const helpers = unitHelpers(data, dims);
+  const {
+    isWiki,
+    local,
+    title: unitTitle,
+    meta: unitMeta,
+    place: unitPlace,
+    year: unitYear,
+  } = helpers;
+  const detail = createUnitDetail(
+    data,
+    helpers,
+    {
+      title: $("unit-title"),
+      meta: $("unit-meta"),
+      open: $("unit-open"),
+      fields: $("unit-fields"),
+      text: $("unit-text"),
+      links: $("unit-links"),
+    },
+    { onUnit: (unit) => select(unit, false) },
+  );
   const colorDim = () => dims.get(view.color);
   const facets = () => [
     dims.get("quelle"),
@@ -277,43 +101,19 @@ function init(data) {
   ];
 
   function passes(unit, except) {
+    if (view.range && !view.range.has(unit)) return false;
     for (const [key, chosen] of view.filters)
       if (key !== except && !chosen.has(dims.get(key).values[unit])) return false;
     return true;
-  }
-  function unitTitle(unit) {
-    const i = local(unit);
-    if (isWiki(unit)) return data.wiki.title[i];
-    return (
-      [data.print.address[i], data.print.title[i]].filter(Boolean).join(", ") ||
-      "Druckobjekt ohne gelesenen Titel"
-    );
-  }
-  const unitPlace = (unit) =>
-    dims.get("gliederung").cats[dims.get("gliederung").values[unit]].label;
-  const unitYear = (unit) =>
-    (isWiki(unit) ? data.wiki : data.print).year[local(unit)];
-  function unitMeta(unit) {
-    return isWiki(unit)
-      ? "Wiki-Seite " + data.wiki.id[unit] + ", " + unitPlace(unit)
-      : SOURCES[source[unit]] + ", " + unitPlace(unit);
   }
 
   function layout() {
     const width = canvas.parentElement.clientWidth;
     const stacked = width < 640;
-    // On a phone the map is a texture to read, so cells shrink to keep it on two screens.
-    pitch = width >= 1700 ? 5 : width >= 1200 ? 4 : stacked ? 2 : 3;
-    const gap = stacked ? 0 : 18;
     const byColor = view.arrange === "farbe";
-    const sectionOf = (byColor ? colorDim() : dims.get("gliederung")).values;
-    const free = width - 3 * gap - (byColor ? 0 : 3 * 14);
-    cells = new Map();
-    labels = [];
-    order = [];
-    let x = 0;
-    let top = 0;
-    let height = 0;
+    const sectionKey = byColor ? view.color : "gliederung";
+    const sectionOf = dims.get(sectionKey).values;
+    const blocks = [];
     let unit = 0;
     for (const [index, name] of SOURCES.entries()) {
       const units = [];
@@ -323,15 +123,63 @@ function init(data) {
         if (!view.compact || selected[unit]) units.push(unit);
       }
       if (byColor) units.sort((a, b) => sectionOf[a] - sectionOf[b] || a - b);
+      // A pulled-together selection gives its width to the sources it holds.
+      if (units.length || !view.compact) blocks.push({ index, name, size, units });
+    }
+    // The largest cell that keeps the map on one screen; a phone reads a texture.
+    const room = Math.max(360, window.innerHeight - 190);
+    let height = 0;
+    for (const size of stacked ? [2] : [14, 12, 10, 8, 7, 6, 5, 4, 3]) {
+      height = place(blocks, width, stacked, size, sectionKey);
+      if (height <= room) break;
+    }
+    const ratio = window.devicePixelRatio || 1;
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round((height + 6) * ratio);
+    canvas.style.height = height + 6 + "px";
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  }
+
+  function place(blocks, width, stacked, size, sectionKey) {
+    pitch = size;
+    const gap = stacked ? 0 : 18;
+    const byColor = sectionKey !== "gliederung";
+    const sectionDim = dims.get(sectionKey);
+    const sectionOf = sectionDim.values;
+    const shown = blocks.reduce((n, block) => n + block.units.length, 0) || 1;
+    const lead = 110;
+    const free =
+      width -
+      (blocks.length - 1) * gap -
+      blocks.length * lead -
+      (byColor ? 0 : blocks.length * 14);
+    cells = new Map();
+    labels = [];
+    order = [];
+    let x = 0;
+    let top = 0;
+    let height = 0;
+    for (const { index, name, size: full, units } of blocks) {
       const chosen = units.reduce((n, id) => n + selected[id], 0);
       const gutter = byColor || !index ? 0 : 14;
       const columns = stacked
         ? Math.floor((width - gutter) / pitch)
-        : Math.max(12, Math.floor(((free / pitch) * size) / total));
+        : Math.ceil(lead / pitch) +
+          Math.max(0, Math.floor(((free / pitch) * units.length) / shown));
+      const perSection = new Map();
+      for (const id of units)
+        perSection.set(sectionOf[id], (perSection.get(sectionOf[id]) || 0) + 1);
+      const size = full;
       const left = Math.ceil((x + gutter) / pitch) * pitch;
       let y = top;
       labels.push(
-        { text: name, x: left, y: y + 11, strong: true },
+        {
+          text: name,
+          x: left,
+          y: y + 11,
+          strong: true,
+          zoom: [["quelle", index]],
+        },
         {
           text:
             chosen === size
@@ -349,12 +197,19 @@ function init(data) {
         if (section !== previous) {
           if (column) y += pitch;
           column = 0;
-          if (byColor || !index) {
+          const zoom = [
+            ["quelle", index],
+            [sectionKey, section],
+          ];
+          // A print section gets its name once it is tall enough to carry a line.
+          if (byColor || !index || perSection.get(section) >= columns * 3) {
             y += previous === null ? 0 : 6;
-            const cat = (byColor ? colorDim() : dims.get("gliederung")).cats[
-              section
-            ];
-            labels.push({ text: cat.label, x: left, y: y + 9 });
+            labels.push({
+              text: sectionDim.cats[section].label,
+              x: left,
+              y: y + 9,
+              zoom,
+            });
             y += 14;
           } else {
             y += previous === null ? 0 : 2;
@@ -365,6 +220,7 @@ function init(data) {
                 x: left - 13,
                 y: y + 8,
                 small: true,
+                zoom,
               });
           }
           y = Math.ceil(y / pitch) * pitch;
@@ -388,11 +244,7 @@ function init(data) {
         height = Math.max(height, bottom);
       }
     }
-    const ratio = window.devicePixelRatio || 1;
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round((height + 6) * ratio);
-    canvas.style.height = height + 6 + "px";
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    return height;
   }
 
   function draw() {
@@ -418,6 +270,7 @@ function init(data) {
         (label.strong ? "600 13px" : label.small ? "10px" : "11px") +
         ' "Source Sans 3", "Segoe UI", sans-serif';
       ctx.fillText(label.text, label.x, label.y);
+      label.width = ctx.measureText(label.text).width;
     }
     if (view.unit !== null && cells.get((ys[view.unit] / pitch) * 4096 + xs[view.unit] / pitch) === view.unit) {
       const x = xs[view.unit];
@@ -478,6 +331,8 @@ function init(data) {
       for (const [cat, { label, color }] of dim.cats.entries()) {
         if (!base[cat][0] && !base[cat][1]) continue;
         const row = table.insertRow();
+        if (dim.key === "typ" && !base[cat][0] && base[cat - 1]?.[0])
+          row.className = "split";
         const name = node("th");
         name.scope = "row";
         const button = node("button", label);
@@ -530,7 +385,23 @@ function init(data) {
       };
       box.append(chip);
     }
-    $("criteria-clear").hidden = view.filters.size < 2;
+    if (view.range) {
+      const chip = node("button");
+      chip.type = "button";
+      chip.append(
+        node("span", "Bereich: "),
+        node("strong", count.format(view.range.size) + " Einheiten"),
+        node("span", " ×"),
+      );
+      chip.lastChild.setAttribute("aria-hidden", "true");
+      chip.setAttribute("aria-label", "Bereich als Kriterium entfernen");
+      chip.onclick = () => {
+        view.range = null;
+        refresh("holdings-search");
+      };
+      box.append(chip);
+    }
+    $("criteria-clear").hidden = view.filters.size + (view.range ? 1 : 0) < 2;
     const tint = $("tint");
     tint.replaceChildren();
     for (const dim of facets())
@@ -543,7 +414,7 @@ function init(data) {
             dim.key === view.color,
           ),
         );
-    $("compact-label").hidden = !view.filters.size;
+    $("compact-label").hidden = !view.filters.size && !view.range;
     for (const id of ["arrange-quelle", "arrange-farbe"])
       $(id).setAttribute("aria-pressed", String(id.endsWith(view.arrange)));
     $("compact").checked = view.compact;
@@ -552,6 +423,9 @@ function init(data) {
   function drawList() {
     const box = $("unit-list");
     box.replaceChildren();
+    // The list repeats the map until something is chosen.
+    box.parentElement.hidden =
+      !view.filters.size && !view.range && view.unit === null;
     $("list-more").hidden = order.length <= view.listed;
     $("list-export").disabled = !order.length;
     if (!order.length) {
@@ -597,7 +471,7 @@ function init(data) {
     const url = new URL(location.href);
     for (const key of ["farbe", "merkmal", "ordnung", "auswahl", "k", "einheit"])
       url.searchParams.delete(key);
-    if (view.color !== "abgleich") url.searchParams.set("farbe", view.color);
+    if (view.color !== "typ") url.searchParams.set("farbe", view.color);
     if (view.field !== "Verlag") url.searchParams.set("merkmal", view.field);
     if (view.arrange === "farbe") url.searchParams.set("ordnung", "farbe");
     if (view.compact) url.searchParams.set("auswahl", "zusammen");
@@ -614,7 +488,7 @@ function init(data) {
   }
 
   function refresh(focusId) {
-    if (!view.filters.size) view.compact = false;
+    if (!view.filters.size && !view.range) view.compact = false;
     for (let unit = 0; unit < total; unit++) selected[unit] = passes(unit) ? 1 : 0;
     layout();
     drawFacets();
@@ -654,9 +528,93 @@ function init(data) {
     tip.style.top = event.clientY - box.top + 14 + "px";
   });
   canvas.addEventListener("pointerleave", () => (tip.hidden = true));
+
+  function labelAt(event) {
+    const box = canvas.getBoundingClientRect();
+    const x = event.clientX - box.left;
+    const y = event.clientY - box.top;
+    return labels.find(
+      (label) =>
+        label.zoom &&
+        x >= label.x - 2 &&
+        x <= label.x + (label.width || 0) + 2 &&
+        y >= label.y - 11 &&
+        y <= label.y + 3,
+    );
+  }
+  // A label of the map zooms into its source or section: it sets the criteria
+  // and pulls the selection together, which the criteria column can do as well.
+  function zoom(label) {
+    for (const [key, cat] of label.zoom) view.filters.set(key, new Set([cat]));
+    view.compact = true;
+    view.listed = 12;
+    refresh("holdings-map");
+  }
+
+  // Dragging a rectangle with the mouse selects the units under it.
+  const brush = node("div", undefined, "holdings-brush");
+  brush.hidden = true;
+  canvas.parentElement.append(brush);
+  let drag = null;
+  let dragged = false;
+  canvas.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "touch" || event.button !== 0) return;
+    const box = canvas.getBoundingClientRect();
+    drag = { x: event.clientX - box.left, y: event.clientY - box.top };
+    dragged = false;
+  });
+  canvas.addEventListener("pointermove", (event) => {
+    canvas.style.cursor = labelAt(event) ? "pointer" : "";
+    if (!drag) return;
+    const box = canvas.getBoundingClientRect();
+    const x = event.clientX - box.left;
+    const y = event.clientY - box.top;
+    if (!dragged && Math.hypot(x - drag.x, y - drag.y) < 5) return;
+    if (!dragged) canvas.setPointerCapture(event.pointerId);
+    dragged = true;
+    tip.hidden = true;
+    brush.hidden = false;
+    brush.style.left = Math.min(x, drag.x) + "px";
+    brush.style.top = Math.min(y, drag.y) + "px";
+    brush.style.width = Math.abs(x - drag.x) + "px";
+    brush.style.height = Math.abs(y - drag.y) + "px";
+  });
+  canvas.addEventListener("pointerup", (event) => {
+    if (!drag) return;
+    const start = drag;
+    drag = null;
+    brush.hidden = true;
+    if (!dragged) return;
+    const box = canvas.getBoundingClientRect();
+    const x = event.clientX - box.left;
+    const y = event.clientY - box.top;
+    const range = new Set();
+    for (const id of cells.values()) {
+      const cx = xs[id] + pitch / 2;
+      const cy = ys[id] + pitch / 2;
+      if (
+        selected[id] &&
+        cx >= Math.min(x, start.x) &&
+        cx <= Math.max(x, start.x) &&
+        cy >= Math.min(y, start.y) &&
+        cy <= Math.max(y, start.y)
+      )
+        range.add(id);
+    }
+    if (!range.size) return;
+    view.range = range;
+    view.listed = 12;
+    refresh("holdings-map");
+  });
   canvas.addEventListener("click", (event) => {
+    if (dragged) {
+      dragged = false;
+      return;
+    }
     const unit = hit(event);
-    if (unit !== undefined) select(unit, true);
+    if (unit !== undefined) return select(unit, true);
+    const label = labelAt(event);
+    if (label) zoom(label);
   });
   canvas.addEventListener("keydown", (event) => {
     const step = {
@@ -681,233 +639,15 @@ function init(data) {
     }
   });
 
-  async function detail(unit) {
-    const i = local(unit);
-    const name =
-      (isWiki(unit) ? "wiki-" : "print-") + Math.floor(i / data.shard);
-    if (!shards.has(name))
-      shards.set(
-        name,
-        fetch("detail/" + name + ".json").then((response) => {
-          if (!response.ok) throw new Error(response.status);
-          return response.json();
-        }),
-      );
-    return (await shards.get(name))[i % data.shard];
-  }
-
   async function select(unit, reveal) {
     view.unit = unit;
-    view.activeField = null;
-    view.slice = null;
     draw();
     drawList();
     persist();
     const panel = $("unit");
-    $("unit-title").textContent = unitTitle(unit);
-    $("unit-meta").textContent = unitMeta(unit);
-    const link = $("unit-open");
-    link.hidden = !isWiki(unit);
-    if (isWiki(unit)) link.href = "entry.html?page=" + data.wiki.id[unit];
     panel.hidden = false;
-    try {
-      const record = await detail(unit);
-      if (view.unit !== unit) return;
-      if (!isWiki(unit))
-        $("unit-meta").textContent =
-          unitMeta(unit) + ", PDF-Seite " + record.pdfPage;
-      drawText(record);
-      drawLinks(unit, record);
-    } catch {
-      $("unit-text").textContent = "Der Quelltext konnte nicht geladen werden.";
-      $("unit-fields").replaceChildren();
-      $("unit-links").replaceChildren();
-    }
+    if (!(await detail.show(unit))) return;
     if (reveal) panel.scrollIntoView({ block: "nearest", behavior: "auto" });
-  }
-
-  function drawText(record) {
-    const text = record.text;
-    const spans = record.spans;
-    const chips = $("unit-fields");
-    chips.replaceChildren();
-    const box = $("unit-text");
-    box.replaceChildren();
-    if (!text) {
-      box.textContent = "Für diese Einheit liegt kein Quelltext vor.";
-      return;
-    }
-    const totals = new Map();
-    for (const [, , field] of spans) {
-      const name = FIELD_NAMES[field] || field;
-      totals.set(name, (totals.get(name) || 0) + 1);
-    }
-    for (const [name, n] of totals) {
-      const chip = node("button", name + " " + n);
-      chip.type = "button";
-      chip.setAttribute("aria-pressed", String(view.activeField === name));
-      chip.onclick = () => {
-        view.activeField = view.activeField === name ? null : name;
-        drawText(record);
-      };
-      chips.append(chip);
-    }
-    // The shortest value wins a character, so a publisher inside an imprint stays visible.
-    const owner = new Int32Array(text.length).fill(-1);
-    const byLength = spans
-      .map((_, index) => index)
-      .sort(
-        (a, b) => spans[b][1] - spans[b][0] - (spans[a][1] - spans[a][0]),
-      );
-    for (const index of byLength)
-      owner.fill(index, spans[index][0], spans[index][1]);
-    const [from, to] = view.slice || [-1, -1];
-    let start = 0;
-    let first = null;
-    for (let i = 1; i <= text.length; i++) {
-      if (
-        i < text.length &&
-        owner[i] === owner[start] &&
-        i !== from &&
-        i !== to
-      )
-        continue;
-      const span = owner[start] < 0 ? null : spans[owner[start]];
-      const el = node(span ? "mark" : "span", text.slice(start, i));
-      if (span) {
-        const name = FIELD_NAMES[span[2]] || span[2];
-        el.title = name;
-        if (name === view.activeField) el.className = "active";
-      }
-      if (start >= from && start < to) {
-        el.classList.add("in-slice");
-        first ||= el;
-      }
-      box.append(el);
-      start = i;
-    }
-    box.scrollTop = first ? first.offsetTop - box.offsetTop - 8 : 0;
-  }
-
-  function targetLabel(target) {
-    const match = /publication\/\d+-(\d{4})/.exec(target);
-    return match ? match[1] : "Seite insgesamt";
-  }
-
-  function drawLinks(unit, record) {
-    const box = $("unit-links");
-    box.replaceChildren();
-    relink = () => {};
-    const left = [];
-    const right = [];
-    const proposals = record.proposals;
-    if (isWiki(unit)) {
-      for (const pub of record.publications)
-        left.push({
-          key: pub.id,
-          text: [pub.year, pub.label].filter(Boolean).join(", "),
-          act: () => {
-            view.slice = Number.isInteger(pub.start)
-              ? [pub.start, pub.end]
-              : null;
-            drawText(record);
-          },
-        });
-      if (proposals.some((p) => !left.some((item) => item.key === p.target)))
-        left.push({ key: "page", text: "Seite insgesamt" });
-    } else {
-      for (const target of new Set(proposals.map((p) => p.target))) {
-        const page = proposals.find((p) => p.target === target).page;
-        const index = wikiIndex.get(page);
-        left.push({
-          key: target,
-          text:
-            targetLabel(target) +
-            ", " +
-            (index === undefined ? "Wiki-Seite " + page : data.wiki.title[index]),
-          act: index === undefined ? null : () => select(index, false),
-        });
-      }
-    }
-    for (const id of new Set(proposals.map((p) => p.print))) {
-      const index = printIndex.get(id);
-      right.push({
-        key: id,
-        text: [
-          SOURCES[1 + data.print.volume[index]],
-          data.print.address[index],
-          data.print.year[index],
-          data.print.title[index],
-        ]
-          .filter(Boolean)
-          .join(", "),
-        act: isWiki(unit) ? () => select(wikiCount + index, false) : null,
-      });
-    }
-    const edges = proposals.map((proposal) => [
-      left.some((item) => item.key === proposal.target)
-        ? proposal.target
-        : "page",
-      proposal.print,
-    ]);
-    if (!proposals.length)
-      box.append(
-        node(
-          "p",
-          isWiki(unit)
-            ? "Kein Druckobjekt ist für diese Seite vorgeschlagen."
-            : "Für dieses Druckobjekt ist kein Wiki-Ziel vorgeschlagen.",
-        ),
-      );
-    if (!left.length) return;
-    const grid = node("div", undefined, "links");
-    const columns = [
-      [
-        isWiki(unit) ? "Publikationen der Seite" : "Vorgeschlagene Wiki-Ziele",
-        left,
-      ],
-      [right.length ? "Druckobjekte, vorgeschlagen" : "", right],
-    ].map(([heading, items]) => {
-      const column = node("div");
-      if (heading) column.append(node("p", heading, "links-heading"));
-      const list = node("ul");
-      for (const item of items) {
-        const entry = node("li");
-        const control = node(item.act ? "button" : "span", item.text);
-        if (item.act) {
-          control.type = "button";
-          control.onclick = item.act;
-        }
-        control.dataset.key = item.key;
-        entry.append(control);
-        list.append(entry);
-      }
-      column.append(list);
-      return column;
-    });
-    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("aria-hidden", "true");
-    grid.append(columns[0], svg, columns[1]);
-    box.append(grid);
-    relink = () => {
-      const frame = svg.getBoundingClientRect();
-      svg.replaceChildren();
-      const unique = [...new Set(edges.map((edge) => edge.join("\n")))];
-      for (const [a, b] of unique.map((edge) => edge.split("\n"))) {
-        const from = columns[0].querySelector(`[data-key="${CSS.escape(a)}"]`);
-        const to = columns[1].querySelector(`[data-key="${CSS.escape(b)}"]`);
-        if (!from || !to) continue;
-        const fromBox = from.getBoundingClientRect();
-        const toBox = to.getBoundingClientRect();
-        const line = document.createElementNS(svg.namespaceURI, "line");
-        line.setAttribute("x1", 0);
-        line.setAttribute("y1", fromBox.top + fromBox.height / 2 - frame.top);
-        line.setAttribute("x2", frame.width);
-        line.setAttribute("y2", toBox.top + toBox.height / 2 - frame.top);
-        svg.append(line);
-      }
-    };
-    relink();
   }
 
   const search = $("holdings-search");
@@ -956,6 +696,7 @@ function init(data) {
     };
   $("criteria-clear").onclick = () => {
     view.filters.clear();
+    view.range = null;
     view.listed = 12;
     refresh("holdings-search");
   };
@@ -1011,15 +752,8 @@ function init(data) {
     lastWidth = width;
     layout();
     draw();
-    relink();
+    detail.relink();
   }).observe(canvas.parentElement);
-  const wanted = params.get("einheit");
-  if (wanted) {
-    const index =
-      wanted[0] === "w"
-        ? wikiIndex.get(Number(wanted.slice(1)))
-        : printIndex.get(wanted.slice(1));
-    if (index !== undefined)
-      select(wanted[0] === "w" ? index : wikiCount + index, false);
-  }
+  const wanted = helpers.fromKey(params.get("einheit"));
+  if (wanted !== undefined) select(wanted, false);
 }

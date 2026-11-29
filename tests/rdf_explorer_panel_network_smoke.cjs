@@ -1,0 +1,139 @@
+// Browser check of the Druckvorschläge panel on the dashboard. PLAYWRIGHT_DIR
+// and PLAYWRIGHT_CHANNEL follow tests/rdf_explorer_smoke.cjs; EXPLORER_URL
+// names the running explorer.
+const assert = require("node:assert/strict");
+const { createRequire } = require("node:module");
+const { join } = require("node:path");
+const resolvePackage = process.env.PLAYWRIGHT_DIR
+  ? createRequire(join(process.env.PLAYWRIGHT_DIR, "package.json"))
+  : require;
+const { chromium } = resolvePackage("playwright");
+
+const root = process.env.EXPLORER_URL || "http://127.0.0.1:8774/";
+const base = new URL("dashboard.html", root).href;
+const panel = '[data-panel="network"]';
+
+async function ready(page) {
+  await page.locator("#dash:not([hidden])").waitFor();
+  await page.locator(`${panel} .network-glyph`).first().waitFor();
+  await page.locator('[data-panel="holdings"] canvas').waitFor();
+}
+
+const figure = (page, name) => page.locator(`[data-panel="${name}"] .panel-figure`).innerText();
+// How many figures are drawn in each state; a change of selection changes it.
+const states = (page) =>
+  page
+    .locator(`${panel} .network-glyph`)
+    .evaluateAll((links) => links.map((a) => a.dataset.state).join(""));
+
+async function fits(page) {
+  return page.evaluate(() => {
+    const doc = document.scrollingElement;
+    const over = (el) => el.scrollHeight - el.clientHeight > 1 || el.scrollWidth - el.clientWidth > 1;
+    return {
+      scrolls: doc.scrollHeight > innerHeight || doc.scrollWidth > innerWidth,
+      overflowing: [...document.querySelectorAll(".filters, .panel, .panel-body")]
+        .filter(over)
+        .map((el) => el.className + (el.dataset.panel ? ":" + el.dataset.panel : "")),
+    };
+  });
+}
+
+async function check() {
+  const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1366, height: 768 } });
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.goto(base);
+    await ready(page);
+    const data = await page.evaluate(() => fetch("network.json").then((r) => r.json()));
+
+    // Default state: one figure per component, and one number at rest.
+    assert.equal(await page.locator(`${panel} .network-glyph`).count(), data.components.length);
+    const rest = await figure(page, "network");
+    assert.match(rest, /^[\d.]+ Komponenten$/);
+    assert.equal(Number(rest.replace(/\D/g, "")), data.components.length);
+    assert.equal(await page.locator(`${panel} .network-body`).count(), 1);
+    assert.equal(await page.locator(`${panel} [tabindex="0"]`).count(), 2, "one tab stop for classes, one for figures");
+
+    for (const size of [
+      { width: 1366, height: 768 },
+      { width: 1280, height: 800 },
+    ]) {
+      await page.setViewportSize(size);
+      await page.waitForTimeout(250);
+      const result = await fits(page);
+      assert.equal(result.scrolls, false, "document scrolls at " + size.width);
+      assert.deepEqual(result.overflowing, [], "region needs scrolling at " + size.width);
+    }
+
+    // A filter criterion changes the number and the drawing.
+    const drawnBefore = await states(page);
+    await page.locator("#f-typ-2").click();
+    assert.notEqual(await figure(page, "network"), rest);
+    assert.notEqual(await states(page), drawnBefore);
+    await page.locator("#f-typ-2").click();
+    assert.equal(await figure(page, "network"), rest);
+
+    // A class of figures sets a criterion for every panel.
+    const holdingsBefore = await figure(page, "holdings");
+    const tangles = page.locator(`${panel} .network-class`, { hasText: "Knäuel" });
+    await tangles.locator(".network-label").click();
+    assert.equal(await tangles.getAttribute("aria-pressed"), "true");
+    assert.match(await page.locator("#criteria").innerText(), /Netzform: Knäuel/);
+    assert.notEqual(await figure(page, "holdings"), holdingsBefore);
+    const narrowed = await figure(page, "network");
+    assert.notEqual(narrowed, rest);
+    assert.match(page.url(), /k=netzform%3A3|k=netzform:3/);
+    assert.match(decodeURIComponent(await page.locator("#title-network").getAttribute("href")), /^netz\.html\?form=3$/);
+    const crowded = await fits(page);
+    assert.equal(crowded.scrolls, false);
+    assert.deepEqual(crowded.overflowing, []);
+
+    // The state survives a reload.
+    const holdingsChosen = await figure(page, "holdings");
+    await page.reload();
+    await ready(page);
+    assert.equal(await figure(page, "network"), narrowed);
+    assert.equal(await figure(page, "holdings"), holdingsChosen);
+    assert.equal(
+      await page.locator(`${panel} .network-class`, { hasText: "Knäuel" }).getAttribute("aria-pressed"),
+      "true",
+    );
+
+    // Keyboard: Enter on the focused class label releases the class again.
+    await page.locator(`${panel} .network-class`, { hasText: "Knäuel" }).focus();
+    await page.keyboard.press("Enter");
+    assert.doesNotMatch(await page.locator("#criteria").innerText(), /Netzform/);
+    assert.equal(await figure(page, "network"), rest);
+
+    // A figure leads to netz.html with its component open.
+    const amok = data.components.findIndex((c) => c.print.includes(data.print.id.indexOf("I/A/1#1")));
+    const target = await page
+      .locator(`${panel} .network-glyph`)
+      .evaluateAll(
+        (links, id) => links.findIndex((a) => decodeURIComponent(a.getAttribute("href")).endsWith("komponente=" + id)),
+        data.components[amok].id,
+      );
+    assert(target >= 0, "the Amok component has a figure");
+    await page.locator(`${panel} .network-glyph`).nth(target).click();
+    await page.waitForURL(/netz\.html\?komponente=/);
+    await page.locator("#net-component-title").waitFor();
+    assert.match(await page.locator("#net-component-title").innerText(), /Amok/);
+    assert.equal(
+      await page.locator(`#net-figure .network-glyph[aria-current="true"]`).count(),
+      1,
+    );
+
+    assert.deepEqual(errors, []);
+    console.log("network panel smoke ok");
+  } finally {
+    await browser.close();
+  }
+}
+
+check().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});
