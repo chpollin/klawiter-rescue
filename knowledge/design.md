@@ -159,6 +159,8 @@ A row per field in the existing entry view would show the value proposed for exp
 
 ## Local RDF explorer
 
+The start page uses three linked views of the same local snapshot. The coverage matrix selects a page function and field for the provenance chart. The print distribution counts print objects by the number of distinct proposed Wiki targets. Selecting a nonempty target group restricts the matrix to distinct Wiki pages in that group. The provenance chart counts Wiki pages with a value for the selected field and displays extraction methods and evidence separately. Print objects without a proposed target are counted in the distribution. The overview receives aggregate data. Existing record links resolve to the local workspace.
+
 The workspace pairs a searchable list with the selected entry. Each field occupies one row. Opening the row reveals its recorded extraction method and evidence. RDF terms, source locators and local notes are available at that field. The print row on the pilot entry compares the two witnesses and identifies the open identity proposal. Aggregate coverage, matching filters and export counts belong to the collection overview. On narrow screens a return control restores the filtered list.
 
 ### Operator feedback

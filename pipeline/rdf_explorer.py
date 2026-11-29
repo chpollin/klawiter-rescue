@@ -151,6 +151,38 @@ def snapshot_data():
     return model, concordance, turtle
 
 
+def overview_data(model, concordance):
+    """Aggregate distinct Wiki pages and print objects in their own units."""
+    categories = ("zero", "one", "many")
+    counts = dict.fromkeys(categories, 0)
+    targets = {key: set() for key in categories}
+    for group in concordance["groups"]:
+        key = categories[min(group["targets"], 2)]
+        counts[key] += 1
+        if key != "zero":
+            targets[key].update(claim["page"] for claim in group["claims"])
+    scopes = {}
+    for key in ("all", "one", "many"):
+        sections = {}
+        for page in model["pages"]:
+            if key != "all" and page["id"] not in targets[key]:
+                continue
+            section = sections.setdefault(page["kind"], {"total": 0, "fields": {}})
+            section["total"] += 1
+            for field in page["values"]:
+                values = section["fields"].setdefault(field, {})
+                profile = page["profiles"][field]
+                methods = values.setdefault(profile["method"], {})
+                source = profile["source"]
+                methods[source] = methods.get(source, 0) + 1
+        scopes[key] = sections
+    return {
+        "fields": list(model["fields"]),
+        "printCounts": counts,
+        "scopes": scopes,
+    }
+
+
 def build():
     model, concordance, turtle = snapshot_data()
     parent = case.PRINT / "rdf-explorer"
@@ -161,6 +193,10 @@ def build():
             shutil.copyfile(asset, output / asset.name)
     (output / "concordance.json").write_text(
         json.dumps(concordance, ensure_ascii=False), encoding="utf8"
+    )
+    (output / "overview.json").write_text(
+        json.dumps(overview_data(model, concordance), ensure_ascii=False),
+        encoding="utf8",
     )
     (output / "case-529.ttl").write_bytes(turtle)
     (output / "explorer.json").write_text(

@@ -21,6 +21,23 @@ async function check() {
     });
     page.on("pageerror", (error) => errors.push(error.message));
     const base = "http://127.0.0.1:8774/";
+    await page.goto(base);
+    await page.locator("#coverage tbody").waitFor();
+    const population = await page.locator("#population").innerText();
+    await page.locator("#match-many").press("Enter");
+    assert.notEqual(await page.locator("#population").innerText(), population);
+    assert.equal(
+      await page.locator("#match-many").getAttribute("aria-pressed"),
+      "true",
+    );
+    await page.locator("#cell-edition-page-1").click();
+    assert.match(await page.locator("#selection").innerText(), /Sprache/);
+    await page.locator("#scale").selectOption("share");
+    await page.reload();
+    await page.locator("#coverage tbody").waitFor();
+    assert.equal(await page.locator("#scale").inputValue(), "share");
+    await page.locator("#reset").click();
+    assert.equal(await page.locator("#population").innerText(), population);
     await page.goto(base + "?page=529&read=Verlag");
     const field = page.locator('.field-row[data-field="Verlag"]');
     await field.locator("mark").waitFor();

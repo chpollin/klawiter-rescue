@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Klawiter | RDF-Explorer</title>
+    <link rel="stylesheet" href="screen.css" />
+  </head>
+  <body>
+    <main>
+      <header class="brand">
+        <span><strong>Klawiter</strong> / RDF-Explorer</span
+        ><button
+          id="overviewToggle"
+          disabled
+          aria-expanded="false"
+          aria-controls="overview"
+        >
+          Bestand &amp; Filter
+        </button>
+      </header>
+      <p id="summary" role="status">Daten werden geladen …</p>
+      <section id="overview" hidden aria-label="Bestand und Filter">
+        <div id="wikiAnalysis">
+          <div
+            class="scroll"
+            id="matrix"
+            tabindex="0"
+            role="region"
+            aria-label="Feldbelegung nach Seitenfunktion"
+          ></div>
+          <div class="controls">
+            <label>Seitenfunktion<select id="kindChoice"></select></label>
+            <label>Feld<select id="fieldChoice"></select></label>
+            <label>Verfahren<select id="method"></select></label>
+            <label>Nachweis<select id="source"></select></label>
+            <label><input id="missing" type="checkbox" /> Ohne RDF-Wert</label>
+            <button id="reset">Alle Wiki-Seiten</button>
+          </div>
+          <div id="metrics"></div>
+          <details>
+            <summary>Datenstand und Abfrage</summary>
+            <p id="editionCounts"></p>
+            <pre id="query"></pre>
+          </details>
+        </div>
+        <div id="printAnalysis" hidden><div id="mergeMetrics"></div></div>
+      </section>
+      <div class="workspace" id="workspace" hidden>
+        <aside id="catalogue" aria-label="Trefferliste">
+          <select id="collection" aria-label="Datenbestand">
+            <option value="fields">Wiki-Einträge</option>
+            <option value="merge">Druckbelege</option>
+          </select>
+          <div id="fieldView">
+            <input
+              id="search"
+              type="search"
+              aria-label="Wiki durchsuchen"
+              placeholder="Titel, Wert oder Wiki-ID suchen"
+            />
+            <p id="count" role="status"></p>
+            <div id="results"></div>
+            <button id="more">Weitere Treffer</button>
+          </div>
+          <div id="mergeView" hidden>
+            <input
+              id="mergeSearch"
+              type="search"
+              aria-label="Druckbelege durchsuchen"
+              placeholder="Titel, Ziel oder Druck-ID suchen"
+            />
+            <label
+              >Wiki-Ziele<select id="multiplicity">
+                <option value="all">Alle</option>
+                <option value="many">Mehrere</option>
+                <option value="one">Genau eines</option>
+                <option value="zero">Keines</option>
+              </select></label
+            >
+            <p id="mergeCount" role="status"></p>
+            <div id="mergeRows"></div>
+            <button id="mergeMore">Weitere Druckbelege</button>
+          </div>
+        </aside>
+        <section id="detail" hidden aria-labelledby="title">
+          <button id="back">Zurück zur Trefferliste</button>
+          <div class="recordHead">
+            <h1 id="title" tabindex="-1"></h1>
+            <span id="pageId"></span>
+          </div>
+          <div id="record"></div>
+          <details id="journal">
+            <summary>Notiz zum Feld</summary>
+            <form id="note">
+              <label
+                >Beobachtung<textarea
+                  required
+                  maxlength="8000"
+                  id="memo"
+                ></textarea>
+              </label>
+              <button>Notiz speichern</button
+              ><button type="button" id="download">Notizen als JSON</button>
+            </form>
+            <p id="saved" role="status"></p>
+            <ul id="notes"></ul>
+          </details>
+        </section>
+        <section id="comparison" hidden aria-label="Ausgabenabgleich"></section>
+      </div>
+    </main>
+    <script src="screen.js" defer></script>
+    <script src="research.js" defer></script>
+  </body>
+</html>

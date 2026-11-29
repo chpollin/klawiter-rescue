@@ -49,3 +49,23 @@ def test_local_explorer_snapshot():
     assert amok["targets"] == len({c["target"] for c in amok["claims"]})
     assert amok["targets"] > 1 and all(c["line"] for c in amok["claims"])
     assert any(r["targets"] == 0 for r in groups.values())
+
+    overview = explorer.overview_data(model, inventory)
+    assert sum(overview["printCounts"].values()) == len(groups)
+    assert sum(row["total"] for row in overview["scopes"]["all"].values()) == len(
+        model["pages"]
+    )
+    for scope, multiple in (("one", False), ("many", True)):
+        target_ids = {
+            claim["page"]
+            for row in groups.values()
+            if row["targets"] and (row["targets"] > 1) == multiple
+            for claim in row["claims"]
+        }
+        assert sum(row["total"] for row in overview["scopes"][scope].values()) == sum(
+            p["id"] in target_ids for p in model["pages"]
+        )
+    publisher_breakdown = overview["scopes"]["all"]["edition-page"]["fields"]["Verlag"]
+    assert sum(sum(counts.values()) for counts in publisher_breakdown.values()) == sum(
+        "Verlag" in p["values"] for p in pages
+    )
