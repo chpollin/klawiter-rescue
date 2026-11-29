@@ -177,6 +177,26 @@ The holdings page answers how the whole stock is composed and where the units wi
 
 On a narrow screen the map comes first with smaller cells and serves as a texture to read, and the criteria follow. The density check of 2026-11-29 measured four headings and more text elements than the limit of the work profile at the wide size, which comes from the two count columns of the criteria. This breach is open.
 
+### Proposal network page
+
+The proposal network page answers where the proposals between print and Wiki form clean pairs and where they tangle into groups that cannot all be true. Its main figure is a matrix of all components. The columns give the shape, grouped under one Wiki target and several Wiki targets. The rows give what the targets are on the Wiki side, and every row and column has a total. A select switches the counted unit between components, print objects and Wiki targets. Choosing a cell, row or column lists the components of that class, largest first.
+
+Opening a component draws print objects on the left and Wiki targets grouped by page on the right. Each page shows all its publications, with those outside the component marked and linked. Proposals are dashed curves, so they look weaker than a decision would. Focusing a node highlights its lines and names its proposals with their agreeing fields, and a table under the drawing lists every drawn proposal with fields and rule. Every node links to its unit on the holdings page. A large component opens page by page, with one page expanded, its most connected neighbour pages as dashed rows that expand on click, and a select that offers every page. On a narrow screen the matrix shows one shape column at a time.
+
+### Field route page
+
+The field route page answers what happens to a field between its source passage and the TEI export, and where values are lost, added by an LLM, left as a gap or left unreviewed. A flow diagram takes the full width under one row with a field selector, a page function selector and the total of pairs. Its four columns are origin, evidence, review state and TEI export. Every flow keeps the colour of the pair's origin, as the holdings page colours field states. An LLM value is drawn hatched, so it never looks stronger than a rule value, and a gap by rule and an empty source field stay separate nodes in gap colours.
+
+A node or flow is selected by pointer or keyboard. The selection is traced through all columns in proportion to its share, and the pages behind it appear in a list below whose entries open the unit on the holdings page. On a narrow screen the diagram scrolls horizontally within its own region. A warning line appears only when the TEI export no longer matches the flat data.
+
+### Works page
+
+The works page answers how the publications of one Wiki page spread over time and languages and which of them have a print object proposed. A ranked, searchable list of pages stands at the side. Each row shows its count of publications and languages and a small strip on a shared time axis, with burgundy ticks for publications that have a proposal. Page kind and print proposal filter the list.
+
+The selected page gets a timeline with one lane per language and a column for publications without a year. A publication is a filled dot. A proposed print object adds a dashed ring, drawn weaker than a decision would be, and dashed arcs join publications that share a print object. Translation statements are hollow diamonds, and print objects proposed for the whole page are dashed squares in their own lane. The count line above the figure is also its legend, each sign standing beside its number. A selected mark shows its values and its proposed print objects with their address, the fields that matched and the other targets of the same object, and it links the page and every print object to the holdings page. On a narrow screen the figure comes first and the list follows.
+
+The three pages were built by delegated agents on 2026-11-29 and passed the density check at both sizes. The operator accepts them one page at a time, and that acceptance is open for each.
+
 ### Book comparison
 
 The source-comparison anchor opens an adjacent analysis on the overview page. The chronological matrix compares recorded years by source and switches between source shares and a common absolute scale. Selecting a cell selects both the source and the period. The field matrix compares the resulting source cohorts, while the pattern matrix shows exact combinations for the selected source. All plots stay visible. On narrow screens the wide matrices scroll within their own region.

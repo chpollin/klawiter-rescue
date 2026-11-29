@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Klawiter | Feldweg</title>
+    <link rel="stylesheet" href="overview.css" />
+    <link rel="stylesheet" href="holdings.css" />
+    <link rel="stylesheet" href="fields.css" />
+    <script src="vendor/d3.v7.min.js"></script>
+    <script src="vendor/d3-sankey.min.js"></script>
+    <script type="module" src="fields.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Klawiter <span>Feldweg</span></h1>
+        <nav class="header-actions" aria-label="Ansichten">
+          <a href="index.html">Auswertungen</a>
+          <a href="bestand.html">Bestand</a>
+          <a href="netz.html">Vorschlagsnetz</a>
+          <a href="felder.html" aria-current="page">Feldweg</a>
+          <a href="werke.html">Werke</a>
+        </nav>
+      </header>
+      <p id="route-status" role="status">Feldwege werden geladen …</p>
+      <div id="route-body" hidden>
+        <div class="route-bar">
+          <label>Feld <select id="route-field"></select></label>
+          <label>Seitenfunktion <select id="route-kind"></select></label>
+          <p id="route-total"></p>
+        </div>
+        <div class="route-scroll">
+          <svg
+            id="route"
+            role="group"
+            aria-label="Weg jedes Paars aus Wiki-Seite und Feld durch Erzeugung, Beleg, Prüfstand und TEI-Export. Knoten und Flüsse sind wählbar."
+          ></svg>
+        </div>
+        <p id="route-warning" hidden></p>
+        <section class="route-pick" aria-labelledby="pick-title">
+          <h2 id="pick-title">Auswahl</h2>
+          <p id="pick-definition">
+            Einen Knoten oder Fluss wählen, um die Seiten dahinter zu sehen.
+          </p>
+          <table id="pick-table" hidden>
+            <thead>
+              <tr>
+                <th scope="col">Wiki-Seite</th>
+                <th scope="col">Feld</th>
+                <th scope="col">Seitenfunktion</th>
+                <th scope="col">Weg</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="list-actions">
+            <button id="pick-more" type="button" hidden>Weitere zeigen</button>
+            <button id="pick-clear" type="button" hidden>Auswahl aufheben</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

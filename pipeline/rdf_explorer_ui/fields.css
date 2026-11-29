@@ -1,0 +1,136 @@
+/* Field route page. Tokens, header, base controls and the list table come
+   from overview.css and holdings.css; only the route figure is new here. */
+#route-body[hidden] {
+  display: none;
+}
+.route-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 1.2rem;
+  padding-block: 0.8rem 0.4rem;
+  font-size: 0.88rem;
+}
+.route-bar label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.route-bar p {
+  margin: 0 0 0 auto;
+  color: var(--ink);
+  font-size: 0.88rem;
+}
+.route-scroll {
+  overflow-x: auto;
+}
+#route {
+  display: block;
+}
+#route text {
+  fill: var(--ink);
+  font-size: 13px;
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+#route .route-column {
+  font-weight: 600;
+}
+.flow {
+  fill: none;
+  stroke-opacity: 0.5;
+  cursor: pointer;
+}
+.flow.llm {
+  stroke-opacity: 0.75;
+}
+.flow:hover,
+.flow:focus-visible {
+  stroke-opacity: 0.85;
+}
+.has-pick .flow {
+  stroke-opacity: 0.16;
+}
+.has-pick .flow[aria-pressed="true"] {
+  stroke-opacity: 0.4;
+}
+.flow-picked {
+  fill: none;
+  stroke-opacity: 0.95;
+  pointer-events: none;
+}
+.flow:focus-visible,
+.node rect:focus-visible {
+  outline: none;
+}
+.node rect {
+  cursor: pointer;
+}
+.node rect:focus-visible,
+.node rect[aria-pressed="true"] {
+  stroke: var(--ink);
+  stroke-width: 2px;
+}
+.flow:focus-visible {
+  stroke-opacity: 0.9;
+}
+#route-warning {
+  color: var(--accent);
+  font-weight: 600;
+}
+.route-pick {
+  margin-top: 0.4rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9rem;
+}
+.route-pick h2 {
+  font-size: 1.1rem;
+}
+.route-pick table {
+  border-spacing: 0;
+  margin-top: 0.4rem;
+}
+.route-pick :is(th, td) {
+  min-width: 0;
+  padding: 0.3rem 0.9rem 0.3rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: baseline;
+}
+.route-pick th[scope="row"] {
+  position: static;
+  width: 34%;
+  font-weight: 400;
+}
+.route-pick th a {
+  color: var(--accent);
+}
+.route-pick thead th {
+  color: var(--muted);
+  font-weight: 600;
+}
+#pick-table.one-field :is(th, td):nth-child(2) {
+  display: none;
+}
+#pick-table[hidden],
+#pick-more[hidden],
+#pick-clear[hidden] {
+  display: none;
+}
+#pick-more,
+#pick-clear {
+  border: 1px solid #9f9089;
+  border-radius: 0.2rem;
+  padding: 0.2rem 0.55rem;
+}
+@media (max-width: 44rem) {
+  .route-bar p {
+    margin-inline-start: 0;
+  }
+  .route-pick :is(th, td):nth-child(n + 3) {
+    display: none;
+  }
+}

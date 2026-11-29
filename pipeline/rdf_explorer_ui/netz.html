@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Klawiter | Vorschlagsnetz</title>
+    <link rel="stylesheet" href="overview.css" />
+    <link rel="stylesheet" href="holdings.css" />
+    <link rel="stylesheet" href="network.css" />
+    <script type="module" src="network.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Klawiter <span>Vorschlagsnetz</span></h1>
+        <nav class="header-actions" aria-label="Ansichten">
+          <a href="index.html">Auswertungen</a>
+          <a href="bestand.html">Bestand</a>
+          <a href="netz.html" aria-current="page">Vorschlagsnetz</a>
+          <a href="felder.html">Feldweg</a>
+          <a href="werke.html">Werke</a>
+        </nav>
+      </header>
+      <p id="net-status" role="status">Vorschlagsnetz wird geladen …</p>
+      <div id="net-body" class="net" hidden>
+        <section class="net-overview" aria-label="Zusammensetzung">
+          <div class="net-bar">
+            <p id="net-caption"></p>
+            <label
+              >Zählen nach
+              <select id="net-unit">
+                <option value="komponenten">Komponenten</option>
+                <option value="druckobjekte">Druckobjekten</option>
+                <option value="ziele">Wiki-Zielen</option>
+              </select></label
+            >
+            <label class="net-shape-pick"
+              >Druckobjekte und Ziele <select id="net-shape"></select
+            ></label>
+          </div>
+          <div class="net-matrix">
+            <table id="net-matrix"></table>
+          </div>
+          <p id="net-outside" class="chart-note"></p>
+        </section>
+        <section class="net-list" aria-labelledby="net-list-title">
+          <h2 id="net-list-title"></h2>
+          <ol id="net-components"></ol>
+          <button id="net-more" type="button" hidden>Weitere zeigen</button>
+        </section>
+        <section
+          id="net-component"
+          class="net-component"
+          aria-labelledby="net-component-title"
+          hidden
+        >
+          <div class="net-component-head">
+            <h2 id="net-component-title"></h2>
+            <p id="net-component-meta"></p>
+          </div>
+          <div id="net-large" class="net-large" hidden>
+            <label
+              >Seite aufklappen <select id="net-expand"></select
+            ></label>
+            <span id="net-shown"></span>
+          </div>
+          <div id="net-drawing" class="net-drawing"></div>
+          <p id="net-focus" class="net-focus" aria-live="polite"></p>
+          <table id="net-edges" class="net-edges"></table>
+          <button id="net-edges-more" type="button" hidden>
+            Weitere Vorschläge zeigen
+          </button>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

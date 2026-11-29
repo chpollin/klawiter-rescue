@@ -137,6 +137,8 @@ Run `python -m uv run pytest -q tests/test_rdf_explorer.py` with the local print
 
 The cell test builds the holdings index and checks that every unit stands once, that the print match classes reproduce the overview counts for print objects and for each Wiki page function, that every located value lies inside the text shown beside it, and that the Amok page carries the two competing proposals of one print object. The smoke test also exercises the holdings page: combined criteria and their counts, colouring, arrangement, restoration from the address, a cell chosen by keyboard, the Amok unit with its links, the print unit behind a link, the search and the narrow width without horizontal scroll. `EXPLORER_URL` points the smoke test at another port.
 
+Each further page has a data test and a smoke test of its own, `tests/test_rdf_explorer_network.py`, `test_rdf_explorer_fields.py` and `test_rdf_explorer_works.py` with the matching `rdf_explorer_*_smoke.cjs`. The data tests assert the partitions of their counting rules, their totals against the concordance inventory, the overview counts or the publication files, and the Amok case. The smoke tests read their base address from `EXPLORER_URL`.
+
 These checks establish the rendering and the implemented counting contract. Scholarly validation of source readings, candidate accuracy and review workflow acceptance have their own checks.
 
 The comparison regression checks that source totals survive partition by period and exact pattern, that its field-pattern margins reproduce the existing statistical analysis and that a Wiki date bin agrees with the source projection. The browser smoke test also checks selection by period and source and the count scale after reloading.

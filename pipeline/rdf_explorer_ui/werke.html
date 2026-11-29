@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Klawiter | Werke</title>
+    <link rel="stylesheet" href="overview.css" />
+    <link rel="stylesheet" href="holdings.css" />
+    <link rel="stylesheet" href="works.css" />
+    <script type="module" src="works.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Klawiter <span>Werke</span></h1>
+        <nav class="header-actions" aria-label="Ansichten">
+          <a href="index.html">Auswertungen</a>
+          <a href="bestand.html">Bestand</a>
+          <a href="netz.html">Vorschlagsnetz</a>
+          <a href="felder.html">Feldweg</a>
+          <a href="werke.html" aria-current="page">Werke</a>
+        </nav>
+      </header>
+      <p id="works-status" role="status">Publikationen werden geladen …</p>
+      <div id="works-body" class="works" hidden>
+        <aside class="works-aside" aria-label="Wiki-Seiten nach Zahl der Publikationen">
+          <div class="works-filter">
+            <input
+              id="works-search"
+              type="search"
+              autocomplete="off"
+              aria-label="Titel suchen"
+              placeholder="Titel suchen"
+            />
+            <select id="works-kind" aria-label="Seitenart"></select>
+            <select id="works-print" aria-label="Druckvorschlag"></select>
+          </div>
+          <p class="works-list-head">
+            <span id="works-count"></span>
+            <span class="strip-ends" aria-hidden="true"
+              ><span id="strip-start"></span><span id="strip-end"></span
+            ></span>
+          </p>
+          <ol id="works-list"></ol>
+        </aside>
+        <section class="works-main" aria-labelledby="work-title">
+          <div class="work-head">
+            <h2 id="work-title"></h2>
+            <span id="work-kind"></span>
+            <a id="work-link" href="bestand.html">Seite im Bestand</a>
+          </div>
+          <p id="work-summary" class="work-summary"></p>
+          <div class="works-figure">
+            <svg
+              id="timeline"
+              tabindex="0"
+              role="application"
+              aria-label="Zeitleiste der Publikationen, eine Bahn je Sprache. Pfeiltasten wählen eine Marke."
+            ></svg>
+          </div>
+          <div id="mark" aria-live="polite"></div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

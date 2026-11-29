@@ -1,9 +1,4 @@
 /* Holdings page. Tokens, header and base controls come from overview.css. */
-header [aria-current="page"] {
-  color: var(--ink);
-  font-weight: 600;
-  text-decoration: none;
-}
 .holdings {
   display: grid;
   grid-template-columns: 19.5rem minmax(0, 1fr);

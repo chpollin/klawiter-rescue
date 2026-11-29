@@ -506,3 +506,8 @@ header .header-actions {
   z-index: 1;
   background: var(--paper);
 }
+header [aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
