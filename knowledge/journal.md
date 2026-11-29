@@ -41,6 +41,10 @@ Results that arrived from agents, sessions or research and still wait to be chec
 
 ## Entries
 
+### 2026-11-29 — Local RDF explorer
+
+The local explorer connects distinct Wiki page counts to field triples and their source-bound curation graph for 529. The browser keeps mapping observations with the selected page, property and snapshot identifiers. Source pointers, local use and the documentable limits of the view are described in the [README](../README.md#local-rdf-explorer). A browser check followed the translator cell through both witnesses and recovered a trial note after reloading.
+
 ### 2026-11-29 — Source-bound RDF case 529
 
 - Built a local projection for the Wiki and print witnesses, their independently described editions and their source-backed translation credits. It uses SKOS for the original Wiki category and PROV for the machine-generated publication match. Both serializations implement the same graph, and an IRI migration map preserves the previous export identifiers.

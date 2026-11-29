@@ -72,6 +72,14 @@ git diff --check
 
 The default suite blocks new or changed failures against exact reviewed page/field/value inventories. The semantic suite deliberately retains known source/expectation disagreements as red assertions; it is not an acceptance score. Missing committed test inputs fail, and `--require-test-inputs` also fails on a missing Node.js or missing stage CSVs, which the production run writes. [Testing](knowledge/testing.md), Check Commands, holds the complete list with the checks of the print strand and explains fixtures, independent evidence, CI and the limits of these checks.
 
+### Local RDF explorer
+
+Run `uv run python pipeline/rdf_explorer.py` and open [the local explorer](http://127.0.0.1:8774/). The matrix counts distinct source-page IRIs with a page function in the flat RDF holdings. Select a cell to inspect its members or the complementary set of pages without that predicate. The panel exposes the equivalent SPARQL and the input digest.
+
+[Case 529](http://127.0.0.1:8774/#529) follows the registered migration from the flat page to the local wiki witness. Its two expression-level translation statements resolve to a TEI segment and a character range in the hashed print record. The validated curation graph is available as Turtle. The generator and loopback server keep this snapshot under the ignored print tree.
+
+Mapping notes are saved in the browser for this origin. Export JSON to keep the page and property IRIs, snapshot digests and the related proposal with each observation. The authoritative decision log and downstream graph rebuild are separate steps.
+
 ### Print volumes (local)
 
 The print strand reads Klawiter's three printed volumes into records with stable identifiers and relates them to the wiki through proposed claims. Rebuilding it needs the three PDFs. [Print volumes](knowledge/print-volumes.md) describes their source and structure, [Print pipeline](knowledge/print-pipeline.md) the stages and how to reproduce them.

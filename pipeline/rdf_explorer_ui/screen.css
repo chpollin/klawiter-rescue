@@ -1,0 +1,138 @@
+:root {
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+  color: #302a28;
+  background: #faf8f3;
+}
+* {
+  box-sizing: border-box;
+}
+main {
+  max-width: 74rem;
+  margin: auto;
+  padding: 1rem clamp(0.8rem, 4vw, 3rem) 5rem;
+}
+header {
+  border-bottom: 1px solid #bfb3a8;
+  padding: 0.6rem 0;
+  color: #743647;
+  letter-spacing: 0.025em;
+}
+h1,
+h2,
+h3 {
+  font-family: Georgia, serif;
+  line-height: 1.18;
+}
+h1 {
+  font-size: 2.3rem;
+}
+h2 {
+  margin-top: 1.6rem;
+}
+p {
+  margin: 0.6rem 0;
+}
+section {
+  border-top: 1px solid #cbbdb2;
+  margin-top: 1.6rem;
+}
+button,
+input,
+textarea {
+  font: inherit;
+}
+button,
+summary {
+  cursor: pointer;
+}
+button {
+  background: white;
+  border: 1px solid #b9aba8;
+  border-radius: 0.2rem;
+  padding: 0.35rem 0.7rem;
+  color: #542637;
+}
+button:hover,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #753348;
+  outline-offset: 1px;
+}
+.scroll,
+pre {
+  overflow: auto;
+}
+table {
+  border-collapse: separate;
+  border-spacing: 3px;
+  width: 100%;
+}
+th {
+  text-align: left;
+  font-size: 0.87rem;
+}
+td button {
+  width: 100%;
+  min-width: 4.3rem;
+  font-variant-numeric: tabular-nums;
+  border-color: transparent;
+}
+td button[aria-pressed="true"] {
+  outline: 3px solid #71354a;
+}
+details {
+  margin: 1rem 0;
+}
+summary {
+  color: #703647;
+  font-weight: 600;
+}
+pre,
+code {
+  font:
+    0.86rem/1.5 Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+}
+pre {
+  background: #f0ede7;
+  padding: 0.8rem;
+  white-space: pre-wrap;
+}
+blockquote {
+  margin: 0.7rem 0;
+  padding: 0.3rem 1rem;
+  border-left: 3px solid #b19660;
+}
+mark {
+  background: #f4dc98;
+}
+#results {
+  max-height: 13rem;
+  overflow: auto;
+}
+#results button {
+  display: block;
+  border: 0;
+  border-bottom: 1px solid #e0d7d0;
+  width: 100%;
+  text-align: left;
+}
+input[type="search"],
+textarea {
+  padding: 0.4rem;
+  border: 1px solid #b3a69f;
+}
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 5rem;
+}
+#record a {
+  color: #71354a;
+}
+[hidden] {
+  display: none !important;
+}

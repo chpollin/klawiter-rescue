@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Klawiter | RDF-Explorer</title
+  ><link rel="stylesheet" href="screen.css" />
+  <main>
+    <header><strong>Klawiter</strong> / RDF-Explorer</header>
+    <h1>Wiki-Bestand</h1>
+    <p id="summary" role="status">RDF-Auswertung wird geladen …</p>
+    <div class="scroll" id="matrix"></div>
+    <p><a href="?fall=529#529">Muutumisuim / Mapping und Quellenbelege ansehen</a></p>
+    <section id="slice" hidden>
+      <h2 tabindex="-1" id="selection"></h2>
+      <label
+        >Treffer durchsuchen
+        <input id="search" type="search" placeholder="Titel oder Seiten-ID"
+      /></label>
+      <label><input id="missing" type="checkbox" /> Ohne Feldwert</label>
+      <p id="count" aria-live="polite"></p>
+      <div id="results"></div>
+      <button id="more">Weitere Treffer</button>
+      <details>
+        <summary>Abfrage und Datenstand</summary>
+        <pre id="query"></pre>
+      </details>
+    </section>
+    <section id="detail" hidden>
+      <h2 tabindex="-1" id="title"></h2>
+      <div id="record"></div>
+      <details id="journal">
+        <summary>Mapping dokumentieren</summary>
+        <form id="note">
+          <label
+            >Beobachtung oder Änderungsvorschlag<textarea
+              required
+              maxlength="8000"
+              id="memo"
+            ></textarea></label
+          ><button>Notiz lokal speichern</button>
+          <button type="button" id="download">Notizen als JSON</button>
+        </form>
+        <p id="saved" role="status"></p>
+        <ul id="notes"></ul>
+      </details>
+    </section>
+  </main>
+  <script src="screen.js" defer></script>
+</html>
