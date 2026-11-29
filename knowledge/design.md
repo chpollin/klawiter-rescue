@@ -173,6 +173,8 @@ After the independent review the dashboard was revised. The holdings panel shows
 
 The merge of the pages answered the remaining items as follows. The holdings panel became the columns described under Dashboard. The proposal network is drawn as figures with the large group cut into named strips by Wiki page, and a computed line states what holds it together. The works timeline moved into the unit detail. These answers await the operator's acceptance one page at a time.
 
+After the merge the operator asked of Bestand, verbatim: „Kann man das weiter ausarbeiten und wirklich einen Zoom reinbauen, damit man in die Collections reinkann? Können wir die Filter in der Sidebar und diese Übersichtsseiten deutlich kompakter machen und die Legende besser integrieren in diese Gesamtansicht?“ Of Vorschläge he said: „Hier gibt es zu viel Text. Ich glaube, du kannst sehr viel von diesem Text entfernen. Arbeite mehr mit Icons und mit Tooltips und mach das Ganze interaktiver.“ He asked to consider another arrangement with more interaction and a less overloaded interface. The yardstick rules these map to are the text budget and the reading of icons with tooltips in tool rows. Both items are open.
+
 ### Consolidation of the explorer pages
 
 The operator decided on 2026-11-29 („ja, mach das so“) to merge the seven pages of the explorer into four destinations, each answering one question. The merge is built. The coverage matrix and provenance bars of the former overview page were retired because the route and the filter column show the same, and its print distribution and Wiki reach bars because the proposal panel and the filter column show them.
