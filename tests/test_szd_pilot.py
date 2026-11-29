@@ -68,14 +68,14 @@ def test_rdf_check_rejects_a_changed_publication_year(tmp_path: Path) -> None:
         pilot._verify_fields(doc, rdf, languages)
 
 
-def test_standard_projection_keeps_search_graph_and_shacl_checks_parity(
+def test_separate_graphs_pass_shacl_and_check_parity(
     tmp_path: Path,
 ) -> None:
     doc = etree.fromstring(
         b'<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body><listBibl>'
         b'<biblStruct xml:id="SZDKLA.212.1"><monogr><title>Tolstoi, Nietzsche: Studii</title>'
         b'<imprint><date when="1996">1996</date></imprint></monogr></biblStruct>'
-        b'<biblStruct xml:id="SZDKLA.54.1"><monogr><title/></monogr></biblStruct>'
+        b'<biblStruct xml:id="SZDKLA.54.7"><monogr><title/></monogr></biblStruct>'
         b"</listBibl></body></text></TEI>"
     )
     search = tmp_path / "search.rdf.xml"
@@ -88,34 +88,51 @@ def test_standard_projection_keeps_search_graph_and_shacl_checks_parity(
         "1996</szd:dateOfPublication>"
         '<szd:translator rdf:parseType="Resource"><szd:name>Eugen Relgis</szd:name></szd:translator>'
         "</szd:Manifestation>"
-        '<szd:Manifestation rdf:about="https://gams.uni-graz.at/o:szd.klawiter#SZDKLA.54.1"/>'
+        '<szd:Manifestation rdf:about="https://gams.uni-graz.at/o:szd.klawiter#SZDKLA.54.7"/>'
         "</rdf:RDF>",
         encoding="utf-8",
     )
-    output = tmp_path / "combined.rdf.xml"
-    pilot._add_standard_terms(doc, search, output)
-    graph = Graph().parse(output, format="xml")
+    output = tmp_path / "standard.rdf.xml"
+    pilot._write_standard_rdf(doc, output)
+    standards = Graph().parse(output, format="xml")
+    legacy = Graph().parse(search, format="xml")
     edition = URIRef("https://gams.uni-graz.at/o:szd.klawiter#SZDKLA.212.1")
-    untitled = URIRef("https://gams.uni-graz.at/o:szd.klawiter#SZDKLA.54.1")
-    assert graph.value(edition, DCTERMS.title) == Literal("Tolstoi, Nietzsche: Studii")
-    assert graph.value(edition, DCTERMS.issued) == Literal("1996", datatype=XSD.gYear)
-    assert (untitled, RDF.type, pilot.LRM_MANIFESTATION) in graph
-    assert graph.value(untitled, DCTERMS.title) is None
-    pilot._validate_rdf(graph)
-    pilot._verify_search_rdf(graph, search)
-
-    translator = graph.value(
-        edition, URIRef("https://gams.uni-graz.at/o:szd.ontology#translator")
+    untitled = URIRef("https://gams.uni-graz.at/o:szd.klawiter#SZDKLA.54.7")
+    assert set(standards.predicates()) == {RDF.type, DCTERMS.title, DCTERMS.issued}
+    assert standards.value(edition, DCTERMS.title) == Literal(
+        "Tolstoi, Nietzsche: Studii"
     )
-    graph.remove((edition, None, translator))
-    with pytest.raises(ValueError, match="original SZD search graph"):
-        pilot._verify_search_rdf(graph, search)
+    assert standards.value(edition, DCTERMS.issued) == Literal(
+        "1996", datatype=XSD.gYear
+    )
+    assert (untitled, RDF.type, pilot.LRM_MANIFESTATION) in standards
+    assert standards.value(untitled, DCTERMS.title) is None
+    pilot._validate_rdf(standards, pilot.STANDARD_SHAPES)
+    pilot._validate_rdf(legacy, pilot.SEARCH_SHAPES)
+    pilot._verify_rdf_pair(standards, legacy)
 
-    graph.set((edition, DCTERMS.issued, Literal("1997", datatype=XSD.gYear)))
-    with pytest.raises(ValueError, match="EqualsConstraintComponent"):
-        pilot._validate_rdf(graph)
+    unrelated = (
+        URIRef("urn:klawiter:test:unregistered"),
+        pilot.SZDO_TERMS.title,
+        Literal("Unregistered"),
+    )
+    standards.add(unrelated)
+    with pytest.raises(ValueError, match="outside the edition inventory"):
+        pilot._verify_rdf_pair(standards, legacy)
+    standards.remove(unrelated)
 
-    graph.set((edition, DCTERMS.issued, Literal("1996", datatype=XSD.gYear)))
-    graph.remove((edition, RDF.type, pilot.LRM_MANIFESTATION))
-    with pytest.raises(ValueError, match="ClassConstraintComponent"):
-        pilot._validate_rdf(graph)
+    standards.set((edition, DCTERMS.issued, Literal("1997", datatype=XSD.gYear)))
+    pilot._validate_rdf(standards, pilot.STANDARD_SHAPES)
+    with pytest.raises(
+        ValueError, match="Standard and search RDF differ: .* / .*issued"
+    ):
+        pilot._verify_rdf_pair(standards, legacy)
+
+    standards.add(
+        (edition, pilot.SZDO_TERMS.title, Literal("Tolstoi, Nietzsche: Studii"))
+    )
+    with pytest.raises(ValueError, match="ClosedConstraintComponent"):
+        pilot._validate_rdf(standards, pilot.STANDARD_SHAPES)
+    legacy.add((edition, RDF.type, pilot.LRM_MANIFESTATION))
+    with pytest.raises(ValueError, match="NotConstraintComponent"):
+        pilot._validate_rdf(legacy, pilot.SEARCH_SHAPES)

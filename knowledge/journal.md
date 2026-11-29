@@ -41,6 +41,10 @@ Results that arrived from agents, sessions or research and still wait to be chec
 
 ## Entries
 
+### 2026-11-29 — Separate standards and search RDF files
+
+- The operator chose a separate LRM and Dublin Core graph for reuse. The SZDO and GAMS search graph is the output of the existing transformation. Both files use the same selected TEI. Each is validated against its own SHACL profile, and a comparison checks their edition identifiers, titles and publication years. [TEI profile](tei-profile.md#registered-editions-and-selected-values)
+
 ### 2026-11-29 — Standard bibliographic terms in the SZD pilot
 
 - The operator approved using the official IFLA LRM manifestation class and Dublin Core title and issuance date alongside the existing SZDO search statements. Both vocabulary views now come from the same pilot TEI. SHACL checks agreement, and a graph comparison checks the search statements against the original SZD transform. [TEI profile](tei-profile.md#registered-editions-and-selected-values)

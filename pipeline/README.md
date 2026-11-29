@@ -92,7 +92,7 @@ The first command builds the local packet and a blank form with one row per revi
     uv run --locked python pipeline/szd_pilot.py
     uv run --locked python pipeline/szd_pilot.py --review212 data/print/derived/curation/entry-212/review.sqlite3
 
-The pilot produces `selection.json`, `SZDKLA.xml`, a combined `SZDKLA.rdf.xml` and a checksum report. The report identifies the original search RDF at `rdf/pilot/SZDKLA.rdf.xml`. Both graphs are kept under a new directory in `data/cache/szd-pilot`. It uses the stable edition register and the existing offline SZD harness. The optional journal is read-only. It must match the Wiki projection used for the pilot. The TEI contains only Wiki-sourced material. See the [profile](../knowledge/tei-profile.md#registered-editions-and-selected-values) for the review boundary.
+The pilot produces `selection.json`, `SZDKLA.xml`, a standards RDF graph at `SZDKLA.rdf.xml` and a checksum report. The separate SZD search RDF remains at `rdf/pilot/SZDKLA.rdf.xml`. Both graphs are kept under a new directory in `data/cache/szd-pilot`. It uses the stable edition register and the existing offline SZD harness. The optional journal is read-only. It must match the Wiki projection used for the pilot. The TEI contains only Wiki-sourced material. See the [profile](../knowledge/tei-profile.md#registered-editions-and-selected-values) for the review boundary.
 
 ## Local SZD staging preflight
 

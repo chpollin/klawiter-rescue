@@ -1,8 +1,8 @@
 """Build the Wiki-only three-page SZD trial from one checked selection.
 
 The tracked registry provides identities independently of publication order.
-The local TEI becomes the input to SZD's own RDF transform. The saved
-selection is the replay input for both representations (knowledge/tei-profile.md).
+The local TEI feeds the standards graph and SZD's search transform. The
+saved selection is the replay input for both graphs (knowledge/tei-profile.md).
 """
 
 from __future__ import annotations
@@ -21,10 +21,10 @@ from acceptance import SZD_SPLIT, XML_ID, T, _profile, _tei_all, check_export
 from curation_case_212 import selected_wiki_record, validate_graph
 from lxml import etree
 from pyshacl import validate
-from rdflib import DCTERMS, RDF, Graph, URIRef
-from rdflib.compare import isomorphic
+from rdflib import DCTERMS, RDF, Graph, Namespace, URIRef
 from szd_preflight import (
     DEFAULT_WWW,
+    PID,
     RDF_ABOUT,
     _check_szd,
     _digest,
@@ -36,9 +36,12 @@ from szd_preflight import (
 PAGES = (212, 54, 5746)
 ROOT = export_tei.ROOT
 REGISTER = ROOT / "data/provenance/szd-pilot-edition-ids.json"
-SHAPES = ROOT / "data/schema/szd-pilot-shapes.ttl"
+SEARCH_SHAPES = ROOT / "data/schema/szd-pilot-shapes.ttl"
+STANDARD_SHAPES = ROOT / "data/schema/szd-pilot-standard-shapes.ttl"
 DEFAULT_OUT = ROOT / "data/cache/szd-pilot"
-SZDO = "{https://gams.uni-graz.at/o:szd.ontology#}"
+SZDO_TERMS = Namespace("https://gams.uni-graz.at/o:szd.ontology#")
+SZDO = f"{{{SZDO_TERMS}}}"
+EDITION_IRI = f"https://gams.uni-graz.at/{PID}#"
 LRM_MANIFESTATION = URIRef("http://iflastandards.info/ns/lrm/lrmer/E4")
 DC = f"{{{DCTERMS}}}"
 XSD_YEAR = "http://www.w3.org/2001/XMLSchema#gYear"
@@ -252,49 +255,52 @@ def _verify_fields(doc: etree._Element, rdf: Path, languages: Path) -> None:
             )
 
 
-def _add_standard_terms(doc: etree._Element, search_rdf: Path, rdf: Path) -> None:
-    """Project standard terms from the selected TEI into the SZD search graph."""
-    parser = etree.XMLParser(no_network=True, resolve_entities=False)
-    output = etree.parse(str(search_rdf), parser=parser)
-    manifestations = {
-        item.get(RDF_ABOUT).rsplit("#", 1)[1]: item
-        for item in output.iter(f"{SZDO}Manifestation")
-    }
+def _write_standard_rdf(doc: etree._Element, path: Path) -> None:
+    """Write the LRM and Dublin Core description without the search predicates."""
+    rdf = f"{{{RDF}}}"
+    xml = etree.Element(f"{rdf}RDF", nsmap={"rdf": str(RDF), "dcterms": str(DCTERMS)})
     for bibl in doc.iterfind(f"{T}text/{T}body/{T}listBibl/{T}biblStruct"):
-        target = manifestations[bibl.get(XML_ID)]
-        monogr = bibl.find(f"{T}monogr")
-        etree.SubElement(target, f"{{{RDF}}}type").set(
-            RDF_RESOURCE, str(LRM_MANIFESTATION)
+        entry = etree.SubElement(
+            xml, f"{rdf}Description", {RDF_ABOUT: EDITION_IRI + bibl.get(XML_ID)}
         )
+        etree.SubElement(entry, f"{rdf}type", {RDF_RESOURCE: str(LRM_MANIFESTATION)})
+        monogr = bibl.find(f"{T}monogr")
         for title in _tei_titles(monogr):
-            etree.SubElement(target, f"{DC}title").text = title
+            etree.SubElement(entry, f"{DC}title").text = title
         for year in _tei_years(monogr):
-            issued = etree.SubElement(target, f"{DC}issued", {RDF_DATATYPE: XSD_YEAR})
-            issued.text = year
-    output.write(str(rdf), encoding="UTF-8", xml_declaration=True)
+            etree.SubElement(entry, f"{DC}issued", {RDF_DATATYPE: XSD_YEAR}).text = year
+    path.write_bytes(
+        etree.tostring(xml, encoding="UTF-8", xml_declaration=True, pretty_print=True)
+    )
 
 
-def _validate_rdf(graph: Graph) -> None:
+def _validate_rdf(graph: Graph, shapes: Path) -> None:
     conforms, _, report = validate(
-        graph, shacl_graph=Graph().parse(SHAPES, format="turtle")
+        graph, shacl_graph=Graph().parse(shapes, format="turtle")
     )
     if not conforms:
-        raise ValueError(f"SZD RDF violates the pilot shapes:\n{report}")
+        raise ValueError(f"RDF violates {shapes.name}:\n{report}")
 
 
-def _verify_search_rdf(graph: Graph, search_rdf: Path) -> None:
-    original = Graph().parse(search_rdf, format="xml")
-    search = Graph()
-    for triple in graph:
-        subject, predicate, value = triple
-        standard = predicate in {DCTERMS.title, DCTERMS.issued} or (
-            predicate == RDF.type and value == LRM_MANIFESTATION
+def _verify_rdf_pair(standard: Graph, search: Graph) -> None:
+    editions = set(standard.subjects(RDF.type, LRM_MANIFESTATION))
+    if set(standard.subjects()) != editions:
+        raise ValueError(
+            "Standard RDF contains a subject outside the edition inventory"
         )
-        if standard and isinstance(subject, URIRef) and triple not in original:
-            continue
-        search.add(triple)
-    if not isomorphic(search, original):
-        raise ValueError("Standard terms changed the original SZD search graph")
+    if editions != set(search.subjects(RDF.type, SZDO_TERMS.Manifestation)):
+        raise ValueError("Standard and search RDF identify different editions")
+    for edition in sorted(editions):
+        for general, legacy in (
+            (DCTERMS.title, SZDO_TERMS.title),
+            (DCTERMS.issued, SZDO_TERMS.dateOfPublication),
+        ):
+            if set(standard.objects(edition, general)) != set(
+                search.objects(edition, legacy)
+            ):
+                raise ValueError(
+                    f"Standard and search RDF differ: {edition} / {general}"
+                )
 
 
 def prepare(out: Path, szd: Path, www: Path, review_file: Path | None = None) -> Path:
@@ -330,10 +336,12 @@ def prepare(out: Path, szd: Path, www: Path, review_file: Path | None = None) ->
         doc, search_rdf, szd / "local-test-build/fixtures/context-szd.LANGUAGES.xml"
     )
     rdf = run / "SZDKLA.rdf.xml"
-    _add_standard_terms(doc, search_rdf, rdf)
-    graph = Graph().parse(rdf, format="xml")
-    _validate_rdf(graph)
-    _verify_search_rdf(graph, search_rdf)
+    _write_standard_rdf(doc, rdf)
+    standard_graph = Graph().parse(rdf, format="xml")
+    search_graph = Graph().parse(search_rdf, format="xml")
+    _validate_rdf(standard_graph, STANDARD_SHAPES)
+    _validate_rdf(search_graph, SEARCH_SHAPES)
+    _verify_rdf_pair(standard_graph, search_graph)
     for root, revision in revisions.items():
         if _git(root, "rev-parse", "HEAD") != revision or _git(
             root, "status", "--porcelain", "--untracked-files=no"
@@ -352,6 +360,8 @@ def prepare(out: Path, szd: Path, www: Path, review_file: Path | None = None) ->
             "rdfSha256": _digest(rdf.read_bytes()),
             "searchRdfFile": search_rdf.relative_to(run).as_posix(),
             "searchRdfSha256": _digest(search_rdf.read_bytes()),
+            "shacl": {"standard": "conforms", "search": "conforms"},
+            "rdfParity": ["editionIds", "title", "publicationYear"],
             "agreedFields": [
                 "title",
                 "dateOfPublication",
