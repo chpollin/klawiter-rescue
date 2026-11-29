@@ -121,6 +121,11 @@ Decided by the main instance on 2026-10-24 under the operator's explicit delegat
 - Print addresses, the compiler's own notation applied by rule (references, corrections, errata) and the concordance claims with a text or field evidence join the production run as a frozen file under `data/provenance/` that holds identifiers, addresses, route, producer and state and no print text, every claim `proposed`. The title-year candidates stay local, because they are too weak to show in public. The file enters only once the containment predicate for contents lines and the shared claim schema stand and the operator releases it, and the leak check of `p14_gate.py` covers it. The operator decided on 2026-10-24 that development stays local: the print strand, the concordance and the merge are built and checked under `data/print/`, and nothing of them is published until the operator instructs it. `CLAUDE.md`, Known Limits, records the exception.
 - The goal of [Merged bibliography](print-wiki-merge.md) is the criterion of done, extended by a point on the interface, because the principle that people like working in it is otherwise checked by nothing.
 
+Decided by the operator on 2026-11-29 („ja zu beiden Entscheidungen“), after the data review of that day:
+
+- The publication header grammar widens beyond `[YYYY]` and `[ca. YYYY]` to the bold year headers the Wiki actually uses, such as year ranges, year lists and approximate years. The Gate 1 corpus, its edition identifiers and its selectors are rebuilt under the widened grammar, and an identifier that moves keeps a recorded mapping from its old form.
+- The pages of the category Historical Studies are Zweig's own historical and biographical works, Klawiter's section G, and name Zweig as author.
+
 ## What the operator accepts
 
 The goal of [Merged bibliography](print-wiki-merge.md) is the criterion of done. Its points that a person must accept, and the decisions that only the operator or a partner can take, are these. Everything else is checked by rule, test or gate.
