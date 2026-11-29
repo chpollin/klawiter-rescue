@@ -136,3 +136,190 @@ textarea {
 [hidden] {
   display: none !important;
 }
+header {
+  display: flex;
+  gap: 0.7rem;
+  align-items: baseline;
+}
+nav {
+  display: flex;
+  gap: 0.35rem;
+  margin: 1.3rem 0 0.7rem;
+  flex-wrap: wrap;
+}
+nav button {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  border-radius: 0;
+  padding: 0.45rem 0.8rem;
+}
+nav button[aria-pressed="true"] {
+  border-color: #763746;
+  color: #652235;
+  font-weight: 700;
+}
+.controls {
+  display: flex;
+  align-items: end;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+.controls label {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.86rem;
+}
+.controls label:has([type="checkbox"]) {
+  display: block;
+}
+.controls select,
+.controls input[type="search"] {
+  font: inherit;
+  background: white;
+  color: #332b29;
+  border: 1px solid #bbaea7;
+  border-radius: 0.18rem;
+  padding: 0.45rem;
+}
+#metrics,
+#mergeMetrics {
+  display: flex;
+  gap: clamp(1rem, 4vw, 4rem);
+  flex-wrap: wrap;
+  padding: 1.1rem 0;
+  border-block: 1px solid #ccbeb4;
+}
+#metrics div,
+#mergeMetrics div {
+  display: grid;
+}
+#metrics strong,
+#mergeMetrics strong {
+  font:
+    1.8rem Georgia,
+    serif;
+}
+#metrics small,
+#mergeMetrics small {
+  color: #5c5450;
+}
+.readings {
+  border-collapse: collapse;
+  min-width: 530px;
+}
+.readings td,
+.readings th {
+  font-size: 0.9rem;
+  padding: 0.37rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid #e6dcd2;
+  vertical-align: top;
+}
+#results {
+  max-height: 24rem;
+}
+.readings td:first-child {
+  width: 40%;
+}
+#results .readings button {
+  width: auto;
+  border: 0;
+  text-align: left;
+  color: #713447;
+  padding: 0;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+#mergeRows {
+  max-height: 13rem;
+  overflow: auto;
+}
+#mergeRows button {
+  display: block;
+  border: 0;
+  border-bottom: 1px solid #ddd0c6;
+  width: 100%;
+  text-align: left;
+}
+#comparison article {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid #d9ccc3;
+}
+#comparison article h3 {
+  overflow-wrap: anywhere;
+}
+#summary {
+  color: #5f5350;
+}
+#detail[hidden],
+#fieldView[hidden],
+#mergeView[hidden] {
+  display: none;
+}
+.modelMetrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.7rem;
+  padding: 1rem 0;
+}
+.modelMetrics div {
+  display: grid;
+}
+.modelMetrics strong {
+  font:
+    1.7rem Georgia,
+    serif;
+}
+@media (max-width: 640px) {
+  main {
+    padding: 0.7rem;
+  }
+  .controls {
+    gap: 0.45rem;
+    margin: 0.55rem 0;
+  }
+  #metrics,
+  #mergeMetrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+    padding: 0.55rem 0;
+  }
+  #metrics div,
+  #mergeMetrics div {
+    display: block;
+    font-size: 0.78rem;
+  }
+  #metrics strong,
+  #mergeMetrics strong {
+    font-size: 1.2rem;
+    margin-right: 0.35rem;
+  }
+  #metrics small,
+  #mergeMetrics small {
+    display: block;
+  }
+  nav {
+    margin: 0.55rem 0;
+    gap: 0;
+  }
+  nav button {
+    padding: 0.35rem 0.4rem;
+    font-size: 0.86rem;
+  }
+  #slice h2 {
+    font-size: 1.1rem;
+    margin: 0.5rem 0;
+  }
+  #results {
+    max-height: 22rem;
+  }
+  .readings th,
+  .readings td {
+    padding: 0.26rem;
+    font-size: 0.83rem;
+  }
+}

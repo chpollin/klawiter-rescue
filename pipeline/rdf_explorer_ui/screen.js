@@ -37,6 +37,12 @@ function selectCell(k, f, focus = true) {
       "aria-pressed",
       String(b.dataset.kind === k && b.dataset.field === f),
     );
+  $("kindChoice").value = k;
+  $("fieldChoice").value = f;
+  $("method").value = "";
+  $("source").value = "";
+  profileFilters();
+  updateMetrics();
   list();
   if (focus) $("selection").focus();
 }
@@ -80,18 +86,22 @@ function list() {
   const set = db.pages.filter(
     (p) => p.kind === kind && Boolean(p.values[field]) !== absent,
   );
-  const visible = set.filter(
-    (p) => fold(p.title).includes(needle) || String(p.id).includes(needle),
-  );
+  const visible = set.filter((p) => {
+    const profile = p.profiles[field];
+    return (
+      (!$("method").value || profile.method === $("method").value) &&
+      (!$("source").value || profile.source === $("source").value) &&
+      fold([p.title, p.id, ...profile.labels].join(" ")).includes(needle)
+    );
+  });
   $("count").textContent =
     visible.length.toLocaleString("de") +
     " Treffer" +
-    (needle ? " von " + set.length.toLocaleString("de") : "");
-  $("results").replaceChildren(
-    ...visible
-      .slice(0, limit)
-      .map((p) => action(p.title + "  /  " + p.id, () => show(p))),
-  );
+    (visible.length !== set.length
+      ? " von " + set.length.toLocaleString("de")
+      : "");
+  $("results").replaceChildren(resultTable(visible.slice(0, limit)));
+  keepView();
   $("more").hidden = visible.length <= limit;
   const pred = "<" + db.fields[field] + ">";
   const condition = absent
@@ -105,7 +115,9 @@ function list() {
     '" .\n  ' +
     condition +
     "\n}\n\nWiki: data/output/klawiter.jsonld\nSHA-256: " +
-    db.flatHash;
+    db.flatHash +
+    "\nFeldnachweise: docs/data/klawiter.json\nSHA-256: " +
+    db.projectionHash;
 }
 function part(label, txt, parent) {
   const d = element("details");
@@ -120,6 +132,18 @@ function show(p) {
   const box = $("record");
   box.replaceChildren(element("h3", "Wiki-RDF / " + field));
   const vals = p.values[field] || [];
+  if (mode === "model") {
+    const totals = db.editionCounts;
+    const metrics = element("div");
+    metrics.className = "modelMetrics";
+    metrics.append(
+      metric(totals.works, "Werke im Werk-Ausgaben-Export"),
+      metric(totals.editions, "Modellierte Ausgaben"),
+      metric(totals.confirmedEditions, "Bestätigte Ausgaben", totals.editions),
+      metric(totals.contestedEditions, "Strittige Ausgaben", totals.editions),
+    );
+    box.prepend(metrics);
+  }
   box.append(
     element(
       "pre",
@@ -132,6 +156,23 @@ function show(p) {
         : "Kein Tripel mit diesem Prädikat im Wiki-Export.",
     ),
   );
+  const profile = p.profiles[field];
+  box.append(
+    element(
+      "p",
+      (methods[profile.method] || profile.method) +
+        " / " +
+        (sources[profile.source] || profile.source),
+    ),
+  );
+  if (profile.excerpt) box.append(element("blockquote", profile.excerpt));
+  if (profile.locator)
+    box.append(
+      element(
+        "small",
+        "Feldnachweis der Wiki-Projektion / Zeichen " + profile.locator,
+      ),
+    );
   if (db.aliases.wiki[p.iri]) {
     box.append(element("h3", "Zuordnung der Ressourcen"));
     box.append(element("pre", p.iri + "\n→ " + db.aliases.wiki[p.iri]));
@@ -221,6 +262,7 @@ $("note").addEventListener("submit", (e) => {
     property: db.fields[field],
     graph: "data/output/klawiter.jsonld",
     sha256: db.flatHash,
+    fieldEvidenceSha256: db.projectionHash,
   };
   if (db.aliases.wiki[active.iri])
     Object.assign(record, {
@@ -261,33 +303,27 @@ function refilter() {
   list();
 }
 $("search").oninput = refilter;
-$("missing").onchange = refilter;
+$("missing").onchange = () => {
+  profileFilters();
+  refilter();
+};
 $("more").onclick = () => {
   limit += 30;
   list();
 };
-fetch("explorer.json")
-  .then((r) => {
-    if (!r.ok) throw Error(r.status);
-    return r.json();
-  })
-  .then((data) => {
-    db = data;
-    matrix();
-    $("summary").textContent =
-      db.pages.length.toLocaleString("de") +
-      " Inhaltsseiten / Anteil mit Feldwert";
-    if (location.hash === "#529") {
-      const p = db.pages.find((row) => db.aliases.wiki[row.iri]);
-      if (p) {
-        selectCell(p.kind, "Übersetzer", false);
-        $("search").value = String(p.id);
-        list();
-        show(p);
-      }
-    }
-  })
-  .catch((e) => {
-    $("summary").textContent =
-      "RDF-Auswertung konnte nicht geladen werden: " + e.message;
-  });
+window.addEventListener("DOMContentLoaded", () =>
+  fetch("explorer.json")
+    .then((r) => {
+      if (!r.ok) throw Error(r.status);
+      return r.json();
+    })
+    .then((data) => {
+      db = data;
+      matrix();
+      initResearch();
+    })
+    .catch((e) => {
+      $("summary").textContent =
+        "RDF-Auswertung konnte nicht geladen werden: " + e.message;
+    }),
+);

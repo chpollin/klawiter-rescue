@@ -1,50 +1,91 @@
 <!doctype html>
 <html lang="de">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  /><title>Klawiter | RDF-Explorer</title
-  ><link rel="stylesheet" href="screen.css" />
-  <main>
-    <header><strong>Klawiter</strong> / RDF-Explorer</header>
-    <h1>Wiki-Bestand</h1>
-    <p id="summary" role="status">RDF-Auswertung wird geladen …</p>
-    <div class="scroll" id="matrix"></div>
-    <p><a href="?fall=529#529">Muutumisuim / Mapping und Quellenbelege ansehen</a></p>
-    <section id="slice" hidden>
-      <h2 tabindex="-1" id="selection"></h2>
-      <label
-        >Treffer durchsuchen
-        <input id="search" type="search" placeholder="Titel oder Seiten-ID"
-      /></label>
-      <label><input id="missing" type="checkbox" /> Ohne Feldwert</label>
-      <p id="count" aria-live="polite"></p>
-      <div id="results"></div>
-      <button id="more">Weitere Treffer</button>
-      <details>
-        <summary>Abfrage und Datenstand</summary>
-        <pre id="query"></pre>
-      </details>
-    </section>
-    <section id="detail" hidden>
-      <h2 tabindex="-1" id="title"></h2>
-      <div id="record"></div>
-      <details id="journal">
-        <summary>Mapping dokumentieren</summary>
-        <form id="note">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Klawiter | RDF-Explorer</title>
+    <link rel="stylesheet" href="screen.css" />
+  </head>
+  <body>
+    <main>
+      <header><strong>Klawiter</strong><span>RDF-Explorer</span></header>
+      <nav aria-label="Arbeitsansichten">
+        <button id="tab-fields">Feldprüfung</button
+        ><button id="tab-model">Quellenmapping</button
+        ><button id="tab-merge">Ausgabenabgleich</button>
+      </nav>
+      <p id="summary" role="status">Lokaler Datenstand wird geladen …</p>
+      <div id="fieldView">
+        <div class="controls">
+          <label>Seitenfunktion<select id="kindChoice"></select></label
+          ><label>RDF-Feld<select id="fieldChoice"></select></label>
+        </div>
+        <div id="metrics"></div>
+        <details>
+          <summary>Feldbelegung aller Seitenfunktionen</summary>
+          <div class="scroll" id="matrix"></div>
+        </details>
+        <section id="slice" hidden>
+          <h2 tabindex="-1" id="selection"></h2>
+          <div class="controls">
+            <label
+              >Titel, Seiten-ID oder Wert<input id="search" type="search"
+            /></label>
+            <label>Verfahren<select id="method"></select></label
+            ><label>Quellenbezug<select id="source"></select></label>
+            <label><input id="missing" type="checkbox" /> Ohne RDF-Wert</label>
+          </div>
+          <p id="count" aria-live="polite"></p>
+          <div id="results"></div>
+          <button id="more">Weitere Treffer</button>
+          <details>
+            <summary>RDF-Abfrage und Datenstand</summary>
+            <pre id="query"></pre>
+          </details>
+        </section>
+      </div>
+      <div id="mergeView" hidden>
+        <div id="mergeMetrics"></div>
+        <div class="controls">
           <label
-            >Beobachtung oder Änderungsvorschlag<textarea
-              required
-              maxlength="8000"
-              id="memo"
-            ></textarea></label
-          ><button>Notiz lokal speichern</button>
-          <button type="button" id="download">Notizen als JSON</button>
-        </form>
-        <p id="saved" role="status"></p>
-        <ul id="notes"></ul>
-      </details>
-    </section>
-  </main>
-  <script src="screen.js" defer></script>
+            >Wiki-Ziele je Druckobjekt<select id="multiplicity">
+              <option value="many">Mehrere</option>
+              <option value="one">Genau eines</option>
+              <option value="zero">Keines</option>
+              <option value="all">Alle</option>
+            </select></label
+          ><label
+            >Druck-ID, Wiki-Titel oder Ziel-IRI<input
+              type="search"
+              id="mergeSearch"
+          /></label>
+        </div>
+        <p id="mergeCount" aria-live="polite"></p>
+        <div id="mergeRows"></div>
+        <button id="mergeMore">Weitere Druckobjekte</button>
+        <section id="comparison" hidden></section>
+      </div>
+      <section id="detail" hidden>
+        <h2 tabindex="-1" id="title"></h2>
+        <div id="record"></div>
+        <details id="journal">
+          <summary>Mapping dokumentieren</summary>
+          <form id="note">
+            <label
+              >Beobachtung oder Änderungsvorschlag<textarea
+                required
+                maxlength="8000"
+                id="memo"
+              ></textarea></label
+            ><button>Notiz lokal speichern</button>
+            <button type="button" id="download">Notizen als JSON</button>
+          </form>
+          <p id="saved" role="status"></p>
+          <ul id="notes"></ul>
+        </details>
+      </section>
+    </main>
+    <script src="screen.js" defer></script>
+    <script src="research.js" defer></script>
+  </body>
 </html>

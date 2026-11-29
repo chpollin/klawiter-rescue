@@ -74,11 +74,11 @@ The default suite blocks new or changed failures against exact reviewed page/fie
 
 ### Local RDF explorer
 
-Run `uv run python pipeline/rdf_explorer.py` and open [the local explorer](http://127.0.0.1:8774/). The matrix counts distinct source-page IRIs with a page function in the flat RDF holdings. Select a cell to inspect its members or the complementary set of pages without that predicate. The panel exposes the equivalent SPARQL and the input digest.
+Run `uv run python pipeline/rdf_explorer.py` and open [the local explorer](http://127.0.0.1:8774/). The matrix counts distinct source-page IRIs with a page function in the flat RDF holdings. Select a cell to inspect its members or the complementary set of pages without that predicate. The panel exposes the base RDF selection and input digest. Each result shows its RDF value, extraction method and field evidence. The explorer joins the Wiki projection by page ID and attaches evidence to matching values. Category evidence, text anchors, model enrichment and unresolved differences remain visible separately. The current filter selection has a bookmarkable URL.
 
 [Case 529](http://127.0.0.1:8774/#529) follows the registered migration from the flat page to the local wiki witness. Its two expression-level translation statements resolve to a TEI segment and a character range in the hashed print record. The validated curation graph is available as Turtle. The generator and loopback server keep this snapshot under the ignored print tree.
 
-Mapping notes are saved in the browser for this origin. Export JSON to keep the page and property IRIs, snapshot digests and the related proposal with each observation. The authoritative decision log and downstream graph rebuild are separate steps.
+The local concordance view groups publication identity proposals by print object, counts distinct Wiki targets and includes objects without proposals. Compare candidate lines, rules and states before drawing conclusions about identity. The mapping view shows registered counts from the work/edition manifest separately from the case study. These counts describe coverage and recorded review, not accuracy. Mapping notes are saved in the browser for this origin. Export JSON to keep the page and property IRIs, snapshot digests and the related proposal with each observation. The authoritative decision log and downstream graph rebuild are separate steps.
 
 ### Print volumes (local)
 

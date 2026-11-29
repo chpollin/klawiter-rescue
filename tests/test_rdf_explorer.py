@@ -24,3 +24,17 @@ def test_local_explorer_snapshot():
         assert witness["passage"] in witness["text"]
         assert "Uno Liivaku" in witness["passage"]
     assert model["status"] == "proposed"
+
+    flat_credit = page["profiles"]["Übersetzer"]
+    assert flat_credit["labels"] == ["Uno Liivaku"]
+    assert flat_credit["method"] == "regex" and flat_credit["source"] == "passage"
+    publisher = page["profiles"]["Verlag"]
+    assert publisher["method"] == "llm" and publisher["source"] == "passage"
+    assert page["profiles"]["Sprache"]["source"] == "category-markup"
+    inventory = json.loads((folder / "concordance.json").read_bytes())
+    groups = {r["id"]: r for r in inventory["groups"]}
+    assert groups["A2/F/p369l28#1"]["targets"] == 1
+    amok = groups["I/A/1#1"]
+    assert amok["targets"] == len({c["target"] for c in amok["claims"]})
+    assert amok["targets"] > 1 and all(c["line"] for c in amok["claims"])
+    assert any(r["targets"] == 0 for r in groups.values())

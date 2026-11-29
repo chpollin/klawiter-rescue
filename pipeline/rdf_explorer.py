@@ -10,6 +10,7 @@ from pathlib import Path
 from tempfile import mkdtemp
 
 import curation_case_529 as case
+from rdf_explorer_evidence import field_profiles, merge_inventory
 from rdflib import DCTERMS, PROV, RDF, Graph
 
 FIELDS = {
@@ -89,6 +90,10 @@ def build():
     path = case.ROOT / "data/output/klawiter.jsonld"
     raw = path.read_bytes()
     flat = Graph().parse(data=raw, format="json-ld", publicID=path.as_uri())
+    projection_raw = (case.ROOT / "docs/data/klawiter.json").read_bytes()
+    projection = {
+        row["sourcePageId"]: row for row in json.loads(projection_raw)["entries"]
+    }
     pages = []
     for page, kind in flat.subject_objects(case.LEGACY.wikiPageKind):
         number = int(flat.value(page, case.LEGACY.sourcePageId, any=False))
@@ -104,6 +109,7 @@ def build():
                 title=str(flat.value(page, case.SCHEMA.name) or page),
                 kind=str(kind),
                 values=values,
+                profiles=field_profiles(page, flat, projection.get(number, {}), FIELDS),
             )
         )
     pages.sort(key=lambda p: p["id"])
@@ -118,6 +124,10 @@ def build():
     namespace = str(case.LEGACY)
     model = dict(
         pages=pages,
+        editionCounts=json.loads(
+            (case.ROOT / "data/output/editions/manifest.json").read_bytes()
+        )["counts"],
+        projectionHash=hashlib.sha256(projection_raw).hexdigest(),
         fields={k: str(v) for k, v in FIELDS.items()},
         flatHash=hashlib.sha256(raw).hexdigest(),
         kindProperty=namespace + "wikiPageKind",
@@ -136,6 +146,9 @@ def build():
     for asset in Path(__file__).with_name("rdf_explorer_ui").iterdir():
         if asset.is_file():
             shutil.copyfile(asset, output / asset.name)
+    (output / "concordance.json").write_text(
+        json.dumps(merge_inventory(), ensure_ascii=False), encoding="utf8"
+    )
     graph.serialize(output / "case-529.ttl", format="turtle")
     model["caseHash"] = hashlib.sha256(
         (output / "case-529.ttl").read_bytes()
