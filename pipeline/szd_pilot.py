@@ -44,6 +44,10 @@ SZDO = f"{{{SZDO_TERMS}}}"
 EDITION_IRI = f"https://gams.uni-graz.at/{PID}#"
 LRM_MANIFESTATION = URIRef("http://iflastandards.info/ns/lrm/lrmer/E4")
 DC = f"{{{DCTERMS}}}"
+SCHEMA = Namespace("https://schema.org/")
+TRANSLATOR_REF = re.compile(
+    r"https://gams\.uni-graz\.at/o:szd\.personen#SZDPER\.[1-9]\d*"
+)
 XSD_YEAR = "http://www.w3.org/2001/XMLSchema#gYear"
 RDF_RESOURCE = "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}resource"
 CREDIT_ROLES = {"translator", "editor", "illustrator"}
@@ -109,7 +113,8 @@ def select(review_file: Path | None = None) -> dict:
             layers[str(page)] = []
     registry_raw = REGISTER.read_bytes()
     fingerprints["editionRegister"] = _digest(registry_raw)
-    ids = _registered_ids(records, layers, json.loads(registry_raw)["editionIds"])
+    registry = json.loads(registry_raw)
+    ids = _registered_ids(records, layers, registry["editionIds"])
     if review_file is not None:
         from review_case_212 import Review
 
@@ -126,10 +131,25 @@ def select(review_file: Path | None = None) -> dict:
         if wiki["fullBibliographicEntry"] != records[0]["fullBibliographicEntry"]:
             raise ValueError("Entry 212 was reviewed against a different source text")
         records[0] = records[0] | wiki
+    authority = registry["translatorAuthority"]
+    record = records[0]
+    if (
+        record["@id"] != authority["record"]
+        or record["revisionDates"]["lastRevisionId"] != authority["wikiRevision"]
+        or record.get("translator") != authority["literal"]
+        or authority["decision"] != "confirmed-by-operator"
+        or layers["212"]
+        or not TRANSLATOR_REF.fullmatch(authority["ref"])
+    ):
+        raise ValueError(
+            "Translator authority no longer matches the selected Wiki credit"
+        )
+    records[0] = record | {"translatorRef": authority["ref"]}
     return {
         "stage": "local-staging-candidate",
         "inputs": fingerprints,
         "editionIds": ids,
+        "translatorAuthority": authority,
         "records": records,
         "publicationLayers": layers,
         "metadata": data["_meta"],
@@ -256,9 +276,12 @@ def _verify_fields(doc: etree._Element, rdf: Path, languages: Path) -> None:
 
 
 def _write_standard_rdf(doc: etree._Element, path: Path) -> None:
-    """Write the LRM and Dublin Core description without the search predicates."""
+    """Write the standards description from the selected TEI."""
     rdf = f"{{{RDF}}}"
-    xml = etree.Element(f"{rdf}RDF", nsmap={"rdf": str(RDF), "dcterms": str(DCTERMS)})
+    xml = etree.Element(
+        f"{rdf}RDF",
+        nsmap={"rdf": str(RDF), "dcterms": str(DCTERMS), "schema": str(SCHEMA)},
+    )
     for bibl in doc.iterfind(f"{T}text/{T}body/{T}listBibl/{T}biblStruct"):
         entry = etree.SubElement(
             xml, f"{rdf}Description", {RDF_ABOUT: EDITION_IRI + bibl.get(XML_ID)}
@@ -269,6 +292,15 @@ def _write_standard_rdf(doc: etree._Element, path: Path) -> None:
             etree.SubElement(entry, f"{DC}title").text = title
         for year in _tei_years(monogr):
             etree.SubElement(entry, f"{DC}issued", {RDF_DATATYPE: XSD_YEAR}).text = year
+        for name in monogr.iterfind(
+            f"{T}respStmt/{T}persName[@role='translator'][@ref]"
+        ):
+            ref = name.get("ref")
+            if not name.get("source", "").startswith(
+                "#"
+            ) or not TRANSLATOR_REF.fullmatch(ref):
+                raise ValueError(f"Unbound translator authority on {bibl.get(XML_ID)}")
+            etree.SubElement(entry, f"{{{SCHEMA}}}translator", {RDF_RESOURCE: ref})
     path.write_bytes(
         etree.tostring(xml, encoding="UTF-8", xml_declaration=True, pretty_print=True)
     )
@@ -314,7 +346,7 @@ def prepare(out: Path, szd: Path, www: Path, review_file: Path | None = None) ->
     _write_json(selection_file, select(review_file))
     selection = _json(selection_file)
     raw, doc = _selected_tei(selection)
-    checker = _check_szd(szd, raw)
+    checker = _check_szd(szd, raw, include_person_index=True)
     tei = run / "SZDKLA.xml"
     tei.write_bytes(raw)
     build = run / "rdf"

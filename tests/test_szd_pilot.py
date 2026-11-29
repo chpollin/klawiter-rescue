@@ -78,6 +78,17 @@ def test_separate_graphs_pass_shacl_and_check_parity(
         b'<biblStruct xml:id="SZDKLA.54.7"><monogr><title/></monogr></biblStruct>'
         b"</listBibl></body></text></TEI>"
     )
+    name = etree.SubElement(
+        doc.find(f".//{pilot.T}monogr"),
+        f"{pilot.T}respStmt",
+    )
+    etree.SubElement(
+        name,
+        f"{pilot.T}persName",
+        role="translator",
+        ref="https://gams.uni-graz.at/o:szd.personen#SZDPER.1153",
+        source="#src-wiki-212-s1",
+    ).text = "Eugen Relgis"
     search = tmp_path / "search.rdf.xml"
     search.write_text(
         '<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" '
@@ -98,7 +109,15 @@ def test_separate_graphs_pass_shacl_and_check_parity(
     legacy = Graph().parse(search, format="xml")
     edition = URIRef("https://gams.uni-graz.at/o:szd.klawiter#SZDKLA.212.1")
     untitled = URIRef("https://gams.uni-graz.at/o:szd.klawiter#SZDKLA.54.7")
-    assert set(standards.predicates()) == {RDF.type, DCTERMS.title, DCTERMS.issued}
+    assert set(standards.predicates()) == {
+        RDF.type,
+        DCTERMS.title,
+        DCTERMS.issued,
+        pilot.SCHEMA.translator,
+    }
+    assert standards.value(edition, pilot.SCHEMA.translator) == URIRef(
+        "https://gams.uni-graz.at/o:szd.personen#SZDPER.1153"
+    )
     assert standards.value(edition, DCTERMS.title) == Literal(
         "Tolstoi, Nietzsche: Studii"
     )
@@ -110,6 +129,12 @@ def test_separate_graphs_pass_shacl_and_check_parity(
     pilot._validate_rdf(standards, pilot.STANDARD_SHAPES)
     pilot._validate_rdf(legacy, pilot.SEARCH_SHAPES)
     pilot._verify_rdf_pair(standards, legacy)
+
+    wrong = URIRef("https://gams.uni-graz.at/o:szd.personen#SZDPER.1154")
+    bad_authority = Graph() + standards
+    bad_authority.set((edition, pilot.SCHEMA.translator, wrong))
+    with pytest.raises(ValueError, match="HasValueConstraintComponent"):
+        pilot._validate_rdf(bad_authority, pilot.STANDARD_SHAPES)
 
     unrelated = (
         URIRef("urn:klawiter:test:unregistered"),
@@ -136,3 +161,13 @@ def test_separate_graphs_pass_shacl_and_check_parity(
     legacy.add((edition, RDF.type, pilot.LRM_MANIFESTATION))
     with pytest.raises(ValueError, match="NotConstraintComponent"):
         pilot._validate_rdf(legacy, pilot.SEARCH_SHAPES)
+
+
+def test_selected_translator_keeps_the_wiki_selector() -> None:
+    _, doc = pilot._selected_tei(pilot.select())
+    (name,) = doc.findall(f".//{pilot.T}respStmt/{pilot.T}persName[@ref]")
+    assert name.text == "Eugen Relgis"
+    assert name.get("ref") == "https://gams.uni-graz.at/o:szd.personen#SZDPER.1153"
+    assert name.get("source") == "#src-wiki-212-s1"
+    (source,) = doc.findall(f".//{pilot.T}seg[@{pilot.XML_ID}='src-wiki-212-s1']")
+    assert source.text == name.text

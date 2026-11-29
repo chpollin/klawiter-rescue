@@ -1,4 +1,12 @@
 {
+  "translatorAuthority": {
+    "record": "klawiter:entry/212",
+    "wikiRevision": 4392,
+    "literal": "Eugen Relgis",
+    "ref": "https://gams.uni-graz.at/o:szd.personen#SZDPER.1153",
+    "authorityEvidence": "https://www.stefanzweig.digital/archive/objects/query%3Aszd.person_search/methods/sdef%3AQuery/get?locale=de&params=%241%7C%3Chttps%3A%2F%2Fgams.uni-graz.at%2Fo%3Aszd.personen%23SZDPER.1153%3E%3B%242%7Cde",
+    "decision": "confirmed-by-operator"
+  },
   "editionIds": {
     "klawiter:publication/54-1939-a": "SZDKLA.54.1",
     "klawiter:publication/54-1952-a": "SZDKLA.54.2",

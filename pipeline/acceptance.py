@@ -373,15 +373,10 @@ def _expected_structs(
         if rec.get("translator"):
             name = str(rec["translator"])
             tag = "orgName" if name.startswith("the Editorial ") else "persName"
-            vals.append(
-                flat(
-                    tag,
-                    "translator",
-                    name,
-                    role="translator",
-                    label="Translated by",
-                )
-            )
+            attrs = {"role": "translator", "label": "Translated by"}
+            if ref := rec.get("translatorRef"):
+                attrs["ref"] = ref
+            vals.append(flat(tag, "translator", name, **attrs))
         if rec.get("languageCode"):
             vals.append(
                 flat(

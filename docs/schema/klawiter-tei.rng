@@ -378,6 +378,9 @@
                 <value>author</value>
               </choice>
             </attribute>
+            <optional>
+              <attribute name="ref"><data type="anyURI"/></attribute>
+            </optional>
             <ref name="value"/>
           </element>
           <element name="orgName">

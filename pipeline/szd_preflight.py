@@ -95,13 +95,17 @@ def _render_probe(path: Path, locale: str) -> dict:
     return {"sha256": _digest(path.read_bytes()), "publication": PAGE_ID}
 
 
-def _check_szd(szd: Path, raw: bytes) -> dict:
+def _check_szd(szd: Path, raw: bytes, *, include_person_index: bool = False) -> dict:
     source = szd / "scripts/check_data.py"
     spec = importlib.util.spec_from_file_location("szd_preflight_check_data", source)
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
     spec.loader.exec_module(module)
-    report = module.check({HOLDING: raw})
+    files = {HOLDING: raw}
+    if include_person_index:
+        index = "data/Index/Person/SZDPER.xml"
+        files[index] = (szd / index).read_bytes()
+    report = module.check(files)
     if findings := report.unexpected():
         summary = Counter(item.check for item in findings)
         raise ValueError(f"SZD data gate rejected the candidate: {dict(summary)}")

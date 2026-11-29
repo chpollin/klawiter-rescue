@@ -2,11 +2,12 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix lrm: <http://iflastandards.info/ns/lrm/lrmer/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix schema: <https://schema.org/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 pilot:StandardManifestation a sh:NodeShape ;
-    sh:targetSubjectsOf rdf:type, dcterms:title, dcterms:issued ;
+    sh:targetSubjectsOf rdf:type, dcterms:title, dcterms:issued, schema:translator ;
     sh:nodeKind sh:IRI ;
     sh:closed true ;
     sh:property [
@@ -20,4 +21,17 @@ pilot:StandardManifestation a sh:NodeShape ;
     sh:property [
         sh:path dcterms:issued ;
         sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path schema:translator ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^https://gams[.]uni-graz[.]at/o:szd[.]personen#SZDPER[.][1-9][0-9]*$"
+    ] .
+
+pilot:RelgisTranslator a sh:NodeShape ;
+    sh:targetNode <https://gams.uni-graz.at/o:szd.klawiter#SZDKLA.212.1> ;
+    sh:property [
+        sh:path schema:translator ;
+        sh:hasValue <https://gams.uni-graz.at/o:szd.personen#SZDPER.1153> ;
+        sh:maxCount 1
     ] .
