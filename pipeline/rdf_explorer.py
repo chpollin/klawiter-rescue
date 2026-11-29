@@ -3,6 +3,8 @@
 import argparse
 import functools
 import hashlib
+import importlib
+import importlib.util
 import json
 import shutil
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -15,6 +17,7 @@ from rdf_explorer_comparison import comparison_data
 from rdf_explorer_evidence import field_profiles, merge_inventory
 from rdflib import DCTERMS, PROV, RDF, Graph
 
+PAGE_MODULES = ("rdf_explorer_network", "rdf_explorer_fields", "rdf_explorer_works")
 FIELDS = {
     "Jahr": case.SCHEMA.datePublished,
     "Sprache": case.SCHEMA.inLanguage,
@@ -225,6 +228,10 @@ def build():
         row["sourcePageId"]: row for row in json.loads(projection_raw)["entries"]
     }
     build_cells(model, concordance, projection, output)
+    # Each further page owns one module with a build function of this signature.
+    for name in PAGE_MODULES:
+        if importlib.util.find_spec(name):
+            importlib.import_module(name).build(model, concordance, projection, output)
     (output / "case-529.ttl").write_bytes(turtle)
     (output / "explorer.json").write_text(
         json.dumps(model, ensure_ascii=False), encoding="utf8"
