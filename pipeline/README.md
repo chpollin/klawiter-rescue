@@ -59,6 +59,12 @@ Use the [image reading protocol](../knowledge/print-pipeline.md#independent-imag
 
 The output contains page counts, metrics with numerators and denominators, discrepancies with their image positions, input fingerprints and Matplotlib figures. Read the metric direction as the share of boundaries in the named left or right source that were matched. A zero denominator leaves the ratio empty.
 
+## Local joint TEI corpus
+
+Run `uv run --locked python pipeline/export_joint_tei.py` after generating the Wiki projection, structured print JSON-LD and print claims. It writes `data/print/derived/tei/joint/klawiter-wiki-print.xml` and its checksummed manifest. The TEI corpus includes the Wiki content-page bibliography, the structured print bibliography and apparatus, and stand-off identity proposals with their original endpoints and status. It embeds the structured Wiki projection, print JSON-LD chunks and local claim inputs in recoverable gzip/base64 archives. The command checks the pinned P5 RELAX NG schema, local proposal pointers and archived input fingerprints before writing.
+
+The joint research corpus stays under the ignored print tree. For a staging candidate use the [Wiki-only SZD preflight](#local-szd-staging-preflight). [Scope and verification](../knowledge/tei-profile.md#local-joint-research-corpus)
+
 ## Local merge experiment
 
 Run this command after the Wiki projection and print stages p03 and p07.

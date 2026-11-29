@@ -41,6 +41,12 @@ Results that arrived from agents, sessions or research and still wait to be chec
 
 ## Entries
 
+### 2026-11-29 — Local Wiki and print TEI corpus
+
+- Built and validated one local TEI corpus from the current Wiki and structured print inputs. The native descriptions cover the Wiki content pages, print objects, apparatus and distinct print record anchors. Embedded snapshots preserve the supplied inputs, including the structural Wiki records and all concordance predicate types. Stand-off identity proposals retain their source scope, original claim ID, matching rule and proposed state. [Export profile](tei-profile.md#local-joint-research-corpus)
+- Recomputed the statistical exploration, the merge experiment and the print gate with deterministic JSON-LD export. The review report has no effective decisions. Its prior rule-class authorisations are invalid for the current code fingerprints. The integrated editorial round and identifier acceptance remain open under [M2](plan.md#m2-merged-and-accepted).
+- The separate Wiki-only SZD preflight passed locally with the full publication inventory, both language renders and the RDF projection. GAMS Staging and read-back remain separate from the local corpus.
+
 ### 2026-11-29 — Wiki reach and field patterns
 
 The combinations table now encodes presence in aligned field columns. A second chart compares the reach of print proposals by Wiki page function. In the verified snapshot, 170 Wiki edition pages occur in both proposed-target groups. The chart shows the intersection once and retains the full Wiki denominator for comparison. Selecting a bar changes the page function used by the heatmap and the other analyses. Aggregate tests reconcile the segments against the existing filter populations.
