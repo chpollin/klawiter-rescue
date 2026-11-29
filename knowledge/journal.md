@@ -12,7 +12,7 @@ language: en
 version: 0.6
 tags: [journal]
 created: 2026-03-29
-updated: 2026-11-28
+updated: 2026-11-29
 template:
   name: Vorlage Journal
   version: 0.6
@@ -40,6 +40,11 @@ Results that arrived from agents, sessions or research and still wait to be chec
 - Identifier and citation practice, received 2026-10-24, waiting for the operator's decision on the identifier scheme; the recommendation is durable knowledge still to be placed in [Merged bibliography](print-wiki-merge.md), Record model. Source: research agent on GW, ISTC, VD16 to VD18, ESTC, RISM, the Köchel catalogue online, Darwin Online, and persistent identifier practice. Target: [Merged bibliography](print-wiki-merge.md), Record model; [Plan](plan.md), M2 Identifiers. RISM is the closest precedent (its own identifier first, the printed catalogue numbers as cited references that can name several records); the recommendation is an opaque group identifier under a host-independent namespace, aliases that resolve to source records, redirects on joins and successor pages on splits, and a dataset DOI per release.
 
 ## Entries
+
+### 2026-11-29 — SZD identifier and SHACL for entry 212
+
+- The local graph names the edition with the identifier emitted by the SZD RDF transform. Its readings still cite the Wiki revision or a print witness. The print identity claims remain proposed.
+- Extraction methods and review statuses now have controlled IRIs. The case's SHACL shapes run during graph assembly and before a review is stored. Corrected readings retain their original reading and source selector and refer to the editorial review plan. [Data model](data.md#joint-provenance-case-for-entry-212)
 
 ### 2026-11-28 — Source correction and delivery checks
 

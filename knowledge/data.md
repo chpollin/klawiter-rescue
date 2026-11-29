@@ -9,7 +9,7 @@ method:
 status: maintained
 language: en
 created: 2026-03-29
-updated: 2026-10-24
+updated: 2026-11-29
 template:
   name: Vorlage Datengrundlage
   version: 0.3
@@ -263,6 +263,8 @@ Field replay validates positive integer IDs, timezone-aware timestamps, actions 
 ## Joint provenance case for entry 212
 
 This local case describes the wiki publication and two print objects as three source-bound candidates. The print identities are proposals, and the wiki place review is an agent's proposal. Each comparable statement names a subject, predicate, value, source passage and producer. The print named graphs preserve all native fields, source records and rule plans, including the heading that supplies an inherited language. The comparison adds full artifact fingerprints and records the checks of its own run. It distinguishes evidence of earlier pipeline stages from an observed run of the comparison.
+
+The case graph links the Wiki candidate to the SZD edition identifier used by the local RDF projection. The identifier denotes the edition; each candidate retains its own source identity, and the two print links remain proposals. The shared [curation vocabulary](../docs/vocab/curation.ttl) defines IRIs for extraction method and review status. The [case SHACL shapes](../data/schema/curation-212-shapes.ttl) check the edition link, methods and statuses, source references, text selectors, identity proposals and editorial decisions. Exact passage equality is checked against the source in the pipeline.
 
 Run python pipeline/curation_case_212.py to write the case graph and its TEI projection under data/print/derived/curation/entry-212/. The TEI reads the saved graph, uses the existing delivery profile and exposes both print claims as proposals. It projects the wiki reading and retains identifiers and checksums of the print records. The local JSON-LD contains both print readings and their full passages.
 

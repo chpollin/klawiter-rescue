@@ -1,0 +1,68 @@
+@prefix k: <https://chpollin.github.io/klawiter-rescue/vocab/curation.ttl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+k:extractionMethod a rdf:Property ;
+    rdfs:label "Method that produced this reading"@en ;
+    rdfs:range skos:Concept .
+
+k:reviewStatus a rdf:Property ;
+    rdfs:label "Editorial status of a reading or claim"@en ;
+    rdfs:range skos:Concept .
+
+k:ExtractionMethods a skos:ConceptScheme ;
+    skos:prefLabel "Klawiter reading methods"@en .
+
+k:RegexExtraction a skos:Concept ;
+    skos:inScheme k:ExtractionMethods ;
+    skos:prefLabel "Regular-expression extraction"@en ;
+    skos:definition "A reading produced by matching a regular expression against the source."@en .
+
+k:RuleExtraction a skos:Concept ;
+    skos:inScheme k:ExtractionMethods ;
+    skos:prefLabel "Rule-based extraction"@en ;
+    skos:definition "A reading produced by a deterministic extraction rule."@en .
+
+k:LLMEnrichment a skos:Concept ;
+    skos:inScheme k:ExtractionMethods ;
+    skos:prefLabel "LLM enrichment"@en ;
+    skos:definition "A reading proposed by the language model gap-filling stage."@en .
+
+k:InheritedFromSourceContext a skos:Concept ;
+    skos:inScheme k:ExtractionMethods ;
+    skos:prefLabel "Inherited from source context"@en ;
+    skos:definition "A value obtained from a source element governing the entry, such as a section heading."@en .
+
+k:EditorialCorrection a skos:Concept ;
+    skos:inScheme k:ExtractionMethods ;
+    skos:prefLabel "Editorial correction"@en ;
+    skos:definition "A replacement value recorded by a human reviewer."@en .
+
+k:ReviewStatuses a skos:ConceptScheme ;
+    skos:prefLabel "Klawiter review statuses"@en .
+
+k:NotReviewed a skos:Concept ;
+    skos:inScheme k:ReviewStatuses ;
+    skos:prefLabel "Not reviewed"@en ;
+    skos:definition "A reading awaiting examination."@en .
+
+k:Proposed a skos:Concept ;
+    skos:inScheme k:ReviewStatuses ;
+    skos:prefLabel "Proposed"@en ;
+    skos:definition "A candidate relation or provisional review result awaiting editorial decision."@en .
+
+k:Confirmed a skos:Concept ;
+    skos:inScheme k:ReviewStatuses ;
+    skos:prefLabel "Confirmed"@en ;
+    skos:definition "A reading or relation accepted under the project's confirmation rules."@en .
+
+k:Contested a skos:Concept ;
+    skos:inScheme k:ReviewStatuses ;
+    skos:prefLabel "Contested"@en ;
+    skos:definition "A reading or relation deliberately kept open after review."@en .
+
+k:Rejected a skos:Concept ;
+    skos:inScheme k:ReviewStatuses ;
+    skos:prefLabel "Rejected"@en ;
+    skos:definition "A proposed relation declined through editorial review."@en .

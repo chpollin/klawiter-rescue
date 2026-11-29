@@ -19,10 +19,21 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from curation_case_212 import OUT, PDF, ROOT, _sha, _text_sha, project_tei
+from curation_case_212 import (
+    EDITORIAL_PLAN,
+    METHODS,
+    OUT,
+    PDF,
+    REVIEW_CODES,
+    REVIEW_STATES,
+    ROOT,
+    _sha,
+    _text_sha,
+    project_tei,
+    validate_graph,
+)
 from lxml import etree
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
-from rdflib import Dataset
 
 ASSETS = Path(__file__).with_name("curation_viewer")
 BASE_GRAPH = OUT / "entry-212.jsonld"
@@ -81,7 +92,7 @@ def _project_graph(base: bytes, decisions: list[dict]) -> dict:
                 "@id": ref,
                 "@type": ["case:ReviewDecision", "prov:Activity"],
                 "prov:wasAssociatedWith": {"@id": reviewer},
-                "prov:endedAtTime": decision["at"],
+                "prov:endedAtTime": {"@value": decision["at"], "@type": "xsd:dateTime"},
                 "reviewTarget": {"@id": decision["target"]},
                 "snapshot": decision,
             }
@@ -94,10 +105,11 @@ def _project_graph(base: bytes, decisions: list[dict]) -> dict:
                 )
                 originals.add(original)
             target["rdf:object"] = decision["value"]
-            target["producer"] = "editor"
+            target["extractionMethod"] = METHODS["editor"]
+            target["plan"] = {"@id": EDITORIAL_PLAN}
             target["prov:wasRevisionOf"] = {"@id": original}
             target["prov:wasGeneratedBy"] = {"@id": ref}
-        target["status"] = decision["status"]
+        target["reviewStatus"] = REVIEW_STATES[decision["status"]]
         target["editorialReview"] = {"@id": ref}
     return graph
 
@@ -110,7 +122,11 @@ def _decision(body: DecisionIn, current: dict, revision: int) -> dict:
     states = ACTIONS[kind]
     if body.action not in states:
         raise ValueError("Diese Entscheidung passt nicht zum ausgewählten Feld.")
-    previous = target.get("rdf:object", target["status"])
+    previous = (
+        REVIEW_CODES[target["reviewStatus"]]
+        if kind == "identity"
+        else target["rdf:object"]
+    )
     status = states[body.action]
     value = status if kind == "identity" else previous
     if body.action == "correct":
@@ -206,13 +222,25 @@ class Review:
 
 
 def _validate(graph: dict) -> None:
-    Dataset().parse(data=json.dumps(graph), format="json-ld")
+    validate_graph(graph)
     doc = etree.fromstring(project_tei(graph))
     for path in (
         ROOT / "docs/schema/klawiter-tei.rng",
         ROOT / "data/cache/tei_all-4.12.0.rng",
     ):
         etree.RelaxNG(etree.parse(str(path))).assertValid(doc)
+
+
+def _viewer_state(state: dict) -> dict:
+    """Keep UI labels independent of the RDF fields served by the export."""
+    graph = state["graph"]
+    nodes = [
+        node | {"status": REVIEW_CODES[node["reviewStatus"]]}
+        if node.get("reviewStatus") in REVIEW_CODES
+        else node
+        for node in graph["@graph"]
+    ]
+    return state | {"graph": graph | {"@graph": nodes}}
 
 
 def _pdf_images() -> dict[str, bytes]:
@@ -293,7 +321,7 @@ class Handler(BaseHTTPRequestHandler):
                 )
                 self._send(200, "text/plain; charset=utf-8", revision["text"].encode())
             elif self.path == "/api/state":
-                self._json(200, self.review.state())
+                self._json(200, _viewer_state(self.review.state()))
             elif urlsplit(self.path).path in {
                 "/export/entry-212.jsonld",
                 "/export/entry-212.xml",
@@ -343,7 +371,7 @@ class Handler(BaseHTTPRequestHandler):
             ):
                 raise ValueError("Ein gültiger JSON-Entscheid fehlt.")
             body = DecisionIn.model_validate_json(self.rfile.read(length))
-            self._json(201, self.review.save(body))
+            self._json(201, _viewer_state(self.review.save(body)))
         except Conflict as error:
             self._json(409, {"error": str(error)})
         except ValidationError:

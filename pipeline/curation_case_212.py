@@ -22,13 +22,34 @@ from export_tei import (
     serialize,
 )
 from lxml import etree
-from rdflib import Dataset, URIRef
+from pyshacl import validate
+from rdflib import Dataset, Graph, URIRef
 
 PAGE = 212
 PRINT = ROOT / "data/print/derived"
 OUT = PRINT / "curation/entry-212"
 PDF = ROOT / "data/print/III Addendum II.pdf"
 CASE = "urn:klawiter:curation:entry-212:"
+SZD_EDITION = "https://gams.uni-graz.at/o:szd.klawiter#SZDKLA.212.1"
+EDITORIAL_PLAN = "case:editorial-review-plan"
+CURATION = "https://chpollin.github.io/klawiter-rescue/vocab/curation.ttl#"
+SHAPES = ROOT / "data/schema/curation-212-shapes.ttl"
+METHODS = {
+    "regex": "k:RegexExtraction",
+    "rule": "k:RuleExtraction",
+    "llm": "k:LLMEnrichment",
+    "inherited": "k:InheritedFromSourceContext",
+    "editor": "k:EditorialCorrection",
+}
+REVIEW_STATES = {
+    "not-reviewed": "k:NotReviewed",
+    "proposed": "k:Proposed",
+    "confirmed": "k:Confirmed",
+    "contested": "k:Contested",
+    "rejected": "k:Rejected",
+}
+METHOD_CODES = {iri: code for code, iri in METHODS.items()}
+REVIEW_CODES = {iri: code for code, iri in REVIEW_STATES.items()}
 PRINT_IRI = "https://chpollin.github.io/klawiter-rescue/print/"
 WIKI = "klawiter:entry/212"
 CHUNKS = {"A2/C/p147l36#1": "C-1.jsonld", "A2/G/p564l2#1": "G-2.jsonld"}
@@ -65,9 +86,14 @@ CONTEXT = {
     "case": {"@id": CASE, "@prefix": True},
     "klawiter": "https://chpollin.github.io/klawiter-rescue/vocab/",
     "schema": "https://schema.org/",
+    "szd": "https://gams.uni-graz.at/o:szd.ontology#",
     "prov": "http://www.w3.org/ns/prov#",
     "oa": "http://www.w3.org/ns/oa#",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "k": {"@id": CURATION, "@prefix": True},
+    "extractionMethod": {"@id": "k:extractionMethod", "@type": "@id"},
+    "reviewStatus": {"@id": "k:reviewStatus", "@type": "@id"},
     "snapshot": {"@type": "@json"},
 }
 
@@ -107,6 +133,7 @@ def _selection(identifier: str, text: str, start: int, end: int, exact: str) -> 
     return _ref(identifier) | {
         "@type": "oa:SpecificResource",
         "oa:hasSelector": {
+            "@id": identifier + "-selector",
             "@type": "oa:TextPositionSelector",
             "oa:start": start,
             "oa:end": end,
@@ -125,7 +152,7 @@ def _statement(
         "rdf:predicate": _ref(predicate),
         "rdf:object": value,
         "field": field,
-        "status": "not-reviewed",
+        "reviewStatus": REVIEW_STATES["not-reviewed"],
     }
 
 
@@ -170,7 +197,7 @@ def _wiki() -> tuple[list[dict], dict]:
             "@type": "prov:Activity",
             "prov:wasAssociatedWith": _ref("case:wiki-review-agent"),
             "prov:used": _ref("case:wiki-location"),
-            "status": rec["review"]["status"],
+            "reviewStatus": REVIEW_STATES[rec["review"]["status"]],
             "snapshot": rec["review"],
         },
         {
@@ -191,11 +218,13 @@ def _wiki() -> tuple[list[dict], dict]:
     for field, predicate in TERMS.items():
         item = _statement(f"case:wiki-{field}", WIKI, field, rec[field], predicate)
         producer = rec["_provenance"][field]
-        item["producer"] = producer
+        item["extractionMethod"] = METHODS[producer]
         item["plan"] = _ref(
             "case:wiki-enrichment" if producer == "llm" else "case:wiki-parser"
         )
-        item["status"] = rec["review"]["fieldStates"].get(field, "not-reviewed")
+        item["reviewStatus"] = REVIEW_STATES[
+            rec["review"]["fieldStates"].get(field, "not-reviewed")
+        ]
         evidence = rec["fieldEvidence"][field]
         item["prov:wasDerivedFrom"] = [_ref(source), _ref("case:wiki-projection")]
         leads = []
@@ -292,7 +321,7 @@ def _print(identity: str, chunk: str, tag: int, claim: dict) -> list[dict]:
         )
         item.update(
             {
-                "producer": value["producer"],
+                "extractionMethod": METHODS[value["producer"]],
                 "plan": _ref(PRINT_IRI + value["rule"]),
                 "evidence": passage | {"oa:hasSource": _ref(source)},
                 "prov:wasDerivedFrom": [_ref(source), _ref(artifact)],
@@ -315,7 +344,7 @@ def _print(identity: str, chunk: str, tag: int, claim: dict) -> list[dict]:
             "proposedObject": _ref(WIKI),
             "predicate": "samePublicationAs",
             "claimId": claim["id"],
-            "status": claim["state"],
+            "reviewStatus": REVIEW_STATES[claim["state"]],
             "plan": _ref("case:concordance-plan"),
             "snapshot": claim,
         }
@@ -326,6 +355,20 @@ def _print(identity: str, chunk: str, tag: int, claim: dict) -> list[dict]:
 def build_graph() -> dict:
     """Join the three source-bound candidates while preserving competing claims."""
     nodes, tei_meta = _wiki()
+    nodes.extend(
+        [
+            {
+                "@id": SZD_EDITION,
+                "@type": "szd:Manifestation",
+                "prov:wasDerivedFrom": _ref(WIKI),
+            },
+            {
+                "@id": EDITORIAL_PLAN,
+                "@type": "prov:Plan",
+                "stages": ["select evidence", "record decision", "validate exports"],
+            },
+        ]
+    )
     gate_file = PRINT / "gate/p14_gate.json"
     gate = _json(gate_file)
     if not gate["ok"]:
@@ -416,7 +459,8 @@ def project_tei(graph: dict) -> bytes:
     for field in TERMS:
         value = nodes[f"case:wiki-{field}"]
         rec[field] = value["rdf:object"]
-        rec["_provenance"][field] = value["producer"]
+        producer = METHOD_CODES[value["extractionMethod"]]
+        rec["_provenance"][field] = producer
         evidence = []
         for resource in value["evidence"]:
             if resource["oa:hasSource"]["@id"] != source["@id"]:
@@ -429,20 +473,21 @@ def project_tei(graph: dict) -> bytes:
                     selection["oa:exact"],
                 )
                 _selection(resource["@id"], source["text"], start, end, exact)
-                if str(rec[field]) != exact and value["producer"] != "editor":
+                if str(rec[field]) != exact and producer != "editor":
                     raise ValueError(f"wiki value and source disagree for {field}")
                 evidence.append({"textStart": start, "textEnd": end, "value": exact})
             else:
                 evidence.append(resource["snapshot"])
         rec["fieldEvidence"][field] = evidence
-        rec["review"]["fieldStates"][field] = value["status"]
+        rec["review"]["fieldStates"][field] = REVIEW_CODES[value["reviewStatus"]]
     claims = []
     for tag in (1, 2):
         claim = nodes[f"case:claim-{tag}"]
         subject = nodes[claim["proposedSubject"]["@id"]]["describedObject"]["@id"]
         if claim["proposedObject"]["@id"] != WIKI:
             raise ValueError("unexpected target of a print identity claim")
-        if claim["status"] not in {"proposed", "confirmed", "contested", "rejected"}:
+        state = REVIEW_CODES[claim["reviewStatus"]]
+        if state == "not-reviewed":
             raise ValueError("unexpected status of a print identity claim")
         native = {n["id"]: n for n in nodes[CASE + f"print-native-{tag}"]["@graph"]}
         record = native[native[subject.removeprefix(PRINT_IRI)]["entry"]]
@@ -451,7 +496,7 @@ def project_tei(graph: dict) -> bytes:
         claims.append(
             {
                 "id": claim["claimId"],
-                "state": claim["status"],
+                "state": state,
                 "reviewed": "editorialReview" in claim,
                 "subject": subject,
                 "evidence": {
@@ -466,6 +511,12 @@ def project_tei(graph: dict) -> bytes:
     ]
     metadata = nodes["case:dataset"]["snapshot"] | {"reviewedCase": bool(decisions)}
     doc = render_records([rec], metadata, {PAGE: claims}, lambda _: [])
+    edition_ids = [
+        element.get("{http://www.w3.org/XML/1998/namespace}id")
+        for element in doc.iter(_t("biblStruct"))
+    ]
+    if edition_ids != [SZD_EDITION.split("#", 1)[1]]:
+        raise ValueError("TEI edition identifier differs from the SZD RDF identifier")
     if decisions:
         header = doc.find(_t("teiHeader"))
         revision = _el(header, "revisionDesc")
@@ -487,9 +538,21 @@ def project_tei(graph: dict) -> bytes:
     return serialize(doc)
 
 
-def _verify(graph_file: Path, tei: bytes) -> None:
+def validate_graph(graph: dict) -> Dataset:
+    """Check the case contract over the assembled dataset, including named evidence."""
     rdf = Dataset(default_union=True)
-    rdf.parse(graph_file, format="json-ld")
+    rdf.parse(data=json.dumps(graph), format="json-ld")
+    shapes = Graph().parse(SHAPES, format="turtle")
+    union = Graph()
+    for triple in rdf.triples((None, None, None)):
+        union.add(triple)
+    conforms, _, report = validate(union, shacl_graph=shapes)
+    if not conforms:
+        raise ValueError(f"Entry 212 violates its SHACL contract:\n{report}")
+    return rdf
+
+
+def _verify(rdf: Dataset, tei: bytes) -> None:
     for identifier in CHUNKS:
         if (URIRef(PRINT_IRI + identifier), None, None) not in rdf:
             raise ValueError(f"RDF parse lost print object {identifier}")
@@ -530,11 +593,13 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     temp = OUT / "entry-212.tmp.jsonld"
     graph = OUT / "entry-212.jsonld"
+    data = build_graph()
+    rdf = validate_graph(data)
+    tei = project_tei(data)
+    _verify(rdf, tei)
     temp.write_text(
-        json.dumps(build_graph(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    tei = project_tei(_json(temp))
-    _verify(temp, tei)
     xml = OUT / "entry-212.xml"
     xml_temp = xml.with_suffix(".tmp")
     xml_temp.write_bytes(tei)

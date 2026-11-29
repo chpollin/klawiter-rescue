@@ -1,0 +1,161 @@
+@prefix case: <urn:klawiter:curation:entry-212:> .
+@prefix k: <https://chpollin.github.io/klawiter-rescue/vocab/curation.ttl#> .
+@prefix kp: <https://chpollin.github.io/klawiter-rescue/vocab/print/> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix szd: <https://gams.uni-graz.at/o:szd.ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+case:EditionShape a sh:NodeShape ;
+    sh:targetNode <https://gams.uni-graz.at/o:szd.klawiter#SZDKLA.212.1> ;
+    sh:class szd:Manifestation ;
+    sh:property [
+        sh:path prov:wasDerivedFrom ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class case:PublicationCandidate ;
+        sh:hasValue <https://chpollin.github.io/klawiter-rescue/vocab/entry/212>
+    ] .
+
+case:ControlledStatusShape a sh:NodeShape ;
+    sh:targetSubjectsOf k:reviewStatus ;
+    sh:property [
+        sh:path k:reviewStatus ; sh:maxCount 1 ;
+        sh:in (k:NotReviewed k:Proposed k:Confirmed k:Contested k:Rejected)
+    ] .
+
+case:ReadingShape a sh:NodeShape ;
+    sh:targetClass rdf:Statement, case:OriginalReading ;
+    sh:targetSubjectsOf k:extractionMethod ;
+    sh:nodeKind sh:IRI ;
+    sh:property [
+        sh:path rdf:subject ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ; sh:class case:PublicationCandidate
+    ] ;
+    sh:property [
+        sh:path rdf:predicate ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ;
+    sh:property [
+        sh:path rdf:object ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:nodeKind sh:Literal
+    ] ;
+    sh:property [
+        sh:path k:extractionMethod ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in (k:RegexExtraction k:RuleExtraction k:LLMEnrichment
+               k:InheritedFromSourceContext k:EditorialCorrection)
+    ] ;
+    sh:property [
+        sh:path k:reviewStatus ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in (k:NotReviewed k:Proposed k:Confirmed k:Contested)
+    ] ;
+    sh:property [
+        sh:path case:plan ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ; sh:class prov:Plan
+    ] ;
+    sh:property [
+        sh:path case:evidence ; sh:minCount 1 ; sh:node case:EvidenceShape
+    ] ;
+    sh:property [
+        sh:path case:editorialReview ; sh:maxCount 1 ;
+        sh:class case:ReviewDecision
+    ] ;
+    sh:or (
+        [ sh:not [ sh:property [
+            sh:path k:extractionMethod ; sh:hasValue k:EditorialCorrection
+        ] ] ]
+        [
+            sh:property [ sh:path case:plan ; sh:hasValue case:editorial-review-plan ] ;
+            sh:property [
+                sh:path prov:wasRevisionOf ; sh:minCount 1 ; sh:maxCount 1 ;
+                sh:class case:OriginalReading
+            ] ;
+            sh:property [
+                sh:path prov:wasGeneratedBy ; sh:minCount 1 ; sh:maxCount 1 ;
+                sh:class case:ReviewDecision
+            ]
+        ]
+    ) .
+
+case:EvidenceShape a sh:NodeShape ;
+    sh:class oa:SpecificResource ;
+    sh:property [
+        sh:path oa:hasSource ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:or ([ sh:class prov:Entity ] [ sh:class kp:Record ])
+    ] ;
+    sh:xone (
+        [ sh:property [
+            sh:path oa:hasSelector ; sh:minCount 1 ; sh:maxCount 1 ;
+            sh:node case:SelectorShape
+        ] ]
+        [ sh:property [
+            sh:path case:sourcePart ; sh:minCount 1 ; sh:maxCount 1 ;
+            sh:in ("page-title" "category-markup")
+        ] ]
+    ) .
+
+case:SelectorShape a sh:NodeShape ;
+    sh:class oa:TextPositionSelector ;
+    sh:property [
+        sh:path oa:start ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:lessThan oa:end
+    ] ;
+    sh:property [
+        sh:path oa:end ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:integer
+    ] ;
+    sh:property [
+        sh:path oa:exact ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:string ; sh:minLength 1
+    ] .
+
+case:IdentityShape a sh:NodeShape ;
+    sh:targetClass case:IdentityClaim ;
+    sh:targetNode case:claim-1, case:claim-2 ;
+    sh:class case:IdentityClaim ;
+    sh:property [
+        sh:path case:proposedSubject ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ; sh:class case:PublicationCandidate
+    ] ;
+    sh:property [
+        sh:path case:proposedObject ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class case:PublicationCandidate ;
+        sh:hasValue <https://chpollin.github.io/klawiter-rescue/vocab/entry/212>
+    ] ;
+    sh:property [
+        sh:path case:predicate ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:hasValue "samePublicationAs"
+    ] ;
+    sh:property [
+        sh:path case:plan ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class prov:Plan
+    ] ;
+    sh:property [
+        sh:path k:reviewStatus ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in (k:Proposed k:Confirmed k:Contested k:Rejected)
+    ] ;
+    sh:or (
+        [ sh:property [ sh:path k:reviewStatus ; sh:hasValue k:Proposed ] ]
+        [ sh:property [
+            sh:path case:editorialReview ; sh:minCount 1 ; sh:maxCount 1 ;
+            sh:class case:ReviewDecision
+        ] ]
+    ) .
+
+case:DecisionShape a sh:NodeShape ;
+    sh:targetClass case:ReviewDecision ;
+    sh:class prov:Activity ;
+    sh:property [
+        sh:path case:reviewTarget ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:or ([ sh:class rdf:Statement ] [ sh:class case:IdentityClaim ])
+    ] ;
+    sh:property [
+        sh:path prov:wasAssociatedWith ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class prov:Person
+    ] ;
+    sh:property [
+        sh:path prov:endedAtTime ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:dateTime
+    ] .
