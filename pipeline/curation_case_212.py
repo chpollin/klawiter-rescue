@@ -446,9 +446,8 @@ def build_graph() -> dict:
     return {"@context": CONTEXT, "@id": CASE + "dataset", "@graph": nodes}
 
 
-def project_tei(graph: dict) -> bytes:
-    """Project the saved graph through the existing SZD TEI profile."""
-    nodes = {node["@id"]: node for node in graph["@graph"]}
+def selected_wiki_record(nodes: dict[str, dict]) -> dict:
+    """Read only Wiki statements for a Wiki-based release candidate."""
     source = nodes["case:wiki-revision-4392"]
     if source["sha256"] != _text_sha(source["text"]):
         raise ValueError("wiki text fingerprint mismatch in saved graph")
@@ -480,6 +479,13 @@ def project_tei(graph: dict) -> bytes:
                 evidence.append(resource["snapshot"])
         rec["fieldEvidence"][field] = evidence
         rec["review"]["fieldStates"][field] = REVIEW_CODES[value["reviewStatus"]]
+    return rec
+
+
+def project_tei(graph: dict) -> bytes:
+    """Project the saved graph through the existing SZD TEI profile."""
+    nodes = {node["@id"]: node for node in graph["@graph"]}
+    rec = selected_wiki_record(nodes)
     claims = []
     for tag in (1, 2):
         claim = nodes[f"case:claim-{tag}"]

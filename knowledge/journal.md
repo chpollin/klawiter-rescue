@@ -41,6 +41,11 @@ Results that arrived from agents, sessions or research and still wait to be chec
 
 ## Entries
 
+### 2026-11-29 — Registered editions and shared SZD selection
+
+- The operator approved an edition-ID register and a Wiki-only delivery pilot for pages 212, 54 and 5746. The pilot persists one release selection, builds the TEI from it and runs SZD's RDF transform on that exact TEI. Source and delivery checks remain in [Testing](testing.md).
+- Page 54 exercises stable IDs across reordered source blocks. Page 5746 exercises the organisation translator. Entry 212 uses a read-only journal for the Wiki selection while print proposals remain in the local comparison. A scratch-journal change from 1996 to 1997 reached both formats under the same identifier. The live review journal stayed empty. The [TEI profile](tei-profile.md#registered-editions-and-selected-values) records the mapping and the release boundary.
+
 ### 2026-11-29 — SZD identifier and SHACL for entry 212
 
 - The local graph names the edition with the identifier emitted by the SZD RDF transform. Its readings still cite the Wiki revision or a print witness. The print identity claims remain proposed.

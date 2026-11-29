@@ -1,0 +1,35 @@
+@prefix pilot: <urn:klawiter:szd-pilot:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix szdo: <https://gams.uni-graz.at/o:szd.ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pilot:Manifestation a sh:NodeShape ;
+    sh:targetClass szdo:Manifestation ;
+    sh:nodeKind sh:IRI ;
+    sh:property [
+        sh:path szdo:title ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ;
+    sh:property [
+        sh:path szdo:dateOfPublication ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path szdo:pubPlace ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path szdo:publisher ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path szdo:translator ;
+        sh:node [
+            sh:property [
+                sh:path szdo:name ;
+                sh:minCount 1 ; sh:maxCount 1 ;
+                sh:datatype xsd:string ; sh:minLength 1
+            ]
+        ]
+    ] .

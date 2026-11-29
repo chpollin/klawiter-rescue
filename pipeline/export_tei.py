@@ -52,7 +52,7 @@ import io
 import json
 import sys
 import xml.etree.ElementTree as ET
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -579,9 +579,10 @@ class Values:
             node.set("source", resolved.get(ptr, ptr))
 
 
-def _publication_from_record(body: ET.Element, rec: dict, vals: Values) -> list[str]:
+def _publication_from_record(
+    body: ET.Element, rec: dict, vals: Values, pub_id: str
+) -> list[str]:
     """One biblStruct from the flat record of a page without a publication layer."""
-    pub_id = f"SZDKLA.{rec['sourcePageId']}.1"
     prov = rec.get("_provenance") or {}
     evid = rec.get("fieldEvidence") or {}
     states = field_states(rec)
@@ -682,6 +683,7 @@ def _publications_from_layer(
     layer: list[dict],
     vals: Values,
     person_id: str | None = None,
+    edition_ids: Mapping[str, str] | None = None,
 ) -> list[str]:
     """One biblStruct per publication of the page's publication layer.
 
@@ -692,7 +694,9 @@ def _publications_from_layer(
     flat_states = field_states(rec)
     ids = []
     for n, pub in enumerate(layer, 1):
-        pub_id = f"SZDKLA.{page}.{n}"
+        pub_id = (
+            edition_ids[pub["id"]] if edition_ids is not None else f"SZDKLA.{page}.{n}"
+        )
         prov = pub.get("provenance") or {}
         spans = pub.get("valueSpans") or {}
         container = (pub.get("container") or {}) if person_id else {}
@@ -852,6 +856,8 @@ def render_records(
     meta: dict,
     claims: dict[int, list[dict]],
     publication_layer: Callable[[int], list[dict]],
+    *,
+    edition_ids: Mapping[str, str] | None = None,
 ) -> ET.Element:
     """Apply the delivery profile to already resolved export inputs."""
     tei = ET.Element(_t("TEI"))
@@ -874,14 +880,21 @@ def render_records(
         if rec["wikiPageKind"] == AUTHOR_KIND:
             person_id = _person(persons, rec, vals)
             pub_ids = [person_id] + _publications_from_layer(
-                body, rec, layer, vals, person_id
+                body, rec, layer, vals, person_id, edition_ids
             )
         elif layer:
-            pub_ids = _publications_from_layer(body, rec, layer, vals)
+            pub_ids = _publications_from_layer(
+                body, rec, layer, vals, edition_ids=edition_ids
+            )
         elif rec["wikiPageKind"] == PUBLICATION_KIND:
             # Only an edition page's flat record is one publication; a page of
             # another kind without a layer gives none rather than a guessed one.
-            pub_ids = _publication_from_record(body, rec, vals)
+            pub_id = (
+                edition_ids[rec["@id"]]
+                if edition_ids is not None
+                else f"SZDKLA.{rec['sourcePageId']}.1"
+            )
+            pub_ids = _publication_from_record(body, rec, vals, pub_id)
         vals.resolve(src.write(sources))
         for pub_id in pub_ids:
             _el(

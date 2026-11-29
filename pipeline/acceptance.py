@@ -35,6 +35,7 @@ import subprocess
 import sys
 import urllib.request
 from collections import Counter
+from collections.abc import Callable
 
 import export_tei
 import tei_mutations
@@ -332,7 +333,11 @@ def _value(
     }
 
 
-def _expected_structs(rec: dict) -> list[dict]:
+def _expected_structs(
+    rec: dict,
+    publication_layer: Callable[[int], list[dict]] | None = None,
+    edition_ids: dict[str, str] | None = None,
+) -> list[dict]:
     """The records the canonical data call for on one page, recomputed without the exporter.
 
     A record is a biblStruct or, on an author page, the page's person, listed
@@ -345,7 +350,7 @@ def _expected_structs(rec: dict) -> list[dict]:
     page = rec["sourcePageId"]
     kind = rec["wikiPageKind"]
     states = (rec.get("review") or {}).get("fieldStates") or {}
-    layer = export_tei.load_layer(page)
+    layer = (publication_layer or export_tei.load_layer)(page)
     # Decisions E8 and E3 of 2026-10-30: the layer's publications count whatever
     # the page kind; an author page is a person whose contributions they are.
     author = kind == "author-page"
@@ -396,7 +401,9 @@ def _expected_structs(rec: dict) -> list[dict]:
             vals.append(flat("measure", "pageCount", n, unit="page", quantity=n))
         return [
             {
-                "id": f"SZDKLA.{page}.1",
+                "id": edition_ids[rec["@id"]]
+                if edition_ids is not None
+                else f"SZDKLA.{page}.1",
                 "tag": "biblStruct",
                 "corresp": rec["@id"],
                 "ana": None,
@@ -558,7 +565,9 @@ def _expected_structs(rec: dict) -> list[dict]:
                 )
         out.append(
             {
-                "id": f"SZDKLA.{page}.{i}",
+                "id": edition_ids[pub["id"]]
+                if edition_ids is not None
+                else f"SZDKLA.{page}.{i}",
                 "tag": "biblStruct",
                 "corresp": pub["id"],
                 "ana": f"#{pub['reviewStatus']}" if pub.get("reviewStatus") else None,
@@ -623,6 +632,8 @@ def check_export(
     tei_all: etree.RelaxNG | None = None,
     rebuilt: bytes | None = None,
     meta: dict | None = None,
+    publication_layer: Callable[[int], list[dict]] | None = None,
+    edition_ids: dict[str, str] | None = None,
 ) -> Checked:
     """Run the checks on the bytes of an export of `records`, without rebuilding it.
 
@@ -838,7 +849,10 @@ def check_export(
 
     # Publications: one biblStruct per publication of the layer, one from the
     # flat record of an edition page without a layer, a person per author page.
-    expected = {page: _expected_structs(rec) for page, rec in records.items()}
+    expected = {
+        page: _expected_structs(rec, publication_layer, edition_ids)
+        for page, rec in records.items()
+    }
     structs = {s.get(XML_ID): s for s in doc.iterfind(f".//{T}body//{T}biblStruct")}
     structs.update(
         (p.get(XML_ID), p) for p in doc.iterfind(f"{T}standOff/{T}listPerson/{T}person")
@@ -907,7 +921,12 @@ def check_export(
         "Every located value points to its passage",
         "A value whose evidence locates a passage points to it and the passage is the text at those offsets; a value read from the page title or a category points there; an author link points to the category its page-kind rule names; a value without evidence points nowhere.",
     )
-    app = {"regex": "#app-rules", "llm": "#app-llm", "derived": "#app-derivation"}
+    app = {
+        "regex": "#app-rules",
+        "llm": "#app-llm",
+        "derived": "#app-derivation",
+        "editor": "#app-editor",
+    }
     values = Counter()
 
     def judge(page: int, rec: dict, label: str, exp: dict, el) -> None:

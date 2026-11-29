@@ -158,15 +158,17 @@ def _decision(body: DecisionIn, current: dict, revision: int) -> dict:
 class Review:
     """One immutable case and an ordered, transactionally stored decision history."""
 
-    def __init__(self, path: Path) -> None:
+    def __init__(self, path: Path, *, read_only: bool = False) -> None:
         self.base = BASE_GRAPH.read_bytes()
         self.digest = _sha(BASE_GRAPH)
         self.path = path
-        with closing(self.connect()) as db:
-            db.execute(
-                "CREATE TABLE IF NOT EXISTS decisions (seq INTEGER PRIMARY KEY, base TEXT NOT NULL, payload TEXT NOT NULL)"
-            )
-            db.commit()
+        self.read_only = read_only
+        if not read_only:
+            with closing(self.connect()) as db:
+                db.execute(
+                    "CREATE TABLE IF NOT EXISTS decisions (seq INTEGER PRIMARY KEY, base TEXT NOT NULL, payload TEXT NOT NULL)"
+                )
+                db.commit()
         if next(
             n["sha256"]
             for n in json.loads(self.base)["@graph"]
@@ -176,6 +178,10 @@ class Review:
         self.state()
 
     def connect(self) -> sqlite3.Connection:
+        if self.read_only:
+            return sqlite3.connect(
+                self.path.resolve().as_uri() + "?mode=ro", uri=True, timeout=5
+            )
         return sqlite3.connect(self.path, timeout=5)
 
     def history(self, db: sqlite3.Connection) -> list[dict]:

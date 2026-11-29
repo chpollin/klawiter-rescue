@@ -9,7 +9,7 @@ method:
 status: draft
 language: en
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-11-29
 template:
   name: Vorlage Specification
   version: 0.3
@@ -68,6 +68,33 @@ The reproducible [preflight command](../pipeline/README.md#local-szd-staging-pre
 The output separates `ingest/SZDKLA.xml` from the local HTML, RDF and checksum report. The report identifies the two SZD revisions used. GAMS Staging still needs a Cirilo ingest and read-back of its data streams, rendering and search.
 
 
+## Registered editions and selected values
+
+The local pilot for Wiki pages 212, 54 and 5746 uses a [registry](../data/provenance/szd-pilot-edition-ids.json) keyed by the source publication, or by the Wiki edition page where it supplies the only publication. The identifiers use the existing GAMS anchors at the time of assignment. The registered assignment survives a change of order. An unknown source key or duplicate identifier fails validation and needs an explicit registry decision. The registry is scoped to these pages.
+
+The pilot saves the Wiki records, scoped publication layers, registered identifiers and input hashes in one selection file. The TEI exporter reads that file. The unchanged SZD Klawiter transform generates RDF from the resulting TEI, and the pilot compares their identifiers, titles, dates, places, publishers, credits and languages. The TEI keeps the source references and the organisation role. For an organisation translator such as page 5746, the existing SZD RDF mapping outputs its name under the translator property. The formal SZDO 2.0 mapping of credit and authority roles remains separate.
+
+An optional entry-212 journal is read against its pinned Wiki projection. The selection consumes only Wiki readings. The local comparison graph retains the two print proposals and their evidence under `data/print/`. TEI source checks, the project and pinned P5 schemas and [the SZD RDF pilot shapes](../data/schema/szd-pilot-shapes.ttl) apply before the checksums are recorded. The output is a staging candidate. [Command](../pipeline/README.md#three-page-szd-pilot)
+
+For the local staging candidate for 212, the selected Wiki year is represented in TEI and in search RDF as follows. The export writes the same registered ID into the surrounding `biblStruct` and the manifestation IRI.
+
+```xml
+<biblStruct xml:id="SZDKLA.212.1">
+  <!-- Bibliographic fields omitted in this excerpt. -->
+  <monogr>
+    <imprint><date when="1996">1996</date></imprint>
+  </monogr>
+</biblStruct>
+```
+
+```turtle
+@prefix szdo: <https://gams.uni-graz.at/o:szd.ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://gams.uni-graz.at/o:szd.klawiter#SZDKLA.212.1>
+    szdo:dateOfPublication "1996"^^xsd:gYear .
+```
+
 ## Decision provenance in the local pilot
 
 The entry-212 projection reads the saved case graph. In that pilot, `revisionDesc/change` records each decision, including the selected statement or claim, date, reviewer and resulting value or status. A corrected Wiki field changes the bibliographic element. A corrected print reading remains at the witness level in JSON-LD and appears in the TEI decision history. A rejected identity omits the asserted relation while retaining its witness reference and recorded decision. The corpus delivery has its own editorial and ingest acceptance. [Local review journal](data.md#local-review-journal)
@@ -76,7 +103,7 @@ The Wiki projection preserves an explicitly credited translating organisation as
 
 ## Open
 
-- The identifier scheme: `SZDKLA.<page>.<n>` is provisional until the operator decides how a publication is identified independently of the page it stands on ([Plan](plan.md), M2 Identifiers).
+- A stable registry is approved and seeded for the three-page pilot. Registry maintenance through changed source keys, joins and splits, and applying the registry beyond the pilot, remain open ([Plan](plan.md), M2 Identifiers).
 - Proposed and confirmed authority links (place, person, work), as `relation` while proposed and `@ref` once confirmed, and the link to the work index of Stefan Zweig Digital.
 - Normalised forms beside the source spelling (`choice` with `orig` and `reg`).
 - The sample object on which the profile is agreed; page 212 is the first, page 54 the one [Merged bibliography](print-wiki-merge.md) named.

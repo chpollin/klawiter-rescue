@@ -87,6 +87,13 @@ After all answers are saved, the comparison reads the key, checks the frozen sou
 
 The first command builds the local packet and a blank form with one row per review task. It checks the frozen inputs and retains each original claim. The response command validates the run ID, case, evidence, scope and direction, and writes a separate local handoff for the named reviewer. For a newly found Wiki counterpart, enter `klawiter:entry/<ID>` and copy at least eight words identifying the edition. The validator checks the excerpt in the frozen Wiki page, and the response retains that page as the evidence scope.
 
+## Three-page SZD pilot
+
+    uv run --locked python pipeline/szd_pilot.py
+    uv run --locked python pipeline/szd_pilot.py --review212 data/print/derived/curation/entry-212/review.sqlite3
+
+The pilot produces `selection.json`, `SZDKLA.xml`, `rdf/pilot/SZDKLA.rdf.xml` and a checksum report under a new directory in `data/cache/szd-pilot`. It uses the stable edition register and the existing offline SZD harness. The optional journal is read-only. It must match the Wiki projection used for the pilot. The TEI contains only Wiki-sourced material. See the [profile](../knowledge/tei-profile.md#registered-editions-and-selected-values) for the review boundary.
+
 ## Local SZD staging preflight
 
     uv run --locked python pipeline/szd_preflight.py
