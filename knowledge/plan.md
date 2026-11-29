@@ -26,6 +26,42 @@ This plan orders the work still to be done on the Klawiter bibliography into two
 
 The goal of [Merged bibliography](print-wiki-merge.md), Goal, is the criterion of done. The work reaches it in two milestones, cut at the operator's human round: everything that would change a reading or a proposal must be finished before the first review decision, because every rule change after it makes decisions stale, and everything after it rests on those decisions. Development stays local until the operator instructs a publication ([Governance](governance.md), Operator principles).
 
+## Route to version 1.0, proposed on 2026-11-29
+
+This route is a variant beside the milestones below. It orders the same work by what the operator needs to see and decide, and it stands as a proposal until the operator accepts it. The milestones keep their exit conditions, and the route says in which order they are reached and what leaves the scope.
+
+Version 1.0 is one canonical dataset with three outputs. The dataset holds the records of the wiki and the three print volumes, every value with its passage, producer and state, the claims between the sources, the decisions of persons and the groups formed from confirmed identities. The Rescue Tool reads it and writes decisions back. The explorer reads it and shows the stock with its provenance. The TEI is a projection of it for Stefan Zweig Digital. The criterion of done stays the Goal of [Merged bibliography](print-wiki-merge.md#goal).
+
+### Steps in their order of dependency
+
+1. See. The local explorer shows the whole stock before anything is decided. It has a dashboard with a filter column and linked panels and a deep page per subject, the holdings, the proposal network, the field route and the publications of a page ([Design](design.md#local-rdf-explorer)). The operator accepts it one page at a time. What each page still lacks stands in the operator feedback there and in the Open section of the [Journal](journal.md).
+2. Read. Both sources are read to the end, and the explorer says where to look first. Its observations are inputs of this step, among them the one large component of the proposal network, the field values that reach no publication in the TEI and pages with many publications and no print proposal. The open reading work stands under M1, Wiki data and Print data, and in [Status](status.md), which names the glyph mapping of Addendum II. The step ends with the reading rules frozen and the admissible classes fixed again.
+3. Model and join. The publication is the unit of comparison. Concordance and reconciliation claims share one schema, decisions go to one journal, and one joint graph holds both sources with its shapes. Amok, 212, 529 and 54 are the fixed cases. This is M2, Shared claim schema and Identifiers, and it needs the operator's decision on the identifier scheme.
+4. Decide. The Rescue Tool is built on the joint graph and centred on the field. It reuses the unit view of the explorer, the source text with its located values and the proposed links, as its evidence view, so one component shows the evidence in both tools. It starts with Amok as the conflict and 212 as the agreement and grows to further review classes after the operator accepts it.
+5. Measure. The human round runs as [Merged bibliography](print-wiki-merge.md#measurement) orders it. Once the operator sets a threshold, a rule class whose precision the sample shows may confirm, and the ambiguous cases stay with a person. Groups form from confirmed identities only.
+6. Deliver. The Wiki-only TEI goes to GAMS Staging as a line of its own, independent of steps 2 to 5, with a read-back of data streams, rendering and search. The merged TEI follows step 5 and the rights decision.
+7. Close. The documentation reaches the final state, licence and citation stand, and the operator sets the tag.
+
+### What changed against the earlier order
+
+- The explorer comes first and serves as the instrument that directs the reading work, where the earlier order built it last.
+- The explorer and the Rescue Tool share their evidence view. This replaces a separate comparison page.
+- The Wiki-only delivery runs beside the other steps and no longer waits for the human round.
+- Delegated building follows one pattern: a foundation with a written contract first, then builders in parallel with files of their own, then an independent reader, and the main session checks every result against code and data before it integrates.
+
+### Out of scope for 1.0
+
+Increments 4 and 5 of the record desk, whose purpose the explorer and the Rescue Tool now serve, the separate comparison page for entry 212, the concordance to the bibliography of 1965, authority links beyond the existing proposals and the titles the wiki recorded as deleted.
+
+### Decisions that stay with the operator
+
+- The threshold above which a measured rule class confirms.
+- The identifier scheme, for which the recommendation in the Open section of the [Journal](journal.md) stands.
+- The rights in the print volumes, with the rights holder.
+- The second reviewer.
+- The acceptance of each explorer page and of the Rescue Tool, and the review decisions themselves.
+- Decision E6 of the acceptance view, which needs a look at pages 212 and 3.
+
 ## Milestones
 
 | Milestone | Work | Gate |
