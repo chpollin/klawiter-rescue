@@ -49,6 +49,10 @@ Results that arrived from agents, sessions or research and still wait to be chec
 
 ## Entries
 
+### 2026-12-11 Checking a publication against a letter
+
+- The README now uses [wiki record 152](https://chpollin.github.io/klawiter-rescue/#entry=152) to distinguish a page link from an edition identification. The public route resolves a source page ID. In `docs/data/klawiter.json`, record 152 lists several years. No publication link was adjudicated.
+
 ### 2026-11-29 — Operator decisions and controlled stop
 
 - Decided by the operator: the header grammar widens, and the historical studies name Zweig as author ([Governance](governance.md#what-the-operator-accepts)).

@@ -12,6 +12,10 @@ Experiment. The Stefan Zweig Bibliography (Klawiter) is a research prototype dev
 
 The repository preserves the current-page inventory of the wiki and models it as bibliographic data. Complete bibliographic modelling and product acceptance remain open: a wiki page can describe several publications, while search and citation still use a flat page record. The work/edition graph is a complementary, source-anchored representation of the selected multi-edition corpus. A second, local strand reads Klawiter's three printed volumes as the ground for a merged bibliography. Counts and current acceptance evidence belong in [Status](knowledge/status.md), with links to the generated reports.
 
+## Checking a bibliographic identification
+
+Open [Fahrten. Landschaften und Städte](https://chpollin.github.io/klawiter-rescue/#entry=152) and compare the publication dated 1919 with the later dates on the same page. The permalink identifies the wiki record. To identify a particular edition mentioned in a letter, check the publisher and date against the letter and cite the evidence for that match. If only the title agrees, leave the edition open.
+
 ## Data and rights
 
 [Data and model](knowledge/data.md) owns the entity definitions, source scope and uncertainty contract. Only reviewed `confirm` or `correct` reconciliation decisions publish authority links. Decisions of LLM agents, delegated ones included, are proposals that stay as evidence with their producer named and publish nothing, because only a person or an exact deterministic rule confirms. Proposed and contested statements remain distinguishable, with source evidence and review history.
