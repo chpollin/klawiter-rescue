@@ -49,6 +49,10 @@ Results that arrived from agents, sessions or research and still wait to be chec
 
 ## Entries
 
+### 2026-12-12 Selection by bibliographic relation
+
+An agent compared the complete bibliographic entries for [pages 3036 and 3678](data.md#selecting-printed-translations-by-work-and-page) in `docs/data/klawiter.json` with the SZD title matches and the review dated 2026-12-11. The example distinguishes a translation from a film adaptation. All decisions and source data remain unchanged.
+
 ### 2026-12-12 Publication scope in entry 6769
 
 Checked the field selectors against the bibliographic text. The [worked example](data.md#interview-and-commentary-in-entry-6769) separates the newspaper citation from the later edition and commentary. The README links to the comparison. The newspaper and manuscript still need comparison. No source or derived records changed.

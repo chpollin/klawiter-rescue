@@ -117,6 +117,12 @@ In [the reader data](../docs/data/klawiter.json), select `sourcePageId = 6769` a
 
 To test a link to a manuscript, use the newspaper citation to locate the printed interview. Compare the texts before identifying the sketch as the basis for the published wording. A score for title similarity measures neither textual dependence nor the probability of that historical claim.
 
+### Selecting printed translations by work and page
+
+For a study of printed translations in 1934–1942, inspect the publication under the relevant year in `fullBibliographicEntry`. [Page 3036](https://chpollin.github.io/klawiter-rescue/#entry=3036) lists a French translation of *Magellan* in Paris under 1938, a reprint in 1939 and further editions outside the period. [Page 3678](https://chpollin.github.io/klawiter-rescue/#entry=3678) describes a French film of *Volpone* under 1941. The film documents reception through adaptation. Counting it as a printed translation would change the subject of the inquiry.
+
+The separate title matcher in Stefan Zweig Digital initially classified the link to page 3036 as `about` and the link to page 3678 as `manifestation`. An LLM agent suggested `manifestation` and `adaptation`, respectively. Compare the work and page identifiers before counting editions. A change in the selected pairs can leave the total unchanged. The review concerns the SZD proposals alone and grants no publication authority in this pipeline.
+
 ## Publication and contribution scope
 
 A source page can describe several publications. The flat record answers with one value per field, so it can join one publication's imprint to another publication's language and describe a publication the source never documents. Page 4445 showed this in the interface, where the year, place, publisher and extent of a German book from 2000 appeared beside the language of an Arabic article from 2015. The frontend record therefore carries a second layer in which every fact belongs to the publication it was written under. The flat fields keep their meaning and their values, so search, facets and exports continue to work on them.
