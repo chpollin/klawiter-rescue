@@ -16,6 +16,8 @@ The repository preserves the current-page inventory of the wiki and models it as
 
 Open [Fahrten. Landschaften und Städte](https://chpollin.github.io/klawiter-rescue/#entry=152) and compare the publication dated 1919 with the later dates on the same page. The permalink identifies the wiki record. To identify a particular edition mentioned in a letter, check the publisher and date against the letter and cite the evidence for that match. If only the title agrees, leave the edition open.
 
+For a second check, find the newspaper page in the [interview entry](https://chpollin.github.io/klawiter-rescue/#entry=6769). Compare it with the page cited for the commentary. The [field comparison](knowledge/data.md#interview-and-commentary-in-entry-6769) explains why a title match alone cannot establish which text appeared in print.
+
 ## Data and rights
 
 [Data and model](knowledge/data.md) owns the entity definitions, source scope and uncertainty contract. Only reviewed `confirm` or `correct` reconciliation decisions publish authority links. Decisions of LLM agents, delegated ones included, are proposals that stay as evidence with their producer named and publish nothing, because only a person or an exact deterministic rule confirms. Proposed and contested statements remain distinguishable, with source evidence and review history.

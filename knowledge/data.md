@@ -9,7 +9,7 @@ method:
 status: maintained
 language: en
 created: 2026-03-29
-updated: 2026-11-29
+updated: 2026-12-12
 template:
   name: Vorlage Datengrundlage
   version: 0.3
@@ -108,6 +108,14 @@ Language normally comes from a category under the existing selection precedence.
 `pageCount` / `schema:numberOfPages` means numbered extent. A citation locator such as “References: p. 425” is not a 425-page book. The reader (`find_page_count` in `lib/patterns.py`) still falls back to a “p. N” form where a page has no “N p.” extent and no locator label precedes it, so a page locator of an article can become an extent, and on a page without a publication header the earliest extent in the text wins even where it belongs to a reviewed or later book. The agent review of 2026-11-29 measured the reach of the fallback and found most sampled page counts on such pages wrong ([review](../snapshots/data-review-2026-11-29/wiki.md)). Translator name transcription and the association of that translator with a publication are separate assertions. Missing, not applicable, not yet extracted and ambiguous values are not yet represented as distinct states throughout the flat layer.
 
 Redirect targets preserve their source title, and a redirect record keeps its own page title as `wikiPageTitle` beside its target's title. Stage 05 resolves literal aliases and redirect chains with cycle protection. A link target is split at its pipe and has its whitespace runs collapsed before the lookup, as MediaWiki does. Resolution takes main-namespace pages only, because a link or redirect without a namespace prefix names one, so a category page of the same title neither receives a redirect nor blocks its alias, and the frontend redirect map holds no key that leads to a category or MediaWiki page. A main-namespace redirect whose target no current main-namespace page carries is listed in `data/output/unresolved-redirects.json` with its page title, its target and the kind of failure (absent target, chain into absent, case variant, diacritic variant, loop, self). The kind names no intended target. The list is a report and no claim, because the claim contract asks for competing interpretations with a decision record, and an absent target offers none without a guess. The withheld Redirect fixer cases keep their open source-revision claims instead. An unresolved `seeAlso` is a diagnostic and must not automatically be described as a genuine red link. The two that remain, on pages 679 and 7232, name titles no current page carries.
+
+### Interview and commentary in entry 6769
+
+[Wiki entry 6769](https://chpollin.github.io/klawiter-rescue/#entry=6769) cites the interview in *Jornal do Brasil* on 2 September 1941, p. 6. The same entry lists the French sketch and its German translation in a Vienna edition of 2019, and a Paris edition of 2020.
+
+In [the reader data](../docs/data/klawiter.json), select `sourcePageId = 6769` and compare the `fieldEvidence` spans with `fullBibliographicEntry`. The `year` span points to the newspaper date, `location` to Wien in the 2019 citation and `pageCount` to the commentary on p. 265. Each span locates a value accurately. Combining the three would invent a 265-page Vienna publication in 1941.
+
+To test a link to a manuscript, use the newspaper citation to locate the printed interview. Compare the texts before identifying the sketch as the basis for the published wording. A score for title similarity measures neither textual dependence nor the probability of that historical claim.
 
 ## Publication and contribution scope
 

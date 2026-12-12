@@ -12,7 +12,7 @@ language: en
 version: 0.6
 tags: [journal]
 created: 2026-03-29
-updated: 2026-11-29
+updated: 2026-12-12
 template:
   name: Vorlage Journal
   version: 0.6
@@ -48,6 +48,10 @@ Results that arrived from agents, sessions or research and still wait to be chec
 - Local record-to-export work continues with the [TEI corpus and handoff](status.md#promptotyping-handoff-on-29-november-2026). The GAMS step uses the separate Wiki-only candidate. Keep print materials under `data/print/`.
 
 ## Entries
+
+### 2026-12-12 Publication scope in entry 6769
+
+Checked the field selectors against the bibliographic text. The [worked example](data.md#interview-and-commentary-in-entry-6769) separates the newspaper citation from the later edition and commentary. The README links to the comparison. The newspaper and manuscript still need comparison. No source or derived records changed.
 
 ### 2026-12-11 Checking a publication against a letter
 
