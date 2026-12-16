@@ -145,7 +145,11 @@ def test_a_language_read_from_a_category_gives_the_raw_link(record_sources, atte
 
 
 def test_a_language_heading_is_located_and_its_code_derived(record_sources, attested):
-    publication = _publications(record_sources, attested, 279)[101]
+    publication = next(
+        pub
+        for pub in _publications(record_sources, attested, 279)
+        if pub.get("language") == "Dutch"
+    )
     (language,) = publication["valueSpans"]["language"]
     (code,) = publication["valueSpans"]["languageCode"]
     assert language["value"] == "Dutch" and "derivation" not in language

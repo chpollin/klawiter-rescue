@@ -1,5 +1,5 @@
 {
-  "caseCount": 332,
+  "caseCount": 374,
   "cases": [
     {
       "editionId": "klawiter:edition/4916-2016-b",
@@ -344,70 +344,6 @@
       "sourceSliceSha256": "28a2ff5baa260e06c9890b12458d164cfa3971c6ff8d557e33d77b72562c871e"
     },
     {
-      "editionId": "klawiter:edition/165-1976-a",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 381,
-          "oa:start": 178
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/165"
-        }
-      },
-      "flags": [
-        "missing-location"
-      ],
-      "headerLine": "'''[1976]'''",
-      "priority": "P1",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": null,
-        "location": null,
-        "pageCount": null,
-        "pageCountCandidate": null,
-        "publisher": null,
-        "series": null,
-        "year": "1976"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 165,
-      "sourceSliceSha256": "7aa2ae9890cbb26fa704476d6cd9d09a8e4d19bcde3202c13e6c824964176155"
-    },
-    {
-      "editionId": "klawiter:edition/165-1994-a",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 663,
-          "oa:start": 381
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/165"
-        }
-      },
-      "flags": [
-        "missing-location"
-      ],
-      "headerLine": "'''[1994]'''",
-      "priority": "P1",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": null,
-        "location": null,
-        "pageCount": null,
-        "pageCountCandidate": null,
-        "publisher": null,
-        "series": null,
-        "year": "1994"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 165,
-      "sourceSliceSha256": "57c14212bfcfdf107c19daf49458fd179ff59764f8a57b9273c99689b02fc34b"
-    },
-    {
       "editionId": "klawiter:edition/165-2013-a",
       "evidence": {
         "@type": "oa:SpecificResource",
@@ -438,39 +374,6 @@
       "reviewStatus": "proposed",
       "sourcePageId": 165,
       "sourceSliceSha256": "a67ef7b9571dfb8a9d4e11c3f5d316d1ee4b3c4f3a20696f4592724579f9a708"
-    },
-    {
-      "editionId": "klawiter:edition/279-1942-c",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 25313,
-          "oa:start": 22875
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/279"
-        }
-      },
-      "flags": [
-        "missing-location",
-        "header-suffix"
-      ],
-      "headerLine": "'''[1942]'''. First printing: ''Schachnovelle''. 97p. 3 illustrations. Buenos Aires: Verlag Pigmalion, 1942",
-      "priority": "P1",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": ". First printing: ''Schachnovelle''. 97p. 3 illustrations. Buenos Aires: Verlag Pigmalion, 1942",
-        "location": null,
-        "pageCount": 97,
-        "pageCountCandidate": null,
-        "publisher": null,
-        "series": null,
-        "year": "1942"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 279,
-      "sourceSliceSha256": "6931e5f42c1d8efd5fc9a3861b7e567d70edc20d50605f29fa05d10f95a37841"
     },
     {
       "editionId": "klawiter:edition/279-1942-d",
@@ -572,138 +475,6 @@
       "sourceSliceSha256": "a32a27f01f7f1977237cf0fb7a63799eebdb7343cd8d946de0f76254fc2a9cae"
     },
     {
-      "editionId": "klawiter:edition/279-1960-c",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 25919,
-          "oa:start": 25732
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/279"
-        }
-      },
-      "flags": [
-        "missing-location",
-        "header-suffix"
-      ],
-      "headerLine": "'''[1960]'''. “Die Herausforderung” in ''Über den Tag hinaus. Jahresgabe 1960/61 des Deutschen Bücherbundes''. Edited by Franz A. Hoyer. Stuttgart: Deutscher Bücherbund, 1960, pp. 87-92",
-      "priority": "P1",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": ". “Die Herausforderung” in ''Über den Tag hinaus. Jahresgabe 1960/61 des Deutschen Bücherbundes''. Edited by Franz A. Hoyer. Stuttgart: Deutscher Bücherbund, 1960, pp. 87-92",
-        "location": null,
-        "pageCount": null,
-        "pageCountCandidate": null,
-        "publisher": null,
-        "series": null,
-        "year": "1960"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 279,
-      "sourceSliceSha256": "5ef6aeb492475f11974209e036f4056716a6a6691eb7a80234d00bd8b736f582"
-    },
-    {
-      "editionId": "klawiter:edition/279-1964-b",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 26102,
-          "oa:start": 25919
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/279"
-        }
-      },
-      "flags": [
-        "missing-location",
-        "header-suffix"
-      ],
-      "headerLine": "'''[1964]'''. \\\"Der Weltschachmeister\\\" in ''Lesestücke und Übersetzungen''. Compiled and edited by Johannes Schneider. 7th impression. Groningen: Noordhoff Verlag, 1964, pp. 91-92 ",
-      "priority": "P1",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": ". \"Der Weltschachmeister\" in ''Lesestücke und Übersetzungen''. Compiled and edited by Johannes Schneider. 7th impression. Groningen: Noordhoff Verlag, 1964, pp. 91-92",
-        "location": null,
-        "pageCount": null,
-        "pageCountCandidate": null,
-        "publisher": null,
-        "series": null,
-        "year": "1964"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 279,
-      "sourceSliceSha256": "0ca5ee4df5614d1aaaecab61d64d1da724789d2bf79e1a96095ebb4fb3b6004a"
-    },
-    {
-      "editionId": "klawiter:edition/279-1969-b",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 26332,
-          "oa:start": 26102
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/279"
-        }
-      },
-      "flags": [
-        "missing-location",
-        "header-suffix"
-      ],
-      "headerLine": "'''[1969]'''. “Schachnovelle” in ''Literatur und Widerstand. Anthologie europäischer Poesie und Prosa''. Edited by the Internationale Föderation der  in Widerstandskämpfer. Frankfurt am Main: Röderberg Verlag, 1969, pp. 434-440",
-      "priority": "P1",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": ". “Schachnovelle” in ''Literatur und Widerstand. Anthologie europäischer Poesie und Prosa''. Edited by the Internationale Föderation der in Widerstandskämpfer. Frankfurt am Main: Röderberg Verlag, 1969, pp. 434-440",
-        "location": null,
-        "pageCount": null,
-        "pageCountCandidate": null,
-        "publisher": null,
-        "series": null,
-        "year": "1969"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 279,
-      "sourceSliceSha256": "c7e25623787677bb3c897f1de492d214fc410e06711bdbeb37211588746b39f5"
-    },
-    {
-      "editionId": "klawiter:edition/279-1970-a",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 26881,
-          "oa:start": 26332
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/279"
-        }
-      },
-      "flags": [
-        "missing-location",
-        "header-suffix"
-      ],
-      "headerLine": "'''[1970]'''.  “Schachnovelle” [A summary of the story] in H. D. Tiesema. ''Der Rote Faden. Fünfzig Zusammenfassungen vielgelesener Werke aus der deutschen Literatur für Examenskandidaten Höherer Schulen, L. O.- und M. O.-Kandiaten''.  ",
-      "priority": "P1",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": ". “Schachnovelle” [A summary of the story] in H. D. Tiesema. ''Der Rote Faden. Fünfzig Zusammenfassungen vielgelesener Werke aus der deutschen Literatur für Examenskandidaten Höherer Schulen, L. O.- und M. O.-Kandiaten''.",
-        "location": null,
-        "pageCount": 234,
-        "pageCountCandidate": null,
-        "publisher": null,
-        "series": null,
-        "year": "1970"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 279,
-      "sourceSliceSha256": "c4b2315ef5e300783fcf6ecfdb8bbb542a99c6712bd0657a3b1ca8d1919b9cab"
-    },
-    {
       "editionId": "klawiter:edition/279-1977-a",
       "evidence": {
         "@type": "oa:SpecificResource",
@@ -768,72 +539,6 @@
       "reviewStatus": "proposed",
       "sourcePageId": 279,
       "sourceSliceSha256": "d144682ac416c4beeb5c5280b6d8e91f0d7814fdd7b336635ed1663f76d3b53a"
-    },
-    {
-      "editionId": "klawiter:edition/279-1988-a",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 27362,
-          "oa:start": 27104
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/279"
-        }
-      },
-      "flags": [
-        "missing-location",
-        "header-suffix"
-      ],
-      "headerLine": "'''[1988]'''. “Entscheidungskampf” in ''Kleine Bettlektüre für kluge Schachspieler. Literarische Schachzüge für alle, die ihren Geist beim königlichen Spiel erfrischen''. Selected and edited by Ulf Eisele. Bern/München/Wien: Scherz Verlag, 1988, pp. 97-109",
-      "priority": "P1",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": ". “Entscheidungskampf” in ''Kleine Bettlektüre für kluge Schachspieler. Literarische Schachzüge für alle, die ihren Geist beim königlichen Spiel erfrischen''. Selected and edited by Ulf Eisele. Bern/München/Wien: Scherz Verlag, 1988, pp. 97-109",
-        "location": null,
-        "pageCount": null,
-        "pageCountCandidate": null,
-        "publisher": null,
-        "series": null,
-        "year": "1988"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 279,
-      "sourceSliceSha256": "7fd8ce1e1fb40b8e8a08a8c5175c35897a62227114ecb92ac1bf09ac97733552"
-    },
-    {
-      "editionId": "klawiter:edition/279-1990-c",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 27553,
-          "oa:start": 27362
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/279"
-        }
-      },
-      "flags": [
-        "missing-location",
-        "header-suffix"
-      ],
-      "headerLine": "'''[1990]'''. \\\"Schachnovelle\\\" in''Wahlfach Deutsch. Literatur''. Compiled and edited by R. Hazekamp & J. V. Zambon. Groningen: Wolters-Noordhoff Verlag, 1990 [Reprinted 1996], pp. 219-221",
-      "priority": "P1",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": ". \"Schachnovelle\" in''Wahlfach Deutsch. Literatur''. Compiled and edited by R. Hazekamp & J. V. Zambon. Groningen: Wolters-Noordhoff Verlag, 1990 [Reprinted 1996], pp. 219-221",
-        "location": null,
-        "pageCount": null,
-        "pageCountCandidate": null,
-        "publisher": null,
-        "series": null,
-        "year": "1990"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 279,
-      "sourceSliceSha256": "520174e7165eaefe0a885060e322300ce086c03569ea483b239fefa2f849e465"
     },
     {
       "editionId": "klawiter:edition/279-1992-c",
@@ -935,72 +640,6 @@
       "sourceSliceSha256": "1cb0695ebf2f5565c885a0d29079e9636e4b7c4beec9bf043d7e014dcf644137"
     },
     {
-      "editionId": "klawiter:edition/279-2002-c",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 28343,
-          "oa:start": 28075
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/279"
-        }
-      },
-      "flags": [
-        "missing-location",
-        "header-suffix"
-      ],
-      "headerLine": "'''[2002]'''.  \\\"Die Schachnovelle\\\" in ''Wort und Sinn. Ein Lese- und literarisches Arbeitsbuch für die Jahrgangsstufe 9/10''. Edited by Peter Mettenleiter. Paderborn: Schöningh Verlag, (2002), pp. 288-290 Contains a photograph of Stefan Zweig and two illustrations",
-      "priority": "P1",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": ". \"Die Schachnovelle\" in ''Wort und Sinn. Ein Lese- und literarisches Arbeitsbuch für die Jahrgangsstufe 9/10''. Edited by Peter Mettenleiter. Paderborn: Schöningh Verlag, (2002), pp. 288-290 Contains a photograph of Stefan Zweig and two illustrations",
-        "location": null,
-        "pageCount": null,
-        "pageCountCandidate": null,
-        "publisher": null,
-        "series": null,
-        "year": "2002"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 279,
-      "sourceSliceSha256": "0f0b102733be73282798e541b5acb86c33886c1758fa98042c3fd2f7b30da573"
-    },
-    {
-      "editionId": "klawiter:edition/279-2002-d",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 28591,
-          "oa:start": 28343
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/279"
-        }
-      },
-      "flags": [
-        "missing-location",
-        "header-suffix"
-      ],
-      "headerLine": "'''[2002]'''. “Die Herausforderung” [A condensed version of the story] in ''Lust am Spielen. Lesebuch einer Leidenschaft''. Edited by Linda Walz and Gerhard Seidl. 269/(3)p. München: Piper Verlag, 2002 [Piper Taschenbuch, Nr. 3493], pp. 159-(182)",
-      "priority": "P1",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": ". “Die Herausforderung” [A condensed version of the story] in ''Lust am Spielen. Lesebuch einer Leidenschaft''. Edited by Linda Walz and Gerhard Seidl. 269/(3)p. München: Piper Verlag, 2002 [Piper Taschenbuch, Nr. 3493], pp. 159-(182)",
-        "location": null,
-        "pageCount": 269,
-        "pageCountCandidate": null,
-        "publisher": null,
-        "series": null,
-        "year": "2002"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 279,
-      "sourceSliceSha256": "2faf675c1c85e8a0767660c4e09bf32ecb5d91f26e08b162ea8dc32482406978"
-    },
-    {
       "editionId": "klawiter:edition/279-2003-c",
       "evidence": {
         "@type": "oa:SpecificResource",
@@ -1033,13 +672,13 @@
       "sourceSliceSha256": "e180bef66f76cfdcb77315823d321d19eddd7b545a39d76bb5d551c22902481c"
     },
     {
-      "editionId": "klawiter:edition/279-2009-c",
+      "editionId": "klawiter:edition/279-2015-e",
       "evidence": {
         "@type": "oa:SpecificResource",
         "oa:hasSelector": {
           "@type": "oa:TextPositionSelector",
           "oa:end": 28967,
-          "oa:start": 28591
+          "oa:start": 28691
         },
         "oa:hasSource": {
           "@id": "klawiter:sourceText/279"
@@ -1049,21 +688,21 @@
         "missing-location",
         "header-suffix"
       ],
-      "headerLine": "'''[2009]'''. Story read by Christoph Maria Herbst. 2 CDs. 146 minutes. Berlin: Argon Verlag, 2009",
+      "headerLine": "'''[2015, 21 October]'''. ''ZEIT-Stiftung Ebelin und Gerd Bucerius''. Story read by Volker Hanisch. Commentaries by Hanjo Kesting [Große Erzählungen der Weltliteratur. Eine Veranstaltungsreihe der Zeit-Stiftung Ebelin und Gerd Bucerius]",
       "priority": "P1",
       "proposedValues": {
         "contestedClaim": null,
-        "description": ". Story read by Christoph Maria Herbst. 2 CDs. 146 minutes. Berlin: Argon Verlag, 2009",
+        "description": ". ''ZEIT-Stiftung Ebelin und Gerd Bucerius''. Story read by Volker Hanisch. Commentaries by Hanjo Kesting [Große Erzählungen der Weltliteratur. Eine Veranstaltungsreihe der Zeit-Stiftung Ebelin und Gerd Bucerius]",
         "location": null,
         "pageCount": null,
         "pageCountCandidate": null,
         "publisher": null,
         "series": null,
-        "year": "2009"
+        "year": "2015"
       },
       "reviewStatus": "proposed",
       "sourcePageId": 279,
-      "sourceSliceSha256": "d1da11462c9cf19b594e937d64b5d9aef001a7177d17a2ba8aff921a6c298785"
+      "sourceSliceSha256": "28de33af67932aed6d43466501fd31500a45d33ad41a677d542d481ef1d0c9f0"
     },
     {
       "editionId": "klawiter:edition/413-2004-a",
@@ -1098,102 +737,6 @@
       "sourceSliceSha256": "befee5445edff5a9edfdddceebfe57f7e67349fee9f6cf7dd86ee71799a6b060"
     },
     {
-      "editionId": "klawiter:edition/500-1973-a",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 2977,
-          "oa:start": 2638
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/500"
-        }
-      },
-      "flags": [
-        "missing-location"
-      ],
-      "headerLine": "'''[1973]'''",
-      "priority": "P1",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": null,
-        "location": null,
-        "pageCount": null,
-        "pageCountCandidate": null,
-        "publisher": null,
-        "series": null,
-        "year": "1973"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 500,
-      "sourceSliceSha256": "fd80fc3b422a3fd2e292bc887adacfa74930c97e3db2f40d2ef4ff605bdb20f2"
-    },
-    {
-      "editionId": "klawiter:edition/500-1983-a",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 3227,
-          "oa:start": 2977
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/500"
-        }
-      },
-      "flags": [
-        "missing-location"
-      ],
-      "headerLine": "'''[1983]'''",
-      "priority": "P1",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": null,
-        "location": null,
-        "pageCount": null,
-        "pageCountCandidate": null,
-        "publisher": null,
-        "series": null,
-        "year": "1983"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 500,
-      "sourceSliceSha256": "8bb89a8fa9d4aef1c3b9429adb9ea909295fc84deb97855e823553835922da78"
-    },
-    {
-      "editionId": "klawiter:edition/500-1993-a",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 3641,
-          "oa:start": 3227
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/500"
-        }
-      },
-      "flags": [
-        "missing-location"
-      ],
-      "headerLine": "'''[1993]'''",
-      "priority": "P1",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": null,
-        "location": null,
-        "pageCount": null,
-        "pageCountCandidate": null,
-        "publisher": null,
-        "series": null,
-        "year": "1993"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 500,
-      "sourceSliceSha256": "9d37a9d78985003b8d1578ae894f4820d9c6ebd0dd1bee3127aca67c5bc17d61"
-    },
-    {
       "editionId": "klawiter:edition/675-2013-b",
       "evidence": {
         "@type": "oa:SpecificResource",
@@ -1224,72 +767,6 @@
       "reviewStatus": "proposed",
       "sourcePageId": 675,
       "sourceSliceSha256": "2694e3755509593c5c5379718e54e763d1e0e49ae79651d2266fdc9361b7fcea"
-    },
-    {
-      "editionId": "klawiter:edition/793-1857-a",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 12977,
-          "oa:start": 12897
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/793"
-        }
-      },
-      "flags": [
-        "missing-location",
-        "header-suffix"
-      ],
-      "headerLine": "'''[1857]:''' ''Les Fleurs du mal''. 248p. Paris: Poulet-Malassis et de Broise",
-      "priority": "P1",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": "''Les Fleurs du mal''. 248p. Paris: Poulet-Malassis et de Broise",
-        "location": null,
-        "pageCount": 248,
-        "pageCountCandidate": null,
-        "publisher": null,
-        "series": null,
-        "year": "1857"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 793,
-      "sourceSliceSha256": "8b6ef0b2e0d648489b80ae5efa2a4e9026708e9fe36ba5527d3e2b76bd411dfc"
-    },
-    {
-      "editionId": "klawiter:edition/793-1861-a",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 13159,
-          "oa:start": 12977
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/793"
-        }
-      },
-      "flags": [
-        "missing-location",
-        "header-suffix"
-      ],
-      "headerLine": "'''[1861]:''' ''Les Fleurs du mal''. 2nd edition, augmented with 35 new poems. Portrait of Baudelaire designed and engraved by Félix Braquemond. Paris: Poulet-Malassis et de Broise",
-      "priority": "P1",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": "''Les Fleurs du mal''. 2nd edition, augmented with 35 new poems. Portrait of Baudelaire designed and engraved by Félix Braquemond. Paris: Poulet-Malassis et de Broise",
-        "location": null,
-        "pageCount": null,
-        "pageCountCandidate": null,
-        "publisher": null,
-        "series": null,
-        "year": "1861"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 793,
-      "sourceSliceSha256": "e23f924d9d5208481e2f33889394d3c82e72a9b489773c0671356dd7b399c901"
     },
     {
       "editionId": "klawiter:edition/793-1868-a",
@@ -1356,39 +833,6 @@
       "reviewStatus": "proposed",
       "sourcePageId": 793,
       "sourceSliceSha256": "5f3164840ac12ec50f740fdace652b6323ade9670bb4cedc2d1d69f79e6f94d1"
-    },
-    {
-      "editionId": "klawiter:edition/793-2001-a",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 44563,
-          "oa:start": 13795
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/793"
-        }
-      },
-      "flags": [
-        "missing-location",
-        "header-suffix"
-      ],
-      "headerLine": "'''[2001]:''' ''Les Fleurs du mal. Lecture intégrale''. Edited with an introduction and analyses of the poems by Mario Richter. 2 vols. [Vol. 1, pp. (7)-877. Vol. II, pp. (878)-1705]. Genève: Éditions Slatkine",
-      "priority": "P1",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": "''Les Fleurs du mal. Lecture intégrale''. Edited with an introduction and analyses of the poems by Mario Richter. 2 vols. [Vol. 1, pp. (7)-877. Vol. II, pp. (878)-1705]. Genève: Éditions Slatkine",
-        "location": null,
-        "pageCount": null,
-        "pageCountCandidate": null,
-        "publisher": null,
-        "series": null,
-        "year": "2001"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 793,
-      "sourceSliceSha256": "a00d82ddf5206ebc1e7c50003486abc4891af8cdf770f3ae89de58666d418ff4"
     },
     {
       "editionId": "klawiter:edition/843-1998-a",
@@ -1871,262 +1315,6 @@
       "sourceSliceSha256": "c03a6da45b1555255d1d6e512081cdcb5455ef3780847d52afb759a24d492bb9"
     },
     {
-      "editionId": "klawiter:edition/2569-1935-a",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 195,
-          "oa:start": 0
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/2569"
-        }
-      },
-      "flags": [
-        "missing-location"
-      ],
-      "headerLine": "'''[1935]'''",
-      "priority": "P1",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": null,
-        "location": null,
-        "pageCount": 350,
-        "pageCountCandidate": null,
-        "publisher": null,
-        "series": null,
-        "year": "1935"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 2569,
-      "sourceSliceSha256": "efff83bc0c041726ea117b83cea138c800d4750e032108a59bfdebcd87765a5f"
-    },
-    {
-      "editionId": "klawiter:edition/2569-1943-a",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 376,
-          "oa:start": 195
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/2569"
-        }
-      },
-      "flags": [
-        "missing-location"
-      ],
-      "headerLine": "'''[1943]'''",
-      "priority": "P1",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": null,
-        "location": null,
-        "pageCount": 350,
-        "pageCountCandidate": null,
-        "publisher": null,
-        "series": null,
-        "year": "1943"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 2569,
-      "sourceSliceSha256": "e31a4dd4a7a45b3fc69cb81129f339cd0a83c60522a624c62b90d68eaf6932e7"
-    },
-    {
-      "editionId": "klawiter:edition/2569-1957-a",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 650,
-          "oa:start": 376
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/2569"
-        }
-      },
-      "flags": [
-        "missing-location"
-      ],
-      "headerLine": "'''[1957]'''",
-      "priority": "P1",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": null,
-        "location": null,
-        "pageCount": 343,
-        "pageCountCandidate": null,
-        "publisher": null,
-        "series": null,
-        "year": "1957"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 2569,
-      "sourceSliceSha256": "1022c1a658de8d9524a5a6b1394a8bcabf7940025bcd438de66662e958f9ee3b"
-    },
-    {
-      "editionId": "klawiter:edition/2569-1960-a",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 845,
-          "oa:start": 650
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/2569"
-        }
-      },
-      "flags": [
-        "missing-location"
-      ],
-      "headerLine": "'''[1960]'''",
-      "priority": "P1",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": null,
-        "location": null,
-        "pageCount": 350,
-        "pageCountCandidate": null,
-        "publisher": null,
-        "series": null,
-        "year": "1960"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 2569,
-      "sourceSliceSha256": "02e03e8ad8766933450318fe7e611ae7b6bb80a889fc5bd8fa1c92b78f2719f9"
-    },
-    {
-      "editionId": "klawiter:edition/2569-1965-a",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 1038,
-          "oa:start": 845
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/2569"
-        }
-      },
-      "flags": [
-        "missing-location"
-      ],
-      "headerLine": "'''[1965]'''",
-      "priority": "P1",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": null,
-        "location": null,
-        "pageCount": 333,
-        "pageCountCandidate": null,
-        "publisher": null,
-        "series": null,
-        "year": "1965"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 2569,
-      "sourceSliceSha256": "8242d799141aee704bfe2413624b93fa30b4b8070f9732a30a24a1687ee8edd8"
-    },
-    {
-      "editionId": "klawiter:edition/2569-1967-a",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 1258,
-          "oa:start": 1038
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/2569"
-        }
-      },
-      "flags": [
-        "missing-location"
-      ],
-      "headerLine": "'''[1967]'''",
-      "priority": "P1",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": null,
-        "location": null,
-        "pageCount": 328,
-        "pageCountCandidate": null,
-        "publisher": null,
-        "series": null,
-        "year": "1967"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 2569,
-      "sourceSliceSha256": "ecc3b4bebc0b90be9a7ab4e98029b81fb29696d2566e27fc39e209d67d9e45f6"
-    },
-    {
-      "editionId": "klawiter:edition/2569-1972-a",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 1451,
-          "oa:start": 1258
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/2569"
-        }
-      },
-      "flags": [
-        "missing-location"
-      ],
-      "headerLine": "'''[1972]'''",
-      "priority": "P1",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": null,
-        "location": null,
-        "pageCount": 311,
-        "pageCountCandidate": null,
-        "publisher": null,
-        "series": null,
-        "year": "1972"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 2569,
-      "sourceSliceSha256": "1443aa4c5b62bd65bec6673c7350f6d478f58496cc26d266de0e64b3c6489e95"
-    },
-    {
-      "editionId": "klawiter:edition/2569-1994-a",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 1787,
-          "oa:start": 1451
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/2569"
-        }
-      },
-      "flags": [
-        "missing-location"
-      ],
-      "headerLine": "'''[1994]'''",
-      "priority": "P1",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": null,
-        "location": null,
-        "pageCount": 359,
-        "pageCountCandidate": null,
-        "publisher": null,
-        "series": null,
-        "year": "1994"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 2569,
-      "sourceSliceSha256": "615d36faae87abd3479357c6a17a6133a8d8b1e20d83169b620e7909f77c6a18"
-    },
-    {
       "editionId": "klawiter:edition/2573-1998-a",
       "evidence": {
         "@type": "oa:SpecificResource",
@@ -2223,7 +1411,7 @@
       "sourceSliceSha256": "a7cff09116dc8e6449ffaa35b58b9fd1eada2abad96246add4ad452a06ae2f8d"
     },
     {
-      "editionId": "klawiter:edition/2861-1929-a",
+      "editionId": "klawiter:edition/2861-1929-b",
       "evidence": {
         "@type": "oa:SpecificResource",
         "oa:hasSelector": {
@@ -2320,38 +1508,6 @@
       "reviewStatus": "proposed",
       "sourcePageId": 2861,
       "sourceSliceSha256": "162f30aaa95675dc3c96330e9a99d07e066135441656abb6a7585a0fb1bd694f"
-    },
-    {
-      "editionId": "klawiter:edition/2886-1917-a",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 415,
-          "oa:start": 0
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/2886"
-        }
-      },
-      "flags": [
-        "missing-location"
-      ],
-      "headerLine": "'''[1917]'''",
-      "priority": "P1",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": null,
-        "location": null,
-        "pageCount": null,
-        "pageCountCandidate": null,
-        "publisher": null,
-        "series": null,
-        "year": "1917"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 2886,
-      "sourceSliceSha256": "1787ee036ea6b87b250eca5ccc40d420af646bfaacbe000a4e39f1c033642cd4"
     },
     {
       "editionId": "klawiter:edition/2886-2013-a",
@@ -2506,7 +1662,7 @@
         "location": null,
         "pageCount": null,
         "pageCountCandidate": null,
-        "publisher": "''Die Neue Zeitung",
+        "publisher": "Die Neue Zeitung",
         "series": "[München/Berlin/Frankfurt am Main]",
         "year": "1950"
       },
@@ -2530,7 +1686,7 @@
       "flags": [
         "missing-location",
         "header-series",
-        "normalized-page-count-notation"
+        "unnumbered-page-count"
       ],
       "headerLine": "'''[1931]: Privatdruck [Jaffé & Waldheim-Eberle, Wien]'''",
       "priority": "P1",
@@ -2538,7 +1694,7 @@
         "contestedClaim": null,
         "description": null,
         "location": null,
-        "pageCount": 12,
+        "pageCount": null,
         "pageCountCandidate": null,
         "publisher": "Privatdruck",
         "series": "[Jaffé & Waldheim-Eberle, Wien]",
@@ -2547,38 +1703,6 @@
       "reviewStatus": "proposed",
       "sourcePageId": 3996,
       "sourceSliceSha256": "c29067794e386f7a15ad9a0dcb198e1937cf6c6b0a0ecedd6c595f680b9718ad"
-    },
-    {
-      "editionId": "klawiter:edition/4101-1947-a",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 524,
-          "oa:start": 0
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/4101"
-        }
-      },
-      "flags": [
-        "missing-location"
-      ],
-      "headerLine": "'''[1947]: Beirut'''",
-      "priority": "P1",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": null,
-        "location": "Beirut",
-        "pageCount": null,
-        "pageCountCandidate": null,
-        "publisher": null,
-        "series": null,
-        "year": "1947"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 4101,
-      "sourceSliceSha256": "b7acd4a92895f30e26d548f96054aad32458972efad0a0d6aa603eb2858ab8ed"
     },
     {
       "editionId": "klawiter:edition/4269-1996-a",
@@ -2676,38 +1800,6 @@
       "reviewStatus": "proposed",
       "sourcePageId": 4344,
       "sourceSliceSha256": "dfb7f5cc1114fd6d481bb54d8d480e705c55d60ac8db9c705727db19339ecf47"
-    },
-    {
-      "editionId": "klawiter:edition/4353-1931-a",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 286,
-          "oa:start": 0
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/4353"
-        }
-      },
-      "flags": [
-        "missing-location"
-      ],
-      "headerLine": "'''[1931]: Stockholm'''",
-      "priority": "P1",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": null,
-        "location": "Stockholm",
-        "pageCount": null,
-        "pageCountCandidate": null,
-        "publisher": null,
-        "series": null,
-        "year": "1931"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 4353,
-      "sourceSliceSha256": "a891e3906d3cf4bb4ec66ef5bb2a9f70bd170099fe13ca6453478fe38c8ce9f2"
     },
     {
       "editionId": "klawiter:edition/4445-2015-a",
@@ -2967,6 +2059,38 @@
       "sourceSliceSha256": "a67be4528e6a3b2b12a66ae98e6ed8e0d484235bd4c71794791c43c832a87371"
     },
     {
+      "editionId": "klawiter:edition/9-1920-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 207,
+          "oa:start": 0
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/9"
+        }
+      },
+      "flags": [
+        "year-list"
+      ],
+      "headerLine": "'''[1920/1925/1928]:  Insel-Verlag, Leipzig'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Leipzig",
+        "pageCount": 219,
+        "pageCountCandidate": null,
+        "publisher": "Insel-Verlag",
+        "series": null,
+        "year": "1920"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 9,
+      "sourceSliceSha256": "e7855962a2e92514f9b38c41bc5abc5ef4889390cae0cd175e297f580813b281"
+    },
+    {
       "editionId": "klawiter:edition/9-1951-b",
       "evidence": {
         "@type": "oa:SpecificResource",
@@ -3095,36 +2219,68 @@
       "sourceSliceSha256": "a71ee3d3ba9b8238d1783477cd7a45ada3a382e1e595a9ea087877b2b73e294b"
     },
     {
-      "editionId": "klawiter:edition/36-1997-a",
+      "editionId": "klawiter:edition/36-1960-a",
       "evidence": {
         "@type": "oa:SpecificResource",
         "oa:hasSelector": {
           "@type": "oa:TextPositionSelector",
-          "oa:end": 8708,
-          "oa:start": 8391
+          "oa:end": 3577,
+          "oa:start": 3404
         },
         "oa:hasSource": {
           "@id": "klawiter:sourceText/36"
         }
       },
       "flags": [
-        "normalized-page-count-notation"
+        "year-list"
       ],
-      "headerLine": "'''[1997]: Fischer Taschenbuch Verlag, Frankfurt am Main'''",
+      "headerLine": "'''[1960/1964]: Deutscher Bücherbund, Düsseldorf'''",
       "priority": "P2",
       "proposedValues": {
         "contestedClaim": null,
         "description": null,
-        "location": "Frankfurt am Main",
-        "pageCount": 6,
+        "location": "Düsseldorf",
+        "pageCount": null,
         "pageCountCandidate": null,
-        "publisher": "Fischer Taschenbuch Verlag",
+        "publisher": "Deutscher Bücherbund",
         "series": null,
-        "year": "1997"
+        "year": "1960"
       },
       "reviewStatus": "proposed",
       "sourcePageId": 36,
-      "sourceSliceSha256": "81b140911373c4ec30b85791350c7bc6087e9b2107aa2b269019173b9a446b8a"
+      "sourceSliceSha256": "88dda7fc5c4ac868cfc50e7111abca20f451f7a6ee7fc7bbcf1820fa86024458"
+    },
+    {
+      "editionId": "klawiter:edition/40-2017-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 1584,
+          "oa:start": 1372
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/40"
+        }
+      },
+      "flags": [
+        "year-range"
+      ],
+      "headerLine": "'''[2017-2023]: Wien: Paul Zsolnay Verlag, Wien'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Wien",
+        "pageCount": null,
+        "pageCountCandidate": null,
+        "publisher": "Wien: Paul Zsolnay Verlag",
+        "series": null,
+        "year": "2017"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 40,
+      "sourceSliceSha256": "a173e70acac9eaa21466e4f18cf36e3ab9b1cdbe074b6ad08a032279b581455f"
     },
     {
       "editionId": "klawiter:edition/54-1981-c",
@@ -3551,6 +2707,38 @@
       "sourceSliceSha256": "7d63c9a560f1b35aceeb2b42a27147638f34aee90be64215ff77eabfef014202"
     },
     {
+      "editionId": "klawiter:edition/194-2000-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 1390,
+          "oa:start": 0
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/194"
+        }
+      },
+      "flags": [
+        "reprint-year"
+      ],
+      "headerLine": "'''[2000. Reprinted 2009]: Éditions Belfond, Paris'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Paris",
+        "pageCount": 152,
+        "pageCountCandidate": null,
+        "publisher": "Éditions Belfond",
+        "series": null,
+        "year": "2000"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 194,
+      "sourceSliceSha256": "cf1f525b383eeb47b702b273098c3bb2c7397b4db88ac6dfb2dba7bb4c67d22c"
+    },
+    {
       "editionId": "klawiter:edition/249-1988-b",
       "evidence": {
         "@type": "oa:SpecificResource",
@@ -3647,6 +2835,38 @@
       "sourceSliceSha256": "d4e72e7c5d98390f2eb2a6716e862a06ab8257d54db75a048d2db7ce572b7e3f"
     },
     {
+      "editionId": "klawiter:edition/279-1942-c",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 25313,
+          "oa:start": 22875
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/279"
+        }
+      },
+      "flags": [
+        "header-suffix"
+      ],
+      "headerLine": "'''[1942]'''. First printing: ''Schachnovelle''. 97p. 3 illustrations. Buenos Aires: Verlag Pigmalion, 1942",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": ". First printing: ''Schachnovelle''. 97p. 3 illustrations. Buenos Aires: Verlag Pigmalion, 1942",
+        "location": "Buenos Aires",
+        "pageCount": 97,
+        "pageCountCandidate": null,
+        "publisher": "Verlag Pigmalion",
+        "series": null,
+        "year": "1942"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 279,
+      "sourceSliceSha256": "6931e5f42c1d8efd5fc9a3861b7e567d70edc20d50605f29fa05d10f95a37841"
+    },
+    {
       "editionId": "klawiter:edition/279-1959-a",
       "evidence": {
         "@type": "oa:SpecificResource",
@@ -3677,6 +2897,134 @@
       "reviewStatus": "proposed",
       "sourcePageId": 279,
       "sourceSliceSha256": "944aba763f82b4e09ee6f72338338b638722934b661e768dfb37ebc9a5389d0f"
+    },
+    {
+      "editionId": "klawiter:edition/279-1960-c",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 25919,
+          "oa:start": 25732
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/279"
+        }
+      },
+      "flags": [
+        "header-suffix"
+      ],
+      "headerLine": "'''[1960]'''. “Die Herausforderung” in ''Über den Tag hinaus. Jahresgabe 1960/61 des Deutschen Bücherbundes''. Edited by Franz A. Hoyer. Stuttgart: Deutscher Bücherbund, 1960, pp. 87-92",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": ". “Die Herausforderung” in ''Über den Tag hinaus. Jahresgabe 1960/61 des Deutschen Bücherbundes''. Edited by Franz A. Hoyer. Stuttgart: Deutscher Bücherbund, 1960, pp. 87-92",
+        "location": "Stuttgart",
+        "pageCount": null,
+        "pageCountCandidate": null,
+        "publisher": "Deutscher Bücherbund",
+        "series": null,
+        "year": "1960"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 279,
+      "sourceSliceSha256": "5ef6aeb492475f11974209e036f4056716a6a6691eb7a80234d00bd8b736f582"
+    },
+    {
+      "editionId": "klawiter:edition/279-1964-b",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 26102,
+          "oa:start": 25919
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/279"
+        }
+      },
+      "flags": [
+        "header-suffix"
+      ],
+      "headerLine": "'''[1964]'''. \\\"Der Weltschachmeister\\\" in ''Lesestücke und Übersetzungen''. Compiled and edited by Johannes Schneider. 7th impression. Groningen: Noordhoff Verlag, 1964, pp. 91-92 ",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": ". \"Der Weltschachmeister\" in ''Lesestücke und Übersetzungen''. Compiled and edited by Johannes Schneider. 7th impression. Groningen: Noordhoff Verlag, 1964, pp. 91-92",
+        "location": "Groningen",
+        "pageCount": null,
+        "pageCountCandidate": null,
+        "publisher": "Noordhoff Verlag",
+        "series": null,
+        "year": "1964"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 279,
+      "sourceSliceSha256": "0ca5ee4df5614d1aaaecab61d64d1da724789d2bf79e1a96095ebb4fb3b6004a"
+    },
+    {
+      "editionId": "klawiter:edition/279-1969-b",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 26332,
+          "oa:start": 26102
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/279"
+        }
+      },
+      "flags": [
+        "header-suffix"
+      ],
+      "headerLine": "'''[1969]'''. “Schachnovelle” in ''Literatur und Widerstand. Anthologie europäischer Poesie und Prosa''. Edited by the Internationale Föderation der  in Widerstandskämpfer. Frankfurt am Main: Röderberg Verlag, 1969, pp. 434-440",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": ". “Schachnovelle” in ''Literatur und Widerstand. Anthologie europäischer Poesie und Prosa''. Edited by the Internationale Föderation der in Widerstandskämpfer. Frankfurt am Main: Röderberg Verlag, 1969, pp. 434-440",
+        "location": "Frankfurt am Main",
+        "pageCount": null,
+        "pageCountCandidate": null,
+        "publisher": "Röderberg Verlag",
+        "series": null,
+        "year": "1969"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 279,
+      "sourceSliceSha256": "c7e25623787677bb3c897f1de492d214fc410e06711bdbeb37211588746b39f5"
+    },
+    {
+      "editionId": "klawiter:edition/279-1970-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 26881,
+          "oa:start": 26332
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/279"
+        }
+      },
+      "flags": [
+        "header-suffix"
+      ],
+      "headerLine": "'''[1970]'''.  “Schachnovelle” [A summary of the story] in H. D. Tiesema. ''Der Rote Faden. Fünfzig Zusammenfassungen vielgelesener Werke aus der deutschen Literatur für Examenskandidaten Höherer Schulen, L. O.- und M. O.-Kandiaten''.  ",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": ". “Schachnovelle” [A summary of the story] in H. D. Tiesema. ''Der Rote Faden. Fünfzig Zusammenfassungen vielgelesener Werke aus der deutschen Literatur für Examenskandidaten Höherer Schulen, L. O.- und M. O.-Kandiaten''.",
+        "location": "Vaassen",
+        "pageCount": 234,
+        "pageCountCandidate": null,
+        "publisher": "Uitgeverij van Walraven B.V.",
+        "series": null,
+        "year": "1970"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 279,
+      "sourceSliceSha256": "c4b2315ef5e300783fcf6ecfdb8bbb542a99c6712bd0657a3b1ca8d1919b9cab"
     },
     {
       "editionId": "klawiter:edition/279-1974-a",
@@ -3724,7 +3072,7 @@
         }
       },
       "flags": [
-        "normalized-page-count-notation"
+        "unnumbered-page-count"
       ],
       "headerLine": "'''[1984]: Tigertheater, Berlin'''",
       "priority": "P2",
@@ -3732,7 +3080,7 @@
         "contestedClaim": null,
         "description": null,
         "location": "Berlin",
-        "pageCount": 14,
+        "pageCount": null,
         "pageCountCandidate": null,
         "publisher": "Tigertheater",
         "series": null,
@@ -3741,6 +3089,70 @@
       "reviewStatus": "proposed",
       "sourcePageId": 279,
       "sourceSliceSha256": "ac489606e841eaab175fa3b413ae765c866de36c7e58812a0fb966333b91e586"
+    },
+    {
+      "editionId": "klawiter:edition/279-1988-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 27362,
+          "oa:start": 27104
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/279"
+        }
+      },
+      "flags": [
+        "header-suffix"
+      ],
+      "headerLine": "'''[1988]'''. “Entscheidungskampf” in ''Kleine Bettlektüre für kluge Schachspieler. Literarische Schachzüge für alle, die ihren Geist beim königlichen Spiel erfrischen''. Selected and edited by Ulf Eisele. Bern/München/Wien: Scherz Verlag, 1988, pp. 97-109",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": ". “Entscheidungskampf” in ''Kleine Bettlektüre für kluge Schachspieler. Literarische Schachzüge für alle, die ihren Geist beim königlichen Spiel erfrischen''. Selected and edited by Ulf Eisele. Bern/München/Wien: Scherz Verlag, 1988, pp. 97-109",
+        "location": "Bern/München/Wien",
+        "pageCount": null,
+        "pageCountCandidate": null,
+        "publisher": "Scherz Verlag",
+        "series": null,
+        "year": "1988"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 279,
+      "sourceSliceSha256": "7fd8ce1e1fb40b8e8a08a8c5175c35897a62227114ecb92ac1bf09ac97733552"
+    },
+    {
+      "editionId": "klawiter:edition/279-1990-c",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 27553,
+          "oa:start": 27362
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/279"
+        }
+      },
+      "flags": [
+        "header-suffix"
+      ],
+      "headerLine": "'''[1990]'''. \\\"Schachnovelle\\\" in''Wahlfach Deutsch. Literatur''. Compiled and edited by R. Hazekamp & J. V. Zambon. Groningen: Wolters-Noordhoff Verlag, 1990 [Reprinted 1996], pp. 219-221",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": ". \"Schachnovelle\" in''Wahlfach Deutsch. Literatur''. Compiled and edited by R. Hazekamp & J. V. Zambon. Groningen: Wolters-Noordhoff Verlag, 1990 [Reprinted 1996], pp. 219-221",
+        "location": "Groningen",
+        "pageCount": null,
+        "pageCountCandidate": null,
+        "publisher": "Wolters-Noordhoff Verlag",
+        "series": null,
+        "year": "1990"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 279,
+      "sourceSliceSha256": "520174e7165eaefe0a885060e322300ce086c03569ea483b239fefa2f849e465"
     },
     {
       "editionId": "klawiter:edition/279-1994-a",
@@ -3756,7 +3168,7 @@
         }
       },
       "flags": [
-        "normalized-page-count-notation"
+        "unnumbered-page-count"
       ],
       "headerLine": "'''[1994]: Rokokotheater, Schwetzingen'''",
       "priority": "P2",
@@ -3764,7 +3176,7 @@
         "contestedClaim": null,
         "description": null,
         "location": "Schwetzingen",
-        "pageCount": 10,
+        "pageCount": null,
         "pageCountCandidate": null,
         "publisher": "Rokokotheater",
         "series": null,
@@ -3788,7 +3200,7 @@
         }
       },
       "flags": [
-        "normalized-page-count-notation"
+        "unnumbered-page-count"
       ],
       "headerLine": "'''[1996]: Noran Könyvkiadó, Budapest'''",
       "priority": "P2",
@@ -3796,7 +3208,7 @@
         "contestedClaim": null,
         "description": null,
         "location": "Budapest",
-        "pageCount": 2,
+        "pageCount": null,
         "pageCountCandidate": null,
         "publisher": "Noran Könyvkiadó",
         "series": null,
@@ -3805,6 +3217,200 @@
       "reviewStatus": "proposed",
       "sourcePageId": 279,
       "sourceSliceSha256": "fff200cc459e07771e0bc366a6fb2a79ed60125d1264d63d83f0f350c725fb7f"
+    },
+    {
+      "editionId": "klawiter:edition/279-2000-b",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 42014,
+          "oa:start": 41494
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/279"
+        }
+      },
+      "flags": [
+        "uncertain-year",
+        "year-range"
+      ],
+      "headerLine": "'''[2000-2001?]: Wydawnictwo Naukowe PAN, Warszawa'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Warszawa",
+        "pageCount": null,
+        "pageCountCandidate": null,
+        "publisher": "Wydawnictwo Naukowe PAN",
+        "series": null,
+        "year": "2000"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 279,
+      "sourceSliceSha256": "c7aa016582a2c8d946e05ce544a462d7329867da398e2017f8dc8917f4c1166d"
+    },
+    {
+      "editionId": "klawiter:edition/279-2002-c",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 28343,
+          "oa:start": 28075
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/279"
+        }
+      },
+      "flags": [
+        "header-suffix"
+      ],
+      "headerLine": "'''[2002]'''.  \\\"Die Schachnovelle\\\" in ''Wort und Sinn. Ein Lese- und literarisches Arbeitsbuch für die Jahrgangsstufe 9/10''. Edited by Peter Mettenleiter. Paderborn: Schöningh Verlag, (2002), pp. 288-290 Contains a photograph of Stefan Zweig and two illustrations",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": ". \"Die Schachnovelle\" in ''Wort und Sinn. Ein Lese- und literarisches Arbeitsbuch für die Jahrgangsstufe 9/10''. Edited by Peter Mettenleiter. Paderborn: Schöningh Verlag, (2002), pp. 288-290 Contains a photograph of Stefan Zweig and two illustrations",
+        "location": "Paderborn",
+        "pageCount": null,
+        "pageCountCandidate": null,
+        "publisher": "Schöningh Verlag",
+        "series": null,
+        "year": "2002"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 279,
+      "sourceSliceSha256": "0f0b102733be73282798e541b5acb86c33886c1758fa98042c3fd2f7b30da573"
+    },
+    {
+      "editionId": "klawiter:edition/279-2002-d",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 28591,
+          "oa:start": 28343
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/279"
+        }
+      },
+      "flags": [
+        "header-suffix"
+      ],
+      "headerLine": "'''[2002]'''. “Die Herausforderung” [A condensed version of the story] in ''Lust am Spielen. Lesebuch einer Leidenschaft''. Edited by Linda Walz and Gerhard Seidl. 269/(3)p. München: Piper Verlag, 2002 [Piper Taschenbuch, Nr. 3493], pp. 159-(182)",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": ". “Die Herausforderung” [A condensed version of the story] in ''Lust am Spielen. Lesebuch einer Leidenschaft''. Edited by Linda Walz and Gerhard Seidl. 269/(3)p. München: Piper Verlag, 2002 [Piper Taschenbuch, Nr. 3493], pp. 159-(182)",
+        "location": "München",
+        "pageCount": 269,
+        "pageCountCandidate": null,
+        "publisher": "Piper Verlag",
+        "series": null,
+        "year": "2002"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 279,
+      "sourceSliceSha256": "2faf675c1c85e8a0767660c4e09bf32ecb5d91f26e08b162ea8dc32482406978"
+    },
+    {
+      "editionId": "klawiter:edition/279-2009-c",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 28691,
+          "oa:start": 28591
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/279"
+        }
+      },
+      "flags": [
+        "header-suffix"
+      ],
+      "headerLine": "'''[2009]'''. Story read by Christoph Maria Herbst. 2 CDs. 146 minutes. Berlin: Argon Verlag, 2009",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": ". Story read by Christoph Maria Herbst. 2 CDs. 146 minutes. Berlin: Argon Verlag, 2009",
+        "location": "Berlin",
+        "pageCount": null,
+        "pageCountCandidate": null,
+        "publisher": "Argon Verlag",
+        "series": null,
+        "year": "2009"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 279,
+      "sourceSliceSha256": "a7e0a1a2d563ef901ce2e6f69eed39b079411ecc4f695ff3e3f49e7b9c779356"
+    },
+    {
+      "editionId": "klawiter:edition/289-1927-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 207,
+          "oa:start": 82
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/289"
+        }
+      },
+      "flags": [
+        "uncertain-year"
+      ],
+      "headerLine": "'''[1927?]: Österreichische Journal-Aktiengesellschaft, Wien'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Wien",
+        "pageCount": 82,
+        "pageCountCandidate": null,
+        "publisher": "Österreichische Journal-Aktiengesellschaft",
+        "series": null,
+        "year": "1927"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 289,
+      "sourceSliceSha256": "8fe7799394ecebab62f051ddfc3490f4c9a7cd51e08a99980fe4fc4c34d3fe1b"
+    },
+    {
+      "editionId": "klawiter:edition/289-1960-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 362,
+          "oa:start": 207
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/289"
+        }
+      },
+      "flags": [
+        "uncertain-year",
+        "year-range"
+      ],
+      "headerLine": "'''[1960-1969?]: Im Bertelsmann Lesering, Gütersloh '''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Gütersloh",
+        "pageCount": 126,
+        "pageCountCandidate": null,
+        "publisher": "Im Bertelsmann Lesering",
+        "series": null,
+        "year": "1960"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 289,
+      "sourceSliceSha256": "3d4838bd2a3aee744a796e9c54ac2c8d3eea5549f385c0f06dd0ce727b6e5e38"
     },
     {
       "editionId": "klawiter:edition/334-1999-a",
@@ -4159,6 +3765,38 @@
       "sourceSliceSha256": "09b4b7cf2e9e9519f0f2859e40366e221a94385c577749b379a9730a781336e1"
     },
     {
+      "editionId": "klawiter:edition/388-1923-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 228,
+          "oa:start": 0
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/388"
+        }
+      },
+      "flags": [
+        "year-list"
+      ],
+      "headerLine": "'''[1923, 1926 and 1928]: Brzoza/Bzshoza, Ṿarshe/Warszawa/Warsaw'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Ṿarshe/Warszawa/Warsaw",
+        "pageCount": 185,
+        "pageCountCandidate": null,
+        "publisher": "Brzoza/Bzshoza",
+        "series": null,
+        "year": "1923"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 388,
+      "sourceSliceSha256": "7ec7729a5b6ba59d8ff474deff008bd09ec881fc0d5d1cfd08cdceb207fafc73"
+    },
+    {
       "editionId": "klawiter:edition/401-1995-a",
       "evidence": {
         "@type": "oa:SpecificResource",
@@ -4172,7 +3810,7 @@
         }
       },
       "flags": [
-        "normalized-page-count-notation"
+        "unnumbered-page-count"
       ],
       "headerLine": "'''[1995]: Taiwan Maike Gufenyou Xian Gongse, T'aipei''' ",
       "priority": "P2",
@@ -4180,7 +3818,7 @@
         "contestedClaim": null,
         "description": null,
         "location": "T'aipei",
-        "pageCount": 28,
+        "pageCount": null,
         "pageCountCandidate": null,
         "publisher": "Taiwan Maike Gufenyou Xian Gongse",
         "series": null,
@@ -4189,6 +3827,38 @@
       "reviewStatus": "proposed",
       "sourcePageId": 401,
       "sourceSliceSha256": "a793821c050d2f5eb8db75ffd71c54555ccce7f1bb67e35ea55457632686b6f7"
+    },
+    {
+      "editionId": "klawiter:edition/426-1965-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 475,
+          "oa:start": 150
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/426"
+        }
+      },
+      "flags": [
+        "year-range"
+      ],
+      "headerLine": "'''[1965-1966]: Otokar Kerŝovani, Rijeka'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Rijeka",
+        "pageCount": 468,
+        "pageCountCandidate": null,
+        "publisher": "Otokar Kerŝovani",
+        "series": null,
+        "year": "1965"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 426,
+      "sourceSliceSha256": "d4e6f2af03bec92d87b74fa320ea8f022f670093419677c3d793cf6e9e25ae37"
     },
     {
       "editionId": "klawiter:edition/446-1979-a",
@@ -4479,6 +4149,38 @@
       "sourceSliceSha256": "1c42cdaf4650fa9d72366b612defa9f7b56e7c6931783493b2bad3e2301ad15e"
     },
     {
+      "editionId": "klawiter:edition/565-1940-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 195,
+          "oa:start": 0
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/565"
+        }
+      },
+      "flags": [
+        "uncertain-year"
+      ],
+      "headerLine": "'''[1940?]: Editura librărici Socec et  Co., Bucureşti'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Bucureşti",
+        "pageCount": 389,
+        "pageCountCandidate": null,
+        "publisher": "Editura librărici Socec et Co.",
+        "series": null,
+        "year": "1940"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 565,
+      "sourceSliceSha256": "1c4fcba8e41277f8193fb0086f545089fde80c5e824a62ce3dccb0abe63544ce"
+    },
+    {
       "editionId": "klawiter:edition/577-2004-a",
       "evidence": {
         "@type": "oa:SpecificResource",
@@ -4543,6 +4245,262 @@
       "sourceSliceSha256": "252fd26dda427bfdd0731f868d1f2a9601ebd1e8a1c83700c49c2528270417e8"
     },
     {
+      "editionId": "klawiter:edition/672-1979-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 7003,
+          "oa:start": 6652
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/672"
+        }
+      },
+      "flags": [
+        "year-list"
+      ],
+      "headerLine": "'''[1979/1980]: Progefi-Taurus Film, Paris'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Paris",
+        "pageCount": null,
+        "pageCountCandidate": null,
+        "publisher": "Progefi-Taurus Film",
+        "series": null,
+        "year": "1979"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 672,
+      "sourceSliceSha256": "b5218925a93ab4fa3d49ab53f5c8cf0e72c9b0f3ccc0cf746c694208c6625ce4"
+    },
+    {
+      "editionId": "klawiter:edition/687-2008-b",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 757,
+          "oa:start": 542
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/687"
+        }
+      },
+      "flags": [
+        "reprint-year"
+      ],
+      "headerLine": "'''[2008. Reprinted 2009]: Le Grand Livre du Mois, Paris'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Paris",
+        "pageCount": 172,
+        "pageCountCandidate": null,
+        "publisher": "Le Grand Livre du Mois",
+        "series": null,
+        "year": "2008"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 687,
+      "sourceSliceSha256": "1c05256ed8bf15d71c440b32da39757f876a4282989f9cbd74910c3a7a06ab41"
+    },
+    {
+      "editionId": "klawiter:edition/723-x-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 231,
+          "oa:start": 0
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/723"
+        }
+      },
+      "flags": [
+        "decade-year"
+      ],
+      "headerLine": "'''[1900s]: Vivliothēkē gia Olous, Athēna'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Athēna",
+        "pageCount": 112,
+        "pageCountCandidate": null,
+        "publisher": "Vivliothēkē gia Olous",
+        "series": null,
+        "year": null
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 723,
+      "sourceSliceSha256": "c08e27e2dc62d1b2259f61cc44e645e1b425deeae3798b5abf5ba78953b1f3dd"
+    },
+    {
+      "editionId": "klawiter:edition/726-x-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 113,
+          "oa:start": 0
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/726"
+        }
+      },
+      "flags": [
+        "decade-year"
+      ],
+      "headerLine": "'''[1900s]: Ekdoseis Gkovostēs, Athēna'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Athēna",
+        "pageCount": null,
+        "pageCountCandidate": null,
+        "publisher": "Ekdoseis Gkovostēs",
+        "series": null,
+        "year": null
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 726,
+      "sourceSliceSha256": "0d39f7528816786c6b76af9b5a8efbbf0a05abaf104dcfef865ebd26fa8ef0a0"
+    },
+    {
+      "editionId": "klawiter:edition/727-x-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 129,
+          "oa:start": 0
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/727"
+        }
+      },
+      "flags": [
+        "decade-year"
+      ],
+      "headerLine": "'''[1900s]: O. Kerameōs, Athēna'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Athēna",
+        "pageCount": null,
+        "pageCountCandidate": null,
+        "publisher": "O. Kerameōs",
+        "series": null,
+        "year": null
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 727,
+      "sourceSliceSha256": "e2b64bceaffc1b7d7c08f95710dda14c94a2da838889f661de0e2eaf04bf5661"
+    },
+    {
+      "editionId": "klawiter:edition/742-x-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 168,
+          "oa:start": 0
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/742"
+        }
+      },
+      "flags": [
+        "decade-year"
+      ],
+      "headerLine": "'''[1980s]: Ekdoseis Pella, Athēna'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Athēna",
+        "pageCount": 159,
+        "pageCountCandidate": null,
+        "publisher": "Ekdoseis Pella",
+        "series": null,
+        "year": null
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 742,
+      "sourceSliceSha256": "519de53f45d083cb9562279bd72eb035fdf1f270d901da9bf524fc5831361548"
+    },
+    {
+      "editionId": "klawiter:edition/742-x-b",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 342,
+          "oa:start": 168
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/742"
+        }
+      },
+      "flags": [
+        "decade-year"
+      ],
+      "headerLine": "'''[1990s]: Ekdoseis N. Damianos, Athēna'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Athēna",
+        "pageCount": 96,
+        "pageCountCandidate": null,
+        "publisher": "Ekdoseis N. Damianos",
+        "series": null,
+        "year": null
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 742,
+      "sourceSliceSha256": "ed4def7db1433120ef36eed4dafdfdf9435969f380dc7a48fb246778973f4863"
+    },
+    {
+      "editionId": "klawiter:edition/783-1911-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 185,
+          "oa:start": 0
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/783"
+        }
+      },
+      "flags": [
+        "year-list"
+      ],
+      "headerLine": "'''[1911/1930]: Insel-Verlag, Leipzig'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Leipzig",
+        "pageCount": 229,
+        "pageCountCandidate": null,
+        "publisher": "Insel-Verlag",
+        "series": null,
+        "year": "1911"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 783,
+      "sourceSliceSha256": "3aa5945c5ad773fb4f70bbd4e73a8c276a4fa3ac2e577c5f7fade1034d030bf1"
+    },
+    {
       "editionId": "klawiter:edition/786-1966-a",
       "evidence": {
         "@type": "oa:SpecificResource",
@@ -4575,6 +4533,135 @@
       "sourceSliceSha256": "4ac212ea2d0fc82709a40458f772120b96969bd37016a6dfe75d8b7423cd0e5e"
     },
     {
+      "editionId": "klawiter:edition/792-2005-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 409,
+          "oa:start": 202
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/792"
+        }
+      },
+      "flags": [
+        "reprint-year",
+        "unnumbered-page-count"
+      ],
+      "headerLine": "'''[2005. Reprinted 2006]: Schwartzkopff Buchwerke GmbH, Berlin'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Berlin",
+        "pageCount": null,
+        "pageCountCandidate": null,
+        "publisher": "Schwartzkopff Buchwerke GmbH",
+        "series": null,
+        "year": "2005"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 792,
+      "sourceSliceSha256": "8d3b51dace148b6e1a5cf8358bb9bd3b06bdd97bac92210fd1c3cc89bf4fb25e"
+    },
+    {
+      "editionId": "klawiter:edition/793-1857-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 12977,
+          "oa:start": 12897
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/793"
+        }
+      },
+      "flags": [
+        "header-suffix"
+      ],
+      "headerLine": "'''[1857]:''' ''Les Fleurs du mal''. 248p. Paris: Poulet-Malassis et de Broise",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": "''Les Fleurs du mal''. 248p. Paris: Poulet-Malassis et de Broise",
+        "location": "Paris",
+        "pageCount": 248,
+        "pageCountCandidate": null,
+        "publisher": "Poulet-Malassis et de Broise",
+        "series": null,
+        "year": "1857"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 793,
+      "sourceSliceSha256": "8b6ef0b2e0d648489b80ae5efa2a4e9026708e9fe36ba5527d3e2b76bd411dfc"
+    },
+    {
+      "editionId": "klawiter:edition/793-1861-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 13159,
+          "oa:start": 12977
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/793"
+        }
+      },
+      "flags": [
+        "header-suffix"
+      ],
+      "headerLine": "'''[1861]:''' ''Les Fleurs du mal''. 2nd edition, augmented with 35 new poems. Portrait of Baudelaire designed and engraved by Félix Braquemond. Paris: Poulet-Malassis et de Broise",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": "''Les Fleurs du mal''. 2nd edition, augmented with 35 new poems. Portrait of Baudelaire designed and engraved by Félix Braquemond. Paris: Poulet-Malassis et de Broise",
+        "location": "Paris",
+        "pageCount": null,
+        "pageCountCandidate": null,
+        "publisher": "Poulet-Malassis et de Broise",
+        "series": null,
+        "year": "1861"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 793,
+      "sourceSliceSha256": "e23f924d9d5208481e2f33889394d3c82e72a9b489773c0671356dd7b399c901"
+    },
+    {
+      "editionId": "klawiter:edition/793-2001-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 44563,
+          "oa:start": 13795
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/793"
+        }
+      },
+      "flags": [
+        "header-suffix"
+      ],
+      "headerLine": "'''[2001]:''' ''Les Fleurs du mal. Lecture intégrale''. Edited with an introduction and analyses of the poems by Mario Richter. 2 vols. [Vol. 1, pp. (7)-877. Vol. II, pp. (878)-1705]. Genève: Éditions Slatkine",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": "''Les Fleurs du mal. Lecture intégrale''. Edited with an introduction and analyses of the poems by Mario Richter. 2 vols. [Vol. 1, pp. (7)-877. Vol. II, pp. (878)-1705]. Genève: Éditions Slatkine",
+        "location": "Genève",
+        "pageCount": null,
+        "pageCountCandidate": null,
+        "publisher": "Éditions Slatkine",
+        "series": null,
+        "year": "2001"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 793,
+      "sourceSliceSha256": "a00d82ddf5206ebc1e7c50003486abc4891af8cdf770f3ae89de58666d418ff4"
+    },
+    {
       "editionId": "klawiter:edition/877-1979-a",
       "evidence": {
         "@type": "oa:SpecificResource",
@@ -4605,6 +4692,70 @@
       "reviewStatus": "proposed",
       "sourcePageId": 877,
       "sourceSliceSha256": "f38e4f9ec21bda18a4e1352da3c8ef942b06864a8580826c3a37955b99068c0a"
+    },
+    {
+      "editionId": "klawiter:edition/890-1970-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 1839,
+          "oa:start": 1408
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/890"
+        }
+      },
+      "flags": [
+        "year-range"
+      ],
+      "headerLine": "'''[1970-1971]: The Reader's Digest Association, Pleasantville, NY'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Pleasantville, NY",
+        "pageCount": null,
+        "pageCountCandidate": null,
+        "publisher": "The Reader's Digest Association",
+        "series": null,
+        "year": "1970"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 890,
+      "sourceSliceSha256": "b2a04e70d06c90123cb131b3e37a975466bfbe683d3705142f150c1523b8a0b0"
+    },
+    {
+      "editionId": "klawiter:edition/890-1987-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 3869,
+          "oa:start": 3514
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/890"
+        }
+      },
+      "flags": [
+        "year-range"
+      ],
+      "headerLine": "'''[1987-1989]: The Rader's Digest Association, Pleasantville, New York'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "New York",
+        "pageCount": null,
+        "pageCountCandidate": null,
+        "publisher": "The Rader's Digest Association, Pleasantville",
+        "series": null,
+        "year": "1987"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 890,
+      "sourceSliceSha256": "c2e8ec8ba79793837335a1a8b272ca3faf2632ce3384bf3d31bb15a1ba4402e0"
     },
     {
       "editionId": "klawiter:edition/892-2010-a",
@@ -4640,6 +4791,70 @@
       "reviewStatus": "proposed",
       "sourcePageId": 892,
       "sourceSliceSha256": "76eff9ea231f113dd7ca6499fe0b143b42632355615896396d2d38772ffe9788"
+    },
+    {
+      "editionId": "klawiter:edition/914-1935-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 260,
+          "oa:start": 0
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/914"
+        }
+      },
+      "flags": [
+        "year-list"
+      ],
+      "headerLine": "'''[1935/1936]: ''Marianne'', Paris'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Paris",
+        "pageCount": null,
+        "pageCountCandidate": null,
+        "publisher": "Marianne",
+        "series": null,
+        "year": "1935"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 914,
+      "sourceSliceSha256": "860a72ed7a9deb5d9588aa0eab556b9c7a7a765515a92237dd9ba92fe832d1b7"
+    },
+    {
+      "editionId": "klawiter:edition/914-x-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 1949,
+          "oa:start": 1847
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/914"
+        }
+      },
+      "flags": [
+        "decade-year"
+      ],
+      "headerLine": "'''[1990s]: Éditions Bernard Grasset, Paris'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Paris",
+        "pageCount": 411,
+        "pageCountCandidate": null,
+        "publisher": "Éditions Bernard Grasset",
+        "series": null,
+        "year": null
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 914,
+      "sourceSliceSha256": "5d87263213f11ba2e1feec3465699eb0d944964dcc7941deefb3907c746b3966"
     },
     {
       "editionId": "klawiter:edition/916-1989-a",
@@ -4832,6 +5047,38 @@
       "reviewStatus": "proposed",
       "sourcePageId": 922,
       "sourceSliceSha256": "7880edf451f3d636f70aaaa952da6d2594e0a1a54f3cbb9565be156fba61343f"
+    },
+    {
+      "editionId": "klawiter:edition/934-1963-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 1832,
+          "oa:start": 1618
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/934"
+        }
+      },
+      "flags": [
+        "reprint-year"
+      ],
+      "headerLine": "'''[1963. Reprinted 1977]: Narodna Kultura, Sofija'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Sofija",
+        "pageCount": 549,
+        "pageCountCandidate": null,
+        "publisher": "Narodna Kultura",
+        "series": null,
+        "year": "1963"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 934,
+      "sourceSliceSha256": "237f725114e0245fe8fd6806ea2a540405f5cdc269f1059978845bdadfa18e15"
     },
     {
       "editionId": "klawiter:edition/1575-1992-a",
@@ -6025,6 +6272,102 @@
       "sourceSliceSha256": "46dd8de0316fe4e13080bcc79925b1e194358adbaf11abeaf40a00df404b9aad"
     },
     {
+      "editionId": "klawiter:edition/1915-1962-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 316,
+          "oa:start": 0
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/1915"
+        }
+      },
+      "flags": [
+        "year-range"
+      ],
+      "headerLine": "'''[1962-1976]: Izdatel’stvo “Nauka”, Moskva''' ",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Moskva",
+        "pageCount": null,
+        "pageCountCandidate": null,
+        "publisher": "Izdatel’stvo “Nauka”",
+        "series": null,
+        "year": "1962"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 1915,
+      "sourceSliceSha256": "839e74fe25e9de3f11e20578ba07b6136eccb448c4f99b7dd7adbb6b66cca06a"
+    },
+    {
+      "editionId": "klawiter:edition/1915-1981-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 666,
+          "oa:start": 316
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/1915"
+        }
+      },
+      "flags": [
+        "header-series"
+      ],
+      "headerLine": "'''[1981]:  Izdatel’stvo “Pravda”, Moskva''' [Reprinted 1982, 1988, 1991]",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Moskva",
+        "pageCount": null,
+        "pageCountCandidate": null,
+        "publisher": "Izdatel’stvo “Pravda”",
+        "series": "[Reprinted 1982, 1988, 1991]",
+        "year": "1981"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 1915,
+      "sourceSliceSha256": "78a7d97a1654111ce3381fdaafad72f9ae854e15f2eb13e45cd67f2f4f2d24e2"
+    },
+    {
+      "editionId": "klawiter:edition/1925-1982-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 350,
+          "oa:start": 0
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/1925"
+        }
+      },
+      "flags": [
+        "year-range"
+      ],
+      "headerLine": "'''[1982-1984 edition]: Izdatel'stvo \\\"Khudozhestvennaia literature\\\", Moskva'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Moskva",
+        "pageCount": 492,
+        "pageCountCandidate": null,
+        "publisher": "Izdatel'stvo \"Khudozhestvennaia literature\"",
+        "series": null,
+        "year": "1982"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 1925,
+      "sourceSliceSha256": "f72249d82be3ff0846d010ead0aeab0d3a49a042a6e3ad1128e36a405e85c5b0"
+    },
+    {
       "editionId": "klawiter:edition/2157-1958-a",
       "evidence": {
         "@type": "oa:SpecificResource",
@@ -6087,6 +6430,70 @@
       "reviewStatus": "proposed",
       "sourcePageId": 2157,
       "sourceSliceSha256": "c5c2742e4ee9c2e0cc9b606e0f991492a3c47bbec9111d246caaba910bfdb048"
+    },
+    {
+      "editionId": "klawiter:edition/2184-1965-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 1244,
+          "oa:start": 0
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/2184"
+        }
+      },
+      "flags": [
+        "year-range"
+      ],
+      "headerLine": "'''[1965-1972]: Kindler Verlag, Zürich'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Zürich",
+        "pageCount": null,
+        "pageCountCandidate": null,
+        "publisher": "Kindler Verlag",
+        "series": null,
+        "year": "1965"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 2184,
+      "sourceSliceSha256": "7fb166000a6212e6aba61055912f962ada84b8df6d0eb0ba03216e7ab924dd08"
+    },
+    {
+      "editionId": "klawiter:edition/2184-1988-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 2361,
+          "oa:start": 1518
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/2184"
+        }
+      },
+      "flags": [
+        "year-range"
+      ],
+      "headerLine": "'''[1988-1992]: Kindler Verlag, München'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "München",
+        "pageCount": null,
+        "pageCountCandidate": null,
+        "publisher": "Kindler Verlag",
+        "series": null,
+        "year": "1988"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 2184,
+      "sourceSliceSha256": "777614adae15679ba6e42c5fea73f743d91b0a3bd7638f7593c9ec4c188ce1e2"
     },
     {
       "editionId": "klawiter:edition/2260-1987-a",
@@ -6167,7 +6574,7 @@
       },
       "flags": [
         "header-series",
-        "normalized-page-count-notation"
+        "unnumbered-page-count"
       ],
       "headerLine": "'''[1986]: Magaryf, Ashkhabad [Ashgabat]'''",
       "priority": "P2",
@@ -6175,7 +6582,7 @@
         "contestedClaim": null,
         "description": null,
         "location": "Ashkhabad",
-        "pageCount": 2,
+        "pageCount": null,
         "pageCountCandidate": null,
         "publisher": "Magaryf",
         "series": "[Ashgabat]",
@@ -6248,6 +6655,70 @@
       "reviewStatus": "proposed",
       "sourcePageId": 2485,
       "sourceSliceSha256": "2fb9f66aefee7aeed48722fd50edbe0a32e345c2ccce05eb9409788b7f5344b4"
+    },
+    {
+      "editionId": "klawiter:edition/2549-1996-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 148,
+          "oa:start": 0
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/2549"
+        }
+      },
+      "flags": [
+        "year-list"
+      ],
+      "headerLine": "'''[1996/2011]: Éditions Belfond, Paris'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Paris",
+        "pageCount": 599,
+        "pageCountCandidate": null,
+        "publisher": "Éditions Belfond",
+        "series": null,
+        "year": "1996"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 2549,
+      "sourceSliceSha256": "a5e244da4e96fcefb552634c64ef4abbd43e45447933440454c120f42622eb9e"
+    },
+    {
+      "editionId": "klawiter:edition/2567-x-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 440,
+          "oa:start": 317
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/2567"
+        }
+      },
+      "flags": [
+        "decade-year"
+      ],
+      "headerLine": "'''[1900s]: Ekdoseis Dēm. Darema, Athēna'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Athēna",
+        "pageCount": 388,
+        "pageCountCandidate": null,
+        "publisher": "Ekdoseis Dēm. Darema",
+        "series": null,
+        "year": null
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 2567,
+      "sourceSliceSha256": "b9c9476e07983d379306a66c87b8f266e374161b9b130ddc177d1f63c0185c81"
     },
     {
       "editionId": "klawiter:edition/2589-1958-a",
@@ -6410,6 +6881,70 @@
       "sourceSliceSha256": "a362ef83a59222f0b395797cb828ccb001c8a4d594f59746b75e36150de34885"
     },
     {
+      "editionId": "klawiter:edition/2595-1999-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 4094,
+          "oa:start": 3890
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/2595"
+        }
+      },
+      "flags": [
+        "year-list"
+      ],
+      "headerLine": "'''[1999/2000]: Izdatel'stvo \\\"Eksmo-Press\\\", Moskva'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Moskva",
+        "pageCount": null,
+        "pageCountCandidate": null,
+        "publisher": "Izdatel'stvo \"Eksmo-Press\"",
+        "series": null,
+        "year": "1999"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 2595,
+      "sourceSliceSha256": "e7bbc929242bdb79b1f6c6637c9044526836bcce66d44c641bb140b19a59ab8b"
+    },
+    {
+      "editionId": "klawiter:edition/2595-2009-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 5517,
+          "oa:start": 5211
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/2595"
+        }
+      },
+      "flags": [
+        "year-list"
+      ],
+      "headerLine": "'''[2009/2010]: Izdatel'stvo \\\"AST\\\", Moskva'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Moskva",
+        "pageCount": null,
+        "pageCountCandidate": null,
+        "publisher": "Izdatel'stvo \"AST\"",
+        "series": null,
+        "year": "2009"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 2595,
+      "sourceSliceSha256": "74bfac5ee0bd177a3912fc5f100cd4831c83bc13eab2c594976d500dd9077623"
+    },
+    {
       "editionId": "klawiter:edition/2689-1964-a",
       "evidence": {
         "@type": "oa:SpecificResource",
@@ -6506,6 +7041,70 @@
       "sourceSliceSha256": "f8f197c679530804fa2147dbdbabe96a636f621517090a70ce0673354e9cc8b9"
     },
     {
+      "editionId": "klawiter:edition/2845-1952-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 5413,
+          "oa:start": 0
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/2845"
+        }
+      },
+      "flags": [
+        "year-range"
+      ],
+      "headerLine": "'''[1952-1978]: Editorial Juventud, Barcelona'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Barcelona",
+        "pageCount": null,
+        "pageCountCandidate": null,
+        "publisher": "Editorial Juventud",
+        "series": null,
+        "year": "1952"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 2845,
+      "sourceSliceSha256": "c0eeae534baf50c8bca6264a07e293647c4c549dadb1e76d79215e317f0004f7"
+    },
+    {
+      "editionId": "klawiter:edition/2861-1929-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 395,
+          "oa:start": 0
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/2861"
+        }
+      },
+      "flags": [
+        "year-range"
+      ],
+      "headerLine": "'''[1929-1930]: George Allen & Unwin Ltd., London'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "London",
+        "pageCount": null,
+        "pageCountCandidate": null,
+        "publisher": "George Allen & Unwin Ltd.",
+        "series": null,
+        "year": "1929"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 2861,
+      "sourceSliceSha256": "ad23764bb5ce72fd26d971d93fd9061da26d308bbeaf11aca227f8a508345f15"
+    },
+    {
       "editionId": "klawiter:edition/2894-1999-a",
       "evidence": {
         "@type": "oa:SpecificResource",
@@ -6536,6 +7135,38 @@
       "reviewStatus": "proposed",
       "sourcePageId": 2894,
       "sourceSliceSha256": "82a2638d0e4f05a6f64928fe3827a5b3dc69eb808a05bd1d9280c6b537d897b9"
+    },
+    {
+      "editionId": "klawiter:edition/2989-1960-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 4720,
+          "oa:start": 4483
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/2989"
+        }
+      },
+      "flags": [
+        "reprint-year"
+      ],
+      "headerLine": "'''[1960. Reprinted 1963]: Editora Delta, Rio de Janeiro''' ",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Rio de Janeiro",
+        "pageCount": null,
+        "pageCountCandidate": null,
+        "publisher": "Editora Delta",
+        "series": null,
+        "year": "1960"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 2989,
+      "sourceSliceSha256": "1da3c479be2ef53a18bf09e4074395647a6b8bda2d3d470807e712e6bd854f7a"
     },
     {
       "editionId": "klawiter:edition/3080-1937-b",
@@ -6602,6 +7233,295 @@
       "sourceSliceSha256": "f97142dd39ebb06d8f0206e9ff17dfdd58d52106325d83c4d52a905b1459f3d2"
     },
     {
+      "editionId": "klawiter:edition/3119-1952-b",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 1337,
+          "oa:start": 1050
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/3119"
+        }
+      },
+      "flags": [
+        "year-range"
+      ],
+      "headerLine": "'''[1952-1955]: Editorial Juventud, Barcelona'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Barcelona",
+        "pageCount": null,
+        "pageCountCandidate": null,
+        "publisher": "Editorial Juventud",
+        "series": null,
+        "year": "1952"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 3119,
+      "sourceSliceSha256": "6e9ff990f58c813a89eb5554815fb0b911f8d00c188ca7e318bc6867ec31ce61"
+    },
+    {
+      "editionId": "klawiter:edition/3430-x-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 160,
+          "oa:start": 0
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/3430"
+        }
+      },
+      "flags": [
+        "decade-year"
+      ],
+      "headerLine": "'''[1900s]: Diethneis Ekdoseis Delēchryso, Athēna'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Athēna",
+        "pageCount": 385,
+        "pageCountCandidate": null,
+        "publisher": "Diethneis Ekdoseis Delēchryso",
+        "series": null,
+        "year": null
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 3430,
+      "sourceSliceSha256": "979d394b4194de8e7daff2501e0b9285b154c86b3d06457369cfa87649175a57"
+    },
+    {
+      "editionId": "klawiter:edition/3438-x-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 165,
+          "oa:start": 0
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/3438"
+        }
+      },
+      "flags": [
+        "decade-year"
+      ],
+      "headerLine": "'''[1900s]: Diethneis Ekdoseis, Athēna'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Athēna",
+        "pageCount": 293,
+        "pageCountCandidate": null,
+        "publisher": "Diethneis Ekdoseis",
+        "series": null,
+        "year": null
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 3438,
+      "sourceSliceSha256": "34bdf76d600d414df875743fc573fce498cdaa0a9598dc0c42f121752a4a8f74"
+    },
+    {
+      "editionId": "klawiter:edition/3438-x-b",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 341,
+          "oa:start": 165
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/3438"
+        }
+      },
+      "flags": [
+        "decade-year"
+      ],
+      "headerLine": "'''[1900s]: Diethneis Ekdoseis Delechryso, Athēna'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Athēna",
+        "pageCount": 385,
+        "pageCountCandidate": null,
+        "publisher": "Diethneis Ekdoseis Delechryso",
+        "series": null,
+        "year": null
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 3438,
+      "sourceSliceSha256": "44642ed2b5d2c09ded993882f1b3ccc6aa50c8e41fc85792fa5069f02c4b1d98"
+    },
+    {
+      "editionId": "klawiter:edition/3453-x-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 301,
+          "oa:start": 151
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/3453"
+        }
+      },
+      "flags": [
+        "decade-year"
+      ],
+      "headerLine": "'''[1900s]: Ekdoseis D. Darema, Athēna'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Athēna",
+        "pageCount": 310,
+        "pageCountCandidate": null,
+        "publisher": "Ekdoseis D. Darema",
+        "series": null,
+        "year": null
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 3453,
+      "sourceSliceSha256": "21b7a72d57400b63c4fa348f4ffe0a6d945f1f36f1b02c66068baeab657c11d3"
+    },
+    {
+      "editionId": "klawiter:edition/3453-x-b",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 519,
+          "oa:start": 301
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/3453"
+        }
+      },
+      "flags": [
+        "decade-year"
+      ],
+      "headerLine": "'''[1900s]: Ekdoseis \\\"Alma\\\", Athēna'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Athēna",
+        "pageCount": 187,
+        "pageCountCandidate": null,
+        "publisher": "Ekdoseis \"Alma\"",
+        "series": null,
+        "year": null
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 3453,
+      "sourceSliceSha256": "f0f4345167bf49d8c21627c1707a286845950c8c04c4491c39bd29892abd58d5"
+    },
+    {
+      "editionId": "klawiter:edition/3472-x-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 177,
+          "oa:start": 0
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/3472"
+        }
+      },
+      "flags": [
+        "decade-year"
+      ],
+      "headerLine": "'''[1900s]: Ekdoseis Technē, Athēna'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Athēna",
+        "pageCount": 88,
+        "pageCountCandidate": null,
+        "publisher": "Ekdoseis Technē",
+        "series": null,
+        "year": null
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 3472,
+      "sourceSliceSha256": "a4d0ebfc09fc2436cdc691bb38837b3e2483a6198247bee4fc640ccd4e417d2e"
+    },
+    {
+      "editionId": "klawiter:edition/3475-x-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 448,
+          "oa:start": 299
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/3475"
+        }
+      },
+      "flags": [
+        "decade-year"
+      ],
+      "headerLine": "'''[1900s]: Ekdoseis Darema, Athēna'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Athēna",
+        "pageCount": 171,
+        "pageCountCandidate": null,
+        "publisher": "Ekdoseis Darema",
+        "series": null,
+        "year": null
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 3475,
+      "sourceSliceSha256": "974ba0117bc931a28f113473a8531dd138b95341eede1a4faad62fe76f4fa2d2"
+    },
+    {
+      "editionId": "klawiter:edition/3475-x-b",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 718,
+          "oa:start": 448
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/3475"
+        }
+      },
+      "flags": [
+        "decade-year",
+        "header-series"
+      ],
+      "headerLine": "'''[1900s]: Ekdoseis Oikonomou, Athēna [?]'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Athēna",
+        "pageCount": 206,
+        "pageCountCandidate": null,
+        "publisher": "Ekdoseis Oikonomou",
+        "series": "[?]",
+        "year": null
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 3475,
+      "sourceSliceSha256": "d14be9bb771526c0adf24caa33fa2229be2a08e9a7e9c27d6f95c820b9010830"
+    },
+    {
       "editionId": "klawiter:edition/3503-1971-a",
       "evidence": {
         "@type": "oa:SpecificResource",
@@ -6615,7 +7535,7 @@
         }
       },
       "flags": [
-        "normalized-page-count-notation"
+        "unnumbered-page-count"
       ],
       "headerLine": "'''[1971]: Papyros Press, Athēna'''",
       "priority": "P2",
@@ -6623,7 +7543,7 @@
         "contestedClaim": null,
         "description": null,
         "location": "Athēna",
-        "pageCount": 1,
+        "pageCount": null,
         "pageCountCandidate": null,
         "publisher": "Papyros Press",
         "series": null,
@@ -6632,6 +7552,166 @@
       "reviewStatus": "proposed",
       "sourcePageId": 3503,
       "sourceSliceSha256": "b30a3bdb2f10e1a20c4d9faccd1bf2562b5a6a600665fdf04d92632bd3e6503d"
+    },
+    {
+      "editionId": "klawiter:edition/3503-x-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 159,
+          "oa:start": 0
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/3503"
+        }
+      },
+      "flags": [
+        "decade-year"
+      ],
+      "headerLine": "'''[1900s]: Ekdotes Darema, Athēna'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Athēna",
+        "pageCount": 552,
+        "pageCountCandidate": null,
+        "publisher": "Ekdotes Darema",
+        "series": null,
+        "year": null
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 3503,
+      "sourceSliceSha256": "727305850353eaf7620d532d036af0afe7496ab74ee10a44324f4ba4a5863087"
+    },
+    {
+      "editionId": "klawiter:edition/3503-x-b",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 334,
+          "oa:start": 159
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/3503"
+        }
+      },
+      "flags": [
+        "decade-year"
+      ],
+      "headerLine": "'''[1900s]: Ekdotes Romantsou, Athēna'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Athēna",
+        "pageCount": 351,
+        "pageCountCandidate": null,
+        "publisher": "Ekdotes Romantsou",
+        "series": null,
+        "year": null
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 3503,
+      "sourceSliceSha256": "97e174dbb48ca348f4f747b757847c5b737c4f8d08506ca700342d7d1cdac843"
+    },
+    {
+      "editionId": "klawiter:edition/3503-x-c",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 529,
+          "oa:start": 334
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/3503"
+        }
+      },
+      "flags": [
+        "decade-year"
+      ],
+      "headerLine": "'''[1900s]: Ekdotes Nkobostes, Athena'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Athena",
+        "pageCount": 429,
+        "pageCountCandidate": null,
+        "publisher": "Ekdotes Nkobostes",
+        "series": null,
+        "year": null
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 3503,
+      "sourceSliceSha256": "b438c1930097c7106f782ef8f50383dd07e4c34a42cc77e4fb22370c38745c1f"
+    },
+    {
+      "editionId": "klawiter:edition/3508-x-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 110,
+          "oa:start": 0
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/3508"
+        }
+      },
+      "flags": [
+        "decade-year"
+      ],
+      "headerLine": "'''[1900s]: Ekdoseis Gkovostē, Athēna'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Athēna",
+        "pageCount": 187,
+        "pageCountCandidate": null,
+        "publisher": "Ekdoseis Gkovostē",
+        "series": null,
+        "year": null
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 3508,
+      "sourceSliceSha256": "7fc5b92b6182e03293d34eaeb3c2af1be1df75afd61b673cf354922374d9ce92"
+    },
+    {
+      "editionId": "klawiter:edition/3508-x-b",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 318,
+          "oa:start": 110
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/3508"
+        }
+      },
+      "flags": [
+        "decade-year"
+      ],
+      "headerLine": "'''[1900s]: Ekdoseis \\\"Neas Logotechvias\\\", Athēna'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Athēna",
+        "pageCount": 144,
+        "pageCountCandidate": null,
+        "publisher": "Ekdoseis \"Neas Logotechvias\"",
+        "series": null,
+        "year": null
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 3508,
+      "sourceSliceSha256": "0436a94a901de2472169c71b979cffb43e0e921dde39d51b0747b6163335a2d9"
     },
     {
       "editionId": "klawiter:edition/3612-2016-a",
@@ -7349,7 +8429,7 @@
         "@type": "oa:SpecificResource",
         "oa:hasSelector": {
           "@type": "oa:TextPositionSelector",
-          "oa:end": 636,
+          "oa:end": 444,
           "oa:start": 216
         },
         "oa:hasSource": {
@@ -7373,7 +8453,40 @@
       },
       "reviewStatus": "proposed",
       "sourcePageId": 4165,
-      "sourceSliceSha256": "5364bd2c2b45011c295cfdca0efcc675a2fd96791a8eb7e2bfc03bf712d378ed"
+      "sourceSliceSha256": "b0d0cba57278f7ea860ac36bee90bc1c17e6d9bafb35e7e0a9c8611463e676ea"
+    },
+    {
+      "editionId": "klawiter:edition/4165-x-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 636,
+          "oa:start": 444
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/4165"
+        }
+      },
+      "flags": [
+        "bounded-year",
+        "header-series"
+      ],
+      "headerLine": "'''[pre1969]: Maṭābi' Dār al-Kashshāf, Bairūt [Beirut]'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Bairūt",
+        "pageCount": null,
+        "pageCountCandidate": null,
+        "publisher": "Maṭābi' Dār al-Kashshāf",
+        "series": "[Beirut]",
+        "year": null
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 4165,
+      "sourceSliceSha256": "66ed1ef5a3055509c8abb20824c8607f3f564daa545d470b078fca192f226ba8"
     },
     {
       "editionId": "klawiter:edition/4169-1949-a",
@@ -8689,6 +9802,71 @@
       "sourceSliceSha256": "a1b34dbac28f61726d0f0214ef2d814d511f7e8550854799adf02894a48dbcb0"
     },
     {
+      "editionId": "klawiter:edition/4516-1948-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 293,
+          "oa:start": 0
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/4516"
+        }
+      },
+      "flags": [
+        "year-list",
+        "header-series"
+      ],
+      "headerLine": "'''[1948/49]: Ās̲ār-i Jāvīdān, Tihrān [Tehran]'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Tihrān",
+        "pageCount": 364,
+        "pageCountCandidate": null,
+        "publisher": "Ās̲ār-i Jāvīdān",
+        "series": "[Tehran]",
+        "year": "1948"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 4516,
+      "sourceSliceSha256": "80a4f67a0bb21c1b1a889d9dc7252647bad7edf68fea5af141292fb08685836d"
+    },
+    {
+      "editionId": "klawiter:edition/4516-1984-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 549,
+          "oa:start": 293
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/4516"
+        }
+      },
+      "flags": [
+        "header-series"
+      ],
+      "headerLine": "'''[1984]: Kamāngīr, Tihrān [Tehran]'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Tihrān",
+        "pageCount": 388,
+        "pageCountCandidate": null,
+        "publisher": "Kamāngīr",
+        "series": "[Tehran]",
+        "year": "1984"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 4516,
+      "sourceSliceSha256": "24510c2620d83d304d22d02fa358abdfd17fd7bc9c6667fd7694bb9dfba40546"
+    },
+    {
       "editionId": "klawiter:edition/4552-1948-a",
       "evidence": {
         "@type": "oa:SpecificResource",
@@ -9348,7 +10526,7 @@
         }
       },
       "flags": [
-        "normalized-page-count-notation"
+        "unnumbered-page-count"
       ],
       "headerLine": "'''[1995]: S. Fischer Verlag, Frankfurt am Main'''",
       "priority": "P2",
@@ -9360,7 +10538,7 @@
         "contestedClaim": null,
         "description": null,
         "location": "Frankfurt am Main",
-        "pageCount": 80,
+        "pageCount": null,
         "pageCountCandidate": null,
         "publisher": "S. Fischer Verlag",
         "series": null,
@@ -9497,6 +10675,38 @@
       "reviewStatus": "proposed",
       "sourcePageId": 5006,
       "sourceSliceSha256": "18def7eb5de95f941b0e04a2a5745b4f35b0f7d38e28037fd5de19db7b8fdb58"
+    },
+    {
+      "editionId": "klawiter:edition/5094-1948-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 378,
+          "oa:start": 151
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/5094"
+        }
+      },
+      "flags": [
+        "year-list"
+      ],
+      "headerLine": "'''[1948/49]: Ts. Lainman, Tel Aviv'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Tel Aviv",
+        "pageCount": null,
+        "pageCountCandidate": null,
+        "publisher": "Ts. Lainman",
+        "series": null,
+        "year": "1948"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 5094,
+      "sourceSliceSha256": "b17182b68d81dcb7dafadc030ca4eaf50213c51985cd844e2bff24dbb49b407c"
     },
     {
       "editionId": "klawiter:edition/5117-1937-a",
@@ -10745,6 +11955,134 @@
       "reviewStatus": "proposed",
       "sourcePageId": 6300,
       "sourceSliceSha256": "a003638f8bc1def0561fe6446122bc665e2f2862e3b6f0c5b5c632050880d690"
+    },
+    {
+      "editionId": "klawiter:edition/6378-1913-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 10067,
+          "oa:start": 9765
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/6378"
+        }
+      },
+      "flags": [
+        "year-list"
+      ],
+      "headerLine": "'''[1913 & 1923]: Insel-Verlag, Leipzig'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Leipzig",
+        "pageCount": 174,
+        "pageCountCandidate": null,
+        "publisher": "Insel-Verlag",
+        "series": null,
+        "year": "1913"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 6378,
+      "sourceSliceSha256": "3de673e9284f49199ee87e35212b23b0f875652cb857cd55204cf73ad820c367"
+    },
+    {
+      "editionId": "klawiter:edition/6477-1907-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 1069,
+          "oa:start": 574
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/6477"
+        }
+      },
+      "flags": [
+        "reprint-year"
+      ],
+      "headerLine": "'''[1907. Reprinted 1911]: Schuster & Loeffler Verlag, Berlin/Leipzig'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Berlin/Leipzig",
+        "pageCount": 112,
+        "pageCountCandidate": null,
+        "publisher": "Schuster & Loeffler Verlag",
+        "series": null,
+        "year": "1907"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 6477,
+      "sourceSliceSha256": "1481bf02403249ed636b6e15f8052ab1aaf8a45a4e3aa6c25d17156a7f265bc8"
+    },
+    {
+      "editionId": "klawiter:edition/6493-1944-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 723,
+          "oa:start": 0
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/6493"
+        }
+      },
+      "flags": [
+        "copyright-year"
+      ],
+      "headerLine": "'''[1944, c. 1943]: The Jewish Publication Society of America, Philadelphia'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Philadelphia",
+        "pageCount": 555,
+        "pageCountCandidate": null,
+        "publisher": "The Jewish Publication Society of America",
+        "series": null,
+        "year": "1944"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 6493,
+      "sourceSliceSha256": "5e197b02ecca0c338d7d566a2b087f57fdd16193f6e5e060369b8a75b6593837"
+    },
+    {
+      "editionId": "klawiter:edition/6676-1927-a",
+      "evidence": {
+        "@type": "oa:SpecificResource",
+        "oa:hasSelector": {
+          "@type": "oa:TextPositionSelector",
+          "oa:end": 191,
+          "oa:start": 0
+        },
+        "oa:hasSource": {
+          "@id": "klawiter:sourceText/6676"
+        }
+      },
+      "flags": [
+        "copyright-year"
+      ],
+      "headerLine": "'''[1927, c 1915]: Deutsche Buchgemeinschaft, Berlin'''",
+      "priority": "P2",
+      "proposedValues": {
+        "contestedClaim": null,
+        "description": null,
+        "location": "Berlin",
+        "pageCount": 361,
+        "pageCountCandidate": null,
+        "publisher": "Deutsche Buchgemeinschaft",
+        "series": null,
+        "year": "1927"
+      },
+      "reviewStatus": "proposed",
+      "sourcePageId": 6676,
+      "sourceSliceSha256": "03d3346f0fc57e5f86dec7fe5b9ba042202dfb66dfc4f88a8a22e4f16c4bd62c"
     }
   ],
   "contract": "Every unconfirmed flagged case and every contested claim remains explicit until an authorized source-bound decision is recorded."

@@ -38,6 +38,7 @@ from lib.editions import (  # noqa: E402
     apply_confirmed_work_links,
     apply_review_reconciliation,
     build_corpus,
+    legacy_id_mapping,
 )
 from lib.publications import load_attested_places  # noqa: E402
 from lib.reconciliation import parse_szd_work_index  # noqa: E402
@@ -251,9 +252,11 @@ def main() -> None:
     modeling_hash = _sha256(modeling_path)
     if modeling_decisions["sample_reconciliation_sha256"] != reconciliation_hash:
         raise ValueError("Edition modeling decisions reference another reconciliation")
+    attested_places = load_attested_places()
     dataset = apply_review_reconciliation(
-        build_corpus(rows, load_attested_places()), reconciliation, modeling_decisions
+        build_corpus(rows, attested_places), reconciliation, modeling_decisions
     )
+    moved_ids = legacy_id_mapping(rows, attested_places)
     work_decisions = json.loads(Path(WORK_DECISIONS).read_text(encoding="utf-8"))
     szd_authorities = parse_szd_work_index(Path(SZD_WORK_INDEX))
     linked = apply_confirmed_work_links(dataset, work_decisions, szd_authorities)
@@ -264,6 +267,7 @@ def main() -> None:
     dataset_path = output_dir / "work-editions.jsonld"
     provenance_path = output_dir / "provenance.jsonld"
     queue_path = output_dir / "review-queue.json"
+    id_mapping_path = output_dir / "id-mapping.json"
     manifest_path = output_dir / "manifest.json"
 
     write_json(str(dataset_path), dataset, indent=2, sort_keys=True)
@@ -281,6 +285,13 @@ def main() -> None:
     )
     queue = _review_queue(dataset)
     write_json(str(queue_path), queue, indent=2, sort_keys=True)
+    id_mapping = {
+        "algorithmFrom": "1.5",
+        "algorithmTo": ALGORITHM_VERSION,
+        "movedCount": len(moved_ids),
+        "mappings": moved_ids,
+    }
+    write_json(str(id_mapping_path), id_mapping, indent=2, sort_keys=True)
 
     manifest = {
         "generatedAt": generated_at,
@@ -347,11 +358,13 @@ def main() -> None:
                 for edition in dataset["editions"]
             ),
             "reviewCases": queue["caseCount"],
+            "movedEditionIds": len(moved_ids),
         },
         "artifacts": {
             "work-editions.jsonld": _sha256(dataset_path),
             "provenance.jsonld": _sha256(provenance_path),
             "review-queue.json": _sha256(queue_path),
+            "id-mapping.json": _sha256(id_mapping_path),
         },
     }
     write_json(str(manifest_path), manifest, indent=2, sort_keys=True)

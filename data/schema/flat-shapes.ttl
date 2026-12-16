@@ -66,6 +66,24 @@ klawiter:FlatEntryShape
         sh:class schema:Person ;
     ] .
 
+# Every producer mark names one field and one producer class, so a value of
+# the enrichment stays distinguishable from a rule value in the flat graph.
+klawiter:FlatFieldProvenanceShape
+    a sh:NodeShape ;
+    sh:targetObjectsOf klawiter:fieldProvenance ;
+    sh:property [
+        sh:path klawiter:provenanceField ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "title" "year" "publisher" "location" "translator" "pageCount" "language" "languageCode" "categories" ) ;
+    ] ;
+    sh:property [
+        sh:path klawiter:provenanceClass ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "regex" "llm" ) ;
+    ] .
+
 # Agent and place resources always carry exactly one name.
 klawiter:FlatPersonShape
     a sh:NodeShape ;

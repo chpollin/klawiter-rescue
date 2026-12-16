@@ -444,6 +444,66 @@ LEAK_EXEMPT = ("snapshots/evaluations/2026-09-05/",)
 # Structural labels that are long enough to match, such as a section title of
 # the 1991 contents, are admitted one by one as the sha256 of the matched
 # words, so the list itself holds no print text.
+# Published data directories scanned field-aware: fields that carry verbatim
+# wiki source text are exempted by name, and any 12-word print match in any
+# other field or non-JSON file fails the gate (exports.md Finding 5).
+PUBLISHED_DATA_SCOPE = (
+    "docs/data/",
+    "data/output/",
+    "data/provenance/",
+    "data/reconciliation/",
+)
+PUBLISHED_DATA_EXEMPT_FILES = frozenset(
+    {
+        "data/output/edition-samples/schachnovelle_p4916.wiki.txt",
+        "data/output/edition-samples/ungeduld_p54.wiki.txt",
+        "data/output/edition-samples/welt-von-gestern_p56.wiki.txt",
+        "data/provenance/szd-work-index.xml",
+    }
+)
+WIKI_SOURCE_FIELDS = frozenset(
+    {
+        "@value",
+        "bibliographicCitation",
+        "comment",
+        "container",
+        "contentItems",
+        "derivedFrom",
+        "description",
+        "evidence",
+        "exact_source_slice",
+        "extracted",
+        "fullBibliographicEntry",
+        "hasPart",
+        "headerLine",
+        "klawiter:evidence",
+        "klawiter:headerLine",
+        "label",
+        "name",
+        "normalizedTitle",
+        "note",
+        "originalTitle",
+        "pageTitle",
+        "passageText",
+        "quote",
+        "redirectTarget",
+        "redirectText",
+        "reprints",
+        "schema:description",
+        "schema:name",
+        "seeAlso",
+        "series",
+        "sourceText",
+        "sourceTitle",
+        "sourceValue",
+        "source_text_slice",
+        "title",
+        "translations",
+        "value",
+        "wikiPageTitle",
+        "workTranslation",
+    }
+)
 LEAK_ALLOWED = HERE / "leak_allowed.json"
 WIKI_TEST_PINS = HERE / "wiki_test_leak_pins.json"
 WORD = re.compile(r"\w+")
@@ -503,6 +563,92 @@ def leak_failures(
                 )
                 break
     return failures
+
+
+def _text_has_leak(
+    text: str,
+    print_set: set[tuple[str, ...]],
+    allowed: frozenset[str],
+) -> bool:
+    words = WORD.findall(text.lower())
+    for i in range(len(words) - LEAK_WORDS + 1):
+        run = tuple(words[i : i + LEAK_WORDS])
+        if run in print_set and shingle_hash(run) not in allowed:
+            return True
+    return False
+
+
+def published_data_leak_failures(
+    files: dict[str, str],
+    print_set: set[tuple[str, ...]],
+    allowed: frozenset[str] = frozenset(),
+    exempt_fields: frozenset[str] = WIKI_SOURCE_FIELDS,
+) -> list[str]:
+    """Scan published JSON/JSON-LD files field-aware and non-JSON files whole.
+
+    Fields carrying verbatim wiki source text are exempted by key name; any
+    other field repeating LEAK_WORDS consecutive words of the print fails.
+    """
+    failures: list[str] = []
+
+    def walk(obj, key: str, name: str) -> bool:
+        if isinstance(obj, str):
+            if key not in exempt_fields and _text_has_leak(obj, print_set, allowed):
+                failures.append(
+                    f"{name}:{key} repeats {LEAK_WORDS} consecutive words of the print"
+                )
+                return True
+            return False
+        if isinstance(obj, list):
+            for item in obj:
+                if walk(item, key, name):
+                    return True
+            return False
+        if isinstance(obj, dict):
+            for child_key, child_val in obj.items():
+                if child_key in exempt_fields:
+                    continue
+                if walk(child_val, child_key, name):
+                    return True
+            return False
+        return False
+
+    for name, text in sorted(files.items()):
+        if name.endswith((".json", ".jsonld")):
+            try:
+                data = json.loads(text)
+            except json.JSONDecodeError:
+                if _text_has_leak(text, print_set, allowed):
+                    failures.append(
+                        f"{name} repeats {LEAK_WORDS} consecutive words of the print"
+                    )
+                continue
+            walk(data, "<root>", name)
+        elif _text_has_leak(text, print_set, allowed):
+            failures.append(
+                f"{name} repeats {LEAK_WORDS} consecutive words of the print"
+            )
+    return failures
+
+
+def published_data_texts() -> dict[str, str]:
+    """Tracked files under PUBLISHED_DATA_SCOPE excluding explicit non-JSON fixtures."""
+    listed = subprocess.run(
+        ["git", "ls-files", "-z", *PUBLISHED_DATA_SCOPE],
+        cwd=PROJECT_ROOT,
+        capture_output=True,
+        check=True,
+    ).stdout.decode("utf-8")
+    out: dict[str, str] = {}
+    for name in filter(None, listed.split("\0")):
+        if name in PUBLISHED_DATA_EXEMPT_FILES:
+            continue
+        path = PROJECT_ROOT / name
+        try:
+            out[name] = path.read_text("utf-8")
+        except (UnicodeDecodeError, FileNotFoundError):
+            continue
+    return out
 
 
 def versioned_texts(wiki_fixtures: dict[str, str] | None = None) -> dict[str, str]:
@@ -914,13 +1060,19 @@ class Gate:
         for volume in VOLUMES:
             with lines_path(volume).open(encoding="utf-8") as source:
                 streams.append([json.loads(line)["text"] for line in source])
+        pset = print_shingles(streams)
         fixtures, excerpts = wiki_test_pins()
         files = versioned_texts(fixtures)
+        data_files = published_data_texts()
         allowed = frozenset(allowed_shingles())
-        return leak_failures(files, print_shingles(streams), allowed, excerpts), {
+        failures = leak_failures(files, pset, allowed, excerpts)
+        failures += published_data_leak_failures(data_files, pset, allowed)
+        return failures, {
             "files": len(files),
+            "published_data_files": len(data_files),
             "words": LEAK_WORDS,
             "scope": list(LEAK_SCOPE),
+            "published_data_scope": list(PUBLISHED_DATA_SCOPE),
             "exempt": list(LEAK_EXEMPT),
             "wiki_fixture_pins": sorted(fixtures),
             "wiki_excerpt_pins": sum(map(len, excerpts.values())),

@@ -146,6 +146,8 @@ def classify_wiki_page(page_title: str, text: str, categories: list[str]) -> dic
     """
     text = text or ""
     title = unescape_dump_quotes(page_title or "")
+    if title == "Stefan Zweig Bibliography":
+        return _result("other", "main-page", [_title_evidence(title)])
     body = _body(text)
     if not body:
         return _result("undetermined", "no-source-body", [])

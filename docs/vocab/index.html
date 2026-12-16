@@ -89,7 +89,7 @@
     <tr><td><code><a href="CorrespondenceEntry/">klawiter:CorrespondenceEntry</a></code></td><td class="kind">Class</td><td>Bibliographic records describing letters and correspondence. schema:Message is the closest Schema.org type; the record describes correspondence, it is not the message itself, so only a close match is asserted and the emitted type is schema:CreativeWork.</td></tr>
     <tr><td><code><a href="CollectedWorksEntry/">klawiter:CollectedWorksEntry</a></code></td><td class="kind">Class</td><td>Anthologies, selected and collected works.</td></tr>
     <tr><td><code><a href="SecondaryLiteratureEntry/">klawiter:SecondaryLiteratureEntry</a></code></td><td class="kind">Class</td><td>Scholarship about Stefan Zweig.</td></tr>
-    <tr><td><code><a href="HistoricalStudyEntry/">klawiter:HistoricalStudyEntry</a></code></td><td class="kind">Class</td><td>Monographs, dissertations, academic studies.</td></tr>
+    <tr><td><code><a href="HistoricalStudyEntry/">klawiter:HistoricalStudyEntry</a></code></td><td class="kind">Class</td><td>Zweig&#x27;s own historical and biographical works, Klawiter&#x27;s section G (operator decision of 2026-11-29); the entry names Zweig as author.</td></tr>
     <tr><td><code><a href="TranslationEntry/">klawiter:TranslationEntry</a></code></td><td class="kind">Class</td><td>Translations by Zweig of other authors&#x27; works.</td></tr>
     <tr><td><code><a href="ForewordEntry/">klawiter:ForewordEntry</a></code></td><td class="kind">Class</td><td>Forewords, afterwords, editorial contributions.</td></tr>
     <tr><td><code><a href="SymposiumEntry/">klawiter:SymposiumEntry</a></code></td><td class="kind">Class</td><td>Bibliographic records describing symposia, exhibitions, and conferences about Zweig. The record is the description that carries publication properties; the event itself is only a close match, so schema:Event is not emitted as a direct type.</td></tr>
@@ -276,6 +276,18 @@
     <tr><td><code><a href="ruleGaps/">klawiter:ruleGaps</a></code></td><td class="kind">Property</td><td>The flat fields of an entry that a stated rule left empty although the source page carries text there, each with the field and the rule. A rule gap is no source gap: statement-bindings empties a place, publisher or translator that no position of the page&#x27;s first statement binds to the described publication, damaged-letter a value that kept a letter whose bytes were lost before the dump was written.</td></tr>
     <tr><td><code><a href="gapField/">klawiter:gapField</a></code></td><td class="kind">Property</td><td>The flat field a rule left empty, named by its key in the interface record (location, publisher, translator, title and others).</td></tr>
     <tr><td><code><a href="gapRule/">klawiter:gapRule</a></code></td><td class="kind">Property</td><td>Identifier of the rule that left a flat field empty: statement-bindings or damaged-letter.</td></tr>
+  </tbody>
+</table>
+
+<h2>Value producer properties</h2>
+<table>
+  <thead>
+    <tr><th>Term</th><th>Kind</th><th>Definition</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code><a href="fieldProvenance/">klawiter:fieldProvenance</a></code></td><td class="kind">Property</td><td>The producer class of each valued flat field of an entry (title, year, publisher, location, translator, pageCount, language, languageCode, categories), one node per field with the field and its class. A value of class llm was filled by the frozen enrichment from the page text and is a proposal that no person or rule has confirmed.</td></tr>
+    <tr><td><code><a href="provenanceField/">klawiter:provenanceField</a></code></td><td class="kind">Property</td><td>The flat field a producer class describes, named by its key in the interface record (title, year, publisher, location, translator, pageCount, language, languageCode, categories).</td></tr>
+    <tr><td><code><a href="provenanceClass/">klawiter:provenanceClass</a></code></td><td class="kind">Property</td><td>The producer class of a flat value: regex for a value a rule read from the source text, llm for a value the frozen LLM enrichment filled into an empty field. The labels are those of the interface record&#x27;s field provenance.</td></tr>
   </tbody>
 </table>
 

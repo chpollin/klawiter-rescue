@@ -229,9 +229,12 @@ def test_real_corpus_selection_and_output_counts(edition_corpus) -> None:
     # the 22 year headings before a page locator on page 3757 as no edition
     # headers, so that page of one publication left the multi-edition corpus
     # with its 23 nodes.
-    assert len(corpus["works"]) == 446
-    assert len(corpus["editions"]) == 2054
-    assert len(corpus["annotations"]) == 2054
+    # Algorithm 1.6 widens the header grammar to ranges, lists, uncertain,
+    # reprint, copyright, full-date, decade and bound bold year headers
+    # (operator decision 2026-11-29).
+    assert len(corpus["works"]) == 463
+    assert len(corpus["editions"]) == 2130
+    assert len(corpus["annotations"]) == 2130
     assert all(
         edition["klawiter:reviewStatus"] == "proposed" for edition in corpus["editions"]
     )
@@ -273,7 +276,7 @@ def test_agent_reviewed_sample_editions_stay_proposed(edition_corpus) -> None:
         )
         for status in ("proposed", "confirmed", "contested")
     }
-    assert status_counts == {"proposed": 2053, "confirmed": 0, "contested": 1}
+    assert status_counts == {"proposed": 2129, "confirmed": 0, "contested": 1}
     sample = [e for e in reviewed["editions"] if "klawiter:reviewDecision" in e]
     assert len(sample) == 76
     assert {e["klawiter:reviewDecision"] for e in sample} == {
@@ -424,21 +427,42 @@ def test_the_validator_rejects_a_decision_the_graph_does_not_carry_out(
     assert any("exactly one reading" in error for error in errors), errors
 
 
-@pytest.mark.parametrize(
-    ("edition_id", "page_count", "raw"),
-    [
-        ("klawiter:edition/4916-1995-a", 80, "(80)p."),
-        ("klawiter:edition/56-2010-a", 463, "463/1)p."),
-    ],
-)
-def test_reviewed_page_count_repairs(
-    edition_corpus, edition_id: str, page_count: int, raw: str
-) -> None:
+def test_reviewed_page_count_repairs(edition_corpus) -> None:
     corpus = edition_corpus
-    edition = next(item for item in corpus["editions"] if item["@id"] == edition_id)
-    assert edition["schema:numberOfPages"] == page_count
-    assert edition["klawiter:pageCountRaw"] == raw
-    assert "normalized-page-count-notation" in edition["klawiter:reviewFlags"]
+    ed_unnumbered = next(
+        item
+        for item in corpus["editions"]
+        if item["@id"] == "klawiter:edition/4916-1995-a"
+    )
+    assert "schema:numberOfPages" not in ed_unnumbered
+    assert ed_unnumbered["klawiter:pageCountRaw"] == "(80)p."
+    assert "unnumbered-page-count" in ed_unnumbered["klawiter:reviewFlags"]
+
+    ed_malformed = next(
+        item
+        for item in corpus["editions"]
+        if item["@id"] == "klawiter:edition/56-2010-a"
+    )
+    assert ed_malformed["schema:numberOfPages"] == 463
+    assert ed_malformed["klawiter:pageCountRaw"] == "463/1)p."
+    assert "normalized-page-count-notation" in ed_malformed["klawiter:reviewFlags"]
+
+
+def test_widened_header_grammar_and_body_imprint_and_multivolume_extent(
+    edition_corpus,
+) -> None:
+    editions = {e["@id"]: e for e in edition_corpus["editions"]}
+    # Page 9's opening [1920/1925/1928] header is now captured.
+    assert "klawiter:edition/9-1920-a" in editions
+    # Page 165's date-only header reads its body imprint into Gate 1 (exports.md Finding 4).
+    ed165 = editions["klawiter:edition/165-1976-a"]
+    assert ed165.get("schema:publisher") == "Niemeyer Verlag"
+    assert ed165.get("schema:locationCreated") == "Tübingen"
+    assert "missing-location" not in ed165["klawiter:reviewFlags"]
+    # Page 36's two-volume '&' extent sums both volumes' numbered pages instead of 6.
+    ed36 = editions["klawiter:edition/36-1997-a"]
+    assert ed36.get("schema:numberOfPages") == 1044
+    assert ed36.get("klawiter:pageCountRaw") == "575/(1) & 469/(7)/(6)p."
 
 
 def test_generated_validation_report_passes() -> None:

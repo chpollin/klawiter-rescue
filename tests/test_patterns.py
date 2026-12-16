@@ -177,7 +177,9 @@ class TestExtractAllLocations:
 class TestExtractPageCount:
     def test_various_formats(self):
         assert extract_page_count("542p.") == 542
-        assert extract_page_count("pp. 254") == 254
+        # Citation locators ('p. N', 'pp. N') are excluded (wiki.md Finding 1).
+        assert extract_page_count("pp. 254") is None
+        assert extract_page_count("p. 2") is None
         assert extract_page_count("348 pages") == 348
         assert extract_page_count("254 Seiten") == 254
         assert extract_page_count("142 S.") == 142
@@ -214,7 +216,7 @@ class TestExtractPageCount:
         assert extract_page_count("168p. Zweig reference, p. 80") == 168
         assert extract_page_count("Zweig reference, p. 80\n168p.") == 168
         assert extract_page_count("444/(3)p. Contents: pp. (371)-(445)") == 444
-        assert extract_page_count("pp. 254, 2nd edition") == 254
+        assert extract_page_count("pp. 254, 2nd edition") is None
 
     def test_first_edition_extent_precedes_later_edition(self):
         # Page 448: the 1st edition's N/(M)p. precedes the 2nd edition's Np.
@@ -248,8 +250,10 @@ class TestExtractPageCount:
             "year": 1936,
             "page_count": None,
             "publisher": "Herbert Reichner Verlag",
+            "location": "Wien/Leipzig/Zürich",
+            "translator": None,
         }
-        assert set(spans) == {"year", "publisher"}
+        assert set(spans) == {"year", "publisher", "location"}
         start, end = spans["year"]
         assert entry["text"][start:end] == "1936"
         start, end = spans["publisher"]

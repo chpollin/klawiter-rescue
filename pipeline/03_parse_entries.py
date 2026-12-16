@@ -24,6 +24,7 @@ from lib.config import (
 )
 from lib.encoding import has_mojibake
 from lib.patterns import (
+    HEADER_YEAR,
     extract_all_locations,
     extract_all_years,
     find_explicit_language,
@@ -38,6 +39,7 @@ from lib.patterns import (
 )
 from lib.publications import (
     first_publication_fields,
+    first_statement_span,
     load_attested_places,
     unbound_flat_fields,
 )
@@ -361,7 +363,7 @@ def process_entry(row, attested_places=None):
     rejected_for_length = False
 
     # Edition headers contain metadata; the source page title is authoritative.
-    edition_header = r"\[(?:ca\.\s*)?\d{4}"
+    edition_header = rf"\[{HEADER_YEAR}[\]}}]"
     if extracted_title and re.match(edition_header, extracted_title, re.IGNORECASE):
         extracted_title = ""
 
@@ -422,9 +424,19 @@ def process_entry(row, attested_places=None):
     clean = parsed.get("clean_content", "")
     result["clean_content"] = clean
 
-    # Year, publisher and extent: on a page with a publication layer they are
-    # the first publication's, so the three describe one publication; the body
-    # patterns keep the entries that never carried a header.
+    # The wiki's main page ("Stefan Zweig Bibliography", page 6415) is a
+    # structure page holding the compiler's memorial portrait and site intro,
+    # not a bibliographic entry; extract no publication fields from it.
+    if (
+        row.get("page_namespace", "0") == "0"
+        and page_title == "Stefan Zweig Bibliography"
+    ):
+        result.update({k: "" for k in PARSED_FIELDS if k not in result})
+        return result
+
+    # Year, publisher, extent, location and translator: on a page with a
+    # publication layer they are the first publication's, so all five describe
+    # one publication; the body patterns keep the entries without a header.
     scoped = first_publication_fields(
         int(row["page_id"]),
         content,
@@ -432,7 +444,8 @@ def process_entry(row, attested_places=None):
         categories,
         attested_places or set(),
     )
-    result["publication_scoped"] = "true" if scoped is not None else ""
+    is_header_scoped = scoped is not None and not scoped.get("headerless")
+    result["publication_scoped"] = "true" if is_header_scoped else ""
     spans = {}
     if scoped is not None:
         result["year"] = scoped["year"] or ""
@@ -442,14 +455,24 @@ def process_entry(row, attested_places=None):
             {
                 field: list(span)
                 for field, span in scoped["spans"].items()
-                if result[field]
+                if field in ("year", "publisher", "page_count") and result[field]
             }
         )
     else:
+        stmt_span = first_statement_span(content)
+        page_count_found = None
+        if stmt_span is not None:
+            stmt_start, stmt_end = stmt_span
+            local_pc = find_page_count(content[stmt_start:stmt_end])
+            if local_pc is not None:
+                page_count_found = (
+                    local_pc[0],
+                    (stmt_start + local_pc[1][0], stmt_start + local_pc[1][1]),
+                )
         found = {
             "year": find_year(content),
             "publisher": find_publisher(content),
-            "page_count": find_page_count(content),
+            "page_count": page_count_found,
         }
         for field, reading in found.items():
             result[field] = _first(reading) or ""
@@ -457,24 +480,29 @@ def process_entry(row, attested_places=None):
     all_years = extract_all_years(content)
     result["all_years"] = json.dumps(all_years) if all_years else ""
 
-    # Location
-    initial = content.lstrip().splitlines()[0] if content.strip() else ""
-    location = find_location(initial) if "First published in:" in initial else None
-    if location:
-        shift = len(content) - len(content.lstrip())
-        location = (location[0], tuple(offset + shift for offset in location[1]))
+    # Location: scoped to first publication on layer pages (wiki.md Finding 4).
+    if is_header_scoped:
+        result["location"] = scoped.get("location") or ""
+        if result["location"] and "location" in scoped["spans"]:
+            spans["location"] = list(scoped["spans"]["location"])
     else:
-        location = find_location(content)
-    result["location"] = _first(location) or ""
-    _scalar_spans({"location": location}, spans)
+        initial = content.lstrip().splitlines()[0] if content.strip() else ""
+        location = find_location(initial) if "First published in:" in initial else None
+        if location:
+            shift = len(content) - len(content.lstrip())
+            location = (location[0], tuple(offset + shift for offset in location[1]))
+        else:
+            location = find_location(content)
+        result["location"] = _first(location) or ""
+        _scalar_spans({"location": location}, spans)
     all_locs = extract_all_locations(content)
     result["all_locations"] = (
         json.dumps(all_locs, ensure_ascii=False) if all_locs else ""
     )
 
-    # Language (from categories, then from content)
+    # Language (from categories, then from explicit Language: line)
     lang_name = _first(find_language_category(categories))
-    if not lang_name and result["main_category"] == "Films":
+    if not lang_name and result["main_category"] in ("Films", "Dramatic Readings"):
         explicit = find_explicit_language(content)
         if explicit:
             lang_name, language_span = explicit
@@ -496,15 +524,20 @@ def process_entry(row, attested_places=None):
         parsed.get("original_title", "") if translated_work else ""
     )
 
-    # Translator. On a German page the credits of the translations section
-    # belong to the translations it lists ("Translated by Mien Labberton" of the
-    # Dutch translation on page 272), never to the German original.
-    translator_text = content
-    if lang_name == "German":
-        translator_text = blank_translations_block(content)
-    translator = find_translator(translator_text)
-    result["translator"] = _first(translator) or ""
-    _scalar_spans({"translator": translator}, spans)
+    # Translator: scoped to first publication on layer pages (wiki.md Finding 4).
+    # On a German headerless page the credits of the translations section belong
+    # to the translations it lists, never to the German original.
+    if is_header_scoped:
+        result["translator"] = scoped.get("translator") or ""
+        if result["translator"] and "translator" in scoped["spans"]:
+            spans["translator"] = list(scoped["spans"]["translator"])
+    else:
+        translator_text = content
+        if lang_name == "German":
+            translator_text = blank_translations_block(content)
+        translator = find_translator(translator_text)
+        result["translator"] = _first(translator) or ""
+        _scalar_spans({"translator": translator}, spans)
 
     # On a page without a publication header the body patterns read place,
     # publisher and translator from anywhere in the text. A value stays only

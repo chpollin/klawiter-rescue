@@ -1,49 +1,50 @@
 {
   "description": "Baseline metrics for regression testing. Generated from data/output/quality-report.json and the frontend dataset. Field coverage is two-sided: tests fail when a percentage moves more than 0.3 pp either way; a reviewed change is frozen here with a reason per value under reviewedUpdates.",
-  "date": "2026-10-24-unbound-flat-fields",
+  "date": "2026-12-16-data-review-fixes",
   "summary": {
     "total_entries": 6725,
     "redirects": 1538,
     "non_redirects_main": 4758,
     "non_redirects_all": 5187,
-    "entries_with_issues": 443,
-    "total_issues": 443,
+    "entries_with_issues": 445,
+    "total_issues": 445,
     "severity_counts": {
-      "info": 443
+      "info": 443,
+      "warning": 2
     }
   },
   "field_coverage": {
     "name": {
-      "count": 4758,
+      "count": 4757,
       "percentage": 100.0
     },
     "datePublished": {
-      "count": 4425,
-      "percentage": 93.0
+      "count": 4413,
+      "percentage": 92.7
     },
     "publisher": {
-      "count": 2066,
-      "percentage": 43.4
+      "count": 1947,
+      "percentage": 40.9
     },
     "locationCreated": {
-      "count": 3749,
-      "percentage": 78.8
+      "count": 3641,
+      "percentage": 76.5
     },
     "inLanguage": {
-      "count": 4521,
-      "percentage": 95.0
+      "count": 4548,
+      "percentage": 95.6
     },
     "languageCode": {
       "count": 0,
       "percentage": 0.0
     },
     "numberOfPages": {
-      "count": 2201,
-      "percentage": 46.3
+      "count": 1638,
+      "percentage": 34.4
     },
     "translator": {
-      "count": 1694,
-      "percentage": 35.6
+      "count": 1565,
+      "percentage": 32.9
     },
     "categories": {
       "count": 4747,
@@ -111,7 +112,7 @@
   "known_issues": {
     "description": "Frozen counts of known data-quality issues. Tests bound the current count against these. Lower is better; when extraction improves, update the value in an evidence-freeze commit.",
     "redirect_map_size": 1517,
-    "german_translator_fp": 36,
+    "german_translator_fp": 30,
     "film_pagecount": 9,
     "publisher_equals_location": 2,
     "broken_see_also_refs": 2,
@@ -221,6 +222,19 @@
           },
           "reason": "Explicit organization and compound credits are read, while contents and later items no longer supply volume credits."
         }
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "evidence": "snapshots/data-review-2026-11-29/wiki.md, snapshots/data-review-2026-11-29/exports.md",
+      "reason": "Implemented the 2026-11-29 data-review fixes: widened bold year header grammar (Gate 1 algorithm 1.6), dropped p./pp. locator fallback and bound headerless extents to the first statement, scoped flat location and translator to the first publication on layer pages, applied stage-03 checks (periodical-after-in, absence marks, statement_bindings, publication scoping) in stage-03b LLM re-validation, widened explicit Language: extraction to dramatic readings, repeated lines and Mandarin, treated page 6415 as a structure page without publication fields, and kept (N)p. as unnumbered.",
+      "fieldCoverage": {
+        "datePublished": "93.0% -> 92.7%: page 6415 (wiki main page) drops its memorial portrait year and decade/bound headers carry no single year",
+        "publisher": "43.4% -> 40.9%: LLM publishers that are italic periodical titles after 'in', unbound on headerless pages, or from later blocks on layer pages are rejected",
+        "locationCreated": "78.8% -> 76.5%: flat location is scoped to the first publication on layer pages and LLM places undergo statement_bindings",
+        "inLanguage": "95.0% -> 95.6%: explicit Language: lines on dramatic readings, repeated identical lines and Mandarin fill category gaps",
+        "numberOfPages": "46.3% -> 34.4%: p./pp. citation locators are no longer read as extents, headerless extents bind to the first statement, and (N)p. stays unnumbered",
+        "translator": "35.6% -> 32.9%: flat translator is scoped to the first publication on layer pages and LLM translators undergo statement_bindings; german_translator_fp drops 36 -> 30"
       }
     }
   ]

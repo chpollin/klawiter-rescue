@@ -1,11 +1,12 @@
 {
-  "algorithmVersion": "1.5",
+  "algorithmVersion": "1.6",
   "artifacts": {
-    "earl.jsonld": "c5354cb07ae2843acf67c07d496508a806622d70d579277baf6c7845db8c1bc9",
-    "provenance.jsonld": "5381f4732b6fd263709291a004c0ed0926ae4a5b4f11cc93a44f5f46dd3eabcc",
-    "review-queue.json": "f79da89591755de1222979f2be4e3606e5f477018f5bf55505ac6f023c41c51e",
-    "validation-report.json": "7ddd4cf7cdea1eb7792fc867cb60c238e59296171592925f16a9500e00e8511d",
-    "work-editions.jsonld": "6a8db4c37c525ab0db54f9bd84a4352d309b9d12a765dd634a4d7a5972ec89f9"
+    "earl.jsonld": "bdf812978d9370de838f4afb91ef715474971499b3f1b5c52edb00dbf41c1289",
+    "id-mapping.json": "2dfb2e315b05e249df7059530856d04c85a81bfb14ec26b6ec8527f939925bfa",
+    "provenance.jsonld": "5bd1aed670c12f283e6e708a6d543549a2486708717e33f17b546afb57a75ce6",
+    "review-queue.json": "2d7f4e9cc165cc6fc27ccd52225cc6f85ee11da3f5652a82f760286b0c310e89",
+    "validation-report.json": "6ed87b6504327f0c382d52e025d650082fd33956964773eb2c68718a767171fa",
+    "work-editions.jsonld": "79bb76c701a8c9063f45752d916957f717aede42d2716abec8f34415ad4de64e"
   },
   "authorityEvidence": {
     "szdWorkIndex": {
@@ -17,20 +18,21 @@
       "sha256": "b8a306eadd08bf35b0d2c7751296f9cd0a52b4c244b5c3c0c0f95f00aa9032bc"
     }
   },
-  "codeSha256": "a0204e765f8ac38297127a3b540e131981e29bd38dee41d7ad7475cf076689ad",
+  "codeSha256": "f87986f2e3ee24c7b1f00702e7b67137debb94dd4aedcadc82b444728d702dde",
   "counts": {
-    "annotations": 2054,
+    "annotations": 2130,
     "candidateWorks": 1,
     "carriers": 6,
     "confirmedEditions": 0,
     "contestedEditionClaims": 1,
     "contestedEditions": 1,
     "decidedEditionClaims": 0,
-    "editions": 2054,
-    "reviewCases": 332,
-    "works": 446
+    "editions": 2130,
+    "movedEditionIds": 3,
+    "reviewCases": 374,
+    "works": 463
   },
-  "generatedAt": "2026-11-28T21:19:52.304737+00:00",
+  "generatedAt": "2026-12-16T09:21:38.841638+00:00",
   "placeEvidence": {
     "attestedPlaces": {
       "path": "docs/data/locations.json",
@@ -47,10 +49,10 @@
       "sha256": "388ade9b6a8ff93949c366472a2c5311cccd5749dc0ee5ad4f164db5c487f0cf"
     }
   },
-  "selectionRule": "namespace 0 page with at least two source lines matching a four-digit or ca.-year bold header that a page locator alone does not follow",
+  "selectionRule": "namespace 0 page with at least two source lines matching a bold year header (single, approximate, range, list, uncertain, reprint, copyright, full date, decade or bound) that a page locator alone does not follow",
   "source": {
     "path": "data/intermediate/02_encoding_fixed.csv",
-    "selectedCorpusSha256": "3806734bede4964209056c94c151ee71d172f217f7bd59a9834d781150b5ef08",
+    "selectedCorpusSha256": "496a98650add7308bcdd0083f6a6a1f50b9f9fadcdfeba8d510c569a1aa3b125",
     "sha256": "e760ec8f3b639064f63a97d15f9d555e5518a43369209a5fe3f1aee15e2d2877"
   },
   "validation": {

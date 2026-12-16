@@ -72,9 +72,11 @@ def test_field_route_partitions_pairs_and_matches_overview(tmp_path):
             assert (stages["origin"][origin], stages["tei"][tei]) == ("llm", "same")
     ids = data["pages"]["id"]
     assert ids.index(175) in data["teiLlm"]["Verlag"]
+    # Page 208 is a layer page; its flat translator now comes from the first
+    # publication by rule (wiki.md Finding 4), matching the TEI rule value.
     translator = fields.decode(data["codes"]["Übersetzer"][ids.index(208)])
     assert (stages["origin"][translator[0]], stages["tei"][translator[3]]) == (
-        "llm",
+        "regex",
         "same",
     )
     assert ids.index(208) not in data["teiLlm"]["Übersetzer"]

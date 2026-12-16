@@ -23,36 +23,51 @@ from lib.patterns import (
     ABSENCE_MARKS,
     CORPORATE_SUFFIXES,
     EDITION_YEAR_PREFIX,
+    HEADER_YEAR,
     PLACE_NAMES_STANDING_ALONE,
     PLACE_QUALIFIERS,
 )
 from lib.producers import EDITION_SAMPLE_DECIDER, confirms, may_confirm
 
-# 1.5: a lone header segment the location stock attests is a place, values
-# leave the dump form (quote escape, whitespace runs), and a year header
-# followed only by a page locator is no edition.
-ALGORITHM_VERSION = "1.5"
-# Header grammar built from the shared year fragment in lib/patterns.py, so
-# '[ca. YEAR]' parses identically in the flat extraction and here. patterns.py
+# 1.6: widened bold year header grammar (ranges, lists, uncertain, reprint and
+# copyright years, decades, bounds, full dates; operator decision 2026-11-29),
+# body imprints on date-only headers, unnumbered '(N)p.' and multi-volume '&'
+# extents. Moved edition identifiers are recorded in id-mapping.json.
+ALGORITHM_VERSION = "1.6"
+# Header grammar built from the shared year fragments in lib/patterns.py, so
+# header years parse identically in the flat extraction and here. patterns.py
 # is part of segment_editions.py's provenance code hash for this reason.
 EDITION_HEADER_RE = re.compile(
+    rf"^'''\s*\[{HEADER_YEAR}[\]}}]", re.MULTILINE | re.IGNORECASE
+)
+# Legacy header grammar of algorithm versions up to 1.5, '[YEAR]' and
+# '[ca. YEAR]', used to compute the old->new identifier mapping.
+LEGACY_EDITION_HEADER_RE = re.compile(
     rf"^'''\s*\[{EDITION_YEAR_PREFIX}\]", re.MULTILINE | re.IGNORECASE
 )
 # A year header followed only by a page locator is a heading inside a
 # publication, not an edition ("'''[1911]''', p. 12" on page 3757). It still
 # ends the block before it and counts under the selection rule.
 LOCATOR_HEADER_RE = re.compile(
-    r"^'''\s*\[(?:ca\.\s*)?\d{4}\]\s*'''\s*,\s*pp?\.\s*[\d()\-–]+\s*$"
+    rf"^'''\s*\[{HEADER_YEAR}[\]}}]\s*'''\s*,\s*pp?\.\s*[\d()\-–]+\s*$",
+    re.IGNORECASE,
 )
 YEAR_RE = re.compile(r"(\d{4})")
-COMPOUND_HEADER_RE = re.compile(rf"\s+/\s+(?=\[{EDITION_YEAR_PREFIX}\])")
-HEADER_RE = re.compile(r"\s*\[([^\]]*)\]\s*[:.]?\s*(.*)$")
+COMPOUND_HEADER_RE = re.compile(rf"\s+/\s+(?=\[{HEADER_YEAR}[\]}}])", re.IGNORECASE)
+HEADER_RE = re.compile(r"\s*\[([^\]}]*)[\]}]\s*[:.]?\s*(.*)$")
+_DECADE_RE = re.compile(r"\d{4}s")
+_BOUND_RE = re.compile(r"(?:pre|post)\s*\d{4}|No date indicated\.", re.IGNORECASE)
+_NUMBER_RE = re.compile(r"\d+")
 SERIES_RE = re.compile(r"\s*(\[[^\]]+\])\s*$")
+# Multi-volume extent notation joined by '&' ("575/(1) & 469/(7)/(6)p.", page 36).
+MULTI_VOLUME_PAGE_COUNT_RE = re.compile(
+    r"(?<!\()\b(\d+(?:/\(\d+\))*(?:\s*&\s*\d+(?:/\(\d+\))*)+)p\."
+)
 # Edition-block page counts: N of 'N/(M)p.' is the numbered-page component,
 # deliberately NOT the summed total that verify.py derives with
 # lib/patterns.PARENS_PAGE_RE. Same notation, different question — kept as
 # separate grammars with this pointer instead of a false unification.
-STANDARD_PAGE_COUNT_RE = re.compile(r"(?<!\()\b(\d+)(?:/\(\d+\))?p\.")
+STANDARD_PAGE_COUNT_RE = re.compile(r"(?<!\()\b(\d+)(?:/\(\d+\))*p\.")
 # Prefatory pages counted apart before the numbered pages, in roman numerals or
 # unnumbered ("xi/237/(1)p.", page 892; "(4)/382p.", page 6416). They belong to
 # the raw extent notation; the numbered count stays the arabic one. "Vol. I/"
@@ -85,6 +100,7 @@ class HeaderFields:
     series: str | None
     description: str | None
     flags: tuple[str, ...]
+    further_years: tuple[int, ...] = ()
 
     @property
     def publishers(self) -> tuple[str, ...]:
@@ -112,6 +128,100 @@ class Boundary:
     start: int
     line: str
     kind: str
+
+
+def read_header_year(
+    year_raw: str,
+) -> tuple[int | None, tuple[int, ...], tuple[str, ...]]:
+    """The primary year a header carries, its further years and its form flags.
+
+    A range or list takes its first four-digit year as the primary anchor and
+    records further years (including two-digit slash continuations such as
+    '1948/49'). A decade ('1900s') or bound ('pre1969') names no single year,
+    so it returns None with its flag rather than guessing one.
+    """
+    text = year_raw.strip()
+    if _DECADE_RE.fullmatch(text):
+        return None, (), ("decade-year",)
+    if _BOUND_RE.match(text):
+        return None, (), ("bounded-year",)
+    flags: list[str] = []
+    if re.match(r"ca?\.", text, re.IGNORECASE):
+        flags.append("approximate-year")
+    if "?" in text:
+        flags.append("uncertain-year")
+    years = [match.group() for match in _NUMBER_RE.finditer(text)]
+    four_digit = [index for index, number in enumerate(years) if len(number) == 4]
+    if not four_digit:
+        return None, (), tuple(flags)
+    first = four_digit[0]
+    year = int(years[first])
+    further: list[int] = []
+    for number in years[first + 1 :]:
+        if len(number) == 4:
+            further.append(int(number))
+        elif len(number) == 2 and "/" in text:
+            further.append(int(years[first][:2] + number))
+    if re.search(r"Reprinted", text):
+        flags.append("reprint-year")
+    elif re.search(r",\s*c\.?\s*\d{4}", text):
+        flags.append("copyright-year")
+    elif further:
+        flags.append(
+            "year-range" if re.search(r"\d\s*[-–]\s*\d", text) else "year-list"
+        )
+    return year, tuple(dict.fromkeys(further)), tuple(flags)
+
+
+# Body imprints on date-only headers: "Place: Publisher, YEAR" on the header
+# tail or first body line, shared by Gate 1 and the publication layer so both
+# read identical imprints (2026-11-29 data review, exports.md Finding 4).
+_IMPRINT_NAME = r"(?:[^:;.\n]|\.(?=\S)|(?<=\b[A-ZÀ-Þ])\.\s)+?"
+_IMPRINT_PART = rf"[^\W\d_][^:;.\n\[\]]{{0,40}}:\s{_IMPRINT_NAME}"
+_IMPRINT_CHAIN = (
+    rf"(?:^|(?<=[.;]\s))(?P<chain>{_IMPRINT_PART}(?:\s+/\s+{_IMPRINT_PART})*)"
+)
+BODY_IMPRINT_RE = re.compile(
+    rf"{_IMPRINT_CHAIN},\s*\(?(?P<year>\d{{4}})\b\)?", re.MULTILINE
+)
+HEADER_TAIL_IMPRINT_RE = re.compile(rf"{_IMPRINT_CHAIN}\s*\.?\s*$")
+BODY_IMPRINT_PART_RE = re.compile(r"^([^\W\d_][^:\d]{0,40}?):\s*(.+)$")
+
+
+def imprint_chain(chain: str) -> tuple[str | None, list[str]]:
+    """Publisher and places of one 'Place: Publisher' chain."""
+    parts = [
+        BODY_IMPRINT_PART_RE.match(part.strip()) for part in re.split(r"\s+/\s+", chain)
+    ]
+    if not parts[0] or not chain[0].isupper():
+        return None, []
+    places = [source_value(part.group(1)) for part in parts if part]
+    if any(len(place.split()) > 4 for place in places):
+        return None, []
+    return source_value(parts[0].group(2)), list(dict.fromkeys(places))
+
+
+def body_imprint(
+    block_body: str, year: str | None, header_tail: str | None = None
+) -> tuple[str | None, list[str]]:
+    """Publisher and places of a 'Place: Publisher, YEAR' statement at the
+    header, for a header that names no imprint of its own."""
+    if not year:
+        return None, []
+    lines = [line for line in block_body.splitlines() if line.strip()]
+    candidates = [text for text in (header_tail, lines[0] if lines else None) if text]
+    for text in candidates:
+        for match in BODY_IMPRINT_RE.finditer(text):
+            if match.group("year") != year:
+                continue
+            publisher, places = imprint_chain(match.group("chain"))
+            if places:
+                return publisher, places
+    if header_tail:
+        match = HEADER_TAIL_IMPRINT_RE.search(header_tail)
+        if match:
+            return imprint_chain(match.group("chain"))
+    return None, []
 
 
 def _letter_suffix(index: int) -> str:
@@ -283,9 +393,12 @@ def _pair(text: str, *, continuation: bool = False) -> Imprint:
 
 def _present(value: str | None) -> str | None:
     """A publisher or place value, or None where the source marks its absence."""
-    if not value or value.strip() in ABSENCE_MARKS:
+    if not value:
         return None
-    return value
+    cleaned = re.sub(r"'{2,3}", "", value).strip()
+    if not cleaned or cleaned in ABSENCE_MARKS:
+        return None
+    return cleaned
 
 
 # Co-imprints: "Nauka i izkustvo, Sofija / DPK St. Dobrev-Strandzhata, Varna".
@@ -453,8 +566,7 @@ def parse_header_line(line: str) -> list[HeaderFields]:
             continue
 
         year_raw = match.group(1).strip()
-        year_match = YEAR_RE.search(year_raw)
-        year = int(year_match.group(1)) if year_match else None
+        year, further_years, year_flags = read_header_year(year_raw)
         description = suffix
         continued = None
         if suffix and index == len(parts) - 1:
@@ -473,9 +585,10 @@ def parse_header_line(line: str) -> list[HeaderFields]:
         flags: list[str] = []
         if len(parts) > 1:
             flags.append("compound-header")
-        if "ca" in year_raw.casefold():
-            flags.append("approximate-year")
-        if year is None:
+        flags.extend(year_flags)
+        if year is None and not {"decade-year", "bounded-year"}.intersection(
+            year_flags
+        ):
             flags.append("missing-year")
         if not any(item.place for item in imprints):
             flags.append("missing-location")
@@ -495,25 +608,28 @@ def parse_header_line(line: str) -> list[HeaderFields]:
                 imprints=imprints,
                 series=series,
                 description=description,
-                flags=tuple(flags),
+                flags=tuple(dict.fromkeys(flags)),
+                further_years=further_years,
             )
         )
     return parsed
 
 
-def _boundaries(text: str) -> list[Boundary]:
+def _boundaries(
+    text: str, header_re: re.Pattern[str] = EDITION_HEADER_RE
+) -> list[Boundary]:
     boundaries: list[Boundary] = []
     offset = 0
     for line_with_end in text.splitlines(keepends=True):
         line = line_with_end.rstrip("\r\n")
-        if EDITION_HEADER_RE.match(line):
+        if header_re.match(line):
             boundaries.append(Boundary(offset, line, "edition"))
         elif STRUCTURAL_SECTION_RE.match(line):
             boundaries.append(Boundary(offset, line, "section"))
         offset += len(line_with_end)
     if offset < len(text):
         line = text[offset:]
-        if EDITION_HEADER_RE.match(line):
+        if header_re.match(line):
             boundaries.append(Boundary(offset, line, "edition"))
         elif STRUCTURAL_SECTION_RE.match(line):
             boundaries.append(Boundary(offset, line, "section"))
@@ -523,6 +639,11 @@ def _boundaries(text: str) -> list[Boundary]:
 def _page_count(
     block: str,
 ) -> tuple[int | None, int | None, str | None, tuple[str, ...]]:
+    multi = MULTI_VOLUME_PAGE_COUNT_RE.search(block)
+    if multi:
+        volumes = [part.strip() for part in multi.group(1).split("&")]
+        numbered = sum(int(part.split("/")[0]) for part in volumes)
+        return numbered, None, multi.group(0), ()
     standard = STANDARD_PAGE_COUNT_RE.search(block)
     if standard:
         prefix = PREFATORY_PAGES_RE.search(block, 0, standard.start())
@@ -530,11 +651,13 @@ def _page_count(
         return int(standard.group(1)), None, raw, ()
     parenthesized = PAREN_PAGE_COUNT_RE.search(block)
     if parenthesized:
+        # '(40)p.' denotes unnumbered pages only; keep numbered empty rather
+        # than counting unnumbered leaves as numbered pages.
         return (
-            int(parenthesized.group(1)),
+            None,
             None,
             parenthesized.group(0),
-            ("normalized-page-count-notation",),
+            ("unnumbered-page-count",),
         )
     malformed = MALFORMED_PAGE_COUNT_RE.search(block)
     if malformed:
@@ -556,13 +679,14 @@ def segment_page(
     text: str,
     work_title: str,
     attested_places: Iterable[str] = frozenset(),
+    header_re: re.Pattern[str] = EDITION_HEADER_RE,
 ) -> dict:
     """Segment one page into proposed edition nodes and exact annotations.
 
     Values leave the dump form (encoding.source_value), as in the publication
     layer; the header line, selectors and hashes keep it.
     """
-    boundaries = _boundaries(text)
+    boundaries = _boundaries(text, header_re=header_re)
     editions: list[dict] = []
     annotations: list[dict] = []
     sections: list[dict] = []
@@ -586,6 +710,9 @@ def segment_page(
         page_count, page_count_candidate, page_count_raw, page_flags = _page_count(
             block
         )
+        block_body = (
+            block[len(boundary.line) :] if block.startswith(boundary.line) else block
+        )
         for fields in parse_header_line(boundary.line):
             imprints, run_places = resolve_imprints(fields, attested_places)
             publishers = tuple(
@@ -599,11 +726,27 @@ def segment_page(
                     + [source_value(place) for place in run_places]
                 )
             )
+            if not fields.imprint and not publishers and not locations:
+                tail = None if "compound-header" in fields.flags else fields.description
+                body_pub, body_places = body_imprint(
+                    block_body,
+                    str(fields.year) if fields.year is not None else None,
+                    tail,
+                )
+                if body_pub:
+                    publishers = (body_pub,)
+                if body_places:
+                    locations = tuple(body_places)
             occurrences[fields.year] = occurrences.get(fields.year, 0) + 1
             suffix = _letter_suffix(occurrences[fields.year])
             year_anchor = str(fields.year) if fields.year is not None else "x"
             edition_id = f"klawiter:edition/{page_id}-{year_anchor}-{suffix}"
-            flags = list(dict.fromkeys((*fields.flags, *page_flags)))
+            raw_flags = (
+                flag
+                for flag in (*fields.flags, *page_flags)
+                if not (flag == "missing-location" and locations)
+            )
+            flags = list(dict.fromkeys(raw_flags))
             source_hash = hashlib.sha256(block.encode("utf-8")).hexdigest()
             edition: dict = {
                 "@id": edition_id,
@@ -982,7 +1125,9 @@ def apply_review_reconciliation(
     return reviewed
 
 
-def count_edition_headers(text: str) -> int:
+def count_edition_headers(
+    text: str, header_re: re.Pattern[str] = EDITION_HEADER_RE
+) -> int:
     """Count source lines that satisfy the ratified edition-header rule.
 
     A year heading followed only by a page locator opens no publication, so it
@@ -991,8 +1136,66 @@ def count_edition_headers(text: str) -> int:
     return sum(
         1
         for line in text.split("\n")
-        if EDITION_HEADER_RE.match(line) and not LOCATOR_HEADER_RE.match(line.strip())
+        if header_re.match(line) and not LOCATOR_HEADER_RE.match(line.strip())
     )
+
+
+def legacy_id_mapping(
+    rows: Iterable[dict[str, str]], attested_places: Iterable[str] = frozenset()
+) -> list[dict]:
+    """Record every edition identifier that moved between algorithm 1.5 and 1.6.
+
+    Matches editions by (sourcePageId, selector start offset, part index within
+    a compound header) between LEGACY_EDITION_HEADER_RE and EDITION_HEADER_RE.
+    """
+    moved: list[dict] = []
+    for row in sorted(rows, key=lambda r: int(r["page_id"])):
+        if row.get("page_namespace", "0") != "0":
+            continue
+        text = row.get("content", "")
+        if count_edition_headers(text, LEGACY_EDITION_HEADER_RE) < 2:
+            continue
+        page_id = int(row["page_id"])
+        title = row.get("page_title", "")
+        old_seg = segment_page(
+            page_id, text, title, attested_places, header_re=LEGACY_EDITION_HEADER_RE
+        )
+        new_seg = segment_page(
+            page_id, text, title, attested_places, header_re=EDITION_HEADER_RE
+        )
+
+        def _index_by_anchor(seg: dict) -> dict[tuple[int, int], tuple[str, str]]:
+            starts = {
+                a["oa:hasBody"]["@id"]: a["oa:hasTarget"]["oa:hasSelector"]["oa:start"]
+                for a in seg["annotations"]
+            }
+            seen: dict[int, int] = {}
+            indexed: dict[tuple[int, int], tuple[str, str]] = {}
+            for edition in seg["editions"]:
+                start = starts[edition["@id"]]
+                part = seen.get(start, 0)
+                seen[start] = part + 1
+                indexed[(start, part)] = (
+                    edition["@id"],
+                    edition["klawiter:headerLine"],
+                )
+            return indexed
+
+        old_index = _index_by_anchor(old_seg)
+        new_index = _index_by_anchor(new_seg)
+        for anchor, (old_id, header_line) in sorted(old_index.items()):
+            new_entry = new_index.get(anchor)
+            if new_entry and new_entry[0] != old_id:
+                moved.append(
+                    {
+                        "oldId": old_id,
+                        "newId": new_entry[0],
+                        "sourcePageId": page_id,
+                        "start": anchor[0],
+                        "headerLine": header_line,
+                    }
+                )
+    return moved
 
 
 def build_corpus(
@@ -1089,7 +1292,7 @@ def build_corpus(
             "derived convenience projection."
         ),
         "klawiter:algorithmVersion": ALGORITHM_VERSION,
-        "klawiter:selectionRule": "namespace 0 page with at least two source lines matching a four-digit or ca.-year bold header that a page locator alone does not follow",
+        "klawiter:selectionRule": "namespace 0 page with at least two source lines matching a bold year header (single, approximate, range, list, uncertain, reprint, copyright, full date, decade or bound) that a page locator alone does not follow",
         "klawiter:sourceCorpusSha256": source_hasher.hexdigest(),
         "works": works,
         "editions": editions,

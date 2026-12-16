@@ -9,16 +9,16 @@
     "stableIdentifiers": true
   },
   "counts": {
-    "annotations": 2054,
+    "annotations": 2130,
     "candidateWorks": 1,
     "carriers": 6,
     "confirmedEditions": 0,
     "contestedEditionClaims": 1,
     "contestedEditions": 1,
     "decidedEditionClaims": 0,
-    "editions": 2054,
-    "reviewCases": 332,
-    "works": 446
+    "editions": 2130,
+    "reviewCases": 374,
+    "works": 463
   },
   "errors": {
     "contestedClaims": [],
@@ -26,6 +26,6 @@
     "selectors": [],
     "stableIdentifiers": []
   },
-  "generatedAt": "2026-11-28T21:19:55.625580+00:00",
+  "generatedAt": "2026-12-16T09:21:44.356484+00:00",
   "shaclReport": "Validation Report\nConforms: True\n"
 }

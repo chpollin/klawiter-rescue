@@ -60,9 +60,13 @@ klawiter:EditionShape
     ] ;
     sh:property [
         sh:path schema:datePublished ;
-        sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:pattern "^[0-9]{4}$" ;
+    ] ;
+    sh:property [
+        sh:path klawiter:yearRaw ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
     ] ;
     sh:property [
         sh:path klawiter:sourcePageId ;

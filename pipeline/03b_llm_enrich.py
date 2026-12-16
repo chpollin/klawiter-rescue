@@ -24,6 +24,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 import time
 
@@ -258,12 +259,37 @@ def main() -> None:
         page_count_in_source,
         repair_or_reject,
     )
-    from lib.patterns import names_a_contribution_credit, publisher_shape_ok
+    from lib.patterns import (
+        ABSENCE_MARKS,
+        names_a_contribution_credit,
+        publisher_shape_ok,
+    )
+    from lib.publications import unbound_flat_fields
+
+    # Statements of absence that the LLM occasionally echoes as a value
+    # ("Translator not indicated", page 6651; wiki.md Finding 5).
+    absence_value_re = re.compile(
+        r"^(?:translator\s+)?not\s+indicated$|^unknown$|^none$|^n/?a$",
+        re.IGNORECASE,
+    )
+
+    def _only_italic_periodical_after_in(value: str, text: str) -> bool:
+        """True when every occurrence of value in text sits inside an italic
+        container title directly after 'in' ('in ''Modern Age''', wiki.md Finding 5)."""
+        in_italic = re.compile(r"\bin\s*:?\s*''([^'\n]+)''", re.IGNORECASE)
+        stripped = in_italic.sub(" ", text)
+        return occurs_in_source(value, text) and not occurs_in_source(value, stripped)
 
     revalidated_cache = {}
     rejected = 0
     not_in_source = {"publisher": 0, "location": 0, "translator": 0, "page_count": 0}
-    publication_scoped = {"publisher": 0, "page_count": 0}
+    publication_scoped = {
+        "publisher": 0,
+        "location": 0,
+        "translator": 0,
+        "page_count": 0,
+    }
+    unbound_rejected = {"publisher": 0, "location": 0, "translator": 0}
     repairs = []
     encoding_damaged = []
     for pid, validated in sorted(cache.items(), key=lambda item: int(item[0])):
@@ -280,18 +306,29 @@ def main() -> None:
                 # A misread value the round trip cannot restore, or one that
                 # kept a letter whose bytes were lost before the cache froze.
                 encoding_damaged.append({"pageId": int(pid), "field": field})
-            if kept and field == "publisher" and scoped:
+            if kept and scoped:
                 publication_scoped[field] += 1
                 rejected += 1
                 continue
+            if kept and (
+                kept.strip() in ABSENCE_MARKS or absence_value_re.match(kept.strip())
+            ):
+                kept = None
             if (
                 kept
                 and field == "publisher"
-                and (names_a_contribution_credit(kept) or not publisher_shape_ok(kept))
+                and (
+                    names_a_contribution_credit(kept)
+                    or not publisher_shape_ok(kept)
+                    or _only_italic_periodical_after_in(kept, source)
+                )
             ):
                 kept = None
             if kept and not occurs_in_source(kept, source):
                 not_in_source[field] += 1
+                kept = None
+            if kept and not scoped and unbound_flat_fields(source, {field: kept}):
+                unbound_rejected[field] += 1
                 kept = None
             if not kept:
                 rejected += 1

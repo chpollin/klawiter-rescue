@@ -6,7 +6,7 @@ project:
 status: active
 language: en
 created: 2026-10-24
-updated: 2026-11-29
+updated: 2026-12-16
 generated-with: Claude Code (Claude Opus 5.5)
 method:
   name: Promptotyping
@@ -38,11 +38,11 @@ Version 1.0 is one canonical dataset with three outputs. The dataset holds the r
 2. Read. Both sources are read to the end, and the explorer says where to look first. Its observations are inputs of this step, among them the one large component of the proposal network, the field values that reach no publication in the TEI and pages with many publications and no print proposal. The open reading work stands under M1, Wiki data and Print data, and in [Status](status.md), which names the glyph mapping of Addendum II. The step ends with the reading rules frozen and the admissible classes fixed again.
 
    The data review of 2026-11-29 gives this step its work, each item with the code location in its review.
-   - Wiki: no extent from a page locator, the extent from the described passage, place and translator from the same publication as year and publisher, and LLM values checked against the publication they fill ([review](../snapshots/data-review-2026-11-29/wiki.md)).
+   - Wiki (implemented 2026-12-16): no extent from a page locator, the extent from the described passage, place and translator from the same publication as year and publisher, LLM values checked against the publication they fill, explicit language lines widened, page 6415 classified as a structure page, and `(N)p.` / `&` extents repaired ([review](../snapshots/data-review-2026-11-29/wiki.md)).
    - Concordance: a page target only as a candidate or aimed below the page, no title key from the author's name alone, more than a place as second field, the year inside the target's slice ([summary](print-wiki-merge.md#agent-review-of-the-concordance-29-november)).
-   - Exports: the producer of every value in the flat JSON-LD, review states of layer values by rule instead of string equality, imprints into the edition graph, the leak check over the published data ([review](../snapshots/data-review-2026-11-29/exports.md)).
+   - Exports (implemented 2026-12-16): the producer of every value in the flat JSON-LD, review states of layer values by open claim and reading instead of string equality, imprints into the edition graph, the field-aware leak check over the published data ([review](../snapshots/data-review-2026-11-29/exports.md)).
    - Print: a deterministic repair of the glyph substitutions of the addenda, objects for sets, reprint lists and collection heads, bracketed imprints kept apart from the described publication, work headings of section E kept out of the entries ([summary](print-pipeline.md#agent-review-of-29-november)).
-   - Operator decisions before this work: whether the header grammar widens, which changes the ratified Gate 1 corpus and its identifiers, and whether the historical studies name Zweig as author.
+   - Operator decisions (decided 2026-11-29, implemented 2026-12-16): widened bold year header grammar with Gate 1 algorithm 1.6 and `id-mapping.json`, and Stefan Zweig as author with `schema:Book` for the 535 `historical-study` pages.
 3. Model and join. The publication is the unit of comparison. Concordance and reconciliation claims share one schema, decisions go to one journal, and one joint graph holds both sources with its shapes. Amok, 212, 529 and 54 are the fixed cases. This is M2, Shared claim schema and Identifiers, and it needs the operator's decision on the identifier scheme.
 4. Decide. The Rescue Tool is built on the joint graph and centred on the field. It reuses the unit view of the explorer, the source text with its located values and the proposed links, as its evidence view, so one component shows the evidence in both tools. It starts with Amok as the conflict and 212 as the agreement and grows to further review classes after the operator accepts it.
 5. Measure. The human round runs as [Merged bibliography](print-wiki-merge.md#measurement) orders it. Once the operator sets a threshold, a rule class whose precision the sample shows may confirm, and the ambiguous cases stay with a person. Groups form from confirmed identities only.

@@ -48,6 +48,7 @@ unresolved (`CLAUDE.md`, Print Strand).
 from __future__ import annotations
 
 import argparse
+import functools
 import io
 import json
 import sys
@@ -58,6 +59,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATASET = ROOT / "docs" / "data" / "klawiter.json"
 PUBLICATIONS = ROOT / "docs" / "data" / "publications"
+RECONCILIATION = ROOT / "docs" / "data" / "reconciliation.json"
 CONCORDANCE = ROOT / "data" / "print" / "derived" / "claims" / "concordance.jsonl"
 OUT_PUBLIC = ROOT / "data" / "output" / "tei"
 OUT_LOCAL = ROOT / "data" / "print" / "derived" / "tei"
@@ -277,6 +279,45 @@ def load_layer(page: int) -> list[dict]:
     if not path.is_file():
         return []
     return json.loads(path.read_text(encoding="utf-8"))["publications"]
+
+
+@functools.lru_cache(maxsize=4)
+def load_contested_claims(
+    path: Path = RECONCILIATION,
+) -> dict[tuple[int, str], set[str]]:
+    """Open reconciliation claims indexed by (sourcePageId, flatField) -> subject values."""
+    if not path.is_file():
+        return {}
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    by_page: dict[tuple[int, str], set[str]] = {}
+    for claim in doc.get("contestedClaims") or []:
+        if claim.get("decisionStatus") != "open":
+            continue
+        field = claim.get("entityType")
+        if field not in ("location", "publisher", "translator"):
+            continue
+        subject_name = (claim.get("subject") or {}).get("name")
+        for ev in claim.get("sourceEvidence") or []:
+            pid = ev.get("sourcePageId")
+            if pid is None:
+                continue
+            vals = by_page.setdefault((int(pid), field), set())
+            if subject_name:
+                vals.add(subject_name)
+            if ev.get("sourceValue"):
+                vals.add(ev["sourceValue"])
+    return by_page
+
+
+def matches_place_reading(layer_value: str, target_value: str) -> bool:
+    """True when layer_value equals target_value or carries it as a comma component
+    ('Tyresö, Sweden' matches claim/flat reading 'Tyresö', exports.md Finding 3)."""
+    if not layer_value or not target_value:
+        return False
+    if layer_value == target_value:
+        return True
+    parts = [part.strip() for part in layer_value.split(",")]
+    return target_value in parts
 
 
 def field_states(rec: dict) -> dict[str, str]:
@@ -688,6 +729,7 @@ def _publications_from_layer(
     vals: Values,
     person_id: str | None = None,
     edition_ids: Mapping[str, str] | None = None,
+    contested_claims: Mapping[tuple[int, str], set[str]] | None = None,
 ) -> list[str]:
     """One biblStruct per publication of the page's publication layer.
 
@@ -696,6 +738,9 @@ def _publications_from_layer(
     """
     page = rec["sourcePageId"]
     flat_states = field_states(rec)
+    open_claims = (
+        contested_claims if contested_claims is not None else load_contested_claims()
+    )
     ids = []
     for n, pub in enumerate(layer, 1):
         pub_id = (
@@ -706,11 +751,22 @@ def _publications_from_layer(
         container = (pub.get("container") or {}) if person_id else {}
 
         def put(parent, tag, field, text, evidence=None, state_field=None, **attrs):
-            # A review state of the flat record applies where the flat value is this value.
+            # Bind review states by open reconciliation claim or reading match
+            # instead of brittle string equality (exports.md Finding 3).
             sf = state_field or field
             state = "not-reviewed"
-            if sf in flat_states and str(rec.get(sf, "")) == text:
-                state = flat_states[sf]
+            claimed = open_claims.get((page, sf), set())
+            if claimed and any(
+                matches_place_reading(text, c) if sf == "location" else text == c
+                for c in claimed
+            ):
+                state = "contested"
+            elif sf in flat_states:
+                flat_val = str(rec.get(sf, ""))
+                if flat_val == text or (
+                    sf == "location" and matches_place_reading(text, flat_val)
+                ):
+                    state = flat_states[sf]
             ev = spans.get(field, []) if evidence is None else evidence
             return vals.put(
                 parent, tag, text, prov.get(field, "regex"), state, ev, **attrs
@@ -876,6 +932,7 @@ def render_records(
     persons = ET.Element(_t("listPerson"), type="authors")
     relations = ET.Element(_t("listRelation"))
     print_sources: dict[str, tuple[str, str]] = {}
+    contested_claims = load_contested_claims()
     for rec in records:
         src = Source(rec)
         vals = Values(src)
@@ -884,11 +941,16 @@ def render_records(
         if rec["wikiPageKind"] == AUTHOR_KIND:
             person_id = _person(persons, rec, vals)
             pub_ids = [person_id] + _publications_from_layer(
-                body, rec, layer, vals, person_id, edition_ids
+                body, rec, layer, vals, person_id, edition_ids, contested_claims
             )
         elif layer:
             pub_ids = _publications_from_layer(
-                body, rec, layer, vals, edition_ids=edition_ids
+                body,
+                rec,
+                layer,
+                vals,
+                edition_ids=edition_ids,
+                contested_claims=contested_claims,
             )
         elif rec["wikiPageKind"] == PUBLICATION_KIND:
             # Only an edition page's flat record is one publication; a page of

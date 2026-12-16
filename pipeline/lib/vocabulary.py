@@ -96,6 +96,11 @@ CONTEXT = {
         "ruleGaps": {"@id": "klawiter:ruleGaps", "@container": "@set"},
         "gapField": "klawiter:gapField",
         "gapRule": "klawiter:gapRule",
+        # Producer class of every valued flat field (stage 05), so an LLM
+        # proposal stays distinguishable from a rule value in the flat graph.
+        "fieldProvenance": {"@id": "klawiter:fieldProvenance", "@container": "@set"},
+        "provenanceField": "klawiter:provenanceField",
+        "provenanceClass": "klawiter:provenanceClass",
         # First and last revision of the wiki page (stage 01, zweig_revision).
         "revisionDates": "klawiter:revisionDates",
         "revisionRule": "klawiter:revisionRule",
@@ -138,7 +143,9 @@ SCHEMA_TYPE_MAP = {
         "schema:ScholarlyArticle",
         "klawiter:SecondaryLiteratureEntry",
     ],
-    "historical-study": ["schema:ScholarlyArticle", "klawiter:HistoricalStudyEntry"],
+    # Historical Studies are Zweig's own historical and biographical works,
+    # Klawiter's section G (operator decision 2026-11-29).
+    "historical-study": ["schema:Book", "klawiter:HistoricalStudyEntry"],
     "translation": ["schema:Book", "klawiter:TranslationEntry"],
     "foreword": ["schema:CreativeWork", "klawiter:ForewordEntry"],
     # A symposium record is the bibliographic description of the event,
@@ -275,6 +282,7 @@ LANGUAGE_MAP = {
     "Tajik": "tg",
     "Khmer": "km",
     "Oriya": "or",
+    "Mandarin": "cmn",
 }
 # Languages the source names whose registry subtag would narrow the label: the
 # registry's "arc" is Official (Imperial) Aramaic of 700-300 BCE, not Aramaic

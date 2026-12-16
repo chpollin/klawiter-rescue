@@ -350,6 +350,7 @@ def _expected_structs(
     page = rec["sourcePageId"]
     kind = rec["wikiPageKind"]
     states = (rec.get("review") or {}).get("fieldStates") or {}
+    open_claims = export_tei.load_contested_claims()
     layer = (publication_layer or export_tei.load_layer)(page)
     # Decisions E8 and E3 of 2026-10-30: the layer's publications count whatever
     # the page kind; an author page is a person whose contributions they are.
@@ -463,13 +464,29 @@ def _expected_structs(
             spans=spans,
             **attrs: str,
         ) -> dict:
-            # A review state of the page record applies where its value is this value.
+            # Independent expectation from open reconciliation claims and place
+            # readings (exports.md Finding 10), not a copy of string equality.
             sf = state_field or field
-            state = (
-                states[sf]
-                if sf in states and str(rec.get(sf, "")) == text
-                else "not-reviewed"
-            )
+            claimed = open_claims.get((page, sf), set())
+            if claimed and any(
+                (text == c or c in [part.strip() for part in text.split(",")])
+                if sf == "location"
+                else text == c
+                for c in claimed
+            ):
+                state = "contested"
+            elif sf in states:
+                flat_val = str(rec.get(sf, ""))
+                if flat_val == text or (
+                    sf == "location"
+                    and flat_val
+                    and flat_val in [part.strip() for part in text.split(",")]
+                ):
+                    state = states[sf]
+                else:
+                    state = "not-reviewed"
+            else:
+                state = "not-reviewed"
             return _value(
                 tag,
                 text,

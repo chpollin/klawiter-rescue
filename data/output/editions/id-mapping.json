@@ -1,0 +1,28 @@
+{
+  "algorithmFrom": "1.5",
+  "algorithmTo": "1.6",
+  "mappings": [
+    {
+      "headerLine": "'''[2015]: Viatone, Stockholm'''",
+      "newId": "klawiter:edition/279-2015-f",
+      "oldId": "klawiter:edition/279-2015-e",
+      "sourcePageId": 279,
+      "start": 42792
+    },
+    {
+      "headerLine": "'''[1999]: Izdatel’stvo “AST”, Moskva'''",
+      "newId": "klawiter:edition/2595-1999-b",
+      "oldId": "klawiter:edition/2595-1999-a",
+      "sourcePageId": 2595,
+      "start": 4094
+    },
+    {
+      "headerLine": "'''[1929]:''' Volume 3. ''Adepts in Self-Portraiture: Casanova - Stendhal - Tolstoy'' [Drei Dichter ihres Lebens]. xxiii/357p",
+      "newId": "klawiter:edition/2861-1929-b",
+      "oldId": "klawiter:edition/2861-1929-a",
+      "sourcePageId": 2861,
+      "start": 395
+    }
+  ],
+  "movedCount": 3
+}

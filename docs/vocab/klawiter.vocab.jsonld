@@ -144,13 +144,13 @@
     {
       "@id": "klawiter:HistoricalStudyEntry",
       "@type": "rdfs:Class",
-      "rdfs:comment": "Monographs, dissertations, academic studies.",
+      "rdfs:comment": "Zweig's own historical and biographical works, Klawiter's section G (operator decision of 2026-11-29); the entry names Zweig as author.",
       "rdfs:isDefinedBy": {
         "@id": "klawiter:"
       },
       "rdfs:label": "Historical Study Entry",
       "rdfs:subClassOf": {
-        "@id": "schema:ScholarlyArticle"
+        "@id": "schema:Book"
       }
     },
     {
@@ -605,6 +605,16 @@
       }
     },
     {
+      "@id": "klawiter:fieldProvenance",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "rdfs:comment": "The producer class of each valued flat field of an entry (title, year, publisher, location, translator, pageCount, language, languageCode, categories), one node per field with the field and its class. A value of class llm was filled by the frozen enrichment from the page text and is a proposal that no person or rule has confirmed.",
+      "rdfs:isDefinedBy": {
+        "@id": "klawiter:"
+      },
+      "rdfs:label": "field provenance",
+      "skos:changeNote": "Added on 2026-11-29."
+    },
+    {
       "@id": "klawiter:firstRevisionId",
       "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
       "rdfs:comment": "rev_id of the earliest counted revision of the wiki page in the dump.",
@@ -1017,6 +1027,30 @@
         "@id": "klawiter:"
       },
       "rdfs:label": "proposed object"
+    },
+    {
+      "@id": "klawiter:provenanceClass",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "rdfs:comment": "The producer class of a flat value: regex for a value a rule read from the source text, llm for a value the frozen LLM enrichment filled into an empty field. The labels are those of the interface record's field provenance.",
+      "rdfs:isDefinedBy": {
+        "@id": "klawiter:"
+      },
+      "rdfs:label": "provenance class",
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "klawiter:provenanceField",
+      "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "rdfs:comment": "The flat field a producer class describes, named by its key in the interface record (title, year, publisher, location, translator, pageCount, language, languageCode, categories).",
+      "rdfs:isDefinedBy": {
+        "@id": "klawiter:"
+      },
+      "rdfs:label": "provenance field",
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
     },
     {
       "@id": "klawiter:redirectTarget",

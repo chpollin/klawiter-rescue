@@ -3,7 +3,7 @@
  "gaps": {
   "recordFieldGaps": {
    "_provenance": {
-    "absent": 4598,
+    "absent": 4611,
     "tooltipOnly": 0
    },
    "@type": {
@@ -14,10 +14,6 @@
     "absent": 4751,
     "tooltipOnly": 0
    },
-   "review": {
-    "absent": 1,
-    "tooltipOnly": 0
-   },
    "ruleGaps": {
     "absent": 2,
     "tooltipOnly": 0
@@ -25,19 +21,19 @@
   },
   "publicationFieldGaps": {
    "provenance": {
-    "absent": 3091,
+    "absent": 3198,
     "tooltipOnly": 0
    },
    "valueSpans": {
-    "absent": 3091,
+    "absent": 3198,
     "tooltipOnly": 0
    }
   },
   "chains": {
-   "recordValues": 18254,
-   "recordWithoutChain": 3658,
-   "publicationValues": 16865,
-   "publicationWithoutChain": 2042
+   "recordValues": 17329,
+   "recordWithoutChain": 3846,
+   "publicationValues": 17367,
+   "publicationWithoutChain": 2105
   }
  },
  "renderedGarbage": {

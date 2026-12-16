@@ -28,10 +28,10 @@
     "publishableAgentLinks": 0,
     "publishableLocationLinks": 0,
     "publishableWorkLinks": 0,
-    "reviewCases": 929,
-    "workCandidates": 852,
+    "reviewCases": 946,
+    "workCandidates": 882,
     "workDecisions": 3,
-    "workSubjects": 446
+    "workSubjects": 463
   },
   "errors": {
     "agentOccurrenceEvidence": [],
@@ -44,5 +44,5 @@
     "shacl": [],
     "sourceRevisions": []
   },
-  "generatedAt": "2026-11-28T21:23:03.742992+00:00"
+  "generatedAt": "2026-12-16T09:26:25.549809+00:00"
 }

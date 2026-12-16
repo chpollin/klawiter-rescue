@@ -85,8 +85,8 @@ klawiter:SecondaryLiteratureEntry
 klawiter:HistoricalStudyEntry
     a rdfs:Class ;
     rdfs:label "Historical Study Entry"@en ;
-    rdfs:comment "Monographs, dissertations, academic studies."@en ;
-    rdfs:subClassOf schema:ScholarlyArticle ;
+    rdfs:comment "Zweig's own historical and biographical works, Klawiter's section G (operator decision of 2026-11-29); the entry names Zweig as author."@en ;
+    rdfs:subClassOf schema:Book ;
     rdfs:isDefinedBy klawiter: .
 
 klawiter:TranslationEntry
@@ -900,6 +900,31 @@ klawiter:gapRule
     a rdf:Property ;
     rdfs:label "gap rule"@en ;
     rdfs:comment "Identifier of the rule that left a flat field empty: statement-bindings or damaged-letter."@en ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy klawiter: .
+
+#################################################################
+#    Value producer properties
+#################################################################
+
+klawiter:fieldProvenance
+    a rdf:Property ;
+    rdfs:label "field provenance"@en ;
+    rdfs:comment "The producer class of each valued flat field of an entry (title, year, publisher, location, translator, pageCount, language, languageCode, categories), one node per field with the field and its class. A value of class llm was filled by the frozen enrichment from the page text and is a proposal that no person or rule has confirmed."@en ;
+    skos:changeNote "Added on 2026-11-29."@en ;
+    rdfs:isDefinedBy klawiter: .
+
+klawiter:provenanceField
+    a rdf:Property ;
+    rdfs:label "provenance field"@en ;
+    rdfs:comment "The flat field a producer class describes, named by its key in the interface record (title, year, publisher, location, translator, pageCount, language, languageCode, categories)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy klawiter: .
+
+klawiter:provenanceClass
+    a rdf:Property ;
+    rdfs:label "provenance class"@en ;
+    rdfs:comment "The producer class of a flat value: regex for a value a rule read from the source text, llm for a value the frozen LLM enrichment filled into an empty field. The labels are those of the interface record's field provenance."@en ;
     rdfs:range xsd:string ;
     rdfs:isDefinedBy klawiter: .
 

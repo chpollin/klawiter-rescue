@@ -178,6 +178,25 @@ LOCATION_RE = re.compile(rf"\[?\b({_loc_pattern})\b(?!-\w)\]?")
 # header regexes from this fragment so '[ca. YEAR]' parses identically in the
 # flat extraction and in the edition segmentation.
 EDITION_YEAR_PREFIX = r"(?:ca\.\s*)?\d{4}"
+# Bold year headers the wiki writes beyond '[YEAR]' and '[ca. YEAR]'
+# (operator decision 2026-11-29): ranges '[1965-1966]', lists
+# '[1920/1925/1928]', '[1948/49]', '[1965 and 1974]', '[1923, 1926 and 1928]',
+# '[1913 & 1923]', uncertain '[1927?]' or '[2000-2001?]', '[c. YEAR]',
+# reprints '[2000. Reprinted 2009]', copyright years '[1944, c. 1943]',
+# '[2004 edition]', full dates '[28 November 1931]' or '[2015, 21 October]',
+# decades '[1900s]', bounds '[pre1969]', '[post 2000]',
+# '[No date indicated. After 1960]', and the closing-brace typo '[1982}'.
+HEADER_YEAR = (
+    r"\s*(?:"
+    r"(?:pre|post)\s*\d{4}"
+    r"|No date indicated\.\s*After\s+\d{4}"
+    r"|\d{4}s"
+    r"|(?:(?:ca?\.)\s*|\d{1,2}\s+[A-Za-z]+\s+)?\d{4}\??"
+    r"(?:(?:\s*[-–/&]\s*|\s*,\s*(?:and\s+)?|\s+and\s+)\d{1,4}\??)*"
+    r"(?:\.\s*Reprinted\s+\d{4}|,\s*c\.?\s*\d{4}|,\s*\d{1,2}\s+[A-Za-z]+)?"
+    r"(?:\s+edition)?"
+    r")\s*"
+)
 
 # Publication line: the bold citation that opens an edition block,
 # '''[YEAR]: Publisher, Location'''. The separator after the year bracket is a
@@ -187,7 +206,8 @@ EDITION_YEAR_PREFIX = r"(?:ca\.\s*)?\d{4}"
 # inside a chapter title (e.g. "Karlsbad und Weimar") from being taken as the
 # place of publication. IGNORECASE only affects the 'ca.' literal.
 PUBLICATION_LINE_RE = re.compile(
-    rf"'''\s*\[{EDITION_YEAR_PREFIX}[^\]]*\]\s*[:.]\s*(.+?)'''", re.IGNORECASE
+    rf"'''\s*\[(?:{EDITION_YEAR_PREFIX}[^\]]*\]|{HEADER_YEAR}[\]}}])\s*[:.]\s*(.+?)'''",
+    re.IGNORECASE,
 )
 # Headerless excerpt/review entries carry the place in a [City, year] reference.
 # The bracket closes after the year (or a run of years), so a gloss that merely
@@ -329,32 +349,22 @@ CORPORATE_SUFFIXES = frozenset(
         "Editeur",  # 6667
     }
 )
-# Sine loco / sine nomine: the cataloguing marks for a place or publisher the
-# item does not state ("[s.n.], [s.l.]", page 4269). They record an absence.
-ABSENCE_MARKS = frozenset({"[s.l.]", "s.l.", "[s.n.]", "s.n."})
+# Sine loco / sine nomine and unknown-value placeholders: cataloguing marks
+# for a place or publisher the item does not state ("[s.n.], [s.l.]", page
+# 4269; "??", page 4871). They record an absence.
+ABSENCE_MARKS = frozenset({"[s.l.]", "s.l.", "[s.n.]", "s.n.", "??", "[??]"})
 
-# Page count patterns
-# Note: pp. N-M is a page RANGE (start-end), not a page count.
-# Pattern 2 requires the number to NOT be followed by a hyphen+digit (range).
-# The \b after \d+ prevents backtracking from shortening the number match.
+# Page count patterns: numbered extents only ("500p.", "253/(2)p.", "38p").
+# Citation locators ("p. N", "pp. N", "pp. N-M") are deliberately excluded,
+# because they name a page position in a container rather than an extent
+# (2026-11-29 data review, wiki.md Finding 1).
 PAGE_COUNT_PATTERNS = [
     re.compile(
-        r"(\d{1,5})\s*(?:pp?\.|pages?|Seiten|S\.)", re.IGNORECASE
+        r"(?<!\()\b(\d{1,5})\s*(?:pp?\.|pages?|Seiten|S\.)", re.IGNORECASE
     ),  # 500p. (standard)
-    re.compile(r"(\d{1,5})/\(\d+\)\s*p\.", re.IGNORECASE),  # 253/(2)p. notation
-    re.compile(
-        r"pp?\.\s*(\d{1,5})\b(?!\s*[-–—]\s*[\d(])", re.IGNORECASE
-    ),  # pp. 153 (NOT pp. 7-(19))
-    re.compile(r"(\d{1,5})\s*p\b"),  # 38p
+    re.compile(r"(?<!\()\b(\d{1,5})(?:/\(\d+\))+\s*p\.", re.IGNORECASE),  # 253/(2)p.
+    re.compile(r"(?<!\()\b(\d{1,5})\s*p\b"),  # 38p
 ]
-
-# These labels introduce citation locators, including a single referenced page.
-_PAGE_LOCATOR_LABEL_RE = re.compile(
-    r"\b(?:Zweig\s+references?|references?|annotations?|commentary|notes?)"
-    r"(?:\s+\d+)?\s*,\s*(?:pp?\.\s*[^\n]*,\s*)?$"
-    r"|\b(?:No\.\s*\d+(?:/\d+)?|Catalogue\s+\d+\.\s+\d{4})\s*,\s*$",
-    re.IGNORECASE,
-)
 
 # Translator patterns — only match explicit "Translated by Name" patterns.
 # Unicode letters preserve names; initials and abbreviated name parts keep periods.
@@ -746,10 +756,6 @@ def extract_all_locations(text):
     )
 
 
-def _is_locator_form(match):
-    return bool(re.match(r"pp?\.", match.group(0), re.IGNORECASE))
-
-
 def extract_page_count(text):
     """Extract page count from text (find_page_count)."""
     found = find_page_count(text)
@@ -757,21 +763,18 @@ def extract_page_count(text):
 
 
 def find_page_count(text):
-    """The page count of the text with the span of its number."""
+    """The numbered extent of the text with the span of its number.
+
+    URLs are blanked so path/query fragments (e.g. '?p=1p') never read as an
+    extent, and citation locators ('p. N', 'pp. N') are never matched.
+    """
     if not text:
         return None
-    # The earliest extent in the text is the first publication's; a later
-    # edition's extent must not win through pattern order. A "p. N" form is
-    # often a locator, so it stays a fallback behind every "N p." extent.
-    found = [m for m in (p.search(text) for p in PAGE_COUNT_PATTERNS) if m]
-    for m in sorted(found, key=lambda m: (_is_locator_form(m), m.start())):
-        if _is_locator_form(m):
-            before = text[text.rfind("\n", 0, m.start()) + 1 : m.start()]
-            after = text[m.end() :]
-            if _PAGE_LOCATOR_LABEL_RE.search(before) or re.match(
-                r"\s*[,;]\s*\(?\d+\b", after
-            ):
-                continue
+    cleaned = _blank(
+        text, [m.span() for m in re.finditer(r"https?://\S+|www\.\S+", text)]
+    )
+    found = [m for m in (p.search(cleaned) for p in PAGE_COUNT_PATTERNS) if m]
+    for m in sorted(found, key=lambda m: m.start()):
         count = int(m.group(1))
         if 1 <= count <= 10000:
             return count, m.span(1)
@@ -846,10 +849,25 @@ def find_translator(text):
 
 
 def find_explicit_language(text: str) -> tuple[str, tuple[int, int]] | None:
-    """Read one unambiguous language statement, with its source range."""
+    """Read one unambiguous language statement, with its source range.
+
+    Repeated lines naming the same language agree on that language, and a
+    trailing editorial bracket ('Bulgarian [Also available in ...]') keeps its
+    leading language name.
+    """
     statements = list(re.finditer(r"^Language:[ \t]*(.+?)[ \t]*$", text, re.MULTILINE))
-    if len(statements) == 1 and statements[0].group(1) in LANGUAGE_MAP:
-        return statements[0].group(1), statements[0].span(1)
+    if not statements:
+        return None
+    parsed: list[tuple[str, tuple[int, int]]] = []
+    for match in statements:
+        raw = match.group(1)
+        base = re.sub(r"\s*\[[^\[\]\n]*\]\s*$", "", raw).strip()
+        if base not in LANGUAGE_MAP:
+            return None
+        start = match.start(1)
+        parsed.append((base, (start, start + len(base))))
+    if len({lang for lang, _ in parsed}) == 1:
+        return parsed[0]
     return None
 
 

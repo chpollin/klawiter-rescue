@@ -100,6 +100,7 @@ def clean_publisher(value, reject_patterns):
     """
     if not value:
         return value
+    value = re.sub(r"'{2,3}", "", value).strip()
     for pattern in reject_patterns:
         if re.search(pattern, value):
             return ""

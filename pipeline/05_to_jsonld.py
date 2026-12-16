@@ -40,6 +40,7 @@ from lib.config import (
     SQL_DUMP_PATH,
     STEP_01_PAGELINKS,
     STEP_01_REVISIONS,
+    STEP_03_OUTPUT,
     STEP_04_OUTPUT,
     csv_bool,
     load_csv,
@@ -478,10 +479,11 @@ def row_to_jsonld(
         return entry
 
     # Author (Stefan Zweig for primary works, omit for secondary literature
-    # and for category and other wiki infrastructure pages, which are no works)
+    # and for category and other wiki infrastructure pages, which are no works).
+    # Historical Studies are Zweig's own historical and biographical works,
+    # Klawiter's section G (operator decision 2026-11-29).
     if namespace == 0 and entry_type not in (
         "secondary-literature",
-        "historical-study",
         "symposium",
         "redirect",
         "other",
@@ -643,6 +645,43 @@ def rule_gaps(row):
     return gaps
 
 
+# Flat fields whose producer the JSON-LD record states, as (JSON-LD key,
+# frontend key, stage-03 column). Only the first four can come from enrichment.
+_PRODUCER_FIELDS = (
+    ("publisher", "publisher", "publisher"),
+    ("locationCreated", "location", "location"),
+    ("translator", "translator", "translator"),
+    ("numberOfPages", "pageCount", "page_count"),
+    ("name", "title", "title"),
+    ("datePublished", "year", "year"),
+    ("languageName", "language", "language"),
+    ("inLanguage", "languageCode", "language_iso"),
+    ("categories", "categories", "categories"),
+)
+_LLM_FILLABLE = frozenset({"publisher", "location", "translator", "pageCount"})
+
+
+def field_producers(entry, regex_row):
+    """Return the producer-class list for every valued tracked field of entry."""
+    if entry.get("isRedirect"):
+        return []
+    producers = []
+    for jsonld_key, frontend_key, stage03_key in _PRODUCER_FIELDS:
+        if not entry.get(jsonld_key):
+            continue
+        if regex_row and regex_row.get(stage03_key):
+            producer = "regex"
+        elif frontend_key in _LLM_FILLABLE:
+            producer = "llm"
+        else:
+            raise ValueError(
+                f"page {entry.get('sourcePageId')}, {frontend_key}: "
+                "a value with neither a rule nor an LLM origin"
+            )
+        producers.append({"provenanceField": frontend_key, "provenanceClass": producer})
+    return producers
+
+
 # Mapping from JSON-LD keys to frontend short keys (where they differ)
 _FRONTEND_KEY_MAP = {
     "name": "title",
@@ -656,8 +695,15 @@ _FRONTEND_KEY_MAP = {
     "hasPart": "contentItems",
 }
 
-# RDF-only structure the UI does not render
-_FRONTEND_SKIPPED_KEYS = {"author", "relation", "seeAlsoText", "decomposedAsWork"}
+# RDF-only structure the UI does not render; the frontend carries per-field
+# producers in `_provenance` instead of `fieldProvenance`.
+_FRONTEND_SKIPPED_KEYS = {
+    "author",
+    "relation",
+    "seeAlsoText",
+    "decomposedAsWork",
+    "fieldProvenance",
+}
 
 # Review projection: the flat entry fields Gate 2 decides on, and the agent
 # kind that decides each of them.
@@ -1102,11 +1148,18 @@ def main():
     revision_dates = load_revision_dates()
     log.info(f"Work/Edition coupling targets: {len(work_pages)} pages")
 
+    if not os.path.exists(STEP_03_OUTPUT):
+        raise FileNotFoundError(f"Stage 03 output not found at {STEP_03_OUTPUT}")
+    regex_rows = {row["page_id"]: row for row in load_csv(STEP_03_OUTPUT)}
+
     entries = []
     for row in rows:
         entry = row_to_jsonld(
             row, location_uris, reference_targets, work_pages, revision_dates
         )
+        producers = field_producers(entry, regex_rows.get(row["page_id"]))
+        if producers:
+            entry["fieldProvenance"] = producers
         entries.append(entry)
 
     # Write complete dataset. The published RDF shape (language-tagged
