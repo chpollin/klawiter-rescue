@@ -3,5 +3,7 @@
   "E3": {"answer": "yes", "date": "2026-10-30", "via": "Research Coordination chat, question batch of szd (vault commit c1f41759)"},
   "E1": {"answer": "yes", "date": "2026-10-30", "via": "Research Coordination chat, question batch of szd (vault commit c1f41759)"},
   "E4": {"answer": "yes", "date": "2026-10-30", "via": "Research Coordination chat, question batch of szd (vault commit c1f41759)"},
-  "E2": {"answer": "no", "date": "2026-10-30", "via": "Research Coordination chat, question batch of szd (vault commit c1f41759)", "note": "No own top-level entry: the existing menu item Bibliography under Index points internally to o:szd.klawiter."}
+  "E2": {"answer": "no", "date": "2026-10-30", "via": "Research Coordination chat, question batch of szd (vault commit c1f41759)", "note": "No own top-level entry: the existing menu item Bibliography under Index points internally to o:szd.klawiter."},
+  "E5": {"answer": "yes", "date": "2026-12-18", "via": "Operator decision of 2026-12-18 (Wiki-only SZD delivery)", "note": "tei_all 4.12.0 and unmodified SZD-split/scripts/check_data.py both pass on klawiter-all.xml and SZDKLA.xml."},
+  "E7": {"answer": "yes", "date": "2026-12-18", "via": "Operator decision of 2026-12-18 (Wiki-only SZD delivery)", "note": "Resolved for Wiki-only delivery: SZDKLA.<page>.<n> is frozen in data/provenance/szd-edition-ids.json (5,054 entries) as the Wiki-only SZD delivery register; page-independent group identifiers remain deferred with the print merge."}
 }

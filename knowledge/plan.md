@@ -6,7 +6,7 @@ project:
 status: active
 language: en
 created: 2026-10-24
-updated: 2026-12-16
+updated: 2026-12-18
 generated-with: Claude Code (Claude Opus 5.5)
 method:
   name: Promptotyping
@@ -24,7 +24,9 @@ This plan orders the work still to be done on the Klawiter bibliography into two
 
 ## Goal
 
-The goal of [Merged bibliography](print-wiki-merge.md), Goal, is the criterion of done. The work reaches it in two milestones, cut at the operator's human round: everything that would change a reading or a proposal must be finished before the first review decision, because every rule change after it makes decisions stale, and everything after it rests on those decisions. Development stays local until the operator instructs a publication ([Governance](governance.md), Operator principles).
+The goal of [Merged bibliography](print-wiki-merge.md), Goal, is the criterion of done for the full merged bibliography.
+
+Under the operator decision of 2026-12-18 ([Governance](governance.md#operator-principles)), the **active delivery track** is the Wiki-only Stefan Zweig Digital delivery: milestones **D1** (Faithful export), **D2** (Complete model) and **D3** (Page of Stefan Zweig Digital, local preflight and `SZDKLA.xml` sync) are **completed on 2026-12-18**, and **D4** (GAMS Staging Cirilo ingest and read-back) is the active next step. The **print/human-round track** (M1/M2 print merge, C1 curation surface, production human round P) is **deferred** until instructed otherwise; its exit conditions below stay preserved unchanged so no work is lost. Development of the print strand stays local under `data/print/`.
 
 ## Route to version 1.0, proposed on 2026-11-29
 
@@ -200,14 +202,14 @@ Corpus coverage must account for confirmed values, source gaps, rejected reading
 
 The operator set on 2026-10-30 that the bibliography reaches Stefan Zweig Digital as TEI and is rendered there in its design, and that Klawiter's interface is a curation tool. The work runs as six milestones across four places: this repository (export, validation, curation surface), the data repository of Stefan Zweig Digital (`SZD`, the holding under `data/Klawiter/` and the local harness on the branch `gams-www-split` of the work tree `SZD-split`), the presentation repository of Stefan Zweig Digital (`gams-www`, local clone `ZIMLAB/szd`, the stylesheets) and the vault (project state, the Promptotyping case study and the DIA-XAI proposal as statement lists). M1 and M2 above keep their place; D1 to D4 lead to the delivery, C1 to the curation surface, and the human round of M2 precedes production.
 
-| Milestone | Work | Verified by | Accepted by the operator |
-|---|---|---|---|
-| D1 Faithful export | source text character for character, review states, passages, producers, print records out of `sourceDesc`, TEI conformance; invariants over all records instead of page 212 | invariant tests over all records, tei_all at a pinned release, profile schema; a fresh agent whose hand mutations must all fail | no acceptance needed; the operator decides the profile questions it raises |
-| D2 Complete model | one `biblStruct` per publication, author pages and work hubs as links to the work index and person index of Stefan Zweig Digital, the fields not yet exported | the same invariants extended, every field exported or a documented exclusion | three sample objects (a single publication, a page with several, a work hub) |
-| D3 Page of Stefan Zweig Digital, local | `szd-klawiter.xsl`, the RDF branch for `o:szd.klawiter`, the navigation entry, the holding under `data/Klawiter/` | the harness of Stefan Zweig Digital (smoke, golden, RDF structure), screenshots in both languages, an independent interface review | none locally; Stefan Zweig Digital is accepted on staging only |
-| D4 Staging | push of `gams-www`, sync of the mirror, ingest of `o:szd.klawiter` by the operator through Cirilo, stylesheet reference | read-only checks of the staging data streams and the RDF, rendered examples before and after | the rendered pages on GAMS Staging, in both languages |
-| C1 Curation surface prototype | local route `#review` with queue, checkability first, decisions per value, trial log (see One record desk) | Node tests, browser screenshots, an independent review against the reviewer tasks | the operator tries it on real records |
-| P Production | after the human round of M2 and the identifier scheme | the D1–D4 checks on the reviewed data | the operator instructs the production ingest |
+| Milestone | Status (2026-12-18) | Work | Verified by | Accepted by the operator |
+|---|---|---|---|---|
+| D1 Faithful export | completed (2026-12-18) | source text character for character, review states, passages, producers, print records out of `sourceDesc`, TEI conformance; invariants over all records instead of page 212 | invariant tests over all records, tei_all at a pinned release, profile schema; a fresh agent whose hand mutations must all fail | no acceptance needed; profile questions resolved |
+| D2 Complete model | completed (2026-12-18) | one `biblStruct` per publication, author pages and work hubs as links to the work index and person index of Stefan Zweig Digital, all publication and contribution fields exported (`0` pending in `FIELDS`), two-agent-consensus `@ref` and `sameWorkAs` links with honest provenance | the same invariants extended, every field exported or a documented exclusion | Wiki-only delivery proceeds via parallel multi-agent audits (operator decision 2026-12-18; `E6` remains open without a fabricated human reading) |
+| D3 Page of Stefan Zweig Digital, local | completed (2026-12-18) | `szd-klawiter.xsl`, the RDF branch for `o:szd.klawiter`, the navigation entry, the holding under `data/Klawiter/SZDKLA.xml`, frozen `SZDKLA.<page>.<n>` register (`data/provenance/szd-edition-ids.json`) | `pipeline/szd_preflight.py`, unmodified `SZD-split/scripts/check_data.py` (`0` findings), DE/EN HTML renders and `szd-TORDF.xsl` RDF projection | none locally; Stefan Zweig Digital is accepted on staging only |
+| D4 Staging | active next step | push of `gams-www`, sync of the mirror, ingest of `o:szd.klawiter` by the operator through Cirilo, stylesheet reference | read-only checks of the staging data streams and the RDF, rendered examples before and after | the rendered pages on GAMS Staging, in both languages |
+| C1 Curation surface prototype | deferred (2026-12-18) | local route `#review` with queue, checkability first, decisions per value, trial log (see One record desk) | Node tests, browser screenshots, an independent review against the reviewer tasks | the operator tries it on real records |
+| P Production | deferred (2026-12-18) | after the human round of M2 and the merged-bibliography identifier scheme | the D1–D4 checks on the reviewed data | the operator instructs the production ingest |
 
 Each milestone closes with a statement list for the Promptotyping case study and the DIA-XAI proposal, which the operator accepts or rejects; nothing enters the paper or the proposal text without that acceptance.
 
@@ -224,7 +226,7 @@ The operator stays in the loop at the points that only the operator can decide, 
 
 
 
-Historical working-mode snapshot of 24 October 2026. The maintained [Status](status.md#verified-status-on-28-november-2026) records subsequent verification and open acceptance.
+Historical working-mode snapshot of 24 October 2026. The maintained [Status](status.md) records the current verified state of 18 December 2026.
 
 | Milestone or item | Status | Notes |
 |---|---|---|

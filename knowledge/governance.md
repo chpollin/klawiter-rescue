@@ -9,7 +9,7 @@ method:
 status: maintained
 language: en
 created: 2026-07-18
-updated: 2026-10-30
+updated: 2026-12-18
 related: [status, plan, data, specification, testing, journal, INDEX]
 ---
 
@@ -125,6 +125,12 @@ Decided by the operator on 2026-11-29 („ja zu beiden Entscheidungen“), after
 
 - The publication header grammar widens beyond `[YYYY]` and `[ca. YYYY]` to the bold year headers the Wiki actually uses, such as year ranges, year lists and approximate years. The Gate 1 corpus, its edition identifiers and its selectors are rebuilt under the widened grammar, and an identifier that moves keeps a recorded mapping from its old form.
 - The pages of the category Historical Studies are Zweig's own historical and biographical works, Klawiter's section G, and name Zweig as author.
+
+Decided by the operator on 2026-12-18 for the Wiki-only Stefan Zweig Digital delivery:
+
+- Prepare a Wiki-only Stefan Zweig Digital delivery without a human verification round; the print strand and the Wiki/print merge are deferred.
+- Use parallel multi-agent audits and two-agent consensus for authority links (`two-agent-consensus` registered as `llm-agent` in `pipeline/lib/producers.py`), emitting `@ref` and `sameWorkAs` in the TEI export while keeping provenance honest (`0` `#confirmed` statements; Gate 2 `publishable-links.json` remains `0`).
+- Freeze the `SZDKLA.<page>.<n>` edition register in `data/provenance/szd-edition-ids.json` (5,054 entries) as the Wiki-only Stefan Zweig Digital delivery register.
 
 ## What the operator accepts
 
