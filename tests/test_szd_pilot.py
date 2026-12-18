@@ -24,7 +24,7 @@ def test_registered_ids_follow_publication_keys_when_order_changes() -> None:
         edition_ids=registry,
     )
     assert len(registry) == 33
-    nodes = list(doc.iter(f"{pilot.T}biblStruct"))
+    nodes = doc.findall(f".//{pilot.T}body//{pilot.T}biblStruct")
     assert {node.get("corresp"): node.get(pilot.XML_ID) for node in nodes} == registry
     assert nodes[1].get(pilot.XML_ID) == "SZDKLA.54.31"
 
@@ -165,7 +165,11 @@ def test_separate_graphs_pass_shacl_and_check_parity(
 
 def test_selected_translator_keeps_the_wiki_selector() -> None:
     _, doc = pilot._selected_tei(pilot.select())
-    (name,) = doc.findall(f".//{pilot.T}respStmt/{pilot.T}persName[@ref]")
+    (name,) = [
+        el
+        for el in doc.findall(f".//{pilot.T}respStmt/{pilot.T}persName[@ref]")
+        if el.text == "Eugen Relgis"
+    ]
     assert name.text == "Eugen Relgis"
     assert name.get("ref") == "https://gams.uni-graz.at/o:szd.personen#SZDPER.1153"
     assert name.get("source") == "#src-wiki-212-s1"

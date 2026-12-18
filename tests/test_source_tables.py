@@ -98,6 +98,17 @@ def test_categories_match_the_categorylinks_table(sql_text, canonical_entries) -
         if page_id not in restored:
             expected.setdefault(page_id, set()).add(name)
 
+    # Three pages carry malformed single-bracket [Category:...]] tags that
+    # MediaWiki did not index in zweig_categorylinks; the parser recovers them
+    # deliberately (2026-12-18 audit fix).
+    recovered_malformed: dict[int, set[str]] = {
+        41: {"Collected Works (German / Fischer Verlag)"},
+        6781: {"Secondary Literature / Authors (German)"},
+        7225: {"Secondary Literature / Authors (Bulgarian)"},
+    }
+    for page_id, extra in recovered_malformed.items():
+        expected.setdefault(page_id, set()).update(extra)
+
     actual: dict[int, set[str]] = {}
     for entry in canonical_entries:
         cats = entry.get("categories")

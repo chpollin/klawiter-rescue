@@ -25,20 +25,20 @@
       "percentage": 100.0
     },
     "datePublished": {
-      "count": 4413,
-      "percentage": 92.7
+      "count": 4415,
+      "percentage": 92.8
     },
     "publisher": {
-      "count": 1947,
-      "percentage": 40.9
+      "count": 1942,
+      "percentage": 40.8
     },
     "locationCreated": {
       "count": 3641,
       "percentage": 76.5
     },
     "inLanguage": {
-      "count": 4548,
-      "percentage": 95.6
+      "count": 4560,
+      "percentage": 95.8
     },
     "languageCode": {
       "count": 0,
@@ -53,11 +53,11 @@
       "percentage": 32.9
     },
     "categories": {
-      "count": 4747,
+      "count": 4749,
       "percentage": 99.8
     },
     "mainCategory": {
-      "count": 4747,
+      "count": 4749,
       "percentage": 99.8
     },
     "bibliographicCitation": {
@@ -83,8 +83,8 @@
   },
   "entry_type_distribution": {
     "redirect": 1538,
-    "secondary-literature": 1407,
-    "fiction": 1119,
+    "secondary-literature": 1409,
+    "fiction": 1117,
     "essay": 906,
     "historical-study": 535,
     "category": 420,
@@ -93,31 +93,31 @@
     "correspondence": 111,
     "film": 93,
     "translation": 57,
-    "drama": 42,
+    "drama": 43,
     "symposium": 39,
     "foreword": 36,
     "dramatic-reading": 18,
     "mediawiki": 5,
-    "other": 4,
+    "other": 3,
     "template": 2,
     "newspaper": 1,
     "help": 1,
     "file": 1
   },
   "language_distribution": {
-    "de": 1371,
-    "zh": 543,
-    "fr": 408,
-    "en": 327,
-    "es": 285,
+    "de": 1373,
+    "zh": 547,
+    "fr": 409,
+    "en": 328,
+    "es": 286,
     "ar": 237,
-    "bg": 106,
+    "bg": 107,
     "sq": 104,
     "ru": 99,
     "hr": 75,
     "el": 71,
     "pt": 62,
-    "nl": 54,
+    "nl": 55,
     "sl": 50,
     "it": 49,
     "tr": 42,
@@ -131,22 +131,22 @@
     "hu": 22,
     "bn": 22,
     "hy": 21,
+    "ro": 18,
     "sh": 18,
     "sk": 18,
-    "ro": 17,
     "yi": 17
   },
   "time_period_distribution": {
-    "contemporary": 1414,
+    "contemporary": 1415,
     "late-20c": 1111,
     "lifetime": 969,
-    "post-wwii": 929,
+    "post-wwii": 930,
     "pre-zweig": 1
   },
   "year_range": {
     "min": 1857,
     "max": 2020,
-    "count": 4424
+    "count": 4426
   },
   "sample_issues": [
     {

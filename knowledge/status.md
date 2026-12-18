@@ -9,7 +9,7 @@ method:
 status: maintained
 language: en
 created: 2026-09-05
-updated: 2026-11-29
+updated: 2026-12-18
 ---
 
 # Current project status
@@ -17,6 +17,15 @@ updated: 2026-11-29
 The Wiki build and the local print pipeline have executable checks. Joint curation has been exercised on one publication. Scholarly confirmation across the corpus, acceptance of the editorial interface and ingest into Stefan Zweig Digital remain open.
 
 This snapshot records current evidence and its limits. [Plan](plan.md) owns milestones, [Governance](governance.md) owns acceptance, and [Journal](journal.md) records the work and received findings.
+
+## Wiki-only SZD delivery candidate on 18 December 2026
+
+Following the operator decision of 2026-12-18 to prepare a Wiki-only Stefan Zweig Digital delivery without a human verification round, the export, authority reconciliation and local SZD preflight reached a verified state while keeping provenance honest (`0` `#confirmed` statements):
+
+- **Export completeness**: `pipeline/export_tei.py` has 0 pending D2 publication or contribution fields. All 4,758 content Wiki pages project to 5,054 `biblStruct` publications in `data/output/tei/klawiter-all.xml` (`sha256: 0f1ea485a0b0998b686efe2873c115e7b824f99062d5257d1376ddd799f68954`).
+- **Frozen edition register**: `data/provenance/szd-edition-ids.json` freezes all 5,054 `SZDKLA.<page>.<n>` identifiers.
+- **Authority links under two-agent consensus**: Two-agent-consensus reconciliation (`data/reconciliation/agent-decisions.json`, `location-decisions.json`, `work-decisions.json`) emits 7,373 external `@ref` links (`pubPlace`: 6,154; `persName`: 684; `publisher`: 534; `orgName`: 1) and 58 `sameWorkAs` work relations alongside 6,245 `describes` and 1,117 `seeAlso` relations. Review states remain unconfirmed (`#proposed`: 6,996; `#not-reviewed`: 96,924; `#contested`: 17; `#confirmed`: 0), and `publishable-links.json` stays at 0 confirmed links in Gate 2.
+- **SZD preflight and sync**: `pipeline/szd_preflight.py` passed PID (`o:szd.klawiter`), `docs/schema/klawiter-tei.rng`, pinned TEI P5 (`tei_all`), unmodified `SZD-split/scripts/check_data.py` (0 findings on `SZDKLA.xml`), DE and EN HTML renders (`szd-klawiter.xsl`), and RDF projection (`szd-TORDF.xsl`, 5,054 manifestations). `klawiter-all.xml` is synced to `SZD-split/data/Klawiter/SZDKLA.xml`. GAMS Staging Cirilo ingest and read-back remain open.
 
 ## Verified status on 28 November 2026
 

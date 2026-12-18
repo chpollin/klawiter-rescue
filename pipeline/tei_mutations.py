@@ -362,6 +362,16 @@ def author_source_title(doc: etree._Element) -> etree._Element | None:
     return el
 
 
+def co_imprint_dropped(doc: etree._Element) -> etree._Element | None:
+    """The second imprint of a co-published monograph is dropped."""
+    imprint = _first(doc, "//t:body//t:monogr[count(t:imprint) > 1]/t:imprint[2]")
+    if imprint is None:
+        return None
+    parent = imprint.getparent()
+    parent.remove(imprint)
+    return parent
+
+
 # id, the fault in a phrase, the mutation.
 MUTATIONS: list[tuple[str, str, Callable[[etree._Element], etree._Element | None]]] = [
     ("source-char", "a letter of the source text altered", source_char),
@@ -525,6 +535,70 @@ MUTATIONS: list[tuple[str, str, Callable[[etree._Element], etree._Element | None
         "contribution-issue",
         "the issue of a contribution altered",
         _alter("//t:body//t:monogr/t:biblScope[@unit='issue']"),
+    ),
+    # Milestone D2 structures: entryType, originals, reprints, seeAlso, translations,
+    # co-imprints, seriesGloss, editorial notes, online refs, review flags, constituents.
+    (
+        "entry-type",
+        "the entryType of a source entry altered",
+        _alter(
+            "//t:standOff/t:listBibl/t:bibl/t:note[@type='entryType']",
+            change=lambda v: "other" if v != "other" else "fiction",
+        ),
+    ),
+    (
+        "original-title",
+        "the originalTitle of a translation altered",
+        _alter("//t:standOff//t:relatedItem[@type='original']/t:bibl/t:title"),
+    ),
+    (
+        "reprint-text",
+        "a reprint statement altered",
+        _alter("//t:standOff//t:relatedItem[@type='reprint']/t:bibl"),
+    ),
+    (
+        "translation-text",
+        "a translation statement title altered",
+        _alter("//t:standOff//t:relatedItem[@type='translation']//t:title[@resp]"),
+    ),
+    (
+        "see-also-note",
+        "a seeAlso note altered",
+        _alter("//t:standOff//t:note[@type='seeAlso']"),
+    ),
+    (
+        "pub-note-text",
+        "an editorial note on a publication altered",
+        _alter("//t:body//t:biblStruct/t:note[@type='editorial']"),
+    ),
+    (
+        "online-target",
+        "an online ref target URL altered",
+        _alter(
+            "//t:body//t:biblStruct/t:ref[@type='online']",
+            "target",
+            lambda v: v + "x",
+        ),
+    ),
+    (
+        "constituent-title",
+        "a constituent contribution title altered",
+        _alter("//t:body//t:relatedItem[@type='constituent']/t:bibl/t:title"),
+    ),
+    (
+        "co-imprint-dropped",
+        "the second imprint of a co-published work dropped",
+        co_imprint_dropped,
+    ),
+    (
+        "series-gloss",
+        "a series gloss title altered",
+        _alter("//t:body//t:series/t:title[@type='gloss']"),
+    ),
+    (
+        "pub-review-flag",
+        "a publication reviewFlag subtype altered",
+        _alter("//t:body//t:biblStruct/t:note[@type='reviewFlag']", "subtype"),
     ),
 ]
 

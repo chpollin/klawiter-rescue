@@ -34,6 +34,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 
 from lib.encoding import source_value
+from lib.patterns import extract_language_from_title
 from lib.wiki_parser import (
     CATEGORY_LINK_RE,
     CATEGORY_STRIP,
@@ -271,7 +272,7 @@ def locate(
     start, end = _trimmed(text, *display.span(*region))
     if start >= end:
         raw_start, raw_end = region
-        if display.raw.startswith("[[Category:", raw_start):
+        if display.raw.startswith(("[[Category:", "[Category:"), raw_start):
             return gap(value, "category-markup", rawStart=raw_start, rawEnd=raw_end)
         return gap(value, "not-displayed", rawStart=raw_start, rawEnd=raw_end)
     if text[start:end] == value:
@@ -385,7 +386,7 @@ def _list_entry(value, ordinal, total, candidates, display, derivation):
         return locate(value, display, tuple(candidates[ordinal]), derivation)
     if not candidates:
         return locate(value, display, None)
-    if display.raw.startswith("[[Category:", candidates[0][0]):
+    if display.raw.startswith(("[[Category:", "[Category:"), candidates[0][0]):
         return category_gap(str(value), [tuple(span) for span in candidates])
     return gap(str(value), "repeated", count=len(candidates))
 
@@ -417,6 +418,13 @@ def record_evidence(
             region is None
             and key == "title"
             and str(value) == source_value(remove_wiki_markup(page_title))
+        ):
+            evidence[key] = [gap(str(value), "page-title")]
+            continue
+        if (
+            region is None
+            and key in ("language", "languageCode")
+            and extract_language_from_title(page_title) == entry.get("language")
         ):
             evidence[key] = [gap(str(value), "page-title")]
             continue

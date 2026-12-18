@@ -51,6 +51,7 @@ import argparse
 import functools
 import io
 import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 from collections.abc import Callable, Mapping
@@ -60,9 +61,17 @@ ROOT = Path(__file__).resolve().parent.parent
 DATASET = ROOT / "docs" / "data" / "klawiter.json"
 PUBLICATIONS = ROOT / "docs" / "data" / "publications"
 RECONCILIATION = ROOT / "docs" / "data" / "reconciliation.json"
+EDITION_IDS = ROOT / "data" / "provenance" / "szd-edition-ids.json"
+LOCATION_DECISIONS = ROOT / "data" / "reconciliation" / "location-decisions.json"
+AGENT_DECISIONS = ROOT / "data" / "reconciliation" / "agent-decisions.json"
+WORK_DECISIONS = ROOT / "data" / "reconciliation" / "work-decisions.json"
 CONCORDANCE = ROOT / "data" / "print" / "derived" / "claims" / "concordance.jsonl"
 OUT_PUBLIC = ROOT / "data" / "output" / "tei"
 OUT_LOCAL = ROOT / "data" / "print" / "derived" / "tei"
+
+WIKIDATA_URI = "http://www.wikidata.org/entity/"
+SZD_WORK_URI = "https://gams.uni-graz.at/o:szd.werkindex#"
+EDITION_ID_PATTERN = re.compile(r"^SZDKLA\.\d+\.\d+$")
 
 TEI_NS = "http://www.tei-c.org/ns/1.0"
 XML_NS = "http://www.w3.org/XML/1998/namespace"
@@ -81,6 +90,32 @@ PUBLICATION_KIND = "edition-page"
 # The page kind that becomes a person with contributions instead of publications.
 AUTHOR_KIND = "author-page"
 CITATION_PRODUCER = "regex"
+VALID_DATE = re.compile(r"^\d{4}(-\d{2}(-\d{2})?)?$")
+
+
+def _is_valid_date(val: object) -> bool:
+    return bool(val is not None and VALID_DATE.fullmatch(str(val)))
+
+
+def _pop_span(
+    spans: list[dict],
+    used: set[int],
+    *,
+    part: str | None = None,
+    value: str | None = None,
+) -> list[dict]:
+    """Return the first unused span matching `part` and `value`, marking it used."""
+    for idx, s in enumerate(spans):
+        if idx in used:
+            continue
+        if part is not None and s.get("part") != part:
+            continue
+        if value is not None and s.get("value") != value:
+            continue
+        used.add(idx)
+        return [s]
+    return []
+
 
 # Every field of a page record, of a publication and of a contribution (a
 # publication of the layer on an author page), with its place in the export:
@@ -112,33 +147,40 @@ FIELDS: dict[str, dict[str, tuple[str, ...]]] = {
         "fieldEvidence": ("exported", "@source of each value"),
         "_provenance": ("exported", "@resp of each value"),
         "originalTitle": (
-            "pending",
-            "D2",
-            "the original of a translation is a relation to a work",
+            "exported",
+            "source bibl/relatedItem[@type='original']/bibl/title",
         ),
         "contentItems": (
-            "pending",
-            "D2",
-            "contents become analytic items of the publication",
+            "exported",
+            "biblStruct/relatedItem[@type='constituent']/bibl on flat edition records",
         ),
-        "seeAlso": ("pending", "D2", "cross references become relations between pages"),
-        "reprints": ("pending", "D2", "reprints are publications of their own"),
-        "translations": ("pending", "D2", "translations are publications of their own"),
+        "seeAlso": (
+            "exported",
+            "standOff/listRelation/relation[@name='seeAlso'] or source bibl/note[@type='seeAlso']",
+        ),
+        "reprints": (
+            "exported",
+            "source bibl/relatedItem[@type='reprint']/bibl",
+        ),
+        "translations": (
+            "excluded",
+            "superseded 100% by translationStatements",
+        ),
         "translationStatements": (
-            "pending",
-            "D2",
-            "translations are publications of their own",
+            "exported",
+            "source bibl/relatedItem[@type='translation']/biblStruct",
         ),
-        "reviewFlags": ("pending", "D2", "review flags need their own note type"),
+        "reviewFlags": (
+            "exported",
+            "source bibl/note[@type='reviewFlag']",
+        ),
         "publicationReviewFlags": (
-            "pending",
-            "D2",
-            "review flags need their own note type",
+            "excluded",
+            "page-level aggregate of publication.reviewFlags",
         ),
         "entryType": (
-            "pending",
-            "D2",
-            "the record type decides the TEI shape of the record",
+            "exported",
+            "source bibl/note[@type='entryType']",
         ),
         "ruleGaps": (
             "excluded",
@@ -198,26 +240,32 @@ FIELDS: dict[str, dict[str, tuple[str, ...]]] = {
             "the imprint phrase, exported as its publisher and places",
         ),
         "contributions": (
-            "pending",
-            "D2",
-            "contents become analytic items of the publication",
+            "exported",
+            "biblStruct/relatedItem[@type='constituent']/bibl",
         ),
-        "container": ("pending", "D2", "an article's journal becomes its monogr"),
-        "imprints": ("pending", "D2", "co-publishers need a second imprint"),
-        "note": ("pending", "D2", "the note of a publication needs its place"),
-        "online": ("pending", "D2", "online copies need their own ref"),
-        "editionId": ("pending", "D2", "editions group publications across pages"),
-        "seriesGloss": ("pending", "D2", "a gloss of the series title"),
-        "reviewFlags": ("pending", "D2", "review flags need their own note type"),
+        "container": (
+            "exported",
+            "monogr/title, imprint/pubPlace and monogr/biblScope of the publication it stands in",
+        ),
+        "imprints": (
+            "exported",
+            "monogr/imprint (one per co-publisher/place pair)",
+        ),
+        "note": ("exported", "biblStruct/note[@type='editorial']"),
+        "online": ("exported", "biblStruct/ref[@type='online']"),
+        "editionId": (
+            "excluded",
+            "provisional 1:1 mirror of id, grouping zero publications across pages",
+        ),
+        "seriesGloss": ("exported", "series/title[@level='s'][@type='gloss']"),
+        "reviewFlags": ("exported", "biblStruct/note[@type='reviewFlag']"),
         "reviewDecision": (
-            "pending",
-            "D2",
-            "a proposed decision of a review agent, not a person",
+            "excluded",
+            "internal automated LLM triage metadata; reviewStatus carries @ana",
         ),
         "reviewProducer": (
-            "pending",
-            "D2",
-            "a proposed decision of a review agent, not a person",
+            "excluded",
+            "internal automated LLM triage metadata; reviewStatus carries @ana",
         ),
     },
 }
@@ -279,6 +327,110 @@ def load_layer(page: int) -> list[dict]:
     if not path.is_file():
         return []
     return json.loads(path.read_text(encoding="utf-8"))["publications"]
+
+
+@functools.lru_cache(maxsize=4)
+def load_edition_ids(path: Path = EDITION_IDS) -> dict[str, str]:
+    """Load and validate the frozen @corresp -> SZDKLA.<page>.<n> register."""
+    if not path.is_file():
+        raise FileNotFoundError(f"edition ID register is missing: {path}")
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    editions = doc.get("editions")
+    if not isinstance(editions, dict) or not editions:
+        raise ValueError(f"edition ID register has no 'editions' mapping: {path}")
+    if "count" in doc and doc["count"] != len(editions):
+        raise ValueError(f"edition ID register count {doc['count']} != {len(editions)}")
+    seen: set[str] = set()
+    for corresp, eid in editions.items():
+        if not isinstance(eid, str) or not EDITION_ID_PATTERN.fullmatch(eid):
+            raise ValueError(f"invalid edition ID {eid!r} for {corresp!r}")
+        if eid in seen:
+            raise ValueError(f"duplicate edition ID {eid!r} in {path}")
+        seen.add(eid)
+    return editions
+
+
+def _has_unresolved(decision: dict) -> bool:
+    current: dict | None = decision
+    while current:
+        if current.get("action") == "unresolved":
+            return True
+        current = current.get("supersedes")
+    return False
+
+
+@functools.lru_cache(maxsize=4)
+def load_authority_refs(
+    location_path: Path = LOCATION_DECISIONS,
+    agent_path: Path = AGENT_DECISIONS,
+    work_path: Path = WORK_DECISIONS,
+) -> dict[str, dict]:
+    """Verified authority URIs from reconciliation decisions (proposals, never #confirmed)."""
+    locations: dict[str, str] = {}
+    if location_path.is_file():
+        doc = json.loads(location_path.read_text(encoding="utf-8"))
+        for dec in doc.get("decisions") or []:
+            if (
+                dec.get("action") in ("confirm", "correct")
+                and dec.get("qid")
+                and not _has_unresolved(dec)
+            ):
+                locations[dec["subject"]] = f"{WIKIDATA_URI}{dec['qid']}"
+
+    publishers: dict[str, str] = {}
+    persons: dict[str, str] = {}
+    if agent_path.is_file():
+        doc = json.loads(agent_path.read_text(encoding="utf-8"))
+        for dec in doc.get("decisions") or []:
+            if (
+                dec.get("action") == "confirm"
+                and dec.get("qid")
+                and not _has_unresolved(dec)
+            ):
+                uri = f"{WIKIDATA_URI}{dec['qid']}"
+                if dec.get("entityType") == "publisher":
+                    publishers[dec["subject"]] = uri
+                elif dec.get("entityType") == "person":
+                    persons[dec["subject"]] = uri
+
+    works: dict[int, str] = {}
+    if work_path.is_file():
+        doc = json.loads(work_path.read_text(encoding="utf-8"))
+        for dec in doc.get("decisions") or []:
+            if (
+                dec.get("action") == "confirm"
+                and dec.get("szdId")
+                and not _has_unresolved(dec)
+            ):
+                subject_id = str(dec.get("subjectId", ""))
+                if subject_id.startswith("klawiter:work/"):
+                    pid = int(subject_id.removeprefix("klawiter:work/"))
+                    works[pid] = f"{SZD_WORK_URI}{dec['szdId']}"
+
+    return {
+        "locations": locations,
+        "publishers": publishers,
+        "persons": persons,
+        "works": works,
+    }
+
+
+def _authority_ref(
+    tag: str,
+    text: str,
+    state: str,
+    auth: Mapping[str, Mapping],
+    existing_ref: str | None = None,
+) -> str | None:
+    if existing_ref:
+        return existing_ref
+    if tag == "pubPlace":
+        return auth["locations"].get(text) if state != "contested" else None
+    if tag == "publisher":
+        return auth["publishers"].get(text)
+    if tag == "persName":
+        return auth["persons"].get(text)
+    return None
 
 
 @functools.lru_cache(maxsize=4)
@@ -495,9 +647,16 @@ class Source:
                 return i
         return 1
 
-    def write(self, sources: ET.Element) -> dict[str, str]:
+    def write(
+        self,
+        sources: ET.Element,
+        see_also_unresolved: list[tuple[str, list[dict]]] | None = None,
+        authority_refs: Mapping[str, Mapping] | None = None,
+    ) -> dict[str, str]:
         """Write the entry; returns each placeholder's final pointer."""
         rec = self.rec
+        states = field_states(rec)
+        evid = rec.get("fieldEvidence") or {}
         bibl = _el(
             sources,
             "bibl",
@@ -510,37 +669,171 @@ class Source:
         revision = (rec.get("revisionDates") or {}).get("lastRevisionId")
         if revision is not None:
             _el(bibl, "idno", str(revision), type="revision")
+        if rec.get("entryType"):
+            _el(bibl, "note", rec["entryType"], type="entryType")
         if self.categories:
             cats = _el(bibl, "note", type="categories")
             for i, cat in enumerate(self.categories, 1):
                 _el(cats, "seg", cat, xml_id=f"{self.sid}-cat{i}")
+
+        # Register all source-level passages before writing the entry text.
         citations = rec.get("printAddressCitations") or []
-        # A citation's sourceStart counts in the raw wikitext; its passage in the
-        # entry text is the evidence the pipeline located for it, in the same order.
-        evidence = (rec.get("fieldEvidence") or {}).get("printAddressCitations") or []
-        # Register the citations' passages before the text is written.
-        pointers = [
-            self.pointer([ev], c.get("printAddress", "")) if i < len(evidence) else None
-            for i, (c, ev) in enumerate(
-                zip(citations, evidence + [{}] * len(citations))
-            )
+        cite_ev = evid.get("printAddressCitations") or []
+        cite_ptrs = [
+            self.pointer([ev], c.get("printAddress", "")) if i < len(cite_ev) else None
+            for i, (c, ev) in enumerate(zip(citations, cite_ev + [{}] * len(citations)))
         ]
+        orig_title = rec.get("originalTitle") or ""
+        orig_ptr = (
+            self.pointer(evid.get("originalTitle") or [], orig_title)
+            if orig_title
+            else None
+        )
+        reprints = rec.get("reprints") or []
+        reprint_ev = evid.get("reprints") or []
+        reprint_ptrs = [
+            self.pointer([reprint_ev[i]], item) if i < len(reprint_ev) else None
+            for i, item in enumerate(reprints)
+        ]
+        sa_unresolved = see_also_unresolved or []
+        sa_ptrs = [self.pointer(ev, title) for title, ev in sa_unresolved]
+        ts_fields = (
+            "title",
+            "container",
+            "language",
+            "place",
+            "publisher",
+            "year",
+            "yearRaw",
+            "translator",
+        )
+        ts_items = [
+            ts
+            for ts in (rec.get("translationStatements") or [])
+            if any(ts.get(k) for k in ts_fields)
+        ]
+        ts_ptrs = [
+            self.pointer(
+                [{"textStart": ts.get("textStart"), "textEnd": ts.get("textEnd")}],
+                ts.get("title") or ts.get("container") or ts.get("language") or "",
+            )
+            for ts in ts_items
+        ]
+
         resolved = self._quote(bibl)
+        rules_resp = f"#{PRODUCER_APP[CITATION_PRODUCER]}"
+
         if citations:
             note = _el(bibl, "note", type="printCitations")
-            state = field_states(rec).get("printAddressCitations", "not-reviewed")
-            for cite, ptr in zip(citations, pointers):
+            state = states.get("printAddressCitations", "not-reviewed")
+            for cite, ptr in zip(citations, cite_ptrs):
                 attrs = {
                     "type": "printAddress",
                     "subtype": cite.get("printVolume", ""),
-                    # Citations are read by rule only (lib/print_addresses.py), and
-                    # the dataset records no producer class for them.
-                    "resp": f"#{PRODUCER_APP[CITATION_PRODUCER]}",
+                    "resp": rules_resp,
                     "ana": f"#{state}",
                 }
                 if ptr:
                     attrs["source"] = resolved[ptr]
                 _el(note, "idno", cite.get("printAddress", ""), **attrs)
+
+        for flag in rec.get("reviewFlags") or []:
+            attrs = {
+                "type": "reviewFlag",
+                "subtype": flag.get("code", ""),
+                "resp": rules_resp,
+                "ana": "#not-reviewed",
+            }
+            if flag.get("field"):
+                attrs["n"] = flag["field"]
+            _el(bibl, "note", flag.get("detail", ""), **attrs)
+
+        if orig_title:
+            rel = _el(bibl, "relatedItem", type="original")
+            obibl = _el(rel, "bibl")
+            attrs = {
+                "resp": rules_resp,
+                "ana": f"#{states.get('originalTitle', 'not-reviewed')}",
+            }
+            if orig_ptr:
+                attrs["source"] = resolved[orig_ptr]
+            _el(obibl, "title", orig_title, **attrs)
+
+        reprint_state = states.get("reprints", "not-reviewed")
+        for item, ptr in zip(reprints, reprint_ptrs):
+            rel = _el(bibl, "relatedItem", type="reprint")
+            attrs = {"resp": rules_resp, "ana": f"#{reprint_state}"}
+            if ptr:
+                attrs["source"] = resolved[ptr]
+            _el(rel, "bibl", item, **attrs)
+
+        sa_state = states.get("seeAlso", "not-reviewed")
+        for (title, _ev), ptr in zip(sa_unresolved, sa_ptrs):
+            attrs = {
+                "type": "seeAlso",
+                "resp": rules_resp,
+                "ana": f"#{sa_state}",
+            }
+            if ptr:
+                attrs["source"] = resolved[ptr]
+            _el(bibl, "note", title, **attrs)
+
+        auth = authority_refs if authority_refs is not None else load_authority_refs()
+        ts_state = states.get("translationStatements", "not-reviewed")
+        for ts, ptr in zip(ts_items, ts_ptrs):
+            rel = _el(bibl, "relatedItem", type="translation")
+            tstruct = _el(rel, "biblStruct")
+            base_attrs = {"resp": rules_resp, "ana": f"#{ts_state}"}
+            if ptr:
+                base_attrs["source"] = resolved[ptr]
+            has_container = bool(ts.get("container"))
+            if has_container:
+                own = _el(tstruct, "analytic")
+                if ts.get("title"):
+                    _el(own, "title", ts["title"], level="a", **base_attrs)
+                else:
+                    _el(own, "title", level="a")
+                monogr = _el(tstruct, "monogr")
+                _el(monogr, "title", ts["container"], **base_attrs)
+            else:
+                monogr = _el(tstruct, "monogr")
+                own = monogr
+                if ts.get("title"):
+                    _el(own, "title", ts["title"], level="m", **base_attrs)
+                else:
+                    _el(own, "title", level="m")
+            if ts.get("translator"):
+                rstmt = _el(own, "respStmt")
+                _el(rstmt, "resp", "Translated by")
+                tr_attrs = dict(base_attrs)
+                if ref := _authority_ref("persName", ts["translator"], ts_state, auth):
+                    tr_attrs["ref"] = ref
+                _el(rstmt, "persName", ts["translator"], role="translator", **tr_attrs)
+            if ts.get("language"):
+                lang_attrs = dict(base_attrs)
+                if ts.get("languageCode"):
+                    lang_attrs["mainLang"] = ts["languageCode"]
+                _el(own, "textLang", ts["language"], **lang_attrs)
+            imprint = _el(monogr, "imprint")
+            if ts.get("place"):
+                pl_attrs = dict(base_attrs)
+                if ref := _authority_ref("pubPlace", ts["place"], ts_state, auth):
+                    pl_attrs["ref"] = ref
+                _el(imprint, "pubPlace", ts["place"], **pl_attrs)
+            if ts.get("publisher"):
+                pub_attrs = dict(base_attrs)
+                if ref := _authority_ref("publisher", ts["publisher"], ts_state, auth):
+                    pub_attrs["ref"] = ref
+                _el(imprint, "publisher", ts["publisher"], **pub_attrs)
+            if ts.get("year") is not None or ts.get("yearRaw"):
+                year = ts.get("year")
+                d_attrs = dict(base_attrs)
+                if _is_valid_date(year):
+                    d_attrs["when"] = str(year)
+                _el(imprint, "date", str(ts.get("yearRaw") or year), **d_attrs)
+            if not len(imprint):
+                _el(imprint, "date")
+
         return resolved
 
     def _range(self, start: int, end: int) -> str:
@@ -622,20 +915,29 @@ class Values:
 
 
 def _publication_from_record(
-    body: ET.Element, rec: dict, vals: Values, pub_id: str
+    body: ET.Element,
+    rec: dict,
+    vals: Values,
+    pub_id: str,
+    authority_refs: Mapping[str, Mapping] | None = None,
 ) -> list[str]:
     """One biblStruct from the flat record of a page without a publication layer."""
     prov = rec.get("_provenance") or {}
     evid = rec.get("fieldEvidence") or {}
     states = field_states(rec)
+    auth = authority_refs if authority_refs is not None else load_authority_refs()
 
     def put(parent, tag, field, text, **attrs):
+        state = states.get(field, "not-reviewed")
+        if tag in ("pubPlace", "publisher", "persName") and "ref" not in attrs:
+            if ref := _authority_ref(tag, text, state, auth):
+                attrs["ref"] = ref
         return vals.put(
             parent,
             tag,
             text,
             prov.get(field, "regex"),
-            states.get(field, "not-reviewed"),
+            state,
             evid.get(field, []),
             **attrs,
         )
@@ -666,7 +968,8 @@ def _publication_from_record(
     if rec.get("publisher"):
         put(imprint, "publisher", "publisher", rec["publisher"])
     if rec.get("year"):
-        put(imprint, "date", "year", str(rec["year"]), when=str(rec["year"]))
+        date_attrs = {"when": str(rec["year"])} if _is_valid_date(rec["year"]) else {}
+        put(imprint, "date", "year", str(rec["year"]), **date_attrs)
     if not len(imprint):
         _el(imprint, "date")  # TEI requires an imprint part; the source states none.
     if rec.get("pageCount"):
@@ -678,6 +981,18 @@ def _publication_from_record(
             str(rec["pageCount"]),
             unit="page",
             quantity=str(rec["pageCount"]),
+        )
+    content_ev = evid.get("contentItems") or []
+    for idx, item in enumerate(rec.get("contentItems") or []):
+        rel = _el(struct, "relatedItem", type="constituent")
+        ev = [content_ev[idx]] if idx < len(content_ev) else []
+        vals.put(
+            rel,
+            "bibl",
+            item,
+            prov.get("contentItems", "regex"),
+            states.get("contentItems", "not-reviewed"),
+            ev,
         )
     return [pub_id]
 
@@ -730,6 +1045,7 @@ def _publications_from_layer(
     person_id: str | None = None,
     edition_ids: Mapping[str, str] | None = None,
     contested_claims: Mapping[tuple[int, str], set[str]] | None = None,
+    authority_refs: Mapping[str, Mapping] | None = None,
 ) -> list[str]:
     """One biblStruct per publication of the page's publication layer.
 
@@ -741,14 +1057,18 @@ def _publications_from_layer(
     open_claims = (
         contested_claims if contested_claims is not None else load_contested_claims()
     )
+    auth = authority_refs if authority_refs is not None else load_authority_refs()
     ids = []
     for n, pub in enumerate(layer, 1):
-        pub_id = (
-            edition_ids[pub["id"]] if edition_ids is not None else f"SZDKLA.{page}.{n}"
-        )
+        if edition_ids is not None:
+            if pub["id"] not in edition_ids:
+                raise KeyError(f"missing edition ID in register for {pub['id']}")
+            pub_id = edition_ids[pub["id"]]
+        else:
+            pub_id = f"SZDKLA.{page}.{n}"
         prov = pub.get("provenance") or {}
         spans = pub.get("valueSpans") or {}
-        container = (pub.get("container") or {}) if person_id else {}
+        container = pub.get("container") or {}
 
         def put(parent, tag, field, text, evidence=None, state_field=None, **attrs):
             # Bind review states by open reconciliation claim or reading match
@@ -767,6 +1087,9 @@ def _publications_from_layer(
                     sf == "location" and matches_place_reading(text, flat_val)
                 ):
                     state = flat_states[sf]
+            if tag in ("pubPlace", "publisher", "persName") and "ref" not in attrs:
+                if ref := _authority_ref(tag, text, state, auth):
+                    attrs["ref"] = ref
             ev = spans.get(field, []) if evidence is None else evidence
             return vals.put(
                 parent, tag, text, prov.get(field, "regex"), state, ev, **attrs
@@ -787,7 +1110,8 @@ def _publications_from_layer(
         level = "a" if container else "m"
         if container:
             own = _el(struct, "analytic")
-            _author_link(own, rec, vals.src, person_id)
+            if person_id:
+                _author_link(own, rec, vals.src, person_id)
         monogr = _el(struct, "monogr")
         if not container:
             own = monogr
@@ -830,33 +1154,90 @@ def _publications_from_layer(
             )
         if pub.get("editionStatement"):
             put(monogr, "edition", "editionStatement", pub["editionStatement"])
-        imprint = _el(monogr, "imprint")
-        for place in pub.get("places") or []:
-            ev = [s for s in spans.get("places", []) if s.get("value") == place]
-            put(
-                imprint,
-                "pubPlace",
-                "places",
-                place,
-                evidence=ev,
-                state_field="location",
-            )
-        if container.get("place"):
-            put(imprint, "pubPlace", "container", container["place"], part("place"))
-        if pub.get("publisher"):
-            put(imprint, "publisher", "publisher", pub["publisher"])
-        if pub.get("year"):
-            put(
-                imprint,
-                "date",
-                "yearRaw",
-                str(pub.get("yearRaw") or pub["year"]),
-                when=str(pub["year"]),
-            )
-        if not len(imprint):
-            _el(
-                imprint, "date"
-            )  # TEI requires an imprint part; the source states none.
+        imprints_data = pub.get("imprints") or []
+        has_date = pub.get("year") is not None or bool(pub.get("yearRaw"))
+        if imprints_data:
+            imp_spans = spans.get("imprints") or []
+            imp_used: set[int] = set()
+            for idx, imp_item in enumerate(imprints_data):
+                imprint = _el(monogr, "imprint")
+                if imp_item.get("place"):
+                    ev = _pop_span(
+                        imp_spans, imp_used, part="place", value=imp_item["place"]
+                    )
+                    put(
+                        imprint,
+                        "pubPlace",
+                        "imprints",
+                        imp_item["place"],
+                        evidence=ev,
+                        state_field="location",
+                    )
+                if idx == 0 and container.get("place"):
+                    put(
+                        imprint,
+                        "pubPlace",
+                        "container",
+                        container["place"],
+                        part("place"),
+                    )
+                if imp_item.get("publisher"):
+                    ev = _pop_span(
+                        imp_spans,
+                        imp_used,
+                        part="publisher",
+                        value=imp_item["publisher"],
+                    )
+                    put(
+                        imprint,
+                        "publisher",
+                        "imprints",
+                        imp_item["publisher"],
+                        evidence=ev,
+                        state_field="publisher",
+                    )
+                if idx == 0 and has_date:
+                    year = pub.get("year")
+                    date_attrs = {"when": str(year)} if _is_valid_date(year) else {}
+                    put(
+                        imprint,
+                        "date",
+                        "yearRaw",
+                        str(pub.get("yearRaw") or year),
+                        **date_attrs,
+                    )
+                if not len(imprint):
+                    _el(imprint, "date")
+        else:
+            imprint = _el(monogr, "imprint")
+            for place in pub.get("places") or []:
+                ev = [s for s in spans.get("places", []) if s.get("value") == place]
+                put(
+                    imprint,
+                    "pubPlace",
+                    "places",
+                    place,
+                    evidence=ev,
+                    state_field="location",
+                )
+            if container.get("place"):
+                put(imprint, "pubPlace", "container", container["place"], part("place"))
+            if pub.get("publisher"):
+                put(imprint, "publisher", "publisher", pub["publisher"])
+            if has_date:
+                year = pub.get("year")
+                date_attrs = {"when": str(year)} if _is_valid_date(year) else {}
+                put(
+                    imprint,
+                    "date",
+                    "yearRaw",
+                    str(pub.get("yearRaw") or year),
+                    **date_attrs,
+                )
+            if not len(imprint):
+                _el(
+                    imprint, "date"
+                )  # TEI requires an imprint part; the source states none.
         extent = pub.get("extent") or {}
         if extent.get("raw"):
             ev = [s for s in spans.get("extent", []) if s.get("part") == "raw"]
@@ -885,6 +1266,15 @@ def _publications_from_layer(
         if pub.get("series"):
             series = _el(struct, "series")
             put(series, "title", "series", pub["series"], level="s")
+            if pub.get("seriesGloss"):
+                put(
+                    series,
+                    "title",
+                    "seriesGloss",
+                    pub["seriesGloss"],
+                    level="s",
+                    type="gloss",
+                )
             if pub.get("seriesVolume"):
                 put(
                     series,
@@ -893,11 +1283,90 @@ def _publications_from_layer(
                     str(pub["seriesVolume"]),
                     unit="volume",
                 )
+        if pub.get("note"):
+            put(struct, "note", "note", pub["note"], type="editorial")
+        online = pub.get("online") or {}
+        if online.get("url"):
+            on_ev = [s for s in spans.get("online", []) if s.get("part") == "url"]
+            put(
+                struct,
+                "ref",
+                "online",
+                online.get("note") or online["url"],
+                evidence=on_ev,
+                type="online",
+                target=online["url"],
+            )
+        for flag in pub.get("reviewFlags") or []:
+            _el(
+                struct,
+                "note",
+                flag.get("detail", ""),
+                type="reviewFlag",
+                subtype=flag.get("code", ""),
+                resp=f"#{PRODUCER_APP['regex']}",
+                ana="#not-reviewed",
+            )
+        contrib_spans = spans.get("contributions") or []
+        contrib_used: set[int] = set()
+        for contrib in pub.get("contributions") or []:
+            rel = _el(struct, "relatedItem", type="constituent")
+            cbibl = _el(rel, "bibl")
+            if contrib.get("title"):
+                ev = _pop_span(
+                    contrib_spans, contrib_used, part="title", value=contrib["title"]
+                )
+                put(
+                    cbibl,
+                    "title",
+                    "contributions",
+                    contrib["title"],
+                    evidence=ev,
+                    level="a",
+                )
+            for cr in contrib.get("credits") or []:
+                resp_stmt = _el(cbibl, "respStmt")
+                _el(resp_stmt, "resp", cr.get("creditLabel") or cr.get("role", ""))
+                ev = _pop_span(
+                    contrib_spans,
+                    contrib_used,
+                    part="credits.name",
+                    value=cr.get("name", ""),
+                )
+                put(
+                    resp_stmt,
+                    "persName",
+                    "contributions",
+                    cr.get("name", ""),
+                    evidence=ev,
+                    role=cr.get("role", ""),
+                )
+            if contrib.get("pages"):
+                ev = _pop_span(
+                    contrib_spans, contrib_used, part="pages", value=contrib["pages"]
+                )
+                put(
+                    cbibl,
+                    "biblScope",
+                    "contributions",
+                    contrib["pages"],
+                    evidence=ev,
+                    unit="page",
+                )
+            if contrib.get("note"):
+                ev = _pop_span(
+                    contrib_spans, contrib_used, part="note", value=contrib["note"]
+                )
+                put(cbibl, "note", "contributions", contrib["note"], evidence=ev)
         ids.append(pub_id)
     return ids
 
 
-def build(pages: list[int] | None = None, with_print: bool = False) -> ET.Element:
+def build(
+    pages: list[int] | None = None,
+    with_print: bool = False,
+    edition_ids: Mapping[str, str] | None = None,
+) -> ET.Element:
     """The TEI document of the given pages, or of every content page."""
     data = load_dataset()
     records = exported_pages(data)
@@ -907,8 +1376,12 @@ def build(pages: list[int] | None = None, with_print: bool = False) -> ET.Elemen
         if missing:
             sys.exit(f"pages not among the exported content pages: {missing}")
         records = [by_id[p] for p in pages]
+    if edition_ids is None:
+        edition_ids = load_edition_ids()
     claims = _load_claims({r["sourcePageId"] for r in records}) if with_print else {}
-    return render_records(records, data.get("_meta") or {}, claims, load_layer)
+    return render_records(
+        records, data.get("_meta") or {}, claims, load_layer, edition_ids=edition_ids
+    )
 
 
 def render_records(
@@ -918,6 +1391,7 @@ def render_records(
     publication_layer: Callable[[int], list[dict]],
     *,
     edition_ids: Mapping[str, str] | None = None,
+    authority_refs: Mapping[str, Mapping] | None = None,
 ) -> ET.Element:
     """Apply the delivery profile to already resolved export inputs."""
     tei = ET.Element(_t("TEI"))
@@ -933,6 +1407,10 @@ def render_records(
     relations = ET.Element(_t("listRelation"))
     print_sources: dict[str, tuple[str, str]] = {}
     contested_claims = load_contested_claims()
+    auth = authority_refs if authority_refs is not None else load_authority_refs()
+    title_to_pages: dict[str, list[int]] = {}
+    for rec in records:
+        title_to_pages.setdefault(rec.get("title", ""), []).append(rec["sourcePageId"])
     for rec in records:
         src = Source(rec)
         vals = Values(src)
@@ -941,7 +1419,14 @@ def render_records(
         if rec["wikiPageKind"] == AUTHOR_KIND:
             person_id = _person(persons, rec, vals)
             pub_ids = [person_id] + _publications_from_layer(
-                body, rec, layer, vals, person_id, edition_ids, contested_claims
+                body,
+                rec,
+                layer,
+                vals,
+                person_id,
+                edition_ids,
+                contested_claims,
+                auth,
             )
         elif layer:
             pub_ids = _publications_from_layer(
@@ -951,17 +1436,37 @@ def render_records(
                 vals,
                 edition_ids=edition_ids,
                 contested_claims=contested_claims,
+                authority_refs=auth,
             )
         elif rec["wikiPageKind"] == PUBLICATION_KIND:
             # Only an edition page's flat record is one publication; a page of
             # another kind without a layer gives none rather than a guessed one.
-            pub_id = (
-                edition_ids[rec["@id"]]
-                if edition_ids is not None
-                else f"SZDKLA.{rec['sourcePageId']}.1"
-            )
-            pub_ids = _publication_from_record(body, rec, vals, pub_id)
-        vals.resolve(src.write(sources))
+            if edition_ids is not None:
+                if rec["@id"] not in edition_ids:
+                    raise KeyError(f"missing edition ID in register for {rec['@id']}")
+                pub_id = edition_ids[rec["@id"]]
+            else:
+                pub_id = f"SZDKLA.{rec['sourcePageId']}.1"
+            pub_ids = _publication_from_record(body, rec, vals, pub_id, auth)
+        see_also_ev = (rec.get("fieldEvidence") or {}).get("seeAlso") or []
+        see_also_state = field_states(rec).get("seeAlso", "not-reviewed")
+        see_also_unresolved: list[tuple[str, list[dict]]] = []
+        for idx, target_title in enumerate(rec.get("seeAlso") or []):
+            hits = title_to_pages.get(target_title, [])
+            if len(hits) == 1 and hits[0] != rec["sourcePageId"]:
+                _el(
+                    relations,
+                    "relation",
+                    name="seeAlso",
+                    active=f"#{src.sid}",
+                    passive=f"#src-wiki-{hits[0]}",
+                    resp=f"#{PRODUCER_APP['regex']}",
+                    ana=f"#{see_also_state}",
+                )
+            else:
+                ev = [see_also_ev[idx]] if idx < len(see_also_ev) else []
+                see_also_unresolved.append((target_title, ev))
+        vals.resolve(src.write(sources, see_also_unresolved, auth))
         for pub_id in pub_ids:
             _el(
                 relations,
@@ -971,6 +1476,16 @@ def render_records(
                 passive=f"#{pub_id}",
                 resp="#app-rules",
                 ana="#not-reviewed",
+            )
+        if work_uri := auth["works"].get(rec["sourcePageId"]):
+            _el(
+                relations,
+                "relation",
+                name="sameWorkAs",
+                active=f"#{src.sid}",
+                passive=work_uri,
+                resp="#app-llm",
+                ana="#proposed",
             )
         for claim in sorted(
             claims.get(rec["sourcePageId"], []), key=lambda c: c["subject"]

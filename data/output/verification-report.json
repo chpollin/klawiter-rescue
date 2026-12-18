@@ -13,24 +13,24 @@
     },
     "year": {
       "total_entries": 4758,
-      "extracted": 4413,
-      "correct": 4413,
+      "extracted": 4415,
+      "correct": 4415,
       "correct_fallback": 0,
       "false_positive": 0,
       "false_negative": 0,
       "rule_gap": 0,
-      "coverage": 92.7,
+      "coverage": 92.8,
       "precision": 100.0
     },
     "publisher": {
       "total_entries": 4758,
-      "extracted": 1947,
-      "correct": 1944,
+      "extracted": 1942,
+      "correct": 1939,
       "correct_fallback": 0,
       "false_positive": 3,
       "false_negative": 89,
       "rule_gap": 309,
-      "coverage": 40.9,
+      "coverage": 40.8,
       "precision": 99.8
     },
     "location": {
@@ -24101,6 +24101,11 @@
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
+        },
+        "year": {
+          "extracted": 1980,
+          "in_raw": true,
+          "status": "correct"
         },
         "location": {
           "extracted": "Beijing",
@@ -53744,11 +53749,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher": {
-          "extracted": "No publisher indicated",
-          "in_raw": true,
-          "status": "correct"
-        },
         "location": {
           "extracted": "Beograd/Strasbourg",
           "in_raw": true,
@@ -57723,7 +57723,7 @@
           "title_source": "page_title_fallback"
         },
         "year": {
-          "extracted": 1962,
+          "extracted": 1959,
           "in_raw": true,
           "status": "correct"
         }
@@ -57942,11 +57942,6 @@
         },
         "year": {
           "extracted": 1951,
-          "in_raw": true,
-          "status": "correct"
-        },
-        "publisher": {
-          "extracted": "No publisher indicated",
           "in_raw": true,
           "status": "correct"
         },
@@ -59740,7 +59735,7 @@
           "status": "correct"
         },
         "translator": {
-          "extracted": "Stefan Zweig and Friedrike",
+          "extracted": "Stefan Zweig and Friedrike [sic] Marie [sic] Winternitz-Zweig",
           "in_raw": true,
           "status": "correct"
         },
@@ -60582,7 +60577,7 @@
           "title_source": "wiki_extract"
         },
         "year": {
-          "extracted": 1933,
+          "extracted": 1932,
           "in_raw": true,
           "status": "correct"
         },
@@ -61103,11 +61098,6 @@
         },
         "year": {
           "extracted": 1946,
-          "in_raw": true,
-          "status": "correct"
-        },
-        "publisher": {
-          "extracted": "Publisher not indicated",
           "in_raw": true,
           "status": "correct"
         },
@@ -79334,11 +79324,6 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher": {
-          "extracted": "Company not indicated",
-          "in_raw": true,
-          "status": "correct"
-        },
         "location": {
           "extracted": "West Germany",
           "in_raw": true,
@@ -79568,11 +79553,6 @@
         },
         "year": {
           "extracted": 2009,
-          "in_raw": true,
-          "status": "correct"
-        },
-        "publisher": {
-          "extracted": "Production Company [not indicated]",
           "in_raw": true,
           "status": "correct"
         },
@@ -85693,7 +85673,7 @@
           "status": "correct"
         },
         "translator": {
-          "extracted": "Ton",
+          "extracted": "Ton [Antonius Bernardus Maria] Naaijkens",
           "in_raw": true,
           "status": "correct"
         },
@@ -86167,7 +86147,7 @@
           "status": "correct"
         },
         "translator": {
-          "extracted": "Reinier P",
+          "extracted": "Reinier P[ieter] Sterkenburg",
           "in_raw": true,
           "status": "correct"
         },
@@ -86204,7 +86184,7 @@
           "status": "correct"
         },
         "translator": {
-          "extracted": "Reinier P",
+          "extracted": "Reinier P[ieter] Sterkenburg",
           "in_raw": true,
           "status": "correct"
         },
@@ -86241,7 +86221,7 @@
           "status": "correct"
         },
         "translator": {
-          "extracted": "Reinier P",
+          "extracted": "Reinier P[ieter] Sterkenburg",
           "in_raw": true,
           "status": "correct"
         },
@@ -86384,7 +86364,7 @@
           "status": "correct"
         },
         "translator": {
-          "extracted": "Reinier P",
+          "extracted": "Reinier P[ieter] Sterkenburg",
           "in_raw": true,
           "status": "correct"
         },
@@ -86458,7 +86438,7 @@
           "status": "correct"
         },
         "translator": {
-          "extracted": "Reinier P",
+          "extracted": "Reinier P[ieter] Sterkenburg",
           "in_raw": true,
           "status": "correct"
         },
@@ -86544,7 +86524,7 @@
           "status": "correct"
         },
         "translator": {
-          "extracted": "Halbo C",
+          "extracted": "Halbo C[hristiaan] Kool",
           "in_raw": true,
           "status": "correct"
         }
@@ -86687,7 +86667,7 @@
           "status": "correct"
         },
         "translator": {
-          "extracted": "Reinier P",
+          "extracted": "Reinier P[ieter] Sterkenburg",
           "in_raw": true,
           "status": "correct"
         },
@@ -92116,6 +92096,11 @@
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
+        },
+        "year": {
+          "extracted": 2018,
+          "in_raw": true,
+          "status": "correct"
         },
         "location": {
           "extracted": "Kuala Lampur",

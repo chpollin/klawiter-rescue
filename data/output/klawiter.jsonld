@@ -4962,11 +4962,11 @@
     },
     {
       "@type": [
-        "schema:Book",
-        "klawiter:FictionEntry"
+        "schema:Play",
+        "klawiter:DramaEntry"
       ],
       "@id": "klawiter:entry/41",
-      "entryType": "fiction",
+      "entryType": "drama",
       "sourcePageId": 41,
       "pageNamespace": 0,
       "name": {
@@ -5032,9 +5032,10 @@
       "languageName": "German",
       "numberOfPages": 328,
       "categories": [
+        "Collected Works (German / Fischer Verlag)",
         "Fiction / Volumes (German)"
       ],
-      "mainCategory": "Fiction",
+      "mainCategory": "Collected Works (German",
       "wikiPageKind": "work-hub",
       "wikiPageKindRule": "vist-title",
       "wikiPageKindEvidence": [
@@ -5047,7 +5048,7 @@
         "Rausch der Verwandlung. (Roman aus dem Nachlaß), pp. 5-(310)",
         "Nachbemerkungen des Herausgebers [Knut Beck], pp. (311)-(329)]"
       ],
-      "bibliographicCitation": "[1982}: S. Fischer Verlag, Frankfurt am Main\n\nRausch der Verwandlung (Roman aus dem Nachlaß). Edited with an afterword by Knut Beck. 328/(1)p.\n\nContents:\n\nRausch der Verwandlung. (Roman aus dem Nachlaß), pp. 5-(310)\nNachbemerkungen des Herausgebers [Knut Beck], pp. (311)-(329)]\n\nFischer Editions/ Reprints\n\n[1]. S. Fischer Verlag [Gesammelte Werke in Einzelbänden]\n*1. Auflage. 1.-19. Tsd. 328/(1)p. 1982\n*2. Auflage. 20.-24. Tsd. 1982\n*3. Auflage. 25.-29. Tsd. 1983\n*4. Auflage. 30.-31. Tsd. 1985\n*5. Auflage. 2,000 Expl. 1991\n*6. Auflage. 500 Expl. 2002\n*7. Auflage. 3,000 Expl. 2011\n\n[2]. Kassette II: Stefan Zweig - Ein großer Europäer: Erzähler - Dramatiker - Lyriker. Vol. 3\n*1. Auflage. 1.-3. Tsd. 1982\n*2. Auflage. 4. Tsd. 1983\n\n[3]. Fischer Taschenbuch Verlag [Fischer Taschenbuch, 5874]. See Edtions/Reprints below\n\nFiction / Volumes\n\nEditions/ Reprints \n\n[1]. S. Fischer Auflagen [Gesammelte Werke in Einzelbänden]. Edited by Knut Beck\n*1. Auflage. 1.-19. Tsd. 1982\n*2. Auflage. 20.-24. Tsd.1982\n*3. Auflage. 25.-29. Tsd. 1983\n*4. Auflage. 30.-31. Tsd. 1985\n\n[2]. Edited with an afterword by Knut Beck. Cover by Jan Buchholz, Reni Hinsch and Ingrid Hensinger. Cover photograph © Kosel. 1. Auflage. 328/(1)p. Frankfurt am Main: Fischer Taschenbuch Verlag, 1985 [Fischer Taschenbuch, 5874]. “Nachbemerkungen des Herausgebers” [Knut Beck], pp. (311)-(329)\n\nFischer Taschenbuch Auflagen [Fischer Taschenbuch, 58741]\n*1. Auflage. 1.-15. Tsd. 1985 \n*2.Auflage. 16.-22. Tsd.1985\n*3. Auflage. 23.-32. Tsd. 1986\n*4. Auflage. 33.-42. Tsd. 1986\n*5.Auflage. 43.-52. Tsd. 1988\n*6. Auflage. 53.-60. Tsd. 1988\n*7. Auflage. 61.-80. Tsd. 1988\n*8.Auflage. 81.-90. Tsd. 1990\n*9. Auflage. 91.-100. Tsd.1991\n*10. Auflage. 101.-110. Tsd. 1992\n*11. Auflage. 111.-117. Tsd. 1994\n*12. Auflage. 118.-122. Tsd. 1995\n*13. Auflage. 123.-126. Tsd. 199\n*14. Auflage. 127.-129. Tsd. 1998\n*15. Auflage. 130.-131. Tsd. 1999\n*16. Auflage. 132.-136. Tsd. 2000\n*17. Auflage. 137.-139. Tsd. 2002\n*18. Auflage. 140.-143. Tsd. 2003\n*19. Auflage. 144.-149. Tsd. 2006\n*20. Auflage. 150.-153. Tsd. 2011\n\n[3]. Deutsche Buch-Gemeinschaft [Berlin/Darmstadt/Wien, 1985]. Licensed edition. 352p. \n\nExcerpt\n\n“Rausch der Verwandlung” in Engadin. Ein Lesebuch. Edited by Anna Kurth and Jürg Amann. Zürich: Verlag Die Arche, 1996, pp. 158-165. From Rausch der Verwandlung. (Roman aus dem Nachlaß), 1982, pp. 65-95\n\n[Category:Collected Works (German / Fischer Verlag)",
+      "bibliographicCitation": "[1982}: S. Fischer Verlag, Frankfurt am Main\n\nRausch der Verwandlung (Roman aus dem Nachlaß). Edited with an afterword by Knut Beck. 328/(1)p.\n\nContents:\n\nRausch der Verwandlung. (Roman aus dem Nachlaß), pp. 5-(310)\nNachbemerkungen des Herausgebers [Knut Beck], pp. (311)-(329)]\n\nFischer Editions/ Reprints\n\n[1]. S. Fischer Verlag [Gesammelte Werke in Einzelbänden]\n*1. Auflage. 1.-19. Tsd. 328/(1)p. 1982\n*2. Auflage. 20.-24. Tsd. 1982\n*3. Auflage. 25.-29. Tsd. 1983\n*4. Auflage. 30.-31. Tsd. 1985\n*5. Auflage. 2,000 Expl. 1991\n*6. Auflage. 500 Expl. 2002\n*7. Auflage. 3,000 Expl. 2011\n\n[2]. Kassette II: Stefan Zweig - Ein großer Europäer: Erzähler - Dramatiker - Lyriker. Vol. 3\n*1. Auflage. 1.-3. Tsd. 1982\n*2. Auflage. 4. Tsd. 1983\n\n[3]. Fischer Taschenbuch Verlag [Fischer Taschenbuch, 5874]. See Edtions/Reprints below\n\nFiction / Volumes\n\nEditions/ Reprints \n\n[1]. S. Fischer Auflagen [Gesammelte Werke in Einzelbänden]. Edited by Knut Beck\n*1. Auflage. 1.-19. Tsd. 1982\n*2. Auflage. 20.-24. Tsd.1982\n*3. Auflage. 25.-29. Tsd. 1983\n*4. Auflage. 30.-31. Tsd. 1985\n\n[2]. Edited with an afterword by Knut Beck. Cover by Jan Buchholz, Reni Hinsch and Ingrid Hensinger. Cover photograph © Kosel. 1. Auflage. 328/(1)p. Frankfurt am Main: Fischer Taschenbuch Verlag, 1985 [Fischer Taschenbuch, 5874]. “Nachbemerkungen des Herausgebers” [Knut Beck], pp. (311)-(329)\n\nFischer Taschenbuch Auflagen [Fischer Taschenbuch, 58741]\n*1. Auflage. 1.-15. Tsd. 1985 \n*2.Auflage. 16.-22. Tsd.1985\n*3. Auflage. 23.-32. Tsd. 1986\n*4. Auflage. 33.-42. Tsd. 1986\n*5.Auflage. 43.-52. Tsd. 1988\n*6. Auflage. 53.-60. Tsd. 1988\n*7. Auflage. 61.-80. Tsd. 1988\n*8.Auflage. 81.-90. Tsd. 1990\n*9. Auflage. 91.-100. Tsd.1991\n*10. Auflage. 101.-110. Tsd. 1992\n*11. Auflage. 111.-117. Tsd. 1994\n*12. Auflage. 118.-122. Tsd. 1995\n*13. Auflage. 123.-126. Tsd. 199\n*14. Auflage. 127.-129. Tsd. 1998\n*15. Auflage. 130.-131. Tsd. 1999\n*16. Auflage. 132.-136. Tsd. 2000\n*17. Auflage. 137.-139. Tsd. 2002\n*18. Auflage. 140.-143. Tsd. 2003\n*19. Auflage. 144.-149. Tsd. 2006\n*20. Auflage. 150.-153. Tsd. 2011\n\n[3]. Deutsche Buch-Gemeinschaft [Berlin/Darmstadt/Wien, 1985]. Licensed edition. 352p. \n\nExcerpt\n\n“Rausch der Verwandlung” in Engadin. Ein Lesebuch. Edited by Anna Kurth and Jürg Amann. Zürich: Verlag Die Arche, 1996, pp. 158-165. From Rausch der Verwandlung. (Roman aus dem Nachlaß), 1982, pp. 65-95",
       "sourceBlobId": 7,
       "fieldProvenance": [
         {
@@ -94573,6 +94574,8 @@
         "@type": "schema:Person",
         "name": "Stefan Zweig"
       },
+      "datePublished": "1980",
+      "timePeriod": "post-wwii",
       "locationCreated": {
         "@id": "klawiter:place/Beijing",
         "@type": "schema:Place",
@@ -94610,6 +94613,10 @@
         },
         {
           "provenanceField": "title",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "year",
           "provenanceClass": "regex"
         },
         {
@@ -97028,7 +97035,10 @@
       "entryType": "foreword",
       "sourcePageId": 1195,
       "pageNamespace": 0,
-      "name": "Zuozhe de hua / Chinese",
+      "name": {
+        "@value": "Zuozhe de hua / Chinese",
+        "@language": "zh"
+      },
       "sourceTextId": 43487,
       "revisionDates": {
         "revisionRule": "first-and-last-revision-without-redirect-fixer",
@@ -97051,6 +97061,8 @@
         "@type": "schema:Place",
         "name": "Taiyuan/Xián"
       },
+      "inLanguage": "zh",
+      "languageName": "Chinese",
       "categories": [
         "Forewords and Afterwords"
       ],
@@ -97087,6 +97099,14 @@
         },
         {
           "provenanceField": "year",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "language",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "languageCode",
           "provenanceClass": "regex"
         },
         {
@@ -165300,6 +165320,7 @@
       "allYears": [
         1904,
         1906,
+        1908,
         1912,
         1914,
         1915,
@@ -211792,11 +211813,6 @@
         1966
       ],
       "timePeriod": "post-wwii",
-      "publisher": {
-        "@id": "klawiter:publisher/No%20publisher%20indicated",
-        "@type": "schema:Organization",
-        "name": "No publisher indicated"
-      },
       "locationCreated": {
         "@id": "klawiter:place/Beograd%2FStrasbourg",
         "@type": "schema:Place",
@@ -211831,10 +211847,6 @@
       "bibliographicCitation": "[1966]: No publisher indicated, Beograd/Strasbourg\n\nRomen Rolan i Stefan Cvaig = Romain Rolland et Stefan Zweig. This is a collection of eight articles by Dragoljub-Dragan Nedeljković from journals published in Beograd, Strasbourg and Sarajevo between 1956-1966\n\nContents:\n\n\"Romen Rolan i Stefan Cvaig - dva vida modernog evropskog humanizma. Uz dvadesetogodisnjicu smrti Stefana Cvaijga\" in Pregled [Periodical for Social Issues, University of Sarajevo], Volume number and date of publication not indicated, pp. (29)-45. Continued on pp. (179)-196\n\"Romain Rolland et Stefan Zweig. Les annees de crise et de recherche 1919-1923\" in Filoloski pregled [The Philosophical Review. The University of Beograd], I-II [1965], pp. (153)-180. This is an excerpt from the author's doctoral dissertation\nRomen Rolan i Stefan Tsvaij: Dva ctava prema fashizmu i revolutsiji. Beograd: Izdavackko Preduzene \"Rad\" , 1965, ppp. (171)--226. Resume: Romain Rolland et Stefan Zweig: Deux attitudes a l'egard du fascisme et de la revolution\", p. 226\n\"Romen Rolan i Stefan Cvaig pred moralnom dekadencijom novoga sveta\" in Pregled [University of Sarajevo], Volume number and date of publication not indicated, pp. (49)-71\n\"Romen Rolan i Stefan Cvaig. Suton\" in Pregled [University of Sarajevo], Volume number and date of publication not indicated, pp. (291)-302",
       "sourceBlobId": 1,
       "fieldProvenance": [
-        {
-          "provenanceField": "publisher",
-          "provenanceClass": "regex"
-        },
         {
           "provenanceField": "location",
           "provenanceClass": "regex"
@@ -228577,7 +228589,11 @@
         "lastRevisionTimestamp": "2015-01-12T16:06:38Z",
         "historyStartsInDump": true
       },
-      "datePublished": "1962",
+      "datePublished": "1959",
+      "allYears": [
+        1959,
+        1962
+      ],
       "timePeriod": "post-wwii",
       "inLanguage": "ka",
       "languageName": "Georgian",
@@ -230045,11 +230061,6 @@
         1998
       ],
       "timePeriod": "post-wwii",
-      "publisher": {
-        "@id": "klawiter:publisher/No%20publisher%20indicated",
-        "@type": "schema:Organization",
-        "name": "No publisher indicated"
-      },
       "locationCreated": {
         "@id": "klawiter:place/Ath%C4%93na",
         "@type": "schema:Place",
@@ -230079,10 +230090,6 @@
       "bibliographicCitation": "[1951]: No publisher indicated, Athēna\n\nAmeriko Vespouki. Ē istoria mias istorikēs planēs [Amerigo. Die Geschichte eines historischen Irrtums]. Translated by Ch. Kastriōtes. 42p.\n\n[1998]: Ekdoseis Kastaniōtēs, Athēna\n\nAmeriko. Anadromē s' ena istoriko lathos [Amerigo. Die Geschichte eines historischen Irrtums]. Translated by Vasilēs Pateras. 173p. [Mikres kai megales peripeteies]",
       "sourceBlobId": 3,
       "fieldProvenance": [
-        {
-          "provenanceField": "publisher",
-          "provenanceClass": "regex"
-        },
         {
           "provenanceField": "location",
           "provenanceClass": "regex"
@@ -237281,9 +237288,9 @@
       ],
       "numberOfPages": 308,
       "translator": {
-        "@id": "klawiter:person/Stefan%20Zweig%20and%20Friedrike",
+        "@id": "klawiter:person/Stefan%20Zweig%20and%20Friedrike%20%5Bsic%5D%20Marie%20%5Bsic%5D%20Winternitz-Zweig",
         "@type": "schema:Person",
-        "name": "Stefan Zweig and Friedrike"
+        "name": "Stefan Zweig and Friedrike [sic] Marie [sic] Winternitz-Zweig"
       },
       "categories": [
         "Translations by Zweig"
@@ -240930,9 +240937,10 @@
         "@type": "schema:Person",
         "name": "Stefan Zweig"
       },
-      "datePublished": "1933",
+      "datePublished": "1932",
       "allYears": [
         1929,
+        1932,
         1933,
         1934,
         1943,
@@ -242878,11 +242886,6 @@
         1946
       ],
       "timePeriod": "post-wwii",
-      "publisher": {
-        "@id": "klawiter:publisher/Publisher%20not%20indicated",
-        "@type": "schema:Organization",
-        "name": "Publisher not indicated"
-      },
       "locationCreated": {
         "@id": "klawiter:place/K%C3%B8benhavn",
         "@type": "schema:Place",
@@ -242911,10 +242914,6 @@
       "bibliographicCitation": "[1946]: Publisher not indicated, København\n\nTak til bøgerne [Dank an die Bücher]. Translated by A. D. Henriksen. (7)p. 100 numbered copies\n\nExcerpt:\n\n\"(Tak til bøgerne)\" in A. D. Henriksen. Lidt om Bøger. 63p. Illustrated. København: Forlaget \"Fremad\", 1943, pp. 58-59",
       "sourceBlobId": 2,
       "fieldProvenance": [
-        {
-          "provenanceField": "publisher",
-          "provenanceClass": "regex"
-        },
         {
           "provenanceField": "location",
           "provenanceClass": "regex"
@@ -301863,7 +301862,10 @@
       "entryType": "foreword",
       "sourcePageId": 4418,
       "pageNamespace": 0,
-      "name": "Relgis, Eugen / French",
+      "name": {
+        "@value": "Relgis, Eugen / French",
+        "@language": "fr"
+      },
       "sourceTextId": 31828,
       "revisionDates": {
         "revisionRule": "first-and-last-revision-without-redirect-fixer",
@@ -301891,6 +301893,8 @@
         "@type": "schema:Place",
         "name": "Paris"
       },
+      "inLanguage": "fr",
+      "languageName": "French",
       "numberOfPages": 222,
       "translator": {
         "@id": "klawiter:person/S.%20Pav%C3%A8s",
@@ -301934,6 +301938,14 @@
         },
         {
           "provenanceField": "year",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "language",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "languageCode",
           "provenanceClass": "regex"
         },
         {
@@ -302061,7 +302073,10 @@
       "entryType": "foreword",
       "sourcePageId": 4420,
       "pageNamespace": 0,
-      "name": "Relgis, Eugen / Rumanian",
+      "name": {
+        "@value": "Relgis, Eugen / Rumanian",
+        "@language": "ro"
+      },
       "sourceTextId": 31833,
       "revisionDates": {
         "revisionRule": "first-and-last-revision-without-redirect-fixer",
@@ -302094,6 +302109,8 @@
         "@type": "schema:Place",
         "name": "Bucuresţi"
       },
+      "inLanguage": "ro",
+      "languageName": "Rumanian",
       "numberOfPages": 292,
       "categories": [
         "Forewords and Afterwords"
@@ -302131,6 +302148,14 @@
           "provenanceClass": "regex"
         },
         {
+          "provenanceField": "language",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "languageCode",
+          "provenanceClass": "regex"
+        },
+        {
           "provenanceField": "categories",
           "provenanceClass": "regex"
         }
@@ -302145,7 +302170,10 @@
       "entryType": "foreword",
       "sourcePageId": 4421,
       "pageNamespace": 0,
-      "name": "Relgis, Eugen / German",
+      "name": {
+        "@value": "Relgis, Eugen / German",
+        "@language": "de"
+      },
       "sourceTextId": 31835,
       "revisionDates": {
         "revisionRule": "first-and-last-revision-without-redirect-fixer",
@@ -302168,6 +302196,8 @@
         "@type": "schema:Place",
         "name": "Wien"
       },
+      "inLanguage": "de",
+      "languageName": "German",
       "categories": [
         "Forewords and Afterwords"
       ],
@@ -302196,6 +302226,14 @@
           "provenanceClass": "regex"
         },
         {
+          "provenanceField": "language",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "languageCode",
+          "provenanceClass": "regex"
+        },
+        {
           "provenanceField": "categories",
           "provenanceClass": "regex"
         }
@@ -302210,7 +302248,10 @@
       "entryType": "foreword",
       "sourcePageId": 4422,
       "pageNamespace": 0,
-      "name": "Relgis, Eugen / English",
+      "name": {
+        "@value": "Relgis, Eugen / English",
+        "@language": "en"
+      },
       "sourceTextId": 31837,
       "revisionDates": {
         "revisionRule": "first-and-last-revision-without-redirect-fixer",
@@ -302243,6 +302284,8 @@
         "@type": "schema:Place",
         "name": "Berkeley, New Jersey"
       },
+      "inLanguage": "en",
+      "languageName": "English",
       "numberOfPages": 200,
       "translator": {
         "@id": "klawiter:person/Rose%20Freeman-Ishill",
@@ -302289,6 +302332,14 @@
           "provenanceClass": "regex"
         },
         {
+          "provenanceField": "language",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "languageCode",
+          "provenanceClass": "regex"
+        },
+        {
           "provenanceField": "categories",
           "provenanceClass": "regex"
         }
@@ -302303,7 +302354,10 @@
       "entryType": "foreword",
       "sourcePageId": 4423,
       "pageNamespace": 0,
-      "name": "Relgis, Eugen / Spanish",
+      "name": {
+        "@value": "Relgis, Eugen / Spanish",
+        "@language": "es"
+      },
       "sourceTextId": 31839,
       "revisionDates": {
         "revisionRule": "first-and-last-revision-without-redirect-fixer",
@@ -302335,6 +302389,8 @@
         "@type": "schema:Place",
         "name": "Montevideo"
       },
+      "inLanguage": "es",
+      "languageName": "Spanish",
       "numberOfPages": 151,
       "translator": {
         "@id": "klawiter:person/Eloy%20Mu%C3%B1iz",
@@ -302379,6 +302435,14 @@
         },
         {
           "provenanceField": "year",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "language",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "languageCode",
           "provenanceClass": "regex"
         },
         {
@@ -314982,11 +315046,6 @@
       },
       "datePublished": "1990",
       "timePeriod": "late-20c",
-      "publisher": {
-        "@id": "klawiter:publisher/Company%20not%20indicated",
-        "@type": "schema:Organization",
-        "name": "Company not indicated"
-      },
       "locationCreated": {
         "@id": "klawiter:place/West%20Germany",
         "@type": "schema:Place",
@@ -315009,10 +315068,6 @@
       "bibliographicCitation": "[1990]: Company not indicated, West Germany\n\nDie spät bezahlte Schuld [A color TV film based on Stefan Zweig's novella \"Die spät bezahlte Schuld\"]\n\nLanguage: German\nDirector: Guy Kubli\nCast: Christiane Hörbiger and Klausjürgen Wussow\nRuntime: Not indicated\nReleased in West Germany in 1990",
       "sourceBlobId": 3,
       "fieldProvenance": [
-        {
-          "provenanceField": "publisher",
-          "provenanceClass": "regex"
-        },
         {
           "provenanceField": "location",
           "provenanceClass": "regex"
@@ -315865,11 +315920,6 @@
         2012
       ],
       "timePeriod": "contemporary",
-      "publisher": {
-        "@id": "klawiter:publisher/Production%20Company%20%5Bnot%20indicated%5D",
-        "@type": "schema:Organization",
-        "name": "Production Company [not indicated]"
-      },
       "locationCreated": {
         "@id": "klawiter:place/Portugal",
         "@type": "schema:Place",
@@ -315893,10 +315943,6 @@
       "bibliographicCitation": "[2009]: Production Company [not indicated], Portugal\n\nA Colecção Invisível [A color film drama based on Stefan Zweig's novella \"Die unsichtbare Sammlung. Eine Episode aus der deutschen Inflation\"]\n\nLanguage: Portuguese\nDirector and Film editor: Rita Azevedo Gomes\nScript writer: Not indicated\nCast: João Bénard da Costa, Anna Leppänen, Rita Durão et al.\nRuntime: 56 minutes\nReleased in Portugal in 2009\n\n[2012]: Santa Luiza Filmes, Salvador, Brasil [Brazil]\n\nA Colecção Invisível [A color film drama based on Stefan Zweig's novella \"Die unsichtbare Sammlung. Eine Episode aus der deutschen Inflation\"]\n\nLanguage: Portuguese\nDirector: Bernard Attal\nScript writer: Bernard Attal et al.\nCast: Conceição Senna, Paulo César Peréio, Luisa Proserpio, Ricardo Luedy et al.\nRuntime: 1 hour and 29 minutes\nReleased in Salvador, Brazil in October 2012",
       "sourceBlobId": 3,
       "fieldProvenance": [
-        {
-          "provenanceField": "publisher",
-          "provenanceClass": "regex"
-        },
         {
           "provenanceField": "location",
           "provenanceClass": "regex"
@@ -339609,9 +339655,9 @@
       "languageName": "Dutch",
       "numberOfPages": 110,
       "translator": {
-        "@id": "klawiter:person/Ton",
+        "@id": "klawiter:person/Ton%20%5BAntonius%20Bernardus%20Maria%5D%20Naaijkens",
         "@type": "schema:Person",
-        "name": "Ton"
+        "name": "Ton [Antonius Bernardus Maria] Naaijkens"
       },
       "categories": [
         "Fiction / Volumes (Dutch)"
@@ -341150,9 +341196,9 @@
       "languageName": "Dutch",
       "numberOfPages": 85,
       "translator": {
-        "@id": "klawiter:person/Reinier%20P",
+        "@id": "klawiter:person/Reinier%20P%5Bieter%5D%20Sterkenburg",
         "@type": "schema:Person",
-        "name": "Reinier P"
+        "name": "Reinier P[ieter] Sterkenburg"
       },
       "categories": [
         "Fiction / Volumes (Dutch)"
@@ -341261,9 +341307,9 @@
       "languageName": "Dutch",
       "numberOfPages": 69,
       "translator": {
-        "@id": "klawiter:person/Reinier%20P",
+        "@id": "klawiter:person/Reinier%20P%5Bieter%5D%20Sterkenburg",
         "@type": "schema:Person",
-        "name": "Reinier P"
+        "name": "Reinier P[ieter] Sterkenburg"
       },
       "categories": [
         "Fiction / Volumes (Dutch)"
@@ -341367,9 +341413,9 @@
       "languageName": "Dutch",
       "numberOfPages": 266,
       "translator": {
-        "@id": "klawiter:person/Reinier%20P",
+        "@id": "klawiter:person/Reinier%20P%5Bieter%5D%20Sterkenburg",
         "@type": "schema:Person",
-        "name": "Reinier P"
+        "name": "Reinier P[ieter] Sterkenburg"
       },
       "categories": [
         "Historical Studies / Volumes (Dutch)"
@@ -341803,9 +341849,9 @@
       "languageName": "Dutch",
       "numberOfPages": 317,
       "translator": {
-        "@id": "klawiter:person/Reinier%20P",
+        "@id": "klawiter:person/Reinier%20P%5Bieter%5D%20Sterkenburg",
         "@type": "schema:Person",
-        "name": "Reinier P"
+        "name": "Reinier P[ieter] Sterkenburg"
       },
       "categories": [
         "Fiction / Volumes (Dutch)"
@@ -342008,9 +342054,9 @@
       "languageName": "Dutch",
       "numberOfPages": 305,
       "translator": {
-        "@id": "klawiter:person/Reinier%20P",
+        "@id": "klawiter:person/Reinier%20P%5Bieter%5D%20Sterkenburg",
         "@type": "schema:Person",
-        "name": "Reinier P"
+        "name": "Reinier P[ieter] Sterkenburg"
       },
       "categories": [
         "Historical Studies / Volumes (Dutch)"
@@ -342373,9 +342419,9 @@
       "inLanguage": "nl",
       "languageName": "Dutch",
       "translator": {
-        "@id": "klawiter:person/Halbo%20C",
+        "@id": "klawiter:person/Halbo%20C%5Bhristiaan%5D%20Kool",
         "@type": "schema:Person",
-        "name": "Halbo C"
+        "name": "Halbo C[hristiaan] Kool"
       },
       "categories": [
         "Dramas / Volumes (Dutch)"
@@ -342815,9 +342861,9 @@
       "languageName": "Dutch",
       "numberOfPages": 43,
       "translator": {
-        "@id": "klawiter:person/Reinier%20P",
+        "@id": "klawiter:person/Reinier%20P%5Bieter%5D%20Sterkenburg",
         "@type": "schema:Person",
-        "name": "Reinier P"
+        "name": "Reinier P[ieter] Sterkenburg"
       },
       "categories": [
         "Historical Studies / Volumes (Dutch)"
@@ -351599,7 +351645,10 @@
       "entryType": "foreword",
       "sourcePageId": 5202,
       "pageNamespace": 0,
-      "name": "Latzko, Andreas / Dutch",
+      "name": {
+        "@value": "Latzko, Andreas / Dutch",
+        "@language": "nl"
+      },
       "sourceTextId": 36800,
       "revisionDates": {
         "revisionRule": "first-and-last-revision-without-redirect-fixer",
@@ -351627,6 +351676,8 @@
         "@type": "schema:Place",
         "name": "Amsterdam"
       },
+      "inLanguage": "nl",
+      "languageName": "Dutch",
       "numberOfPages": 67,
       "translator": {
         "@id": "klawiter:person/A.%20M.%20de%20Jong",
@@ -351670,6 +351721,14 @@
         },
         {
           "provenanceField": "year",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "language",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "languageCode",
           "provenanceClass": "regex"
         },
         {
@@ -361973,6 +362032,8 @@
         "lastRevisionTimestamp": "2020-10-24T18:48:37Z",
         "historyStartsInDump": true
       },
+      "datePublished": "2018",
+      "timePeriod": "contemporary",
       "locationCreated": {
         "@id": "klawiter:place/Kuala%20Lampur",
         "@type": "schema:Place",
@@ -362002,6 +362063,10 @@
         },
         {
           "provenanceField": "title",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "year",
           "provenanceClass": "regex"
         },
         {
@@ -384995,7 +385060,10 @@
       "entryType": "category",
       "sourcePageId": 5710,
       "pageNamespace": 14,
-      "name": "Titles / Secondary Literature / Marathi",
+      "name": {
+        "@value": "Titles / Secondary Literature / Marathi",
+        "@language": "mr"
+      },
       "sourceTextId": 39481,
       "revisionDates": {
         "revisionRule": "first-and-last-revision-without-redirect-fixer",
@@ -385006,6 +385074,8 @@
         "lastRevisionTimestamp": "2018-06-15T00:59:19Z",
         "historyStartsInDump": true
       },
+      "inLanguage": "mr",
+      "languageName": "Marathi",
       "categories": [
         "Secondary Literature / Marathi"
       ],
@@ -385014,6 +385084,14 @@
       "fieldProvenance": [
         {
           "provenanceField": "title",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "language",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "languageCode",
           "provenanceClass": "regex"
         },
         {
@@ -413098,7 +413176,10 @@
       "entryType": "foreword",
       "sourcePageId": 6158,
       "pageNamespace": 0,
-      "name": "Qianyan / Chinese",
+      "name": {
+        "@value": "Qianyan / Chinese",
+        "@language": "zh"
+      },
       "sourceTextId": 43485,
       "revisionDates": {
         "revisionRule": "first-and-last-revision-without-redirect-fixer",
@@ -413121,6 +413202,8 @@
         2000
       ],
       "timePeriod": "late-20c",
+      "inLanguage": "zh",
+      "languageName": "Chinese",
       "categories": [
         "Forewords and Afterwords"
       ],
@@ -413159,6 +413242,14 @@
         },
         {
           "provenanceField": "year",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "language",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "languageCode",
           "provenanceClass": "regex"
         },
         {
@@ -414164,7 +414255,10 @@
       "entryType": "foreword",
       "sourcePageId": 6179,
       "pageNamespace": 0,
-      "name": "Zuozhe xuyan / Chinese",
+      "name": {
+        "@value": "Zuozhe xuyan / Chinese",
+        "@language": "zh"
+      },
       "sourceTextId": 43493,
       "revisionDates": {
         "revisionRule": "first-and-last-revision-without-redirect-fixer",
@@ -414187,6 +414281,8 @@
         "@type": "schema:Place",
         "name": "Beijing"
       },
+      "inLanguage": "zh",
+      "languageName": "Chinese",
       "categories": [
         "Forewords and Afterwords"
       ],
@@ -414226,6 +414322,14 @@
           "provenanceClass": "regex"
         },
         {
+          "provenanceField": "language",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "languageCode",
+          "provenanceClass": "regex"
+        },
+        {
           "provenanceField": "categories",
           "provenanceClass": "regex"
         }
@@ -414240,7 +414344,10 @@
       "entryType": "foreword",
       "sourcePageId": 6180,
       "pageNamespace": 0,
-      "name": "Zuozhe xu / Chinese",
+      "name": {
+        "@value": "Zuozhe xu / Chinese",
+        "@language": "zh"
+      },
       "sourceTextId": 43491,
       "revisionDates": {
         "revisionRule": "first-and-last-revision-without-redirect-fixer",
@@ -414263,6 +414370,8 @@
         "@type": "schema:Place",
         "name": "Beijing"
       },
+      "inLanguage": "zh",
+      "languageName": "Chinese",
       "categories": [
         "Forewords and Afterwords"
       ],
@@ -414299,6 +414408,14 @@
         },
         {
           "provenanceField": "year",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "language",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "languageCode",
           "provenanceClass": "regex"
         },
         {
@@ -452532,14 +452649,17 @@
     },
     {
       "@type": [
-        "schema:Book",
-        "klawiter:FictionEntry"
+        "schema:ScholarlyArticle",
+        "klawiter:SecondaryLiteratureEntry"
       ],
       "@id": "klawiter:entry/6781",
-      "entryType": "fiction",
+      "entryType": "secondary-literature",
       "sourcePageId": 6781,
       "pageNamespace": 0,
-      "name": "Riede, Peter",
+      "name": {
+        "@value": "Riede, Peter",
+        "@language": "de"
+      },
       "sourceTextId": 61680,
       "revisionDates": {
         "revisionRule": "first-and-last-revision-without-redirect-fixer",
@@ -452549,11 +452669,6 @@
         "lastRevisionId": 63362,
         "lastRevisionTimestamp": "2021-07-19T22:50:27Z",
         "historyStartsInDump": true
-      },
-      "author": {
-        "@id": "http://www.wikidata.org/entity/Q78491",
-        "@type": "schema:Person",
-        "name": "Stefan Zweig"
       },
       "datePublished": "2020",
       "timePeriod": "contemporary",
@@ -452567,10 +452682,21 @@
         "Wien",
         "Zürich"
       ],
-      "wikiPageKind": "undetermined",
-      "wikiPageKindRule": "no-category",
-      "wikiPageKindEvidence": [],
-      "bibliographicCitation": "\"Revolte gegen die Zeit und den Kriegsdienst\" in Der Zwang. Eine Novelle [Frankfurt am Main/Wien/Zürich, 2020], No. 2, pp. 85-92\n\n[Category:Secondary Literature / Authors (German)",
+      "inLanguage": "de",
+      "languageName": "German",
+      "categories": [
+        "Secondary Literature / Authors (German)"
+      ],
+      "mainCategory": "Secondary Literature",
+      "wikiPageKind": "author-page",
+      "wikiPageKindRule": "authors-category",
+      "wikiPageKindEvidence": [
+        {
+          "sourceField": "categories",
+          "sourceValue": "Secondary Literature / Authors (German)"
+        }
+      ],
+      "bibliographicCitation": "\"Revolte gegen die Zeit und den Kriegsdienst\" in Der Zwang. Eine Novelle [Frankfurt am Main/Wien/Zürich, 2020], No. 2, pp. 85-92",
       "sourceBlobId": 7,
       "fieldProvenance": [
         {
@@ -452583,6 +452709,18 @@
         },
         {
           "provenanceField": "year",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "language",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "languageCode",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "categories",
           "provenanceClass": "regex"
         }
       ]
@@ -485422,14 +485560,17 @@
     },
     {
       "@type": [
-        "schema:CreativeWork",
-        "klawiter:OtherEntry"
+        "schema:ScholarlyArticle",
+        "klawiter:SecondaryLiteratureEntry"
       ],
       "@id": "klawiter:entry/7225",
-      "entryType": "other",
+      "entryType": "secondary-literature",
       "sourcePageId": 7225,
       "pageNamespace": 0,
-      "name": "Konstantinov, V.",
+      "name": {
+        "@value": "Konstantinov, V.",
+        "@language": "bg"
+      },
       "sourceTextId": 55839,
       "revisionDates": {
         "revisionRule": "first-and-last-revision-without-redirect-fixer",
@@ -485447,10 +485588,21 @@
         "@type": "schema:Place",
         "name": "Varna"
       },
-      "wikiPageKind": "undetermined",
-      "wikiPageKindRule": "no-category",
-      "wikiPageKindEvidence": [],
-      "bibliographicCitation": "\"Predisovie\" [\"Opitu vŭrkhu tainata na dukha\" / Experiments in the Secrets of the Heart] in Evropeĭskata misŭl [Varna, 1985], No. 1, pp. 5-(10)\n\n[Category:Secondary Literature / Authors (Bulgarian)",
+      "inLanguage": "bg",
+      "languageName": "Bulgarian",
+      "categories": [
+        "Secondary Literature / Authors (Bulgarian)"
+      ],
+      "mainCategory": "Secondary Literature",
+      "wikiPageKind": "author-page",
+      "wikiPageKindRule": "authors-category",
+      "wikiPageKindEvidence": [
+        {
+          "sourceField": "categories",
+          "sourceValue": "Secondary Literature / Authors (Bulgarian)"
+        }
+      ],
+      "bibliographicCitation": "\"Predisovie\" [\"Opitu vŭrkhu tainata na dukha\" / Experiments in the Secrets of the Heart] in Evropeĭskata misŭl [Varna, 1985], No. 1, pp. 5-(10)",
       "sourceBlobId": 6,
       "fieldProvenance": [
         {
@@ -485463,6 +485615,18 @@
         },
         {
           "provenanceField": "year",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "language",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "languageCode",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "categories",
           "provenanceClass": "regex"
         }
       ]

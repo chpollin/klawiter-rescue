@@ -12,7 +12,9 @@
       "action": "confirm",
       "szdId": "SZDWRK.133",
       "decidedBy": "independent-verification-agent",
-      "evidence": ["data/output/reconciliation/location-low-score-review.json#work-page-54-ungeduld-des-herzens"]
+      "evidence": [
+        "data/output/reconciliation/location-low-score-review.json#work-page-54-ungeduld-des-herzens"
+      ]
     },
     {
       "decisionId": "work/56/SZDWRK.5",
@@ -20,7 +22,9 @@
       "action": "confirm",
       "szdId": "SZDWRK.5",
       "decidedBy": "independent-verification-agent",
-      "evidence": ["data/output/reconciliation/location-low-score-review.json#work-page-56-die-welt-von-gestern"]
+      "evidence": [
+        "data/output/reconciliation/location-low-score-review.json#work-page-56-die-welt-von-gestern"
+      ]
     },
     {
       "decisionId": "work/4916/SZDWRK.39",
@@ -28,7 +32,821 @@
       "action": "confirm",
       "szdId": "SZDWRK.39",
       "decidedBy": "independent-verification-agent",
-      "evidence": ["data/output/reconciliation/location-low-score-review.json#work-page-4916-schachnovelle-volume"]
+      "evidence": [
+        "data/output/reconciliation/location-low-score-review.json#work-page-4916-schachnovelle-volume"
+      ]
+    },
+    {
+      "decisionId": "work/11/SZDWRK.176",
+      "subjectId": "klawiter:work/11",
+      "action": "confirm",
+      "szdId": "SZDWRK.176",
+      "label": "Emile Verhaeren",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/11",
+        "data/output/reconciliation/candidates.json#work/11/SZDWRK.176",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.176",
+        "http://d-nb.info/gnd/1178599310"
+      ]
+    },
+    {
+      "decisionId": "work/15/SZDWRK.35",
+      "subjectId": "klawiter:work/15",
+      "action": "confirm",
+      "szdId": "SZDWRK.35",
+      "label": "Begegnungen mit Menschen, Büchern, Städten",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/15",
+        "data/output/reconciliation/candidates.json#work/15/SZDWRK.35",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.35"
+      ]
+    },
+    {
+      "decisionId": "work/17/SZDWRK.147",
+      "subjectId": "klawiter:work/17",
+      "action": "confirm",
+      "szdId": "SZDWRK.147",
+      "label": "Brasilien, ein Land der Zukunft",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/17",
+        "data/output/reconciliation/candidates.json#work/17/SZDWRK.147",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.147",
+        "http://d-nb.info/gnd/7500623-6"
+      ]
+    },
+    {
+      "decisionId": "work/2294/SZDWRK.42",
+      "subjectId": "klawiter:work/2294",
+      "action": "confirm",
+      "szdId": "SZDWRK.42",
+      "label": "Romain Rolland. Der Mann und das Werk",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/2294",
+        "data/output/reconciliation/candidates.json#work/2294/SZDWRK.42",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.42",
+        "http://d-nb.info/gnd/112448115X"
+      ]
+    },
+    {
+      "decisionId": "work/23/SZDWRK.41",
+      "subjectId": "klawiter:work/23",
+      "action": "confirm",
+      "szdId": "SZDWRK.41",
+      "label": "Castellio gegen Calvin oder Ein Gewissen gegen\n            die Gewalt",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/23",
+        "data/output/reconciliation/candidates.json#work/23/SZDWRK.41",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.41",
+        "http://d-nb.info/gnd/7846367-1"
+      ]
+    },
+    {
+      "decisionId": "work/2472/SZDWRK.43",
+      "subjectId": "klawiter:work/2472",
+      "action": "confirm",
+      "szdId": "SZDWRK.43",
+      "label": "Sternstunden der Menschheit. Fünf historische Miniaturen\n            (1927)",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/2472",
+        "data/output/reconciliation/candidates.json#work/2472/SZDWRK.43",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.43"
+      ]
+    },
+    {
+      "decisionId": "work/258/SZDWRK.195",
+      "subjectId": "klawiter:work/258",
+      "action": "confirm",
+      "szdId": "SZDWRK.195",
+      "label": "Erstes Erlebnis. Vier Geschichten aus Kinderland",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/258",
+        "data/output/reconciliation/candidates.json#work/258/SZDWRK.195",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.195"
+      ]
+    },
+    {
+      "decisionId": "work/264/SZDWRK.198",
+      "subjectId": "klawiter:work/264",
+      "action": "confirm",
+      "szdId": "SZDWRK.198",
+      "label": "Kleine Chronik. Vier Erzählungen (1929)",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/264",
+        "data/output/reconciliation/candidates.json#work/264/SZDWRK.198",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.198"
+      ]
+    },
+    {
+      "decisionId": "work/279/SZDWRK.39",
+      "subjectId": "klawiter:work/279",
+      "action": "confirm",
+      "szdId": "SZDWRK.39",
+      "label": "Schachnovelle",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/279",
+        "data/output/reconciliation/candidates.json#work/279/SZDWRK.39",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.39",
+        "http://d-nb.info/gnd/4255212-6"
+      ]
+    },
+    {
+      "decisionId": "work/284/SZDWRK.163",
+      "subjectId": "klawiter:work/284",
+      "action": "confirm",
+      "szdId": "SZDWRK.163",
+      "label": "Untergang eines Herzens",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/284",
+        "data/output/reconciliation/candidates.json#work/284/SZDWRK.163",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.163",
+        "http://d-nb.info/gnd/1129186180"
+      ]
+    },
+    {
+      "decisionId": "work/286/SZDWRK.180",
+      "subjectId": "klawiter:work/286",
+      "action": "confirm",
+      "szdId": "SZDWRK.180",
+      "label": "Verwirrung der Gefühle. Drei Novellen",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/286",
+        "data/output/reconciliation/candidates.json#work/286/SZDWRK.180",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.180"
+      ]
+    },
+    {
+      "decisionId": "work/2887/SZDWRK.564",
+      "subjectId": "klawiter:work/2887",
+      "action": "confirm",
+      "szdId": "SZDWRK.564",
+      "label": "Das zukünftige Theater des Geistes",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/2887",
+        "data/output/reconciliation/candidates.json#work/2887/SZDWRK.564",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.564"
+      ]
+    },
+    {
+      "decisionId": "work/289/SZDWRK.148",
+      "subjectId": "klawiter:work/289",
+      "action": "confirm",
+      "szdId": "SZDWRK.148",
+      "label": "Vierundzwanzig Stunden aus dem Leben einer\n            Frau",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/289",
+        "data/output/reconciliation/candidates.json#work/289/SZDWRK.148",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.148",
+        "http://d-nb.info/gnd/7711238-6"
+      ]
+    },
+    {
+      "decisionId": "work/2986/SZDWRK.40",
+      "subjectId": "klawiter:work/2986",
+      "action": "confirm",
+      "szdId": "SZDWRK.40",
+      "label": "Balzac (1946)",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/2986",
+        "data/output/reconciliation/candidates.json#work/2986/SZDWRK.40",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.40",
+        "http://d-nb.info/gnd/1122746091"
+      ]
+    },
+    {
+      "decisionId": "work/299/SZDWRK.38",
+      "subjectId": "klawiter:work/299",
+      "action": "confirm",
+      "szdId": "SZDWRK.38",
+      "label": "Der begrabene Leuchter",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/299",
+        "data/output/reconciliation/candidates.json#work/299/SZDWRK.38",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.38",
+        "http://d-nb.info/gnd/1136376275"
+      ]
+    },
+    {
+      "decisionId": "work/35/SZDWRK.131",
+      "subjectId": "klawiter:work/35",
+      "action": "confirm",
+      "szdId": "SZDWRK.131",
+      "label": "Maria Stuart",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/35",
+        "data/output/reconciliation/candidates.json#work/35/SZDWRK.131",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.131",
+        "http://d-nb.info/gnd/4436254-7"
+      ]
+    },
+    {
+      "decisionId": "work/6356/SZDWRK.32",
+      "subjectId": "klawiter:work/6356",
+      "action": "confirm",
+      "szdId": "SZDWRK.32",
+      "label": "Tersites",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/6356",
+        "data/output/reconciliation/candidates.json#work/6356/SZDWRK.32",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.32"
+      ]
+    },
+    {
+      "decisionId": "work/6360/SZDWRK.135",
+      "subjectId": "klawiter:work/6360",
+      "action": "confirm",
+      "szdId": "SZDWRK.135",
+      "label": "Jeremias",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/6360",
+        "data/output/reconciliation/candidates.json#work/6360/SZDWRK.135",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.135",
+        "http://d-nb.info/gnd/4447446-5"
+      ]
+    },
+    {
+      "decisionId": "work/7460/SZDWRK.130",
+      "subjectId": "klawiter:work/7460",
+      "action": "confirm",
+      "szdId": "SZDWRK.130",
+      "label": "Brief einer Unbekannten",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/7460",
+        "data/output/reconciliation/candidates.json#work/7460/SZDWRK.130",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.130",
+        "http://d-nb.info/gnd/4651229-9"
+      ]
+    },
+    {
+      "decisionId": "work/774/SZDWRK.137",
+      "subjectId": "klawiter:work/774",
+      "action": "confirm",
+      "szdId": "SZDWRK.137",
+      "label": "Der Amokläufer",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/774",
+        "data/output/reconciliation/candidates.json#work/774/SZDWRK.137",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.137",
+        "http://d-nb.info/gnd/4447449-0"
+      ]
+    },
+    {
+      "decisionId": "work/9/SZDWRK.165",
+      "subjectId": "klawiter:work/9",
+      "action": "confirm",
+      "szdId": "SZDWRK.165",
+      "label": "Die Baumeister der Welt",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/9",
+        "data/output/reconciliation/candidates.json#work/9/SZDWRK.165",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.165"
+      ]
+    },
+    {
+      "decisionId": "work/783/SZDWRK.132",
+      "subjectId": "klawiter:work/783",
+      "action": "confirm",
+      "szdId": "SZDWRK.132",
+      "label": "Die Kette. Ein Novellenkreis",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/783",
+        "data/output/reconciliation/candidates.json#work/783/SZDWRK.132",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.132"
+      ]
+    },
+    {
+      "decisionId": "work/249/SZDWRK.139",
+      "subjectId": "klawiter:work/249",
+      "action": "confirm",
+      "szdId": "SZDWRK.139",
+      "label": "Brennendes Geheimnis",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/249",
+        "data/output/reconciliation/candidates.json#work/249/SZDWRK.139",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.139",
+        "http://d-nb.info/gnd/7853948-1"
+      ]
+    },
+    {
+      "decisionId": "work/6424/SZDWRK.237",
+      "subjectId": "klawiter:work/6424",
+      "action": "confirm",
+      "szdId": "SZDWRK.237",
+      "label": "Emile Verhaeren: Helena’s Heimkehr",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/6424",
+        "data/output/reconciliation/candidates.json#work/6424/SZDWRK.237",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.237"
+      ]
+    },
+    {
+      "decisionId": "work/47/SZDWRK.142",
+      "subjectId": "klawiter:work/47",
+      "action": "confirm",
+      "szdId": "SZDWRK.142",
+      "label": "Silberne Saiten",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/47",
+        "data/output/reconciliation/candidates.json#work/47/SZDWRK.142",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.142"
+      ]
+    },
+    {
+      "decisionId": "work/1977/SZDWRK.174",
+      "subjectId": "klawiter:work/1977",
+      "action": "confirm",
+      "szdId": "SZDWRK.174",
+      "label": "Amerigo",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/1977",
+        "data/output/reconciliation/candidates.json#work/1977/SZDWRK.174",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.174",
+        "http://d-nb.info/gnd/1196980950"
+      ]
+    },
+    {
+      "decisionId": "work/2987/SZDWRK.40",
+      "subjectId": "klawiter:work/2987",
+      "action": "confirm",
+      "szdId": "SZDWRK.40",
+      "label": "Balzac (1946)",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/2987",
+        "data/output/reconciliation/candidates.json#work/2987/SZDWRK.40",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.40",
+        "http://d-nb.info/gnd/1122746091"
+      ]
+    },
+    {
+      "decisionId": "work/2988/SZDWRK.40",
+      "subjectId": "klawiter:work/2988",
+      "action": "confirm",
+      "szdId": "SZDWRK.40",
+      "label": "Balzac (1946)",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/2988",
+        "data/output/reconciliation/candidates.json#work/2988/SZDWRK.40",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.40",
+        "http://d-nb.info/gnd/1122746091"
+      ]
+    },
+    {
+      "decisionId": "work/3036/SZDWRK.3",
+      "subjectId": "klawiter:work/3036",
+      "action": "confirm",
+      "szdId": "SZDWRK.3",
+      "label": "Magellan",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/3036",
+        "data/output/reconciliation/candidates.json#work/3036/SZDWRK.3",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.3",
+        "http://d-nb.info/gnd/4436253-5"
+      ]
+    },
+    {
+      "decisionId": "work/911/SZDWRK.140",
+      "subjectId": "klawiter:work/911",
+      "action": "confirm",
+      "szdId": "SZDWRK.140",
+      "label": "Joseph Fouché",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/911",
+        "data/output/reconciliation/candidates.json#work/911/SZDWRK.140",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.140",
+        "http://d-nb.info/gnd/4214396-2"
+      ]
+    },
+    {
+      "decisionId": "work/913/SZDWRK.34",
+      "subjectId": "klawiter:work/913",
+      "action": "confirm",
+      "szdId": "SZDWRK.34",
+      "label": "Marie Antoinette",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/913",
+        "data/output/reconciliation/candidates.json#work/913/SZDWRK.34",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.34",
+        "http://d-nb.info/gnd/1024274039"
+      ]
+    },
+    {
+      "decisionId": "work/1527/SZDWRK.131",
+      "subjectId": "klawiter:work/1527",
+      "action": "confirm",
+      "szdId": "SZDWRK.131",
+      "label": "Maria Stuart",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/1527",
+        "data/output/reconciliation/candidates.json#work/1527/SZDWRK.131",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.131",
+        "http://d-nb.info/gnd/4436254-7"
+      ]
+    },
+    {
+      "decisionId": "work/3045/SZDWRK.3",
+      "subjectId": "klawiter:work/3045",
+      "action": "confirm",
+      "szdId": "SZDWRK.3",
+      "label": "Magellan",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/3045",
+        "data/output/reconciliation/candidates.json#work/3045/SZDWRK.3",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.3",
+        "http://d-nb.info/gnd/4436253-5"
+      ]
+    },
+    {
+      "decisionId": "work/1725/SZDWRK.3",
+      "subjectId": "klawiter:work/1725",
+      "action": "confirm",
+      "szdId": "SZDWRK.3",
+      "label": "Magellan",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/1725",
+        "data/output/reconciliation/candidates.json#work/1725/SZDWRK.3",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.3",
+        "http://d-nb.info/gnd/4436253-5"
+      ]
+    },
+    {
+      "decisionId": "work/914/SZDWRK.131",
+      "subjectId": "klawiter:work/914",
+      "action": "confirm",
+      "szdId": "SZDWRK.131",
+      "label": "Maria Stuart",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/914",
+        "data/output/reconciliation/candidates.json#work/914/SZDWRK.131",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.131",
+        "http://d-nb.info/gnd/4436254-7"
+      ]
+    },
+    {
+      "decisionId": "work/3043/SZDWRK.3",
+      "subjectId": "klawiter:work/3043",
+      "action": "confirm",
+      "szdId": "SZDWRK.3",
+      "label": "Magellan",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/3043",
+        "data/output/reconciliation/candidates.json#work/3043/SZDWRK.3",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.3",
+        "http://d-nb.info/gnd/4436253-5"
+      ]
+    },
+    {
+      "decisionId": "work/2572/SZDWRK.131",
+      "subjectId": "klawiter:work/2572",
+      "action": "confirm",
+      "szdId": "SZDWRK.131",
+      "label": "Maria Stuart",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/2572",
+        "data/output/reconciliation/candidates.json#work/2572/SZDWRK.131",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.131",
+        "http://d-nb.info/gnd/4436254-7"
+      ]
+    },
+    {
+      "decisionId": "work/3081/SZDWRK.3",
+      "subjectId": "klawiter:work/3081",
+      "action": "confirm",
+      "szdId": "SZDWRK.3",
+      "label": "Magellan",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/3081",
+        "data/output/reconciliation/candidates.json#work/3081/SZDWRK.3",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.3",
+        "http://d-nb.info/gnd/4436253-5"
+      ]
+    },
+    {
+      "decisionId": "work/3158/SZDWRK.174",
+      "subjectId": "klawiter:work/3158",
+      "action": "confirm",
+      "szdId": "SZDWRK.174",
+      "label": "Amerigo",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/3158",
+        "data/output/reconciliation/candidates.json#work/3158/SZDWRK.174",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.174",
+        "http://d-nb.info/gnd/1196980950"
+      ]
+    },
+    {
+      "decisionId": "work/371/SZDWRK.39",
+      "subjectId": "klawiter:work/371",
+      "action": "confirm",
+      "szdId": "SZDWRK.39",
+      "label": "Schachnovelle",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/371",
+        "data/output/reconciliation/candidates.json#work/371/SZDWRK.39",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.39",
+        "http://d-nb.info/gnd/4255212-6"
+      ]
+    },
+    {
+      "decisionId": "work/5117/SZDWRK.140",
+      "subjectId": "klawiter:work/5117",
+      "action": "confirm",
+      "szdId": "SZDWRK.140",
+      "label": "Joseph Fouché",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/5117",
+        "data/output/reconciliation/candidates.json#work/5117/SZDWRK.140",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.140",
+        "http://d-nb.info/gnd/4214396-2"
+      ]
+    },
+    {
+      "decisionId": "work/3053/SZDWRK.3",
+      "subjectId": "klawiter:work/3053",
+      "action": "confirm",
+      "szdId": "SZDWRK.3",
+      "label": "Magellan",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/3053",
+        "data/output/reconciliation/candidates.json#work/3053/SZDWRK.3",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.3",
+        "http://d-nb.info/gnd/4436253-5"
+      ]
+    },
+    {
+      "decisionId": "work/2598/SZDWRK.131",
+      "subjectId": "klawiter:work/2598",
+      "action": "confirm",
+      "szdId": "SZDWRK.131",
+      "label": "Maria Stuart",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/2598",
+        "data/output/reconciliation/candidates.json#work/2598/SZDWRK.131",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.131",
+        "http://d-nb.info/gnd/4436254-7"
+      ]
+    },
+    {
+      "decisionId": "work/2567/SZDWRK.131",
+      "subjectId": "klawiter:work/2567",
+      "action": "confirm",
+      "szdId": "SZDWRK.131",
+      "label": "Maria Stuart",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/2567",
+        "data/output/reconciliation/candidates.json#work/2567/SZDWRK.131",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.131",
+        "http://d-nb.info/gnd/4436254-7"
+      ]
+    },
+    {
+      "decisionId": "work/4162/SZDWRK.34",
+      "subjectId": "klawiter:work/4162",
+      "action": "confirm",
+      "szdId": "SZDWRK.34",
+      "label": "Marie Antoinette",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/4162",
+        "data/output/reconciliation/candidates.json#work/4162/SZDWRK.34",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.34",
+        "http://d-nb.info/gnd/1024274039"
+      ]
+    },
+    {
+      "decisionId": "work/879/SZDWRK.131",
+      "subjectId": "klawiter:work/879",
+      "action": "confirm",
+      "szdId": "SZDWRK.131",
+      "label": "Maria Stuart",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/879",
+        "data/output/reconciliation/candidates.json#work/879/SZDWRK.131",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.131",
+        "http://d-nb.info/gnd/4436254-7"
+      ]
+    },
+    {
+      "decisionId": "work/4210/SZDWRK.34",
+      "subjectId": "klawiter:work/4210",
+      "action": "confirm",
+      "szdId": "SZDWRK.34",
+      "label": "Marie Antoinette",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/4210",
+        "data/output/reconciliation/candidates.json#work/4210/SZDWRK.34",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.34",
+        "http://d-nb.info/gnd/1024274039"
+      ]
+    },
+    {
+      "decisionId": "work/5146/SZDWRK.187",
+      "subjectId": "klawiter:work/5146",
+      "action": "confirm",
+      "szdId": "SZDWRK.187",
+      "label": "Tolstoi",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/5146",
+        "data/output/reconciliation/candidates.json#work/5146/SZDWRK.187",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.187"
+      ]
+    },
+    {
+      "decisionId": "work/2591/SZDWRK.131",
+      "subjectId": "klawiter:work/2591",
+      "action": "confirm",
+      "szdId": "SZDWRK.131",
+      "label": "Maria Stuart",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/2591",
+        "data/output/reconciliation/candidates.json#work/2591/SZDWRK.131",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.131",
+        "http://d-nb.info/gnd/4436254-7"
+      ]
+    },
+    {
+      "decisionId": "work/2524/SZDWRK.131",
+      "subjectId": "klawiter:work/2524",
+      "action": "confirm",
+      "szdId": "SZDWRK.131",
+      "label": "Maria Stuart",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/2524",
+        "data/output/reconciliation/candidates.json#work/2524/SZDWRK.131",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.131",
+        "http://d-nb.info/gnd/4436254-7"
+      ]
+    },
+    {
+      "decisionId": "work/4975/SZDWRK.43",
+      "subjectId": "klawiter:work/4975",
+      "action": "confirm",
+      "szdId": "SZDWRK.43",
+      "label": "Sternstunden der Menschheit. Fünf historische Miniaturen\n            (1927)",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/4975",
+        "data/output/reconciliation/candidates.json#work/4975/SZDWRK.43",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.43"
+      ]
+    },
+    {
+      "decisionId": "work/1837/SZDWRK.131",
+      "subjectId": "klawiter:work/1837",
+      "action": "confirm",
+      "szdId": "SZDWRK.131",
+      "label": "Maria Stuart",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/1837",
+        "data/output/reconciliation/candidates.json#work/1837/SZDWRK.131",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.131",
+        "http://d-nb.info/gnd/4436254-7"
+      ]
+    },
+    {
+      "decisionId": "work/2601/SZDWRK.131",
+      "subjectId": "klawiter:work/2601",
+      "action": "confirm",
+      "szdId": "SZDWRK.131",
+      "label": "Maria Stuart",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/2601",
+        "data/output/reconciliation/candidates.json#work/2601/SZDWRK.131",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.131",
+        "http://d-nb.info/gnd/4436254-7"
+      ]
+    },
+    {
+      "decisionId": "work/3503/SZDWRK.34",
+      "subjectId": "klawiter:work/3503",
+      "action": "confirm",
+      "szdId": "SZDWRK.34",
+      "label": "Marie Antoinette",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/3503",
+        "data/output/reconciliation/candidates.json#work/3503/SZDWRK.34",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.34",
+        "http://d-nb.info/gnd/1024274039"
+      ]
+    },
+    {
+      "decisionId": "work/4171/SZDWRK.34",
+      "subjectId": "klawiter:work/4171",
+      "action": "confirm",
+      "szdId": "SZDWRK.34",
+      "label": "Marie Antoinette",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceText/4171",
+        "data/output/reconciliation/candidates.json#work/4171/SZDWRK.34",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.34",
+        "http://d-nb.info/gnd/1024274039"
+      ]
     }
   ]
 }

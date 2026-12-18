@@ -26,6 +26,8 @@ DECIDER_CLASSES = {
     "klawiter:agent/main-instance": LLM_AGENT,
     # The verifier of the edition sample reconciliation of 2026-08-21.
     "klawiter:agent/reconciliation-verifier": LLM_AGENT,
+    # The two-agent consensus verification of 2026-12-18 (Verifier A + Verifier B).
+    "two-agent-consensus": LLM_AGENT,
     # The role a released browser decision export names (docs/js/edit.js).
     "Editor (SZD)": PERSON,
 }

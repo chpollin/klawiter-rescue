@@ -282,7 +282,7 @@ def test_page_level_evidence_holds_for_the_fixture_records(record_sources):
                 assert entry_holds(item, display.text), (page_id, field, item)
         for category in evidence.get("categories", []):
             raw = source["text"][category["rawStart"] : category["rawEnd"]]
-            assert raw.startswith("[[Category:"), page_id
+            assert raw.startswith(("[[Category:", "[Category:")), page_id
 
 
 def test_a_value_without_a_parser_region_is_a_labelled_search():
@@ -363,7 +363,9 @@ def test_category_gaps_name_raw_category_links(source_rows, ns0_by_id):
             for item in entries:
                 if item.get("gap") == "category-markup" and "rawStart" in item:
                     raw = row["content"][item["rawStart"] : item["rawEnd"]]
-                    assert raw.startswith("[[Category:") and raw.endswith("]]")
+                    assert raw.startswith(
+                        ("[[Category:", "[Category:")
+                    ) and raw.endswith("]]")
                     checked += 1
     assert checked
 

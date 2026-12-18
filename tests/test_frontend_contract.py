@@ -222,8 +222,13 @@ def test_review_projection_is_derived_from_gate2_decisions() -> None:
     assert review["basis"] == (
         "proposed by LLM agents, source occurrence checked, no person"
     )
-    # A test fixture confirms nothing (operator decision of 2026-10-23).
-    assert stage_05.build_review({"location": "Amsterdam"}, index) is None
+    # A test fixture confirms nothing (operator decision of 2026-10-23);
+    # Amsterdam now carries a two-agent-consensus proposal, never confirmed.
+    amsterdam = stage_05.build_review({"location": "Amsterdam"}, index)
+    assert amsterdam is not None
+    assert amsterdam["status"] == "proposed"
+    assert amsterdam["producer"] == "llm-agent"
+    assert amsterdam["reviewed_by"] == "two-agent-consensus"
     assert review["reviewed_by"] == index[("location", "Amstelveen")]["decidedBy"]
     assert stage_05.build_review({"location": "not a reviewed place"}, index) is None
 
@@ -301,11 +306,15 @@ def test_rejection_verifies_nothing() -> None:
 
 
 def test_place_review_states_its_field_scope(all_entries) -> None:
-    """Place decisions verify the place alone, and the test fixture of twenty
-    places decides nothing since the operator decision of 2026-10-23."""
+    """Gate-2 decisions state their exact field scope (location, publisher,
+    translator), and the test fixture of twenty places decides nothing since
+    the operator decision of 2026-10-23."""
     reviews = [entry["review"] for entry in all_entries if entry.get("review")]
     assert reviews
-    assert all(review["scope"] == ["location"] for review in reviews)
+    allowed_fields = {"location", "publisher", "translator"}
+    assert all(
+        review["scope"] and set(review["scope"]) <= allowed_fields for review in reviews
+    )
     assert not any(
         review.get("reviewed_by") == "repository-ground-truth-fixture"
         for review in reviews

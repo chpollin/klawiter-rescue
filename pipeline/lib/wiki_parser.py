@@ -19,11 +19,11 @@ def is_redirect(content):
     return bool(content and content.strip().startswith("#REDIRECT"))
 
 
-CATEGORY_LINK_RE = re.compile(r"\[\[Category:([^\]]+)\]\]")
+CATEGORY_LINK_RE = re.compile(r"\[{1,2}Category:([^\]]+)\]\]")
 # The removal steps of the delivered text, each a pattern and its replacement
 # (a group number or a literal). lib/value_spans.py replays the same steps
 # with offsets, so the displayed text and its map to the raw text cannot drift.
-CATEGORY_STRIP = (re.compile(r"\[\[Category:[^\]]+\]\]\s*"), "")
+CATEGORY_STRIP = (re.compile(r"\[{1,2}Category:[^\]]+\]\]\s*"), "")
 SORTKEY_STRIP = (re.compile(r"\{\{DEFAULTSORTKEY:[^}]+\}\}\s*"), "")
 MARKUP_STEPS = (
     # Wiki links: [[target|display]] → display, [[target]] → target

@@ -7,8 +7,12 @@ import re
 from lib.config import MAX_VALID_YEAR, MIN_VALID_YEAR
 from lib.vocabulary import LANGUAGE_MAP, LANGUAGES_WITHOUT_CODE
 
-# Year patterns
-YEAR_RE = re.compile(r"\b(1[789]\d{2}|20[0-3]\d)\b")
+# Year patterns (also recover month-glued typos like "[25 August1980]", page 1151)
+_MONTH_NAMES = (
+    "January|February|March|April|May|June|July|August|"
+    "September|October|November|December"
+)
+YEAR_RE = re.compile(rf"(?:\b|(?:{_MONTH_NAMES}))(1[789]\d{{2}}|20[0-3]\d)\b")
 
 # re has no \p{Lu}; Latin Extended capitals such as Ž, Ł, Ő must open a name.
 _UPPER_LETTER = "[" + "".join(c for c in map(chr, range(0x3000)) if c.isupper()) + "]"
@@ -369,13 +373,27 @@ PAGE_COUNT_PATTERNS = [
 # Translator patterns — only match explicit "Translated by Name" patterns.
 # Unicode letters preserve names; initials and abbreviated name parts keep periods.
 _NAME_LETTER = r"[^\W\d_]"
-_NAME_WORD = rf"[’']?{_NAME_LETTER}(?:{_NAME_LETTER}|[\u0300-\u036f’-]|'(?!'))*"
+_NAME_WORD_BASE = rf"[’']?{_NAME_LETTER}(?:{_NAME_LETTER}|[\u0300-\u036f’-]|'(?!'))*"
+# Mid-word bracketed expansions ("Reinier P[ieter] Sterkenburg", page 5054;
+# "Halbo C[hristiaan] Kool", page 5073) stay part of the name token.
+_NAME_WORD = rf"{_NAME_WORD_BASE}(?:\[{_NAME_LETTER}+\]{_NAME_LETTER}*)?"
 _NAME_INITIALS = (
     rf"(?:(?:{_NAME_LETTER}[’']?\.)+|"
     rf"(?:St|Ep|An|Ch|Th|Ce)\.(?=[ \t]+{_NAME_LETTER}))"
 )
 _NAME_TOKEN = rf"(?:{_NAME_INITIALS}|{_NAME_WORD})"
-_TRANSLATOR_NAME = rf"({_NAME_TOKEN}(?:[ \t]+{_NAME_TOKEN})*)"
+# Inline bracketed expansions between name tokens ("Ton [Antonius Bernardus
+# Maria] Naaijkens", page 5032; "Friedrike [sic] Marie [sic] Winternitz-Zweig",
+# page 3268), requiring a capitalized name token after the bracket so
+# bibliographic brackets like "[1980]" or "[Wien] in ..." still end the name.
+_NAME_BRACKET_EXPANSION = (
+    rf"(?:\[sic\]|\[{_UPPER_LETTER}{_NAME_LETTER}*"
+    rf"(?:[ \t]+{_UPPER_LETTER}{_NAME_LETTER}*)*\])"
+)
+_TRANSLATOR_NAME = (
+    rf"({_NAME_TOKEN}(?:[ \t]+(?:{_NAME_BRACKET_EXPANSION}[ \t]+"
+    rf"(?={_UPPER_LETTER}))?{_NAME_TOKEN})*)"
+)
 _TRANSLATOR_NAME_RE = re.compile(_TRANSLATOR_NAME)
 # The permissive form the credit selection has always used; it overruns into
 # the following sentence, so credited_name repairs it with the name grammar.
@@ -452,7 +470,7 @@ _NON_PUBLICATION_YEAR_RE = re.compile(
 # "\"Der Märtyrer. Dostojewski, 22. Dezember 1849 in ''Insel-Almanach …''",
 # page 3150, whose quote the source never closes).
 _CONTRIBUTION_TITLE_RE = re.compile(
-    r"\s*(?:\\?[\"“„]|\[)[^\n]*?[\s\]\"”]in\b\s*:?\s*(?=''|\[\[|\n|\Z)"
+    r"\s*(?:\\?[\"“„]|\[)(?:(?![\]\"”]\.\s)[^\n])*?[\s\]\"”]in\b\s*:?\s*(?=''|\[\[|\n|\Z)"
 )
 
 
@@ -868,6 +886,16 @@ def find_explicit_language(text: str) -> tuple[str, tuple[int, int]] | None:
         parsed.append((base, (start, start + len(base))))
     if len({lang for lang, _ in parsed}) == 1:
         return parsed[0]
+    return None
+
+
+def extract_language_from_title(page_title: str) -> str | None:
+    """Infer language from a page title ending in ' / <Language>'."""
+    if not page_title or " / " not in page_title:
+        return None
+    suffix = page_title.rsplit(" / ", 1)[1].strip()
+    if suffix in LANGUAGE_MAP or suffix in LANGUAGES_WITHOUT_CODE:
+        return suffix
     return None
 
 

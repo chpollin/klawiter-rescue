@@ -27,6 +27,7 @@ from lib.patterns import (
     HEADER_YEAR,
     extract_all_locations,
     extract_all_years,
+    extract_language_from_title,
     find_explicit_language,
     find_language_category,
     find_location,
@@ -500,13 +501,15 @@ def process_entry(row, attested_places=None):
         json.dumps(all_locs, ensure_ascii=False) if all_locs else ""
     )
 
-    # Language (from categories, then from explicit Language: line)
+    # Language (from categories, then explicit Language: line, then page title suffix)
     lang_name = _first(find_language_category(categories))
     if not lang_name and result["main_category"] in ("Films", "Dramatic Readings"):
         explicit = find_explicit_language(content)
         if explicit:
             lang_name, language_span = explicit
             spans["language"] = list(language_span)
+    if not lang_name:
+        lang_name = extract_language_from_title(page_title)
     result["language"] = lang_name or ""
     result["language_iso"] = language_to_iso(lang_name) if lang_name else ""
 

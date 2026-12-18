@@ -68,6 +68,7 @@ from lib.patterns import (
     CORPORATE_SUFFIXES,
     clean_location,
     credited_name,
+    extract_language_from_title,
     extract_translator,
     find_explicit_language,
     location_from_header,
@@ -77,6 +78,7 @@ from lib.value_spans import (
     category_links,
     display_form,
     displayed_span,
+    gap,
     locate,
 )
 from lib.vocabulary import LANGUAGE_MAP, language_to_iso
@@ -145,7 +147,7 @@ _LANGUAGE_HEADING_RE = re.compile(
     r"^'''\s*([A-Za-z][A-Za-z\- ]{1,20}?)\s*'''\s*$", re.MULTILINE
 )
 _LIST_BLOCK_RE = re.compile(r"<lst[^>]*>(.*?)</lst>", re.DOTALL)
-_CATEGORY_LINK_RE = re.compile(r"\[\[Category:[^\]]+\]\]")
+_CATEGORY_LINK_RE = re.compile(r"\[{1,2}Category:[^\]]+\]\]")
 _EXTENT_RE = re.compile(r"(?<!\()\b(\d+)(?:/\((\d+)\))?p\.")
 # The unnumbered component of "444/(3)p.", "(40)p.", or malformed "463/1)p."
 # that Gate 1 reads as 463 numbered pages (page 56).
@@ -177,8 +179,8 @@ _LINK_VOLUME_RE = re.compile(r"\]?\.?\s*,?\s*Vol\.\s*(\d{1,4})\b")
 _SET_LINK_LEAD_RE = re.compile(
     r"(?:^|\s/|\.)\s*(?:In:|(?:This is )?Vol\.\s*\w+\.? of(?: the [\w-]+ set)?:?)?\s*$"
 )
-_TITLE_ITALIC_RE = re.compile(r"''(.+?)''")
-_TITLE_QUOTED_RE = re.compile(r'\\?"(.+?)\\?"')
+_TITLE_ITALIC_RE = re.compile(r"'''''(.+?)'''''|(?<!')''(?!')(.+?)''")
+_TITLE_QUOTED_RE = re.compile(r'\\?"(.+?)\\?"|“(.+?)”')
 _CONTAINER_RE = re.compile(r"\bin\s+''(.+?)''")
 _CONTAINER_TAIL_RE = re.compile(
     r"\[([^\[\]\n]{2,60})\]\s*,\s*([^,\[\]\n]{1,20})\s*\[\d{4}\]\s*,\s*pp?\.\s*([\d()\-–]+)"
@@ -338,6 +340,33 @@ _DATE_SEGMENT_RE = re.compile(
     r"^\d{1,2}\.?\s+(?:January|February|March|April|May|June|July|August|"
     r"September|October|November|December)\b"
 )
+# Editorial placeholders and section-like headers that state the absence of a
+# publisher or introduce a serialization list rather than naming an imprint
+# ("No publisher indicated", page 1818; "Publisher not indicated", page 378;
+# "No publisher or city indicated", page 3481; "Company not indicated", page
+# 4628; "Production Company [not indicated]", page 4643; "Prepublication
+# serializations", page 34).
+_NON_PUBLISHER_RE = re.compile(
+    r"^(?:no\s+publisher(?:\s+or\s+city)?\s+indicated"
+    r"|(?:production\s+)?(?:publisher|company)\s+\[?not\s+indicated\]?"
+    r"|prepublication\s+serializations?)$",
+    re.IGNORECASE,
+)
+_TRAILING_DASH_RE = re.compile(r"\s+[-–]+$")
+
+
+def _clean_publisher(raw: str | None) -> str | None:
+    """Normalize a publisher candidate and drop dates or absence placeholders."""
+    if not raw:
+        return None
+    cleaned = _TRAILING_DASH_RE.sub("", _flat(raw))
+    if (
+        not cleaned
+        or _DATE_SEGMENT_RE.match(cleaned)
+        or _NON_PUBLISHER_RE.match(cleaned)
+    ):
+        return None
+    return cleaned
 
 
 def _split_imprint(
@@ -355,11 +384,11 @@ def _split_imprint(
     segments = [segment for segment in segments if segment]
     # A film header can set its broadcast date where an imprint names the
     # publisher ("'''[1973]: 13 February and 31 October, Warszawa'''", page
-    # 4474); a date is no publisher.
+    # 4474); a date or editorial absence phrase is no publisher.
     publishers = [
-        _flat(item.publisher)
+        pub
         for item in imprints
-        if item.publisher and not _DATE_SEGMENT_RE.match(_flat(item.publisher))
+        if (pub := _clean_publisher(item.publisher)) is not None
     ]
     places = _unique(
         [_flat(item.place) for item in imprints if item.place] + run_places
@@ -368,7 +397,7 @@ def _split_imprint(
     if len(imprints) > 1:
         for item in imprints:
             pair: dict = {}
-            _put(pair, "publisher", item.publisher and _flat(item.publisher))
+            _put(pair, "publisher", _clean_publisher(item.publisher))
             _put(pair, "place", item.place and _flat(item.place))
             pairs.append(pair)
     flag = None
@@ -402,10 +431,28 @@ def _title(block_body: str) -> tuple[str, tuple[int, int]] | None:
     if not candidates:
         return None
     first = min(candidates, key=lambda m: m.start())
-    title = _flat(first.group(1))
+    group = 1 if first.group(1) is not None else 2
+    title = _flat(first.group(group))
     # Stray quote markup can leave a title of punctuation alone, which names
     # nothing; the source then documents no title for this publication.
-    return (title, first.span(1)) if re.search(r"\w", title) else None
+    return (title, first.span(group)) if re.search(r"\w", title) else None
+
+
+def _inline_header_title(header_line: str) -> tuple[str, tuple[int, int]] | None:
+    """A title placed after the closing bold marker on the header line itself
+    (\"'''[2000]: Publisher, Paris'''. ''Hommes et destins''.\", page 190)."""
+    stripped = header_line.lstrip()
+    if not stripped.startswith("'''"):
+        return None
+    lead = len(header_line) - len(stripped)
+    close = stripped.find("'''", 3)
+    if close < 0:
+        return None
+    tail_at = lead + close + 3
+    found = _title(header_line[tail_at:])
+    if not found:
+        return None
+    return found[0], (tail_at + found[1][0], tail_at + found[1][1])
 
 
 def _extent(page_count_raw: str | None, numbered: int | None) -> dict | None:
@@ -1052,6 +1099,8 @@ def _value_spans(publication: dict, regions: dict, display) -> dict:
         region = _region_of(regions, path)
         if isinstance(region, list):
             entry = category_gap(value, region)
+        elif region == "page-title":
+            entry = gap(value, "page-title")
         else:
             derivation = "language-code" if field == "languageCode" else None
             entry = locate(value, display, region, derivation)
@@ -1215,6 +1264,13 @@ def _build_publication(
     if title:
         _put(publication, "title", title[0])
         regions[("title",)] = at_body(title[1])
+    elif (
+        block.startswith(header_line)
+        and "compound-header" not in fields.flags
+        and (inline := _inline_header_title(header_line))
+    ):
+        _put(publication, "title", inline[0])
+        regions[("title",)] = (start + inline[1][0], start + inline[1][1])
     _put(publication, "imprint", imprint)
     _put(publication, "publisher", publisher)
     _put(publication, "places", places)
@@ -1430,7 +1486,7 @@ def first_publication_fields(
 # described publication stands in, read before any reprint list, translations
 # section, review list, note or cross-reference that follows it.
 _STATEMENT_SKIP_RE = re.compile(
-    r"^\s*(?:\[\[Category:|\{\{DEFAULTSORT|</?lst\b|__[A-Z]+__\s*$|<!--|$)",
+    r"^\s*(?:\[{1,2}Category:|\{\{DEFAULTSORT|</?lst\b|__[A-Z]+__\s*$|<!--|$)",
     re.IGNORECASE,
 )
 # A line that only labels what follows: a bold label ("'''Volume:'''",
@@ -1717,6 +1773,7 @@ def build_page_publications(
     category_languages = _category_languages(categories)
     links = category_links(text)
     category_language = category_languages[0] if len(category_languages) == 1 else None
+    title_language = extract_language_from_title(page_title)
     category_region = [
         (link_start, link_end)
         for name, link_start, link_end in links
@@ -1747,6 +1804,8 @@ def build_page_publications(
             if explicit:
                 language, span = explicit
                 language_region = (start + span[0], start + span[1])
+        if language is None and title_language is not None:
+            language, language_region = title_language, "page-title"
         built.append(
             (
                 start,

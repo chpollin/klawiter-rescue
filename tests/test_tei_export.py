@@ -49,6 +49,12 @@ def test_every_pointer_resolves_inside_the_document(doc) -> None:
     for el in doc.iter():
         for attr in ("resp", "source", "ana", "active", "passive"):
             for pointer in (el.get(attr) or "").split():
+                if (
+                    attr == "passive"
+                    and el.get("name") == "sameWorkAs"
+                    and pointer.startswith("https://")
+                ):
+                    continue
                 assert pointer.startswith("#") and pointer[1:] in ids, (
                     el.tag,
                     attr,
@@ -127,9 +133,20 @@ def test_a_work_hub_gives_the_publications_its_entry_yields(kinds) -> None:
     assert (date.get("when"), _passage(kinds, date)) == ("1939", "1939")
     passive = [
         r.get("passive")
-        for r in kinds.iterfind(f".//{TEI}relation[@active='#src-wiki-54']")
+        for r in kinds.iterfind(
+            f".//{TEI}relation[@name='describes'][@active='#src-wiki-54']"
+        )
     ]
     assert passive == [f"#{s.get(XML_ID)}" for s in structs]
+    work_rels = kinds.findall(
+        f".//{TEI}relation[@name='sameWorkAs'][@active='#src-wiki-54']"
+    )
+    assert len(work_rels) == 1
+    assert work_rels[0].get("passive") == (
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.133"
+    )
+    assert work_rels[0].get("resp") == "#app-llm"
+    assert work_rels[0].get("ana") == "#proposed"
 
 
 def test_an_author_page_is_a_person_and_no_publication_of_its_own(kinds) -> None:
@@ -215,3 +232,207 @@ def test_the_first_spanish_translation_credits_an_organization() -> None:
     assert case.find(f".//{TEI}imprint/{TEI}publisher") is None
     profile = lxml_etree.RelaxNG(lxml_etree.parse(str(SCHEMA)))
     assert profile.validate(case), profile.error_log
+
+
+def test_field_ledger_has_no_pending_fields() -> None:
+    pending = [
+        (layer, field)
+        for layer, fields in export_tei.FIELDS.items()
+        for field, spec in fields.items()
+        if spec[0] == "pending"
+    ]
+    assert pending == []
+
+
+def test_d2_publication_and_page_structures_validate() -> None:
+    # 6: pub.note; 9: imprints + translationStatements; 11: reprints; 23: non-author container;
+    # 29: pub.reviewFlags + seeAlso; 53: flat contentItems; 137: originalTitle; 336: online;
+    # 564: page.reviewFlags; 1695: seriesGloss.
+    sample = [6, 9, 11, 23, 29, 53, 137, 336, 564, 1695]
+    case = lxml_etree.fromstring(export_tei.serialize(export_tei.build(sample)))
+    profile = lxml_etree.RelaxNG(lxml_etree.parse(str(SCHEMA)))
+    assert profile.validate(case), profile.error_log
+    if TEI_ALL.is_file():
+        tei_all = lxml_etree.RelaxNG(lxml_etree.parse(str(TEI_ALL)))
+        assert tei_all.validate(case), tei_all.error_log
+
+    # Non-author container (page 23): analytic + monogr without author link.
+    s23 = next(
+        s
+        for s in _structs(case, 23)
+        if s.get("corresp") == "klawiter:publication/23-1936-a"
+    )
+    assert s23.find(f"{TEI}analytic/{TEI}author") is None
+    assert s23.find(f"{TEI}monogr/{TEI}title").text == "Gerechtigkeit"
+
+    # Co-publisher imprints (page 9): multiple <imprint> elements with <date> on the first.
+    s9 = next(
+        s
+        for s in _structs(case, 9)
+        if s.get("corresp") == "klawiter:publication/9-1967-a"
+    )
+    imprints = s9.findall(f"{TEI}monogr/{TEI}imprint")
+    assert len(imprints) == 2
+    assert imprints[0].find(f"{TEI}date") is not None
+    assert imprints[1].find(f"{TEI}date") is None
+
+    # seriesGloss (page 1695), editorial note (page 6), online ref (page 336), pub reviewFlag (page 29).
+    assert (
+        case.find(f".//{TEI}series/{TEI}title[@type='gloss']").text
+        == "The Al-Hilal-Book"
+    )
+    assert case.find(f".//{TEI}biblStruct/{TEI}note[@type='editorial']") is not None
+    assert (
+        case.find(f".//{TEI}biblStruct/{TEI}ref[@type='online']")
+        .get("target")
+        .startswith("http")
+    )
+    assert (
+        case.find(
+            f".//{TEI}biblStruct/{TEI}note[@type='reviewFlag'][@subtype='missing-location']"
+        )
+        is not None
+    )
+
+    # Flat edition contentItems fallback (page 53).
+    s53 = _structs(case, 53)[0]
+    assert len(s53.findall(f"{TEI}relatedItem[@type='constituent']/{TEI}bibl")) >= 2
+
+    # Page-level D2 structures on standOff source bibl.
+    assert (
+        case.find(
+            f".//{TEI}bibl[@{XML_ID}='src-wiki-564']/{TEI}note[@type='reviewFlag']"
+        )
+        is not None
+    )
+    assert (
+        case.find(
+            f".//{TEI}bibl[@{XML_ID}='src-wiki-137']/{TEI}relatedItem[@type='original']/{TEI}bibl/{TEI}title"
+        )
+        is not None
+    )
+    assert (
+        len(
+            case.findall(
+                f".//{TEI}bibl[@{XML_ID}='src-wiki-11']/{TEI}relatedItem[@type='reprint']/{TEI}bibl"
+            )
+        )
+        >= 1
+    )
+    assert (
+        len(
+            case.findall(
+                f".//{TEI}bibl[@{XML_ID}='src-wiki-9']/{TEI}relatedItem[@type='translation']/{TEI}biblStruct"
+            )
+        )
+        >= 1
+    )
+    assert (
+        case.find(f".//{TEI}bibl[@{XML_ID}='src-wiki-29']/{TEI}note[@type='seeAlso']")
+        is not None
+    )
+    assert (
+        case.find(f".//{TEI}bibl[@{XML_ID}='src-wiki-29']/{TEI}note[@type='entryType']")
+        is not None
+    )
+
+
+def test_year_raw_without_year_emits_date_without_when() -> None:
+    rec = {
+        "sourcePageId": 99999,
+        "@id": "klawiter:entry/99999",
+        "title": "Test",
+        "wikiPageKind": "edition-page",
+        "entryType": "fiction",
+        "fullBibliographicEntry": "Wien: Verlag, 1900s.",
+        "categories": [],
+        "revisionDates": {},
+        "review": {"fieldStates": {}},
+        "fieldEvidence": {},
+        "_provenance": {"title": "regex"},
+    }
+    pub = {
+        "id": "klawiter:publication/99999-1900s-a",
+        "title": "Test",
+        "year": None,
+        "yearRaw": "1900s",
+        "places": ["Wien"],
+        "publisher": "Verlag",
+        "reviewStatus": "proposed",
+        "provenance": {
+            "title": "regex",
+            "yearRaw": "regex",
+            "places": "regex",
+            "publisher": "regex",
+        },
+        "valueSpans": {"yearRaw": [{"textStart": 14, "textEnd": 19, "value": "1900s"}]},
+    }
+    meta = {"version": "1", "sourceDump": {"sha256": "0" * 64, "file": "test.sql"}}
+    doc = lxml_etree.fromstring(
+        export_tei.serialize(
+            export_tei.render_records([rec], meta, {}, lambda _: [pub])
+        )
+    )
+    date = doc.find(f".//{TEI}imprint/{TEI}date")
+    assert date is not None
+    assert date.text == "1900s"
+    assert date.get("when") is None
+    profile = lxml_etree.RelaxNG(lxml_etree.parse(str(SCHEMA)))
+    assert profile.validate(doc), profile.error_log
+
+
+def test_edition_id_register_is_valid_and_fail_fast() -> None:
+    import json
+
+    editions = export_tei.load_edition_ids()
+    assert len(editions) == 5054
+    assert len(set(editions.values())) == 5054
+    pilot = json.loads(
+        (ROOT / "data" / "provenance" / "szd-pilot-edition-ids.json").read_text(
+            encoding="utf-8"
+        )
+    )["editionIds"]
+    assert len(pilot) == 33
+    for corresp, eid in pilot.items():
+        assert editions[corresp] == eid
+
+    rec = {
+        "sourcePageId": 99999,
+        "@id": "klawiter:entry/99999",
+        "title": "Unregistered",
+        "wikiPageKind": "edition-page",
+        "entryType": "fiction",
+        "fullBibliographicEntry": "Wien: Verlag, 1930.",
+        "categories": [],
+        "revisionDates": {},
+        "review": {"fieldStates": {}},
+        "fieldEvidence": {},
+        "_provenance": {"title": "regex"},
+    }
+    meta = {"version": "1", "sourceDump": {"sha256": "0" * 64, "file": "test.sql"}}
+    with pytest.raises(KeyError, match="missing edition ID in register"):
+        export_tei.render_records([rec], meta, {}, lambda _: [], edition_ids=editions)
+
+
+def test_authority_refs_and_honest_provenance(doc, kinds) -> None:
+    # Page 212 gets the verified Wikidata @ref for Eugen Relgis from agent-decisions.json.
+    relgis = doc.find(f".//{TEI}persName[@role='translator']")
+    assert relgis is not None
+    assert relgis.get("ref") == "http://www.wikidata.org/entity/Q2904922"
+    assert relgis.get("ana") != "#confirmed"
+
+    # Page 1818 has Beograd (verified location in location-decisions.json).
+    beograd = next(
+        el for el in kinds.iterfind(f".//{TEI}pubPlace") if el.text == "Beograd"
+    )
+    assert beograd.get("ref") == "http://www.wikidata.org/entity/Q3711"
+    assert beograd.get("ana") != "#confirmed"
+
+    # Contested locations (Tyresö, Kuwait) are excluded from authority @ref.
+    auth = export_tei.load_authority_refs()
+    assert "Tyresö" not in auth["locations"]
+    assert "Kuwait" not in auth["locations"]
+    assert len(auth["locations"]) == 356
+    assert len(auth["publishers"]) == 33
+    assert len(auth["persons"]) == 25
+    assert len(auth["works"]) == 58

@@ -9,7 +9,7 @@ method:
 status: draft
 language: en
 created: 2026-10-30
-updated: 2026-11-29
+updated: 2026-12-18
 template:
   name: Vorlage Specification
   version: 0.3
@@ -59,7 +59,7 @@ In the corpus export with print records, each print record enters as an identifi
 
 ## State of the export
 
-The export covers every content page. Every page gives one `biblStruct` per publication of its publication layer, whatever its page kind; an edition page without a layer gives one from its flat record, and other pages without a layer give none. An author page gives a person in `standOff/listPerson`, and the publications its layer reads are its contributions, each linked to the person by `author/@ref`, with `analytic` and `monogr` where the contribution stands in a container. An author page without a layer is a person without contributions, because nothing is invented from its flat record. Which field reaches which element, which waits for a later milestone and which is excluded is declared in `FIELDS` of `pipeline/export_tei.py`. `pipeline/acceptance.py` checks the export over all pages against tei_all and against values it recomputes from the canonical data, and the acceptance view shows the result ([Plan](plan.md), Program). The faults the first export had (altered source text, fixed states, collapsed publications, monographs from author pages, lost passages, print records in `sourceDesc`) are closed by these checks; the profile schema and a mutation suite, whose wrong documents must each fail a check, belong to these checks.
+The export covers every content page (4,758 Wiki pages yielding 5,054 `biblStruct` publications) with 0 pending D2 publication or contribution fields in `FIELDS` of `pipeline/export_tei.py`. Every page gives one `biblStruct` per publication of its publication layer, whatever its page kind; an edition page without a layer gives one from its flat record, and other pages without a layer give none. An author page gives a person in `standOff/listPerson`, and the publications its layer reads are its contributions, each linked to the person by `author/@ref`, with `analytic` and `monogr` where the contribution stands in a container. An author page without a layer is a person without contributions, because nothing is invented from its flat record. Publication identifiers are frozen across the full corpus in `data/provenance/szd-edition-ids.json` (5,054 `SZDKLA.<page>.<n>` IDs). Contribution `<biblScope unit="page">` elements carry page ranges as text content without `@from`/`@to` so the export passes unmodified `SZD-split/scripts/check_data.py` with 0 findings. Under the operator decision of 2026-12-18, two-agent-consensus authority decisions emit 7,373 external `@ref` links (`pubPlace`: 6,154; `persName`: 684; `publisher`: 534; `orgName`: 1) and 58 `sameWorkAs` work relations while keeping honest review states (`#proposed`: 6,996; `#not-reviewed`: 96,924; `#contested`: 17; `#confirmed`: 0). `pipeline/acceptance.py` checks the export over all pages against tei_all and against values it recomputes from the canonical data, and the acceptance view shows the result ([Plan](plan.md), Program). The faults the first export had (altered source text, fixed states, collapsed publications, monographs from author pages, lost passages, print records in `sourceDesc`) are closed by these checks; the profile schema and a mutation suite, whose wrong documents must each fail a check, belong to these checks.
 
 ## Local joint research corpus
 
@@ -73,7 +73,7 @@ The research corpus stays in the ignored print tree. Its draft identities requir
 
 The reproducible [preflight command](../pipeline/README.md#local-szd-staging-preflight) builds a Wiki-only candidate, checks its single `o:szd.klawiter` PID, the project profile and pinned TEI P5, and runs the SZD data gate against the candidate. It builds both language variants for a real publication category and compares RDF manifestation identifiers against the complete TEI publication inventory. A regression probe checks the organisational translator in the RDF of Wiki page 5746.
 
-The output separates `ingest/SZDKLA.xml` from the local HTML, RDF and checksum report. The report identifies the two SZD revisions used. GAMS Staging still needs a Cirilo ingest and read-back of its data streams, rendering and search.
+The output separates `ingest/SZDKLA.xml` from the local HTML, RDF and checksum report. The report identifies the two SZD revisions used. On 2026-12-18, the preflight passed all 18 TEI checks (including `klawiter-tei.rng` and pinned `tei_all`), unmodified `SZD-split/scripts/check_data.py` with 0 findings, DE and EN HTML renders (`szd-klawiter.xsl`), and RDF projection (`szd-TORDF.xsl`, 5,054 manifestations), and `data/output/tei/klawiter-all.xml` was synced to `SZD-split/data/Klawiter/SZDKLA.xml`. GAMS Staging still needs a Cirilo ingest and read-back of its data streams, rendering and search.
 
 
 ## Registered editions and selected values
@@ -164,8 +164,6 @@ The Wiki projection preserves an explicitly credited translating organisation as
 
 ## Open
 
-- A stable registry is approved and seeded for the three-page pilot. Registry maintenance through changed source keys, joins and splits, and applying the registry beyond the pilot, remain open ([Plan](plan.md), M2 Identifiers).
-- Proposed and confirmed authority links (place, person, work), as `relation` while proposed and `@ref` once confirmed, and the link to the work index of Stefan Zweig Digital.
+- Registry maintenance through future source-key changes, joins and splits remains open ([Plan](plan.md), M2 Identifiers); the initial full-corpus register of 5,054 `SZDKLA.<page>.<n>` IDs is frozen in `data/provenance/szd-edition-ids.json`.
 - Normalised forms beside the source spelling (`choice` with `orig` and `reg`).
-- A review state passes from the flat record to a value of the publication layer only where both strings are equal (`export_tei.py`), so a contested place whose layer value adds a country is exported as not reviewed, and a contested place on an author page reaches no publication. The acceptance check computes its expectation with the same rule and cannot catch this ([export review](../snapshots/data-review-2026-11-29/exports.md)).
-- The sample object on which the profile is agreed; page 212 is the first, page 54 the one [Merged bibliography](print-wiki-merge.md) named.
+- GAMS Staging Cirilo ingest and read-back of `o:szd.klawiter`, rendering and search.

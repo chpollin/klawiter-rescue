@@ -5906,6 +5906,398 @@
         "klawiter:sourceOccurrence/location/989/56523/1",
         "data/reconciliation/location-agent-review-2026-09-23.json#Istanbul-24ec8f72"
       ]
+    },
+    {
+      "decisionId": "location/Paris/Q90",
+      "subject": "Paris",
+      "action": "confirm",
+      "qid": "Q90",
+      "label": "Paris",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/11/55486/112",
+        "klawiter:sourceOccurrence/location/24/22034/21",
+        "klawiter:sourceOccurrence/location/24/22034/49",
+        "klawiter:sourceOccurrence/location/28/55387/94",
+        "data/output/reconciliation/locations-reconciliation-log.json#Paris",
+        "http://www.wikidata.org/entity/Q90 (Paris); frozen candidate location/Paris/Q90"
+      ]
+    },
+    {
+      "decisionId": "location/Beijing/Q956",
+      "subject": "Beijing",
+      "action": "confirm",
+      "qid": "Q956",
+      "label": "Beijing",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/54/61144/266",
+        "klawiter:sourceOccurrence/location/167/54745/73",
+        "klawiter:sourceOccurrence/location/249/61529/88",
+        "klawiter:sourceOccurrence/location/249/61529/134",
+        "data/output/reconciliation/locations-reconciliation-log.json#Beijing",
+        "http://www.wikidata.org/entity/Q956 (Beijing); frozen candidate location/Beijing/Q956"
+      ]
+    },
+    {
+      "decisionId": "location/Berlin/Q64",
+      "subject": "Berlin",
+      "action": "confirm",
+      "qid": "Q64",
+      "label": "Berlin",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/9/55959/188",
+        "klawiter:sourceOccurrence/location/11/55486/64",
+        "klawiter:sourceOccurrence/location/11/55486/70",
+        "klawiter:sourceOccurrence/location/11/55486/72",
+        "data/output/reconciliation/locations-reconciliation-log.json#Berlin",
+        "http://www.wikidata.org/entity/Q64 (Berlin); frozen candidate location/Berlin/Q64"
+      ]
+    },
+    {
+      "decisionId": "location/Wien/Q1741",
+      "subject": "Wien",
+      "action": "confirm",
+      "qid": "Q1741",
+      "label": "Wien",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/6/53933/142",
+        "klawiter:sourceOccurrence/location/9/55959/35",
+        "klawiter:sourceOccurrence/location/11/55486/66",
+        "klawiter:sourceOccurrence/location/11/55486/68",
+        "data/output/reconciliation/locations-reconciliation-log.json#Wien",
+        "http://www.wikidata.org/entity/Q1741 (Wien); frozen candidate location/Wien/Q1741"
+      ]
+    },
+    {
+      "decisionId": "location/Barcelona/Q1492",
+      "subject": "Barcelona",
+      "action": "confirm",
+      "qid": "Q1492",
+      "label": "Barcelona",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/40/61227/51",
+        "klawiter:sourceOccurrence/location/40/61227/55",
+        "klawiter:sourceOccurrence/location/54/61144/264",
+        "klawiter:sourceOccurrence/location/54/61144/312",
+        "data/output/reconciliation/locations-reconciliation-log.json#Barcelona",
+        "http://www.wikidata.org/entity/Q1492 (Barcelona); frozen candidate location/Barcelona/Q1492"
+      ]
+    },
+    {
+      "decisionId": "location/London/Q84",
+      "subject": "London",
+      "action": "confirm",
+      "qid": "Q84",
+      "label": "London",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/9/55959/293",
+        "klawiter:sourceOccurrence/location/11/55486/106",
+        "klawiter:sourceOccurrence/location/12/21143/32",
+        "klawiter:sourceOccurrence/location/15/54416/7",
+        "data/output/reconciliation/locations-reconciliation-log.json#London",
+        "http://www.wikidata.org/entity/Q84 (London); frozen candidate location/London/Q84"
+      ]
+    },
+    {
+      "decisionId": "location/Frankfurt-am-Main/Q1794",
+      "subject": "Frankfurt am Main",
+      "action": "confirm",
+      "qid": "Q1794",
+      "label": "Frankfurt",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/3/61194/63",
+        "klawiter:sourceOccurrence/location/3/61194/82",
+        "klawiter:sourceOccurrence/location/5/37329/1",
+        "klawiter:sourceOccurrence/location/5/37329/24",
+        "data/output/reconciliation/locations-reconciliation-log.json#Frankfurt am Main",
+        "http://www.wikidata.org/entity/Q1794 (Frankfurt); frozen candidate location/Frankfurt am Main/Q1794"
+      ]
+    },
+    {
+      "decisionId": "location/New-York/Q60",
+      "subject": "New York",
+      "action": "confirm",
+      "qid": "Q60",
+      "label": "New York City",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/6/53933/58",
+        "klawiter:sourceOccurrence/location/6/53933/59",
+        "klawiter:sourceOccurrence/location/9/55959/293",
+        "klawiter:sourceOccurrence/location/11/55486/106",
+        "data/output/reconciliation/locations-reconciliation-log.json#New York",
+        "http://www.wikidata.org/entity/Q60 (New York City); frozen candidate location/New York/Q60"
+      ]
+    },
+    {
+      "decisionId": "location/Leipzig/Q2079",
+      "subject": "Leipzig",
+      "action": "confirm",
+      "qid": "Q2079",
+      "label": "Leipzig",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/3/61194/1",
+        "klawiter:sourceOccurrence/location/3/61194/25",
+        "klawiter:sourceOccurrence/location/3/61194/103",
+        "klawiter:sourceOccurrence/location/9/55959/1",
+        "data/output/reconciliation/locations-reconciliation-log.json#Leipzig",
+        "http://www.wikidata.org/entity/Q2079 (Leipzig); frozen candidate location/Leipzig/Q2079"
+      ]
+    },
+    {
+      "decisionId": "location/Sofija/Q472",
+      "subject": "Sofija",
+      "action": "confirm",
+      "qid": "Q472",
+      "label": "Sofia",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/54/61144/262",
+        "klawiter:sourceOccurrence/location/150/55489/31",
+        "klawiter:sourceOccurrence/location/249/61529/130",
+        "klawiter:sourceOccurrence/location/259/61073/42",
+        "data/output/reconciliation/locations-reconciliation-log.json#Sofija",
+        "http://www.wikidata.org/entity/Q472 (Sofia); frozen candidate location/Sofija/Q472"
+      ]
+    },
+    {
+      "decisionId": "location/Salzburg/Q34713",
+      "subject": "Salzburg",
+      "action": "confirm",
+      "qid": "Q34713",
+      "label": "Salzburg",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/3/61194/3",
+        "klawiter:sourceOccurrence/location/6/53933/126",
+        "klawiter:sourceOccurrence/location/15/54416/52",
+        "klawiter:sourceOccurrence/location/15/54416/127",
+        "data/output/reconciliation/locations-reconciliation-log.json#Salzburg",
+        "http://www.wikidata.org/entity/Q34713 (Salzburg); frozen candidate location/Salzburg/Q34713"
+      ]
+    },
+    {
+      "decisionId": "location/Munchen/Q1726",
+      "subject": "München",
+      "action": "confirm",
+      "qid": "Q1726",
+      "label": "Munich",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/11/55486/79",
+        "klawiter:sourceOccurrence/location/11/55486/87",
+        "klawiter:sourceOccurrence/location/27/44447/29",
+        "klawiter:sourceOccurrence/location/28/55387/88",
+        "data/output/reconciliation/locations-reconciliation-log.json#München",
+        "http://www.wikidata.org/entity/Q1726 (Munich); frozen candidate location/München/Q1726"
+      ]
+    },
+    {
+      "decisionId": "location/Stuttgart/Q1022",
+      "subject": "Stuttgart",
+      "action": "confirm",
+      "qid": "Q1022",
+      "label": "Stuttgart",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/9/55959/255",
+        "klawiter:sourceOccurrence/location/9/55959/282",
+        "klawiter:sourceOccurrence/location/11/55486/85",
+        "klawiter:sourceOccurrence/location/11/55486/99",
+        "data/output/reconciliation/locations-reconciliation-log.json#Stuttgart",
+        "http://www.wikidata.org/entity/Q1022 (Stuttgart); frozen candidate location/Stuttgart/Q1022"
+      ]
+    },
+    {
+      "decisionId": "location/Stockholm/Q1754",
+      "subject": "Stockholm",
+      "action": "confirm",
+      "qid": "Q1754",
+      "label": "Stockholm",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/3/61194/42",
+        "klawiter:sourceOccurrence/location/3/61194/103",
+        "klawiter:sourceOccurrence/location/7/32168/1",
+        "klawiter:sourceOccurrence/location/17/50435/1",
+        "data/output/reconciliation/locations-reconciliation-log.json#Stockholm",
+        "http://www.wikidata.org/entity/Q1754 (Stockholm); frozen candidate location/Stockholm/Q1754"
+      ]
+    },
+    {
+      "decisionId": "location/Cairo/Q85",
+      "subject": "Cairo",
+      "action": "confirm",
+      "qid": "Q85",
+      "label": "Cairo",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/54/61144/258",
+        "klawiter:sourceOccurrence/location/249/61529/120",
+        "klawiter:sourceOccurrence/location/297/61397/26",
+        "klawiter:sourceOccurrence/location/774/61504/76",
+        "data/output/reconciliation/locations-reconciliation-log.json#Cairo",
+        "http://www.wikidata.org/entity/Q85 (Cairo); frozen candidate location/Cairo/Q85"
+      ]
+    },
+    {
+      "decisionId": "location/Praha/Q1085",
+      "subject": "Praha",
+      "action": "confirm",
+      "qid": "Q1085",
+      "label": "Prague",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/34/37254/179",
+        "klawiter:sourceOccurrence/location/54/61144/270",
+        "klawiter:sourceOccurrence/location/92/60384/1",
+        "klawiter:sourceOccurrence/location/249/61529/138",
+        "data/output/reconciliation/locations-reconciliation-log.json#Praha",
+        "http://www.wikidata.org/entity/Q1085 (Prague); frozen candidate location/Praha/Q1085"
+      ]
+    },
+    {
+      "decisionId": "location/Beirut/Q3820",
+      "subject": "Beirut",
+      "action": "confirm",
+      "qid": "Q3820",
+      "label": "Beirut",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/249/61529/120",
+        "klawiter:sourceOccurrence/location/297/61397/26",
+        "klawiter:sourceOccurrence/location/1686/37635/1",
+        "klawiter:sourceOccurrence/location/1691/40336/11",
+        "data/output/reconciliation/locations-reconciliation-log.json#Beirut",
+        "http://www.wikidata.org/entity/Q3820 (Beirut); frozen candidate location/Beirut/Q3820"
+      ]
+    },
+    {
+      "decisionId": "location/Amsterdam/Q727",
+      "subject": "Amsterdam",
+      "action": "confirm",
+      "qid": "Q727",
+      "label": "Amsterdam",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/29/35864/28",
+        "klawiter:sourceOccurrence/location/30/55096/125",
+        "klawiter:sourceOccurrence/location/35/32391/1",
+        "klawiter:sourceOccurrence/location/35/32391/18",
+        "data/output/reconciliation/locations-reconciliation-log.json#Amsterdam",
+        "http://www.wikidata.org/entity/Q727 (Amsterdam); frozen candidate location/Amsterdam/Q727"
+      ]
+    },
+    {
+      "decisionId": "location/Buenos-Aires/Q1486",
+      "subject": "Buenos Aires",
+      "action": "confirm",
+      "qid": "Q1486",
+      "label": "Buenos Aires",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/150/55489/45",
+        "klawiter:sourceOccurrence/location/167/54745/87",
+        "klawiter:sourceOccurrence/location/220/55718/1",
+        "klawiter:sourceOccurrence/location/221/39591/1",
+        "data/output/reconciliation/locations-reconciliation-log.json#Buenos Aires",
+        "http://www.wikidata.org/entity/Q1486 (Buenos Aires); frozen candidate location/Buenos Aires/Q1486"
+      ]
+    },
+    {
+      "decisionId": "location/Tokyo-consensus/Q1490",
+      "subject": "Tokyo",
+      "action": "confirm",
+      "qid": "Q1490",
+      "label": "Tokyo",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/54/61144/290",
+        "klawiter:sourceOccurrence/location/103/59824/1",
+        "klawiter:sourceOccurrence/location/103/59824/6",
+        "klawiter:sourceOccurrence/location/103/59824/29",
+        "data/output/reconciliation/locations-reconciliation-log.json#Tokyo",
+        "http://www.wikidata.org/entity/Q1490 (Tokyo); frozen candidate location/Tokyo/Q1490"
+      ]
+    },
+    {
+      "decisionId": "location/Bucuresti/Q19660",
+      "subject": "București",
+      "action": "confirm",
+      "qid": "Q19660",
+      "label": "Bucharest",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "data/output/reconciliation/locations-reconciliation-log.json#București",
+        "http://www.wikidata.org/entity/Q19660 (Bucharest); frozen candidate location/București/Q19660"
+      ]
+    },
+    {
+      "decisionId": "location/RAga/Q1773",
+      "subject": "RĀ«ga",
+      "action": "confirm",
+      "qid": "Q1773",
+      "label": "Riga",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "data/output/reconciliation/locations-reconciliation-log.json#RĀ«ga",
+        "http://www.wikidata.org/entity/Q1773 (Riga); frozen candidate location/RĀ«ga/Q1773"
+      ]
+    },
+    {
+      "decisionId": "location/Soul-T-ukpyolsi-Soul-si/Q8684",
+      "subject": "Soul T'ŭkpyŏlsi, Sŏul-si",
+      "action": "confirm",
+      "qid": "Q8684",
+      "label": "Seoul",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "data/output/reconciliation/locations-reconciliation-log.json#Soul T'ŭkpyŏlsi, Sŏul-si",
+        "http://www.wikidata.org/entity/Q8684 (Seoul); frozen candidate location/Soul T'ŭkpyŏlsi, Sŏul-si/Q8684"
+      ]
+    },
+    {
+      "decisionId": "location/La-Tour-d-Aigues/Q625669",
+      "subject": "La Tour d'Aigues",
+      "action": "confirm",
+      "qid": "Q625669",
+      "label": "La Tour-d'Aigues",
+      "decidedBy": "two-agent-consensus",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "evidence": [
+        "data/output/reconciliation/locations-reconciliation-log.json#La Tour d'Aigues",
+        "http://www.wikidata.org/entity/Q625669 (La Tour-d'Aigues); frozen candidate location/La Tour d'Aigues/Q625669"
+      ]
     }
   ]
 }

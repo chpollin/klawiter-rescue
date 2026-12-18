@@ -43,7 +43,7 @@ _VIST_NOTE_RE = re.compile(
 # (lib.wiki_parser._TRANSLATIONS_HEAD); a page listing its work's translations
 # is the hub of that work.
 _TRANSLATIONS_HEAD_RE = re.compile(r"'''Translations?:?'''")
-_CATEGORY_LINK_RE = re.compile(r"\[\[Category:[^\]]*\]\]")
+_CATEGORY_LINK_RE = re.compile(r"\[{1,2}Category:[^\]]*\]\]")
 _SORTKEY_RE = re.compile(r"\{\{DEFAULTSORT(?:KEY)?:[^}]*\}\}")
 # A page whose whole body is one See statement with wiki links, such as
 # "'''See:''' [[Brief einer Unbekannten (VIST)]]" on page 7459.

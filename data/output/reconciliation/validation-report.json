@@ -12,7 +12,7 @@
     "sourceRevisions": true
   },
   "counts": {
-    "agentDecisions": 0,
+    "agentDecisions": 58,
     "agentSubjects": 101,
     "confirmedDecisions": 0,
     "contestedAuthorityClaims": 17,
@@ -22,15 +22,15 @@
     "decidedAuthorityClaims": 0,
     "decidedEditionClaims": 0,
     "locationCandidates": 420,
-    "locationDecisions": 358,
+    "locationDecisions": 382,
     "locationSubjects": 382,
-    "proposedDecisions": 344,
+    "proposedDecisions": 481,
     "publishableAgentLinks": 0,
     "publishableLocationLinks": 0,
     "publishableWorkLinks": 0,
     "reviewCases": 946,
     "workCandidates": 882,
-    "workDecisions": 3,
+    "workDecisions": 58,
     "workSubjects": 463
   },
   "errors": {
@@ -44,5 +44,5 @@
     "shacl": [],
     "sourceRevisions": []
   },
-  "generatedAt": "2026-12-16T09:26:25.549809+00:00"
+  "generatedAt": "2026-12-18T20:42:54.206995+00:00"
 }

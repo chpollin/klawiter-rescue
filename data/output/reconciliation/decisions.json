@@ -1,5 +1,1006 @@
 {
-  "agentDecisions": [],
+  "agentDecisions": [
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/person/Ahmet-Arpad/Q6082346",
+      "entityType": "person",
+      "evidence": [
+        "klawiter:sourceOccurrence/person/227/55664/3",
+        "klawiter:sourceOccurrence/person/227/55664/65",
+        "klawiter:sourceOccurrence/person/2349/54097/3",
+        "klawiter:sourceOccurrence/person/2349/54097/7",
+        "data/output/reconciliation/candidates.json#agent/person/Ahmet%20Arpad/Q6082346",
+        "http://www.wikidata.org/entity/Q6082346 (Ahmet Arpad); frozen candidate score=100"
+      ],
+      "label": "Ahmet Arpad",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q6082346",
+      "subject": "Ahmet Arpad"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/person/Alfredo-Cahn/Q94791017",
+      "entityType": "person",
+      "evidence": [
+        "klawiter:sourceOccurrence/person/219/40037/4",
+        "klawiter:sourceOccurrence/person/220/55718/4",
+        "klawiter:sourceOccurrence/person/221/39591/4",
+        "klawiter:sourceOccurrence/person/223/39084/3",
+        "data/output/reconciliation/candidates.json#agent/person/Alfredo%20Cahn/Q94791017",
+        "http://www.wikidata.org/entity/Q94791017 (Alfredo Cahn); frozen candidate score=100"
+      ],
+      "label": "Alfredo Cahn",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q94791017",
+      "subject": "Alfredo Cahn"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/person/Alzir-Hella/Q2840696",
+      "entityType": "person",
+      "evidence": [
+        "klawiter:sourceOccurrence/person/193/21101/3",
+        "klawiter:sourceOccurrence/person/193/21101/26",
+        "klawiter:sourceOccurrence/person/669/57297/3",
+        "klawiter:sourceOccurrence/person/671/53566/3",
+        "data/output/reconciliation/candidates.json#agent/person/Alzir%20Hella/Q2840696",
+        "http://www.wikidata.org/entity/Q2840696 (Alzir Hella); frozen candidate score=100"
+      ],
+      "label": "Alzir Hella",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q2840696",
+      "subject": "Alzir Hella"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/person/Anthea-Bell/Q4771483",
+      "entityType": "person",
+      "evidence": [
+        "klawiter:sourceOccurrence/person/485/56944/3",
+        "klawiter:sourceOccurrence/person/485/56944/11",
+        "klawiter:sourceOccurrence/person/488/40897/3",
+        "klawiter:sourceOccurrence/person/488/40897/8",
+        "data/output/reconciliation/candidates.json#agent/person/Anthea%20Bell/Q4771483",
+        "http://www.wikidata.org/entity/Q4771483 (Anthea Bell); frozen candidate score=100"
+      ],
+      "label": "Anthea Bell",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q4771483",
+      "subject": "Anthea Bell"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/person/Aristidh-Ristani/Q95312683",
+      "entityType": "person",
+      "evidence": [
+        "klawiter:sourceOccurrence/person/334/42188/3",
+        "klawiter:sourceOccurrence/person/334/42188/8",
+        "klawiter:sourceOccurrence/person/922/37277/3",
+        "klawiter:sourceOccurrence/person/922/37277/8",
+        "data/output/reconciliation/candidates.json#agent/person/Aristidh%20Ristani/Q95312683",
+        "http://www.wikidata.org/entity/Q95312683 (Aristidh Ristani); frozen candidate score=100"
+      ],
+      "label": "Aristidh Ristani",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q95312683",
+      "subject": "Aristidh Ristani"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/person/Carme-Gala/Q85955783",
+      "entityType": "person",
+      "evidence": [
+        "klawiter:sourceOccurrence/person/945/41816/3",
+        "klawiter:sourceOccurrence/person/946/55893/3",
+        "klawiter:sourceOccurrence/person/5484/41793/2",
+        "klawiter:sourceOccurrence/person/6080/41819/1",
+        "data/output/reconciliation/candidates.json#agent/person/Carme%20Gala/Q85955783",
+        "http://www.wikidata.org/entity/Q85955783 (Carme Gala i Fernández); frozen candidate score=62"
+      ],
+      "label": "Carme Gala i Fernández",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q85955783",
+      "subject": "Carme Gala"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/person/Carme-Gala-Fernandez/Q85955783",
+      "entityType": "person",
+      "evidence": [
+        "klawiter:sourceOccurrence/person/353/37492/3",
+        "klawiter:sourceOccurrence/person/356/57387/2",
+        "klawiter:sourceOccurrence/person/2796/39394/3",
+        "klawiter:sourceOccurrence/person/5489/49081/1",
+        "data/output/reconciliation/candidates.json#agent/person/Carme%20Gala%20Fern%C3%A1ndez/Q85955783",
+        "http://www.wikidata.org/entity/Q85955783 (Carme Gala i Fernández); frozen candidate score=95"
+      ],
+      "label": "Carme Gala i Fernández",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q85955783",
+      "subject": "Carme Gala Fernández"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/person/Changshan-Shu/Q137150724",
+      "entityType": "person",
+      "evidence": [
+        "klawiter:sourceOccurrence/person/829/36897/3",
+        "klawiter:sourceOccurrence/person/829/36897/20",
+        "klawiter:sourceOccurrence/person/844/43469/4",
+        "klawiter:sourceOccurrence/person/844/43469/9",
+        "data/output/reconciliation/candidates.json#agent/person/Changshan%20Shu/Q137150724",
+        "http://www.wikidata.org/entity/Q137150724 (Changshan Shu); frozen candidate score=100"
+      ],
+      "label": "Changshan Shu",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q137150724",
+      "subject": "Changshan Shu"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/person/Eugen-Relgis/Q2904922",
+      "entityType": "person",
+      "evidence": [
+        "klawiter:sourceOccurrence/person/212/4388/1",
+        "klawiter:sourceOccurrence/person/562/56983/3",
+        "klawiter:sourceOccurrence/person/2593/29790/3",
+        "klawiter:sourceOccurrence/person/3060/19534/3",
+        "data/output/reconciliation/candidates.json#agent/person/Eugen%20Relgis/Q2904922",
+        "http://www.wikidata.org/entity/Q2904922 (Eugen Relgis); frozen candidate score=100"
+      ],
+      "label": "Eugen Relgis",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q2904922",
+      "subject": "Eugen Relgis"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/person/Hugo-Hultenberg/Q5816517",
+      "entityType": "person",
+      "evidence": [
+        "klawiter:sourceOccurrence/person/2258/31497/3",
+        "klawiter:sourceOccurrence/person/2263/31498/3",
+        "klawiter:sourceOccurrence/person/2601/29871/3",
+        "klawiter:sourceOccurrence/person/2601/29871/12",
+        "data/output/reconciliation/candidates.json#agent/person/Hugo%20Hultenberg/Q5816517",
+        "http://www.wikidata.org/entity/Q5816517 (Hugo Hultenberg); frozen candidate score=100"
+      ],
+      "label": "Hugo Hultenberg",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q5816517",
+      "subject": "Hugo Hultenberg"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/person/Jacques-Le-Rider/Q820139",
+      "entityType": "person",
+      "evidence": [
+        "klawiter:sourceOccurrence/person/2995/18622/3",
+        "klawiter:sourceOccurrence/person/2995/18622/7",
+        "klawiter:sourceOccurrence/person/6840/52594/3",
+        "klawiter:sourceOccurrence/person/6840/52594/8",
+        "data/output/reconciliation/candidates.json#agent/person/Jacques%20Le%20Rider/Q820139",
+        "http://www.wikidata.org/entity/Q820139 (Jacques Le Rider); frozen candidate score=100"
+      ],
+      "label": "Jacques Le Rider",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q820139",
+      "subject": "Jacques Le Rider"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/person/Joan-Fontcuberta/Q16976740",
+      "entityType": "person",
+      "evidence": [
+        "klawiter:sourceOccurrence/person/809/35161/1",
+        "klawiter:sourceOccurrence/person/811/35160/1",
+        "klawiter:sourceOccurrence/person/813/55960/3",
+        "klawiter:sourceOccurrence/person/2873/55312/27",
+        "data/output/reconciliation/candidates.json#agent/person/Joan%20Fontcuberta/Q16976740",
+        "http://www.wikidata.org/entity/Q16976740 (Joan Fontcuberta i Gel); frozen candidate score=100"
+      ],
+      "label": "Joan Fontcuberta i Gel",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q16976740",
+      "subject": "Joan Fontcuberta"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/person/Joaquin-Verdaguer/Q63871165",
+      "entityType": "person",
+      "evidence": [
+        "klawiter:sourceOccurrence/person/5554/39880/3",
+        "klawiter:sourceOccurrence/person/5554/39880/4",
+        "klawiter:sourceOccurrence/person/5557/40739/3",
+        "klawiter:sourceOccurrence/person/5557/40739/4",
+        "data/output/reconciliation/candidates.json#agent/person/Joaqu%C3%ADn%20Verdaguer/Q63871165",
+        "http://www.wikidata.org/entity/Q63871165 (Joaquín Verdaguer Travessí); frozen candidate score=100"
+      ],
+      "label": "Joaquín Verdaguer Travessí",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q63871165",
+      "subject": "Joaquín Verdaguer"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/person/Jorgji-Doksani/Q115541760",
+      "entityType": "person",
+      "evidence": [
+        "klawiter:sourceOccurrence/person/800/36401/3",
+        "klawiter:sourceOccurrence/person/917/41177/3",
+        "klawiter:sourceOccurrence/person/917/41177/8",
+        "klawiter:sourceOccurrence/person/5138/36314/3",
+        "data/output/reconciliation/candidates.json#agent/person/Jorgji%20Doksani/Q115541760",
+        "http://www.wikidata.org/entity/Q115541760 (Jorgji Doksani); frozen candidate score=100"
+      ],
+      "label": "Jorgji Doksani",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q115541760",
+      "subject": "Jorgji Doksani"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/person/Kristina-Michahelles/Q132807635",
+      "entityType": "person",
+      "evidence": [
+        "klawiter:sourceOccurrence/person/2760/31694/3",
+        "klawiter:sourceOccurrence/person/2760/31694/11",
+        "klawiter:sourceOccurrence/person/2768/54105/3",
+        "klawiter:sourceOccurrence/person/3165/20359/3",
+        "data/output/reconciliation/candidates.json#agent/person/Kristina%20Michahelles/Q132807635",
+        "http://www.wikidata.org/entity/Q132807635 (Kristina Michahelles); frozen candidate score=100"
+      ],
+      "label": "Kristina Michahelles",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q132807635",
+      "subject": "Kristina Michahelles"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/person/Liliana-Scalero/Q93251270",
+      "entityType": "person",
+      "evidence": [
+        "klawiter:sourceOccurrence/person/7526/61272/3",
+        "klawiter:sourceOccurrence/person/7613/61279/1",
+        "klawiter:sourceOccurrence/person/7614/61280/1",
+        "klawiter:sourceOccurrence/person/7615/61281/1",
+        "data/output/reconciliation/candidates.json#agent/person/Liliana%20Scalero/Q93251270",
+        "http://www.wikidata.org/entity/Q93251270 (Liliana Scalero); frozen candidate score=100"
+      ],
+      "label": "Liliana Scalero",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q93251270",
+      "subject": "Liliana Scalero"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/person/Marc-Jimenez-Buzzi/Q133518623",
+      "entityType": "person",
+      "evidence": [
+        "klawiter:sourceOccurrence/person/4948/41804/3",
+        "klawiter:sourceOccurrence/person/4950/35212/3",
+        "klawiter:sourceOccurrence/person/5486/41795/1",
+        "klawiter:sourceOccurrence/person/5487/41796/1",
+        "data/output/reconciliation/candidates.json#agent/person/Marc%20Jim%C3%A9nez%20Buzzi/Q133518623",
+        "http://www.wikidata.org/entity/Q133518623 (Marc Jiménez Buzzi); frozen candidate score=100"
+      ],
+      "label": "Marc Jiménez Buzzi",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q133518623",
+      "subject": "Marc Jiménez Buzzi"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/person/Mario-Verdaguer/Q11938192",
+      "entityType": "person",
+      "evidence": [
+        "klawiter:sourceOccurrence/person/5589/40649/3",
+        "klawiter:sourceOccurrence/person/5589/40649/4",
+        "klawiter:sourceOccurrence/person/5590/40578/1",
+        "klawiter:sourceOccurrence/person/5592/40566/1",
+        "data/output/reconciliation/candidates.json#agent/person/Mario%20Verdaguer/Q11938192",
+        "http://www.wikidata.org/entity/Q11938192 (Màrius Verdaguer Travesi); frozen candidate score=100"
+      ],
+      "label": "Màrius Verdaguer Travesi",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q11938192",
+      "subject": "Mario Verdaguer"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/person/Mattia-Mantovani/Q130764939",
+      "entityType": "person",
+      "evidence": [
+        "klawiter:sourceOccurrence/person/1587/40315/3",
+        "klawiter:sourceOccurrence/person/1587/40315/7",
+        "data/output/reconciliation/candidates.json#agent/person/Mattia%20Mantovani/Q130764939",
+        "http://www.wikidata.org/entity/Q130764939 (Mattia Mantovani); frozen candidate score=100"
+      ],
+      "label": "Mattia Mantovani",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q130764939",
+      "subject": "Mattia Mantovani"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/person/Nicolas-Gelormini/Q132701773",
+      "entityType": "person",
+      "evidence": [
+        "klawiter:sourceOccurrence/person/5678/49106/2",
+        "klawiter:sourceOccurrence/person/5679/49097/2",
+        "klawiter:sourceOccurrence/person/6653/49104/1",
+        "klawiter:sourceOccurrence/person/6654/49131/1",
+        "data/output/reconciliation/candidates.json#agent/person/Nicol%C3%A1s%20Gelormini/Q132701773",
+        "http://www.wikidata.org/entity/Q132701773 (Nicolás Gelormini); frozen candidate score=100"
+      ],
+      "label": "Nicolás Gelormini",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q132701773",
+      "subject": "Nicolás Gelormini"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/person/Sigfrido-Krebs/Q111050300",
+      "entityType": "person",
+      "evidence": [
+        "klawiter:sourceOccurrence/person/2971/54667/3",
+        "klawiter:sourceOccurrence/person/2971/54667/41",
+        "data/output/reconciliation/candidates.json#agent/person/Sigfrido%20Krebs/Q111050300",
+        "http://www.wikidata.org/entity/Q111050300 (Sigisfredo Krebs); frozen candidate score=100"
+      ],
+      "label": "Sigisfredo Krebs",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q111050300",
+      "subject": "Sigfrido Krebs"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/person/Stanko-Jarc/Q55681621",
+      "entityType": "person",
+      "evidence": [
+        "klawiter:sourceOccurrence/person/1500/5880/1",
+        "klawiter:sourceOccurrence/person/1501/5881/1",
+        "klawiter:sourceOccurrence/person/1502/5879/1",
+        "klawiter:sourceOccurrence/person/1503/5897/1",
+        "data/output/reconciliation/candidates.json#agent/person/Stanko%20Jarc/Q55681621",
+        "http://www.wikidata.org/entity/Q55681621 (Stanko Jarc); frozen candidate score=100"
+      ],
+      "label": "Stanko Jarc",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q55681621",
+      "subject": "Stanko Jarc"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/person/Stefan-Zweig/Q78491",
+      "entityType": "person",
+      "evidence": [
+        "klawiter:sourceOccurrence/person/792/22114/3",
+        "klawiter:sourceOccurrence/person/792/22114/8",
+        "klawiter:sourceOccurrence/person/792/22114/12",
+        "klawiter:sourceOccurrence/person/792/22114/26",
+        "data/output/reconciliation/candidates.json#agent/person/Stefan%20Zweig/Q78491",
+        "http://www.wikidata.org/entity/Q78491 (Stefan Zweig); frozen candidate score=100"
+      ],
+      "label": "Stefan Zweig",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q78491",
+      "subject": "Stefan Zweig"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/person/Tristan-La-Rosa/Q93430925",
+      "entityType": "person",
+      "evidence": [
+        "klawiter:sourceOccurrence/person/2845/40469/3",
+        "klawiter:sourceOccurrence/person/2845/40469/41",
+        "klawiter:sourceOccurrence/person/2845/40469/175",
+        "klawiter:sourceOccurrence/person/2934/54447/3",
+        "data/output/reconciliation/candidates.json#agent/person/Trist%C3%A1n%20La%20Rosa/Q93430925",
+        "http://www.wikidata.org/entity/Q93430925 (Tristán La Rosa); frozen candidate score=100"
+      ],
+      "label": "Tristán La Rosa",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q93430925",
+      "subject": "Tristán La Rosa"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/person/Zhongfu-Gao/Q136566959",
+      "entityType": "person",
+      "evidence": [
+        "klawiter:sourceOccurrence/person/369/42621/3",
+        "klawiter:sourceOccurrence/person/369/42621/8",
+        "klawiter:sourceOccurrence/person/370/59630/3",
+        "klawiter:sourceOccurrence/person/370/59630/7",
+        "data/output/reconciliation/candidates.json#agent/person/Zhongfu%20Gao/Q136566959",
+        "http://www.wikidata.org/entity/Q136566959 (Zhongfu Gao); frozen candidate score=100"
+      ],
+      "label": "Zhongfu Gao",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q136566959",
+      "subject": "Zhongfu Gao"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/Albin-Michel/Q2190366",
+      "entityType": "publisher",
+      "evidence": [
+        "data/output/reconciliation/candidates.json#agent/publisher/Albin%20Michel/Q2190366",
+        "http://www.wikidata.org/entity/Q2190366 (Éditions Albin Michel); frozen candidate score=100"
+      ],
+      "label": "Éditions Albin Michel",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q2190366",
+      "subject": "Albin Michel"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/Armando-Dado-Editore/Q678274",
+      "entityType": "publisher",
+      "evidence": [
+        "klawiter:sourceOccurrence/publisher/1587/40315/1",
+        "klawiter:sourceOccurrence/publisher/1657/6323/1",
+        "klawiter:sourceOccurrence/publisher/1659/8977/1",
+        "klawiter:sourceOccurrence/publisher/1660/8978/1",
+        "data/output/reconciliation/candidates.json#agent/publisher/Armando%20Dad%C3%B2%20Editore/Q678274",
+        "http://www.wikidata.org/entity/Q678274 (Armando Dadò Editore); frozen candidate score=100"
+      ],
+      "label": "Armando Dadò Editore",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q678274",
+      "subject": "Armando Dadò Editore"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/Aufbau-Verlag/Q316922",
+      "entityType": "publisher",
+      "evidence": [
+        "klawiter:sourceOccurrence/publisher/265/23902/1",
+        "klawiter:sourceOccurrence/publisher/291/23919/1",
+        "klawiter:sourceOccurrence/publisher/2312/10455/1",
+        "klawiter:sourceOccurrence/publisher/2312/10455/8",
+        "data/output/reconciliation/candidates.json#agent/publisher/Aufbau-Verlag/Q316922",
+        "http://www.wikidata.org/entity/Q316922 (Aufbau-Verlag); frozen candidate score=100"
+      ],
+      "label": "Aufbau-Verlag",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q316922",
+      "subject": "Aufbau-Verlag"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/Belfond/Q3579243",
+      "entityType": "publisher",
+      "evidence": [
+        "data/output/reconciliation/candidates.json#agent/publisher/Belfond/Q3579243",
+        "http://www.wikidata.org/entity/Q3579243 (Belfond); frozen candidate score=100"
+      ],
+      "label": "Belfond",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q3579243",
+      "subject": "Belfond"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/Bermann-Fischer-Verlag/Q16854946",
+      "entityType": "publisher",
+      "evidence": [
+        "klawiter:sourceOccurrence/publisher/7/32168/1",
+        "klawiter:sourceOccurrence/publisher/17/50435/1",
+        "klawiter:sourceOccurrence/publisher/33/29641/1",
+        "klawiter:sourceOccurrence/publisher/35/32391/1",
+        "data/output/reconciliation/candidates.json#agent/publisher/Bermann-Fischer%20Verlag/Q16854946",
+        "http://www.wikidata.org/entity/Q16854946 (Bermann-Fischer Verlag); frozen candidate score=100"
+      ],
+      "label": "Bermann-Fischer Verlag",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q16854946",
+      "subject": "Bermann-Fischer Verlag"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/Bernard-Grasset/Q621534",
+      "entityType": "publisher",
+      "evidence": [
+        "klawiter:sourceOccurrence/publisher/2413/11915/1",
+        "data/output/reconciliation/candidates.json#agent/publisher/Bernard%20Grasset/Q621534",
+        "http://www.wikidata.org/entity/Q621534 (Éditions Grasset); frozen candidate score=77"
+      ],
+      "label": "Éditions Grasset",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q621534",
+      "subject": "Bernard Grasset"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/Claridad/Q19434164",
+      "entityType": "publisher",
+      "evidence": [
+        "data/output/reconciliation/candidates.json#agent/publisher/Claridad/Q19434164",
+        "http://www.wikidata.org/entity/Q19434164 (Editorial Claridad); frozen candidate score=64"
+      ],
+      "label": "Editorial Claridad",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q19434164",
+      "subject": "Claridad"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/Diogenes-Verlag/Q1226810",
+      "entityType": "publisher",
+      "evidence": [
+        "klawiter:sourceOccurrence/publisher/292/23884/1",
+        "klawiter:sourceOccurrence/publisher/2037/8120/1",
+        "klawiter:sourceOccurrence/publisher/2527/56987/1",
+        "data/output/reconciliation/candidates.json#agent/publisher/Diogenes%20Verlag/Q1226810",
+        "http://www.wikidata.org/entity/Q1226810 (Diogenes Verlag); frozen candidate score=100"
+      ],
+      "label": "Diogenes Verlag",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q1226810",
+      "subject": "Diogenes Verlag"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/Edition-Roesner/Q138884058",
+      "entityType": "publisher",
+      "evidence": [
+        "klawiter:sourceOccurrence/publisher/3526/52386/1",
+        "klawiter:sourceOccurrence/publisher/4720/43015/1",
+        "klawiter:sourceOccurrence/publisher/4721/43012/1",
+        "klawiter:sourceOccurrence/publisher/4738/50111/1",
+        "data/output/reconciliation/candidates.json#agent/publisher/Edition%20Roesner/Q138884058",
+        "http://www.wikidata.org/entity/Q138884058 (Edition Roesner); frozen candidate score=100"
+      ],
+      "label": "Edition Roesner",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q138884058",
+      "subject": "Edition Roesner"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/Eesti-Raamat/Q16413178",
+      "entityType": "publisher",
+      "evidence": [
+        "klawiter:sourceOccurrence/publisher/525/59239/1",
+        "klawiter:sourceOccurrence/publisher/895/3240/1",
+        "klawiter:sourceOccurrence/publisher/896/3244/1",
+        "klawiter:sourceOccurrence/publisher/897/55891/1",
+        "data/output/reconciliation/candidates.json#agent/publisher/Eesti%20Raamat/Q16413178",
+        "http://www.wikidata.org/entity/Q16413178 (Eesti Raamat); frozen candidate score=100"
+      ],
+      "label": "Eesti Raamat",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q16413178",
+      "subject": "Eesti Raamat"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/Fischer-Taschenbuch/Q20088183",
+      "entityType": "publisher",
+      "evidence": [
+        "data/output/reconciliation/candidates.json#agent/publisher/Fischer%20Taschenbuch/Q20088183",
+        "http://www.wikidata.org/entity/Q20088183 (Fischer-Taschenbuch-Verlag); frozen candidate score=84"
+      ],
+      "label": "Fischer-Taschenbuch-Verlag",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q20088183",
+      "subject": "Fischer Taschenbuch"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/Fischer-Taschenbuch-Verlag/Q20088183",
+      "entityType": "publisher",
+      "evidence": [
+        "klawiter:sourceOccurrence/publisher/81/57447/1",
+        "klawiter:sourceOccurrence/publisher/148/45752/1",
+        "klawiter:sourceOccurrence/publisher/148/45752/99",
+        "klawiter:sourceOccurrence/publisher/154/21142/1",
+        "data/output/reconciliation/candidates.json#agent/publisher/Fischer%20Taschenbuch%20Verlag/Q20088183",
+        "http://www.wikidata.org/entity/Q20088183 (Fischer-Taschenbuch-Verlag); frozen candidate score=100"
+      ],
+      "label": "Fischer-Taschenbuch-Verlag",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q20088183",
+      "subject": "Fischer Taschenbuch Verlag"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/Flammarion/Q3117417",
+      "entityType": "publisher",
+      "evidence": [
+        "klawiter:sourceOccurrence/publisher/3945/28622/1",
+        "data/output/reconciliation/candidates.json#agent/publisher/Flammarion/Q3117417",
+        "http://www.wikidata.org/entity/Q3117417 (Flammarion); frozen candidate score=100"
+      ],
+      "label": "Flammarion",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q3117417",
+      "subject": "Flammarion"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/Gallimard/Q273819",
+      "entityType": "publisher",
+      "evidence": [
+        "data/output/reconciliation/candidates.json#agent/publisher/Gallimard/Q273819",
+        "http://www.wikidata.org/entity/Q273819 (Éditions Gallimard); frozen candidate score=100"
+      ],
+      "label": "Éditions Gallimard",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q273819",
+      "subject": "Gallimard"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/Herbert-Reichner-Verlag/Q122922233",
+      "entityType": "publisher",
+      "evidence": [
+        "klawiter:sourceOccurrence/publisher/15/54416/1",
+        "klawiter:sourceOccurrence/publisher/23/49674/1",
+        "klawiter:sourceOccurrence/publisher/53/34636/1",
+        "klawiter:sourceOccurrence/publisher/53/34636/5",
+        "data/output/reconciliation/candidates.json#agent/publisher/Herbert%20Reichner%20Verlag/Q122922233",
+        "http://www.wikidata.org/entity/Q122922233 (Verlag Herbert Reichner); frozen candidate score=100"
+      ],
+      "label": "Verlag Herbert Reichner",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q122922233",
+      "subject": "Herbert Reichner Verlag"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/Huaxia-Chubanshe/Q1354419",
+      "entityType": "publisher",
+      "evidence": [
+        "klawiter:sourceOccurrence/publisher/360/42931/3",
+        "klawiter:sourceOccurrence/publisher/362/36712/1",
+        "klawiter:sourceOccurrence/publisher/410/59316/3",
+        "klawiter:sourceOccurrence/publisher/411/43588/1",
+        "data/output/reconciliation/candidates.json#agent/publisher/Huaxia%20Chubanshe/Q1354419",
+        "http://www.wikidata.org/entity/Q1354419 (Huaxia chubanshe); frozen candidate score=100"
+      ],
+      "label": "Huaxia chubanshe",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q1354419",
+      "subject": "Huaxia Chubanshe"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/Insel-Verlag/Q316015",
+      "entityType": "publisher",
+      "evidence": [
+        "klawiter:sourceOccurrence/publisher/2277/60941/3",
+        "klawiter:sourceOccurrence/publisher/2353/10681/3",
+        "klawiter:sourceOccurrence/publisher/2472/50980/1",
+        "klawiter:sourceOccurrence/publisher/2472/50980/3",
+        "data/output/reconciliation/candidates.json#agent/publisher/Insel%20Verlag/Q316015",
+        "http://www.wikidata.org/entity/Q316015 (Insel Verlag); frozen candidate score=100"
+      ],
+      "label": "Insel Verlag",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q316015",
+      "subject": "Insel Verlag"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/Insel-Verlag-ab33e77c/Q316015",
+      "entityType": "publisher",
+      "evidence": [
+        "klawiter:sourceOccurrence/publisher/3/61194/1",
+        "klawiter:sourceOccurrence/publisher/3/61194/25",
+        "klawiter:sourceOccurrence/publisher/9/55959/1",
+        "klawiter:sourceOccurrence/publisher/25/50699/1",
+        "data/output/reconciliation/candidates.json#agent/publisher/Insel-Verlag/Q316015",
+        "http://www.wikidata.org/entity/Q316015 (Insel Verlag); frozen candidate score=100"
+      ],
+      "label": "Insel Verlag",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q316015",
+      "subject": "Insel-Verlag"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/Kindler-Verlag/Q1741966",
+      "entityType": "publisher",
+      "evidence": [
+        "klawiter:sourceOccurrence/publisher/1996/59490/2",
+        "klawiter:sourceOccurrence/publisher/1996/59490/4",
+        "klawiter:sourceOccurrence/publisher/2001/9536/1",
+        "klawiter:sourceOccurrence/publisher/2052/55394/1",
+        "data/output/reconciliation/candidates.json#agent/publisher/Kindler%20Verlag/Q1741966",
+        "http://www.wikidata.org/entity/Q1741966 (Kindler Verlag); frozen candidate score=100"
+      ],
+      "label": "Kindler Verlag",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q1741966",
+      "subject": "Kindler Verlag"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/Konigshausen-Neumann-Verlag/Q830655",
+      "entityType": "publisher",
+      "evidence": [
+        "klawiter:sourceOccurrence/publisher/1953/52826/1",
+        "klawiter:sourceOccurrence/publisher/2368/53187/1",
+        "klawiter:sourceOccurrence/publisher/2625/59366/1",
+        "klawiter:sourceOccurrence/publisher/3341/45222/1",
+        "data/output/reconciliation/candidates.json#agent/publisher/K%C3%B6nigshausen%20%26%20Neumann%20Verlag/Q830655",
+        "http://www.wikidata.org/entity/Q830655 (Königshausen & Neumann); frozen candidate score=85"
+      ],
+      "label": "Königshausen & Neumann",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q830655",
+      "subject": "Königshausen & Neumann Verlag"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/Le-Livre-de-Poche/Q141016224",
+      "entityType": "publisher",
+      "evidence": [
+        "data/output/reconciliation/candidates.json#agent/publisher/Le%20Livre%20de%20Poche/Q141016224",
+        "http://www.wikidata.org/entity/Q141016224 (Le Livre de poche); frozen candidate score=100"
+      ],
+      "label": "Le Livre de poche",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q141016224",
+      "subject": "Le Livre de Poche"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/Moritz-Perles-Verlag/Q1948025",
+      "entityType": "publisher",
+      "evidence": [
+        "klawiter:sourceOccurrence/publisher/3157/37610/3",
+        "klawiter:sourceOccurrence/publisher/3972/56092/1",
+        "klawiter:sourceOccurrence/publisher/3979/28833/1",
+        "klawiter:sourceOccurrence/publisher/6752/50122/1",
+        "data/output/reconciliation/candidates.json#agent/publisher/Moritz%20Perles%20Verlag/Q1948025",
+        "http://www.wikidata.org/entity/Q1948025 (Moritz Perles); frozen candidate score=79"
+      ],
+      "label": "Moritz Perles",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q1948025",
+      "subject": "Moritz Perles Verlag"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/Paul-Zsolnay-Verlag/Q176169",
+      "entityType": "publisher",
+      "evidence": [
+        "klawiter:sourceOccurrence/publisher/2377/50911/3",
+        "klawiter:sourceOccurrence/publisher/3253/57819/3",
+        "klawiter:sourceOccurrence/publisher/6167/50708/1",
+        "klawiter:sourceOccurrence/publisher/6169/50709/1",
+        "data/output/reconciliation/candidates.json#agent/publisher/Paul%20Zsolnay%20Verlag/Q176169",
+        "http://www.wikidata.org/entity/Q176169 (Paul Zsolnay Verlag); frozen candidate score=100"
+      ],
+      "label": "Paul Zsolnay Verlag",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q176169",
+      "subject": "Paul Zsolnay Verlag"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/Payot-Rivages/Q3373262",
+      "entityType": "publisher",
+      "evidence": [
+        "data/output/reconciliation/candidates.json#agent/publisher/Payot%20%26%20Rivages/Q3373262",
+        "http://www.wikidata.org/entity/Q3373262 (Payot & Rivages); frozen candidate score=100"
+      ],
+      "label": "Payot & Rivages",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q3373262",
+      "subject": "Payot & Rivages"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/Peter-Lang-Verlag/Q669937",
+      "entityType": "publisher",
+      "evidence": [
+        "klawiter:sourceOccurrence/publisher/2012/45451/1",
+        "klawiter:sourceOccurrence/publisher/2141/36067/1",
+        "klawiter:sourceOccurrence/publisher/2172/9584/1",
+        "klawiter:sourceOccurrence/publisher/2176/9583/1",
+        "data/output/reconciliation/candidates.json#agent/publisher/Peter%20Lang%20Verlag/Q669937",
+        "http://www.wikidata.org/entity/Q669937 (Peter Lang); frozen candidate score=100"
+      ],
+      "label": "Peter Lang",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q669937",
+      "subject": "Peter Lang Verlag"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/Philipp-Reclam-jun-Verlag/Q558781",
+      "entityType": "publisher",
+      "evidence": [
+        "klawiter:sourceOccurrence/publisher/3362/45766/1",
+        "klawiter:sourceOccurrence/publisher/3794/49470/1",
+        "klawiter:sourceOccurrence/publisher/3794/49470/5",
+        "data/output/reconciliation/candidates.json#agent/publisher/Philipp%20Reclam%20jun.%20Verlag/Q558781",
+        "http://www.wikidata.org/entity/Q558781 (Reclam); frozen candidate score=91"
+      ],
+      "label": "Reclam",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q558781",
+      "subject": "Philipp Reclam jun. Verlag"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/Pushkin-Press/Q18161302",
+      "entityType": "publisher",
+      "evidence": [
+        "klawiter:sourceOccurrence/publisher/185/4358/4",
+        "klawiter:sourceOccurrence/publisher/185/4358/8",
+        "klawiter:sourceOccurrence/publisher/485/56944/1",
+        "klawiter:sourceOccurrence/publisher/488/40897/1",
+        "data/output/reconciliation/candidates.json#agent/publisher/Pushkin%20Press/Q18161302",
+        "http://www.wikidata.org/entity/Q18161302 (Pushkin Press); frozen candidate score=100"
+      ],
+      "label": "Pushkin Press",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q18161302",
+      "subject": "Pushkin Press"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/S-Fischer-Verlag/Q481576",
+      "entityType": "publisher",
+      "evidence": [
+        "klawiter:sourceOccurrence/publisher/5/37329/1",
+        "klawiter:sourceOccurrence/publisher/5/37329/24",
+        "klawiter:sourceOccurrence/publisher/6/53933/1",
+        "klawiter:sourceOccurrence/publisher/6/53933/147",
+        "data/output/reconciliation/candidates.json#agent/publisher/S.%20Fischer%20Verlag/Q481576",
+        "http://www.wikidata.org/entity/Q481576 (S. Fischer Verlag); frozen candidate score=100"
+      ],
+      "label": "S. Fischer Verlag",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q481576",
+      "subject": "S. Fischer Verlag"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/Schuster-Loeffler-Verlag/Q109497803",
+      "entityType": "publisher",
+      "evidence": [
+        "klawiter:sourceOccurrence/publisher/47/31312/1",
+        "klawiter:sourceOccurrence/publisher/796/49014/4",
+        "klawiter:sourceOccurrence/publisher/2235/10635/3",
+        "klawiter:sourceOccurrence/publisher/6378/48853/1",
+        "data/output/reconciliation/candidates.json#agent/publisher/Schuster%20%26%20Loeffler%20Verlag/Q109497803",
+        "http://www.wikidata.org/entity/Q109497803 (Schuster & Loeffler); frozen candidate score=83"
+      ],
+      "label": "Schuster & Loeffler",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q109497803",
+      "subject": "Schuster & Loeffler Verlag"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/Skoglunds-Bokforlag/Q10670302",
+      "entityType": "publisher",
+      "evidence": [
+        "klawiter:sourceOccurrence/publisher/2258/31497/1",
+        "klawiter:sourceOccurrence/publisher/2263/31498/1",
+        "klawiter:sourceOccurrence/publisher/2601/29871/1",
+        "klawiter:sourceOccurrence/publisher/2601/29871/10",
+        "data/output/reconciliation/candidates.json#agent/publisher/Skoglunds%20Bokf%C3%B6rlag/Q10670302",
+        "http://www.wikidata.org/entity/Q10670302 (Skoglunds bokförlag); frozen candidate score=100"
+      ],
+      "label": "Skoglunds bokförlag",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q10670302",
+      "subject": "Skoglunds Bokförlag"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/Stock/Q3579517",
+      "entityType": "publisher",
+      "evidence": [
+        "data/output/reconciliation/candidates.json#agent/publisher/Stock/Q3579517",
+        "http://www.wikidata.org/entity/Q3579517 (Stock); frozen candidate score=100"
+      ],
+      "label": "Stock",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q3579517",
+      "subject": "Stock"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/Suhrkamp-Verlag/Q301609",
+      "entityType": "publisher",
+      "evidence": [
+        "klawiter:sourceOccurrence/publisher/1978/7886/2",
+        "klawiter:sourceOccurrence/publisher/2002/9538/1",
+        "klawiter:sourceOccurrence/publisher/2002/9538/3",
+        "klawiter:sourceOccurrence/publisher/3014/18835/1",
+        "data/output/reconciliation/candidates.json#agent/publisher/Suhrkamp%20Verlag/Q301609",
+        "http://www.wikidata.org/entity/Q301609 (Suhrkamp Verlag); frozen candidate score=100"
+      ],
+      "label": "Suhrkamp Verlag",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q301609",
+      "subject": "Suhrkamp Verlag"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "agent/publisher/The-Viking-Press/Q921536",
+      "entityType": "publisher",
+      "evidence": [
+        "klawiter:sourceOccurrence/publisher/483/56941/1",
+        "klawiter:sourceOccurrence/publisher/483/56941/3",
+        "klawiter:sourceOccurrence/publisher/491/53038/1",
+        "klawiter:sourceOccurrence/publisher/500/58773/3",
+        "data/output/reconciliation/candidates.json#agent/publisher/The%20Viking%20Press/Q921536",
+        "http://www.wikidata.org/entity/Q921536 (Viking Press); frozen candidate score=100"
+      ],
+      "label": "Viking Press",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q921536",
+      "subject": "The Viking Press"
+    }
+  ],
   "contract": "Decisions remain separate from generated candidates and public links. decisionStates names each decision's producer class and the state it gives its subject; only a person or an exact rule confirms.",
   "decisionStates": {
     "location/'s-Gravenhage": {
@@ -61,6 +1062,12 @@
       "decisionState": "proposed",
       "producer": "llm-agent",
       "sourceOccurrences": 1
+    },
+    "location/Amsterdam": {
+      "decisionId": "location/Amsterdam/Q727",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 110
     },
     "location/Amsterdan": {
       "decisionId": "location/Amsterdan/Q727",
@@ -200,6 +1207,12 @@
       "producer": "llm-agent",
       "sourceOccurrences": 6
     },
+    "location/Barcelona": {
+      "decisionId": "location/Barcelona/Q1492",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 535
+    },
     "location/Basel": {
       "decisionId": "location/Basel/Q78",
       "decisionState": "proposed",
@@ -218,6 +1231,18 @@
       "producer": "llm-agent",
       "sourceOccurrences": 1
     },
+    "location/Beijing": {
+      "decisionId": "location/Beijing/Q956",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 677
+    },
+    "location/Beirut": {
+      "decisionId": "location/Beirut/Q3820",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 73
+    },
     "location/Beltershausen": {
       "decisionId": "location/Beltershausen/Q816204",
       "decisionState": "proposed",
@@ -235,6 +1260,12 @@
       "decisionState": "proposed",
       "producer": "llm-agent",
       "sourceOccurrences": 2
+    },
+    "location/Berlin": {
+      "decisionId": "location/Berlin/Q64",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 1266
     },
     "location/Bern": {
       "decisionId": "location/Bern/Q70",
@@ -356,11 +1387,29 @@
       "producer": "llm-agent",
       "sourceOccurrences": 27
     },
+    "location/București": {
+      "decisionId": "location/Bucuresti/Q19660",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 0
+    },
     "location/Budapest": {
       "decisionId": "location/Budapest/Q1781",
       "decisionState": "proposed",
       "producer": "llm-agent",
       "sourceOccurrences": 201
+    },
+    "location/Buenos Aires": {
+      "decisionId": "location/Buenos-Aires/Q1486",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 187
+    },
+    "location/Cairo": {
+      "decisionId": "location/Cairo/Q85",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 78
     },
     "location/Calcutta": {
       "decisionId": "location/Calcutta/Q1348",
@@ -583,6 +1632,12 @@
       "decisionState": "proposed",
       "producer": "llm-agent",
       "sourceOccurrences": 1872
+    },
+    "location/Frankfurt am Main": {
+      "decisionId": "location/Frankfurt-am-Main/Q1794",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 1865
     },
     "location/Freiburg": {
       "decisionId": "location/Freiburg/Q2833",
@@ -968,6 +2023,12 @@
       "producer": "llm-agent",
       "sourceOccurrences": 118
     },
+    "location/La Tour d'Aigues": {
+      "decisionId": "location/La-Tour-d-Aigues/Q625669",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 0
+    },
     "location/Laaber": {
       "decisionId": "location/Laaber/Q491811",
       "decisionState": "proposed",
@@ -1016,6 +2077,12 @@
       "producer": "llm-agent",
       "sourceOccurrences": 8
     },
+    "location/Leipzig": {
+      "decisionId": "location/Leipzig/Q2079",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 1064
+    },
     "location/Lelystad": {
       "decisionId": "location/Lelystad/Q166065",
       "decisionState": "proposed",
@@ -1057,6 +2124,12 @@
       "decisionState": "proposed",
       "producer": "llm-agent",
       "sourceOccurrences": 24
+    },
+    "location/London": {
+      "decisionId": "location/London/Q84",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 627
     },
     "location/Longpont-sur-Orge": {
       "decisionId": "location/Longpont-sur-Orge/Q247627",
@@ -1274,6 +2347,12 @@
       "producer": "llm-agent",
       "sourceOccurrences": 68
     },
+    "location/München": {
+      "decisionId": "location/Munchen/Q1726",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 460
+    },
     "location/Münster": {
       "decisionId": "location/Munster/Q2742",
       "decisionState": "proposed",
@@ -1340,6 +2419,12 @@
       "producer": "llm-agent",
       "sourceOccurrences": 2
     },
+    "location/New York": {
+      "decisionId": "location/New-York/Q60",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 603
+    },
     "location/Nicosia, Cyprus": {
       "decisionId": "location/Nicosia-Cyprus/Q3856",
       "decisionState": "proposed",
@@ -1400,6 +2485,12 @@
       "producer": "llm-agent",
       "sourceOccurrences": 24
     },
+    "location/Paris": {
+      "decisionId": "location/Paris/Q90",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 1716
+    },
     "location/Philadelphia": {
       "decisionId": "location/Philadelphia/Q1345",
       "decisionState": "proposed",
@@ -1453,6 +2544,12 @@
       "decisionState": "proposed",
       "producer": "llm-agent",
       "sourceOccurrences": 55
+    },
+    "location/Praha": {
+      "decisionId": "location/Praha/Q1085",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 106
     },
     "location/Pretoria": {
       "decisionId": "location/Pretoria/Q3926",
@@ -1574,6 +2671,12 @@
       "producer": "llm-agent",
       "sourceOccurrences": 6
     },
+    "location/RĀ«ga": {
+      "decisionId": "location/RAga/Q1773",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 0
+    },
     "location/Rīga": {
       "decisionId": "location/Riga-b4d4433a/Q1773",
       "decisionState": "proposed",
@@ -1585,6 +2688,12 @@
       "decisionState": "contested",
       "producer": "llm-agent",
       "sourceOccurrences": 1
+    },
+    "location/Salzburg": {
+      "decisionId": "location/Salzburg/Q34713",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 613
     },
     "location/San Francisco": {
       "decisionId": "location/San-Francisco/Q62",
@@ -1676,11 +2785,23 @@
       "producer": "llm-agent",
       "sourceOccurrences": 1
     },
+    "location/Sofija": {
+      "decisionId": "location/Sofija/Q472",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 228
+    },
     "location/Sofija, Varna": {
       "decisionId": "location/Sofija-Varna/reject",
       "decisionState": "contested",
       "producer": "llm-agent",
       "sourceOccurrences": 2
+    },
+    "location/Soul T'ŭkpyŏlsi, Sŏul-si": {
+      "decisionId": "location/Soul-T-ukpyolsi-Soul-si/Q8684",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 0
     },
     "location/Soul-si [Seoul, South Korea]": {
       "decisionId": "location/Soul-si-Seoul-South-Korea/Q8684",
@@ -1705,6 +2826,18 @@
       "decisionState": "proposed",
       "producer": "llm-agent",
       "sourceOccurrences": 2
+    },
+    "location/Stockholm": {
+      "decisionId": "location/Stockholm/Q1754",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 271
+    },
+    "location/Stuttgart": {
+      "decisionId": "location/Stuttgart/Q1022",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 307
     },
     "location/Sulzbach": {
       "decisionId": "location/Sulzbach/unresolved",
@@ -1886,6 +3019,12 @@
       "producer": "llm-agent",
       "sourceOccurrences": 53
     },
+    "location/Tokyo": {
+      "decisionId": "location/Tokyo-consensus/Q1490",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 84
+    },
     "location/Toronto": {
       "decisionId": "location/Toronto/Q172",
       "decisionState": "proposed",
@@ -2048,6 +3187,12 @@
       "producer": "llm-agent",
       "sourceOccurrences": 223
     },
+    "location/Wien": {
+      "decisionId": "location/Wien/Q1741",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 1532
+    },
     "location/Wiesbaden": {
       "decisionId": "location/Wiesbaden/Q1721",
       "decisionState": "proposed",
@@ -2150,8 +3295,576 @@
       "producer": "llm-agent",
       "sourceOccurrences": 127
     },
+    "person/Ahmet Arpad": {
+      "decisionId": "agent/person/Ahmet-Arpad/Q6082346",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 25
+    },
+    "person/Alfredo Cahn": {
+      "decisionId": "agent/person/Alfredo-Cahn/Q94791017",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 40
+    },
+    "person/Alzir Hella": {
+      "decisionId": "agent/person/Alzir-Hella/Q2840696",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 108
+    },
+    "person/Anthea Bell": {
+      "decisionId": "agent/person/Anthea-Bell/Q4771483",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 22
+    },
+    "person/Aristidh Ristani": {
+      "decisionId": "agent/person/Aristidh-Ristani/Q95312683",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 13
+    },
+    "person/Carme Gala": {
+      "decisionId": "agent/person/Carme-Gala/Q85955783",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 5
+    },
+    "person/Carme Gala Fernández": {
+      "decisionId": "agent/person/Carme-Gala-Fernandez/Q85955783",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 6
+    },
+    "person/Changshan Shu": {
+      "decisionId": "agent/person/Changshan-Shu/Q137150724",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 11
+    },
+    "person/Eugen Relgis": {
+      "decisionId": "agent/person/Eugen-Relgis/Q2904922",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 9
+    },
+    "person/Hugo Hultenberg": {
+      "decisionId": "agent/person/Hugo-Hultenberg/Q5816517",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 22
+    },
+    "person/Jacques Le Rider": {
+      "decisionId": "agent/person/Jacques-Le-Rider/Q820139",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 6
+    },
+    "person/Joan Fontcuberta": {
+      "decisionId": "agent/person/Joan-Fontcuberta/Q16976740",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 10
+    },
+    "person/Joaquín Verdaguer": {
+      "decisionId": "agent/person/Joaquin-Verdaguer/Q63871165",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 13
+    },
+    "person/Jorgji Doksani": {
+      "decisionId": "agent/person/Jorgji-Doksani/Q115541760",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 10
+    },
+    "person/Kristina Michahelles": {
+      "decisionId": "agent/person/Kristina-Michahelles/Q132807635",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 11
+    },
+    "person/Liliana Scalero": {
+      "decisionId": "agent/person/Liliana-Scalero/Q93251270",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 6
+    },
+    "person/Marc Jiménez Buzzi": {
+      "decisionId": "agent/person/Marc-Jimenez-Buzzi/Q133518623",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 6
+    },
+    "person/Mario Verdaguer": {
+      "decisionId": "agent/person/Mario-Verdaguer/Q11938192",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 8
+    },
+    "person/Mattia Mantovani": {
+      "decisionId": "agent/person/Mattia-Mantovani/Q130764939",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 2
+    },
+    "person/Nicolás Gelormini": {
+      "decisionId": "agent/person/Nicolas-Gelormini/Q132701773",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 4
+    },
+    "person/Sigfrido Krebs": {
+      "decisionId": "agent/person/Sigfrido-Krebs/Q111050300",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 2
+    },
+    "person/Stanko Jarc": {
+      "decisionId": "agent/person/Stanko-Jarc/Q55681621",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 16
+    },
+    "person/Stefan Zweig": {
+      "decisionId": "agent/person/Stefan-Zweig/Q78491",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 10
+    },
+    "person/Tristán La Rosa": {
+      "decisionId": "agent/person/Tristan-La-Rosa/Q93430925",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 51
+    },
+    "person/Zhongfu Gao": {
+      "decisionId": "agent/person/Zhongfu-Gao/Q136566959",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 12
+    },
+    "publisher/Albin Michel": {
+      "decisionId": "agent/publisher/Albin-Michel/Q2190366",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 0
+    },
+    "publisher/Armando Dadò Editore": {
+      "decisionId": "agent/publisher/Armando-Dado-Editore/Q678274",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 15
+    },
+    "publisher/Aufbau-Verlag": {
+      "decisionId": "agent/publisher/Aufbau-Verlag/Q316922",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 5
+    },
+    "publisher/Belfond": {
+      "decisionId": "agent/publisher/Belfond/Q3579243",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 0
+    },
+    "publisher/Bermann-Fischer Verlag": {
+      "decisionId": "agent/publisher/Bermann-Fischer-Verlag/Q16854946",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 19
+    },
+    "publisher/Bernard Grasset": {
+      "decisionId": "agent/publisher/Bernard-Grasset/Q621534",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 1
+    },
+    "publisher/Claridad": {
+      "decisionId": "agent/publisher/Claridad/Q19434164",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 0
+    },
+    "publisher/Diogenes Verlag": {
+      "decisionId": "agent/publisher/Diogenes-Verlag/Q1226810",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 3
+    },
+    "publisher/Edition Roesner": {
+      "decisionId": "agent/publisher/Edition-Roesner/Q138884058",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 7
+    },
+    "publisher/Eesti Raamat": {
+      "decisionId": "agent/publisher/Eesti-Raamat/Q16413178",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 5
+    },
+    "publisher/Fischer Taschenbuch": {
+      "decisionId": "agent/publisher/Fischer-Taschenbuch/Q20088183",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 0
+    },
+    "publisher/Fischer Taschenbuch Verlag": {
+      "decisionId": "agent/publisher/Fischer-Taschenbuch-Verlag/Q20088183",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 27
+    },
+    "publisher/Flammarion": {
+      "decisionId": "agent/publisher/Flammarion/Q3117417",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 1
+    },
+    "publisher/Gallimard": {
+      "decisionId": "agent/publisher/Gallimard/Q273819",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 0
+    },
+    "publisher/Herbert Reichner Verlag": {
+      "decisionId": "agent/publisher/Herbert-Reichner-Verlag/Q122922233",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 9
+    },
+    "publisher/Huaxia Chubanshe": {
+      "decisionId": "agent/publisher/Huaxia-Chubanshe/Q1354419",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 12
+    },
+    "publisher/Insel Verlag": {
+      "decisionId": "agent/publisher/Insel-Verlag/Q316015",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 20
+    },
+    "publisher/Insel-Verlag": {
+      "decisionId": "agent/publisher/Insel-Verlag-ab33e77c/Q316015",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 58
+    },
+    "publisher/Kindler Verlag": {
+      "decisionId": "agent/publisher/Kindler-Verlag/Q1741966",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 10
+    },
+    "publisher/Königshausen & Neumann Verlag": {
+      "decisionId": "agent/publisher/Konigshausen-Neumann-Verlag/Q830655",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 4
+    },
+    "publisher/Le Livre de Poche": {
+      "decisionId": "agent/publisher/Le-Livre-de-Poche/Q141016224",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 0
+    },
+    "publisher/Moritz Perles Verlag": {
+      "decisionId": "agent/publisher/Moritz-Perles-Verlag/Q1948025",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 4
+    },
+    "publisher/Paul Zsolnay Verlag": {
+      "decisionId": "agent/publisher/Paul-Zsolnay-Verlag/Q176169",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 6
+    },
+    "publisher/Payot & Rivages": {
+      "decisionId": "agent/publisher/Payot-Rivages/Q3373262",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 0
+    },
+    "publisher/Peter Lang Verlag": {
+      "decisionId": "agent/publisher/Peter-Lang-Verlag/Q669937",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 8
+    },
+    "publisher/Philipp Reclam jun. Verlag": {
+      "decisionId": "agent/publisher/Philipp-Reclam-jun-Verlag/Q558781",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 3
+    },
+    "publisher/Pushkin Press": {
+      "decisionId": "agent/publisher/Pushkin-Press/Q18161302",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 29
+    },
+    "publisher/S. Fischer Verlag": {
+      "decisionId": "agent/publisher/S-Fischer-Verlag/Q481576",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 95
+    },
+    "publisher/Schuster & Loeffler Verlag": {
+      "decisionId": "agent/publisher/Schuster-Loeffler-Verlag/Q109497803",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 8
+    },
+    "publisher/Skoglunds Bokförlag": {
+      "decisionId": "agent/publisher/Skoglunds-Bokforlag/Q10670302",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 14
+    },
+    "publisher/Stock": {
+      "decisionId": "agent/publisher/Stock/Q3579517",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 0
+    },
+    "publisher/Suhrkamp Verlag": {
+      "decisionId": "agent/publisher/Suhrkamp-Verlag/Q301609",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 4
+    },
+    "publisher/The Viking Press": {
+      "decisionId": "agent/publisher/The-Viking-Press/Q921536",
+      "decisionState": "proposed",
+      "producer": "llm-agent",
+      "sourceOccurrences": 19
+    },
+    "work/klawiter:work/11": {
+      "decisionId": "work/11/SZDWRK.176",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/15": {
+      "decisionId": "work/15/SZDWRK.35",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/1527": {
+      "decisionId": "work/1527/SZDWRK.131",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/17": {
+      "decisionId": "work/17/SZDWRK.147",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/1725": {
+      "decisionId": "work/1725/SZDWRK.3",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/1837": {
+      "decisionId": "work/1837/SZDWRK.131",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/1977": {
+      "decisionId": "work/1977/SZDWRK.174",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/2294": {
+      "decisionId": "work/2294/SZDWRK.42",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/23": {
+      "decisionId": "work/23/SZDWRK.41",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/2472": {
+      "decisionId": "work/2472/SZDWRK.43",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/249": {
+      "decisionId": "work/249/SZDWRK.139",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/2524": {
+      "decisionId": "work/2524/SZDWRK.131",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/2567": {
+      "decisionId": "work/2567/SZDWRK.131",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/2572": {
+      "decisionId": "work/2572/SZDWRK.131",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/258": {
+      "decisionId": "work/258/SZDWRK.195",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/2591": {
+      "decisionId": "work/2591/SZDWRK.131",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/2598": {
+      "decisionId": "work/2598/SZDWRK.131",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/2601": {
+      "decisionId": "work/2601/SZDWRK.131",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/264": {
+      "decisionId": "work/264/SZDWRK.198",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/279": {
+      "decisionId": "work/279/SZDWRK.39",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/284": {
+      "decisionId": "work/284/SZDWRK.163",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/286": {
+      "decisionId": "work/286/SZDWRK.180",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/2887": {
+      "decisionId": "work/2887/SZDWRK.564",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/289": {
+      "decisionId": "work/289/SZDWRK.148",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/2986": {
+      "decisionId": "work/2986/SZDWRK.40",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/2987": {
+      "decisionId": "work/2987/SZDWRK.40",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/2988": {
+      "decisionId": "work/2988/SZDWRK.40",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/299": {
+      "decisionId": "work/299/SZDWRK.38",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/3036": {
+      "decisionId": "work/3036/SZDWRK.3",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/3043": {
+      "decisionId": "work/3043/SZDWRK.3",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/3045": {
+      "decisionId": "work/3045/SZDWRK.3",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/3053": {
+      "decisionId": "work/3053/SZDWRK.3",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/3081": {
+      "decisionId": "work/3081/SZDWRK.3",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/3158": {
+      "decisionId": "work/3158/SZDWRK.174",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/35": {
+      "decisionId": "work/35/SZDWRK.131",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/3503": {
+      "decisionId": "work/3503/SZDWRK.34",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/371": {
+      "decisionId": "work/371/SZDWRK.39",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/4162": {
+      "decisionId": "work/4162/SZDWRK.34",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/4171": {
+      "decisionId": "work/4171/SZDWRK.34",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/4210": {
+      "decisionId": "work/4210/SZDWRK.34",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/47": {
+      "decisionId": "work/47/SZDWRK.142",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
     "work/klawiter:work/4916": {
       "decisionId": "work/4916/SZDWRK.39",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/4975": {
+      "decisionId": "work/4975/SZDWRK.43",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/5117": {
+      "decisionId": "work/5117/SZDWRK.140",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/5146": {
+      "decisionId": "work/5146/SZDWRK.187",
       "decisionState": "proposed",
       "producer": "llm-agent"
     },
@@ -2162,6 +3875,61 @@
     },
     "work/klawiter:work/56": {
       "decisionId": "work/56/SZDWRK.5",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/6356": {
+      "decisionId": "work/6356/SZDWRK.32",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/6360": {
+      "decisionId": "work/6360/SZDWRK.135",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/6424": {
+      "decisionId": "work/6424/SZDWRK.237",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/7460": {
+      "decisionId": "work/7460/SZDWRK.130",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/774": {
+      "decisionId": "work/774/SZDWRK.137",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/783": {
+      "decisionId": "work/783/SZDWRK.132",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/879": {
+      "decisionId": "work/879/SZDWRK.131",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/9": {
+      "decisionId": "work/9/SZDWRK.165",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/911": {
+      "decisionId": "work/911/SZDWRK.140",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/913": {
+      "decisionId": "work/913/SZDWRK.34",
+      "decisionState": "proposed",
+      "producer": "llm-agent"
+    },
+    "work/klawiter:work/914": {
+      "decisionId": "work/914/SZDWRK.131",
       "decisionState": "proposed",
       "producer": "llm-agent"
     }
@@ -2345,6 +4113,23 @@
       "provenance": "reviewed by independent agents against the source and Wikidata on 2026-09-23 and adjudicated by the main instance after delegation by the operator, revisable",
       "qid": "Q9898",
       "subject": "Amstelveen"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "location/Amsterdam/Q727",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/29/35864/28",
+        "klawiter:sourceOccurrence/location/30/55096/125",
+        "klawiter:sourceOccurrence/location/35/32391/1",
+        "klawiter:sourceOccurrence/location/35/32391/18",
+        "data/output/reconciliation/locations-reconciliation-log.json#Amsterdam",
+        "http://www.wikidata.org/entity/Q727 (Amsterdam); frozen candidate location/Amsterdam/Q727"
+      ],
+      "label": "Amsterdam",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q727",
+      "subject": "Amsterdam"
     },
     {
       "action": "confirm",
@@ -2703,6 +4488,23 @@
     },
     {
       "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "location/Barcelona/Q1492",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/40/61227/51",
+        "klawiter:sourceOccurrence/location/40/61227/55",
+        "klawiter:sourceOccurrence/location/54/61144/264",
+        "klawiter:sourceOccurrence/location/54/61144/312",
+        "data/output/reconciliation/locations-reconciliation-log.json#Barcelona",
+        "http://www.wikidata.org/entity/Q1492 (Barcelona); frozen candidate location/Barcelona/Q1492"
+      ],
+      "label": "Barcelona",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q1492",
+      "subject": "Barcelona"
+    },
+    {
+      "action": "confirm",
       "decidedBy": "independent-verification-agent",
       "decisionId": "location/Basel/Q78",
       "evidence": [
@@ -2742,6 +4544,40 @@
       "provenance": "reviewed by independent agents against the source and Wikidata on 2026-09-23 and adjudicated by the main instance after delegation by the operator, revisable",
       "qid": "Q25475",
       "subject": "Batumi"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "location/Beijing/Q956",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/54/61144/266",
+        "klawiter:sourceOccurrence/location/167/54745/73",
+        "klawiter:sourceOccurrence/location/249/61529/88",
+        "klawiter:sourceOccurrence/location/249/61529/134",
+        "data/output/reconciliation/locations-reconciliation-log.json#Beijing",
+        "http://www.wikidata.org/entity/Q956 (Beijing); frozen candidate location/Beijing/Q956"
+      ],
+      "label": "Beijing",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q956",
+      "subject": "Beijing"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "location/Beirut/Q3820",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/249/61529/120",
+        "klawiter:sourceOccurrence/location/297/61397/26",
+        "klawiter:sourceOccurrence/location/1686/37635/1",
+        "klawiter:sourceOccurrence/location/1691/40336/11",
+        "data/output/reconciliation/locations-reconciliation-log.json#Beirut",
+        "http://www.wikidata.org/entity/Q3820 (Beirut); frozen candidate location/Beirut/Q3820"
+      ],
+      "label": "Beirut",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q3820",
+      "subject": "Beirut"
     },
     {
       "action": "correct",
@@ -2787,6 +4623,23 @@
       "provenance": "reviewed by independent agents against the source and Wikidata on 2026-09-23 and adjudicated by the main instance after delegation by the operator, revisable",
       "qid": "Q170244",
       "subject": "Berat"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "location/Berlin/Q64",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/9/55959/188",
+        "klawiter:sourceOccurrence/location/11/55486/64",
+        "klawiter:sourceOccurrence/location/11/55486/70",
+        "klawiter:sourceOccurrence/location/11/55486/72",
+        "data/output/reconciliation/locations-reconciliation-log.json#Berlin",
+        "http://www.wikidata.org/entity/Q64 (Berlin); frozen candidate location/Berlin/Q64"
+      ],
+      "label": "Berlin",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q64",
+      "subject": "Berlin"
     },
     {
       "action": "confirm",
@@ -3136,6 +4989,19 @@
     },
     {
       "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "location/Bucuresti/Q19660",
+      "evidence": [
+        "data/output/reconciliation/locations-reconciliation-log.json#București",
+        "http://www.wikidata.org/entity/Q19660 (Bucharest); frozen candidate location/București/Q19660"
+      ],
+      "label": "Bucharest",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q19660",
+      "subject": "București"
+    },
+    {
+      "action": "confirm",
       "decidedBy": "independent-verification-agent",
       "decisionId": "location/Budapest/Q1781",
       "evidence": [
@@ -3149,6 +5015,40 @@
       "provenance": "reviewed by independent agents against the source and Wikidata on 2026-09-23 and adjudicated by the main instance after delegation by the operator, revisable",
       "qid": "Q1781",
       "subject": "Budapest"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "location/Buenos-Aires/Q1486",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/150/55489/45",
+        "klawiter:sourceOccurrence/location/167/54745/87",
+        "klawiter:sourceOccurrence/location/220/55718/1",
+        "klawiter:sourceOccurrence/location/221/39591/1",
+        "data/output/reconciliation/locations-reconciliation-log.json#Buenos Aires",
+        "http://www.wikidata.org/entity/Q1486 (Buenos Aires); frozen candidate location/Buenos Aires/Q1486"
+      ],
+      "label": "Buenos Aires",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q1486",
+      "subject": "Buenos Aires"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "location/Cairo/Q85",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/54/61144/258",
+        "klawiter:sourceOccurrence/location/249/61529/120",
+        "klawiter:sourceOccurrence/location/297/61397/26",
+        "klawiter:sourceOccurrence/location/774/61504/76",
+        "data/output/reconciliation/locations-reconciliation-log.json#Cairo",
+        "http://www.wikidata.org/entity/Q85 (Cairo); frozen candidate location/Cairo/Q85"
+      ],
+      "label": "Cairo",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q85",
+      "subject": "Cairo"
     },
     {
       "action": "confirm",
@@ -3718,6 +5618,23 @@
       "provenance": "reviewed by independent agents against the source and Wikidata on 2026-09-23 and adjudicated by the main instance after delegation by the operator, revisable",
       "qid": "Q1794",
       "subject": "Frankfurt"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "location/Frankfurt-am-Main/Q1794",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/3/61194/63",
+        "klawiter:sourceOccurrence/location/3/61194/82",
+        "klawiter:sourceOccurrence/location/5/37329/1",
+        "klawiter:sourceOccurrence/location/5/37329/24",
+        "data/output/reconciliation/locations-reconciliation-log.json#Frankfurt am Main",
+        "http://www.wikidata.org/entity/Q1794 (Frankfurt); frozen candidate location/Frankfurt am Main/Q1794"
+      ],
+      "label": "Frankfurt",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q1794",
+      "subject": "Frankfurt am Main"
     },
     {
       "action": "confirm",
@@ -4832,6 +6749,19 @@
     },
     {
       "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "location/La-Tour-d-Aigues/Q625669",
+      "evidence": [
+        "data/output/reconciliation/locations-reconciliation-log.json#La Tour d'Aigues",
+        "http://www.wikidata.org/entity/Q625669 (La Tour-d'Aigues); frozen candidate location/La Tour d'Aigues/Q625669"
+      ],
+      "label": "La Tour-d'Aigues",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q625669",
+      "subject": "La Tour d'Aigues"
+    },
+    {
+      "action": "confirm",
       "decidedBy": "independent-verification-agent",
       "decisionId": "location/Laaber/Q491811",
       "evidence": [
@@ -4969,6 +6899,23 @@
       "subject": "Leikanger"
     },
     {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "location/Leipzig/Q2079",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/3/61194/1",
+        "klawiter:sourceOccurrence/location/3/61194/25",
+        "klawiter:sourceOccurrence/location/3/61194/103",
+        "klawiter:sourceOccurrence/location/9/55959/1",
+        "data/output/reconciliation/locations-reconciliation-log.json#Leipzig",
+        "http://www.wikidata.org/entity/Q2079 (Leipzig); frozen candidate location/Leipzig/Q2079"
+      ],
+      "label": "Leipzig",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q2079",
+      "subject": "Leipzig"
+    },
+    {
       "action": "correct",
       "decidedBy": "independent-verification-agent",
       "decisionId": "location/Lelystad/Q166065",
@@ -5082,6 +7029,23 @@
       "provenance": "reviewed by independent agents against the source and Wikidata on 2026-09-23 and adjudicated by the main instance after delegation by the operator, revisable",
       "qid": "Q11935",
       "subject": "Locarno"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "location/London/Q84",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/9/55959/293",
+        "klawiter:sourceOccurrence/location/11/55486/106",
+        "klawiter:sourceOccurrence/location/12/21143/32",
+        "klawiter:sourceOccurrence/location/15/54416/7",
+        "data/output/reconciliation/locations-reconciliation-log.json#London",
+        "http://www.wikidata.org/entity/Q84 (London); frozen candidate location/London/Q84"
+      ],
+      "label": "London",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q84",
+      "subject": "London"
     },
     {
       "action": "confirm",
@@ -5660,6 +7624,23 @@
     },
     {
       "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "location/Munchen/Q1726",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/11/55486/79",
+        "klawiter:sourceOccurrence/location/11/55486/87",
+        "klawiter:sourceOccurrence/location/27/44447/29",
+        "klawiter:sourceOccurrence/location/28/55387/88",
+        "data/output/reconciliation/locations-reconciliation-log.json#München",
+        "http://www.wikidata.org/entity/Q1726 (Munich); frozen candidate location/München/Q1726"
+      ],
+      "label": "Munich",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q1726",
+      "subject": "München"
+    },
+    {
+      "action": "confirm",
       "decidedBy": "independent-verification-agent",
       "decisionId": "location/Munster/Q2742",
       "evidence": [
@@ -5835,6 +7816,23 @@
     },
     {
       "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "location/New-York/Q60",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/6/53933/58",
+        "klawiter:sourceOccurrence/location/6/53933/59",
+        "klawiter:sourceOccurrence/location/9/55959/293",
+        "klawiter:sourceOccurrence/location/11/55486/106",
+        "data/output/reconciliation/locations-reconciliation-log.json#New York",
+        "http://www.wikidata.org/entity/Q60 (New York City); frozen candidate location/New York/Q60"
+      ],
+      "label": "New York City",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q60",
+      "subject": "New York"
+    },
+    {
+      "action": "confirm",
       "decidedBy": "independent-verification-agent",
       "decisionId": "location/Nicosia-Cyprus/Q3856",
       "evidence": [
@@ -5987,6 +7985,23 @@
     },
     {
       "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "location/Paris/Q90",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/11/55486/112",
+        "klawiter:sourceOccurrence/location/24/22034/21",
+        "klawiter:sourceOccurrence/location/24/22034/49",
+        "klawiter:sourceOccurrence/location/28/55387/94",
+        "data/output/reconciliation/locations-reconciliation-log.json#Paris",
+        "http://www.wikidata.org/entity/Q90 (Paris); frozen candidate location/Paris/Q90"
+      ],
+      "label": "Paris",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q90",
+      "subject": "Paris"
+    },
+    {
+      "action": "confirm",
       "decidedBy": "independent-verification-agent",
       "decisionId": "location/Philadelphia/Q1345",
       "evidence": [
@@ -6134,6 +8149,23 @@
       "provenance": "reviewed by independent agents against the source and Wikidata on 2026-09-23 and adjudicated by the main instance after delegation by the operator, revisable",
       "qid": "Q1085",
       "subject": "Prague"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "location/Praha/Q1085",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/34/37254/179",
+        "klawiter:sourceOccurrence/location/54/61144/270",
+        "klawiter:sourceOccurrence/location/92/60384/1",
+        "klawiter:sourceOccurrence/location/249/61529/138",
+        "data/output/reconciliation/locations-reconciliation-log.json#Praha",
+        "http://www.wikidata.org/entity/Q1085 (Prague); frozen candidate location/Praha/Q1085"
+      ],
+      "label": "Prague",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q1085",
+      "subject": "Praha"
     },
     {
       "action": "confirm",
@@ -6455,6 +8487,19 @@
     },
     {
       "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "location/RAga/Q1773",
+      "evidence": [
+        "data/output/reconciliation/locations-reconciliation-log.json#RĀ«ga",
+        "http://www.wikidata.org/entity/Q1773 (Riga); frozen candidate location/RĀ«ga/Q1773"
+      ],
+      "label": "Riga",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q1773",
+      "subject": "RĀ«ga"
+    },
+    {
+      "action": "confirm",
       "decidedBy": "independent-verification-agent",
       "decisionId": "location/Riga-b4d4433a/Q1773",
       "evidence": [
@@ -6476,6 +8521,23 @@
         "data/output/reconciliation/location-low-score-review.json#open-log-entry-assessment"
       ],
       "subject": "Saint-Aignan"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "location/Salzburg/Q34713",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/3/61194/3",
+        "klawiter:sourceOccurrence/location/6/53933/126",
+        "klawiter:sourceOccurrence/location/15/54416/52",
+        "klawiter:sourceOccurrence/location/15/54416/127",
+        "data/output/reconciliation/locations-reconciliation-log.json#Salzburg",
+        "http://www.wikidata.org/entity/Q34713 (Salzburg); frozen candidate location/Salzburg/Q34713"
+      ],
+      "label": "Salzburg",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q34713",
+      "subject": "Salzburg"
     },
     {
       "action": "confirm",
@@ -6721,6 +8783,23 @@
       "subject": "Soesterberg"
     },
     {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "location/Sofija/Q472",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/54/61144/262",
+        "klawiter:sourceOccurrence/location/150/55489/31",
+        "klawiter:sourceOccurrence/location/249/61529/130",
+        "klawiter:sourceOccurrence/location/259/61073/42",
+        "data/output/reconciliation/locations-reconciliation-log.json#Sofija",
+        "http://www.wikidata.org/entity/Q472 (Sofia); frozen candidate location/Sofija/Q472"
+      ],
+      "label": "Sofia",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q472",
+      "subject": "Sofija"
+    },
+    {
       "action": "reject",
       "decidedBy": "main-instance",
       "decisionId": "location/Sofija-Varna/reject",
@@ -6752,6 +8831,19 @@
         "subject": "Sofija, Varna"
       },
       "supersedesDecisionId": "location/Sofija-Varna/unresolved"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "location/Soul-T-ukpyolsi-Soul-si/Q8684",
+      "evidence": [
+        "data/output/reconciliation/locations-reconciliation-log.json#Soul T'ŭkpyŏlsi, Sŏul-si",
+        "http://www.wikidata.org/entity/Q8684 (Seoul); frozen candidate location/Soul T'ŭkpyŏlsi, Sŏul-si/Q8684"
+      ],
+      "label": "Seoul",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q8684",
+      "subject": "Soul T'ŭkpyŏlsi, Sŏul-si"
     },
     {
       "action": "confirm",
@@ -6815,6 +8907,40 @@
       "provenance": "reviewed by independent agents against the source and Wikidata on 2026-09-23 and adjudicated by the main instance after delegation by the operator, revisable",
       "qid": "Q49169",
       "subject": "Stamford, CT"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "location/Stockholm/Q1754",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/3/61194/42",
+        "klawiter:sourceOccurrence/location/3/61194/103",
+        "klawiter:sourceOccurrence/location/7/32168/1",
+        "klawiter:sourceOccurrence/location/17/50435/1",
+        "data/output/reconciliation/locations-reconciliation-log.json#Stockholm",
+        "http://www.wikidata.org/entity/Q1754 (Stockholm); frozen candidate location/Stockholm/Q1754"
+      ],
+      "label": "Stockholm",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q1754",
+      "subject": "Stockholm"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "location/Stuttgart/Q1022",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/9/55959/255",
+        "klawiter:sourceOccurrence/location/9/55959/282",
+        "klawiter:sourceOccurrence/location/11/55486/85",
+        "klawiter:sourceOccurrence/location/11/55486/99",
+        "data/output/reconciliation/locations-reconciliation-log.json#Stuttgart",
+        "http://www.wikidata.org/entity/Q1022 (Stuttgart); frozen candidate location/Stuttgart/Q1022"
+      ],
+      "label": "Stuttgart",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q1022",
+      "subject": "Stuttgart"
     },
     {
       "action": "unresolved",
@@ -7370,6 +9496,23 @@
     },
     {
       "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "location/Tokyo-consensus/Q1490",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/54/61144/290",
+        "klawiter:sourceOccurrence/location/103/59824/1",
+        "klawiter:sourceOccurrence/location/103/59824/6",
+        "klawiter:sourceOccurrence/location/103/59824/29",
+        "data/output/reconciliation/locations-reconciliation-log.json#Tokyo",
+        "http://www.wikidata.org/entity/Q1490 (Tokyo); frozen candidate location/Tokyo/Q1490"
+      ],
+      "label": "Tokyo",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q1490",
+      "subject": "Tokyo"
+    },
+    {
+      "action": "confirm",
       "decidedBy": "independent-verification-agent",
       "decisionId": "location/Toronto/Q172",
       "evidence": [
@@ -7835,6 +9978,23 @@
       "provenance": "reviewed by independent agents against the source and Wikidata on 2026-09-23 and adjudicated by the main instance after delegation by the operator, revisable",
       "qid": "Q3955",
       "subject": "Weimar"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "location/Wien/Q1741",
+      "evidence": [
+        "klawiter:sourceOccurrence/location/6/53933/142",
+        "klawiter:sourceOccurrence/location/9/55959/35",
+        "klawiter:sourceOccurrence/location/11/55486/66",
+        "klawiter:sourceOccurrence/location/11/55486/68",
+        "data/output/reconciliation/locations-reconciliation-log.json#Wien",
+        "http://www.wikidata.org/entity/Q1741 (Wien); frozen candidate location/Wien/Q1741"
+      ],
+      "label": "Wien",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "qid": "Q1741",
+      "subject": "Wien"
     },
     {
       "action": "confirm",
@@ -8786,6 +10946,614 @@
   "workDecisions": [
     {
       "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/11/SZDWRK.176",
+      "evidence": [
+        "klawiter:sourceText/11",
+        "data/output/reconciliation/candidates.json#work/11/SZDWRK.176",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.176",
+        "http://d-nb.info/gnd/1178599310"
+      ],
+      "label": "Emile Verhaeren",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/11",
+      "szdId": "SZDWRK.176"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/15/SZDWRK.35",
+      "evidence": [
+        "klawiter:sourceText/15",
+        "data/output/reconciliation/candidates.json#work/15/SZDWRK.35",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.35"
+      ],
+      "label": "Begegnungen mit Menschen, Büchern, Städten",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/15",
+      "szdId": "SZDWRK.35"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/1527/SZDWRK.131",
+      "evidence": [
+        "klawiter:sourceText/1527",
+        "data/output/reconciliation/candidates.json#work/1527/SZDWRK.131",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.131",
+        "http://d-nb.info/gnd/4436254-7"
+      ],
+      "label": "Maria Stuart",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/1527",
+      "szdId": "SZDWRK.131"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/17/SZDWRK.147",
+      "evidence": [
+        "klawiter:sourceText/17",
+        "data/output/reconciliation/candidates.json#work/17/SZDWRK.147",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.147",
+        "http://d-nb.info/gnd/7500623-6"
+      ],
+      "label": "Brasilien, ein Land der Zukunft",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/17",
+      "szdId": "SZDWRK.147"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/1725/SZDWRK.3",
+      "evidence": [
+        "klawiter:sourceText/1725",
+        "data/output/reconciliation/candidates.json#work/1725/SZDWRK.3",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.3",
+        "http://d-nb.info/gnd/4436253-5"
+      ],
+      "label": "Magellan",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/1725",
+      "szdId": "SZDWRK.3"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/1837/SZDWRK.131",
+      "evidence": [
+        "klawiter:sourceText/1837",
+        "data/output/reconciliation/candidates.json#work/1837/SZDWRK.131",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.131",
+        "http://d-nb.info/gnd/4436254-7"
+      ],
+      "label": "Maria Stuart",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/1837",
+      "szdId": "SZDWRK.131"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/1977/SZDWRK.174",
+      "evidence": [
+        "klawiter:sourceText/1977",
+        "data/output/reconciliation/candidates.json#work/1977/SZDWRK.174",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.174",
+        "http://d-nb.info/gnd/1196980950"
+      ],
+      "label": "Amerigo",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/1977",
+      "szdId": "SZDWRK.174"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/2294/SZDWRK.42",
+      "evidence": [
+        "klawiter:sourceText/2294",
+        "data/output/reconciliation/candidates.json#work/2294/SZDWRK.42",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.42",
+        "http://d-nb.info/gnd/112448115X"
+      ],
+      "label": "Romain Rolland. Der Mann und das Werk",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/2294",
+      "szdId": "SZDWRK.42"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/23/SZDWRK.41",
+      "evidence": [
+        "klawiter:sourceText/23",
+        "data/output/reconciliation/candidates.json#work/23/SZDWRK.41",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.41",
+        "http://d-nb.info/gnd/7846367-1"
+      ],
+      "label": "Castellio gegen Calvin oder Ein Gewissen gegen\n            die Gewalt",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/23",
+      "szdId": "SZDWRK.41"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/2472/SZDWRK.43",
+      "evidence": [
+        "klawiter:sourceText/2472",
+        "data/output/reconciliation/candidates.json#work/2472/SZDWRK.43",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.43"
+      ],
+      "label": "Sternstunden der Menschheit. Fünf historische Miniaturen\n            (1927)",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/2472",
+      "szdId": "SZDWRK.43"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/249/SZDWRK.139",
+      "evidence": [
+        "klawiter:sourceText/249",
+        "data/output/reconciliation/candidates.json#work/249/SZDWRK.139",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.139",
+        "http://d-nb.info/gnd/7853948-1"
+      ],
+      "label": "Brennendes Geheimnis",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/249",
+      "szdId": "SZDWRK.139"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/2524/SZDWRK.131",
+      "evidence": [
+        "klawiter:sourceText/2524",
+        "data/output/reconciliation/candidates.json#work/2524/SZDWRK.131",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.131",
+        "http://d-nb.info/gnd/4436254-7"
+      ],
+      "label": "Maria Stuart",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/2524",
+      "szdId": "SZDWRK.131"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/2567/SZDWRK.131",
+      "evidence": [
+        "klawiter:sourceText/2567",
+        "data/output/reconciliation/candidates.json#work/2567/SZDWRK.131",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.131",
+        "http://d-nb.info/gnd/4436254-7"
+      ],
+      "label": "Maria Stuart",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/2567",
+      "szdId": "SZDWRK.131"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/2572/SZDWRK.131",
+      "evidence": [
+        "klawiter:sourceText/2572",
+        "data/output/reconciliation/candidates.json#work/2572/SZDWRK.131",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.131",
+        "http://d-nb.info/gnd/4436254-7"
+      ],
+      "label": "Maria Stuart",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/2572",
+      "szdId": "SZDWRK.131"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/258/SZDWRK.195",
+      "evidence": [
+        "klawiter:sourceText/258",
+        "data/output/reconciliation/candidates.json#work/258/SZDWRK.195",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.195"
+      ],
+      "label": "Erstes Erlebnis. Vier Geschichten aus Kinderland",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/258",
+      "szdId": "SZDWRK.195"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/2591/SZDWRK.131",
+      "evidence": [
+        "klawiter:sourceText/2591",
+        "data/output/reconciliation/candidates.json#work/2591/SZDWRK.131",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.131",
+        "http://d-nb.info/gnd/4436254-7"
+      ],
+      "label": "Maria Stuart",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/2591",
+      "szdId": "SZDWRK.131"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/2598/SZDWRK.131",
+      "evidence": [
+        "klawiter:sourceText/2598",
+        "data/output/reconciliation/candidates.json#work/2598/SZDWRK.131",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.131",
+        "http://d-nb.info/gnd/4436254-7"
+      ],
+      "label": "Maria Stuart",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/2598",
+      "szdId": "SZDWRK.131"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/2601/SZDWRK.131",
+      "evidence": [
+        "klawiter:sourceText/2601",
+        "data/output/reconciliation/candidates.json#work/2601/SZDWRK.131",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.131",
+        "http://d-nb.info/gnd/4436254-7"
+      ],
+      "label": "Maria Stuart",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/2601",
+      "szdId": "SZDWRK.131"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/264/SZDWRK.198",
+      "evidence": [
+        "klawiter:sourceText/264",
+        "data/output/reconciliation/candidates.json#work/264/SZDWRK.198",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.198"
+      ],
+      "label": "Kleine Chronik. Vier Erzählungen (1929)",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/264",
+      "szdId": "SZDWRK.198"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/279/SZDWRK.39",
+      "evidence": [
+        "klawiter:sourceText/279",
+        "data/output/reconciliation/candidates.json#work/279/SZDWRK.39",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.39",
+        "http://d-nb.info/gnd/4255212-6"
+      ],
+      "label": "Schachnovelle",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/279",
+      "szdId": "SZDWRK.39"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/284/SZDWRK.163",
+      "evidence": [
+        "klawiter:sourceText/284",
+        "data/output/reconciliation/candidates.json#work/284/SZDWRK.163",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.163",
+        "http://d-nb.info/gnd/1129186180"
+      ],
+      "label": "Untergang eines Herzens",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/284",
+      "szdId": "SZDWRK.163"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/286/SZDWRK.180",
+      "evidence": [
+        "klawiter:sourceText/286",
+        "data/output/reconciliation/candidates.json#work/286/SZDWRK.180",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.180"
+      ],
+      "label": "Verwirrung der Gefühle. Drei Novellen",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/286",
+      "szdId": "SZDWRK.180"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/2887/SZDWRK.564",
+      "evidence": [
+        "klawiter:sourceText/2887",
+        "data/output/reconciliation/candidates.json#work/2887/SZDWRK.564",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.564"
+      ],
+      "label": "Das zukünftige Theater des Geistes",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/2887",
+      "szdId": "SZDWRK.564"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/289/SZDWRK.148",
+      "evidence": [
+        "klawiter:sourceText/289",
+        "data/output/reconciliation/candidates.json#work/289/SZDWRK.148",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.148",
+        "http://d-nb.info/gnd/7711238-6"
+      ],
+      "label": "Vierundzwanzig Stunden aus dem Leben einer\n            Frau",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/289",
+      "szdId": "SZDWRK.148"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/2986/SZDWRK.40",
+      "evidence": [
+        "klawiter:sourceText/2986",
+        "data/output/reconciliation/candidates.json#work/2986/SZDWRK.40",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.40",
+        "http://d-nb.info/gnd/1122746091"
+      ],
+      "label": "Balzac (1946)",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/2986",
+      "szdId": "SZDWRK.40"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/2987/SZDWRK.40",
+      "evidence": [
+        "klawiter:sourceText/2987",
+        "data/output/reconciliation/candidates.json#work/2987/SZDWRK.40",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.40",
+        "http://d-nb.info/gnd/1122746091"
+      ],
+      "label": "Balzac (1946)",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/2987",
+      "szdId": "SZDWRK.40"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/2988/SZDWRK.40",
+      "evidence": [
+        "klawiter:sourceText/2988",
+        "data/output/reconciliation/candidates.json#work/2988/SZDWRK.40",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.40",
+        "http://d-nb.info/gnd/1122746091"
+      ],
+      "label": "Balzac (1946)",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/2988",
+      "szdId": "SZDWRK.40"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/299/SZDWRK.38",
+      "evidence": [
+        "klawiter:sourceText/299",
+        "data/output/reconciliation/candidates.json#work/299/SZDWRK.38",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.38",
+        "http://d-nb.info/gnd/1136376275"
+      ],
+      "label": "Der begrabene Leuchter",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/299",
+      "szdId": "SZDWRK.38"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/3036/SZDWRK.3",
+      "evidence": [
+        "klawiter:sourceText/3036",
+        "data/output/reconciliation/candidates.json#work/3036/SZDWRK.3",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.3",
+        "http://d-nb.info/gnd/4436253-5"
+      ],
+      "label": "Magellan",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/3036",
+      "szdId": "SZDWRK.3"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/3043/SZDWRK.3",
+      "evidence": [
+        "klawiter:sourceText/3043",
+        "data/output/reconciliation/candidates.json#work/3043/SZDWRK.3",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.3",
+        "http://d-nb.info/gnd/4436253-5"
+      ],
+      "label": "Magellan",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/3043",
+      "szdId": "SZDWRK.3"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/3045/SZDWRK.3",
+      "evidence": [
+        "klawiter:sourceText/3045",
+        "data/output/reconciliation/candidates.json#work/3045/SZDWRK.3",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.3",
+        "http://d-nb.info/gnd/4436253-5"
+      ],
+      "label": "Magellan",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/3045",
+      "szdId": "SZDWRK.3"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/3053/SZDWRK.3",
+      "evidence": [
+        "klawiter:sourceText/3053",
+        "data/output/reconciliation/candidates.json#work/3053/SZDWRK.3",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.3",
+        "http://d-nb.info/gnd/4436253-5"
+      ],
+      "label": "Magellan",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/3053",
+      "szdId": "SZDWRK.3"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/3081/SZDWRK.3",
+      "evidence": [
+        "klawiter:sourceText/3081",
+        "data/output/reconciliation/candidates.json#work/3081/SZDWRK.3",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.3",
+        "http://d-nb.info/gnd/4436253-5"
+      ],
+      "label": "Magellan",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/3081",
+      "szdId": "SZDWRK.3"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/3158/SZDWRK.174",
+      "evidence": [
+        "klawiter:sourceText/3158",
+        "data/output/reconciliation/candidates.json#work/3158/SZDWRK.174",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.174",
+        "http://d-nb.info/gnd/1196980950"
+      ],
+      "label": "Amerigo",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/3158",
+      "szdId": "SZDWRK.174"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/35/SZDWRK.131",
+      "evidence": [
+        "klawiter:sourceText/35",
+        "data/output/reconciliation/candidates.json#work/35/SZDWRK.131",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.131",
+        "http://d-nb.info/gnd/4436254-7"
+      ],
+      "label": "Maria Stuart",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/35",
+      "szdId": "SZDWRK.131"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/3503/SZDWRK.34",
+      "evidence": [
+        "klawiter:sourceText/3503",
+        "data/output/reconciliation/candidates.json#work/3503/SZDWRK.34",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.34",
+        "http://d-nb.info/gnd/1024274039"
+      ],
+      "label": "Marie Antoinette",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/3503",
+      "szdId": "SZDWRK.34"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/371/SZDWRK.39",
+      "evidence": [
+        "klawiter:sourceText/371",
+        "data/output/reconciliation/candidates.json#work/371/SZDWRK.39",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.39",
+        "http://d-nb.info/gnd/4255212-6"
+      ],
+      "label": "Schachnovelle",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/371",
+      "szdId": "SZDWRK.39"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/4162/SZDWRK.34",
+      "evidence": [
+        "klawiter:sourceText/4162",
+        "data/output/reconciliation/candidates.json#work/4162/SZDWRK.34",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.34",
+        "http://d-nb.info/gnd/1024274039"
+      ],
+      "label": "Marie Antoinette",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/4162",
+      "szdId": "SZDWRK.34"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/4171/SZDWRK.34",
+      "evidence": [
+        "klawiter:sourceText/4171",
+        "data/output/reconciliation/candidates.json#work/4171/SZDWRK.34",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.34",
+        "http://d-nb.info/gnd/1024274039"
+      ],
+      "label": "Marie Antoinette",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/4171",
+      "szdId": "SZDWRK.34"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/4210/SZDWRK.34",
+      "evidence": [
+        "klawiter:sourceText/4210",
+        "data/output/reconciliation/candidates.json#work/4210/SZDWRK.34",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.34",
+        "http://d-nb.info/gnd/1024274039"
+      ],
+      "label": "Marie Antoinette",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/4210",
+      "szdId": "SZDWRK.34"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/47/SZDWRK.142",
+      "evidence": [
+        "klawiter:sourceText/47",
+        "data/output/reconciliation/candidates.json#work/47/SZDWRK.142",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.142"
+      ],
+      "label": "Silberne Saiten",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/47",
+      "szdId": "SZDWRK.142"
+    },
+    {
+      "action": "confirm",
       "decidedBy": "independent-verification-agent",
       "decisionId": "work/4916/SZDWRK.39",
       "evidence": [
@@ -8793,6 +11561,49 @@
       ],
       "subjectId": "klawiter:work/4916",
       "szdId": "SZDWRK.39"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/4975/SZDWRK.43",
+      "evidence": [
+        "klawiter:sourceText/4975",
+        "data/output/reconciliation/candidates.json#work/4975/SZDWRK.43",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.43"
+      ],
+      "label": "Sternstunden der Menschheit. Fünf historische Miniaturen\n            (1927)",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/4975",
+      "szdId": "SZDWRK.43"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/5117/SZDWRK.140",
+      "evidence": [
+        "klawiter:sourceText/5117",
+        "data/output/reconciliation/candidates.json#work/5117/SZDWRK.140",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.140",
+        "http://d-nb.info/gnd/4214396-2"
+      ],
+      "label": "Joseph Fouché",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/5117",
+      "szdId": "SZDWRK.140"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/5146/SZDWRK.187",
+      "evidence": [
+        "klawiter:sourceText/5146",
+        "data/output/reconciliation/candidates.json#work/5146/SZDWRK.187",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.187"
+      ],
+      "label": "Tolstoi",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/5146",
+      "szdId": "SZDWRK.187"
     },
     {
       "action": "confirm",
@@ -8813,6 +11624,167 @@
       ],
       "subjectId": "klawiter:work/56",
       "szdId": "SZDWRK.5"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/6356/SZDWRK.32",
+      "evidence": [
+        "klawiter:sourceText/6356",
+        "data/output/reconciliation/candidates.json#work/6356/SZDWRK.32",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.32"
+      ],
+      "label": "Tersites",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/6356",
+      "szdId": "SZDWRK.32"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/6360/SZDWRK.135",
+      "evidence": [
+        "klawiter:sourceText/6360",
+        "data/output/reconciliation/candidates.json#work/6360/SZDWRK.135",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.135",
+        "http://d-nb.info/gnd/4447446-5"
+      ],
+      "label": "Jeremias",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/6360",
+      "szdId": "SZDWRK.135"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/6424/SZDWRK.237",
+      "evidence": [
+        "klawiter:sourceText/6424",
+        "data/output/reconciliation/candidates.json#work/6424/SZDWRK.237",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.237"
+      ],
+      "label": "Emile Verhaeren: Helena’s Heimkehr",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/6424",
+      "szdId": "SZDWRK.237"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/7460/SZDWRK.130",
+      "evidence": [
+        "klawiter:sourceText/7460",
+        "data/output/reconciliation/candidates.json#work/7460/SZDWRK.130",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.130",
+        "http://d-nb.info/gnd/4651229-9"
+      ],
+      "label": "Brief einer Unbekannten",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/7460",
+      "szdId": "SZDWRK.130"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/774/SZDWRK.137",
+      "evidence": [
+        "klawiter:sourceText/774",
+        "data/output/reconciliation/candidates.json#work/774/SZDWRK.137",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.137",
+        "http://d-nb.info/gnd/4447449-0"
+      ],
+      "label": "Der Amokläufer",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/774",
+      "szdId": "SZDWRK.137"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/783/SZDWRK.132",
+      "evidence": [
+        "klawiter:sourceText/783",
+        "data/output/reconciliation/candidates.json#work/783/SZDWRK.132",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.132"
+      ],
+      "label": "Die Kette. Ein Novellenkreis",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/783",
+      "szdId": "SZDWRK.132"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/879/SZDWRK.131",
+      "evidence": [
+        "klawiter:sourceText/879",
+        "data/output/reconciliation/candidates.json#work/879/SZDWRK.131",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.131",
+        "http://d-nb.info/gnd/4436254-7"
+      ],
+      "label": "Maria Stuart",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/879",
+      "szdId": "SZDWRK.131"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/9/SZDWRK.165",
+      "evidence": [
+        "klawiter:sourceText/9",
+        "data/output/reconciliation/candidates.json#work/9/SZDWRK.165",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.165"
+      ],
+      "label": "Die Baumeister der Welt",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/9",
+      "szdId": "SZDWRK.165"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/911/SZDWRK.140",
+      "evidence": [
+        "klawiter:sourceText/911",
+        "data/output/reconciliation/candidates.json#work/911/SZDWRK.140",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.140",
+        "http://d-nb.info/gnd/4214396-2"
+      ],
+      "label": "Joseph Fouché",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/911",
+      "szdId": "SZDWRK.140"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/913/SZDWRK.34",
+      "evidence": [
+        "klawiter:sourceText/913",
+        "data/output/reconciliation/candidates.json#work/913/SZDWRK.34",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.34",
+        "http://d-nb.info/gnd/1024274039"
+      ],
+      "label": "Marie Antoinette",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/913",
+      "szdId": "SZDWRK.34"
+    },
+    {
+      "action": "confirm",
+      "decidedBy": "two-agent-consensus",
+      "decisionId": "work/914/SZDWRK.131",
+      "evidence": [
+        "klawiter:sourceText/914",
+        "data/output/reconciliation/candidates.json#work/914/SZDWRK.131",
+        "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.131",
+        "http://d-nb.info/gnd/4436254-7"
+      ],
+      "label": "Maria Stuart",
+      "provenance": "two-agent consensus verification 2026-12-18 (Verifier A + Verifier B)",
+      "subjectId": "klawiter:work/914",
+      "szdId": "SZDWRK.131"
     }
   ]
 }

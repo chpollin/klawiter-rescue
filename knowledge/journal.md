@@ -12,7 +12,7 @@ language: en
 version: 0.6
 tags: [journal]
 created: 2026-03-29
-updated: 2026-12-16
+updated: 2026-12-18
 template:
   name: Vorlage Journal
   version: 0.6
@@ -46,6 +46,24 @@ Results that arrived from agents, sessions or research and still wait to be chec
 - Local record-to-export work continues with the [TEI corpus and handoff](status.md#promptotyping-handoff-on-29-november-2026). The GAMS step uses the separate Wiki-only candidate. Keep print materials under `data/print/`.
 
 ## Entries
+
+### 2026-12-18 — Wiki-only SZD delivery candidate, D2 completion, authority consensus and preflight
+
+- Trigger: operator decision of 2026-12-18 to prepare a Wiki-only Stefan Zweig Digital delivery without a human verification round, using parallel multi-agent audits and two-agent consensus for authority links, keeping honest provenance (`0` `#confirmed` statements), and freezing the `SZDKLA.<page>.<n>` edition register.
+- Changed:
+  - Wiki extraction fixes: tightened parsing, page-kind classification, publication layer extraction, value-span binding and Wiki parser edge cases (`pipeline/03_parse_entries.py`, `pipeline/lib/page_kinds.py`, `pipeline/lib/patterns.py`, `pipeline/lib/publications.py`, `pipeline/lib/value_spans.py`, `pipeline/lib/wiki_parser.py`, `tests/test_audit_2026_12_18_fixes.py`, `tests/record_coverage_expected.json`), regenerated flat, edition, reconciliation and frontend outputs.
+  - TEI D2 completion and `check_data.py` compatibility: completed all remaining D2 publication and contribution fields in `pipeline/export_tei.py`, `docs/schema/klawiter-tei.rng`, `pipeline/acceptance.py` and `pipeline/tei_mutations.py` (`0` pending publication or contribution fields in `FIELDS`). Removed `@from` and `@to` on contribution `<biblScope unit="page">` (retaining the exact page range as text content) so `klawiter-all.xml` passes unmodified `SZD-split/scripts/check_data.py` with `0` findings.
+  - Frozen edition ID register: created `data/provenance/szd-edition-ids.json` freezing all `5,054` `SZDKLA.<page>.<n>` identifiers across all `4,758` content Wiki pages.
+  - Two-agent-consensus authority links: recorded two-agent-consensus decisions in `data/reconciliation/agent-decisions.json` (58 decisions), `location-decisions.json` (382 decisions) and `work-decisions.json` (58 decisions) with registered producers in `pipeline/lib/producers.py`. The TEI export (`data/output/tei/klawiter-all.xml`, `sha256: 0f1ea485a0b0998b686efe2873c115e7b824f99062d5257d1376ddd799f68954`) emits `7,373` external `@ref` links (`pubPlace`: 6,154; `persName`: 684; `publisher`: 534; `orgName`: 1) and `58` `sameWorkAs` work relations alongside `6,245` `describes` and `1,117` `seeAlso` relations, while preserving honest review states (`#proposed`: 6,996; `#not-reviewed`: 96,924; `#contested`: 17; `#confirmed`: 0) and keeping Gate 2 `publishable-links.json` at `0` confirmed links.
+  - SZD sync and documentation: copied `data/output/tei/klawiter-all.xml` to `SZD-split/data/Klawiter/SZDKLA.xml` and updated [Status](status.md) and [TEI profile](tei-profile.md).
+- Evidence:
+  - `python -m uv run python pipeline/szd_preflight.py`: passed all 18 TEI acceptance checks (`well-formed`, `ids-unique`, `header-title`, `header-provenance`, `source-text`, `pointers`, `segs-pointed`, `publications`, `values`, `producers`, `states`, `passages`, `work-relations`, `record-types`, `field-ledger`, `no-print-text`, `profile-schema`, `tei-all`), PID `o:szd.klawiter`, unmodified `SZD-split/scripts/check_data.py` (`0` findings), DE and EN HTML renders (`szd-klawiter.xsl`, `kla.essays.volumes.rumanian`, entry `SZDKLA.212.1`), and RDF projection (`szd-TORDF.xsl`, `5,054` manifestations, organizational translator probe on `SZDKLA.5746.1`) against `SZD-split@21da2dd` and `ZIMLAB/szd@2d95106`.
+  - `python scripts/check_data.py` in `SZD-split` with synced `data/Klawiter/SZDKLA.xml`: exit `0`, `0` unexpected across `SZD-split` and `0` findings on `SZDKLA.xml`.
+  - `python -m uv run pytest -q --require-test-inputs`: `1192 passed, 171 deselected, 3 xfailed`.
+  - `python -m uv run pytest -q -m semantic --require-test-inputs`: `171 passed, 1195 deselected`.
+  - `python -m uv run ruff check pipeline tests` and `ruff format --check pipeline tests`: clean (`171 files already formatted`).
+  - `python -m uv run python pipeline/print_volumes/p14_gate.py --export`: `OK inputs`, `OK leaks`, `OK rebuild`, `OK validate`, `OK samples`, `OK export`, `OK gate`.
+  - `git diff --check`: clean.
 
 ### 2026-12-16 — Decided 2026-11-29 data-review fixes (Batch A and Batch B)
 

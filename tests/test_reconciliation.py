@@ -90,16 +90,15 @@ def person_reconciliation() -> dict:
 def test_frozen_szd_index_and_work_links(
     reconciliation: dict, person_reconciliation: dict
 ) -> None:
-    """The three work decisions of the independent verification agent are
-    proposals; recorded by a person, the same decisions would publish."""
+    """The 58 work decisions of the LLM verification agents are proposals;
+    recorded by a person, the same decisions would publish."""
     assert len(parse_szd_work_index(Path(SZD_WORK_INDEX))) == 590
     assert reconciliation["publishable"]["works"] == {}
     works = person_reconciliation["publishable"]["works"]
-    assert {work_id: link["szdId"] for work_id, link in works.items()} == {
-        "klawiter:work/54": "SZDWRK.133",
-        "klawiter:work/56": "SZDWRK.5",
-        "klawiter:work/4916": "SZDWRK.39",
-    }
+    assert len(works) == 58
+    assert works["klawiter:work/54"]["szdId"] == "SZDWRK.133"
+    assert works["klawiter:work/56"]["szdId"] == "SZDWRK.5"
+    assert works["klawiter:work/4916"]["szdId"] == "SZDWRK.39"
 
 
 def _location_decisions() -> list[dict]:
@@ -130,8 +129,8 @@ def test_llm_agent_decisions_publish_no_place_link(
     reconciliation: dict, person_reconciliation: dict
 ) -> None:
     """Every place decision is an LLM agent's, so none publishes; the same
-    confirm and correct decisions by a person would. A subject with a
-    candidate but no decision, such as La Tour d'Aigues, publishes neither."""
+    confirm and correct decisions by a person would. All 382 locations now
+    carry LLM-agent decisions, and rejected or unresolved ones publish neither."""
     assert reconciliation["publishable"]["locations"] == {}
     states = reconciliation["decisions"]["decisionStates"]
     assert {item["producer"] for item in states.values()} == {"llm-agent"}
@@ -139,15 +138,13 @@ def test_llm_agent_decisions_publish_no_place_link(
         "proposed",
         "contested",
     }
+    locations = reconciliation["candidates"]["locations"]
+    assert len(locations) == 382
+    assert all(item.get("decision") is not None for item in locations)
     published = person_reconciliation["publishable"]["locations"]
     assert set(published) == _decided({"confirm", "correct"})
-    undecided = next(
-        item
-        for item in reconciliation["candidates"]["locations"]
-        if item["sourceLocation"] == "La Tour d'Aigues"
-    )
-    assert undecided["candidates"] and not undecided.get("decision")
-    assert "La Tour d'Aigues" not in published
+    for subject in _decided({"reject", "unresolved"}):
+        assert subject not in published
 
 
 def test_wrong_legacy_qids_are_replaced_fail_closed(
@@ -163,11 +160,15 @@ def test_wrong_legacy_qids_are_replaced_fail_closed(
 
 
 def test_agent_candidates_are_fail_closed(reconciliation: dict) -> None:
-    """101 frozen agent subjects join the review pool; without a single
-    decision nothing publishes and every subject queues."""
+    """101 frozen agent subjects join the review pool; 58 carry two-agent-consensus
+    proposals, nothing publishes without a human decision, and all 101 queue."""
     agents = reconciliation["candidates"]["agents"]
     assert len(agents) == 101
-    assert all(subject["decision"] is None for subject in agents)
+    decided = [subject for subject in agents if subject["decision"] is not None]
+    assert len(decided) == 58
+    assert {subject["decision"]["decidedBy"] for subject in decided} == {
+        "two-agent-consensus"
+    }
     assert reconciliation["publishable"]["agents"] == {}
     queued = {
         (case["entityType"], case["subject"])
@@ -636,9 +637,9 @@ def test_a_person_decides_the_compound_places(person_reconciliation: dict) -> No
             "two-places": "accepted",
         }
         assert name not in published
-    # Sofija alone rested on the test fixture, which confirms nothing since
-    # 2026-10-23; the compound decision rejects only the single-identity reading.
-    assert "Sofija" not in published
+    # Sofija now has its own two-agent-consensus decision (Q472), so when
+    # promoted to a person decision it publishes alongside the other components.
+    assert published["Sofija"]["qid"] == "Q472"
     assert published["Varna"]["qid"] == "Q6506"
     assert published["Bloemfontein"]["qid"] == "Q37701"
     assert published["Kaapstad (Capetown)"]["qid"] == "Q5465"
