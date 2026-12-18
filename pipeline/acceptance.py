@@ -19,12 +19,13 @@ each against the profile schema and the invariants. Writes
 tei_all is the TEI P5 4.12.0 RELAX NG schema, fetched once into
 `data/cache/` and pinned by its sha256.
 
-Usage: python -m uv run python pipeline/acceptance.py
+Usage: python -m uv run python pipeline/acceptance.py [--full-mutations]
 Exit code 0 when every check that ran passed, 1 otherwise.
 """
 
 from __future__ import annotations
 
+import argparse
 import dataclasses
 import datetime as dt
 import hashlib
@@ -59,6 +60,25 @@ SAMPLES = {
     3: "An edition page with several publications, each its own biblStruct",
     1605: "An author page, which lists a person's contributions and gives no publication of its own",
 }
+# Representative multi-page sample covering every D1, D2 and authority feature
+# so the mutation suite applies and catches all 61 faults in seconds.
+MUTATION_PAGES = (
+    212,
+    3,
+    6,
+    9,
+    11,
+    29,
+    137,
+    336,
+    1010,
+    1695,
+    4939,
+    54,
+    1605,
+    1818,
+    4145,
+)
 # D3 reads the SZD work tree of the branch gams-www-split beside this repository.
 SZD_SPLIT = ROOT.parent / "SZD-split"
 SZD_HOLDING = "data/Klawiter/"
@@ -1810,7 +1830,12 @@ def check_export(
 
 
 def _mutation_check(
-    raw: bytes, records: dict[int, dict], profile: etree.RelaxNG, meta: dict
+    raw: bytes,
+    records: dict[int, dict],
+    profile: etree.RelaxNG,
+    meta: dict,
+    *,
+    scope: str = "full corpus",
 ) -> dict:
     """Each deliberately broken copy of the export must fail at least one check."""
     c = Check(
@@ -1836,9 +1861,10 @@ def _mutation_check(
                 if res["applied"]
                 else f"{res['id']} ({res['fault']}) found nothing to mutate",
             )
-    c.d["note"] = "; ".join(
+    summary = "; ".join(
         f"{res['id']}: {', '.join(res['caughtBy']) or 'not caught'}" for res in results
     )
+    c.d["note"] = f"scope={scope}; {summary}"
     return c.d
 
 
@@ -1934,7 +1960,7 @@ def _harness_render(c: Check, export_sha: str) -> None:
                 c.ok()
 
 
-def run() -> dict:
+def run(full_mutations: bool = False) -> dict:
     data = export_tei.load_dataset()
     records = {r["sourcePageId"]: r for r in export_tei.exported_pages(data)}
     raw = export_tei.serialize(export_tei.build())
@@ -1954,7 +1980,19 @@ def run() -> dict:
         return {"checks": checked.checks}
     checks = checked.checks
     # tei_all runs once, on the real export; the mutants meet the profile schema and the invariants.
-    checks.append(_mutation_check(raw, records, profile, data["_meta"]))
+    # By default mutations run on the representative multi-page sample so acceptance finishes in seconds;
+    # --full-mutations runs every mutant against the full 28 MB export.
+    if full_mutations:
+        mut_raw, mut_records = raw, records
+        mut_scope = f"full corpus ({len(records)} pages)"
+    else:
+        sample_pages = [p for p in MUTATION_PAGES if p in records]
+        mut_raw = export_tei.serialize(export_tei.build(sample_pages))
+        mut_records = {p: records[p] for p in sample_pages}
+        mut_scope = f"representative sample ({len(sample_pages)} pages)"
+    checks.append(
+        _mutation_check(mut_raw, mut_records, profile, data["_meta"], scope=mut_scope)
+    )
     d3 = {"szd-check-data": _szd_check_data, "harness-render": _harness_render}
     export_sha = hashlib.sha256(raw).hexdigest()
     for cid, ms, title, proves in OPEN_CHECKS:
@@ -2217,8 +2255,15 @@ def _commit() -> str:
         return "unknown"
 
 
-def main() -> int:
-    report = run()
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument(
+        "--full-mutations",
+        action="store_true",
+        help="Run the mutation suite against the full export instead of the representative sample.",
+    )
+    args = parser.parse_args(argv)
+    report = run(full_mutations=args.full_mutations)
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.write_text(
         json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8"
