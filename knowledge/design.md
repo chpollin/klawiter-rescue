@@ -163,6 +163,8 @@ The explorer is a Distant Reading surface over one local snapshot. Record-level 
 
 ### Operator feedback
 
+2026-12-19, local curation, publication scope. “nimm die 44 titellücken als beispiel.” The local title view places the publication selector, source passage and proposed reading together. Confirmation applies to the title alone. A reviewer can defer an unclear case.
+
 On 29 November 2026 the operator described the earlier explorer as “zu viele Ebenen, das User Interface passt nicht, zu viel Text”. The revised entry puts the selected field and its source in the first viewport and moves corpus totals into the overview. That response produced a field-centred local prototype. In the subsequent discussion the operator limited the explorer to aggregate visualisation and assigned record-level review, correction and export to the Rescue Tool. The prototype remains available through existing record links. The approved layout uses the full desktop width, places the print comparison to the left and offers a field selector on mobile. The generated layout images illustrate design only. The browser uses the local data export.
 
 On the same day the operator saw the first cut of the holdings map and asked for a page of its own. In his words it needs „noch mehr Funktionalitäten“ for „ein Gesamtmonitoring über den Gesamtdatenbestand“, to aggregate, to explore and to combine „die Sammlungen nach bestimmten Kriterien“. The holdings page answers this request. Its acceptance is open.

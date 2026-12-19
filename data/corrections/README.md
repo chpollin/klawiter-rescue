@@ -2,6 +2,14 @@
 
 Place reviewed curation export documents here as JSON files. The files and their Git history are the released decision record. The browser stores a local editing session and exports a document; importing that document into this directory is a separate repository change. The [frontend contract](../../knowledge/frontend-architecture.md) explains the interface, and [data contracts](../../knowledge/data.md) explain provenance and review states.
 
+## Missing publication titles
+
+On the local reader, open **Data Quality → Review missing publication titles** or `#titles`. Compare the bibliographic unit with its Wiki passage. Select or type the title exactly, then choose **Confirm title**. **Defer** leaves the publication open for later review. **Reset decision** removes the local choice. Download the confirmed titles as JSON before changing browser, machine or port. A browser choice alone does not change the dataset.
+
+The export uses `titlePatchVersion: 1`. Every addition identifies one Wiki page, publication, frozen TEI ID and SHA-256 of the raw source slice. The new value must occur exactly once inside the corresponding displayed passage. Stage 05 refuses duplicates, stale evidence, unknown identities and attempts to overwrite titles. The recorded editor role and UTC timestamp document the decision. They do not authenticate the file. Verify its origin and the actual editorial decision before release.
+
+Check the export with the [local commands](../../pipeline/README.md#publication-title-review). Only reviewed files belong under `data/corrections/titles/`, one JSON file per batch. Do not copy test exports there. A repeated download includes all confirmed decisions still in the queue. After release, rebuild before exporting another batch. Correct a released decision by reviewing the existing record in Git. A second addition for the same publication stops the build.
+
 ## Field corrections
 
 The interface exports `patchVersion: 2` with a `patches` array. This illustrative shape is not a released bibliographic decision:

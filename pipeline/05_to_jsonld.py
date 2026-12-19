@@ -58,6 +58,7 @@ from lib.publications import (
     review_flag_codes,
 )
 from lib.reconciliation import decision_key
+from lib.title_patches import apply_title_patches
 from lib.translations import translation_statements
 from lib.value_spans import display_form, record_evidence
 from lib.vocabulary import CONTEXT, SCHEMA_TYPE_MAP, to_rdf_entry
@@ -1254,6 +1255,9 @@ def main():
             # A frontend title key resolves like a link: main namespace only.
             if title and pid and e.get("pageNamespace") == 0:
                 title_to_pid[title] = pid
+
+    if additions := apply_title_patches(non_redirect_entries, publication_layers):
+        log.info("Released publication titles: %d", additions)
 
     for row, e in zip(rows, entries, strict=True):
         if e.get("isRedirect"):

@@ -1,0 +1,81 @@
+@layer titles {
+  .title-review {
+    max-inline-size: 41rem;
+    font: 1rem/1.45 var(--font-sans);
+    overflow-wrap: anywhere;
+  }
+
+  .title-review > div {
+    display: grid;
+    gap: var(--sz-space-2);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .title-review :is(select, textarea, button) {
+    font: inherit;
+    border: 1px solid var(--sz-border-control);
+    border-radius: var(--sz-radius);
+    background-color: var(--sz-white);
+    color: var(--sz-text);
+    min-inline-size: 0;
+  }
+
+  .title-review textarea { resize: vertical; }
+
+  .title-review :is(button, select) { cursor: pointer; }
+
+  .title-review :is(button, label) {
+    color: var(--sz-burgundy);
+    font-weight: 600;
+  }
+
+  #title-source {
+    font-family: var(--font-serif);
+    border-inline-start: 4px solid var(--sz-gold-dark);
+  }
+
+  #title-confirm:enabled {
+    background-color: var(--sz-burgundy);
+    color: var(--sz-cream);
+  }
+
+  .title-review button:disabled {
+    border-style: dashed;
+    color: var(--sz-text-light);
+    cursor: default;
+  }
+
+  .title-review button:enabled:hover { text-decoration: underline; }
+
+  .title-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sz-space-2);
+    align-items: center;
+  }
+
+
+  .title-review p:empty { display: none; }
+
+  #title-error, #title-warning { color: var(--sz-alert-bad); }
+}
+/* The reader's unlayered universal reset zeroes every margin and padding. */
+.title-review { margin-inline: auto; }
+.title-review :is(select, textarea, button) { padding: .375rem .625rem; }
+.title-review .page-title {
+  font-size: clamp(1.125rem, 5vw, 1.75rem);
+  margin-block-end: var(--sz-space-2);
+}
+.title-row:last-child { margin-block-start: var(--sz-space-3); }
+.title-row span { margin-inline-end: auto; }
+#title-imprint {
+  font-size: 1.15rem;
+  color: var(--sz-gold-dark);
+  margin-block-start: var(--sz-space-1);
+}
+@media (max-width: 40rem) {
+  .title-review { margin-block-start: -1rem; }
+  #title-source { block-size: 8rem; }
+}
+.title-review a { text-decoration: underline; }
+.title-review :focus-visible { outline: 3px solid var(--sz-focus); outline-offset: 2px; }

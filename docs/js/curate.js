@@ -28,7 +28,7 @@ const Curate = {
     const container = document.getElementById('view-page');
     container.innerHTML = '<div class="loading-indicator"><div class="loading-spinner"></div><p>Loading quality data…</p></div>';
     Promise.all([Edit.loadTriage(), Edit.loadReconciliation()]).then(() => {
-      this._build(container);
+      if (location.hash === '#' + App.QUALITY_ROUTE) this._build(container);
     });
   },
 
@@ -37,6 +37,7 @@ const Curate = {
       <div class="page-content page-content-full curate-page">
         <p class="curate-back"><a href="#docs/quality">&larr; Back to Documentation</a></p>
         <h1 class="page-title">Data Quality</h1>
+        ${App.state.isLocal ? '<p><a href="#titles">Review missing publication titles</a></p>' : ''}
         <div id="curate-status">${this._statusPanel()}</div>
         <h2 class="curate-section-heading">Field completeness by entry type</h2>
         <p class="curate-hint">Share of entries carrying a value.</p>

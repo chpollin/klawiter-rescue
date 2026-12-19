@@ -436,6 +436,22 @@ const App = {
       return;
     }
 
+    if (hash === 'titles' && this.state.isLocal) {
+      this._resetSearchState();
+      const panel = document.createElement('section');
+      panel.className = 'title-review';
+      panel.innerHTML = '<h1 class="page-title">Publication titles</h1><div role="status">Loading passages…</div>';
+      document.getElementById('view-page').replaceChildren(panel);
+      this.showView('page', { focus: false });
+      this._focusViewStart();
+      import('./title-review.js').then(({ review }) => {
+        if (panel.isConnected && location.hash === '#titles') return review(panel);
+      }).catch(() => {
+        panel.lastElementChild.textContent = 'Could not load the local title list. Check the local export and reload this page.';
+      });
+      return;
+    }
+
     // Data-quality workbench (curation view), rendered in the page frame
     if (hash === this.QUALITY_ROUTE) {
       this._resetSearchState();
@@ -1097,6 +1113,7 @@ const App = {
     if (titles[view]) { document.title = titles[view]; return; }
     if (view === 'page') {
       const hash = location.hash.slice(1);
+      if (hash === 'titles' && this.state.isLocal) { document.title = `Publication titles — ${base}`; return; }
       if (hash === this.QUALITY_ROUTE) { document.title = `Data Quality \u2014 ${base}`; return; }
       const labels = { docs: 'Documentation' };
       const page = hash.split('/')[0];

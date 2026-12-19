@@ -584,6 +584,31 @@ test('a page-level review flag stands at the field it names', () => {
   assert.doesNotMatch(layeredHtml.slice(0, start), /misreading/);
 });
 
+test('a released publication title has its own evidence even when it repeats the page title', () => {
+  const title = 'Schack, Amok och andra noveller';
+  const entry = { sourcePageId: 4376, title,
+    fullBibliographicEntry: '[1943]: Skoglunds Bokförlag, Stockholm\n\n' + title };
+  const pub = { id: 'klawiter:publication/4376-1943-a', title, year: 1943,
+    reviewStatus: 'proposed', provenance: { title: 'editor', year: 'regex' },
+    valueSpans: { title: [{ value: title, textStart: 40, textEnd: 71 }],
+      year: [{ value: '1943', textStart: 1, textEnd: 5 }] } };
+  const detail = detailCtx(entry);
+  assert.equal(detail.publicationLabel(pub, entry), '1943, ' + title);
+  const html = detail._publicationSection(pub, entry, 0, false);
+  assert.match(html, /data-provenance-for="title">Schack, Amok och andra noveller<button[^>]*rc-producer-person/);
+  assert.match(html, /edition proposed/);
+  const value = detail._valueChain('title', entry, { pub, text: title });
+  assert.equal(value.state, 'confirmed');
+  assert.equal(value.stateText, 'publication title confirmed by a person; edition proposed');
+  assert.deepEqual(value.chain.passage, { textStart: 40, textEnd: 71 });
+  const contested = detailCtx(entry, {}, { Edit: editStub({ openClaimOnValue: (_, v) => v === title }) });
+  assert.equal(contested._valueChain('title', entry, { pub, text: title }).state, 'contested');
+  const edition = { ...pub, editionStatement: editionPage().publications[0].editionStatement };
+  assert.match(detail._publicationRows(edition, entry).join(''), /data-provenance-for="title"[^]*rc-producer-person/);
+  pub.provenance.title = 'regex';
+  assert.equal(detail.publicationLabel(pub, entry), '1943');
+});
+
 test('a publication names whether its edition is confirmed or proposed', () => {
   const entry = editionPage();
   entry.publications[0].reviewStatus = 'confirmed';

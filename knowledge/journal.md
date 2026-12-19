@@ -36,6 +36,12 @@ Deferred (outside the 2026-12-18 Wiki-only SZD delivery):
 
 ## Entries
 
+### 2026-12-19 — Local review of missing publication titles
+
+The first [title queue](frontend-architecture.md#eil-curation-interface) contained 44 publications on 42 Wiki pages. Five agent readings had a unique literal match in the publication passage. On page 760 the heading “Volumes” separates the proposed title from the extracted publication block. It remains a source-boundary question. For page 4376 the title appears in plain text where the parser expects markup or quotation marks.
+
+An isolated trial replayed a browser export through stage 05 for the Stockholm volume. The new title pointed to its source segment in TEI and appeared in the local RDF. The review queue fell to 43. No trial decision entered the release store in the working repository. The public bibliography and the operator’s GAMS object still require a separate release of any real corrections.
+
 ### 2026-12-19 — Loading the public reader
 
 The public dataset matched the local file. The reader now preloads the dataset and displays a status until the record maps are ready. The [startup check](frontend-architecture.md#architecture) used delayed delivery on desktop and a mobile HTTP 503 followed by a keyboard retry. The requested page 4376 opened without a second request for the same attempt. An independent clean checkout reproduced the archived source inventory. On the laptop the raw files differed only in line endings and were left unchanged.

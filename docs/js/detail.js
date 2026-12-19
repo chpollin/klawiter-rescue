@@ -239,15 +239,22 @@ const Detail = {
     if (ctx.pending) return { state: 'edited', stateText: 'edited in this session, not yet saved' };
     const parts = [];
     let state = 'not-reviewed';
-    const claim = ctx.contestedValue != null && typeof Edit !== 'undefined'
-      && typeof Edit.openClaimOnValue === 'function' ? Edit.openClaimOnValue(entry, ctx.contestedValue) : null;
+    const editedTitle = key === 'title' && ctx.pub?.provenance?.title === 'editor';
+    const subject = ctx.contestedValue ?? (editedTitle ? ctx.pub.title : null);
+    const claim = subject != null && typeof Edit !== 'undefined'
+      && typeof Edit.openClaimOnValue === 'function' ? Edit.openClaimOnValue(entry, subject) : null;
     if (claim) {
       state = 'contested';
       parts.push('contested: an open claim stands with its evidence in this card');
     }
     const review = entry.review;
     const fields = (review && review.fields) || {};
-    if (fields[key] && key !== 'location' && key !== 'places') {
+    if (editedTitle) {
+      if (!claim) {
+        state = 'confirmed';
+        parts.push('publication title confirmed by a person');
+      }
+    } else if (fields[key] && key !== 'location' && key !== 'places') {
       const producer = this.decisionProducer(review);
       parts.push(`${this._actionLabel(review, key)}${producer ? `, ${producer}` : ''}`);
       if (state !== 'contested') state = (review.fieldStates || {})[key] || review.status || 'proposed';
@@ -259,7 +266,7 @@ const Detail = {
     }
     if (ctx.pub && ctx.pub.reviewStatus) {
       parts.push(`edition ${ctx.pub.reviewStatus}${ctx.pub.reviewProducer === 'llm-agent'
-        ? ', LLM agent review, no person' : ''}; the value itself is not reviewed`);
+        ? ', LLM agent review, no person' : ''}${editedTitle ? '' : '; the value itself is not reviewed'}`);
     }
     if (!parts.length) parts.push('not reviewed');
     return { state, stateText: parts.join('; ') };
@@ -1147,10 +1154,15 @@ const Detail = {
     </section>`;
   },
 
+  // A released title has its own evidence even when the page uses the same wording.
+  _showPublicationTitle(pub, entry) {
+    return pub.title && (pub.title !== entry.title || pub.provenance?.title === 'editor');
+  },
+
   /** The publication label keeps each independently located value tied to its own passage. */
   _headingValue(pub, entry, index) {
     const key = pub.editionStatement ? 'editionStatement'
-      : (pub.title && pub.title !== entry.title ? 'title' : 'year');
+      : (this._showPublicationTitle(pub, entry) ? 'title' : 'year');
     const part = (field, label, text, ctx) => {
       const r = this._rowModel(label, [{ html: esc(text), text, label: ctx ? undefined : label, ctx }], field, entry,
         { pub, scope: `pub${index}-head` });
@@ -1169,11 +1181,12 @@ const Detail = {
       };
       const titleSpan = located('title', pub.title);
       const yearSpan = year == null ? null : located('year', year);
-      if (titleSpan && yearSpan) {
+      if ((titleSpan && yearSpan) || pub.provenance?.title === 'editor') {
         const titlePart = part('title', 'Title', pub.title);
+        if (year == null) return { html: `Undated, ${titlePart.html}`, slot: titlePart.slot };
         const yearPart = part('year', 'Year of publication', String(year));
         const rawSpan = pub.yearRaw && located('yearRaw', pub.yearRaw);
-        const sharedYear = rawSpan && rawSpan.textStart === yearSpan.textStart && rawSpan.textEnd === yearSpan.textEnd
+        const sharedYear = rawSpan && yearSpan && rawSpan.textStart === yearSpan.textStart && rawSpan.textEnd === yearSpan.textEnd
           && pub.provenance?.yearRaw === pub.provenance?.year;
         const yearHtml = sharedYear ? `<span data-provenance-for="yearRaw">${yearPart.html}</span>` : yearPart.html;
         return { html: `${yearHtml}, ${titlePart.html}`, slot: yearPart.slot + titlePart.slot };
@@ -1226,7 +1239,7 @@ const Detail = {
     const year = pub.yearRaw || pub.year;
     const label = year == null ? 'Undated' : String(year);
     if (pub.editionStatement) return `${label}, ${pub.editionStatement}`;
-    if (pub.title && pub.title !== entry.title) return `${label}, ${pub.title}`;
+    if (this._showPublicationTitle(pub, entry)) return `${label}, ${pub.title}`;
     return label;
   },
 
@@ -1279,7 +1292,7 @@ const Detail = {
     };
 
     // The title stands as a row wherever the heading did not already take it.
-    if (pub.title && pub.title !== entry.title && pub.editionStatement) {
+    if (this._showPublicationTitle(pub, entry) && pub.editionStatement) {
       put('Title', `<span${titleAttrs(pub, pub.title)}>${esc(pub.title)}</span>`, 'title', { text: pub.title });
     }
     put('Language', this._languageValue(pub), 'language',

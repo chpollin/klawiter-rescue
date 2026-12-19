@@ -58,6 +58,7 @@ POSTPROCESSORS = (
     ),
     Step("triage", "build_triage.py", "Build Expert-in-the-Loop review hints"),
     Step("patches", "apply_patches.py", "Apply reviewed correction patches"),
+    Step("titles", "title_review.py", "Refresh the local publication title queue"),
     Step(
         "vocab",
         "build_vocab_pages.py",

@@ -582,6 +582,8 @@ def _expected_structs(
                 for c in claimed
             ):
                 state = "contested"
+            elif field == "title" and prov.get("title") == "editor":
+                state = "confirmed"
             elif sf in states:
                 flat_val = str(rec.get(sf, ""))
                 if flat_val == text or (

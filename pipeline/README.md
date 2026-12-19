@@ -15,7 +15,7 @@ python -m uv run python pipeline/run_pipeline.py --from-stage 03 --to-stage gate
 python -m uv run python pipeline/run_pipeline.py --llm-mode off
 ```
 
-The runner executes `01`, `01v`, `02`, `03`, `03b`, `03c`, `04`, `gate1`, `gate1v`, `gate2`, `05`, and `06`. Stage `01v` invokes the dump-to-extract census. The default post-processing order is `verify`, `census`, `provenance`, `triage`, `patches`, `vocab`, and `gate2v`; `vocab` runs `build_vocab_pages.py`. The runner stops on a nonzero child-process exit. Reported bibliographic issues may remain even when a run completes.
+The runner executes `01`, `01v`, `02`, `03`, `03b`, `03c`, `04`, `gate1`, `gate1v`, `gate2`, `05`, and `06`. Stage `01v` invokes the dump-to-extract census. The default post-processing order is `verify`, `census`, `provenance`, `triage`, `patches`, `titles`, `vocab`, and `gate2v`; `vocab` runs `build_vocab_pages.py`. The runner stops on a nonzero child-process exit. Reported bibliographic issues may remain even when a run completes.
 
 `--from-stage` and `--to-stage` accept the main stage IDs declared in [run_pipeline.py](run_pipeline.py), including `01v`. Post-processors are not range endpoints. A partial run requires the earlier artifacts it consumes; it does not prove a complete rebuild. Numeric positional stage arguments are unsupported.
 
@@ -107,6 +107,15 @@ Run `uv run --locked python pipeline/curation_case_529.py` after generating the 
     uv run --locked python pipeline/szd_pilot.py --review212 data/print/derived/curation/entry-212/review.sqlite3
 
 The pilot produces `selection.json`, `SZDKLA.xml`, a standards RDF graph at `SZDKLA.rdf.xml` and a checksum report. The separate SZD search RDF remains at `rdf/pilot/SZDKLA.rdf.xml`. Both graphs are kept under a new directory in `data/cache/szd-pilot`. It uses the stable edition register and the existing offline SZD harness. The optional journal is read-only. It must match the Wiki projection used for the pilot. The TEI contains only Wiki-sourced material. See the [profile](../knowledge/tei-profile.md#registered-editions-and-selected-values) for the review boundary.
+
+## Publication title review
+
+The full run refreshes `docs/local/title-review.json`. To regenerate only the queue from a current build, or check a downloaded batch without changing any record, run the respective command.
+
+    uv run --locked python pipeline/title_review.py
+    uv run --locked python pipeline/title_review.py --check PATH_TO_DOWNLOAD.json
+
+Serve `docs/` on loopback and open `#titles`. Follow the [release contract](../data/corrections/README.md#missing-publication-titles). After a reviewed batch enters the store, run the full pipeline and export the Wiki TEI again. Compare the changed publication IDs, field evidence and remaining gaps. The SZD transfer and Cirilo ingest remain separate actions.
 
 ## Local SZD staging preflight
 

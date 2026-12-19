@@ -499,7 +499,8 @@ def _application(
 
 def _header(tei: ET.Element, meta: dict) -> None:
     """The header after the Stefan Zweig Digital pattern."""
-    header = _el(tei, "teiHeader")
+    header = ET.Element(_t("teiHeader"))
+    tei.insert(0, header)
     file_desc = _el(header, "fileDesc")
     title_stmt = _el(file_desc, "titleStmt")
     _el(
@@ -1081,6 +1082,8 @@ def _publications_from_layer(
                 for c in claimed
             ):
                 state = "contested"
+            elif field == "title" and prov.get(field) == "editor":
+                state = "confirmed"
             elif sf in flat_states:
                 flat_val = str(rec.get(sf, ""))
                 if flat_val == text or (
@@ -1399,7 +1402,6 @@ def render_records(
     needs_editor = meta.get("reviewedCase") or any(
         "editor" in rec.get("_provenance", {}).values() for rec in records
     )
-    _header(tei, meta | {"reviewedCase": needs_editor})
     body = _el(_el(_el(tei, "text"), "body"), "listBibl", type="publications")
     stand_off = _el(tei, "standOff")
     sources = _el(stand_off, "listBibl", type="sources")
@@ -1416,6 +1418,10 @@ def render_records(
         vals = Values(src)
         pub_ids: list[str] = []
         layer = publication_layer(rec["sourcePageId"])
+        if not needs_editor:
+            needs_editor = any(
+                pub.get("provenance", {}).get("title") == "editor" for pub in layer
+            )
         if rec["wikiPageKind"] == AUTHOR_KIND:
             person_id = _person(persons, rec, vals)
             pub_ids = [person_id] + _publications_from_layer(
@@ -1519,6 +1525,7 @@ def render_records(
         stand_off.append(persons)
     if len(relations):
         stand_off.append(relations)
+    _header(tei, meta | {"reviewedCase": needs_editor})
     _indent(tei)
     return tei
 

@@ -12,7 +12,7 @@ language: en
 version: 1.1
 tags: [pipeline, reproducibility, provenance]
 created: 2026-03-29
-updated: 2026-10-24
+updated: 2026-12-19
 authors: [Christopher Pollin]
 template:
   name: Vorlage Architecture
@@ -60,7 +60,7 @@ The runner terminates on the first error. Paths come exclusively from `pipeline/
 | `05` | classified data, publishable links | produce JSON-LD and frontend data | `klawiter.jsonld`, `klawiter.json` |
 | `06` | JSON-LD | produce schema and quality report | `quality-report.json` |
 
-Thereafter follow round-trip verification, census, provenance projection, triage, patch replay, the generation of the dereferenceable vocabulary term pages together with the index page (both deterministic from the term register `docs/vocab/klawiter.ttl`, grouped by its banner sections) and the final Gate 2 check.
+Thereafter follow round-trip verification, census, provenance projection, triage, page patch replay, local title queue generation, the generation of the dereferenceable vocabulary term pages together with the index page (both deterministic from the term register `docs/vocab/klawiter.ttl`, grouped by its banner sections) and the final Gate 2 check.
 
 ## Extraction and Encoding
 
@@ -101,6 +101,8 @@ Stage 05 also builds the publication- and contribution-scoped layer of the front
 `docs/data/reconciliation.json` is a deterministic projection of candidates, decisions, open claims and edition claims. Run timestamps are held only in audit and manifest artifacts and do not alter this public data file.
 
 ## Patch Replay
+
+Stage 05 binds [released publication titles](../data/corrections/README.md#missing-publication-titles) to the fresh publication layer before writing the page files. An accepted title gets its own span and editor provenance. The TEI export records confirmation on the title while preserving the publication’s status and any applicable dispute. The original Wiki text and page heading stay intact. The `titles` step rebuilds the local queue from publications still missing a title. Suggestions in `pipeline/data/title-suggestions.json` are agent proposals bound to a source hash. They never enter the export by themselves.
 
 `pipeline/apply_patches.py` applies released field corrections from `data/corrections/`. Reconciliation patches are read in during the Gate 2 rebuild. Field replay checks the versioned envelope, permitted fields/actions, positive integer targets and timezone-aware timestamps. Malformed inputs or unknown targets fail before frontend persistence; old-value drift is reported but remains authoritative replay. It does not independently verify a field patch against source evidence. Reconciliation has its separate subject/evidence contract. See the [patch-store contract](../data/corrections/README.md). Canonical field-correction propagation remains open.
 
