@@ -12,7 +12,7 @@ language: en
 version: 0.6
 tags: [journal]
 created: 2026-03-29
-updated: 2026-12-18
+updated: 2026-12-19
 template:
   name: Vorlage Journal
   version: 0.6
@@ -25,10 +25,6 @@ template:
 
 Results that arrived from agents, sessions or research and still wait to be checked, integrated or rejected. Before using a point, check its source and its current target, integrate durable content into the responsible document, record the transition in a new entry below and remove the point. Accepted future work goes into [Plan](plan.md).
 
-Active (Wiki-only SZD delivery, D4):
-
-- GAMS Staging Cirilo ingest and read-back of `o:szd.klawiter` (datastreams, DE/EN rendering via `szd-klawiter.xsl`, RDF projection via `szd-TORDF.xsl` and search). Target: [Plan](plan.md#program-from-2026-10-30), D4.
-
 Deferred (outside the 2026-12-18 Wiki-only SZD delivery):
 
 - Decision `E6` of the acceptance view (`pipeline/acceptance.py`, human content check on sample pages 212 and 3) has no recorded human reading; under the 2026-12-18 operator decision, the Wiki-only delivery proceeds via parallel multi-agent audits without a human verification round.
@@ -39,6 +35,14 @@ Deferred (outside the 2026-12-18 Wiki-only SZD delivery):
 - External session drafts: drafts from the 2026-10-30 session (`audit-pipeline/`, outside the repository) for the Promptotyping case study, chapter 3, DIA-XAI proposal (RQ3 to RQ5) and observation log await review as statement lists if still present there. Target: [Plan](plan.md#program-from-2026-10-30).
 
 ## Entries
+
+### 2026-12-19 — Wiki bibliography on production
+
+The operator confirmed the direct ingest. The German and English views responded. The production TEI matched the SZD branch `gams-www-split` at `ab451ca5` after XML parsing and whitespace normalization. The saved production RDF response contained the fallback message and yielded no triples. The linked stylesheet already contained the Klawiter template. The time at which the server applied that stylesheet remains unknown.
+
+The [read-back check](testing.md#szd-read-back) rejects this response. The local transform yielded 5,054 manifestations, all with search text and collection membership. SHACL passed. The 44 untitled publications on 42 pages would all fail the production query’s final filter in a local replay with the candidates supplied directly. The live query did not yet include the graph.
+
+The source passage for `SZDKLA.4376.1` names the volume *Schack, Amok och andra noveller* before its contents. The edition title is empty in TEI. A page heading alone is insufficient evidence for a correction. Compare the individual publication against the passage and preserve the original source. [Plan](plan.md) records the remaining server work.
 
 ### 2026-12-18 — Wiki-only SZD delivery candidate, D2 completion, authority consensus and preflight
 

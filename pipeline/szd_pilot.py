@@ -20,23 +20,23 @@ import export_tei
 from acceptance import SZD_SPLIT, XML_ID, T, _profile, _tei_all, check_export
 from curation_case_212 import selected_wiki_record, validate_graph
 from lxml import etree
-from pyshacl import validate
 from rdflib import DCTERMS, RDF, Graph, Namespace, URIRef
 from szd_preflight import (
     DEFAULT_WWW,
     PID,
     RDF_ABOUT,
+    SEARCH_SHAPES,
     _check_szd,
     _digest,
     _git,
     _ingest_ids,
     _rdf_ids,
+    _validate_rdf,
 )
 
 PAGES = (212, 54, 5746)
 ROOT = export_tei.ROOT
 REGISTER = ROOT / "data/provenance/szd-pilot-edition-ids.json"
-SEARCH_SHAPES = ROOT / "data/schema/szd-pilot-shapes.ttl"
 STANDARD_SHAPES = ROOT / "data/schema/szd-pilot-standard-shapes.ttl"
 DEFAULT_OUT = ROOT / "data/cache/szd-pilot"
 SZDO_TERMS = Namespace("https://gams.uni-graz.at/o:szd.ontology#")
@@ -304,14 +304,6 @@ def _write_standard_rdf(doc: etree._Element, path: Path) -> None:
     path.write_bytes(
         etree.tostring(xml, encoding="UTF-8", xml_declaration=True, pretty_print=True)
     )
-
-
-def _validate_rdf(graph: Graph, shapes: Path) -> None:
-    conforms, _, report = validate(
-        graph, shacl_graph=Graph().parse(shapes, format="turtle")
-    )
-    if not conforms:
-        raise ValueError(f"RDF violates {shapes.name}:\n{report}")
 
 
 def _verify_rdf_pair(standard: Graph, search: Graph) -> None:

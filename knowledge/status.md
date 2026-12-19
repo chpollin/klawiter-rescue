@@ -9,12 +9,12 @@ method:
 status: maintained
 language: en
 created: 2026-09-05
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # Current project status
 
-The Wiki-only Stefan Zweig Digital delivery candidate (D1–D3) passed all local pipeline, schema, `check_data.py`, HTML render and RDF projection checks on 2026-12-18 and is synced to `SZD-split/data/Klawiter/SZDKLA.xml`. GAMS Staging Cirilo ingest and read-back (D4) remain open. The print strand, Wiki/print merge and human verification round are deferred under the operator decision of 2026-12-18 ([Governance](governance.md#operator-principles)).
+The Wiki-only Stefan Zweig Digital delivery candidate (D1–D3) passed all local pipeline, schema, `check_data.py`, HTML render and RDF projection checks on 2026-12-18 and is synced to `SZD-split/data/Klawiter/SZDKLA.xml`. The operator ingested the Wiki bibliography directly on production on 2026-12-19. Both language pages rendered. The [RDF datastream](https://gams.uni-graz.at/archive/objects/o:szd.klawiter/datastreams/RDF/content) returned an error message inside an empty RDF graph. The production full-text query omitted the collection. See [Plan](plan.md) for D4. The print strand, Wiki/print merge and human verification round are deferred under the operator decision of 2026-12-18 ([Governance](governance.md#operator-principles)).
 
 This snapshot records the current verified evidence and its limits. [Plan](plan.md) owns milestones, [Governance](governance.md) owns acceptance, and [Journal](journal.md) records the chronological work and open findings.
 
@@ -26,7 +26,7 @@ Following the operator decision of 2026-12-18 to prepare a Wiki-only Stefan Zwei
 - **Frozen edition register**: `data/provenance/szd-edition-ids.json` freezes all 5,054 `SZDKLA.<page>.<n>` identifiers for the Wiki-only SZD delivery.
 - **Authority links under two-agent consensus**: Two-agent-consensus reconciliation (`two-agent-consensus` registered as `llm-agent` in `pipeline/lib/producers.py`; `data/reconciliation/agent-decisions.json`: 58 decisions, `location-decisions.json`: 382 decisions, `work-decisions.json`: 58 decisions) emits 7,373 external `@ref` links (`pubPlace`: 6,154; `persName`: 684; `publisher`: 534; `orgName`: 1) and 58 `sameWorkAs` work relations alongside 6,245 `describes` and 1,117 `seeAlso` relations. Review states remain unconfirmed (`#proposed`: 6,996; `#not-reviewed`: 96,924; `#contested`: 17; `#confirmed`: 0), and Gate 2 `publishable-links.json` stays at 0 confirmed links.
 - **SZD preflight and sync (D3)**: `pipeline/szd_preflight.py` passed all 18 TEI acceptance checks, PID (`o:szd.klawiter`), `docs/schema/klawiter-tei.rng`, pinned TEI P5 (`tei_all` 4.12.0), unmodified `SZD-split/scripts/check_data.py` (0 findings on `SZDKLA.xml`), DE and EN HTML renders (`szd-klawiter.xsl`), and RDF projection (`szd-TORDF.xsl`, 5,054 manifestations). `klawiter-all.xml` is synced to `SZD-split/data/Klawiter/SZDKLA.xml`.
-- **Open for D4**: GAMS Staging Cirilo ingest and read-back of `o:szd.klawiter` (datastreams, DE/EN rendering, RDF projection and search).
+- The staging step planned on 18 December was superseded by the direct Wiki-only ingest. The [journal](journal.md) records the first production read-back.
 
 ## Current Wiki corpus metrics (18 December 2026)
 

@@ -12,7 +12,7 @@ language: en
 version: 1.2
 tags: [testing, validation, quality, evidence]
 created: 2026-04-01
-updated: 2026-11-29
+updated: 2026-12-19
 authors: [Christopher Pollin]
 template:
   name: Vorlage Testing
@@ -65,6 +65,18 @@ The default pytest set excludes the `semantic` marker. It still checks the exact
 Committed JSON exports, metrics and hand-reviewed fixtures are required. Missing or malformed files fail rather than skip, and the sample never falls back to an untracked intermediate. Node.js and the regenerable stage CSVs may be absent for a partial local run; `--require-test-inputs` or `CI=true` makes their absence an error. Unknown markers/configuration keys also fail. Isolated pytest runs in `tests/test_test_inputs.py` verify these failure paths without touching the real data.
 
 CI runs the strict default suite, then the semantic diagnostics with `continue-on-error` so that explicitly retained failures can be reported separately. Both produce JUnit artifacts in `test-results/`. Only the diagnostics are non-blocking; the exact semantic regression guard runs in the blocking default suite.
+
+### SZD read-back
+
+Save the public TEI_SOURCE and RDF datastreams for the same object and run the following offline check against those files.
+
+```bash
+python -m uv run python pipeline/szd_preflight.py --readback SZDKLA.xml SZDKLA.rdf.xml
+```
+
+The local preflight and the read-back both compare the nonempty publication inventory with the SZD manifestation IRIs, validate the search graph with the pilot SHACL profile and require search text and collection membership for every publication. An empty graph has no focus nodes for this profile and can pass SHACL alone. The read-back accepts equivalent RDF/XML serializations. The local build also checks for duplicate publication elements before graph parsing. It does not rebuild the export or contact GAMS.
+
+The report lists IDs without a title under `withoutTitle`. Inspect the publication and the corresponding Wiki passage before proposing a correction. A page may describe several editions or a contribution in a different publication. Test the search query separately, including a record without a title.
 
 ## Test Layers
 
