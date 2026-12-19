@@ -36,6 +36,10 @@ Deferred (outside the 2026-12-18 Wiki-only SZD delivery):
 
 ## Entries
 
+### 2026-12-19 — Loading the public reader
+
+The public dataset matched the local file. The reader now preloads the dataset and displays a status until the record maps are ready. The [startup check](frontend-architecture.md#architecture) used delayed delivery on desktop and a mobile HTTP 503 followed by a keyboard retry. The requested page 4376 opened without a second request for the same attempt. An independent clean checkout reproduced the archived source inventory. On the laptop the raw files differed only in line endings and were left unchanged.
+
 ### 2026-12-19 — Wiki bibliography on production
 
 The operator confirmed the direct ingest. The German and English views responded. The production TEI matched the SZD branch `gams-www-split` at `ab451ca5` after XML parsing and whitespace normalization. The saved production RDF response contained the fallback message and yielded no triples. The linked stylesheet already contained the Klawiter template. The time at which the server applied that stylesheet remains unknown.

@@ -38,6 +38,7 @@
     }]
   }
   </script>
+  <link rel="preload" href="data/klawiter.json" as="fetch" crossorigin>
   <link rel="stylesheet" href="fonts/fonts.css">
   <!-- The search index is built for every visitor, so FlexSearch is deferred
        rather than lazy. The visualization stack (d3, topojson, d3-sankey) is
@@ -47,7 +48,7 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/records.css">
 </head>
-<body>
+<body class="app-unavailable">
 
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
@@ -61,14 +62,14 @@
         </svg>
         <span class="site-title">Stefan Zweig Bibliography</span>
       </a>
-      <nav class="site-nav" aria-label="Main navigation">
+      <nav class="site-nav" aria-label="Main navigation" inert>
         <a href="#" id="nav-home">Overview</a>
         <a href="#records" id="nav-records">Records</a>
         <a href="#stats" id="nav-stats">Explore</a>
         <a href="#docs" id="nav-docs">Documentation</a>
       </nav>
       <div class="header-search">
-        <input type="search" id="search-input" placeholder="Full-text search&hellip;" aria-label="Search the full text of every entry">
+        <input type="search" id="search-input" disabled placeholder="Full-text search&hellip;" aria-label="Search the full text of every entry">
         <svg class="header-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
         </svg>
@@ -129,13 +130,15 @@
     <!-- Content area -->
     <main class="main-content" id="main-content" tabindex="-1">
 
-      <!-- View: Home -->
-      <div id="view-home">
-        <div id="loading-indicator" class="loading-indicator">
-          <div class="loading-spinner"></div>
-          <p>Loading bibliography&hellip;</p>
-        </div>
+      <div id="loading-indicator" class="startup" role="status" aria-atomic="true">
+        <p class="startup-title">Loading the bibliography…</p>
+        <span class="startup-track" aria-hidden="true"></span>
+        <p class="startup-note">The first visit may take a little longer.</p>
       </div>
+      <noscript><p>Enable JavaScript to search the bibliography, or <a href="data/klawiter.json">download the data</a>.</p></noscript>
+
+      <!-- View: Home -->
+      <div id="view-home" class="hidden"></div>
 
       <!-- View: Results -->
       <div id="view-results" class="hidden">

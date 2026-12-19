@@ -28,6 +28,9 @@ const App = {
   async init() {
     // Help needs no data, so it works while the dataset loads or has failed.
     this._bindHelp();
+    const loading = document.getElementById('loading-indicator');
+    document.getElementById('view-home').classList.add('hidden');
+    loading.classList.remove('hidden');
     try {
       const resp = await fetch('data/klawiter.json');
       if (!resp.ok) throw new Error(`data/klawiter.json: HTTP ${resp.status}`);
@@ -38,6 +41,7 @@ const App = {
       // title must not capture them.
       this.titleMap = new Map(this.entries.filter(e => e.title && e.pageNamespace === 0)
         .map(e => [e.title, e.sourcePageId]));
+      loading.classList.add('hidden');
       this._clearUnavailable();
       // The verification runs some fifteen full passes over the corpus and
       // writes to the console; that is a development instrument and has no
@@ -58,6 +62,7 @@ const App = {
       this._prewarmIndex();
       this._watchPrint();
     } catch (err) {
+      loading.classList.add('hidden');
       this._renderUnavailable(err.message);
     }
   },
@@ -128,15 +133,13 @@ const App = {
     }
     const input = document.getElementById('search-input');
     if (input) input.disabled = true;
-    document.querySelectorAll('.site-nav a').forEach(a => a.setAttribute('aria-disabled', 'true'));
+    document.querySelector('.site-nav').inert = true;
     const home = document.getElementById('view-home');
     if (!home) return;
     home.classList.remove('hidden');
     home.innerHTML = `<div class="fatal-error" role="alert">
-      <h1>The bibliography could not be loaded</h1>
+      <h1>The bibliography could not be loaded.</h1>
       <p class="fatal-cause"></p>
-      <p>The dataset file is served from this site; a reload usually resolves a
-         transient network error.</p>
       <p><button id="fatal-retry" class="browse-btn">Retry</button></p>
     </div>`;
     home.querySelector('.fatal-cause').textContent = cause;
@@ -148,7 +151,7 @@ const App = {
     document.body.classList.remove('app-unavailable');
     const input = document.getElementById('search-input');
     if (input) input.disabled = false;
-    document.querySelectorAll('.site-nav a').forEach(a => a.removeAttribute('aria-disabled'));
+    document.querySelector('.site-nav').inert = false;
   },
 
   /**

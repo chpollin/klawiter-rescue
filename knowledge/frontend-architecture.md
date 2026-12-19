@@ -12,7 +12,7 @@ language: en
 version: 1.7
 tags: [frontend, eil, accessibility, export]
 created: 2026-03-29
-updated: 2026-10-28
+updated: 2026-12-19
 authors: [Christopher Pollin]
 template:
   name: Vorlage Architecture
@@ -51,7 +51,7 @@ The public application supports search, facets, a linked exploration dashboard, 
 | `explore-geography.js` | globe and map view from the vendored geometry |
 | `explore-network.js` | reference ranking (most-referenced entries) and translator Sankey |
 
-The application loads `docs/data/klawiter.json` blocking and checks `resp.ok`. If that load fails, a full-page error state replaces the start view, names the cause and offers a retry; navigation and the search field are visibly disabled meanwhile, because without the holding neither resolves anything. The publication layer of a page is fetched from `docs/data/publications/<sourcePageId>.json` when the record does not carry it inline, once per page and session, and the open card is re-rendered when it arrives. `reconciliation.json` is loaded where its data first becomes visible (expanded card, edit mode, workbench) through a shared load promise, and a card that is already open is refreshed once the data arrives. `triage.json` is fetched only on entering edit mode. The search index is built after first paint through `requestIdleCallback`, with a `setTimeout` fallback and a lazy build on the first search as the last resort. Data verification (`verifyData`) runs on `localhost` only, because it is a development instrument and costs several full passes over the holding. Missing reconciliation data produces no invented links; the affected areas stay empty.
+The HTML head preloads `data/klawiter.json` as a fetch. The static start view announces loading until the application has read the response and prepared the record maps. The application checks `resp.ok` and keeps the requested route across a retry. If that load fails, a full-page error state replaces the start view, names the cause and offers a retry; navigation and the search field are visibly disabled meanwhile, because without the holding neither resolves anything. The publication layer of a page is fetched from `docs/data/publications/<sourcePageId>.json` when the record does not carry it inline, once per page and session, and the open card is re-rendered when it arrives. `reconciliation.json` is loaded where its data first becomes visible (expanded card, edit mode, workbench) through a shared load promise, and a card that is already open is refreshed once the data arrives. `triage.json` is fetched only on entering edit mode. The search index is built after first paint through `requestIdleCallback`, with a `setTimeout` fallback and a lazy build on the first search as the last resort. Data verification (`verifyData`) runs on `localhost` only, because it is a development instrument and costs several full passes over the holding. Missing reconciliation data produces no invented links; the affected areas stay empty.
 
 ## Navigation, Routes and Page Layout
 
@@ -160,6 +160,8 @@ If `triage.json` or `reconciliation.json` fails to load, the module records that
 The workbench lists are session views without a hash address of their own, because they derive from artifacts rather than from filter state. The document title then takes the list label, and above the list stands a visible way back to the view it was opened from (workbench or Explore).
 
 ## EIL Curation Interface
+
+The [correction store](../data/corrections/README.md) replays released page corrections. The [TEI export](../pipeline/export_tei.py) reads the publication layer separately when it exists. For example, the page heading on Wiki page 4376 names a volume while its publication record lacks the title. Changing the page alone cannot supply that publication title. A correction intended for a specific edition needs its own publication target and a source passage. Check the resulting `biblStruct` before ingest.
 
 Edit mode is active on `localhost` only; the switch checks `isLocal` in the setter, and the published site cannot enter the mode even through the console. The switch in the header is additionally view-dependent and appears only where editing actually applies, on the start page, the result list and the workbench; on the text pages and in Explore it is hidden. The mode state itself survives a view change.
 

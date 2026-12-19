@@ -1607,6 +1607,61 @@ h1, h2, h3, h4 {
   outline-color: var(--sz-gold);
 }
 
+/* Initial load, before any route has rendered. */
+.startup {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 55vh;
+  min-height: 55svh;
+  gap: 1rem;
+  text-align: center;
+}
+
+.startup-title {
+  color: var(--sz-burgundy);
+  font-size: clamp(1.375rem, 1rem + 1vw, 2rem);
+  line-height: 1.25;
+}
+
+.startup-track {
+  width: min(16rem, 75%);
+  height: 0.25rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--sz-border);
+}
+
+.startup-track::before {
+  content: "";
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--sz-gold-dark);
+  transform: translateX(75%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .startup-track::before { animation: startup-sweep 1.4s ease-in-out infinite alternate; }
+}
+
+@keyframes startup-sweep {
+  from { transform: translateX(0); }
+  to { transform: translateX(150%); }
+}
+
+@media (scripting: none) {
+  .startup { display: none; }
+}
+
+.startup-note {
+  font: 0.9375rem/1.5 var(--font-sans);
+  color: var(--sz-text-light);
+}
+
+.fatal-cause { overflow-wrap: anywhere; }
+
 /* --- Loading Indicator --- */
 .loading-indicator {
   display: flex;

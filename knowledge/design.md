@@ -10,7 +10,7 @@ method:
 status: draft
 language: en
 created: 2026-10-24
-updated: 2026-10-28
+updated: 2026-12-19
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 template:
@@ -300,6 +300,10 @@ A count is a link to the list it counts, its unit is named wherever a neighbouri
 #### Candidate drawer
 
 The wiki drawer of a print card lists candidates with their route and the state `proposed`. One wiki page appears once with its routes under one head, candidates are ordered by route strength, and a candidate shows which fields agreed with which values. The section column lists the compiler's sections A to R first and apparatus parts under a heading of their own.
+
+## Operator feedback
+
+2026-12-19, startup, visible system state. “wenn das so ist brauchen wir einen sauberen lade bildschirm” Implemented in the startup view. The status has no estimated percentage. With reduced motion the bar stays still. Help remains available during loading and on failure.
 
 ## Interaction patterns
 
