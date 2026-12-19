@@ -1,81 +1,197 @@
-@layer titles {
-  .title-review {
-    max-inline-size: 41rem;
-    font: 1rem/1.45 var(--font-sans);
-    overflow-wrap: anywhere;
-  }
-
-  .title-review > div {
-    display: grid;
-    gap: var(--sz-space-2);
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .title-review :is(select, textarea, button) {
-    font: inherit;
-    border: 1px solid var(--sz-border-control);
-    border-radius: var(--sz-radius);
-    background-color: var(--sz-white);
-    color: var(--sz-text);
-    min-inline-size: 0;
-  }
-
-  .title-review textarea { resize: vertical; }
-
-  .title-review :is(button, select) { cursor: pointer; }
-
-  .title-review :is(button, label) {
-    color: var(--sz-burgundy);
-    font-weight: 600;
-  }
-
-  #title-source {
-    font-family: var(--font-serif);
-    border-inline-start: 4px solid var(--sz-gold-dark);
-  }
-
-  #title-confirm:enabled {
-    background-color: var(--sz-burgundy);
-    color: var(--sz-cream);
-  }
-
-  .title-review button:disabled {
-    border-style: dashed;
-    color: var(--sz-text-light);
-    cursor: default;
-  }
-
-  .title-review button:enabled:hover { text-decoration: underline; }
-
-  .title-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--sz-space-2);
-    align-items: center;
-  }
-
-
-  .title-review p:empty { display: none; }
-
-  #title-error, #title-warning { color: var(--sz-alert-bad); }
+/* Scoped to the active route because the reader keeps hidden views mounted. */
+.main-layout:has(#view-page:not(.hidden) .title-review) {
+  max-inline-size: none;
+  padding: .875rem 1.5rem;
 }
-/* The reader's unlayered universal reset zeroes every margin and padding. */
-.title-review { margin-inline: auto; }
-.title-review :is(select, textarea, button) { padding: .375rem .625rem; }
-.title-review .page-title {
-  font-size: clamp(1.125rem, 5vw, 1.75rem);
-  margin-block-end: var(--sz-space-2);
+.title-review {
+  font: .9375rem/1.4 var(--font-sans);
+  overflow-wrap: anywhere;
 }
-.title-row:last-child { margin-block-start: var(--sz-space-3); }
-.title-row span { margin-inline-end: auto; }
-#title-imprint {
-  font-size: 1.15rem;
-  color: var(--sz-gold-dark);
-  margin-block-start: var(--sz-space-1);
+.title-review .page-title { margin-block-end: .4rem; }
+.title-review .page-title, .title-review h2 {
+  font-size: 1.25rem;
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--sz-burgundy);
+  scroll-margin-block-start: 7rem;
+}
+.title-review :focus-visible { outline: 3px solid var(--sz-focus); outline-offset: 2px; }
+.title-review [hidden], .title-review :is(p, dl, .title-row):empty { display: none !important; }
+.title-review button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  padding: .38rem .55rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--sz-burgundy);
+  border: 1px solid var(--sz-border-control);
+  border-radius: var(--sz-radius);
+  background: transparent;
+  cursor: pointer;
+}
+.title-review button:disabled {
+  color: var(--sz-text-light);
+  border-style: dashed;
+  cursor: default;
+}
+.title-review button:enabled:hover { background-color: var(--sz-hover); }
+.title-review svg { flex: none; vertical-align: text-bottom; }
+.title-row, #title-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+.title-tools {
+  padding-block-end: .5rem;
+  border-block-end: 1px solid var(--sz-border);
+}
+.title-tools a { text-decoration: underline; }
+#title-filters {
+  margin-inline-end: auto;
+  font-variant-numeric: tabular-nums;
+}
+#title-filters button {
+  padding: .3rem .1rem;
+  border: none;
+  border-block-end: 2px solid transparent;
+  border-radius: 0;
+}
+#title-filters [aria-pressed=true] { border-color: var(--sz-burgundy); }
+#title-filters button:enabled:hover { border-color: var(--sz-gold-dark); }
+.title-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 27fr) minmax(0, 43fr) minmax(0, 30fr);
+  gap: clamp(1rem, 2vw, 2.5rem);
+  margin-block-start: 1rem;
+}
+#title-list {
+  position: relative;
+  overflow-y: auto;
+  max-block-size: max(18rem, calc(100dvh - 13rem));
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+#title-list button {
+  display: grid;
+  justify-content: stretch;
+  inline-size: 100%;
+  gap: .2rem;
+  padding: .55rem .65rem;
+  text-align: start;
+  border: none;
+  border-inline-start: 3px solid transparent;
+  border-radius: 0;
+  outline-offset: -3px;
+  color: var(--sz-text);
+}
+#title-list [aria-current=true] {
+  border-color: var(--sz-burgundy);
+  background: var(--sz-mark);
+}
+#title-list button span:last-child {
+  font-weight: 400;
+  display: flex;
+  gap: .375rem;
+  align-items: center;
+}
+#title-list button span:first-child { font-family: var(--font-serif); }
+#title-record, #title-editor, #title-edit, #title-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: .625rem;
+}
+#title-meta { margin-block-start: -.375rem; }
+.title-review label, #title-preview .title-row > span:first-child, .title-review dt {
+  color: var(--sz-burgundy);
+  font-weight: 600;
+}
+.title-review label svg, #title-preview svg { margin-inline-end: .25rem; }
+.title-passage {
+  position: relative;
+  background: var(--sz-white);
+  border-inline-start: 3px solid var(--sz-gold-dark);
+}
+/* Identical line breaks keep the native selection and the two marks aligned. */
+#title-source, #title-marks {
+  display: block;
+  inline-size: 100%;
+  block-size: clamp(14rem, 36vh, 30rem);
+  padding: .75rem 1rem;
+  font: 1.05rem/1.55 var(--font-serif);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  border: none;
+}
+#title-marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: transparent;
+}
+#title-source {
+  position: relative;
+  resize: none;
+  color: var(--sz-text);
+  background: transparent;
+}
+.title-hit { background-color: var(--sz-mark-strong); }
+.title-ai { text-decoration: underline 2px var(--sz-burgundy); text-underline-offset: .15em; }
+#title-legend { gap: 1rem; }
+#title-context summary { color: var(--sz-burgundy); cursor: pointer; }
+#title-context p { white-space: pre-wrap; max-block-size: 16rem; overflow: auto; }
+#title-evidence { display: grid; grid-template-columns: fit-content(35%) 1fr; gap: .3rem 1rem; }
+#title-value {
+  resize: vertical;
+  font: 1rem/1.4 var(--font-sans);
+  color: var(--sz-text);
+  border: 1px solid var(--sz-border-control);
+  border-radius: var(--sz-radius);
+  padding: .5rem;
+}
+#title-confirm:enabled { color: var(--sz-cream); background-color: var(--sz-burgundy); }
+#title-confirm:enabled:hover { background-color: var(--sz-burgundy-dark); }
+#title-error, #title-warning { color: var(--sz-alert-bad); }
+#title-note { color: var(--sz-contested-text); }
+#title-restore { justify-self: start; }
+#title-preview { margin-block-start: .625rem; }
+#title-preview code { font: 1em/1.5 var(--font-mono); white-space: pre-wrap; }
+.title-review .title-help button {
+  padding: .2rem;
+  border: none;
+  vertical-align: middle;
+}
+.title-help { position: relative; }
+.title-help [role=tooltip] {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: 100%;
+  inset-inline-start: -6rem;
+  inline-size: min(15rem, 70vw);
+  background: var(--sz-burgundy);
+  color: var(--sz-cream);
+  padding: .6rem;
+  border-radius: var(--sz-radius);
+}
+@media (max-width: 62rem) {
+  .title-desk { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  #title-list { grid-column: 1 / -1; max-block-size: 8rem; }
 }
 @media (max-width: 40rem) {
-  .title-review { margin-block-start: -1rem; }
-  #title-source { block-size: 8rem; }
+  .main-layout:has(#view-page:not(.hidden) .title-review) { padding: .4rem .8rem 1rem; }
+  .title-review .page-title { font-size: 1.1rem; }
+  .title-review h2 { font-size: 1.1rem; scroll-margin-block-start: .5rem; }
+  .title-desk { grid-template-columns: minmax(0, 1fr); margin-block-start: .5rem; }
+  #title-list { max-block-size: 6rem; }
+  #title-filters { gap: .375rem; }
+  #title-source, #title-marks { block-size: 10rem; padding: .5rem; }
+  .title-tools { gap: .25rem; }
 }
-.title-review a { text-decoration: underline; }
-.title-review :focus-visible { outline: 3px solid var(--sz-focus); outline-offset: 2px; }
+@media (forced-colors: active) {
+  #title-marks { display: none; }
+}

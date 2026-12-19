@@ -22,5 +22,156 @@
   "klawiter:publication/4376-1943-a": {
     "sourceSha256": "19f147927f172a03792b739b86601544be6487bb92da5aa14abb86d084cb3d0d",
     "title": "Schack, Amok och andra noveller"
+  },
+  "klawiter:publication/34-1937-a": {
+    "sourceSha256": "358faa27dc9865020ad282fe81be7b1e27b5f9bacbee148c53892c489960e6b0",
+    "title": "",
+    "reason": "Distinguish the two serial publications."
+  },
+  "klawiter:publication/35-1981-b": {
+    "sourceSha256": "a71ee3d3ba9b8238d1783477cd7a45ada3a382e1e595a9ea087877b2b73e294b",
+    "title": "",
+    "reason": "The title follows a new edition heading."
+  },
+  "klawiter:publication/40-2017-a": {
+    "sourceSha256": "a173e70acac9eaa21466e4f18cf36e3ab9b1cdbe074b6ad08a032279b581455f",
+    "title": "",
+    "reason": "Clarissa refers to a film. Check the publication itself."
+  },
+  "klawiter:publication/75-1960-a": {
+    "sourceSha256": "7f333b024581eb069f249035f1504cec6e0f029d1642027ea87aa0ae54fa1353",
+    "title": "",
+    "reason": "The adjacent edition has a title. Do not copy it across editions."
+  },
+  "klawiter:publication/249-1988-b": {
+    "sourceSha256": "9d3c57e37b8567dd81ab29f4221fddf323124efe44ee1b52f9c01e7d4b5efad5",
+    "title": "",
+    "reason": "No unambiguous title was found in the assigned passage."
+  },
+  "klawiter:publication/279-1993-a": {
+    "sourceSha256": "714b7dc769ccde09b609a9e2757c1046b4f2dbde966d8dd835f9dfb1a8a375d2",
+    "title": "",
+    "reason": "Check the facsimile reference."
+  },
+  "klawiter:publication/279-2009-c": {
+    "sourceSha256": "a7e0a1a2d563ef901ce2e6f69eed39b079411ecc4f695ff3e3f49e7b9c779356",
+    "title": "",
+    "reason": "No unambiguous title was found in the assigned passage."
+  },
+  "klawiter:publication/726-x-a": {
+    "sourceSha256": "0d39f7528816786c6b76af9b5a8efbbf0a05abaf104dcfef865ebd26fa8ef0a0",
+    "title": "",
+    "reason": "Only a cross-reference is available."
+  },
+  "klawiter:publication/843-1998-a": {
+    "sourceSha256": "2cd82ae0c10549baa221016ae055bb16eb57bf11f619679d171db79247450a2e",
+    "title": "",
+    "reason": "A German gloss alone does not establish the publication title."
+  },
+  "klawiter:publication/888-2007-a": {
+    "sourceSha256": "2d4e80e27e73769f9de1bfca60138b1e3fa8685ff6b1f7333f09eba151e296cb",
+    "title": "",
+    "reason": "No unambiguous title was found in the assigned passage."
+  },
+  "klawiter:publication/2083-1993-a": {
+    "sourceSha256": "ac6e47df52417051fe5f5e71d4d0c328cd15a830ce381ae2062a6b05c6d13f58",
+    "title": "",
+    "reason": "The heading is outside the publication passage."
+  },
+  "klawiter:publication/2263-1944-a": {
+    "sourceSha256": "b1c6835540cd085429e42b22800cd9485e7fa004cf7a57c9ce502196c12c4d11",
+    "title": "",
+    "reason": "A German gloss alone does not establish the publication title."
+  },
+  "klawiter:publication/2294-2010-a": {
+    "sourceSha256": "d6c07e4366137b6f88830828409d2eb7d01a4636cbbaa8b4995c742f0b13af9d",
+    "title": "",
+    "reason": "No unambiguous title was found in the assigned passage."
+  },
+  "klawiter:publication/2521-2013-a": {
+    "sourceSha256": "38540b34a1d9b72348b4de0debeabff8fcc8cafc47c495538c989bdc3ac09126",
+    "title": "",
+    "reason": "The Wiki heading and the entry differ in the umlaut and the repeated word Ihnen. See the separate TEI pilot."
+  },
+  "klawiter:publication/4058-1981-a": {
+    "sourceSha256": "af107bc9d5fd6b0c943942fb972cd4eb4c9d56151ad91765b7011bc8364ccf78",
+    "title": "",
+    "reason": "The heading reads Einzelbänden, the entry reads Einzelbäden. See the separate TEI pilot."
+  },
+  "klawiter:publication/4851-2008-a": {
+    "sourceSha256": "ee8a85e204e50e06b10936cf7de13cf17b6ba1fe67cd4b4b3ad38768f7a04ff3",
+    "title": "",
+    "reason": "Only a cross-reference is available."
+  },
+  "klawiter:publication/6728-1961-a": {
+    "sourceSha256": "d365f0fb454a67a19f78db6ddb4dd0625784f4699eb02c147a777886831407c1",
+    "title": "",
+    "reason": "Distinguish the letter from the exhibition catalogue."
+  },
+  "klawiter:publication/10-1984-a": {
+    "sourceSha256": "2f5d39a64827919708e6deafbe88ba548792396703bb81d5b96dc4071113c7b3",
+    "title": "Kassette IV",
+    "reason": "Check whether the cassette label is also a publication title.",
+    "agentReview": "Two independent AI readings agree on the wording. The bibliographic role needs review."
+  },
+  "klawiter:publication/66-1983-a": {
+    "sourceSha256": "f7c3ba0dfed8d826fd29b98c77d26eb15902ddae3144731ee2a2d30cc8bc116f",
+    "title": "Kassette III",
+    "reason": "Check whether the cassette label is also a publication title.",
+    "agentReview": "Two independent AI readings agree on the wording. The bibliographic role needs review."
+  },
+  "klawiter:publication/67-1987-a": {
+    "sourceSha256": "855fa522ec4d5a31bf52f77d0c852a02e4a24c776dac51525f944917600ae810",
+    "title": "Kassette V",
+    "reason": "Check whether the cassette label is also a publication title.",
+    "agentReview": "Two independent AI readings agree on the wording. The bibliographic role needs review."
+  },
+  "klawiter:publication/68-1990-a": {
+    "sourceSha256": "8eb2dcaa040a962ca79c3f2183e37d0ca7d9d3f701e403beaf0b5941d39a17f2",
+    "title": "Kassette VI",
+    "reason": "Check whether the cassette label is also a publication title.",
+    "agentReview": "Two independent AI readings agree on the wording. The bibliographic role needs review."
+  },
+  "klawiter:publication/1977-1960-a": {
+    "sourceSha256": "d878e5b1a331e1648f2b40f6fdb7a1cc5b2fd9a9fe35a33fe1061550184983af",
+    "title": "Amerigo. Povest' ob odnoi istoricheskoi oshibke",
+    "reason": "Check the boundary before the issue number.",
+    "agentReview": "Two independent AI readings agree on the wording. The bibliographic role needs review."
+  },
+  "klawiter:publication/2330-1981-a": {
+    "sourceSha256": "7abf308faca4b7eafd1179439baf06bf1e5e5fe899c69fad13330518b0cc5792",
+    "title": "Stefan Zweig - Friderike Zweig. Unrast der Liebe. Ihr Leben und ihre Zeit im Spiegel ihres Briefwechsels",
+    "reason": "Check the author prefix and the boundary before the edition statement.",
+    "agentReview": "Two independent AI readings agree on the wording. The bibliographic role needs review."
+  },
+  "klawiter:publication/3152-1989-a": {
+    "sourceSha256": "7730f4aa9065c9c3da766221b7e2706899f8bde2d88a82de8de1ac4f120f4547",
+    "title": "Ungeduld des Herzens. Stefan Zweig und Friderike Maria von Winternitz",
+    "reason": "Check whether this contribution needs a separate host title.",
+    "agentReview": "Two independent AI readings agree on the wording. The bibliographic role needs review."
+  },
+  "klawiter:publication/3152-1991-a": {
+    "sourceSha256": "4318bfee0c2fa35ada0ad7c183a0ab4a4d404ec0d338c96ee4f794470a594a65",
+    "title": "Ungeduld des Herzens. Stefan Zweig und Friderike Maria von Winternitz",
+    "reason": "Check whether this contribution needs a separate host title.",
+    "agentReview": "Two independent AI readings agree on the wording. The bibliographic role needs review."
+  },
+  "klawiter:publication/3953-2017-a": {
+    "sourceSha256": "7bd132e1c574c5b25c43829256a128dc2ff8ded7e0965282bc9019861a489257",
+    "title": "Stefan Tsveĭg",
+    "reason": "Check whether this contribution needs a separate host title.",
+    "agentReview": "Two independent AI readings agree on the wording. The bibliographic role needs review."
+  },
+  "klawiter:publication/5306-2007-a": {
+    "sourceSha256": "713e2814ed9445398e42fc6f8d9a0d48ea7d70495e6b878f7d59bcab193d3dbd",
+    "title": "\"Savaşlara karşi savaşmalıyız...\" Stefan Zweig üzerine düşünceler",
+    "reason": "Check whether this contribution needs a separate host title.",
+    "agentReview": "Two independent AI readings agree on the wording. The bibliographic role needs review."
+  },
+  "klawiter:publication/5330-1947-a": {
+    "sourceSha256": "687dd46c9659f7c118748717d064d1c87ef21afa3e5f36d8ba4f283dea604789",
+    "title": "Vreemdes in 'n vreemde wêreld",
+    "reason": "Distinguish the volume title from the preface.",
+    "agentReview": "Two independent AI readings agree on the wording. The bibliographic role needs review."
   }
 }

@@ -38,11 +38,8 @@
     }]
   }
   </script>
-  <link rel="preload" href="data/klawiter.json" as="fetch" crossorigin>
   <link rel="stylesheet" href="fonts/fonts.css">
-  <!-- The search index is built for every visitor, so FlexSearch is deferred
-       rather than lazy. The visualization stack (d3, topojson, d3-sankey) is
-       loaded by App.ensureExploreLibs on the first visit to #stats. -->
+  <!-- App.ensureExploreLibs loads the visualization stack on the first visit to #stats. -->
   <script defer src="vendor/flexsearch.bundle.min.js"></script>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/styles.css">

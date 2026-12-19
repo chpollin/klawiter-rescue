@@ -726,6 +726,7 @@ h1, h2, h3, h4 {
 
 .meta-label {
   flex: 0 0 auto;
+  max-width: 100%;
   font-family: var(--font-serif);
   font-size: 0.875rem;
   line-height: 1.6;

@@ -438,6 +438,41 @@ def _title(block_body: str) -> tuple[str, tuple[int, int]] | None:
     return (title, first.span(group)) if re.search(r"\w", title) else None
 
 
+# Only the opening statement can supply a fallback. The words after each
+# delimiter distinguish titles from headings, cross-references and credits.
+_GLOSS = r" \[[^\[\]\n]+\]\. Translated (?:by|into|with)\b"
+_OPENING_TITLES = (
+    re.compile(r"([^\W\d_][^\[\]\n<>:]*?)" + _GLOSS),
+    re.compile(r"\[\[([^\[\]|\n]+)\]\]\. \d+/\(\d+\)\. Private printing"),
+    re.compile(r"'''([^\n]+?)'''\. (?:New edition\.|Edited with |Editor-in-Chief )"),
+    # A quotation mark on one side and wiki emphasis on the other.
+    re.compile(r"""\\?"([^"\n]+?)''\. \d+(?:/\(\d+\))?p\."""),
+    re.compile(r"""'''([^"\n\\]+)\\?" \[[^\]\n]+\]\. A TV series\."""),
+)
+# Contents lists stay masked except for explicit opening descriptions of
+# a translated volume with its own extent or a film with a type line.
+_LIST_START = re.compile(r"<lst type=bracket start=\d+>\s+")
+_LIST_TITLES = (
+    re.compile(
+        r"''([^\n]+?)''" + _GLOSS + r"[^\n]+ \d+p\. \d+(?:st|nd|rd|th) edition "
+    ),
+    re.compile(r'\\?"([^"\n]+?)\\?"\s+A documentary TV film\b'),
+)
+_VOLUME_TITLE = re.compile(r"\s*Volume \d+\. ([^\[\]\n]+) \[[^\]\n]+\], \d+p\.")
+
+
+def _opening_title(body: str) -> tuple[str, tuple[int, int]] | None:
+    at = len(body) - len(body.lstrip())
+    patterns = _OPENING_TITLES
+    if listing := _LIST_START.match(body, at):
+        at = listing.end()
+        patterns = _LIST_TITLES
+    for pattern in patterns:
+        if match := pattern.match(body, at):
+            return _flat(match[1].replace("''", "")), match.span(1)
+    return None
+
+
 def _inline_header_title(header_line: str) -> tuple[str, tuple[int, int]] | None:
     """A title placed after the closing bold marker on the header line itself
     (\"'''[2000]: Publisher, Paris'''. ''Hommes et destins''.\", page 190)."""
@@ -450,6 +485,8 @@ def _inline_header_title(header_line: str) -> tuple[str, tuple[int, int]] | None
         return None
     tail_at = lead + close + 3
     found = _title(header_line[tail_at:])
+    if not found and (volume := _VOLUME_TITLE.match(header_line, tail_at)):
+        return volume[1], volume.span(1)
     if not found:
         return None
     return found[0], (tail_at + found[1][0], tail_at + found[1][1])
@@ -1271,6 +1308,9 @@ def _build_publication(
     ):
         _put(publication, "title", inline[0])
         regions[("title",)] = (start + inline[1][0], start + inline[1][1])
+    elif "compound-header" not in fields.flags and (opening := _opening_title(body)):
+        _put(publication, "title", opening[0])
+        regions[("title",)] = at_body(opening[1])
     _put(publication, "imprint", imprint)
     _put(publication, "publisher", publisher)
     _put(publication, "places", places)

@@ -36,6 +36,14 @@ Deferred (outside the 2026-12-18 Wiki-only SZD delivery):
 
 ## Entries
 
+### 2026-12-19 — Source review and publication boundaries
+
+The [card coverage test](testing.md) measures 15 additional publication values. On pages 999, 4129 and 4376 the new title matches the page heading. The public card suppresses the repeated title and its separate provenance disclosure. The measured baseline records these three gaps. The publication files and TEI retain the evidence.
+
+The new opening-title rules supplied 15 of the 44 missing titles. The affected publication files changed only in title, producer and source spans. The local [review desk](frontend-architecture.md#eil-curation-interface) shows 29 remaining gaps and 63 structural findings. Two independent readings agree on 11 further strings. Seven have a unique match. Four cassette labels recur within their passages. No agent reading was recorded as a human decision.
+
+The [AI correction pilot](tei-profile.md#ai-correction-pilot) separates the disputed title readings on pages 2521 and 4058 from proposed changes to the publisher and extent. The [audit](../pipeline/publication_audit.py) flagged 722 distinct publications for inspection across the full register. The public reader now loads an overview before the full dataset.
+
 ### 2026-12-19 — Local review of missing publication titles
 
 The first [title queue](frontend-architecture.md#eil-curation-interface) contained 44 publications on 42 Wiki pages. Five agent readings had a unique literal match in the publication passage. On page 760 the heading “Volumes” separates the proposed title from the extracted publication block. It remains a source-boundary question. For page 4376 the title appears in plain text where the parser expects markup or quotation marks.

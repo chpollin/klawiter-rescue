@@ -21,3 +21,26 @@ def test_suggestions_stay_within_their_source_slice(ns0_by_id):
         else:
             assert item["note"] and not item["suggestion"]
             assert "Jindagi damv par" not in item["passage"]
+
+
+def test_audit_separates_title_and_extent(ns0_by_id):
+    from publication_audit import assess
+
+    page = 4058
+    record = ns0_by_id[page]
+    pub = export_tei.load_layer(page)[0]
+    issues = {f["issue"]: f for f in assess(record, pub)}
+    assert issues["missing-title"]["field"] == "title"
+    extent = issues["multiple-extents"]
+    item = review_item(record, pub, "SZDKLA.4058.1", {}, extent)
+    assert item["field"] == "extent"
+    assert not item["suggestion"]
+    assert "Der Amokläufer. Erzählungen. 202/(2)p." in item["passage"]
+
+
+def test_repeated_label_is_not_an_edit(ns0_by_id):
+    pub = export_tei.load_layer(10)[0]
+    proposals = json.loads(SUGGESTIONS.read_text(encoding="utf-8"))
+    item = review_item(ns0_by_id[10], pub, "SZDKLA.10.1", proposals)
+    assert item["passage"].count("Kassette IV") == 2
+    assert item["note"] and item["agentReview"] and not item["suggestion"]

@@ -63,7 +63,7 @@ const Home = {
   printRequested: false,
   printReady: false,   // Records can show print records on this server
 
-  render(entries) {
+  render(entries, overview = null) {
     // The print structure loads once; the page is drawn again when it arrives.
     if (App.state.isLocal && !this.printRequested) {
       this.printRequested = true;
@@ -74,7 +74,7 @@ const Home = {
       });
     }
     const container = document.getElementById('view-home');
-    const counts = countByField(entries, 'entryType');
+    const counts = overview?.types ?? countByField(entries, 'entryType');
     const print = this.print;
     const mapped = new Set(SECTION_ROWS.map(r => r.wiki).filter(Boolean));
     const wikiOnly = Object.keys(counts).filter(t => !mapped.has(t) && counts[t]);
@@ -95,10 +95,11 @@ const Home = {
         </div>
         <p class="home-browse"><a href="#records">Browse the records</a></p>
         </div>
+        <p id="search-status" role="status" class="home-notice hidden"></p>
         <p class="home-notice"><strong>Experiment.</strong> This interface is a research prototype developed with coding agents. It reconstructs the bibliography from a decommissioned wiki as searchable data and records the source passage of a value where it could be located. The current-page inventory is preserved, while complete bibliographic modelling and acceptance remain open. It is not a finished or supported product, and its results need checking before any reuse. Feedback belongs in the <a href="https://github.com/chpollin/klawiter-rescue/issues">issues of the repository</a>.</p>
       </div>
       <section class="home-data" aria-labelledby="home-data-heading">
-        ${this.model(entries, counts, print)}
+        ${this.model(entries, overview, print)}
         ${this.table(counts, wikiOnly, print)}
       </section>
     `;
@@ -130,21 +131,21 @@ const Home = {
   // The levels below the sections, each counted in its own unit: the unit of
   // the source (print entry or wiki page), the publication, where the sources
   // meet, and the value. Sources and sections are the table below.
-  model(entries, counts, print) {
+  model(entries, overview, print) {
     const info = this.info(print);
     const levels = ['Unit of the source', 'Publication', 'Value'];
     const row = (cells) => cells.map((c, i) => `<td data-label="${esc(levels[i])}">${c}</td>`).join('');
-    const pubs = App.data?._meta?.publicationCoverage;
+    const pubs = overview?.coverage ?? App.data?._meta?.publicationCoverage;
     // A wiki value counts where its evidence names a located passage, as a
     // print value does; values from category markup, the page title or a gap
     // have none and are not counted here.
-    const wikiVals = entries.reduce((sum, e) => sum + Object.values(e.fieldEvidence || {})
+    const wikiVals = overview?.values ?? entries.reduce((sum, e) => sum + Object.values(e.fieldEvidence || {})
       .reduce((n, list) => n + (Array.isArray(list)
         ? list.filter(v => v && Number.isInteger(v.textStart)).length : 0), 0), 0);
     // The publications of the wiki stand on pages, and Records lists pages, so
     // the link is the count of those pages.
     const wiki = row([
-      `<a href="#records"><b>${homeCount(entries.length)}</b> pages</a>`,
+      `<a href="#records"><b>${homeCount(overview?.pages ?? entries.length)}</b> pages</a>`,
       pubs ? `<b>${homeCount(pubs.publications)}</b> publications on <a href="#records&amp;layer=publication"><b>${homeCount(pubs.pages)}</b> pages</a>` : '',
       `<b>${homeCount(wikiVals)}</b> values with passage`,
     ]);

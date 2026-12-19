@@ -25,12 +25,49 @@ const App = {
     pendingEdits: {},  // pageId -> { field: { value, oldValue, provenance } }
   },
 
-  async init() {
-    // Help needs no data, so it works while the dataset loads or has failed.
+  async start() {
     this._bindHelp();
+    // A permalink needs records immediately. Local work also needs the edit
+    // journal and the print probe, so only the public landing page defers them.
+    if (!this.state.isLocal && !location.hash) {
+      try {
+        const response = await fetch('data/overview.json');
+        if (response.ok && !location.hash) {
+          const overview = await response.json();
+          if (!location.hash && overview.types && overview.coverage &&
+              Number.isInteger(overview.pages) && Number.isInteger(overview.values)) {
+            this.showView('home');
+            Home.render([], overview);
+            this._clearUnavailable();
+            document.getElementById('loading-indicator').classList.add('hidden');
+            this._overview = true;
+            this._bindNavigation();
+            return;
+          }
+        }
+      } catch {
+        // An older deployment can still render the home page from the full file.
+      }
+    }
+    return this.init();
+  },
+
+  _bindNavigation() {
+    if (this._eventsBound) return;
+    this.bindEvents();
+    window.addEventListener('hashchange', () => this.handleRoute());
+    window.addEventListener('popstate', () => this.handleRoute());
+    this._eventsBound = true;
+  },
+
+  async init(searching = false) {
     const loading = document.getElementById('loading-indicator');
-    document.getElementById('view-home').classList.add('hidden');
-    loading.classList.remove('hidden');
+    if (!searching) {
+      document.getElementById('view-home').classList.add('hidden');
+      loading.classList.remove('hidden');
+    }
+    if (this._loadingRecords) return;
+    this._loadingRecords = true;
     try {
       const resp = await fetch('data/klawiter.json');
       if (!resp.ok) throw new Error(`data/klawiter.json: HTTP ${resp.status}`);
@@ -47,23 +84,30 @@ const App = {
       // writes to the console; that is a development instrument and has no
       // business in the critical path of the published site.
       if (this.state.isLocal) this.verifyData();
-      if (!this._eventsBound) {
-        this.bindEvents();
-        window.addEventListener('hashchange', () => this.handleRoute());
-        window.addEventListener('popstate', () => this.handleRoute());
-        this._eventsBound = true;
-      }
+      this._bindNavigation();
       if (this.state.isLocal) {
         Edit.restore();   // recover pending edits from a prior session
         this._notePendingFromPreviousSession();
       }
+      this._overview = false;
       this._lastHash = null;
-      this.handleRoute();
+      if (searching && !location.hash) {
+        clearTimeout(this._searchTimer);
+        const field = document.getElementById('home-search-input');
+        document.getElementById('search-status').classList.add('hidden');
+        if (field.value.trim().length >= this.MIN_QUERY_LENGTH) this.commitSearch(field.value);
+        else this.showView('home');
+      } else {
+        this.handleRoute();
+      }
       this._prewarmIndex();
       this._watchPrint();
     } catch (err) {
       loading.classList.add('hidden');
-      this._renderUnavailable(err.message);
+      const query = searching ? document.getElementById('home-search-input')?.value.trim() : '';
+      this._renderUnavailable(err.message, query);
+    } finally {
+      this._loadingRecords = false;
     }
   },
 
@@ -125,7 +169,7 @@ const App = {
    * anything, so navigation and search are visibly disabled rather than left
    * inert, and the cause is named next to a retry.
    */
-  _renderUnavailable(cause) {
+  _renderUnavailable(cause, query = '') {
     document.body.classList.add('app-unavailable');
     for (const id of ['view-results', 'view-stats', 'view-page']) {
       const el = document.getElementById(id);
@@ -144,7 +188,14 @@ const App = {
     </div>`;
     home.querySelector('.fatal-cause').textContent = cause;
     const retry = document.getElementById('fatal-retry');
-    if (retry) retry.addEventListener('click', () => this.init());
+    if (retry) retry.addEventListener('click', () => {
+      // The error panel replaced the input. Retry the last search via its permalink.
+      if (!location.hash && query.length >= this.MIN_QUERY_LENGTH) {
+        location.hash = this._recordsHash(new URLSearchParams({ q: query }));
+      } else {
+        this.init();
+      }
+    });
   },
 
   _clearUnavailable() {
@@ -409,6 +460,11 @@ const App = {
     // The skip link points at #main-content. Treating it as a route threw the
     // reader back to the start view, which is the opposite of skipping.
     if (this.ELEMENT_FRAGMENTS.includes(hash)) return;
+    if (this._overview) {
+      clearTimeout(this._searchTimer);
+      if (hash || this._loadingRecords) this.init();
+      return;
+    }
     // Guard: skip if hash unchanged (avoids double-processing from popstate + hashchange)
     if (hash === this._lastHash) return;
     this._lastHash = hash;
@@ -440,14 +496,14 @@ const App = {
       this._resetSearchState();
       const panel = document.createElement('section');
       panel.className = 'title-review';
-      panel.innerHTML = '<h1 class="page-title">Publication titles</h1><div role="status">Loading passages…</div>';
+      panel.innerHTML = '<h1 class="page-title">Publication review</h1><div role="status">Loading passages…</div>';
       document.getElementById('view-page').replaceChildren(panel);
       this.showView('page', { focus: false });
       this._focusViewStart();
       import('./title-review.js').then(({ review }) => {
         if (panel.isConnected && location.hash === '#titles') return review(panel);
       }).catch(() => {
-        panel.lastElementChild.textContent = 'Could not load the local title list. Check the local export and reload this page.';
+        panel.lastElementChild.textContent = 'Could not load the local review list. Check the local export and reload this page.';
       });
       return;
     }
@@ -1113,7 +1169,7 @@ const App = {
     if (titles[view]) { document.title = titles[view]; return; }
     if (view === 'page') {
       const hash = location.hash.slice(1);
-      if (hash === 'titles' && this.state.isLocal) { document.title = `Publication titles — ${base}`; return; }
+      if (hash === 'titles' && this.state.isLocal) { document.title = `Publication review — ${base}`; return; }
       if (hash === this.QUALITY_ROUTE) { document.title = `Data Quality \u2014 ${base}`; return; }
       const labels = { docs: 'Documentation' };
       const page = hash.split('/')[0];
@@ -1927,6 +1983,10 @@ const App = {
   },
 
   setFilter(key, value) {
+    if (this._overview) {
+      location.hash = this._recordsHash(new URLSearchParams({ [key]: value }));
+      return;
+    }
     this.state.filters[key] = value;
     this.applyFilters({ push: true });
     this.showView('results');
@@ -2171,6 +2231,13 @@ const App = {
   commitSearch(value) {
     clearTimeout(this._searchTimer);
     const raw = String(value == null ? '' : value).trim();
+    if (this._overview) {
+      if (raw.length < this.MIN_QUERY_LENGTH || this._loadingRecords) return;
+      const status = document.getElementById('search-status');
+      status.textContent = 'Loading records for your search…';
+      status.classList.remove('hidden');
+      return this.init(true);
+    }
     // A single character matches almost the whole corpus; it is not yet a query.
     this.state.query = raw.length >= this.MIN_QUERY_LENGTH ? raw : '';
     if (this.state.query || Object.keys(this.state.filters).length > 0) {
@@ -2534,4 +2601,4 @@ const App = {
 };
 
 // Boot (constants, utils, export loaded via separate script tags)
-document.addEventListener('DOMContentLoaded', () => App.init());
+document.addEventListener('DOMContentLoaded', () => App.start());

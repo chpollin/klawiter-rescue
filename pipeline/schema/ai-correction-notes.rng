@@ -1,0 +1,55 @@
+<grammar xmlns="http://relaxng.org/ns/structure/1.0"
+         ns="http://www.tei-c.org/ns/1.0"
+         datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes">
+  <!-- Supplemental contract for listAnnotation only. The unextended projection
+       must pass the delivery grammar, and the complete pilot must pass P5. -->
+  <start>
+    <element name="listAnnotation">
+      <attribute name="type"><value>correctionProposals</value></attribute>
+      <oneOrMore>
+        <element name="note">
+          <attribute name="xml:id"><data type="ID"/></attribute>
+          <attribute name="ana"><value>#proposed</value></attribute>
+          <attribute name="resp"><value>#app-ai-review</value></attribute>
+          <attribute name="change"><value>#record-proposals</value></attribute>
+          <attribute name="target"><ref name="literal"/></attribute>
+          <attribute name="source"><ref name="literal"/></attribute>
+          <element name="seg">
+            <attribute name="type"><value>evidence</value></attribute>
+            <attribute name="source"><ref name="literal"/></attribute>
+            <ref name="literal"/>
+          </element>
+          <choice>
+            <group>
+              <choice>
+                <group>
+                  <attribute name="type"><value>title</value></attribute>
+                  <attribute name="subtype"><value>selectHeading</value></attribute>
+                </group>
+                <group>
+                  <attribute name="type"><value>publisher</value></attribute>
+                  <attribute name="subtype"><value>emend</value></attribute>
+                </group>
+              </choice>
+              <element name="seg">
+                <attribute name="type"><value>candidate</value></attribute>
+                <ref name="literal"/>
+              </element>
+            </group>
+            <group>
+              <attribute name="type"><value>extent</value></attribute>
+              <attribute name="subtype"><value>remove</value></attribute>
+            </group>
+          </choice>
+          <element name="seg">
+            <attribute name="type"><value>reason</value></attribute>
+            <ref name="literal"/>
+          </element>
+        </element>
+      </oneOrMore>
+    </element>
+  </start>
+  <define name="literal">
+    <data type="token"><param name="minLength">1</param></data>
+  </define>
+</grammar>

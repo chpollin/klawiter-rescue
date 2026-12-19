@@ -11,6 +11,7 @@ Input:  data/intermediate/04_classified.csv
 Output: data/output/klawiter.jsonld (complete dataset)
         data/output/entries/*.jsonld (individual entries)
         docs/data/klawiter.json (frontend-optimized)
+        docs/data/overview.json (public landing page counts)
 """
 
 import json
@@ -867,6 +868,42 @@ _PUBLICATION_SUMMARY_KEYS = (
 _PUBLICATION_SIDE_KEYS = ("publications", "nameVariants")
 
 
+def write_overview(data):
+    """Project only the counts used by Home. Compare against App.admitsRecord in CI."""
+    types = {}
+    pages = values = 0
+    fields = ("year", "location", "publisher", "translator", "language", "pageCount")
+    for entry in data["entries"]:
+        if entry.get("pageNamespace") != 0 and not (
+            entry.get("pageNamespace") == 14
+            and (entry.get("fullBibliographicEntry") or "").strip()
+            and any(entry.get(key) not in (None, "") for key in fields)
+        ):
+            continue
+        pages += 1
+        kind = entry.get("entryType")
+        if kind:
+            types[kind] = types.get(kind, 0) + 1
+        values += sum(
+            type(value.get("textStart")) is int
+            for group in (entry.get("fieldEvidence") or {}).values()
+            if isinstance(group, list)
+            for value in group
+            if isinstance(value, dict)
+        )
+    coverage = data["_meta"]["publicationCoverage"]
+    write_json(
+        os.path.join(os.path.dirname(OUTPUT_FRONTEND_JSON), "overview.json"),
+        {
+            "pages": pages,
+            "types": types,
+            "values": values,
+            "coverage": {key: coverage[key] for key in ("publications", "pages")},
+        },
+        separators=(",", ":"),
+    )
+
+
 def write_publication_files(layers):
     """Write one publication file per source page and drop stale files.
 
@@ -1415,6 +1452,7 @@ def main():
     }
 
     write_json(OUTPUT_FRONTEND_JSON, frontend_data, separators=(",", ":"))
+    write_overview(frontend_data)
     write_publication_files(publication_layers)
 
     size_mb = os.path.getsize(OUTPUT_FRONTEND_JSON) / 1024 / 1024

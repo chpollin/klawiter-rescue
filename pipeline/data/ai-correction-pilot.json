@@ -1,0 +1,33 @@
+[
+  {
+    "page": 2521,
+    "revision": "27720",
+    "field": "title",
+    "evidence": "'Ich wunschte, dass ich Ihnen Ihnen ein wenig fehlte'. Briefe an Lotte Zweig 1934-1940",
+    "candidate": "\"Ich wünschte, dass ich Ihnen ein wenig fehlte\". Briefe an Lotte Zweig 1934-1940",
+    "reason": "The Wiki heading supplies the umlaut and has one occurrence of Ihnen. The candidate excludes the author prefix."
+  },
+  {
+    "page": 4058,
+    "revision": "60966",
+    "field": "title",
+    "evidence": "Gesammelte Werke in Einzelbäden",
+    "candidate": "Gesammelte Werke in Einzelbänden",
+    "reason": "The Wiki heading supplies the missing n. The candidate excludes the author prefix and the abbreviation in the entry."
+  },
+  {
+    "page": 4058,
+    "revision": "60966",
+    "field": "publisher",
+    "evidence": "S. Ficher Verlag",
+    "candidate": "S. Fischer Verlag",
+    "reason": "The proposed spelling adds an s. The Wiki passage only attests the shorter form. Check the imprint against an independent source."
+  },
+  {
+    "page": 4058,
+    "revision": "60966",
+    "field": "extent",
+    "evidence": "Der Amokläufer. Erzählungen. 202/(2)p. 1984.",
+    "reason": "The pagination belongs to Der Amokläufer. Omit it from the collected edition and keep the volume reading in the entry."
+  }
+]
