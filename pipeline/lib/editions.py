@@ -59,10 +59,17 @@ _DECADE_RE = re.compile(r"\d{4}s")
 _BOUND_RE = re.compile(r"(?:pre|post)\s*\d{4}|No date indicated\.", re.IGNORECASE)
 _NUMBER_RE = re.compile(r"\d+")
 SERIES_RE = re.compile(r"\s*(\[[^\]]+\])\s*$")
-# Multi-volume extent notation joined by '&' ("575/(1) & 469/(7)/(6)p.", page 36).
+# Multi-volume extent notation joined by '&' ("575/(1) & 469/(7)/(6)p.", page 36)
+# or 'p. and ' ("960p. and 1010p.", page 75; "285/(3)p. and 528/(4)p.", page 271).
+_VOL_EXTENT_PART = r"\d+(?:/\(\d+\))*"
 MULTI_VOLUME_PAGE_COUNT_RE = re.compile(
-    r"(?<!\()\b(\d+(?:/\(\d+\))*(?:\s*&\s*\d+(?:/\(\d+\))*)+)p\."
+    rf"(?<!\()\b({_VOL_EXTENT_PART}(?:\s*&\s*{_VOL_EXTENT_PART})+p\."
+    rf"|{_VOL_EXTENT_PART}p\.(?:\s+and\s+{_VOL_EXTENT_PART}p\.)+)"
 )
+# Multi-section Arabic pagination joined by '/' ("8/343/9p.", page 824;
+# "(1)/627/37/(1)p.", page 2525; "8/342/(1)p.", page 824). Every bare Arabic
+# segment counts numbered pages; parenthesized segments stay unnumbered.
+SLASH_PAGE_COUNT_RE = re.compile(r"(?<!\()\b(\d+(?:/\d+)+)(?:/\(\d+\))*p\.")
 # Edition-block page counts: N of 'N/(M)p.' is the numbered-page component,
 # deliberately NOT the summed total that verify.py derives with
 # lib/patterns.PARENS_PAGE_RE. Same notation, different question — kept as
@@ -639,6 +646,13 @@ def _boundaries(
 _RELATED_SECTION = re.compile(
     r"^[ \t]*'''[ \t]*(?:Excerpts?|Reviews?)[ \t]*:?[ \t]*'''", re.I | re.M
 )
+# A sub-volume heading inside a multi-volume set opens an individual volume's
+# description, whose extent describes only that volume, not the whole set
+# (pages 9, 94, 98, 783, 1925, 2506). Numbered single-volume items "[1]." stay.
+_SUB_VOLUME_HEAD_RE = re.compile(
+    r"^[ \t]*(?:'''[ \t]*)?(?:Vol\.?\s*(?:1|I|l)\b|Band\s*(?:1|I)\b|\[I\](?:'{3})?\.)",
+    re.MULTILINE,
+)
 
 
 def publication_statement(text: str) -> str:
@@ -650,7 +664,13 @@ def publication_statement(text: str) -> str:
 def extent_statement(block: str) -> str:
     # A list following a title describes parts or related publications.
     # A list immediately after the imprint may contain the title itself.
+    # A sub-volume heading ("Vol. 1.", "[I].") opens one volume of a set.
     text = publication_statement(block)
+    newline = text.find("\n")
+    if newline >= 0:
+        sub_vol = _SUB_VOLUME_HEAD_RE.search(text, newline + 1)
+        if sub_vol:
+            text = text[: sub_vol.start()]
     before, _, _ = text.partition("<lst")
     return before if before.partition("\n")[2].strip() else text
 
@@ -661,9 +681,20 @@ def _page_count(
     block = extent_statement(block)
     multi = MULTI_VOLUME_PAGE_COUNT_RE.search(block)
     if multi:
-        volumes = [part.strip() for part in multi.group(1).split("&")]
+        raw_body = re.sub(r"p\.\s*$", "", multi.group(1))
+        volumes = [
+            part.strip()
+            for part in re.split(r"\s*&\s*|p\.\s+and\s+", raw_body)
+            if part.strip()
+        ]
         numbered = sum(int(part.split("/")[0]) for part in volumes)
         return numbered, None, multi.group(0), ()
+    slash = SLASH_PAGE_COUNT_RE.search(block)
+    if slash:
+        prefix = PREFATORY_PAGES_RE.search(block, 0, slash.start())
+        raw = (prefix.group(1) if prefix else "") + slash.group(0)
+        numbered = max(int(part) for part in slash.group(1).split("/"))
+        return numbered, None, raw, ()
     standard = STANDARD_PAGE_COUNT_RE.search(block)
     if standard:
         prefix = PREFATORY_PAGES_RE.search(block, 0, standard.start())

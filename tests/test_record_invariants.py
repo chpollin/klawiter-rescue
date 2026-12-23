@@ -661,3 +661,67 @@ def test_edition_values_leave_the_dump_form():
                 ):
                     violations[edition["@id"]] = f"{key}={item!r}"
     assert not violations
+
+
+# (l) Publication-level contradiction invariants over every published layer.
+
+# Source-verified exceptions where Klawiter's MediaWiki text itself states
+# contribution page numbers more than 30 pages beyond the stated extent.
+CONTENTS_BEYOND_EXTENT_ALLOWLIST: dict[int, str] = {
+    2989: "source typo 'pp. (263)-2778' (for 278) in 458p. volume",
+    3178: "source states '20p. ... 54 leaves' with index on pp. (76)-(77)",
+    3312: "source typo 'p. (477)' (for 377) in 374/(3)p. volume",
+}
+
+
+def test_contents_do_not_exceed_extent_by_more_than_thirty_pages(publication_layers):
+    violations = {}
+    for page_id, layer in publication_layers.items():
+        for pub in layer.get("publications", []):
+            extent = pub.get("extent") or {}
+            numbered = extent.get("numbered")
+            contribs = pub.get("contributions") or []
+            if numbered is None or not contribs:
+                continue
+            unnumbered = extent.get("unnumbered") or 0
+            hi = 0
+            for item in contribs:
+                nums = [
+                    int(n)
+                    for n in re.findall(r"\d+", item.get("pages") or "")
+                    if int(n) < 3000
+                ]
+                if nums:
+                    hi = max(hi, max(nums))
+            if hi > numbered + unnumbered + 30:
+                violations[page_id] = (
+                    f"{pub['id']}: extent {extent.get('raw')}, max contrib page {hi}"
+                )
+    _check_allowlist(violations, CONTENTS_BEYOND_EXTENT_ALLOWLIST)
+
+
+def test_no_publication_duplicates_edition_statement_as_note(publication_layers):
+    violations = {}
+    for page_id, layer in publication_layers.items():
+        for pub in layer.get("publications", []):
+            ed = pub.get("editionStatement")
+            note = pub.get("note")
+            if ed and note and ed == note:
+                violations[page_id] = f"{pub['id']}: {ed!r}"
+    _check_allowlist(violations, {})
+
+
+def test_no_publication_equates_place_and_publisher(ns0_entries, publication_layers):
+    violations = {}
+    for entry in ns0_entries:
+        pub = entry.get("publisher") or ""
+        loc = entry.get("location") or ""
+        if pub and loc and pub.casefold() == loc.casefold():
+            violations[entry["sourcePageId"]] = f"flat {pub!r}"
+    for page_id, layer in publication_layers.items():
+        for pub in layer.get("publications", []):
+            publisher = pub.get("publisher") or ""
+            places = pub.get("places") or []
+            if publisher and any(p.casefold() == publisher.casefold() for p in places):
+                violations[page_id] = f"{pub['id']}: {publisher!r}"
+    _check_allowlist(violations, {})

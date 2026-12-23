@@ -75,6 +75,19 @@ def page_count_in_content(page_count, content):
         start, end = int(m.group(1)), int(m.group(2))
         if end - start + 1 == pc:
             return True
+    # Multi-volume '&' / 'p. and ' extents and multi-section Arabic slash extents.
+    from lib.editions import MULTI_VOLUME_PAGE_COUNT_RE, SLASH_PAGE_COUNT_RE
+
+    for m in MULTI_VOLUME_PAGE_COUNT_RE.finditer(content):
+        raw_body = re.sub(r"p\.\s*$", "", m.group(1))
+        parts = [
+            p.strip() for p in re.split(r"\s*&\s*|p\.\s+and\s+", raw_body) if p.strip()
+        ]
+        if sum(int(p.split("/")[0]) for p in parts) == pc:
+            return True
+    for m in SLASH_PAGE_COUNT_RE.finditer(content):
+        if sum(int(p) for p in m.group(1).split("/")) == pc:
+            return True
     return False
 
 

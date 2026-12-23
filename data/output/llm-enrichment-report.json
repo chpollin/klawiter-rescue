@@ -14,10 +14,10 @@
   },
   "frozenResultCount": 3905,
   "workingResultCount": 0,
-  "cacheMissCount": 360,
+  "cacheMissCount": 370,
   "networkCallsAllowed": false,
   "networkCallsMade": false,
-  "rejectedCachedValues": 2035,
+  "rejectedCachedValues": 2034,
   "rejectedNotInSource": {
     "publisher": 2,
     "location": 8,
@@ -492,8 +492,8 @@
     }
   ],
   "fieldsFilled": {
-    "publisher": 96,
-    "location": 133,
+    "publisher": 91,
+    "location": 129,
     "translator": 0,
     "page_count": 2
   }

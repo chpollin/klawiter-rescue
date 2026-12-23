@@ -358,6 +358,22 @@ CORPORATE_SUFFIXES = frozenset(
 # 4269; "??", page 4871). They record an absence.
 ABSENCE_MARKS = frozenset({"[s.l.]", "s.l.", "[s.n.]", "s.n.", "??", "[??]"})
 
+# Undated bold publication headers not covered by HEADER_YEAR ("[195-]:",
+# "[196-?]:", "[No date]:", "[No date indicated]:", "[s.a.]:", "[s.d.]:").
+# Flat extraction reads their imprint without changing Gate-1 edition IDs.
+_UNDATED_HEADER_RE = re.compile(
+    r"'''\s*\[(?:(?:1[789]|20)\d-\??|No date(?: indicated)?|s\.[ad]\.)\]\s*[:.]\s*(.+?)'''",
+    re.IGNORECASE,
+)
+# Undated "Place: Publisher, No. N" imprint (page 2444).
+_UNDATED_NO_IMPRINT_PUB_RE = re.compile(
+    rf"(?:^|(?<=[.;\]]\s))({_UPPER_LETTER}[^:;.\n\[\]()\d]{{1,30}}):\s+"
+    rf"(?P<name>{_UPPER_LETTER}[^:\n\[\],]{{2,80}}?),\s+No\.\s*\d+\b",
+    re.MULTILINE,
+)
+# Multi-section Arabic pagination ("8/343/9p.", "(1)/627/37/(1)p.", page 2525).
+_SLASH_PAGE_COUNT_RE = re.compile(r"(?<!\()\b(\d+(?:/\d+)+)(?:/\(\d+\))*p\.")
+
 # Page count patterns: numbered extents only ("500p.", "253/(2)p.", "38p").
 # Citation locators ("p. N", "pp. N", "pp. N-M") are deliberately excluded,
 # because they name a page position in a container rather than an extent
@@ -658,6 +674,21 @@ def find_publisher(text):
     imprint = _VERLAGSANSTALT_IMPRINT_RE.search(text)
     if imprint:
         return imprint.group("name"), imprint.span("name")
+    undated_hdr = _UNDATED_HEADER_RE.search(text)
+    if undated_hdr:
+        parts = [p.strip() for p in undated_hdr.group(1).split(",") if p.strip()]
+        if len(parts) >= 2:
+            candidate = re.sub(r"'{2,3}", "", parts[0]).strip()
+            if (
+                len(candidate) >= 3
+                and candidate not in ABSENCE_MARKS
+                and publisher_shape_ok(candidate)
+            ):
+                start = undated_hdr.start(1) + undated_hdr.group(1).find(parts[0])
+                return candidate, (start, start + len(parts[0]))
+    undated_no = _UNDATED_NO_IMPRINT_PUB_RE.search(text)
+    if undated_no and publisher_shape_ok(undated_no.group("name").strip()):
+        return undated_no.group("name").strip(), undated_no.span("name")
     credit_spans = [
         match.span("name") for match in _EDITORIAL_TRANSLATOR_RE.finditer(text)
     ]
@@ -739,6 +770,11 @@ def find_location(text):
         if loc:
             return loc, m.span(1)
         # Header present but carries no location: fall through to body heuristics.
+    um = _UNDATED_HEADER_RE.search(text)
+    if um:
+        loc = location_from_header(um.group(1))
+        if loc:
+            return loc, um.span(1)
     # A bracketed known city (the original journal's place, e.g. "[Berlin]") is
     # preferred over a [City, year] reprint reference, so an article keeps its
     # first place of publication rather than the city of a later anthology.
@@ -791,6 +827,11 @@ def find_page_count(text):
     cleaned = _blank(
         text, [m.span() for m in re.finditer(r"https?://\S+|www\.\S+", text)]
     )
+    slash = _SLASH_PAGE_COUNT_RE.search(cleaned)
+    if slash:
+        main_body = max(int(part) for part in slash.group(1).split("/"))
+        if 1 <= main_body <= 10000:
+            return main_body, slash.span(1)
     found = [m for m in (p.search(cleaned) for p in PAGE_COUNT_PATTERNS) if m]
     for m in sorted(found, key=lambda m: m.start()):
         count = int(m.group(1))

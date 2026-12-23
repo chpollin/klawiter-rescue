@@ -24,24 +24,24 @@
     },
     "publisher": {
       "total_entries": 4758,
-      "extracted": 1942,
-      "correct": 1939,
+      "extracted": 1949,
+      "correct": 1946,
       "correct_fallback": 0,
       "false_positive": 3,
       "false_negative": 89,
-      "rule_gap": 309,
-      "coverage": 40.8,
+      "rule_gap": 311,
+      "coverage": 41.0,
       "precision": 99.8
     },
     "location": {
       "total_entries": 4758,
-      "extracted": 3641,
-      "correct": 3625,
+      "extracted": 3644,
+      "correct": 3628,
       "correct_fallback": 0,
       "false_positive": 16,
       "false_negative": 22,
-      "rule_gap": 501,
-      "coverage": 76.5,
+      "rule_gap": 499,
+      "coverage": 76.6,
       "precision": 99.6
     },
     "translator": {
@@ -57,13 +57,13 @@
     },
     "page_count": {
       "total_entries": 4758,
-      "extracted": 1634,
-      "correct": 1634,
+      "extracted": 1609,
+      "correct": 1609,
       "correct_fallback": 0,
       "false_positive": 0,
       "false_negative": 0,
       "rule_gap": 0,
-      "coverage": 34.3,
+      "coverage": 33.8,
       "precision": 100.0
     }
   },
@@ -444,11 +444,6 @@
         },
         "location": {
           "extracted": "Leipzig",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 219,
           "in_raw": true,
           "status": "correct"
         }
@@ -2181,11 +2176,6 @@
           "extracted": "Frankfurt am Main",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 477,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -2211,11 +2201,6 @@
         },
         "location": {
           "extracted": "Gütersloh",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 477,
           "in_raw": true,
           "status": "correct"
         }
@@ -2550,11 +2535,6 @@
           "extracted": "Ljuba and Rudolf Pellarovi",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 369,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -2587,11 +2567,6 @@
           "extracted": "Eden and Cedar Paul",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 335,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -2622,11 +2597,6 @@
         },
         "translator": {
           "extracted": "Alzir Hella et Olivier Bournac",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 222,
           "in_raw": true,
           "status": "correct"
         }
@@ -2739,11 +2709,6 @@
           "extracted": "Leningrad",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 201,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -2776,11 +2741,6 @@
           "extracted": "Odilon Gallotti",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 458,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -2811,11 +2771,6 @@
         },
         "translator": {
           "extracted": "José Francisco dos Santos",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 248,
           "in_raw": true,
           "status": "correct"
         }
@@ -2947,11 +2902,6 @@
         },
         "location": {
           "extracted": "Barcelona",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 1396,
           "in_raw": true,
           "status": "correct"
         }
@@ -8225,11 +8175,6 @@
         },
         "translator": {
           "extracted": "Zhongfu Gao et al",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 651,
           "in_raw": true,
           "status": "correct"
         }
@@ -16568,11 +16513,6 @@
           "extracted": "Augsburg",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 253,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -16725,11 +16665,6 @@
         },
         "location": {
           "extracted": "Leipzig",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 229,
           "in_raw": true,
           "status": "correct"
         }
@@ -24018,11 +23953,6 @@
           "extracted": "Mingjia Huang",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 371,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -27540,6 +27470,11 @@
         },
         "year": {
           "extracted": 2000,
+          "in_raw": true,
+          "status": "correct"
+        },
+        "publisher": {
+          "extracted": "Chenge liang shou",
           "in_raw": true,
           "status": "correct"
         },
@@ -33410,11 +33345,6 @@
           "extracted": "Dimitŭr Stoevski",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 603,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -36348,11 +36278,6 @@
         "translator_false_negative": {
           "detected_in_raw": "S. Fridliand",
           "note": "translator found in raw but not in output"
-        },
-        "page_count": {
-          "extracted": 638,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -36384,11 +36309,6 @@
         "translator_false_negative": {
           "detected_in_raw": "D. M. Gorfinkel’",
           "note": "translator found in raw but not in output"
-        },
-        "page_count": {
-          "extracted": 638,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -36447,11 +36367,6 @@
           "extracted": "Tula",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 509,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -36483,11 +36398,6 @@
         "translator_false_negative": {
           "detected_in_raw": "S. Fridliand",
           "note": "translator found in raw but not in output"
-        },
-        "page_count": {
-          "extracted": 668,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -36519,11 +36429,6 @@
         "translator_false_negative": {
           "detected_in_raw": "P. S. Bernshteĭn",
           "note": "translator found in raw but not in output"
-        },
-        "page_count": {
-          "extracted": 556,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -36583,11 +36488,6 @@
           "extracted": "Moskva",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 557,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -36619,11 +36519,6 @@
         "translator_false_negative": {
           "detected_in_raw": "N. Bunin",
           "note": "translator found in raw but not in output"
-        },
-        "page_count": {
-          "extracted": 478,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -37430,11 +37325,6 @@
         "translator_false_negative": {
           "detected_in_raw": "S. Fridliand",
           "note": "translator found in raw but not in output"
-        },
-        "page_count": {
-          "extracted": 492,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -44327,11 +44217,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher": {
-          "extracted": "IKGS Verlag",
-          "in_raw": true,
-          "status": "correct"
-        },
+        "publisher_rule_gap": "statement-bindings",
         "location_rule_gap": "statement-bindings",
         "page_count": {
           "extracted": 384,
@@ -47083,7 +46969,16 @@
           "status": "correct_fallback",
           "title_source": "page_title_fallback"
         },
-        "location_rule_gap": "statement-bindings",
+        "publisher": {
+          "extracted": "Deutsche Blindenstudienanstalt",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Marburg",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 94,
           "in_raw": true,
@@ -48161,11 +48056,6 @@
           "extracted": "Eden and Cedar Paul",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 238,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -48403,7 +48293,7 @@
           "status": "correct"
         },
         "page_count": {
-          "extracted": 37,
+          "extracted": 627,
           "in_raw": true,
           "status": "correct"
         }
@@ -56600,7 +56490,7 @@
           "status": "correct"
         },
         "page_count": {
-          "extracted": 163,
+          "extracted": 297,
           "in_raw": true,
           "status": "correct"
         }
@@ -75418,8 +75308,13 @@
           "status": "correct_fallback",
           "title_source": "page_title_fallback"
         },
+        "publisher": {
+          "extracted": "Rāʾil Ejukeshnal Buk Ḍipo",
+          "in_raw": true,
+          "status": "correct"
+        },
         "location": {
-          "extracted": "Delhi",
+          "extracted": "Dihlī",
           "in_raw": true,
           "status": "correct"
         },
@@ -78232,6 +78127,16 @@
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
+        },
+        "publisher": {
+          "extracted": "Kānūn-i Maʿrifat",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Tihrān",
+          "in_raw": true,
+          "status": "correct"
         },
         "translator": {
           "extracted": "Farhād Dādsitān",
@@ -87275,8 +87180,13 @@
           "status": "correct",
           "title_source": "wiki_extract"
         },
+        "publisher": {
+          "extracted": "Dār al-Qalam",
+          "in_raw": true,
+          "status": "correct"
+        },
         "location": {
-          "extracted": "Beirut",
+          "extracted": "Bairūt",
           "in_raw": true,
           "status": "correct"
         },
@@ -95157,7 +95067,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "publisher": {
+          "extracted": "Vodafone Albania",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Tiranë",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -99261,6 +99180,11 @@
           "status": "correct",
           "title_source": "wiki_extract"
         },
+        "publisher": {
+          "extracted": "Padmagandhā prakāśana [Padmagandha Prakashan/Padmagandha Publications]",
+          "in_raw": true,
+          "status": "correct"
+        },
         "location": {
           "extracted": "Pune",
           "in_raw": true,
@@ -103136,6 +103060,7 @@
           "status": "correct",
           "title_source": "wiki_extract"
         },
+        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Delhi",
           "in_raw": true,
@@ -103538,11 +103463,6 @@
         },
         "translator": {
           "extracted": "Nika Milićević",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 415,
           "in_raw": true,
           "status": "correct"
         }
@@ -112578,7 +112498,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher": {
+          "extracted": "Foreign Languages Publishing House",
+          "in_raw": true,
+          "status": "correct"
+        },
         "location": {
           "extracted": "Moskva",
           "in_raw": false,
@@ -117223,6 +117147,7 @@
           "in_raw": true,
           "status": "correct"
         },
+        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Berlin",
           "in_raw": true,

@@ -855,7 +855,6 @@
       ],
       "inLanguage": "de",
       "languageName": "German",
-      "numberOfPages": 219,
       "categories": [
         "Collected and Selected Works",
         "Historical Studies / Volumes (German)"
@@ -904,10 +903,6 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -8427,7 +8422,6 @@
         "Wien",
         "London"
       ],
-      "numberOfPages": 477,
       "categories": [
         "Collected and Selected Works"
       ],
@@ -8456,10 +8450,6 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -8524,7 +8514,6 @@
         "Berlin",
         "London"
       ],
-      "numberOfPages": 477,
       "categories": [
         "Collected and Selected Works"
       ],
@@ -8553,10 +8542,6 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -9787,7 +9772,6 @@
       },
       "inLanguage": "cs",
       "languageName": "Czech",
-      "numberOfPages": 369,
       "translator": {
         "@id": "klawiter:person/Ljuba%20and%20Rudolf%20Pellarovi",
         "@type": "schema:Person",
@@ -9829,10 +9813,6 @@
         },
         {
           "provenanceField": "translator",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -9971,7 +9951,6 @@
       ],
       "inLanguage": "en",
       "languageName": "English",
-      "numberOfPages": 335,
       "translator": {
         "@id": "klawiter:person/Eden%20and%20Cedar%20Paul",
         "@type": "schema:Person",
@@ -10008,10 +9987,6 @@
         },
         {
           "provenanceField": "translator",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -10188,7 +10163,6 @@
       ],
       "inLanguage": "fr",
       "languageName": "French",
-      "numberOfPages": 222,
       "translator": {
         "@id": "klawiter:person/Alzir%20Hella%20et%20Olivier%20Bournac",
         "@type": "schema:Person",
@@ -10226,10 +10200,6 @@
         },
         {
           "provenanceField": "translator",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -10749,7 +10719,6 @@
       ],
       "inLanguage": "ru",
       "languageName": "Russian",
-      "numberOfPages": 201,
       "categories": [
         "Collected and Selected Works in Translation (Russian)"
       ],
@@ -10781,10 +10750,6 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -10923,7 +10888,6 @@
       ],
       "inLanguage": "pt",
       "languageName": "Portuguese",
-      "numberOfPages": 458,
       "translator": {
         "@id": "klawiter:person/Odilon%20Gallotti",
         "@type": "schema:Person",
@@ -10960,10 +10924,6 @@
         },
         {
           "provenanceField": "translator",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -11144,7 +11104,6 @@
       ],
       "inLanguage": "pt",
       "languageName": "Portuguese",
-      "numberOfPages": 248,
       "translator": {
         "@id": "klawiter:person/Jos%C3%A9%20Francisco%20dos%20Santos",
         "@type": "schema:Person",
@@ -11183,10 +11142,6 @@
         },
         {
           "provenanceField": "translator",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -11648,7 +11603,6 @@
       ],
       "inLanguage": "es",
       "languageName": "Spanish",
-      "numberOfPages": 1396,
       "categories": [
         "Collected and Selected Works in Translation (Spanish)"
       ],
@@ -11674,10 +11628,6 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -16247,11 +16197,11 @@
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "translator",
@@ -16351,11 +16301,11 @@
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "translator",
@@ -34105,7 +34055,6 @@
       },
       "inLanguage": "zh",
       "languageName": "Chinese",
-      "numberOfPages": 651,
       "translator": {
         "@id": "klawiter:person/Zhongfu%20Gao%20et%20al",
         "@type": "schema:Person",
@@ -34155,10 +34104,6 @@
         },
         {
           "provenanceField": "translator",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -52220,7 +52165,7 @@
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "location",
@@ -66451,7 +66396,6 @@
       ],
       "inLanguage": "de",
       "languageName": "German",
-      "numberOfPages": 253,
       "categories": [
         "Fiction / Volumes (German)"
       ],
@@ -66483,10 +66427,6 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -67133,7 +67073,6 @@
       ],
       "inLanguage": "de",
       "languageName": "German",
-      "numberOfPages": 229,
       "categories": [
         "Fiction / Volumes (German)"
       ],
@@ -67168,10 +67107,6 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -94200,7 +94135,6 @@
       },
       "inLanguage": "zh",
       "languageName": "Chinese",
-      "numberOfPages": 371,
       "translator": {
         "@id": "klawiter:person/Mingjia%20Huang",
         "@type": "schema:Person",
@@ -94231,10 +94165,6 @@
         },
         {
           "provenanceField": "translator",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -106285,6 +106215,11 @@
       },
       "datePublished": "2000",
       "timePeriod": "late-20c",
+      "publisher": {
+        "@id": "klawiter:publisher/Chenge%20liang%20shou",
+        "@type": "schema:Organization",
+        "name": "Chenge liang shou"
+      },
       "locationCreated": {
         "@id": "klawiter:place/Beijing",
         "@type": "schema:Place",
@@ -106312,6 +106247,10 @@
       "bibliographicCitation": "[Zwei Morgenlieder II: Wie ich doch den Hauch der Frühe] in Yin xian ji. Zaonian de huahuan. Xin de lücheng [Beijing 2000], No. 102, pp. 176-177 [Translated by Yan Zhu]. See: Chenge liang shou, No. 102, pp. 175-177",
       "sourceBlobId": 0,
       "fieldProvenance": [
+        {
+          "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "location",
           "provenanceClass": "regex"
@@ -129283,7 +129222,6 @@
       ],
       "inLanguage": "bg",
       "languageName": "Bulgarian",
-      "numberOfPages": 603,
       "translator": {
         "@id": "klawiter:person/Dimit%C5%ADr%20Stoevski",
         "@type": "schema:Person",
@@ -129331,10 +129269,6 @@
         },
         {
           "provenanceField": "translator",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -139090,7 +139024,6 @@
       ],
       "inLanguage": "ru",
       "languageName": "Russian",
-      "numberOfPages": 638,
       "categories": [
         "Collected and Selected Works in Translation (Russian)"
       ],
@@ -139135,10 +139068,6 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -139215,7 +139144,6 @@
       },
       "inLanguage": "ru",
       "languageName": "Russian",
-      "numberOfPages": 638,
       "categories": [
         "Collected and Selected Works in Translation (Russian)"
       ],
@@ -139241,10 +139169,6 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -139438,7 +139362,6 @@
       },
       "inLanguage": "ru",
       "languageName": "Russian",
-      "numberOfPages": 509,
       "categories": [
         "Collected and Selected Works in Translation (Russian)"
       ],
@@ -139474,10 +139397,6 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -139564,7 +139483,6 @@
       ],
       "inLanguage": "ru",
       "languageName": "Russian",
-      "numberOfPages": 668,
       "categories": [
         "Collected and Selected Works in Translation (Russian)"
       ],
@@ -139612,10 +139530,6 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -139715,7 +139629,6 @@
       },
       "inLanguage": "ru",
       "languageName": "Russian",
-      "numberOfPages": 556,
       "categories": [
         "Collected and Selected Works in Translation (Russian)"
       ],
@@ -139741,10 +139654,6 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -139919,7 +139828,6 @@
       },
       "inLanguage": "ru",
       "languageName": "Russian",
-      "numberOfPages": 557,
       "categories": [
         "Collected and Selected Works in Translation (Russian)"
       ],
@@ -139946,10 +139854,6 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -140025,7 +139929,6 @@
       },
       "inLanguage": "ru",
       "languageName": "Russian",
-      "numberOfPages": 478,
       "categories": [
         "Collected and Selected Works in Translation (Russian)"
       ],
@@ -140051,10 +139954,6 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -142775,7 +142674,6 @@
       ],
       "inLanguage": "ru",
       "languageName": "Russian",
-      "numberOfPages": 492,
       "categories": [
         "Collected and Selected Works in Translation (Russian)"
       ],
@@ -142802,10 +142700,6 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -172079,11 +171973,6 @@
         2003
       ],
       "timePeriod": "contemporary",
-      "publisher": {
-        "@id": "klawiter:publisher/IKGS%20Verlag",
-        "@type": "schema:Organization",
-        "name": "IKGS Verlag"
-      },
       "allLocations": [
         "München",
         "Wien",
@@ -172111,13 +172000,13 @@
         {
           "gapField": "location",
           "gapRule": "statement-bindings"
+        },
+        {
+          "gapField": "publisher",
+          "gapRule": "statement-bindings"
         }
       ],
       "fieldProvenance": [
-        {
-          "provenanceField": "publisher",
-          "provenanceClass": "regex"
-        },
         {
           "provenanceField": "pageCount",
           "provenanceClass": "regex"
@@ -184290,6 +184179,16 @@
         "@type": "schema:Person",
         "name": "Stefan Zweig"
       },
+      "publisher": {
+        "@id": "klawiter:publisher/Deutsche%20Blindenstudienanstalt",
+        "@type": "schema:Organization",
+        "name": "Deutsche Blindenstudienanstalt"
+      },
+      "locationCreated": {
+        "@id": "klawiter:place/Marburg",
+        "@type": "schema:Place",
+        "name": "Marburg"
+      },
       "inLanguage": "de",
       "languageName": "German",
       "numberOfPages": 94,
@@ -184307,13 +184206,15 @@
       ],
       "bibliographicCitation": "94p. Marburg: Deutsche Blindenstudienanstalt, No. 1503 [Printed in braille]",
       "sourceBlobId": 1,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
+        {
+          "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "pageCount",
           "provenanceClass": "regex"
@@ -188706,7 +188607,6 @@
       ],
       "inLanguage": "en",
       "languageName": "English",
-      "numberOfPages": 238,
       "translator": {
         "@id": "klawiter:person/Eden%20and%20Cedar%20Paul",
         "@type": "schema:Person",
@@ -188745,10 +188645,6 @@
         },
         {
           "provenanceField": "translator",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -189588,7 +189484,7 @@
       },
       "inLanguage": "ja",
       "languageName": "Japanese",
-      "numberOfPages": 37,
+      "numberOfPages": 627,
       "translator": {
         "@id": "klawiter:person/Kazuo%20Fujiwara",
         "@type": "schema:Person",
@@ -223920,7 +223816,7 @@
       },
       "inLanguage": "lt",
       "languageName": "Lithuanian",
-      "numberOfPages": 163,
+      "numberOfPages": 297,
       "translator": {
         "@id": "klawiter:person/Viktoras%20Kamantauskas",
         "@type": "schema:Person",
@@ -250807,7 +250703,6 @@
       },
       "inLanguage": "fr",
       "languageName": "French",
-      "numberOfPages": 1221,
       "categories": [
         "Dramas /Individual Dramas (French)"
       ],
@@ -250850,10 +250745,6 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -300676,10 +300567,15 @@
         "@type": "schema:Person",
         "name": "Stefan Zweig"
       },
+      "publisher": {
+        "@id": "klawiter:publisher/R%C4%81%CA%BEil%20Ejukeshnal%20Buk%20%E1%B8%8Cipo",
+        "@type": "schema:Organization",
+        "name": "Rāʾil Ejukeshnal Buk Ḍipo"
+      },
       "locationCreated": {
-        "@id": "klawiter:place/Delhi",
+        "@id": "klawiter:place/Dihl%C4%AB",
         "@type": "schema:Place",
-        "name": "Delhi"
+        "name": "Dihlī"
       },
       "inLanguage": "ur",
       "languageName": "Urdu",
@@ -300704,6 +300600,10 @@
       "bibliographicCitation": "[No date]: Rāʾil Ejukeshnal Buk Ḍipo, Dihlī [Delhi]\n\nVidāʿ-i āḵẖir [Abschied von Rilke. Eine Rede]. Translated by Muḥammad Jamīl Aḥmad. 94p.",
       "sourceBlobId": 3,
       "fieldProvenance": [
+        {
+          "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "location",
           "provenanceClass": "regex"
@@ -310845,6 +310745,16 @@
         "@type": "schema:Person",
         "name": "Stefan Zweig"
       },
+      "publisher": {
+        "@id": "klawiter:publisher/K%C4%81n%C5%ABn-i%20Ma%CA%BFrifat",
+        "@type": "schema:Organization",
+        "name": "Kānūn-i Maʿrifat"
+      },
+      "locationCreated": {
+        "@id": "klawiter:place/Tihr%C4%81n",
+        "@type": "schema:Place",
+        "name": "Tihrān"
+      },
       "inLanguage": "fa",
       "languageName": "Persian",
       "numberOfPages": 105,
@@ -310868,6 +310778,14 @@
       "bibliographicCitation": "[195-]: Kānūn-i Maʿrifat, Tihrān [Tehran]\n\nSi ustād-i sukhan: biyūgrāfīhā-yi Dūstuyūvskī, Balzāk, Dīkins [Die Baumeister der Welt. Drei Meister: Balzac, Dickens, Dostojewski]. Translated by Farhād Dādsitān. 105p.",
       "sourceBlobId": 3,
       "fieldProvenance": [
+        {
+          "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "translator",
           "provenanceClass": "regex"
@@ -344961,10 +344879,15 @@
         "@type": "schema:Person",
         "name": "Stefan Zweig"
       },
+      "publisher": {
+        "@id": "klawiter:publisher/D%C4%81r%20al-Qalam",
+        "@type": "schema:Organization",
+        "name": "Dār al-Qalam"
+      },
       "locationCreated": {
-        "@id": "klawiter:place/Beirut",
+        "@id": "klawiter:place/Bair%C5%ABt",
         "@type": "schema:Place",
-        "name": "Beirut"
+        "name": "Bairūt"
       },
       "inLanguage": "ar",
       "languageName": "Arabic",
@@ -344989,6 +344912,10 @@
       "bibliographicCitation": "[s.a.]: Dār al-Qalam, Bairūt [Beirut]\n\nFīrātā [Die Augen des ewigen Bruders]. Translator not indicated. 158p.",
       "sourceBlobId": 4,
       "fieldProvenance": [
+        {
+          "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "location",
           "provenanceClass": "regex"
@@ -351458,7 +351385,7 @@
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "pageCount",
@@ -374544,6 +374471,16 @@
         2014
       ],
       "timePeriod": "post-wwii",
+      "publisher": {
+        "@id": "klawiter:publisher/Vodafone%20Albania",
+        "@type": "schema:Organization",
+        "name": "Vodafone Albania"
+      },
+      "locationCreated": {
+        "@id": "klawiter:place/Tiran%C3%AB",
+        "@type": "schema:Place",
+        "name": "Tiranë"
+      },
       "inLanguage": "sq",
       "languageName": "Albanian",
       "categories": [
@@ -374560,13 +374497,15 @@
       ],
       "bibliographicCitation": "Audio Book:\n\n[s.a.]: Vodafone Albania, Tiranë [Tirana]\n\nKoleksioni i padukshëm [Die unsichtbare Sammlung]. Translator not indicated. 34 min. 10 sec.\n\nPublished online:\n\nhttp://www.vodafonebooks.al/web/Koleksioni_i_padukshem_4154_1.php\n\nIndividual Story:\n\n\"Koleksioni i padukshem\" [Die unsichtbare Sammlung] in:\n\nNovela [Tiranë (Tirana), 1962], No. 6, pp. 170-185\nNovela [Prishtinë (Pristina), 1989], No. 9, pp. 431-449\nNovela [Tiranë (Tirana), 1999], No. 2, pp. 25-38\nNovela [Tiranë (Tirana), 2014], Vol. 1, No. 2, pp. ??",
       "sourceBlobId": 4,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
+        {
+          "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -391732,6 +391671,11 @@
         "@type": "schema:Person",
         "name": "Stefan Zweig"
       },
+      "publisher": {
+        "@id": "klawiter:publisher/Padmagandh%C4%81%20prak%C4%81%C5%9Bana%20%5BPadmagandha%20Prakashan%2FPadmagandha%20Publications%5D",
+        "@type": "schema:Organization",
+        "name": "Padmagandhā prakāśana [Padmagandha Prakashan/Padmagandha Publications]"
+      },
       "locationCreated": {
         "@id": "klawiter:place/Pune",
         "@type": "schema:Place",
@@ -391755,8 +391699,12 @@
       "sourceBlobId": 4,
       "fieldProvenance": [
         {
+          "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "title",
@@ -409314,6 +409262,10 @@
       "sourceBlobId": 4,
       "ruleGaps": [
         {
+          "gapField": "publisher",
+          "gapRule": "statement-bindings"
+        },
+        {
           "gapField": "translator",
           "gapRule": "statement-bindings"
         }
@@ -411021,7 +410973,6 @@
       ],
       "inLanguage": "sr",
       "languageName": "Serbian",
-      "numberOfPages": 415,
       "translator": {
         "@id": "klawiter:person/Nika%20Mili%C4%87evi%C4%87",
         "@type": "schema:Person",
@@ -411069,10 +411020,6 @@
         },
         {
           "provenanceField": "translator",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -445677,11 +445624,11 @@
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "title",
@@ -449067,6 +449014,11 @@
         1928
       ],
       "timePeriod": "lifetime",
+      "publisher": {
+        "@id": "klawiter:publisher/Foreign%20Languages%20Publishing%20House",
+        "@type": "schema:Organization",
+        "name": "Foreign Languages Publishing House"
+      },
       "locationCreated": {
         "@id": "klawiter:place/Moskva",
         "@type": "schema:Place",
@@ -449089,13 +449041,11 @@
       ],
       "bibliographicCitation": "[196-?]: Foreign Languages Publishing House, Moscow\n\nGorky [Gorki], Maxim. On Literature. Selected Articles. Translated from Russian into English by V. Dober. 396/(3)p. Maxim Gorky to Stefan Zweig, two letters, 18 September 1923, pp. 376-(378) and 16 May 1928, pp. 379-(381)",
       "sourceBlobId": 5,
-      "ruleGaps": [
-        {
-          "gapField": "publisher",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
+        {
+          "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "location",
           "provenanceClass": "regex"
@@ -468821,6 +468771,12 @@
       ],
       "bibliographicCitation": "\"Forschungsliteratur\" [Auswahl) in Stefan-Zweig-Handbuch [Berlin/Boston, 2018], VIII. Verzeichnisse, No. 2. Forschungsliteratur, pp. 914-961\n::[1]. Bibliografien, No. 2.1, p. 914\n::[2]. Sekundärliteratur, No. 2.2, pp. 914-961\n\n\"Primärliteratur\" in Stefan-Zweig-Handbuch [Berlin/Boston, 2018], VIII. Verzeichnisse, No. 1. Primärliteratur, pp. (907)-913\n::[1]. Ausgaben in deutscher Sprache (1901-1941), No. 1.1, pp. (907)-908\n::[2]. Postume Ausgaben (1942, 1944), No. 1.2, p, 909\n::[3]. Werkausgaben (1942-1949), No. 1.3, p. 909\n::[4]. Gesammelte Werke in Einzelbänden (1946-1966), No. 1.4, p. 909\n::[5]. Gesammelte Werke in Einzelbänden (1981=1990), No. 1.5, pp. 909-1910\n::[6]. Ausgewählte Editionen nach 01.01.2013 (2013-2017), No. 1.6, pp. 910-911\n::[7]. Briefwechsel: Sammlungen (1978-2005), No. 1.7, pp. 911-913\n\n\"Zeittafel\" in Stefan-Zweig-Handbuch [Berlin/Boston, 2018], IX. Anhang, No. 1, pp. (969)-978",
       "sourceBlobId": 6,
+      "ruleGaps": [
+        {
+          "gapField": "publisher",
+          "gapRule": "statement-bindings"
+        }
+      ],
       "fieldProvenance": [
         {
           "provenanceField": "location",

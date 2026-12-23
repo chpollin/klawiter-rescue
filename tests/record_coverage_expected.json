@@ -3,7 +3,7 @@
  "gaps": {
   "recordFieldGaps": {
    "_provenance": {
-    "absent": 4618,
+    "absent": 4617,
     "tooltipOnly": 0
    },
    "@type": {
@@ -34,9 +34,9 @@
    }
   },
   "chains": {
-   "recordValues": 17322,
-   "recordWithoutChain": 3827,
-   "publicationValues": 17398,
+   "recordValues": 17306,
+   "recordWithoutChain": 3801,
+   "publicationValues": 17370,
    "publicationWithoutChain": 283
   }
  },

@@ -44,6 +44,7 @@ from lib.editions import (
     PAREN_PAGE_COUNT_RE,
     PREFATORY_PAGES_RE,
     SERIES_RE,
+    SLASH_PAGE_COUNT_RE,
     STANDARD_PAGE_COUNT_RE,
     HeaderFields,
     _continues_imprint,
@@ -208,13 +209,33 @@ _CROSS_REFERENCE_MARK_RE = re.compile(
 # Headings that end a contents list although Gate 1 does not segment at them:
 # the wiki's own section headings and the bold labels of the sections that
 # follow a volume's contents (page 259 "Reprinted in:", page 527
-# "==Individual Stories==", page 2083 "Correspondence:").
+# "==Individual Stories==", page 2083 "Correspondence:", page 3178 "Reprint of
+# the autobiography:", page 6369 '"Charles Baudelaire" also printed in:').
 _CONTENTS_END_RE = re.compile(
-    r"^(?:={2,}[^=\n]+={2,}\s*$|'''\s*(?:Reprinted in|Individual Stor(?:y|ies)|"
-    r"Reviews?|See(?: also)?|Reserialization|Film|Excerpts?|Translations?|"
-    r"Correspondence|Correspondance|Secondary Literature|Autobiography|Biography|"
-    r"NB|[A-Z][a-z]+ Editions/Reprints)\b)",
+    rf"^(?:={{2,}}[^=\n]+={{2,}}\s*$|'''\s*(?:Reprinted\b|Reprints?\b|"
+    rf"Reprint of\b|First reprint\b|Altered form reprinted\b|Individual Stor(?:y|ies)|"
+    rf"Reviews?|Illustrated reviews?\b|Illustrations?\b|See(?: also)?|Reserialization|"
+    rf"Film|Excerpts?|Some excerpts?\b|Letters(?:/| and )Excerpts\b|Translations?|"
+    rf"TRANSLATIONS\b|Correspondence|Correspondance|Secondary Literature|"
+    rf"Autobiography|Biography|NB|[A-Z][a-z]+ Editions/Reprints|"
+    rf"(?:{'|'.join(map(re.escape, LANGUAGE_MAP))}) translation\b|"
+    rf"[^\n']+also printed in\b)\b)",
     re.MULTILINE,
+)
+# A standalone "See:" line between two Contents sections signals that the later
+# Contents belongs to the referenced work, not to the parent publication
+# (pages 813 and 6862).
+_SEE_BOUNDARY_RE = re.compile(
+    r"^[ \t]*(?:'''[ \t]*)?See(?:\s+also)?:?(?:[ \t]*''')?[ \t]+\S",
+    re.MULTILINE,
+)
+# A <lst> block whose first line opens bibliographic history (reprints,
+# premieres, book editions, original edition) holds metadata about an item
+# above it rather than constituent chapters (page 796 "Drei Dramen").
+_METADATA_LIST_OPEN_RE = re.compile(
+    r"^(?:Reprinted in|First printed in|Book editions:|German premiere:|"
+    r"French original:)\b",
+    re.IGNORECASE,
 )
 # A bold label announcing the edition in another language ("'''French
 # edition:'''", page 2083) opens a publication without a year header, so the
@@ -501,11 +522,11 @@ def _extent(page_count_raw: str | None, numbered: int | None) -> dict | None:
     extent: dict = {"raw": page_count_raw}
     if numbered is not None:
         extent["numbered"] = numbered
-    if "&" in page_count_raw:
+    if "&" in page_count_raw or "p. and " in page_count_raw:
         raw_body = re.sub(r"p\.\s*$", "", page_count_raw)
         volumes = []
         total_unnumbered = 0
-        for part in raw_body.split("&"):
+        for part in re.split(r"\s*&\s*|p\.\s+and\s+", raw_body):
             token = part.strip()
             vol: dict[str, int] = {"numbered": int(token.split("/")[0])}
             unnum = sum(int(m.group(1)) for m in _VOLUME_UNNUMBERED_RE.finditer(token))
@@ -863,6 +884,12 @@ def _contributions(section_text: str) -> list[tuple[dict, dict]]:
     the whole contents line)."""
     contributions = []
     for list_block in _LIST_BLOCK_RE.finditer(section_text):
+        first_nonempty = next(
+            (ln.strip() for ln in list_block.group(1).splitlines() if ln.strip()),
+            "",
+        )
+        if first_nonempty and _METADATA_LIST_OPEN_RE.match(first_nonempty):
+            continue
         for raw_line, offset in _lines(list_block.group(1), list_block.start(1)):
             at = offset + len(raw_line) - len(raw_line.lstrip())
             spans = {"": (at, at + len(raw_line.strip()))}
@@ -1060,6 +1087,10 @@ def _extent_region(block: str) -> tuple[int, int] | None:
     multi = MULTI_VOLUME_PAGE_COUNT_RE.search(block)
     if multi:
         return multi.span()
+    slash = SLASH_PAGE_COUNT_RE.search(block)
+    if slash:
+        prefix = PREFATORY_PAGES_RE.search(block, 0, slash.start())
+        return (prefix.start(1) if prefix else slash.start()), slash.end()
     standard = STANDARD_PAGE_COUNT_RE.search(block)
     if standard:
         prefix = PREFATORY_PAGES_RE.search(block, 0, standard.start())
@@ -1198,6 +1229,7 @@ def _attach_contributions(
 ) -> None:
     """Attach a contents section to the publication block it follows, and
     record the pagination flag of each contents list against its extent."""
+    last_contents_start: dict[int, int] = {}
     for section in sections:
         if section["heading"].strip().lower() != "contents":
             continue
@@ -1210,11 +1242,17 @@ def _attach_contributions(
         block_start, block_end, publication = owner
         if _LANGUAGE_EDITION_RE.search(text, block_start, section["start"]):
             continue
+        prev_start = last_contents_start.get(id(publication))
+        if prev_start is not None and _SEE_BOUNDARY_RE.search(
+            text, prev_start, section["start"]
+        ):
+            continue
         readings = _contributions(
             _contents_text(text[section["start"] : section["end"]])
         )
         if not readings:
             continue
+        last_contents_start[id(publication)] = section["start"]
         listed = publication.setdefault("contributions", [])
         for contribution, spans in readings:
             for part, (part_start, part_end) in spans.items():
@@ -1351,7 +1389,7 @@ def _build_publication(
         for key in ("series", "seriesVolume", "seriesGloss"):
             regions[(key,)] = series_span
         note = _series_note(masked_body, series["end"])
-        if note:
+        if note and (not statement or note[0] != statement[0]):
             _put(publication, "note", note[0])
             regions[("note",)] = at_body(note[1])
     readings = _credit_readings(masked_body)
@@ -1562,6 +1600,13 @@ _LOOSE_IMPRINT_RE = re.compile(
     r"([^:\n\[\]]{2,80}?),?\s+\(?(?:1[789]|20)\d{2}\b",
     re.MULTILINE,
 )
+# Undated "Place: Publisher, No. N" imprint (page 2444: "94p. Marburg:
+# Deutsche Blindenstudienanstalt, No. 1503 [Printed in braille]").
+_UNDATED_NO_IMPRINT_RE = re.compile(
+    r"(?:^|(?<=[.;\]]\s))([^\W\d_][^:;.\n\[\]()]{1,30}):\s+"
+    r"([^\W\d_][^:\n\[\],]{2,80}?),\s+No\.\s*\d+\b",
+    re.MULTILINE,
+)
 
 
 def first_statement_span(text: str) -> tuple[int, int] | None:
@@ -1656,6 +1701,9 @@ def statement_bindings(text: str) -> dict:
         if publisher:
             publishers.append(publisher)
     for match in _LOOSE_IMPRINT_RE.finditer(statement):
+        places.append(_flat(match.group(1)))
+        publishers.append(_flat(match.group(2)))
+    for match in _UNDATED_NO_IMPRINT_RE.finditer(statement):
         places.append(_flat(match.group(1)))
         publishers.append(_flat(match.group(2)))
     return {

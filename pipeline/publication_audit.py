@@ -18,6 +18,9 @@ _HEADER = re.compile(r"\n[ \t]*\[\d{4}[^\]\n]*\][ \t]*:")
 _EXTENT = re.compile(r"\b\d+(?:/\(\d+\))?\s*p\.")
 _VOLUME = re.compile(r"^\s*(?:Vol\.|Band)\s+(?:\d+|[IVXLCDM]+)\b", re.I)
 _QUOTED_IN = re.compile(r'["”»]\s+in\s+\S', re.I)
+_PAGE_NUMBER = re.compile(r"\d+")
+_CONTENTS_EXTENT_MARGIN = 30
+_MAX_PLAUSIBLE_CONTRIB_PAGE = 3000
 
 
 def assess(record: dict, pub: dict) -> list[dict[str, str]]:
@@ -82,7 +85,100 @@ def assess(record: dict, pub: dict) -> list[dict[str, str]]:
                 "The quoted title is followed by “in” without a recorded container. Check the host title.",
             )
 
+    places = (
+        [pub["location"]]
+        if flat and pub.get("location")
+        else list(pub.get("places") or [])
+    )
+    if not flat and (pub.get("container") or {}).get("place"):
+        places.append(pub["container"]["place"])
+    publisher = pub.get("publisher") or ""
+    if not places and not publisher and not pub.get("year") and not pub.get("yearRaw"):
+        flag(
+            "imprint",
+            "empty-imprint",
+            "No place, publisher or year is recorded. Check whether the source omits all three.",
+        )
+    if publisher and any(p.casefold() == publisher.casefold() for p in places):
+        flag(
+            "publisher",
+            "place-equals-publisher",
+            "Publisher and place have the same wording. Check the imprint split.",
+        )
+    translators = (
+        [pub["translator"]]
+        if flat and pub.get("translator")
+        else [
+            c["name"]
+            for c in pub.get("credits") or []
+            if c.get("role") == "translator" and c.get("name")
+        ]
+    )
+    if publisher and any(
+        len(tr) > 4 and tr.casefold() in publisher.casefold() for tr in translators
+    ):
+        flag(
+            "publisher",
+            "translator-in-publisher",
+            "The translator name occurs inside the publisher name. Verify at the source.",
+        )
+
+    if not flat:
+        spans = pub.get("valueSpans") or {}
+        span_fields: dict[tuple[int, int], set[str]] = {}
+        for field in (
+            "title",
+            "publisher",
+            "editionStatement",
+            "series",
+            "note",
+        ):
+            for entry in spans.get(field) or []:
+                if "textStart" in entry and "textEnd" in entry:
+                    span_fields.setdefault(
+                        (entry["textStart"], entry["textEnd"]), set()
+                    ).add(field)
+        for fields_on_span in span_fields.values():
+            if len(fields_on_span) > 1:
+                names = "+".join(sorted(fields_on_span))
+                flag(
+                    names,
+                    "same-passage-fields",
+                    f"One source passage feeds multiple fields ({names}). Check both rules.",
+                )
+
+    contributions = pub.get("contributions") or []
+    for item in contributions:
+        ps, pe = item.get("pageStart"), item.get("pageEnd")
+        if ps is not None and pe is not None and ps > pe:
+            flag(
+                "contributions",
+                "reversed-page-range",
+                f"Contribution page range {item.get('pages')} has start > end. Check the source.",
+            )
+            break
+
     if pub.get("extent") or (flat and pub.get("pageCount")):
+        numbered = (
+            pub.get("pageCount") if flat else (pub.get("extent") or {}).get("numbered")
+        )
+        unnumbered = 0 if flat else ((pub.get("extent") or {}).get("unnumbered") or 0)
+        if numbered is not None and contributions:
+            hi = 0
+            for item in contributions:
+                nums = [
+                    int(n)
+                    for n in _PAGE_NUMBER.findall(item.get("pages") or "")
+                    if int(n) < _MAX_PLAUSIBLE_CONTRIB_PAGE
+                ]
+                if nums:
+                    hi = max(hi, max(nums))
+            if hi > numbered + unnumbered + _CONTENTS_EXTENT_MARGIN:
+                flag(
+                    "extent",
+                    "contents-beyond-extent",
+                    f"Contents reach page {hi}, more than {_CONTENTS_EXTENT_MARGIN} pages beyond extent {numbered + unnumbered}.",
+                )
         spans = pub.get("valueSpans") or pub.get("fieldEvidence") or {}
         evidence = spans.get("pageCount" if flat else "extent", [])
         at = next(
