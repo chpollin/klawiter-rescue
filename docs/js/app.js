@@ -349,8 +349,8 @@ const App = {
         group.get(word).push(rank * this.entries.length + i);
       });
     });
-    this.titleWords = this.entries.map(({ title }) =>
-      [title, /^[^,/]+, [^,/]+(?= \/ )/.exec(title || '')].map(text => this._queryWords(text || '')));
+    this.nameWords = this.entries.map(({ title }) =>
+      [/^[^,/]+, [^,/]+$/, /^[^,/]+, [^,/]+(?= \/ )/].map(name => this._queryWords((name.exec(title || '') || [''])[0])));
   },
 
   _initial(word) {
@@ -412,9 +412,10 @@ const App = {
   },
 
   /**
-   * Positions of the entries that hold every word, ranked by the longest. An
-   * entry whose title is the query comes before all others. Where there is
-   * none, the sub-pages of a name do, such as "Rilke, Rainer Maria / Essays".
+   * Positions of the entries that hold every word, ranked by the longest. The
+   * page of a name, "Fischer, Johannes", comes before all others. Where there is
+   * none, the sub-pages do, such as "Rilke, Rainer Maria / Essays". Titles of
+   * works keep their rank, or translations titled "Amok" precede the original.
    */
   search(query) {
     const words = this._queryWords(query).map(word => this._wordHits(word));
@@ -423,8 +424,8 @@ const App = {
     const ranked = [...first.keys()].filter(i => others.every(hits => hits.has(i)))
       .sort((a, b) => first.get(a) - first.get(b));
     const titled = part => ranked.filter(i => {
-      const title = this.titleWords[i][part];
-      return title.length === words.length && words.every((word, at) => word.whole.test(title[at]));
+      const name = this.nameWords[i][part];
+      return name.length === words.length && words.every((word, at) => word.whole.test(name[at]));
     });
     const pages = titled(0);
     const top = new Set(pages.length ? pages : titled(1));

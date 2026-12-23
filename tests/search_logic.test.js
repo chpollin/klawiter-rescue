@@ -207,7 +207,7 @@ test('the spelling of a query changes neither its hits nor their order', () => {
   assert.strictEqual(ids('Verwirrung der Gefuehle')[0], 285);
 });
 
-test('an entry titled like the query comes first, else the sub-pages of the name', () => {
+test('the page of a searched name comes first, else its sub-pages, and works keep their rank', () => {
   const App = loadHolding();
   const ids = q => Array.from(App.search(q), i => App.entries[i].sourcePageId);
   assert.strictEqual(ids('Fischer, Johannes')[0], 5973);
@@ -216,7 +216,8 @@ test('an entry titled like the query comes first, else the sub-pages of the name
   // Neither name has a page of its own.
   assert.deepStrictEqual(ids('Rilke, Rainer Maria').slice(0, 3), [2826, 4399, 5704]);
   assert.deepStrictEqual(ids('Kleist, Heinrich von').slice(0, 2), [5599, 6836]);
-  // The sub-pages of a work stay where their rank puts them.
+  // Works stay where their rank puts them, here the German edition before the translations.
+  assert.strictEqual(ids('Amok')[0], 3);
   assert.strictEqual(ids('Verwirrung der Gefühle')[0], 285);
   assert.deepStrictEqual(ids('a'.repeat(50000)), [], 'an endless word finds nothing');
 });
