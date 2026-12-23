@@ -10,7 +10,7 @@ method:
 status: draft
 language: en
 created: 2026-10-24
-updated: 2026-12-19
+updated: 2026-12-23
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 template:
@@ -54,7 +54,7 @@ Documentation
 : Data and About join one reading page on cream with an anchor row, a letterspaced view title, section headings in gold-dark serif and subsections in burgundy serif, tables with one header rule and hairlines between rows, and reading text held below 80 characters per line. The JSON-LD playground keeps its dark code surface with its own syntax palette (increment 1).
 
 Help and imprint
-: Help opens as a dialog from every surface, after the model of the one help dialog of the workbench, and the imprint stands in the footer (increment 1).
+: Help opens as a dialog from every surface, after the model of the one help dialog of the workbench, and the imprint stands in the footer (increment 1). Beside it, "Legal notice" leads to the legal imprint of the provider at `https://dhcraft.org/imprint/`.
 
 Page check tool
 : A local tool for one PDF page at a time, described below (increment 1).

@@ -178,6 +178,10 @@ const Pages = {
               Christopher Pollin (Digital Humanities Craft): data extraction
               pipeline, frontend development and publication
             </li>
+            <li>
+              <strong>Legal notice</strong> &mdash; provider of this website, in the
+              <a href="https://dhcraft.org/imprint/" target="_blank" rel="noopener">imprint of Digital Humanities Craft</a>
+            </li>
           </ul>
         </section>
 

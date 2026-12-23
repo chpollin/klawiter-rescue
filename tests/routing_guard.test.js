@@ -387,6 +387,7 @@ test('the navigation names Records and Documentation as the tab title does', () 
   // The imprint and the citation stand in the footer, not in the navigation.
   const footer = html.match(/<footer[\s\S]*<\/footer>/)[0];
   assert.match(footer, /<a href="#docs\/imprint">Imprint<\/a>/);
+  assert.match(footer, /<a href="https:\/\/dhcraft\.org\/imprint\/"[^>]*>Legal notice<\/a>/);
   assert.match(footer, /<a href="#docs\/citation">How to cite<\/a>/);
   assert.doesNotMatch(html, /#about|href="#data"/);
   // Help is a native dialog opened from the header.
