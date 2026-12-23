@@ -36,6 +36,13 @@ Deferred (outside the 2026-12-18 Wiki-only SZD delivery):
 
 ## Entries
 
+### 2026-12-23 — Search hits without the search term and the label of the batch export
+
+- Trigger: an evaluation of the published page. A search for "Rilke" listed "Relgis, Eugen" first, and "Zettl" returned records of which none contained the word. The button "Export 171 as BibTeX" for Schachnovelle in German wrote 379 citations.
+- Found: the FlexSearch charset `latin:advanced`, in use since `e520700`, folds consonants and digraphs beside diacritics. The export follows the documented rule of one citation per publication of each listed page ([Frontend](frontend-architecture.md#export)), so the label was wrong and the content was not.
+- Changed: `docs/js/app.js` uses `latin:simple`, and the button, its question above a thousand entries and the documentation page say that all publications of the listed entries are exported. "Mueller" no longer finds "Müller", because the undocumented folding of "ue" went with the consonants.
+- Evidence: two new cases in `tests/search_logic.test.js` fail on the previous code. Run over the holding, each of the 90 hits for "Rilke" contains the name. In Chromium at 1440, 1280 and 390 px "Zettl" shows the empty state, and the export still writes 379 citations.
+
 ### 2026-12-23 — New delivery file and the causes of the missing RDF
 
 - Trigger: milestone D4. The public TEI predates the titles of `3db6252` and the corrected hosts and extents of `5bd3885`.

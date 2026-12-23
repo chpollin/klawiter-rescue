@@ -543,7 +543,9 @@ const Pages = {
         header exports the whole filtered set as one BibTeX file, which is the
         quickest way to build a working bibliography: filter to the subset,
         then import the file in Zotero through
-        <strong>File &rarr; Import&hellip;</strong>. The full dataset is under
+        <strong>File &rarr; Import&hellip;</strong>. The file holds every
+        publication of the listed entries, including those outside the
+        filters. The full dataset is under
         <a href="#docs/downloads">Downloads</a> in the Documentation.
       </p>
       <h3>Explore and data quality</h3>

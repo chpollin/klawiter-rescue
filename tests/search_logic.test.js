@@ -163,6 +163,14 @@ test('the index folds diacritics alone, so no hit misses the word searched for',
   assert.strictEqual(hits('müll'), '[3]');
 });
 
+test('the batch export button says that it takes every publication of the entries', () => {
+  const App = loadApp();
+  App.filtered = Array.from({ length: 1171 }, () => ({}));
+  assert.strictEqual(App._batchExportLabel(), 'Export all publications of 1,171 entries as BibTeX');
+  App.filtered = [{}];
+  assert.strictEqual(App._batchExportLabel(), 'Export all publications of 1 entry as BibTeX');
+});
+
 test('transliteration marks and apostrophes fold away in index and query', () => {
   // Page 4445: "Ṣūrat al-marʾah" with the modifier letters ʾ and ʿ.
   const App = loadApp();

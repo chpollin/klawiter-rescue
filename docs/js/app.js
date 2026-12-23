@@ -1226,12 +1226,12 @@ const App = {
       this._listIds = this.filtered.map(entry => entry.sourcePageId);
     }
 
-    // Show/hide batch export button, and say how much it would export
+    // Show/hide batch export button, and say what it would export
     const exportBtn = document.getElementById('batch-export-btn');
     if (exportBtn) {
       exportBtn.classList.toggle('hidden', total === 0);
       const label = document.getElementById('batch-export-label');
-      if (label) label.textContent = `Export ${total.toLocaleString('en')} as BibTeX`;
+      if (label) label.textContent = this._batchExportLabel();
     }
 
     // The note on the default state describes the values, so it goes with them.
@@ -1535,8 +1535,17 @@ const App = {
     label.textContent = `${n.toLocaleString('en')} citation${n === 1 ? '' : 's'} exported`;
     clearTimeout(this._batchExportTimer);
     this._batchExportTimer = setTimeout(() => {
-      label.textContent = `Export ${this.filtered.length.toLocaleString('en')} as BibTeX`;
+      label.textContent = this._batchExportLabel();
     }, 4000);
+  },
+
+  /**
+   * The batch export cites every publication of a listed entry, also those
+   * outside the active filters, so the label counts entries and says so.
+   */
+  _batchExportLabel() {
+    const n = this.filtered.length;
+    return `Export all publications of ${n.toLocaleString('en')} ${n === 1 ? 'entry' : 'entries'} as BibTeX`;
   },
 
   renderCard(e) {
@@ -2380,7 +2389,7 @@ const App = {
       // A very large export takes a while and produces a file few people meant
       // to ask for, so it is confirmed rather than started silently.
       if (total > this.BATCH_CONFIRM_ABOVE && typeof confirm === 'function'
-          && !confirm(`Export ${total.toLocaleString('en')} entries as BibTeX?`)) {
+          && !confirm(`${this._batchExportLabel()}?`)) {
         return;
       }
       // The export loads a publication file per page, so the button says that
