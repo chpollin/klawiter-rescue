@@ -527,7 +527,8 @@ const Pages = {
         out and special letters written out: <em>Muller</em> and
         <em>Mueller</em> find <em>Müller</em>, <em>Strauss</em> finds
         <em>Strauß</em>, <em>Oeuvres</em> finds <em>Œuvres</em>, and the other
-        way round. Different spellings of a name are different words, so
+        way round. This holds for whole words; a beginning such as
+        <em>Loffl</em> can find fewer entries than <em>Loffler</em>. Different spellings of a name are different words, so
         <em>Stephan</em> does not find <em>Stefan</em>. The start page
         places the wiki entry types in the sections of the printed
         bibliography; a click on a count opens all entries of a type.

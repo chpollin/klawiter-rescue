@@ -36,6 +36,13 @@ Deferred (outside the 2026-12-18 Wiki-only SZD delivery):
 
 ## Entries
 
+### 2026-12-23 — A page titled like the query comes first
+
+- Trigger: the review of the entry below. "Rilke, Rainer Maria" listed the first page of that name in fourteenth place and "Kleist, Heinrich von" in eighth, where the published search had them first.
+- Found: several words are ranked by the longest of them, here the forename. Neither name has a page of its own, only sub-pages such as "Rilke, Rainer Maria / Essays".
+- Changed: an entry whose title equals the query comes first, otherwise the sub-pages of a name in the form "Surname, Forename". A word is cut after a thousand letters, because a pattern of fifty thousand threw an error. The help says that the spellings are equal for whole words ([Frontend](frontend-architecture.md)).
+- Evidence: a new case in `tests/search_logic.test.js` fails on the previous code. With every person title of the holding as a query, none stands lower than in the published search. Three do not come first in either, because a page with another spelling of the same name precedes them.
+
 ### 2026-12-23 — One word index for every spelling of a letter
 
 - Trigger: an independent review of the two search corrections below. "Œuvres", "Strauß" and "Löffler" lost most of their hits against the published search when typed as the source spells them, "Kobenhavn" and "Swiatlowska" missed the source, "Verwirrung der Gefuehle" listed unrelated entries first, and a lone "ß" matched the placeholder of the second index.

@@ -207,6 +207,20 @@ test('the spelling of a query changes neither its hits nor their order', () => {
   assert.strictEqual(ids('Verwirrung der Gefuehle')[0], 285);
 });
 
+test('an entry titled like the query comes first, else the sub-pages of the name', () => {
+  const App = loadHolding();
+  const ids = q => Array.from(App.search(q), i => App.entries[i].sourcePageId);
+  assert.strictEqual(ids('Fischer, Johannes')[0], 5973);
+  assert.strictEqual(ids('fischer johannes')[0], 5973, 'punctuation and case do not count');
+  assert.strictEqual(ids('Mueller, Karl')[0], 2282);
+  // Neither name has a page of its own.
+  assert.deepStrictEqual(ids('Rilke, Rainer Maria').slice(0, 3), [2826, 4399, 5704]);
+  assert.deepStrictEqual(ids('Kleist, Heinrich von').slice(0, 2), [5599, 6836]);
+  // The sub-pages of a work stay where their rank puts them.
+  assert.strictEqual(ids('Verwirrung der Gefühle')[0], 285);
+  assert.deepStrictEqual(ids('a'.repeat(50000)), [], 'an endless word finds nothing');
+});
+
 test('each title word finds the words that begin with it and nothing else', () => {
   // The reference spells every word out in all its ways and looks up the
   // beginning of each. It shares no code with the search. Words with "å" stay

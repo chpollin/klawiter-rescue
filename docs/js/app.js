@@ -349,6 +349,8 @@ const App = {
         group.get(word).push(rank * this.entries.length + i);
       });
     });
+    this.titleWords = this.entries.map(({ title }) =>
+      [title, /^[^,/]+, [^,/]+(?= \/ )/.exec(title || '')].map(text => this._queryWords(text || '')));
   },
 
   _initial(word) {
@@ -376,6 +378,14 @@ const App = {
       .split(/[\p{Z}\p{S}\p{P}\p{C}]+/u);
   },
 
+  /**
+   * The different words of a query or a title, each cut beyond the longest
+   * word of the holding, because a pattern of unlimited length throws.
+   */
+  _queryWords(text) {
+    return [...new Set(this._searchWords(this.foldQuery(text)).filter(Boolean).map(w => w.slice(0, 1000)))];
+  },
+
   _spellings(word) {
     return word.replace(/aa(?!e)|[aou]e|[aouäöüå]/g, c => this.SPELLINGS[c]);
   },
@@ -388,7 +398,8 @@ const App = {
   _wordHits(word) {
     const whole = new RegExp(`^${this._spellings(word)}$`, 'u');
     const words = [word, ...this.umlautWords.filter(w => whole.test(w))];
-    const start = new RegExp(`^(?:${words.map(w => this._spellings(w)).join('|')})`, 'u');
+    const spelled = `^(?:${words.map(w => this._spellings(w)).join('|')})`;
+    const start = new RegExp(spelled, 'u');
     const hits = new Map();
     for (const [w, stored] of this.index.get(this._initial(word)) || []) {
       if (!start.test(w)) continue;
@@ -397,17 +408,27 @@ const App = {
         if (!(hits.get(i) <= n)) hits.set(i, n);
       }
     }
-    return { hits, length: Math.min(...words.map(w => w.length)) };
+    return { hits, whole: new RegExp(`${spelled}$`, 'u'), length: Math.min(...words.map(w => w.length)) };
   },
 
-  /** Positions of the entries that hold every word, ranked by the longest. */
+  /**
+   * Positions of the entries that hold every word, ranked by the longest. An
+   * entry whose title is the query comes before all others. Where there is
+   * none, the sub-pages of a name do, such as "Rilke, Rainer Maria / Essays".
+   */
   search(query) {
-    const words = [...new Set(this._searchWords(this.foldQuery(query)))].filter(Boolean);
+    const words = this._queryWords(query).map(word => this._wordHits(word));
     if (!words.length) return [];
-    const [first, ...others] = words.map(word => this._wordHits(word))
-      .sort((a, b) => b.length - a.length).map(found => found.hits);
-    return [...first.keys()].filter(i => others.every(hits => hits.has(i)))
-      .sort((a, b) => first.get(a) - first.get(b)).slice(0, this.SEARCH_LIMIT);
+    const [first, ...others] = [...words].sort((a, b) => b.length - a.length).map(word => word.hits);
+    const ranked = [...first.keys()].filter(i => others.every(hits => hits.has(i)))
+      .sort((a, b) => first.get(a) - first.get(b));
+    const titled = part => ranked.filter(i => {
+      const title = this.titleWords[i][part];
+      return title.length === words.length && words.every((word, at) => word.whole.test(title[at]));
+    });
+    const pages = titled(0);
+    const top = new Set(pages.length ? pages : titled(1));
+    return [...top, ...ranked.filter(i => !top.has(i))].slice(0, this.SEARCH_LIMIT);
   },
 
   /**
