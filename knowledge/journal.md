@@ -36,6 +36,13 @@ Deferred (outside the 2026-12-18 Wiki-only SZD delivery):
 
 ## Entries
 
+### 2026-12-23 — Written-out umlauts in the search
+
+- Trigger: with the charset of the entry below, "Mueller" no longer found "Müller", the spelling of readers without an umlaut key.
+- Found: written-out forms appended to the indexed text changed the order of hits for about a third of the title words compared, because FlexSearch ranks by the position of a word among all words of its text.
+- Changed: `docs/js/app.js` keeps the written-out forms of words with ä, ö, ü or ß in a second index and appends its hits to the ranked ones ([Frontend](frontend-architecture.md)).
+- Evidence: a new case in `tests/search_logic.test.js` fails on the previous code. Over the holding no compared title word loses a hit or changes its order, and no hit lacks the word. "Mueller" finds every entry of "Müller" except page 4849, which spells the name "Muller".
+
 ### 2026-12-23 — Search hits without the search term and the label of the batch export
 
 - Trigger: an evaluation of the published page. A search for "Rilke" listed "Relgis, Eugen" first, and "Zettl" returned records of which none contained the word. The button "Export 171 as BibTeX" for Schachnovelle in German wrote 379 citations.

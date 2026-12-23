@@ -523,7 +523,9 @@ const Pages = {
         The search field in the header and on the start page searches titles,
         publishers, locations, languages, translators and the full
         bibliographic text through a client-side index with prefix matching,
-        so <em>Schach</em> matches <em>Schachnovelle</em>. The start page
+        so <em>Schach</em> matches <em>Schachnovelle</em>. Accents may be left
+        out and umlauts written out, so <em>Muller</em> and <em>Mueller</em>
+        both find <em>Müller</em>. The start page
         places the wiki entry types in the sections of the printed
         bibliography; a click on a count opens all entries of a type.
         In the result view the sidebar filters by type, language, period,

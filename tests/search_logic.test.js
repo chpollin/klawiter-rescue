@@ -163,6 +163,36 @@ test('the index folds diacritics alone, so no hit misses the word searched for',
   assert.strictEqual(hits('müll'), '[3]');
 });
 
+test('a word with ä, ö, ü or ß is also found as ae, oe, ue or ss', () => {
+  const App = loadApp();
+  App.entries = [
+    { sourcePageId: 2219, title: 'Relgis, Eugen' },
+    { sourcePageId: 2282, title: 'Mu\u0308ller, Karl' },
+    { sourcePageId: 7167, title: 'Stilfserjoch-Straße' },
+    { sourcePageId: 5782, title: 'El ritmo de Nueva York' },
+  ];
+  // The word far back in an earlier entry ranks behind the one in the title.
+  App.entries.unshift({
+    sourcePageId: 331, title: 'Die Wunder des Lebens (VIST)',
+    fullBibliographicEntry: 'No. 4, pp. (87)-179 [Dedication: “Hans Müller dem lieben Freunde”',
+  });
+  App.buildIndex();
+  const hits = q => {
+    App.state.query = q;
+    return JSON.stringify(App._queryBase().map(e => e.sourcePageId));
+  };
+  for (const q of ['Müller', 'Muller', 'Mueller', 'Mueller Karl']) {
+    assert.strictEqual(hits(q), q.includes(' ') ? '[2282]' : '[2282,331]', q);
+  }
+  assert.strictEqual(hits('Mueller Eugen'), '[]');
+  assert.strictEqual(hits('Strasse'), '[7167]');
+  // Only the holding is spelled out: a typed "ue" is never read as "u".
+  assert.strictEqual(hits('nueva'), '[5782]');
+  assert.strictEqual(hits('nuva'), '[]');
+  // The ranked index holds no written-out form, so the order of hits stays.
+  assert.strictEqual(JSON.stringify(App.index.search('mueller')), '[]');
+});
+
 test('the batch export button says that it takes every publication of the entries', () => {
   const App = loadApp();
   App.filtered = Array.from({ length: 1171 }, () => ({}));

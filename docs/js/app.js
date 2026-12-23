@@ -317,7 +317,7 @@ const App = {
   },
 
   buildIndex() {
-    this.index = new FlexSearch.Index({
+    const options = {
       tokenize: 'forward',
       resolution: 9,
       // Diacritics folding: the corpus is full of transliterations, and
@@ -325,15 +325,51 @@ const App = {
       // latin:balance and latin:advanced, fold consonants as well, so "Rilke"
       // found "Relgis" and "Zettl" found "Zeitlose".
       charset: 'latin:simple',
-    });
+    };
+    this.index = new FlexSearch.Index(options);
+    // An index of its own, because a hit is ranked by the position of the word
+    // among all words of its text and further words would shift every rank.
+    this.writtenOutIndex = new FlexSearch.Index(options);
     this.entries.forEach((e, i) => {
       const text = [
         e.title, e.originalTitle, e.fullBibliographicEntry,
         e.publisher, e.location, e.language, e.translator,
         (e.categories || []).join(' '),
       ].filter(Boolean).join(' ');
-      this.index.add(i, `${text} ${this._foldedWords(text)}`);
+      const indexed = `${text} ${this._foldedWords(text)}`;
+      this.index.add(i, indexed);
+      this.writtenOutIndex.add(i, this._writtenOutWords(indexed));
     });
+  },
+
+  UMLAUTS: { ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss' },
+
+  /**
+   * The words of a text with ä, ö, ü or ß, spelled as on a keyboard without
+   * these letters. The query is never rewritten, or "neue" would find "nue".
+   * A lone ß holds the place of every other word, so "Mueller" ranks like
+   * "Müller".
+   */
+  _writtenOutWords(text) {
+    const lower = text.normalize('NFC').toLowerCase();
+    if (!/[äöüß]/.test(lower)) return '';
+    return lower.replace(/[\p{L}\p{M}\p{N}]+/gu, word =>
+      (/[äöüß]/.test(word) ? word.replace(/[äöüß]/g, c => this.UMLAUTS[c]) : 'ß'));
+  },
+
+  /** The ranked hits, then the entries that hold a word only written out. */
+  search(query) {
+    const q = this.foldQuery(query);
+    const hits = this.index.search(q, { limit: this.SEARCH_LIMIT });
+    const all = { limit: this.entries.length };
+    const words = q.split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
+    const written = words.map(word => this.writtenOutIndex.search(word, all));
+    if (!written.some(ids => ids.length)) return hits;
+    const known = new Set(hits);
+    const perWord = words.map((word, i) => new Set([...written[i], ...this.index.search(word, all)]));
+    const added = [...new Set(written.flat())]
+      .filter(id => !known.has(id) && perWord.every(ids => ids.has(id)));
+    return hits.concat(added).slice(0, this.SEARCH_LIMIT);
   },
 
   /**
@@ -1026,7 +1062,7 @@ const App = {
     const q = this.state.query;
     if (q && q.length >= this.MIN_QUERY_LENGTH) {
       this.ensureIndex();
-      const indices = this.index.search(this.foldQuery(q), { limit: this.SEARCH_LIMIT });
+      const indices = this.search(q);
       this._searchCapped = indices.length >= this.SEARCH_LIMIT;
       return indices.map(i => this.entries[i]);
     }
