@@ -27,9 +27,10 @@ function read(file) {
 /** A DOM element as far as the render paths touch one. */
 function element(id) {
   const classes = new Set();
+  const listeners = {};
   return {
     id, innerHTML: '', textContent: '', hidden: false, style: {}, dataset: {}, value: '',
-    attrs: {}, focused: 0,
+    attrs: {}, focused: 0, listeners, appendedHtml: [],
     classList: {
       add: c => classes.add(c), remove: c => classes.delete(c), contains: c => classes.has(c),
       toggle(c, on) {
@@ -42,8 +43,10 @@ function element(id) {
     getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; },
     removeAttribute(k) { delete this.attrs[k]; },
     hasAttribute(k) { return k in this.attrs; },
-    addEventListener() {},
+    addEventListener(type, fn) { (listeners[type] ||= []).push(fn); },
+    trigger(type, ev = {}) { for (const fn of listeners[type] || []) fn(ev); },
     focus() { this.focused += 1; },
+    appendChild() {},
     // A child asked for by selector, kept so a test can read what was set on it.
     children: {},
     querySelector(sel) {
@@ -53,7 +56,7 @@ function element(id) {
     },
     querySelectorAll() { return []; },
     insertAdjacentElement() {},
-    insertAdjacentHTML() {},
+    insertAdjacentHTML(_pos, html) { this.appendedHtml.push(html); this.innerHTML += html; },
   };
 }
 
@@ -100,11 +103,13 @@ function desk({ hostname = 'localhost', responses = {} } = {}) {
   const elements = {};
   const fetched = [];
   // The header controls every view toggles; no list element is found unless a test says so.
-  const plain = sel => (sel === '.header-search' || sel === '.sort-label' ? element(sel) : null);
+  const plain = sel => (sel === '.header-search' || sel === '.sort-label' || sel === '.site-nav'
+    ? element(sel) : null);
+  const batchExportCalls = [];
   const ctx = {
     console, URLSearchParams,
     setTimeout: () => 0,
-    location, history, historyCalls: calls,
+    location, history, historyCalls: calls, batchExportCalls,
     window: { location, addEventListener() {}, scrollY: 0, scrolled: [],
       scrollTo(x, y) { this.scrolled.push(y); } },
     elements,
@@ -127,6 +132,9 @@ function desk({ hostname = 'localhost', responses = {} } = {}) {
       return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(body) });
     },
     fetched,
+    Export: {
+      batchBibtex(entries, onState) { batchExportCalls.push({ entries: [...entries], onState }); },
+    },
     Edit: {
       reconciliation: {}, entryStatus: () => ({ status: 'unreviewed', pending: false }),
       pending: () => undefined, authorityClaimsFor: () => [], editionClaimsFor: () => [],
@@ -605,4 +613,96 @@ test('a cited print address opens its entry by exact address, and an absent one 
   assert.match(Records._emptyWords(), /No print record of the .* carries the address H 670\. The wiki may cite it in another numbering/);
   Records.print = { status: 'unavailable', module: null, structure: null };
   assert.strictEqual(Records.printCitationHref(cite), '');
+});
+
+test('publisher filter and search query both narrow the rendered list', () => {
+  const env = desk();
+  const records = [
+    entry(1, { title: 'Schachnovelle', publisher: 'Insel-Verlag', year: 1943,
+      fullBibliographicEntry: 'Schachnovelle. Insel-Verlag, 1943.' }),
+    entry(2, { title: 'Schachnovelle', publisher: 'S. Fischer Verlag', year: 1951,
+      fullBibliographicEntry: 'Schachnovelle. S. Fischer Verlag, 1951.' }),
+    entry(3, { title: 'Amok', publisher: 'Insel-Verlag', year: 1922,
+      fullBibliographicEntry: 'Amok. Insel-Verlag, 1922.' }),
+  ];
+  withEntries(env, records);
+  const { App } = env;
+
+  const pids = () => Array.from(App.filtered, e => e.sourcePageId);
+
+  env.route('#records&publisher=Insel-Verlag');
+  assert.deepStrictEqual(pids(), [1, 3],
+    'publisher filter keeps only entries with that publisher');
+
+  env.route('#records&q=Schachnovelle');
+  assert.deepStrictEqual(pids(), [1, 2],
+    'search query keeps only entries matching the query word');
+
+  env.route('#records&q=Schachnovelle&publisher=S.%20Fischer%20Verlag');
+  assert.deepStrictEqual(pids(), [2],
+    'query and publisher filter apply together');
+});
+
+test('newest-first sort orders entries strictly descending by year with undated entries last', () => {
+  const env = desk();
+  const records = [
+    entry(1, { year: 1922 }),
+    entry(2, { year: undefined }),
+    entry(3, { year: 1995 }),
+    entry(4, { year: 1950 }),
+  ];
+  withEntries(env, records);
+  const { App } = env;
+  const pids = () => Array.from(App.filtered, e => e.sourcePageId);
+
+  env.route('#records&sort=year-desc');
+  assert.deepStrictEqual(pids(), [3, 4, 1, 2]);
+
+  env.route('#records&sort=year-asc');
+  assert.deepStrictEqual(pids(), [1, 4, 3, 2]);
+});
+
+test('load more appends each consecutive page without skipping and batch BibTeX exports all filtered entries', () => {
+  const env = desk();
+  const records = Array.from({ length: 120 }, (_, i) => entry(i + 1));
+  withEntries(env, records);
+  const { App, ctx } = env;
+  App.state.isLocal = false;
+  App.bindEvents();
+
+  env.route('#records');
+  const pidsOf = html => [...html.matchAll(/data-pid="(\d+)"/g)].map(m => Number(m[1]));
+  const page0 = pidsOf(ctx.elements['results-list'].innerHTML);
+  assert.strictEqual(page0.length, 50);
+  assert.strictEqual(page0[0], 1);
+  assert.strictEqual(page0[49], 50);
+  assert.strictEqual(ctx.elements['load-more'].classList.contains('hidden'), false);
+
+  // First click loads page 1 (entries 51..100), never skipping to 101..120.
+  ctx.elements['load-more-btn'].trigger('click');
+  assert.strictEqual(App.state.page, 1);
+  const page1 = pidsOf(ctx.elements['results-list'].appendedHtml[0]);
+  assert.strictEqual(page1.length, 50);
+  assert.strictEqual(page1[0], 51);
+  assert.strictEqual(page1[49], 100);
+  assert.strictEqual(ctx.elements['load-more'].classList.contains('hidden'), false);
+
+  // Second click loads page 2 (entries 101..120) and hides the button.
+  ctx.elements['load-more-btn'].trigger('click');
+  assert.strictEqual(App.state.page, 2);
+  const page2 = pidsOf(ctx.elements['results-list'].appendedHtml[1]);
+  assert.strictEqual(page2.length, 20);
+  assert.strictEqual(page2[0], 101);
+  assert.strictEqual(page2[19], 120);
+  assert.strictEqual(ctx.elements['load-more'].classList.contains('hidden'), true);
+
+  // Batch BibTeX on a fresh list (> pageSize) exports all 120 filtered entries,
+  // not only the 50 rendered on page 0.
+  env.route('#records');
+  assert.strictEqual(pidsOf(ctx.elements['results-list'].innerHTML).length, 50);
+  ctx.batchExportCalls.length = 0;
+  ctx.elements['batch-export-btn'].trigger('click');
+  assert.strictEqual(ctx.batchExportCalls.length, 1);
+  assert.strictEqual(ctx.batchExportCalls[0].entries.length, 120);
+  assert.strictEqual(ctx.batchExportCalls[0].entries[119].sourcePageId, 120);
 });

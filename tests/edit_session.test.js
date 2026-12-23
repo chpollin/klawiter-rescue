@@ -275,3 +275,86 @@ test('the playground reads the entry-type list from the shared constant', () => 
   assert.ok(!('author' in P._toCompactJsonld({ entryType: 'secondary-literature' })));
   assert.ok('author' in P._toCompactJsonld({ entryType: 'fiction' }));
 });
+
+function makeStorage() {
+  const map = new Map();
+  return {
+    getItem: k => (map.has(k) ? map.get(k) : null),
+    setItem: (k, v) => { map.set(k, String(v)); },
+    removeItem: k => { map.delete(k); },
+    size: () => map.size,
+  };
+}
+
+function editRealm(storage, { confirmResult = false, entries = [] } = {}) {
+  const downloads = [];
+  const ctx = load(['edit.js'], {
+    localStorage: storage,
+    setTimeout: () => 0,
+    confirm: () => confirmResult,
+    downloadBlob: (content, filename, type) => downloads.push({ content, filename, type }),
+    document: {
+      getElementById: () => null,
+      querySelector: () => ({ appendChild() {} }),
+      createElement: () => ({ id: '', className: '', title: '', innerHTML: '', remove() {} }),
+    },
+    App: {
+      state: { editMode: true, view: 'results', pendingEdits: {} },
+      entryMap: new Map(entries.map(e => [e.sourcePageId, e])),
+      refreshCardMeta() {},
+      renderResults() {},
+    },
+  });
+  return { Edit: vm.runInContext('Edit', ctx), App: ctx.App, downloads };
+}
+
+test('pending field edits and reconciliation decisions survive a reload via localStorage', () => {
+  const storage = makeStorage();
+  const entry = {
+    sourcePageId: 7, title: 'T', publisher: 'Insel', location: 'Leipzig',
+    _provenance: { publisher: 'regex', location: 'regex' },
+  };
+  const first = editRealm(storage, { entries: [entry] });
+  first.Edit.reconciliation = {
+    Leipzig: { candidates: [{ qid: 'Q2079', label: 'Leipzig', candidateId: 'cand-1' }] },
+  };
+  first.Edit.accept(7, 'publisher');
+  first.Edit.trackChange({
+    dataset: { pid: '7', field: 'title', original: 'T' },
+    textContent: 'Corrected Title',
+  });
+  first.Edit.decideLocation(7, 'confirm', 'Q2079');
+  assert.strictEqual(first.Edit.getPendingCount(), 3);
+
+  // Fresh realm with the same localStorage simulates reloading the page.
+  const reloaded = editRealm(storage, { entries: [entry] });
+  assert.strictEqual(reloaded.Edit.getPendingCount(), 0);
+  reloaded.Edit.restore();
+  assert.strictEqual(reloaded.Edit.getPendingCount(), 3);
+  assert.strictEqual(reloaded.Edit.pending(7, 'publisher').action, 'accept');
+  assert.strictEqual(reloaded.Edit.pending(7, 'title').newValue, 'Corrected Title');
+  assert.strictEqual(reloaded.Edit.pendingLocationDecision(7).qid, 'Q2079');
+  assert.ok(reloaded.Edit.restoredAt, 'restore timestamp is preserved');
+});
+
+test('cancelling after patch export keeps the session intact, confirming clears it', () => {
+  const storage = makeStorage();
+  const entry = { sourcePageId: 7, title: 'T', publisher: 'Insel', _provenance: { publisher: 'regex' } };
+
+  const keepRealm = editRealm(storage, { confirmResult: false, entries: [entry] });
+  keepRealm.Edit.accept(7, 'publisher');
+  keepRealm.Edit.exportPatch();
+  assert.strictEqual(keepRealm.downloads.length, 1);
+  assert.strictEqual(JSON.parse(keepRealm.downloads[0].content).totalChanges, 1);
+  assert.strictEqual(keepRealm.Edit.getPendingCount(), 1, 'Cancel keeps pending edits in memory');
+  assert.ok(storage.getItem(keepRealm.Edit.STORAGE_KEY), 'Cancel keeps localStorage intact');
+
+  // Confirming OK after export clears both memory and localStorage.
+  const clearRealm = editRealm(storage, { confirmResult: true, entries: [entry] });
+  clearRealm.Edit.restore();
+  assert.strictEqual(clearRealm.Edit.getPendingCount(), 1);
+  clearRealm.Edit.exportPatch();
+  assert.strictEqual(clearRealm.downloads.length, 1);
+  assert.strictEqual(clearRealm.Edit.getPendingCount(), 0, 'OK clears pending edits');
+  assert.strictEqual(storage.getItem(clearRealm.Edit.STORAGE_KEY), null);
+});

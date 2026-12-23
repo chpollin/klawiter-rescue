@@ -448,3 +448,25 @@ def test_authority_refs_and_honest_provenance(doc, kinds) -> None:
     assert len(auth["publishers"]) == 33
     assert len(auth["persons"]) == 25
     assert len(auth["works"]) == 58
+
+
+def test_pages_with_more_than_31_publications_export_every_publication() -> None:
+    """Pages 35, 36 and 279 each exceed 31 publications; none may be truncated."""
+    pages = [35, 36, 279]
+    doc = lxml_etree.fromstring(export_tei.serialize(export_tei.build(pages)))
+    for page in pages:
+        layer = export_tei.load_layer(page)
+        assert len(layer) > 31, f"expected page {page} to have >31 publications"
+        structs = _structs(doc, page)
+        assert len(structs) == len(layer), (
+            f"page {page}: exported {len(structs)} != {len(layer)}"
+        )
+        assert [s.get("corresp") for s in structs] == [p["id"] for p in layer]
+        # Spot-check the 32nd and final publication and their describes relations.
+        for idx in (31, len(layer) - 1):
+            pub_id = structs[idx].get(XML_ID)
+            rel = doc.find(
+                f".//{TEI}relation[@name='describes']"
+                f"[@active='#src-wiki-{page}'][@passive='#{pub_id}']"
+            )
+            assert rel is not None, f"missing describes relation for {pub_id}"
