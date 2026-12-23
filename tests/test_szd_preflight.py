@@ -60,6 +60,32 @@ def test_search_reports_untitled_publication(tmp_path: Path) -> None:
     assert report["manifestations"] == 1
 
 
+def test_stale_index_with_correct_ids_and_valid_shape(tmp_path: Path) -> None:
+    key = "SZDKLA.4376.1"
+    title = "Schack, Amok och andra noveller"
+    doc = etree.fromstring(
+        TEI.format(extra="", tail="").replace(
+            '<biblStruct xml:id="SZDKLA.212.1"/>',
+            f'<biblStruct xml:id="{key}"><monogr><title>{title}</title></monogr></biblStruct>',
+        )
+    )
+    path = tmp_path / "readback.rdf"
+    raw = SEARCH.replace("SZDKLA.10.1", key).replace(
+        "Frankfurt am Main S. Fischer Verlag 1984", "Stockholm 1943"
+    )
+    path.write_text(raw, encoding="utf-8")
+    with pytest.raises(ValueError, match="title differs on SZDKLA.4376.1"):
+        check_search_rdf(path, {key}, tei=doc)
+    path.write_text(
+        raw.replace(
+            "</szd:Manifestation>",
+            f"<szd:title>{title}</szd:title></szd:Manifestation>",
+        ),
+        encoding="utf-8",
+    )
+    assert check_search_rdf(path, {key}, tei=doc)["withoutTitle"] == []
+
+
 @pytest.mark.parametrize(
     ("raw", "reason"),
     [

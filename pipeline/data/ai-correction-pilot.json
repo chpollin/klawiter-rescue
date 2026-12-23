@@ -22,12 +22,5 @@
     "evidence": "S. Ficher Verlag",
     "candidate": "S. Fischer Verlag",
     "reason": "The proposed spelling adds an s. The Wiki passage only attests the shorter form. Check the imprint against an independent source."
-  },
-  {
-    "page": 4058,
-    "revision": "60966",
-    "field": "extent",
-    "evidence": "Der Amokläufer. Erzählungen. 202/(2)p. 1984.",
-    "reason": "The pagination belongs to Der Amokläufer. Omit it from the collected edition and keep the volume reading in the entry."
   }
 ]

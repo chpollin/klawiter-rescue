@@ -43,12 +43,16 @@ export function ranges(passage, draft, suggestion) {
 }
 
 const paths = {
+  edit: 'M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4',
+  previous: 'M15 5l-7 7 7 7',
+  next: 'M9 5l7 7-7 7',
   confirm: 'M4 13l5 5L20 6',
   defer: 'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18M12 7v5l4 2',
   reset: 'M4 5v6h6M4 11a8 8 0 1 1 2 7',
   download: 'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
   info: 'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18M12 11v5m0-9v.5',
-  open: 'M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16',
+  title: 'M4 7V4h16v3M12 4v16m-4 0h8',
+  inspect: 'M10 3a7 7 0 1 1 0 14 7 7 0 0 1 0-14M15 15l6 6',
   source: 'M4 3h16v18H4zM8 8h8M8 12h8M8 16h4',
   code: 'M7 6l-6 6 6 6M17 6l6 6-6 6M14 4l-4 16',
 };
@@ -108,61 +112,65 @@ export async function review(panel) {
 
   const body = panel.lastElementChild;
   if (!items.length) {
-    body.innerHTML = 'No publications need review. <a href="#data/quality">Return to Data Quality</a>';
+    body.innerHTML = 'This local export contains no missing titles or other findings. <a href="#data/quality">Return to Data Quality</a>';
     return;
   }
   body.removeAttribute('role');
   body.innerHTML = `
     <div class="title-row title-tools">
+      <div id="title-queues" class="title-row" role="group" aria-label="Review queue">
+        <button id="title-titles">${icon('title')}Missing titles <span></span></button>
+        <button id="title-other">${icon('inspect')}Other findings <span></span></button>
+      </div>
       <div id="title-filters" role="group" aria-label="Filter by status"></div>
       <span class="visually-hidden" role="status" id="title-progress"></span>
       <button id="title-export" hidden>${icon('download')}Download titles (JSON)</button>
       <a href="#data/quality">Data Quality</a>
     </div>
     <p id="title-warning" role="alert"></p>
+    <p id="title-complete" role="status"></p>
     <div class="title-desk">
       <div id="title-list" role="group" aria-label="Publications"></div>
+      <div id="title-pager" class="title-row">
+        <button id="title-previous" aria-label="Previous item">${icon('previous')}</button>
+        <span id="title-position" role="status"></span>
+        <button id="title-next" aria-label="Next item">${icon('next')}</button>
+      </div>
       <article id="title-record">
-        <h2 tabindex="-1" id="title-imprint"></h2>
-        <p id="title-meta"></p>
-        <div class="title-row">
-          <label for="title-source">${icon('source')}Wiki passage</label>
-          ${help('source', 'About the passage', 'Only text inside this passage can supply a title. The page heading and wider context help identify the publication.')}
+        <div class="title-row title-heading">
+          <h2 tabindex="-1" id="title-imprint"></h2>
+          ${help('source', 'Source and review history', '')}
         </div>
-        <div class="title-passage">
-          <div id="title-marks" aria-hidden="true"></div>
-          <textarea readonly spellcheck="false" id="title-source"></textarea>
-        </div>
-        <div id="title-legend" class="title-row"></div>
-        <details id="title-context"><summary>Wider Wiki context</summary><p></p></details>
-        <dl id="title-evidence"></dl>
-      </article>
-      <section id="title-editor">
-        <h2 id="title-issue"></h2>
+        <p id="title-issue"></p>
         <p id="title-reason"></p>
         <p id="title-note"></p>
-        <p id="title-agent"></p>
+        <div class="title-passage">
+          <div id="title-marks" aria-hidden="true"></div>
+          <textarea readonly spellcheck="false" id="title-source" aria-label="Source passage" aria-describedby="tip-source"></textarea>
+        </div>
+        <p id="title-readonly"></p>
         <div id="title-edit">
-          <label id="title-label" for="title-value"></label>
-          <textarea id="title-value" rows="3" spellcheck="false" aria-describedby="title-error title-instruction"></textarea>
+          <textarea id="title-value" aria-label="Publication title" rows="2" spellcheck="false" placeholder="Type the exact title from the passage" aria-describedby="title-error"></textarea>
           <p id="title-error" role="status"></p>
-          <p id="title-instruction">Select the title in the passage or type it exactly.</p>
-          <button id="title-restore">${icon('reset')}Use AI suggestion</button>
+          <button id="title-restore">${icon('reset')}Restore AI suggestion</button>
         </div>
         <div class="title-row title-actions">
           <button id="title-confirm">${icon('confirm')}Confirm title</button>
+          <button id="title-pencil" aria-label="Edit title" title="Edit title" aria-expanded="false" aria-controls="title-edit">${icon('edit')}</button>
+          <button id="title-reviewed">${icon('confirm')}No correction needed</button>
           <button id="title-defer">${icon('defer')}Defer</button>
           <button id="title-reset">${icon('reset')}Reset decision</button>
+          <button id="title-more" aria-label="Wider Wiki context" title="Wider Wiki context" aria-controls="title-context" aria-expanded="false">${icon('source')}</button>
+          <button id="title-code" aria-label="TEI preview" title="TEI preview" aria-controls="title-preview" aria-expanded="false">${icon('code')}</button>
         </div>
-        <p id="title-storage">Decisions stay in this browser.</p>
-        <div id="title-preview">
-          <div class="title-row">
-            <span>${icon('code')}TEI preview</span>
-            ${help('tei', 'About the preview', 'The SZDKLA identifier selects the publication. Level m marks a standalone title. Level a marks a contribution. Download confirmed titles for review before release.')}
-          </div>
+        <p id="title-storage" role="status"></p>
+        <dl id="title-evidence"></dl>
+        <div id="title-context" hidden><p></p></div>
+        <div id="title-preview" hidden>
           <code></code>
+          <p>Level m marks a standalone title. Level a marks a contribution. Only confirmed titles enter the download.</p>
         </div>
-      </section>
+      </article>
     </div>`;
   body.querySelectorAll('.title-help').forEach(bindHelp);
   const field = name => body.querySelector('#title-' + name);
@@ -170,6 +178,23 @@ export async function review(panel) {
   const source = field('source');
   const value = field('value');
   const decisions = new Map();
+  function expand(name, open) {
+    const button = field(name);
+    button.setAttribute('aria-expanded', String(open));
+    body.querySelector('#' + button.getAttribute('aria-controls')).hidden = !open;
+  }
+  for (const name of ['pencil', 'more', 'code']) {
+    const button = field(name);
+    button.onclick = () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      if (!open && name === 'pencil' && value.value && problem(current.passage, value.value)) {
+        value.focus();
+        return;
+      }
+      expand(name, open);
+      if (open && name === 'pencil') value.focus();
+    };
+  }
   function warn() {
     field('storage').textContent = 'Download before leaving this tab.';
     field('warning').textContent = 'Browser storage unavailable. Changes may be lost on reload.';
@@ -185,16 +210,32 @@ export async function review(panel) {
       catch { warn(); }
     }
     decisions.set(id, saved);
+    if (saved?.state === 'reviewed' && !isTitle(item)) continue;
     if (saved?.state !== 'deferred' && !patches([item], decisions).patches.length) decisions.delete(id);
   }
 
-  const states = { all: 'All', open: 'Open', confirmed: 'Confirmed', deferred: 'Deferred' };
+  const states = { all: 'All', open: 'Open', confirmed: 'Confirmed', reviewed: 'Reviewed', deferred: 'Deferred' };
   const status = item => decisions.get(key(item))?.state || 'open';
   const drafts = new Map();
-  let current = items.find(item => status(item) === 'open') || items[0];
+  const titles = items.filter(isTitle);
+  const others = items.filter(item => !isTitle(item));
+  let queue = titles.length ? titles : others;
+  const first = () => queue.find(item => status(item) === 'open') || queue[0];
+  let current = first();
   let filter = 'all';
-  const visible = item => filter === 'all' || status(item) === filter;
+  const visible = item => isTitle(item) === (queue === titles) && (filter === 'all' || status(item) === filter);
   const marks = field('marks');
+  for (const [name, group] of [['titles', titles], ['other', others]]) {
+    const button = field(name);
+    button.querySelector('span').textContent = group.length;
+    button.disabled = !group.length;
+    button.onclick = () => {
+      if (queue === group) return;
+      queue = group;
+      filter = 'all';
+      show(first());
+    };
+  }
 
   const filters = Object.keys(states).map(name => {
     const button = document.createElement('button');
@@ -218,7 +259,10 @@ export async function review(panel) {
   const rows = items.map((item, index) => {
     const button = document.createElement('button');
     button.innerHTML = '<span></span><span></span>';
-    button.firstChild.textContent = item.pageTitle;
+    const group = isTitle(item) ? titles : others;
+    const matching = group.filter(row => row.pageTitle === item.pageTitle);
+    const suffix = matching.length > 1 ? item.year || item.teiId : '';
+    button.firstChild.textContent = item.pageTitle + (suffix ? ' (' + suffix + ')' : '');
     button.onclick = () => select(item);
     button.onkeydown = event => {
       if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -237,27 +281,42 @@ export async function review(panel) {
   });
 
   function updateList() {
-    const counts = { all: items.length, open: 0, confirmed: 0, deferred: 0 };
+    const counts = { all: queue.length, open: 0, confirmed: 0, reviewed: 0, deferred: 0 };
+    const shown = queue.filter(visible);
+    const index = shown.indexOf(current);
+    field('position').textContent = (index + 1) + ' of ' + shown.length;
+    for (const [name, step] of [['previous', -1], ['next', 1]]) {
+      const target = shown[index + step];
+      field(name).disabled = !target;
+      field(name).onclick = target ? () => show(target) : null;
+    }
+    field('titles').setAttribute('aria-pressed', String(queue === titles));
+    field('other').setAttribute('aria-pressed', String(queue === others));
     rows.forEach((button, i) => {
       const row = items[i];
       const state = status(row);
-      counts[state]++;
+      if (isTitle(row) === (queue === titles)) counts[state]++;
       button.hidden = !visible(row);
       button.tabIndex = row === current ? 0 : -1;
       button.setAttribute('aria-current', String(row === current));
-      const info = [row.year, isTitle(row) ? '' : row.issue || row.field,
-        row.suggestion && state === 'open' ? 'AI suggestion' : '', states[state]].filter(Boolean);
-      button.lastChild.innerHTML = icon({ confirmed: 'confirm', deferred: 'defer', open: 'open' }[state]);
+      const info = [isTitle(row) ? '' : row.issue || row.field,
+        state === 'open' ? '' : states[state]].filter(Boolean);
+      button.lastChild.innerHTML = state === 'open' ? '' : icon(state === 'deferred' ? 'defer' : 'confirm');
       button.lastChild.append(info.join(' / '));
     });
     Object.entries(states).forEach(([name, label], i) => {
       const btn = filters[i];
-      btn.textContent = label + ' ' + counts[name];
+      btn.textContent = name === 'all' ? label : label + ' ' + counts[name];
       btn.setAttribute('aria-pressed', String(filter === name));
       btn.disabled = !counts[name];
+      btn.hidden = !counts[name] || counts.open === counts.all;
     });
-    field('progress').textContent = counts.open + ' open, ' + counts.confirmed + ' confirmed, ' + counts.deferred + ' deferred';
-    field('export').hidden = !counts.confirmed;
+    field('progress').textContent = counts.open + ' open, ' +
+      (queue === titles ? counts.confirmed + ' confirmed' : counts.reviewed + ' reviewed') + ', ' + counts.deferred + ' deferred';
+    field('export').hidden = !titles.some(item => status(item) === 'confirmed');
+    field('complete').textContent = counts.open ? '' : counts.confirmed
+      ? 'No open titles remain. Review your decisions or download confirmed titles.'
+      : 'No open items remain. Reset a decision to reopen it.';
     const active = rows[items.indexOf(current)];
     if (active.offsetTop < list.scrollTop || active.offsetTop + active.offsetHeight > list.scrollTop + list.clientHeight) {
       list.scrollTop = active.offsetTop;
@@ -265,7 +324,7 @@ export async function review(panel) {
   }
 
   function paint() {
-    const parts = ranges(current.passage, value.value, value.readOnly ? '' : current.suggestion);
+    const parts = ranges(current.passage, value.value, !value.readOnly && value.value === current.suggestion ? current.suggestion : '');
     const nodes = parts.map(part => {
       const span = document.createElement('span');
       span.textContent = part.text;
@@ -274,20 +333,6 @@ export async function review(panel) {
       return span;
     });
     marks.replaceChildren(...nodes);
-    const legend = field('legend');
-    legend.replaceChildren();
-    if (parts.some(part => part.title)) {
-      const hit = document.createElement('span');
-      hit.className = 'title-hit';
-      hit.textContent = value.readOnly ? 'Confirmed title' : 'Selected text';
-      legend.append(hit);
-    }
-    if (parts.some(part => part.proposed)) {
-      const ai = document.createElement('span');
-      ai.className = 'title-ai';
-      ai.textContent = 'AI suggestion';
-      legend.append(ai);
-    }
     marks.scrollTop = source.scrollTop;
   }
 
@@ -295,11 +340,12 @@ export async function review(panel) {
     const error = problem(current.passage, value.value);
     field('error').textContent = value.value ? error : '';
     field('confirm').disabled = !!error || !isTitle(current);
+    field('confirm').innerHTML = value.value ? icon('confirm') + 'Confirm title' : 'Select a title in the text';
     field('restore').hidden = value.readOnly || !current.suggestion || value.value === current.suggestion;
-    field('label').textContent = value.readOnly ? 'Confirmed title'
-      : current.suggestion && value.value === current.suggestion ? 'AI suggestion' : 'Publication title';
+    field('confirm').setAttribute('aria-label', value.value && !error ? 'Confirm title ' + value.value : 'Confirm title');
     const xml = preview(current, value.value);
-    field('preview').hidden = !xml;
+    field('code').hidden = !xml;
+    if (!xml) expand('code', false);
     field('preview').querySelector('code').textContent = xml;
     paint();
   }
@@ -309,16 +355,20 @@ export async function review(panel) {
     const saved = decisions.get(key(item));
     updateList();
     field('imprint').textContent = item.pageTitle;
-    field('meta').textContent = [item.year, item.publisher, item.place, item.teiId].filter(Boolean).join(', ');
     field('issue').textContent = saved?.state === 'confirmed' ? 'Title confirmed locally'
-      : item.issue || (isTitle(item) ? 'Missing title' : item.field);
-    field('reason').textContent = item.reason || '';
+      : isTitle(item) ? '' : item.issue || item.field;
+    field('reason').textContent = isTitle(item) && item.suggestion ? '' : item.reason || '';
     field('note').textContent = item.note || '';
-    field('agent').textContent = item.agentReview || '';
-    const context = field('context');
-    context.hidden = !item.context || item.context === item.passage;
-    context.open = false;
-    context.querySelector('p').textContent = item.context || '';
+    body.querySelector('#tip-source').textContent = [
+      'Wiki page ' + item.pageId + ', ' + item.teiId + '.',
+      item.suggestion ? 'The pale highlight marks a proposal by AI.' : '',
+      item.agentReview, item.suggestion ? item.reason : '',
+    ].filter(Boolean).join(' ');
+    field('readonly').textContent = saved?.state === 'reviewed' ? 'Reviewed locally. No correction needed.' : '';
+    field('more').hidden = !item.context || item.context === item.passage;
+    expand('more', false);
+    expand('code', false);
+    field('context').querySelector('p').textContent = item.context || '';
     const evidence = field('evidence');
     evidence.replaceChildren();
     for (const { label, value } of item.evidence || []) {
@@ -332,9 +382,11 @@ export async function review(panel) {
     source.scrollTop = 0;
     value.value = isTitle(item) ? saved?.title ?? drafts.get(key(item)) ?? item.suggestion ?? '' : '';
     value.readOnly = !isTitle(item) || saved?.state === 'confirmed';
-    field('edit').hidden = !isTitle(item);
-    field('instruction').hidden = value.readOnly;
+    expand('pencil', !value.readOnly && drafts.has(key(item)));
+    field('pencil').hidden = value.readOnly;
     field('confirm').hidden = value.readOnly;
+    field('reviewed').hidden = isTitle(item) || !!saved;
+    field('storage').textContent = '';
     field('defer').hidden = !!saved;
     field('reset').hidden = !saved;
     validate();
@@ -358,6 +410,7 @@ export async function review(panel) {
     const next = sequence.find(row => visible(row) && (filter === 'all' ? status(row) === 'open' : true));
     if (!next && !visible(current)) filter = 'all';
     select((saved || !visible(current)) && next || current);
+    if (!memory.has(id)) field('storage').textContent = saved ? 'Decision saved in this browser.' : 'Local decision removed.';
   }
 
   source.onscroll = () => { marks.scrollTop = source.scrollTop; };
@@ -372,6 +425,7 @@ export async function review(panel) {
   source.onselect = () => {
     if (value.readOnly || source.selectionStart === source.selectionEnd) return;
     value.value = source.value.slice(source.selectionStart, source.selectionEnd).trim();
+    expand('pencil', true);
     drafts.set(key(current), value.value);
     validate();
   };
@@ -386,6 +440,9 @@ export async function review(panel) {
     }
   };
   field('defer').onclick = () => decide({ state: 'deferred' });
+  field('reviewed').onclick = () => {
+    if (!isTitle(current)) decide({ state: 'reviewed' });
+  };
   field('reset').onclick = () => decide(null);
   field('export').onclick = () => downloadBlob(JSON.stringify(patches(items, decisions), null, 2),
     'klawiter-title-patches.json', 'application/json');

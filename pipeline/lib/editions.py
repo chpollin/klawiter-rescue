@@ -636,9 +636,29 @@ def _boundaries(
     return boundaries
 
 
+_RELATED_SECTION = re.compile(
+    r"^[ \t]*'''[ \t]*(?:Excerpts?|Reviews?)[ \t]*:?[ \t]*'''", re.I | re.M
+)
+
+
+def publication_statement(text: str) -> str:
+    """Keep a review or excerpt's host and extent out of the parent record."""
+    end = _RELATED_SECTION.search(text)
+    return text[: end.start()] if end else text
+
+
+def extent_statement(block: str) -> str:
+    # A list following a title describes parts or related publications.
+    # A list immediately after the imprint may contain the title itself.
+    text = publication_statement(block)
+    before, _, _ = text.partition("<lst")
+    return before if before.partition("\n")[2].strip() else text
+
+
 def _page_count(
     block: str,
 ) -> tuple[int | None, int | None, str | None, tuple[str, ...]]:
+    block = extent_statement(block)
     multi = MULTI_VOLUME_PAGE_COUNT_RE.search(block)
     if multi:
         volumes = [part.strip() for part in multi.group(1).split("&")]

@@ -607,6 +607,12 @@ test('a released publication title has its own evidence even when it repeats the
   assert.match(detail._publicationRows(edition, entry).join(''), /data-provenance-for="title"[^]*rc-producer-person/);
   pub.provenance.title = 'regex';
   assert.equal(detail.publicationLabel(pub, entry), '1943');
+  const heading = detail._headingValue(pub, entry, 0);
+  assert.match(heading.html, /data-provenance-for="title">Title source<button[^>]*aria-label="Title: Schack, Amok och andra noveller/);
+  assert.doesNotMatch(heading.html, />Schack, Amok och andra noveller</);
+  assert.match(heading.slot, /aria-label="Provenance chain, Title"/);
+  pub.valueSpans.title[0].textStart++;
+  assert.doesNotMatch(detail._headingValue(pub, entry, 0).html, /data-provenance-for="title"/);
 });
 
 test('a publication names whether its edition is confirmed or proposed', () => {

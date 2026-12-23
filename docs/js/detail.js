@@ -1163,22 +1163,22 @@ const Detail = {
   _headingValue(pub, entry, index) {
     const key = pub.editionStatement ? 'editionStatement'
       : (this._showPublicationTitle(pub, entry) ? 'title' : 'year');
-    const part = (field, label, text, ctx) => {
-      const r = this._rowModel(label, [{ html: esc(text), text, label: ctx ? undefined : label, ctx }], field, entry,
+    const part = (field, label, text, ctx, display = text) => {
+      const r = this._rowModel(label, [{ html: esc(display), text, label: ctx ? undefined : label, ctx }], field, entry,
         { pub, scope: `pub${index}-head` });
       const value = r.values[0];
       return { html: `<span class="rc-head-value" data-provenance-for="${esc(field)}">${
         RecordCard.valueHtml(r, value, 0)}</span>`, slot: RecordCard._slot(r, value, 0) };
     };
+    const source = entry.fullBibliographicEntry || '';
+    const located = (field, text) => {
+      const span = this._evidenceFor(field, entry, { pub, text });
+      return span && Number.isInteger(span.textStart) && Number.isInteger(span.textEnd)
+        && span.textStart >= 0 && span.textEnd > span.textStart && span.textEnd <= source.length
+        && this._loose(source.slice(span.textStart, span.textEnd)) === this._loose(text) ? span : null;
+    };
     if (key === 'title') {
       const year = pub.yearRaw || pub.year;
-      const source = entry.fullBibliographicEntry || '';
-      const located = (field, text) => {
-        const span = this._evidenceFor(field, entry, { pub, text });
-        return span && Number.isInteger(span.textStart) && Number.isInteger(span.textEnd)
-          && span.textStart >= 0 && span.textEnd > span.textStart && span.textEnd <= source.length
-          && this._loose(source.slice(span.textStart, span.textEnd)) === this._loose(text) ? span : null;
-      };
       const titleSpan = located('title', pub.title);
       const yearSpan = year == null ? null : located('year', year);
       if ((titleSpan && yearSpan) || pub.provenance?.title === 'editor') {
@@ -1194,7 +1194,14 @@ const Detail = {
     }
     const parts = { editionStatement: 'year and edition statement', title: 'year and title' };
     const label = this.publicationLabel(pub, entry);
-    return part(key, label, label, { derivedFrom: parts[key] });
+    const heading = part(key, label, label, { derivedFrom: parts[key] });
+    // Keep each edition's own title passage accessible without repeating the page heading.
+    if (pub.title && !this._showPublicationTitle(pub, entry) && located('title', pub.title)) {
+      const title = part('title', 'Title', pub.title, null, 'Title source');
+      heading.html += '&ensp;' + title.html;
+      heading.slot += title.slot;
+    }
+    return heading;
   },
 
   /**

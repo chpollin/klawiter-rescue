@@ -124,6 +124,12 @@ Serve `docs/` on loopback and open `#titles`. Follow the [release contract](../d
 
 Run both commands after the pipeline finishes, including the field patch step. The audit checks the registered publications, including flat records. A finding asks a question about the source. It can describe a correctly recorded value. The local queue selects missing titles and a subset of structural findings from the publication layers. The pilot requires the pinned P5 cache populated by acceptance. It writes a separate [annotated TEI](../knowledge/tei-profile.md#ai-correction-pilot) outside the delivery.
 
+## Comparing SZD with a saved export
+
+    uv run --locked python pipeline/szd_preflight.py --readback SZDKLA.xml SZDKLA.rdf
+
+Use the TEI and RDF/XML files of the same version. The check compares publication identifiers, title, place, publisher and date for each record, alongside SHACL and search text checks. A successful comparison does not test the live search index.
+
 ## Local SZD staging preflight
 
     uv run --locked python pipeline/szd_preflight.py

@@ -47,8 +47,10 @@ from lib.editions import (
     STANDARD_PAGE_COUNT_RE,
     HeaderFields,
     _continues_imprint,
+    extent_statement,
     parse_header_line,
     protected_mask,
+    publication_statement,
     resolve_imprints,
     segment_page,
     split_imprint,
@@ -696,6 +698,7 @@ _HISTORY_BEFORE_IN_RE = re.compile(
 def _container(block_body: str) -> tuple[dict, dict] | None:
     """Journal, place, issue and pages of an article-shaped publication, and
     the spans they were read from."""
+    block_body = publication_statement(block_body)
     match = next(
         (
             m
@@ -1053,6 +1056,7 @@ def _header_regions(line: str) -> list[dict]:
 
 def _extent_region(block: str) -> tuple[int, int] | None:
     """The span of the extent statement lib.editions reads from a block."""
+    block = extent_statement(block)
     multi = MULTI_VOLUME_PAGE_COUNT_RE.search(block)
     if multi:
         return multi.span()

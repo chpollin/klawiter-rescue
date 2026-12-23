@@ -41,7 +41,7 @@ test('export binds explicit confirmation to one publication and source revision'
   const date = new Date().toISOString();
   const decision = { title: item.suggestion, date };
   assert.deepEqual(patches([item], saved).patches, []);
-  for (const state of ['deferred', 'proposed', undefined]) {
+  for (const state of ['deferred', 'reviewed', 'proposed', undefined]) {
     saved.set(key(item), { state, ...decision });
     assert.deepEqual(patches([item], saved).patches, []);
   }

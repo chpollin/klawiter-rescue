@@ -34,10 +34,10 @@
    }
   },
   "chains": {
-   "recordValues": 17326,
-   "recordWithoutChain": 3831,
-   "publicationValues": 17404,
-   "publicationWithoutChain": 2124
+   "recordValues": 17322,
+   "recordWithoutChain": 3827,
+   "publicationValues": 17398,
+   "publicationWithoutChain": 283
   }
  },
  "renderedGarbage": {

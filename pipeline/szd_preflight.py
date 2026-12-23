@@ -103,7 +103,39 @@ def _validate_rdf(graph: Graph, shapes: Path) -> None:
         raise ValueError(f"RDF violates {shapes.name}:\n{report}")
 
 
-def check_search_rdf(path: Path, ids: set[str]) -> dict:
+def _check_search_fields(graph: Graph, doc: etree._Element) -> None:
+    """Compare by publication. Valid SHACL and matching IDs can hide a stale index."""
+    for pub in doc.findall(f"{T}text/{T}body/{T}listBibl/{T}biblStruct"):
+        key = pub.get(XML_ID)
+        node = URIRef(f"{COLLECTION}#{key}")
+
+        def values(path: str) -> set[str]:
+            return {
+                text
+                for el in pub.findall(path)
+                if (text := " ".join("".join(el.itertext()).split()))
+            }
+
+        imprint = f"{T}monogr/{T}imprint/"
+        fields = {
+            "title": values(f"{T}analytic/{T}title") or values(f"{T}monogr/{T}title"),
+            "pubPlace": values(imprint + T + "pubPlace"),
+            "publisher": values(imprint + T + "publisher"),
+            "dateOfPublication": {
+                date.get("when") for date in pub.findall(imprint + T + "date[@when]")
+            },
+        }
+        for field, expected in fields.items():
+            actual = {str(value) for value in graph.objects(node, SZDO[field])}
+            if actual != expected:
+                raise ValueError(
+                    f"RDF/TEI {field} differs on {key}: {sorted(actual)} vs {sorted(expected)}"
+                )
+
+
+def check_search_rdf(
+    path: Path, ids: set[str], *, tei: etree._Element | None = None
+) -> dict:
     graph = Graph().parse(path, format="xml")
     nodes = set(graph.subjects(RDF.type, SZDO.Manifestation))
     expected = {URIRef(f"{COLLECTION}#{key}") for key in ids}
@@ -119,6 +151,8 @@ def check_search_rdf(path: Path, ids: set[str]) -> dict:
     }:
         raise ValueError("RDF omits the organizational translator in entry 5746")
     _validate_rdf(graph, SEARCH_SHAPES)
+    if tei is not None:
+        _check_search_fields(graph, tei)
     untitled = []
     for node in sorted(nodes):
         if (node, GAMS.isMemberOfCollection, COLLECTION) not in graph:
@@ -252,7 +286,7 @@ def prepare(out: Path, szd: Path, www: Path) -> Path:
     rdf = run / "rdf/preflight/SZDKLA.rdf.xml"
     # Only the original transform has a one-element-per-publication XML contract.
     _rdf_ids(rdf)
-    rdf_report = check_search_rdf(rdf, ids)
+    rdf_report = check_search_rdf(rdf, ids, tei=checked.doc)
     for root, revision in revisions.items():
         if _git(root, "rev-parse", "HEAD") != revision or _git(
             root, "status", "--porcelain", "--untracked-files=no"
@@ -300,7 +334,12 @@ def main() -> int:
                 str(tei), etree.XMLParser(no_network=True, resolve_entities=False)
             )
             print(
-                json.dumps(check_search_rdf(rdf, _ingest_ids(doc.getroot())), indent=2)
+                json.dumps(
+                    check_search_rdf(
+                        rdf, _ingest_ids(doc.getroot()), tei=doc.getroot()
+                    ),
+                    indent=2,
+                )
             )
             return 0
         result = prepare(args.out.resolve(), args.szd.resolve(), args.www.resolve())

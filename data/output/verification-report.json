@@ -57,13 +57,13 @@
     },
     "page_count": {
       "total_entries": 4758,
-      "extracted": 1638,
-      "correct": 1638,
+      "extracted": 1634,
+      "correct": 1634,
       "correct_fallback": 0,
       "false_positive": 0,
       "false_negative": 0,
       "rule_gap": 0,
-      "coverage": 34.4,
+      "coverage": 34.3,
       "precision": 100.0
     }
   },
@@ -2850,11 +2850,6 @@
           "extracted": "Odilon Galotti",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 420,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -3115,11 +3110,6 @@
         },
         "location": {
           "extracted": "Wien",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 89,
           "in_raw": true,
           "status": "correct"
         }
@@ -61110,11 +61100,6 @@
           "extracted": "A. D. Henriksen",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 63,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -70951,11 +70936,6 @@
         },
         "location": {
           "extracted": "Frankfurt am Main",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 202,
           "in_raw": true,
           "status": "correct"
         }

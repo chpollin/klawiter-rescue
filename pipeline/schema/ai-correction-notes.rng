@@ -21,26 +21,18 @@
           </element>
           <choice>
             <group>
-              <choice>
-                <group>
-                  <attribute name="type"><value>title</value></attribute>
-                  <attribute name="subtype"><value>selectHeading</value></attribute>
-                </group>
-                <group>
-                  <attribute name="type"><value>publisher</value></attribute>
-                  <attribute name="subtype"><value>emend</value></attribute>
-                </group>
-              </choice>
-              <element name="seg">
-                <attribute name="type"><value>candidate</value></attribute>
-                <ref name="literal"/>
-              </element>
+              <attribute name="type"><value>title</value></attribute>
+              <attribute name="subtype"><value>selectHeading</value></attribute>
             </group>
             <group>
-              <attribute name="type"><value>extent</value></attribute>
-              <attribute name="subtype"><value>remove</value></attribute>
+              <attribute name="type"><value>publisher</value></attribute>
+              <attribute name="subtype"><value>emend</value></attribute>
             </group>
           </choice>
+          <element name="seg">
+            <attribute name="type"><value>candidate</value></attribute>
+            <ref name="literal"/>
+          </element>
           <element name="seg">
             <attribute name="type"><value>reason</value></attribute>
             <ref name="literal"/>

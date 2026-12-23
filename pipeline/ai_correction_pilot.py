@@ -20,7 +20,7 @@ HERE = Path(__file__).parent
 INPUT = HERE / "data/ai-correction-pilot.json"
 SCHEMA = HERE / "schema/ai-correction-notes.rng"
 APP = "app-ai-review"
-ACTIONS = {"title": "selectHeading", "publisher": "emend", "extent": "remove"}
+ACTIONS = {"title": "selectHeading", "publisher": "emend"}
 PAGES = (2521, 4058)
 
 
@@ -42,9 +42,7 @@ def _proposal(index: dict[str, ET.Element], notes: ET.Element, row: dict) -> Non
         if not index[source[1:]].text.endswith(row["candidate"]):
             raise ValueError(f"{target}: title differs from Wiki heading")
     else:
-        element = publication.find(
-            ".//" + _t("measure" if field == "extent" else field)
-        )
+        element = publication.find(".//" + _t(field))
         if element is None or not element.text or element.text not in evidence:
             raise ValueError(f"{target}: {field} no longer matches evidence")
         source = element.get("source")
@@ -101,7 +99,7 @@ def project() -> bytes:
     _el(
         policy,
         "p",
-        "Wiki wording and exported fields remain unchanged. Stand-off notes propose a heading reading, a conjectural spelling or removal of a misassigned extent. Adoption requires a separate decision.",
+        "Wiki wording and exported fields remain unchanged. Stand-off notes propose a heading reading or a conjectural spelling. Adoption requires a separate decision.",
     )
     _el(
         _el(header, "revisionDesc"),

@@ -49,7 +49,10 @@
   border-block-end: 1px solid var(--sz-border);
 }
 .title-tools a { text-decoration: underline; }
+#title-queues button { border-color: transparent; padding: .3rem .5rem; }
+#title-queues [aria-pressed=true] { border-color: var(--sz-burgundy); background: var(--sz-mark); }
 #title-filters {
+  margin-inline-start: .5rem;
   margin-inline-end: auto;
   font-variant-numeric: tabular-nums;
 }
@@ -63,10 +66,11 @@
 #title-filters button:enabled:hover { border-color: var(--sz-gold-dark); }
 .title-desk {
   display: grid;
-  grid-template-columns: minmax(0, 27fr) minmax(0, 43fr) minmax(0, 30fr);
+  grid-template-columns: minmax(0, 30fr) minmax(0, 70fr);
   gap: clamp(1rem, 2vw, 2.5rem);
   margin-block-start: 1rem;
 }
+#title-pager { display: none; }
 #title-list {
   position: relative;
   overflow-y: auto;
@@ -98,28 +102,27 @@
   align-items: center;
 }
 #title-list button span:first-child { font-family: var(--font-serif); }
-#title-record, #title-editor, #title-edit, #title-preview {
+#title-list button span:last-child:empty { display: none; }
+#title-record, #title-edit {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: .625rem;
 }
-#title-meta { margin-block-start: -.375rem; }
-.title-review label, #title-preview .title-row > span:first-child, .title-review dt {
+.title-heading { align-items: start; justify-content: space-between; flex-wrap: nowrap; }
+.title-review dt, #title-issue {
   color: var(--sz-burgundy);
   font-weight: 600;
 }
-.title-review label svg, #title-preview svg { margin-inline-end: .25rem; }
 .title-passage {
   position: relative;
   background: var(--sz-white);
-  border-inline-start: 3px solid var(--sz-gold-dark);
 }
 /* Identical line breaks keep the native selection and the two marks aligned. */
 #title-source, #title-marks {
   display: block;
   inline-size: 100%;
-  block-size: clamp(14rem, 36vh, 30rem);
+  max-block-size: max(12rem, 45vh);
   padding: .75rem 1rem;
   font: 1.05rem/1.55 var(--font-serif);
   white-space: pre-wrap;
@@ -129,21 +132,21 @@
   border: none;
 }
 #title-marks {
-  position: absolute;
-  inset: 0;
+  position: relative;
   pointer-events: none;
   color: transparent;
 }
 #title-source {
-  position: relative;
+  position: absolute;
+  inset: 0;
+  block-size: 100%;
   resize: none;
   color: var(--sz-text);
   background: transparent;
 }
+.title-ai { background-color: var(--sz-mark); }
 .title-hit { background-color: var(--sz-mark-strong); }
-.title-ai { text-decoration: underline 2px var(--sz-burgundy); text-underline-offset: .15em; }
-#title-legend { gap: 1rem; }
-#title-context summary { color: var(--sz-burgundy); cursor: pointer; }
+.title-actions [aria-expanded=true] { background: var(--sz-mark); }
 #title-context p { white-space: pre-wrap; max-block-size: 16rem; overflow: auto; }
 #title-evidence { display: grid; grid-template-columns: fit-content(35%) 1fr; gap: .3rem 1rem; }
 #title-value {
@@ -160,7 +163,7 @@
 #title-note { color: var(--sz-contested-text); }
 #title-restore { justify-self: start; }
 #title-preview { margin-block-start: .625rem; }
-#title-preview code { font: 1em/1.5 var(--font-mono); white-space: pre-wrap; }
+#title-preview code { display: block; margin-block: .5rem; font: 1em/1.5 var(--font-mono); white-space: pre-wrap; }
 .title-review .title-help button {
   padding: .2rem;
   border: none;
@@ -171,27 +174,28 @@
   position: absolute;
   z-index: 3;
   inset-block-start: 100%;
-  inset-inline-start: -6rem;
+  inset-inline-end: 0;
   inline-size: min(15rem, 70vw);
   background: var(--sz-burgundy);
   color: var(--sz-cream);
   padding: .6rem;
   border-radius: var(--sz-radius);
 }
-@media (max-width: 62rem) {
-  .title-desk { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  #title-list { grid-column: 1 / -1; max-block-size: 8rem; }
-}
-@media (max-width: 40rem) {
+@media (max-width: 48rem) {
   .main-layout:has(#view-page:not(.hidden) .title-review) { padding: .4rem .8rem 1rem; }
   .title-review .page-title { font-size: 1.1rem; }
   .title-review h2 { font-size: 1.1rem; scroll-margin-block-start: .5rem; }
   .title-desk { grid-template-columns: minmax(0, 1fr); margin-block-start: .5rem; }
-  #title-list { max-block-size: 6rem; }
-  #title-filters { gap: .375rem; }
-  #title-source, #title-marks { block-size: 10rem; padding: .5rem; }
+  #title-list { display: none; }
+  #title-pager { display: flex; justify-content: space-between; }
+  #title-pager button { min-inline-size: 2.75rem; min-block-size: 2.75rem; }
+  #title-queues, #title-filters { gap: .375rem; margin-inline-start: 0; }
+  #title-queues button { padding: .3rem .15rem; }
+  #title-source, #title-marks { padding: .5rem; }
+  .title-actions { gap: .375rem; }
+  .title-actions button { padding: .5rem .35rem; }
   .title-tools { gap: .25rem; }
 }
 @media (forced-colors: active) {
-  #title-marks { display: none; }
+  #title-marks { visibility: hidden; }
 }

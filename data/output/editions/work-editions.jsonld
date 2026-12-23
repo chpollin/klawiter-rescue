@@ -64119,7 +64119,6 @@
       "@id": "klawiter:edition/2838-2012-a",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[2012]: Plunkett Lake Press, Lexington, MA'''",
-      "klawiter:pageCountRaw": "258p.",
       "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 2838,
@@ -64130,7 +64129,6 @@
         "@id": "klawiter:work/2838"
       },
       "schema:locationCreated": "Lexington, MA",
-      "schema:numberOfPages": 258,
       "schema:publisher": "Plunkett Lake Press"
     },
     {
@@ -67974,7 +67972,6 @@
       "@id": "klawiter:edition/3393-1953-a",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1953]: Editorial Juventud, Barcelona''' ",
-      "klawiter:pageCountRaw": "241p.",
       "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 3393,
@@ -67985,7 +67982,6 @@
         "@id": "klawiter:work/3393"
       },
       "schema:locationCreated": "Barcelona",
-      "schema:numberOfPages": 241,
       "schema:publisher": "Editorial Juventud"
     },
     {

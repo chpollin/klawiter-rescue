@@ -23,7 +23,6 @@ def test_proposals_leave_delivery_and_evidence_unchanged() -> None:
         "selectHeading",
         "selectHeading",
         "emend",
-        "remove",
     ]
     for note in notes:
         for attr in ("target", "source", "resp", "change"):
@@ -34,7 +33,7 @@ def test_proposals_leave_delivery_and_evidence_unchanged() -> None:
         assert evidence.text in "".join(ids[evidence.get("source")[1:]].itertext())
     assert notes[2][0].text == "S. Ficher Verlag"
     assert notes[2][1].text == "S. Fischer Verlag"
-    assert notes[3].find(f"{_t('seg')}[@type='candidate']") is None
+    assert ids["SZDKLA.4058.1"].find(".//" + _t("measure")) is None
     notes[0].set("ana", "#confirmed")
     assert not etree.RelaxNG(file=str(pilot.SCHEMA)).validate(notes)
 

@@ -166,7 +166,7 @@ The Wiki projection preserves an explicitly credited translating organisation as
 
 The [local pilot](../pipeline/ai_correction_pilot.py) keeps the Wiki entry, its heading and the publication fields intact. The policy appears in `editorialDecl/correction`. A separate `application` identifies the AI review workflow. Its version describes the replay procedure. The model and run identifier cannot be inferred from it. The earlier gap filling remains a distinct activity.
 
-The [proposal file](../pipeline/data/ai-correction-pilot.json) fixes the Wiki revision and evidence. Each stand-off note links a publication, source, application and change. The two heading readings, conjectural publisher spelling and proposed removal of a volume extent have the status proposed. For the publisher the entry attests only the disputed spelling. For the extent the evidence places the page count next to one volume. Neither inference creates a released correction.
+The [proposal file](../pipeline/data/ai-correction-pilot.json) fixes the Wiki revision and evidence. Each stand-off note links a publication, source, application and change. The heading readings and conjectural publisher spelling remain proposals. The publisher entry itself attests only the disputed spelling. The former extent proposal on page 4058 is resolved by the extraction rule. The volume description stays in the Wiki source. Its page count no longer describes the set.
 
 The delivery projection passes the project schema before annotation. The [note schema](../pipeline/schema/ai-correction-notes.rng) checks the annotation list and the pinned P5 schema checks the annotated document. The pilot stays outside the SZD ingest.
 

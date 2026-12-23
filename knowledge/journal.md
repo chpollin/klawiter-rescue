@@ -36,6 +36,12 @@ Deferred (outside the 2026-12-18 Wiki-only SZD delivery):
 
 ## Entries
 
+### 2026-12-19 — Publication scope and search readback
+
+The parser now stops at review and excerpt headings when locating hosts and extents. A list following the main description can refer to a different volume. The change removed 18 unrelated hosts and six unrelated extents. Page 3353 now records seven unnumbered pages instead of the 63 pages of the book containing an excerpt. These changes affected 24 publications with stable source slices and identifiers. The source on page 4058 still includes the pagination of the individual volume.
+
+The [reader](frontend-architecture.md#eil-curation-interface) exposes the publication title evidence even for a title matching the page heading. Measured publication values without a visible chain fell from 2,124 to 283. A full rebuild starting with the page parser removed the four obsolete numeric counts from the flat projection as well. Page 3353 records seven unnumbered pages in the publication layer. The flat field holds only numbered pages. The [preflight](../pipeline/README.md#comparing-szd-with-a-saved-export) now detects stale values even when identifiers and SHACL conform.
+
 ### 2026-12-19 — Source review and publication boundaries
 
 The [card coverage test](testing.md) measures 15 additional publication values. On pages 999, 4129 and 4376 the new title matches the page heading. The public card suppresses the repeated title and its separate provenance disclosure. The measured baseline records these three gaps. The publication files and TEI retain the evidence.

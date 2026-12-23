@@ -31,8 +31,12 @@ def test_audit_separates_title_and_extent(ns0_by_id):
     pub = export_tei.load_layer(page)[0]
     issues = {f["issue"]: f for f in assess(record, pub)}
     assert issues["missing-title"]["field"] == "title"
-    extent = issues["multiple-extents"]
-    item = review_item(record, pub, "SZDKLA.4058.1", {}, extent)
+    assert "multiple-extents" not in issues
+    assert "extent" not in pub
+    # Replay the former erroneous scope, with the volume count on the set.
+    wrong = dict(pub, extent={"raw": "202/(2)p.", "numbered": 202, "unnumbered": 2})
+    extent = next(f for f in assess(record, wrong) if f["issue"] == "multiple-extents")
+    item = review_item(record, wrong, "SZDKLA.4058.1", {}, extent)
     assert item["field"] == "extent"
     assert not item["suggestion"]
     assert "Der Amokläufer. Erzählungen. 202/(2)p." in item["passage"]

@@ -245,8 +245,8 @@ def test_field_ledger_has_no_pending_fields() -> None:
 
 
 def test_d2_publication_and_page_structures_validate() -> None:
-    # 6: pub.note; 9: imprints + translationStatements; 11: reprints; 23: non-author container;
-    # 29: pub.reviewFlags + seeAlso; 53: flat contentItems; 137: originalTitle; 336: online;
+    # 6: pub.note; 9: imprints + translationStatements; 11: reprints; 23: review;
+    # 29: container + pub.reviewFlags + seeAlso; 53: flat contentItems; 137: originalTitle; 336: online;
     # 564: page.reviewFlags; 1695: seriesGloss.
     sample = [6, 9, 11, 23, 29, 53, 137, 336, 564, 1695]
     case = lxml_etree.fromstring(export_tei.serialize(export_tei.build(sample)))
@@ -256,14 +256,26 @@ def test_d2_publication_and_page_structures_validate() -> None:
         tei_all = lxml_etree.RelaxNG(lxml_etree.parse(str(TEI_ALL)))
         assert tei_all.validate(case), tei_all.error_log
 
-    # Non-author container (page 23): analytic + monogr without author link.
+    # Gerechtigkeit published a review, not the book itself.
     s23 = next(
         s
         for s in _structs(case, 23)
         if s.get("corresp") == "klawiter:publication/23-1936-a"
     )
-    assert s23.find(f"{TEI}analytic/{TEI}author") is None
-    assert s23.find(f"{TEI}monogr/{TEI}title").text == "Gerechtigkeit"
+    assert s23.find(f"{TEI}analytic") is None
+    assert s23.findtext(f"{TEI}monogr/{TEI}title") == (
+        "Castellio gegen Calvin oder Ein Gewissen gegen die Gewalt"
+    )
+    s29 = next(
+        s
+        for s in _structs(case, 29)
+        if s.get("corresp") == "klawiter:publication/29-1960-b"
+    )
+    assert s29.findtext(f"{TEI}analytic/{TEI}title") == (
+        "Joseph Fouché. Bildnis eines politischen Menschen"
+    )
+    assert s29.find(f"{TEI}analytic/{TEI}author") is None
+    assert s29.findtext(f"{TEI}monogr/{TEI}title") == "Ausgewählte Werke"
 
     # Co-publisher imprints (page 9): multiple <imprint> elements with <date> on the first.
     s9 = next(

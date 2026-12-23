@@ -11272,7 +11272,6 @@
       ],
       "inLanguage": "pt",
       "languageName": "Portuguese",
-      "numberOfPages": 420,
       "translator": {
         "@id": "klawiter:person/Odilon%20Galotti",
         "@type": "schema:Person",
@@ -11303,10 +11302,6 @@
         },
         {
           "provenanceField": "translator",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -12461,7 +12456,6 @@
       ],
       "inLanguage": "de",
       "languageName": "German",
-      "numberOfPages": 89,
       "categories": [
         "Essays / Individual Essays (German)",
         "Essays / Volumes (German)",
@@ -12564,10 +12558,6 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -242893,7 +242883,6 @@
       },
       "inLanguage": "da",
       "languageName": "Danish",
-      "numberOfPages": 63,
       "translator": {
         "@id": "klawiter:person/A.%20D.%20Henriksen",
         "@type": "schema:Person",
@@ -242920,10 +242909,6 @@
         },
         {
           "provenanceField": "translator",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -282840,7 +282825,6 @@
         "@type": "schema:Place",
         "name": "Frankfurt am Main"
       },
-      "numberOfPages": 202,
       "categories": [
         "Collected and Selected Works"
       ],
@@ -282862,10 +282846,6 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
