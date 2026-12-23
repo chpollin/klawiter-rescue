@@ -213,10 +213,10 @@ The operator set on 2026-10-30 that the bibliography reaches Stefan Zweig Digita
 
 The operator's steps of D4, in this order. Each has a visible result, and the public datastreams show it without a login.
 
-1. Ingest `SZD-split/data/Klawiter/SZDKLA.xml` into `o:szd.klawiter`. Afterwards `TEI_SOURCE` contains "Schack, Amok och andra noveller".
+1. Ingest `SZD/data/Klawiter/SZDKLA.xml` into `o:szd.klawiter`. Afterwards the publication `SZDKLA.7424.1` in `TEI_SOURCE` has a `title` beginning "Schauplätze der Weltliteratur", where the earlier delivery had none. The titles alone prove nothing, because other entries of the earlier delivery already contain them.
 2. Check that the datastream `TORDF` names `https://gams.uni-graz.at/szd/szd-TORDF.xsl`. It did on 2026-12-23, so nothing should need changing.
 3. Regenerate the RDF where the ingest has not done so. Afterwards `RDF` holds `szd:Manifestation` resources instead of "No data source define!". If the message returns, the server still applies a cached older stylesheet.
-4. Copy `SZD-split/gams/query/fulltext_search.sparql` into the datastream `QUERY` of `query:szd.fulltext`. Afterwards it contains `FROM <o:szd.klawiter>`.
+4. Copy `SZD/gams/query/fulltext_search.sparql` into the datastream `QUERY` of `query:szd.fulltext`. Afterwards it contains `FROM <o:szd.klawiter>`.
 5. Have the HTTP 500 of the SZD queries checked at GAMS if it persists. Afterwards a search for "Amok" lists a group "Klawiter-Bibliographie". Publications without a title stay out of the hits, because the final filter of the query requires a title or a name.
 
 Each milestone closes with a statement list for the Promptotyping case study and the DIA-XAI proposal, which the operator accepts or rejects; nothing enters the paper or the proposal text without that acceptance.
