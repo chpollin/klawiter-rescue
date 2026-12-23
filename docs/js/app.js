@@ -321,8 +321,10 @@ const App = {
       tokenize: 'forward',
       resolution: 9,
       // Diacritics folding: the corpus is full of transliterations, and
-      // without it "Zoscenko" misses "Zoščenko".
-      charset: 'latin:advanced',
+      // without it "Zoscenko" misses "Zoščenko". The next charsets,
+      // latin:balance and latin:advanced, fold consonants as well, so "Rilke"
+      // found "Relgis" and "Zettl" found "Zeitlose".
+      charset: 'latin:simple',
     });
     this.entries.forEach((e, i) => {
       const text = [

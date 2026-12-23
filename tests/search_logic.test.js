@@ -3,7 +3,8 @@
  *
  * Diacritics: the corpus is full of transliterations, so an index without a
  * folding charset answers "Zoscenko" with nothing while "Zoščenko" is right
- * there. Highlighting: marking has to run on the raw title and escaping on the
+ * there, and one that folds consonants as well answers "Rilke" with "Relgis".
+ * Highlighting: marking has to run on the raw title and escaping on the
  * segments, or a query with an apostrophe never matches and a query like "amp"
  * cuts an entity in half. Facet counting: a facet counts against the other
  * filters, never against its own, or its alternatives vanish on selection.
@@ -142,6 +143,24 @@ test('the index folds diacritics, so a plain spelling finds the transliteration'
   // The exact spelling keeps working, and an unrelated word still misses.
   assert.strictEqual(JSON.stringify(App.index.search('Zoščenko')), '[0]');
   assert.strictEqual(JSON.stringify(App.index.search('Hamburg')), '[]');
+});
+
+test('the index folds diacritics alone, so no hit misses the word searched for', () => {
+  // Titles of the holding: a charset that also folds consonants reads "Rilke"
+  // as "Relgis" and "Zettl" as "Zeitlose".
+  const App = loadApp();
+  App.entries = [
+    { sourcePageId: 2219, title: 'Relgis, Eugen' },
+    { sourcePageId: 2826, title: 'Rilke, Rainer Maria / Essays' },
+    { sourcePageId: 4721, title: 'Zeitlose' },
+    { sourcePageId: 2282, title: 'Müller, Karl' },
+  ];
+  App.buildIndex();
+  const hits = q => JSON.stringify(App.index.search(App.foldQuery(q)));
+  assert.strictEqual(hits('Rilke'), '[1]');
+  assert.strictEqual(hits('Zettl'), '[]');
+  assert.strictEqual(hits('muller'), '[3]');
+  assert.strictEqual(hits('müll'), '[3]');
 });
 
 test('transliteration marks and apostrophes fold away in index and query', () => {
