@@ -19,7 +19,6 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const DOCS = path.join(__dirname, '..', 'docs');
-const FlexSearch = require(path.join(DOCS, 'vendor', 'flexsearch.bundle.min.js'));
 
 function read(file) {
   return fs.readFileSync(path.join(DOCS, 'js', file), 'utf8');
@@ -103,7 +102,7 @@ function desk({ hostname = 'localhost', responses = {} } = {}) {
   // The header controls every view toggles; no list element is found unless a test says so.
   const plain = sel => (sel === '.header-search' || sel === '.sort-label' ? element(sel) : null);
   const ctx = {
-    console, URLSearchParams, FlexSearch,
+    console, URLSearchParams,
     setTimeout: () => 0,
     location, history, historyCalls: calls,
     window: { location, addEventListener() {}, scrollY: 0, scrolled: [],

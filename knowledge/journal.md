@@ -36,6 +36,14 @@ Deferred (outside the 2026-12-18 Wiki-only SZD delivery):
 
 ## Entries
 
+### 2026-12-23 — One word index for every spelling of a letter
+
+- Trigger: an independent review of the two search corrections below. "Œuvres", "Strauß" and "Löffler" lost most of their hits against the published search when typed as the source spells them, "Kobenhavn" and "Swiatlowska" missed the source, "Verwirrung der Gefuehle" listed unrelated entries first, and a lone "ß" matched the placeholder of the second index.
+- Found: the charset `latin:simple` takes combining marks off and leaves ß, œ, æ, ø, ł, đ and ı as they are. The second index held written-out forms of the source only and could not be ranked together with the first.
+- Changed: `docs/js/app.js` keeps one index of the words of the holding and compares the typed word with all spellings of a letter ([Frontend](frontend-architecture.md)). FlexSearch and the second index are removed. The rank formula is the one FlexSearch used.
+- Consequence: the published search also matched some other spellings of a name through its consonant folding. "Stephan" and "Tolstoy" now find only the entries that write the name so, and not "Stefan" or "Tolstoj".
+- Evidence: in `tests/search_logic.test.js` each title word of the holding and every tenth title find exactly the entries of an independent word-start search. Three cases fail on the previous code. Against FlexSearch over a text with the special letters spelled out, the order of hits was the same for every compared word and title that does not also spell an umlaut word and has no apostrophe.
+
 ### 2026-12-23 — Written-out umlauts in the search
 
 - Trigger: with the charset of the entry below, "Mueller" no longer found "Müller", the spelling of readers without an umlaut key.

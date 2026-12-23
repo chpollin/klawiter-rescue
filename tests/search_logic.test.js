@@ -1,8 +1,8 @@
 /**
  * Pins the search behaviour of the results view.
  *
- * Diacritics: the corpus is full of transliterations, so an index without a
- * folding charset answers "Zoscenko" with nothing while "Zoščenko" is right
+ * Diacritics: the corpus is full of transliterations, so an index without
+ * folding answers "Zoscenko" with nothing while "Zoščenko" is right
  * there, and one that folds consonants as well answers "Rilke" with "Relgis".
  * Highlighting: marking has to run on the raw title and escaping on the
  * segments, or a query with an apostrophe never matches and a query like "amp"
@@ -16,7 +16,6 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const DOCS = path.join(__dirname, '..', 'docs');
-const FlexSearch = require(path.join(DOCS, 'vendor', 'flexsearch.bundle.min.js'));
 
 function loadUtils(name) {
   const ctx = { console };
@@ -35,7 +34,6 @@ function loadApp() {
     location,
     history: { replaceState() {}, pushState() {} },
     URLSearchParams,
-    FlexSearch,
     console,
   };
   vm.createContext(ctx);
@@ -48,6 +46,14 @@ function loadApp() {
   return vm.runInContext(source + '\nApp', ctx);
 }
 
+/** App with the published holding and its index. */
+function loadHolding() {
+  const App = loadApp();
+  App.entries = JSON.parse(fs.readFileSync(path.join(DOCS, 'data', 'klawiter.json'), 'utf8')).entries;
+  App.buildIndex();
+  return App;
+}
+
 /** App plus the facet sidebar, which counts through App's axis values. */
 function loadFacets() {
   const location = { hash: '', pathname: '/', hostname: 'localhost' };
@@ -57,7 +63,6 @@ function loadFacets() {
     location,
     history: { replaceState() {}, pushState() {} },
     URLSearchParams,
-    FlexSearch,
     console,
   };
   vm.createContext(ctx);
@@ -139,14 +144,14 @@ test('the index folds diacritics, so a plain spelling finds the transliteration'
   const App = loadApp();
   App.entries = SAMPLE;
   App.buildIndex();
-  assert.strictEqual(JSON.stringify(App.index.search('Zoscenko')), '[0]');
+  assert.strictEqual(JSON.stringify(App.search('Zoscenko')), '[0]');
   // The exact spelling keeps working, and an unrelated word still misses.
-  assert.strictEqual(JSON.stringify(App.index.search('Zoščenko')), '[0]');
-  assert.strictEqual(JSON.stringify(App.index.search('Hamburg')), '[]');
+  assert.strictEqual(JSON.stringify(App.search('Zoščenko')), '[0]');
+  assert.strictEqual(JSON.stringify(App.search('Hamburg')), '[]');
 });
 
 test('the index folds diacritics alone, so no hit misses the word searched for', () => {
-  // Titles of the holding: a charset that also folds consonants reads "Rilke"
+  // Titles of the holding: folding consonants as well would read "Rilke"
   // as "Relgis" and "Zettl" as "Zeitlose".
   const App = loadApp();
   App.entries = [
@@ -156,41 +161,128 @@ test('the index folds diacritics alone, so no hit misses the word searched for',
     { sourcePageId: 2282, title: 'Müller, Karl' },
   ];
   App.buildIndex();
-  const hits = q => JSON.stringify(App.index.search(App.foldQuery(q)));
+  const hits = q => JSON.stringify(App.search(q));
   assert.strictEqual(hits('Rilke'), '[1]');
   assert.strictEqual(hits('Zettl'), '[]');
   assert.strictEqual(hits('muller'), '[3]');
   assert.strictEqual(hits('müll'), '[3]');
 });
 
-test('a word with ä, ö, ü or ß is also found as ae, oe, ue or ss', () => {
+// One word of the holding per letter, with every way to type it. The first
+// column is the spelling of the source.
+const SPELLED = [
+  ['Fränkel', 'Fraenkel', 'Frankel'], ['Löffler', 'Loeffler', 'Loffler'],
+  ['Müller', 'Mueller', 'Muller'], ['Nachlaß', 'Nachlass'], ['Œuvres', 'Oeuvres'],
+  ['Kjærgaard', 'Kjaergaard'], ['København', 'Koebenhavn', 'Kobenhavn'],
+  ['Månsson', 'Maansson', 'Mansson'], ['Światłowska', 'Swiatlowska'],
+  ['Đorđević', 'Dordevic'], ['Sabırsız', 'Sabirsiz'], ['Hvězdné', 'Hvezdne'],
+];
+
+test('every spelling of a letter finds every other, in the source and in the query', () => {
+  for (const spellings of SPELLED) {
+    const App = loadApp();
+    App.entries = [...spellings, spellings[0].normalize('NFD')].map(title => ({ title }));
+    const all = JSON.stringify(App.entries.map((_, i) => i));
+    App.buildIndex();
+    for (const q of [...spellings, spellings[0].normalize('NFD'), spellings[0].toUpperCase()]) {
+      assert.strictEqual(JSON.stringify(App.search(q)), all, `${q} in ${spellings}`);
+    }
+  }
+});
+
+test('the spelling of a query changes neither its hits nor their order', () => {
+  const App = loadHolding();
+  const ids = q => Array.from(App.search(q), i => App.entries[i].sourcePageId);
+  for (const [first, ...others] of [...SPELLED,
+    ['Weiß, Ernst', 'Weiss, Ernst'], ['das ß', 'das ss'], ['Strauß', 'Strauss'], ['cœur', 'coeur'],
+    ['Verwirrung der Gefühle', 'Verwirrung der Gefuehle', 'Verwirrung der Gefuhle'],
+    ['Zweig München', 'Zweig Muenchen', 'Zweig Munchen'],
+  ]) {
+    assert.ok(ids(first).length, first);
+    for (const q of others) assert.deepStrictEqual(ids(q), ids(first), q);
+  }
+  // The word in the title ranks before the one in the text of page 331.
+  assert.strictEqual(ids('Mueller')[0], 2282);
+  assert.ok(ids('Mueller').includes(331));
+  assert.strictEqual(ids('Verwirrung der Gefuehle')[0], 285);
+});
+
+test('each title word finds the words that begin with it and nothing else', () => {
+  // The reference spells every word out in all its ways and looks up the
+  // beginning of each. It shares no code with the search. Words with "å" stay
+  // out, because whole spellings cannot tell "å" and "ä" apart in a plain "a".
+  const WAYS = { ß: ['ss'], æ: ['ae'], œ: ['oe'], ł: ['l'], đ: ['d'], ı: ['i'],
+    ä: ['ä', 'ae', 'a'], ö: ['ö', 'oe', 'o'], ø: ['ö', 'oe', 'o'], ü: ['ü', 'ue', 'u'], å: ['å', 'aa', 'a'] };
+  const ways = word => [...word.normalize('NFC')].reduce((heads, c) => {
+    const tails = WAYS[c] || [c.normalize('NFD').replace(/\p{M}/gu, '')];
+    return heads.flatMap(head => tails.map(tail => head + tail));
+  }, ['']);
+  const tokens = text => text.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) || [];
+  const marks = /['`´ʹʻʼʽʾʿˈ‘’‛′]/g;
+
+  const App = loadHolding();
+  const forms = new Map();
+  const umlauts = new Map();
+  const add = (map, key, value) => map.set(key, (map.get(key) || new Set()).add(value));
+  App.entries.forEach((e, i) => {
+    const text = [e.title, e.originalTitle, e.fullBibliographicEntry, e.publisher, e.location,
+      e.language, e.translator, ...(e.categories || [])].filter(Boolean).join(' ');
+    for (const word of new Set([...tokens(text), ...tokens(text.replace(marks, ''))])) {
+      const spelled = ways(word);
+      for (const form of spelled) add(forms, form, i);
+      if (spelled.length > 1 && word.normalize('NFC').length > 2) {
+        for (const form of spelled) add(umlauts, form, word);
+      }
+    }
+  });
+  const sorted = [...forms.keys()].sort();
+  const reference = word => {
+    const found = new Set();
+    for (const same of [word, ...(umlauts.get(ways(word)[0]) || [])]) {
+      for (const start of ways(same)) {
+        let low = 0;
+        for (let high = sorted.length; low < high;) {
+          const mid = (low + high) >> 1;
+          if (sorted[mid] < start) low = mid + 1; else high = mid;
+        }
+        for (; low < sorted.length && sorted[low].startsWith(start); low++) {
+          for (const i of forms.get(sorted[low])) found.add(i);
+        }
+      }
+    }
+    return found;
+  };
+  const check = (query, words) => {
+    const [first, ...others] = words.map(reference);
+    const expected = [...first].filter(i => others.every(found => found.has(i)));
+    const got = Array.from(App.search(query)).sort((a, b) => a - b);
+    if (JSON.stringify(got) !== JSON.stringify(expected.sort((a, b) => a - b).slice(0, App.SEARCH_LIMIT))) {
+      wrong.push(`${query}: ${got.length} hits, ${expected.length} expected`);
+    }
+  };
+  const wrong = [];
+  const titles = App.entries.map(e => (e.title || '').normalize('NFC').replace(marks, ''))
+    .filter(title => !/å/i.test(title));
+  for (const word of new Set(titles.flatMap(tokens))) check(word, [word]);
+  titles.filter((_, i) => i % 10 === 0).forEach(title => check(title, tokens(title)));
+  assert.deepStrictEqual(wrong, []);
+});
+
+test('a written-out vowel is no umlaut where no umlaut word stands', () => {
   const App = loadApp();
   App.entries = [
-    { sourcePageId: 2219, title: 'Relgis, Eugen' },
-    { sourcePageId: 2282, title: 'Mu\u0308ller, Karl' },
-    { sourcePageId: 7167, title: 'Stilfserjoch-Straße' },
     { sourcePageId: 5782, title: 'El ritmo de Nueva York' },
+    { sourcePageId: 2282, title: 'Müller, Karl' },
+    { sourcePageId: 1670, title: 'Neue Freie Presse' },
+    { sourcePageId: 2219, title: 'Relgis, Eugen' },
   ];
-  // The word far back in an earlier entry ranks behind the one in the title.
-  App.entries.unshift({
-    sourcePageId: 331, title: 'Die Wunder des Lebens (VIST)',
-    fullBibliographicEntry: 'No. 4, pp. (87)-179 [Dedication: “Hans Müller dem lieben Freunde”',
-  });
   App.buildIndex();
-  const hits = q => {
-    App.state.query = q;
-    return JSON.stringify(App._queryBase().map(e => e.sourcePageId));
-  };
-  for (const q of ['Müller', 'Muller', 'Mueller', 'Mueller Karl']) {
-    assert.strictEqual(hits(q), q.includes(' ') ? '[2282]' : '[2282,331]', q);
-  }
-  assert.strictEqual(hits('Mueller Eugen'), '[]');
-  assert.strictEqual(hits('Strasse'), '[7167]');
-  // Only the holding is spelled out: a typed "ue" is never read as "u".
-  assert.strictEqual(hits('nueva'), '[5782]');
+  const hits = q => JSON.stringify(App.search(q));
+  assert.strictEqual(hits('neue'), '[2]');
+  assert.strictEqual(hits('nueva'), '[0]');
   assert.strictEqual(hits('nuva'), '[]');
-  // The ranked index holds no written-out form, so the order of hits stays.
-  assert.strictEqual(JSON.stringify(App.index.search('mueller')), '[]');
+  assert.strictEqual(hits('Mueller Karl'), '[1]');
+  assert.strictEqual(hits('Mueller Eugen'), '[]');
 });
 
 test('the batch export button says that it takes every publication of the entries', () => {
@@ -209,7 +301,7 @@ test('transliteration marks and apostrophes fold away in index and query', () =>
     { sourcePageId: 9, title: "O'Brien, Kate" },
   ];
   App.buildIndex();
-  const hits = q => JSON.stringify(App.index.search(App.foldQuery(q)));
+  const hits = q => JSON.stringify(App.search(q));
   assert.strictEqual(hits('marah'), '[0]');
   assert.strictEqual(hits('marʾah'), '[0]');
   assert.strictEqual(hits('ishrun'), '[0]');

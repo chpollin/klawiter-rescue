@@ -316,60 +316,98 @@ const App = {
     else if (typeof setTimeout === 'function') setTimeout(build, 1200);
   },
 
+  /**
+   * Every word of the holding, grouped by its initial, with the entries that
+   * hold it. An entry is stored as one number, its rank times the size of
+   * the holding plus its position, so sorting the numbers sorts by rank. The
+   * rank is coarse and grows with the place of the word in the text, which puts
+   * titles first.
+   */
   buildIndex() {
-    const options = {
-      tokenize: 'forward',
-      resolution: 9,
-      // Diacritics folding: the corpus is full of transliterations, and
-      // without it "Zoscenko" misses "Zoščenko". The next charsets,
-      // latin:balance and latin:advanced, fold consonants as well, so "Rilke"
-      // found "Relgis" and "Zettl" found "Zeitlose".
-      charset: 'latin:simple',
-    };
-    this.index = new FlexSearch.Index(options);
-    // An index of its own, because a hit is ranked by the position of the word
-    // among all words of its text and further words would shift every rank.
-    this.writtenOutIndex = new FlexSearch.Index(options);
+    this.index = new Map();
+    this.umlautWords = [];
     this.entries.forEach((e, i) => {
       const text = [
         e.title, e.originalTitle, e.fullBibliographicEntry,
         e.publisher, e.location, e.language, e.translator,
         (e.categories || []).join(' '),
       ].filter(Boolean).join(' ');
-      const indexed = `${text} ${this._foldedWords(text)}`;
-      this.index.add(i, indexed);
-      this.writtenOutIndex.add(i, this._writtenOutWords(indexed));
+      const words = this._searchWords(`${text} ${this._foldedWords(text)}`);
+      const seen = new Set();
+      words.forEach((word, at) => {
+        if (!word || seen.has(word)) return;
+        seen.add(word);
+        const rank = at && words.length > 9 ? Math.floor(8 / words.length * at + 1) : at;
+        const initial = this._initial(word);
+        if (!this.index.has(initial)) this.index.set(initial, new Map());
+        const group = this.index.get(initial);
+        if (!group.has(word)) {
+          group.set(word, []);
+          // Two letters such as "xü" would make "Xue" a search for every "xu".
+          if (word.length > 2 && /[äöüå]/.test(word)) this.umlautWords.push(word);
+        }
+        group.get(word).push(rank * this.entries.length + i);
+      });
     });
   },
 
-  UMLAUTS: { ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss' },
-
-  /**
-   * The words of a text with ä, ö, ü or ß, spelled as on a keyboard without
-   * these letters. The query is never rewritten, or "neue" would find "nue".
-   * A lone ß holds the place of every other word, so "Mueller" ranks like
-   * "Müller".
-   */
-  _writtenOutWords(text) {
-    const lower = text.normalize('NFC').toLowerCase();
-    if (!/[äöüß]/.test(lower)) return '';
-    return lower.replace(/[\p{L}\p{M}\p{N}]+/gu, word =>
-      (/[äöüß]/.test(word) ? word.replace(/[äöüß]/g, c => this.UMLAUTS[c]) : 'ß'));
+  _initial(word) {
+    return word[0].normalize('NFD')[0];
   },
 
-  /** The ranked hits, then the entries that hold a word only written out. */
+  /** Letters no combining mark takes apart, in the spelling they share. */
+  LETTERS: { ß: 'ss', æ: 'ae', œ: 'oe', ø: 'ö', ł: 'l', đ: 'd', ı: 'i' },
+
+  /**
+   * What a typed letter may stand for. ä, ö, ü and å have a plain and a
+   * written-out spelling, so they stay letters of their own in the index:
+   * folding "ue" to "u" as well would let "neue" find "neu".
+   */
+  SPELLINGS: {
+    ä: '(?:[aä]|ae)', ö: '(?:[oö]|oe)', ü: '(?:[uü]|ue)', å: '(?:å|aa?)',
+    ae: '(?:ä|[aäå]e)', oe: '(?:ö|[oö]e)', ue: '(?:ü|[uü]e)', aa: '(?:å|[aäå]{2})',
+    a: '[aäå]', o: '[oö]', u: '[uü]',
+  },
+
+  _searchWords(text) {
+    return text.toLowerCase().normalize('NFD')
+      .replace(/([aou]\u0308|a\u030a)|\p{M}/gu, '$1').normalize('NFC')
+      .replace(/[ßæœøłđı]/g, c => this.LETTERS[c])
+      .split(/[\p{Z}\p{S}\p{P}\p{C}]+/u);
+  },
+
+  _spellings(word) {
+    return word.replace(/aa(?!e)|[aou]e|[aouäöüå]/g, c => this.SPELLINGS[c]);
+  },
+
+  /**
+   * The entries with a word that begins with the typed one. A word typed plain
+   * or written out also counts as the umlaut word of the holding it spells, so
+   * "Muller" finds "Mueller" because "Müller" stands there.
+   */
+  _wordHits(word) {
+    const whole = new RegExp(`^${this._spellings(word)}$`, 'u');
+    const words = [word, ...this.umlautWords.filter(w => whole.test(w))];
+    const start = new RegExp(`^(?:${words.map(w => this._spellings(w)).join('|')})`, 'u');
+    const hits = new Map();
+    for (const [w, stored] of this.index.get(this._initial(word)) || []) {
+      if (!start.test(w)) continue;
+      for (const n of stored) {
+        const i = n % this.entries.length;
+        if (!(hits.get(i) <= n)) hits.set(i, n);
+      }
+    }
+    return { hits, length: Math.min(...words.map(w => w.length)) };
+  },
+
+  /** Positions of the entries that hold every word, ranked by the longest. */
   search(query) {
-    const q = this.foldQuery(query);
-    const hits = this.index.search(q, { limit: this.SEARCH_LIMIT });
-    const all = { limit: this.entries.length };
-    const words = q.split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
-    const written = words.map(word => this.writtenOutIndex.search(word, all));
-    if (!written.some(ids => ids.length)) return hits;
-    const known = new Set(hits);
-    const perWord = words.map((word, i) => new Set([...written[i], ...this.index.search(word, all)]));
-    const added = [...new Set(written.flat())]
-      .filter(id => !known.has(id) && perWord.every(ids => ids.has(id)));
-    return hits.concat(added).slice(0, this.SEARCH_LIMIT);
+    const words = [...new Set(this._searchWords(this.foldQuery(query)))].filter(Boolean);
+    if (!words.length) return [];
+    const [first, ...others] = words.map(word => this._wordHits(word))
+      .sort((a, b) => b.length - a.length).map(found => found.hits);
+    return [...first.keys()].filter(i => others.every(hits => hits.has(i)))
+      .sort((a, b) => first.get(a) - first.get(b)).slice(0, this.SEARCH_LIMIT);
   },
 
   /**
