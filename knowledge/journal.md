@@ -12,7 +12,7 @@ language: en
 version: 0.6
 tags: [journal]
 created: 2026-03-29
-updated: 2026-12-19
+updated: 2026-12-23
 template:
   name: Vorlage Journal
   version: 0.6
@@ -35,6 +35,17 @@ Deferred (outside the 2026-12-18 Wiki-only SZD delivery):
 - External session drafts: drafts from the 2026-10-30 session (`audit-pipeline/`, outside the repository) for the Promptotyping case study, chapter 3, DIA-XAI proposal (RQ3 to RQ5) and observation log await review as statement lists if still present there. Target: [Plan](plan.md#program-from-2026-10-30).
 
 ## Entries
+
+### 2026-12-23 — New delivery file and the causes of the missing RDF
+
+- Trigger: milestone D4. The public TEI predates the titles of `3db6252` and the corrected hosts and extents of `5bd3885`.
+- Changed: exported the TEI in a fresh clone and placed it in `SZD-split` (`0c791927`). The comparison with the previous delivery shows 38 publications with changed values, namely 15 new titles, 18 removed hosts, six removed extents and the corrected extent of page 3353, where one publication can carry two of these. A further 108 publications on the same pages differ only in the numbers of their source segments. The footer now links the legal imprint of the provider as "Legal notice" beside the existing "Imprint", whose target `tests/routing_guard.test.js` fixes.
+- Found, RDF: the public RDF equals, after canonicalization, the output of the older `szd-TORDF.xsl` (`gams-www` `bb9c6ee`, without a Klawiter template) for the public TEI. The stylesheet served now yields 5,054 manifestations from the same TEI. The object was created on 2026-12-19 at 08:08:51 UTC, the served stylesheet dates from 08:20:12 UTC, and the object was last modified at 08:32:58 UTC. The RDF was therefore generated with the older stylesheet, most likely before the new one was in place. A cached copy would explain it as well, and the public side cannot separate the two.
+- Found, search: two causes add up. The empty RDF gives the index nothing to find, and the production query `query:szd.fulltext`, whose version dates from 2026-10-09, lacks the line `FROM <o:szd.klawiter>` that the template in `SZD-split/gams/query/` has. Regenerating the RDF alone would not make the bibliography searchable. A local replay of the final filter passes the 5,025 publications with a title and drops the 29 without one.
+- Found, server: on 2026-12-23 between 14:35 and 14:43 UTC the full-text, person and repository queries answered HTTP 500 for every tested term. They fail in the GAMS component `queryToXML`, which the Klawiter object does not touch.
+- Corrected: the entry of 2026-12-19 called the time of the served stylesheet unknown. Its `Last-Modified` header gives it.
+- Not performed: the leak check of `p14_gate.py` without the print data, a comparison with the `gams-www` repository, whose GitLab server did not answer, and a live search.
+- Evidence: in the fresh clone the full pipeline reproduced the same TEI, `verify_committed_evidence.py` matched both gate manifests, `acceptance.py` passed 21 of 21 checks, and the semantic suite, ruff and the format check passed. The regular suite failed only in the footer assertion of `routing_guard.test.js` against a first version of the footer; after the correction the tests touching interface, data projection and knowledge passed. The delivery results are tabulated in [Status](status.md#wiki-only-szd-delivery-on-23-december-2026), the operator's steps stand in [Plan](plan.md) under D4.
 
 ### 2026-12-19 — Publication scope and search readback
 

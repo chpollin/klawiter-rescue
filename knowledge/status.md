@@ -9,14 +9,29 @@ method:
 status: maintained
 language: en
 created: 2026-09-05
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # Current project status
 
-The Wiki-only Stefan Zweig Digital delivery candidate (D1–D3) passed all local pipeline, schema, `check_data.py`, HTML render and RDF projection checks on 2026-12-18 and is synced to `SZD-split/data/Klawiter/SZDKLA.xml`. The operator ingested the Wiki bibliography directly on production on 2026-12-19. Both language pages rendered. The [RDF datastream](https://gams.uni-graz.at/archive/objects/o:szd.klawiter/datastreams/RDF/content) returned an error message inside an empty RDF graph. The production full-text query omitted the collection. See [Plan](plan.md) for D4. The print strand, Wiki/print merge and human verification round are deferred under the operator decision of 2026-12-18 ([Governance](governance.md#operator-principles)).
+The Wiki bibliography has been public on Stefan Zweig Digital since the operator's direct production ingest of 2026-12-19. A newer delivery file waits for its ingest, and three things on the server are open. The file, the read-back and the open points stand in the next section, the order of the operator's steps in [Plan](plan.md) under D4. The print strand, Wiki/print merge and human verification round are deferred under the operator decision of 2026-12-18 ([Governance](governance.md#operator-principles)).
 
 This snapshot records the current verified evidence and its limits. [Plan](plan.md) owns milestones, [Governance](governance.md) owns acceptance, and [Journal](journal.md) records the chronological work and open findings.
+
+## Wiki-only SZD delivery on 23 December 2026
+
+The delivery file is `SZD-split/data/Klawiter/SZDKLA.xml` on the branch `gams-www-split` (`0c791927`, not pushed), exported from `5bd3885` with `sha256: d99771d3cd3b2342901471db5e8a01daa3a332c022eb31cc39777a07f3735066` in its LF form. It holds the same 5,054 publications under the same identifiers as the public version. It adds 15 titles, drops 18 hosts and six extents that belonged to reviews and excerpts, and corrects the extent of page 3353. The 29 publications that remain without a title wait for a person's decision in the local [title review](../data/corrections/README.md#missing-publication-titles).
+
+| Check on 23 December | Result |
+|---|---|
+| `pipeline/szd_preflight.py` in a fresh clone | passed: 18 TEI checks, SZD data gate, German and English page, RDF with 5,054 manifestations |
+| `SZD-split/scripts/check_data.py` on the placed file | exit 0, no finding on `SZDKLA.xml` |
+| Public TEI | equals the previous delivery of 18 December, so it lacks the changes above |
+| Public RDF | still the fallback message without triples; the read-back check rejects it |
+| Production query `query:szd.fulltext` | lacks the line `FROM <o:szd.klawiter>` |
+| Live search of Stefan Zweig Digital | HTTP 500 for the full-text, person and repository queries, therefore not testable |
+
+The preflight used the stylesheets GAMS serves publicly under `https://gams.uni-graz.at/szd/`, because the GitLab server that holds their repository did not answer. The leak check of `p14_gate.py` was not performed, since the print data are absent on the machine used. The causes of the RDF message and of the missing search hits are in the [Journal](journal.md) entry of 2026-12-23.
 
 ## Wiki-only SZD delivery candidate on 18 December 2026
 

@@ -12,7 +12,7 @@ language: en
 version: 1.2
 tags: [testing, validation, quality, evidence]
 created: 2026-04-01
-updated: 2026-12-19
+updated: 2026-12-23
 authors: [Christopher Pollin]
 template:
   name: Vorlage Testing
@@ -76,7 +76,9 @@ python -m uv run python pipeline/szd_preflight.py --readback SZDKLA.xml SZDKLA.r
 
 The local preflight and the read-back both compare the nonempty publication inventory with the SZD manifestation IRIs, validate the search graph with the pilot SHACL profile and require search text and collection membership for every publication. An empty graph has no focus nodes for this profile and can pass SHACL alone. The read-back accepts equivalent RDF/XML serializations. The local build also checks for duplicate publication elements before graph parsing. It does not rebuild the export or contact GAMS.
 
-The report lists IDs without a title under `withoutTitle`. Inspect the publication and the corresponding Wiki passage before proposing a correction. A page may describe several editions or a contribution in a different publication. Test the search query separately, including a record without a title.
+The report lists IDs without a title under `withoutTitle`. Inspect the publication and the corresponding Wiki passage before proposing a correction. A page may describe several editions or a contribution in a different publication. Test the search query separately, including a record without a title. The query itself is a datastream, and `https://gams.uni-graz.at/archive/objects/query:szd.fulltext/datastreams/QUERY/content` must contain `FROM <o:szd.klawiter>`, or a complete RDF stays unfound.
+
+Without access to the presentation repository, the preflight can run against the served stylesheets. Clone an existing checkout of `gams-www` outside both repositories, replace its `szd-*.xsl` with the files under `https://gams.uni-graz.at/szd/`, add `szd-klawiter.xsl`, commit there and pass the folder as `--www`. The report then names a local commit, so record the date of the reading with it. `--szd` needs a checkout with `local-test-build/node_modules`.
 
 ## Test Layers
 

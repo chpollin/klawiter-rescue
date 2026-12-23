@@ -6,7 +6,7 @@ project:
 status: active
 language: en
 created: 2026-10-24
-updated: 2026-12-19
+updated: 2026-12-23
 generated-with: Claude Code (Claude Opus 5.5)
 method:
   name: Promptotyping
@@ -207,9 +207,17 @@ The operator set on 2026-10-30 that the bibliography reaches Stefan Zweig Digita
 | D1 Faithful export | completed (2026-12-18) | source text character for character, review states, passages, producers, print records out of `sourceDesc`, TEI conformance; invariants over all records instead of page 212 | invariant tests over all records, tei_all at a pinned release, profile schema; a fresh agent whose hand mutations must all fail | no acceptance needed; profile questions resolved |
 | D2 Complete model | completed (2026-12-18) | one `biblStruct` per publication, author pages and work hubs as links to the work index and person index of Stefan Zweig Digital, all publication and contribution fields exported (`0` pending in `FIELDS`), two-agent-consensus `@ref` and `sameWorkAs` links with honest provenance | the same invariants extended, every field exported or a documented exclusion | Wiki-only delivery proceeds via parallel multi-agent audits (operator decision 2026-12-18; `E6` remains open without a fabricated human reading) |
 | D3 Page of Stefan Zweig Digital, local | completed (2026-12-18) | `szd-klawiter.xsl`, the RDF branch for `o:szd.klawiter`, the navigation entry, the holding under `data/Klawiter/SZDKLA.xml`, frozen `SZDKLA.<page>.<n>` register (`data/provenance/szd-edition-ids.json`) | `pipeline/szd_preflight.py`, unmodified `SZD-split/scripts/check_data.py` (`0` findings), DE/EN HTML renders and `szd-TORDF.xsl` RDF projection | none locally; see D4 for the server checks |
-| D4 Wiki-only read-back | open after direct production ingest | export the titles recovered on 19 December (`3db6252`), which the delivered `klawiter-all.xml` does not hold yet, and ingest the new file, operator checks the active TORDF reference and regenerates RDF through Cirilo if needed | [compare downloaded TEI and RDF](testing.md#szd-read-back), verify both language views and a publication link | confirm the standalone bibliography first. Check cross-collection search separately, including untitled publications |
+| D4 Wiki-only read-back | open, new file prepared on 2026-12-23 and waiting for the operator | the operator's steps below, then the read-back by a session | [compare downloaded TEI and RDF](testing.md#szd-read-back), verify both language views and a publication link, test the full-text search | confirm the standalone bibliography first. Check cross-collection search separately, including untitled publications |
 | C1 Curation surface prototype | deferred (2026-12-18) | local route `#review` with queue, checkability first, decisions per value, trial log (see One record desk) | Node tests, browser screenshots, an independent review against the reviewer tasks | the operator tries it on real records |
 | P Production | deferred (2026-12-18) | after the human round of M2 and the merged-bibliography identifier scheme | the D1–D4 checks on the reviewed data | the operator instructs the production ingest |
+
+The operator's steps of D4, in this order. Each has a visible result, and the public datastreams show it without a login.
+
+1. Ingest `SZD-split/data/Klawiter/SZDKLA.xml` into `o:szd.klawiter`. Afterwards `TEI_SOURCE` contains "Schack, Amok och andra noveller".
+2. Check that the datastream `TORDF` names `https://gams.uni-graz.at/szd/szd-TORDF.xsl`. It did on 2026-12-23, so nothing should need changing.
+3. Regenerate the RDF where the ingest has not done so. Afterwards `RDF` holds `szd:Manifestation` resources instead of "No data source define!". If the message returns, the server still applies a cached older stylesheet.
+4. Copy `SZD-split/gams/query/fulltext_search.sparql` into the datastream `QUERY` of `query:szd.fulltext`. Afterwards it contains `FROM <o:szd.klawiter>`.
+5. Have the HTTP 500 of the SZD queries checked at GAMS if it persists. Afterwards a search for "Amok" lists a group "Klawiter-Bibliographie". Publications without a title stay out of the hits, because the final filter of the query requires a title or a name.
 
 Each milestone closes with a statement list for the Promptotyping case study and the DIA-XAI proposal, which the operator accepts or rejects; nothing enters the paper or the proposal text without that acceptance.
 

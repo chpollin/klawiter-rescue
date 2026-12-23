@@ -9,7 +9,7 @@ method:
 status: draft
 language: en
 created: 2026-10-30
-updated: 2026-12-19
+updated: 2026-12-23
 template:
   name: Vorlage Specification
   version: 0.3
@@ -73,7 +73,7 @@ The research corpus stays in the ignored print tree. Its draft identities requir
 
 The reproducible [preflight command](../pipeline/README.md#local-szd-staging-preflight) builds a Wiki-only candidate, checks its single `o:szd.klawiter` PID, the project profile and pinned TEI P5, and runs the SZD data gate against the candidate. It builds both language variants for a real publication category and compares RDF manifestation identifiers against the complete TEI publication inventory. A regression probe checks the organisational translator in the RDF of Wiki page 5746.
 
-The output separates `ingest/SZDKLA.xml` from the local HTML, RDF and checksum report. The report identifies the two SZD revisions used. On 2026-12-18, the preflight passed all 18 TEI checks (including `klawiter-tei.rng` and pinned `tei_all`), unmodified `SZD-split/scripts/check_data.py` with 0 findings, DE and EN HTML renders (`szd-klawiter.xsl`), and RDF projection (`szd-TORDF.xsl`, 5,054 manifestations), and `data/output/tei/klawiter-all.xml` was synced to `SZD-split/data/Klawiter/SZDKLA.xml`. GAMS Staging still needs a Cirilo ingest and read-back of its data streams, rendering and search.
+The output separates `ingest/SZDKLA.xml` from the local HTML, RDF and checksum report. The report identifies the two SZD revisions used. On 2026-12-18, the preflight passed all 18 TEI checks (including `klawiter-tei.rng` and pinned `tei_all`), unmodified `SZD-split/scripts/check_data.py` with 0 findings, DE and EN HTML renders (`szd-klawiter.xsl`), and RDF projection (`szd-TORDF.xsl`, 5,054 manifestations), and `data/output/tei/klawiter-all.xml` was synced to `SZD-split/data/Klawiter/SZDKLA.xml`. The direct production ingest of 2026-12-19 superseded the staging step. The current delivery file and its checks are in [Status](status.md#wiki-only-szd-delivery-on-23-december-2026).
 
 
 ## Registered editions and selected values
@@ -174,4 +174,4 @@ The delivery projection passes the project schema before annotation. The [note s
 
 - Registry maintenance through future source-key changes, joins and splits remains open ([Plan](plan.md), M2 Identifiers); the initial full-corpus register of 5,054 `SZDKLA.<page>.<n>` IDs is frozen in `data/provenance/szd-edition-ids.json`.
 - Normalised forms beside the source spelling (`choice` with `orig` and `reg`).
-- GAMS Staging Cirilo ingest and read-back of `o:szd.klawiter`, rendering and search.
+- Ingest of the current delivery file into production, RDF regeneration, the search query and their read-back ([Plan](plan.md), D4).
