@@ -247,8 +247,8 @@ def test_field_ledger_has_no_pending_fields() -> None:
 def test_d2_publication_and_page_structures_validate() -> None:
     # 6: pub.note; 9: imprints + translationStatements; 11: reprints; 23: review;
     # 29: container + pub.reviewFlags + seeAlso; 53: flat contentItems; 137: originalTitle; 336: online;
-    # 564: page.reviewFlags; 1695: seriesGloss.
-    sample = [6, 9, 11, 23, 29, 53, 137, 336, 564, 1695]
+    # 2364: page.reviewFlags; 1695: seriesGloss.
+    sample = [6, 9, 11, 23, 29, 53, 137, 336, 2364, 1695]
     case = lxml_etree.fromstring(export_tei.serialize(export_tei.build(sample)))
     profile = lxml_etree.RelaxNG(lxml_etree.parse(str(SCHEMA)))
     assert profile.validate(case), profile.error_log
@@ -313,7 +313,7 @@ def test_d2_publication_and_page_structures_validate() -> None:
     # Page-level D2 structures on standOff source bibl.
     assert (
         case.find(
-            f".//{TEI}bibl[@{XML_ID}='src-wiki-564']/{TEI}note[@type='reviewFlag']"
+            f".//{TEI}bibl[@{XML_ID}='src-wiki-2364']/{TEI}note[@type='reviewFlag']"
         )
         is not None
     )

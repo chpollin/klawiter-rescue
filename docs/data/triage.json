@@ -669,11 +669,6 @@
     "publisher": "Messer & Cie. Verlag"
    }
   },
-  "3563": {
-   "detectable": {
-    "location": "Wien"
-   }
-  },
   "3570": {
    "detectable": {
     "translator": "Péter János"
@@ -803,6 +798,11 @@
   "4478": {
    "detectable": {
     "translator": "Ilyich Tchaikovsky"
+   }
+  },
+  "4490": {
+   "detectable": {
+    "translator": "Saḥar Sattālah"
    }
   },
   "4618": {

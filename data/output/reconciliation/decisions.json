@@ -3407,7 +3407,7 @@
       "decisionId": "agent/person/Mattia-Mantovani/Q130764939",
       "decisionState": "proposed",
       "producer": "llm-agent",
-      "sourceOccurrences": 2
+      "sourceOccurrences": 14
     },
     "person/Nicolás Gelormini": {
       "decisionId": "agent/person/Nicolas-Gelormini/Q132701773",

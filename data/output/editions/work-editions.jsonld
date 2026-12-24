@@ -52585,7 +52585,7 @@
       "@id": "klawiter:edition/792-2005-a",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[2005. Reprinted 2006]: Schwartzkopff Buchwerke GmbH, Berlin'''",
-      "klawiter:pageCountRaw": "261p",
+      "klawiter:pageCountRaw": "261p/(3)p.",
       "klawiter:reviewFlags": [
         "reprint-year"
       ],
@@ -56999,11 +56999,8 @@
       "@id": "klawiter:edition/1691-1973-b",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1973]: Mu'assasat al-Ahrām, al-Qāhira [Cairo] / al-Sharikah al-Sharqiyyah li-l-Nashr wa'l-Tawzī', Bairūt [Beirut]'''",
-      "klawiter:headerSeries": "[Beirut]",
       "klawiter:pageCountRaw": "197p.",
-      "klawiter:reviewFlags": [
-        "header-series"
-      ],
+      "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 1691,
       "klawiter:sourceSliceSha256": "71bb143008a6fa75e88d7d3e37ff7a1257a302c25ed92d30f7c32969cc84526e",
@@ -57014,7 +57011,7 @@
       },
       "schema:locationCreated": [
         "al-Qāhira [Cairo]",
-        "Bairūt"
+        "Bairūt [Beirut]"
       ],
       "schema:numberOfPages": 197,
       "schema:publisher": [
@@ -78757,7 +78754,7 @@
     {
       "editionCount": 11,
       "headerCount": 11,
-      "reviewFlagCount": 10,
+      "reviewFlagCount": 9,
       "sourcePageId": 1691,
       "sourceTextId": 40336
     },

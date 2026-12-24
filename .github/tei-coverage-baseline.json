@@ -1,11 +1,11 @@
 {
   "measuredOn": "2026-12-24",
-  "note": "Committed TEI source-text coverage baseline (Aufgabe 2). Measures word-character coverage inside <standOff>/<quote> via @source segs and string-range pointers, not factual accuracy. Lowering coveredWordChars or raising missed_contents_or_citations / unclassified_residual fails tests/test_tei_coverage.py.",
+  "note": "Committed TEI source-text coverage baseline (updated after 2026-12-24 blind-audit fixes removing review-of and See: leaks). Measures word-character coverage inside <standOff>/<quote> via @source segs and string-range pointers, not factual accuracy. Lowering coveredWordChars or raising missed_contents_or_citations / unclassified_residual fails tests/test_tei_coverage.py.",
   "totals": {
     "pages": 4758,
     "totalWordChars": 3926202,
-    "coveredWordChars": 1548340,
-    "uncoveredWordChars": 2377862,
+    "coveredWordChars": 1548549,
+    "uncoveredWordChars": 2377653,
     "coveredPct": 39.44,
     "uncoveredPct": 60.56
   },
@@ -13,23 +13,23 @@
     "author-page": {
       "pages": 1191,
       "totalWordChars": 789548,
-      "coveredWordChars": 111818,
-      "uncoveredWordChars": 677730,
-      "coveredPct": 14.16
+      "coveredWordChars": 111734,
+      "uncoveredWordChars": 677814,
+      "coveredPct": 14.15
     },
     "edition-page": {
       "pages": 3044,
       "totalWordChars": 2377815,
-      "coveredWordChars": 1071315,
-      "uncoveredWordChars": 1306500,
-      "coveredPct": 45.05
+      "coveredWordChars": 1071665,
+      "uncoveredWordChars": 1306150,
+      "coveredPct": 45.07
     },
     "other": {
       "pages": 222,
       "totalWordChars": 127013,
-      "coveredWordChars": 8524,
-      "uncoveredWordChars": 118489,
-      "coveredPct": 6.71
+      "coveredWordChars": 8531,
+      "uncoveredWordChars": 118482,
+      "coveredPct": 6.72
     },
     "undetermined": {
       "pages": 118,
@@ -41,26 +41,26 @@
     "work-hub": {
       "pages": 183,
       "totalWordChars": 544874,
-      "coveredWordChars": 324700,
-      "uncoveredWordChars": 220174,
-      "coveredPct": 59.59
+      "coveredWordChars": 324636,
+      "uncoveredWordChars": 220238,
+      "coveredPct": 59.58
     }
   },
   "categories": {
     "exported_credit_labels": {
-      "wordChars": 61478,
-      "lines": 3701,
-      "pctOfUncovered": 2.59,
-      "pctOfTotal": 1.57
+      "wordChars": 61378,
+      "lines": 3693,
+      "pctOfUncovered": 2.58,
+      "pctOfTotal": 1.56
     },
     "structural_headings_and_glue": {
-      "wordChars": 81059,
-      "lines": 18189,
+      "wordChars": 81049,
+      "lines": 18187,
       "pctOfUncovered": 3.41,
       "pctOfTotal": 2.06
     },
     "author_page_unsegmented": {
-      "wordChars": 580110,
+      "wordChars": 580136,
       "lines": 5305,
       "pctOfUncovered": 24.4,
       "pctOfTotal": 14.78
@@ -84,7 +84,7 @@
       "pctOfTotal": 1.61
     },
     "secondary_lit_and_reviews": {
-      "wordChars": 206080,
+      "wordChars": 206255,
       "lines": 2279,
       "pctOfUncovered": 8.67,
       "pctOfTotal": 5.25
@@ -96,7 +96,7 @@
       "pctOfTotal": 0.63
     },
     "correspondence_and_letter_lists": {
-      "wordChars": 64513,
+      "wordChars": 64508,
       "lines": 893,
       "pctOfUncovered": 2.71,
       "pctOfTotal": 1.64
@@ -108,26 +108,26 @@
       "pctOfTotal": 0.63
     },
     "see_crossrefs": {
-      "wordChars": 42172,
+      "wordChars": 42251,
       "lines": 821,
-      "pctOfUncovered": 1.77,
-      "pctOfTotal": 1.07
+      "pctOfUncovered": 1.78,
+      "pctOfTotal": 1.08
     },
     "editorial_and_physical_notes": {
-      "wordChars": 309165,
+      "wordChars": 308823,
       "lines": 4373,
-      "pctOfUncovered": 13.0,
+      "pctOfUncovered": 12.99,
       "pctOfTotal": 7.87
     },
     "missed_contents_or_citations": {
-      "wordChars": 497402,
+      "wordChars": 497397,
       "lines": 6991,
       "pctOfUncovered": 20.92,
       "pctOfTotal": 12.67
     },
     "unclassified_residual": {
-      "wordChars": 68232,
-      "lines": 2068,
+      "wordChars": 68205,
+      "lines": 2067,
       "pctOfUncovered": 2.87,
       "pctOfTotal": 1.74
     }

@@ -17491,7 +17491,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "translator",
@@ -49092,7 +49092,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "translator",
@@ -69175,7 +69175,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "pageCount",
@@ -70117,7 +70117,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "pageCount",
@@ -70512,7 +70512,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "pageCount",
@@ -71094,7 +71094,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "translator",
@@ -71533,7 +71533,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "pageCount",
@@ -71977,7 +71977,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "pageCount",
@@ -77334,9 +77334,9 @@
       ],
       "timePeriod": "lifetime",
       "locationCreated": {
-        "@id": "klawiter:place/Paris",
+        "@id": "klawiter:place/Reprinted%20Paris",
         "@type": "schema:Place",
-        "name": "Paris"
+        "name": "Reprinted Paris"
       },
       "allLocations": [
         "Paris",
@@ -80514,6 +80514,11 @@
         "@type": "schema:Organization",
         "name": "Impr. Minerva"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Matar%C3%B3",
+        "@type": "schema:Place",
+        "name": "Mataró"
+      },
       "numberOfPages": 70,
       "translator": {
         "@id": "klawiter:person/Antoni%20Molinas",
@@ -80534,16 +80539,14 @@
       ],
       "bibliographicCitation": "L'ovella del pobre. Tragicomèdia en tres actes i nou quadros [Das Lamm des Armen. Tragikomödie in drei Akten (in neun Bildern)]. Translated by Antoni Molinas. 70p. Illustrated. Mataró: Impr. Minerva, 1932 [Biblioteca Llanas, 8]. Imprint on cover: Mataró: Edicions de la Casa Patuel. No. 2, in vol. 361 with binder's title: Teatro Español: Serie A. The Catalan version was first performed in the Teatre Novetats, Barcelona, on 21 January 1931.",
       "sourceBlobId": 1,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
           "provenanceClass": "llm"
+        },
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "translator",
@@ -110345,6 +110348,11 @@
         1967
       ],
       "timePeriod": "post-wwii",
+      "locationCreated": {
+        "@id": "klawiter:place/Rijeka",
+        "@type": "schema:Place",
+        "name": "Rijeka"
+      },
       "inLanguage": "sh",
       "languageName": "Serbo-Croatian",
       "translator": {
@@ -110377,13 +110385,11 @@
       ],
       "bibliographicCitation": "Translated by Vladislav Šarić. Title pages by Zdenko Balabanić. 6 volumes. Rijeka: Otokar Keršovani, 1965 [Reprinted 1967] [Biblioteka suvremenih svjetskih klasika]\n\nVol. 1. Žarka tajna [Brennendes Geheimnis. Novellen]. 790/(3)p\n\nContents\n#Žarka tajna [Brennendes Geheimnis], pp. 5-78\n#Guvernanta [Die Gouvernante], pp. 79-97\n#Dvadeset i četiri sata u životu jedne žene [Vierundzwanzig Stunden aus dem Leben einer Frau], pp. 99-168\n#Leporella [Leporella], pp. 169-198\n#Pismo nepoznate žene [Brief einer Unbekannten], pp. 199-244\n#Neočekivano poznanstvo s jednim zanatom [Unvermutete Bekanntschaft mit einem Handwerk], pp. 245-287\n#Žena i krajina [Die Frau und die Landschaft], pp. 289-314\n#Smušeni osjećaji [Verwirrung der Gefühle], pp. 315-407\n#Ulica na mjesečini [Die Mondscheingasse], pp. 409-429\n#Strah [Angst], pp. 431-479\n#Amok [Der Amokläufer], pp. 481-538\n#Nevidljiva zbirka [Die unsichtbare Sammlung], pp. 539-556\n#Mora [Der Zwang], pp. 557-596\n#Novele o šahu [Schachnovelle], pp. 597-655\n#Knjižar Mendel [Buchmendel], pp. 657-687\n#Slomljeno srce [Untergang eines Herzens], pp. 689-723\n#Fantastična noć [Phantastische Nacht], pp. 725-790\n\nVol. 2. Maria Stuart. 430/(2)p\n\nVol. 3. Magellan * Žozef Fouché. 515p\n\nContents\n#Magellan [Magellan. Der Mann und seine Tat], pp. 5-262\n#Žozef Fouché [Joseph Fouché. Bildnis eines politischen Menschen], pp. 263-514\n\nVol. 4. Nestrpljivo srce [Ungeduld des Herzens]. 468/(1)p\n\nVol. 5. Zvjezdani sati čovječanstva [Sternstunden der Menschheit] * Jučerašnji svijet [Die Welt von Gestern]. 710/(1)p\n\nContents\n\nZvjezdani sati čovječanstva\n#Predgovor [Vorwort. Stefan Zweig], pp. 7-8\n#Bijeg u besmrtnost [Flucht in die Unsterblichkeit. Die Entdeckung des Pazifischen Ozeans, 25. September 1513], pp. 9-35\n#Osvajanje Bizanta [Die Eroberung von Byzanz, 29. Mai 1453], pp. 37-65\n#Uskrsnucé Georga Friedricha Händela [Georg Friedrich Händels Auferstehung, 21. August 1741], pp. 67-90\n#Jedne noći [Das Genie einer Nacht. Die Marseillaise, 25. April 1792], pp. 91-108\n#Sudbonosni trenutak kod Waterlooa [Die Weltminute von Waterloo. Napoleon, 18. Juni 1815], pp. 109-125\n#Marienbadska elegija [Die Marienbader Elegie. Goethe zwischen Karlsbad und Weimar, 5. September 1823], pp. 127-138\n#Otkriće Eldorado [Die Entdeckung Eldorados. J. A. Suter, Kalifornien, Januar 1848], pp. 139-150\n#Herojski trenutak [Heroischer Augenblick. Dostojewski, Petersburg, Semenowskplatz, 23. Dezember 1849], pp. 151-159\n#Prva riječ preko oceana [Das erste Wort über den Ozean. Cyrus W. Field, 28. Juli 1858], pp. 161-184\n#Bijeg k Bogu [Die Flucht zu Gott. Ende Oktober 1910. Ein Epilog zu Leo Tolstois unvollendetem Drama ‘Und das Licht scheinet in der Finsternis’], pp. 185-221\n#Borba za Južni pol [Der Kampf um den Südpol. Kapitän Scott, 90. Breitengrad, 16. Januar 1812], pp. 223-242\n#Zapečaćeni vlak [Der versiegelte Zug. Lenin, 9. April 1917], pp. 243-255\n#Jučerašnji svijet [Die Welt von Gestern], pp. 257-708\n\nVol. 6. Graditelji svijeta [Baumeister der Welt]. Afterword by Ivo Hergešić. 707/(1)p\n\nContents\n\nTri majstora [Drei Meister]\n#Balzac, pp. 5-38\n#Dickens, pp. 39-70\n#Dostojevski, pp. 71-174\nBorba s demonom [Der Kampf mit dem Dämon]\n#Hölderlin, pp. 175-275\n#Heinrich Kleist, pp. 277-341\n#Friedrich Nietzsche, pp. 343-420\nTri pjesnika svoga života [Drei Dichter ihres Lebens]\n#Casanova, pp. 421-494\n#Stendhal, pp. 495-576\n#Tolstoj, 577-696\n#Pogovor [Ivo Hergešić], pp. 697-(708)]",
       "sourceBlobId": 0,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "translator",
           "provenanceClass": "regex"
@@ -110666,7 +110672,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "translator",
@@ -110754,7 +110760,7 @@
       "fieldProvenance": [
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "translator",
@@ -113228,6 +113234,11 @@
       },
       "datePublished": "1956",
       "timePeriod": "post-wwii",
+      "locationCreated": {
+        "@id": "klawiter:place/Moskva",
+        "@type": "schema:Place",
+        "name": "Moskva"
+      },
       "translator": {
         "@id": "klawiter:person/A.%20S.%20Kulisher",
         "@type": "schema:Person",
@@ -113240,6 +113251,10 @@
       "bibliographicCitation": "Inozemtsev, Ivan. \"Povest' Stefana Tsveĭga o Magellana\" in Stefan Tsveĭg. Podvig Magellana [Magellan. Der Mann und seine Tat]. Translated by A. S. Kulisher. Moskva: Gosudarst-vennoe Izdatel'stvo Geograficheskoĭ Literaturi, 1956, pp. 5-(14).",
       "sourceBlobId": 1,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "translator",
           "provenanceClass": "regex"
@@ -114801,7 +114816,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "translator",
@@ -121583,6 +121598,11 @@
         1967
       ],
       "timePeriod": "post-wwii",
+      "locationCreated": {
+        "@id": "klawiter:place/Rijeka",
+        "@type": "schema:Place",
+        "name": "Rijeka"
+      },
       "inLanguage": "hr",
       "languageName": "Croatian",
       "categories": [
@@ -121604,13 +121624,11 @@
       ],
       "bibliographicCitation": "[1]. \"Pogovor\" [Afterword] in Odabrana djela Stefana Zweiga. Translated into Serbo-Croatian by Vladislav Šarić. 6 vols. Rijeka: Otokar Keršovani, 1965 [Reprinted 1967] [Biblioteka suvremenih svjetskih klasika], Vol. 6, No. 10, pp. 697-(708)\n\n[2]. “Trijumf i tragika Stefana Zweiga” in Ivo Hergešić. Književni portreti. Zagreb: Novinarsko izdavačko poduzeće, 1955, pp. 143-150 [Svjetski pisci iz pet stoljeća, No. 1]. New edition: Književni portreti. Novi izbor. Zagreb: Novinarska izdavačka kuća ‘Stvarnost’, 1967, pp. 635-642.",
       "sourceBlobId": 0,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -123474,6 +123492,11 @@
       },
       "inLanguage": "it",
       "languageName": "Italian",
+      "translator": {
+        "@id": "klawiter:person/Mattia%20Mantovani",
+        "@type": "schema:Person",
+        "name": "Mattia Mantovani"
+      },
       "categories": [
         "Secondary Literature / Authors (Italian)"
       ],
@@ -123495,7 +123518,11 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "title",
@@ -123595,12 +123622,17 @@
         "name": "Armando Dadò Editore"
       },
       "locationCreated": {
-        "@id": "klawiter:place/Frankfurt%20am%20Main",
+        "@id": "klawiter:place/Locarno",
         "@type": "schema:Place",
-        "name": "Frankfurt am Main"
+        "name": "Locarno"
       },
       "inLanguage": "it",
       "languageName": "Italian",
+      "translator": {
+        "@id": "klawiter:person/Mattia%20Mantovani",
+        "@type": "schema:Person",
+        "name": "Mattia Mantovani"
+      },
       "categories": [
         "Essays / Individual Essays (Italian)"
       ],
@@ -123622,6 +123654,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -123687,12 +123723,17 @@
         "name": "Armando Dadò Editore"
       },
       "locationCreated": {
-        "@id": "klawiter:place/Frankfurt%20am%20Main",
+        "@id": "klawiter:place/Locarno",
         "@type": "schema:Place",
-        "name": "Frankfurt am Main"
+        "name": "Locarno"
       },
       "inLanguage": "it",
       "languageName": "Italian",
+      "translator": {
+        "@id": "klawiter:person/Mattia%20Montavani",
+        "@type": "schema:Person",
+        "name": "Mattia Montavani"
+      },
       "categories": [
         "Essays / Individual Essays (Italian)"
       ],
@@ -123714,6 +123755,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -123791,6 +123836,11 @@
         "@type": "schema:Organization",
         "name": "Armando Dadò Editore"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Locarno",
+        "@type": "schema:Place",
+        "name": "Locarno"
+      },
       "allLocations": [
         "Berlin",
         "Frankfurt am Main",
@@ -123831,10 +123881,6 @@
       "sourceBlobId": 4,
       "ruleGaps": [
         {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        },
-        {
           "gapField": "translator",
           "gapRule": "statement-bindings"
         }
@@ -123842,6 +123888,10 @@
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
           "provenanceClass": "regex"
         },
         {
@@ -123942,12 +123992,22 @@
         "@type": "schema:Organization",
         "name": "Armando Dadò Editore"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Locarno",
+        "@type": "schema:Place",
+        "name": "Locarno"
+      },
       "allLocations": [
         "Berlin",
         "Frankfurt am Main"
       ],
       "inLanguage": "it",
       "languageName": "Italian",
+      "translator": {
+        "@id": "klawiter:person/Mattia%20Mantovani",
+        "@type": "schema:Person",
+        "name": "Mattia Mantovani"
+      },
       "categories": [
         "Correspondence / Individual Letters (Italian)"
       ],
@@ -123962,15 +124022,17 @@
       ],
       "bibliographicCitation": "Letter No. 30, Stefan Zweig to Jean-Richard Bloch, 23 March 1919 in Sull'orlo dell'abisso. Diario di guerra in Svizzera. Translated and edited with a foreword by Mattia Mantovani. Locarno: Armando Dadò Editore, 2009, pp. 235-237. Source: Stefan Zweig. Briefe 1914-1919. Edited by Knut Beck, Jeffrey B. Berlin, Natascha Weschenbach-Feggeler. Frankfurt am Main: S. Fischer Verlag, 1998, pp. 269-271. Notes, pp. 579-580",
       "sourceBlobId": 0,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -124046,6 +124108,11 @@
         "@type": "schema:Organization",
         "name": "Armando Dadò Editore"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Locarno",
+        "@type": "schema:Place",
+        "name": "Locarno"
+      },
       "allLocations": [
         "Berlin",
         "Frankfurt am Main",
@@ -124055,6 +124122,11 @@
       ],
       "inLanguage": "it",
       "languageName": "Italian",
+      "translator": {
+        "@id": "klawiter:person/Mattia%20Mantovani",
+        "@type": "schema:Person",
+        "name": "Mattia Mantovani"
+      },
       "categories": [
         "Correspondence / Individual Letters (Italian)",
         "Secondary Literature / Authors (German)"
@@ -124070,15 +124142,17 @@
       ],
       "bibliographicCitation": "Correspondence\n\nLetter No. 12, Stefan Zweig to Julius Bab, 20 February 1918 in Sull'orlo dell'abisso. Diario di guerra in Svizzera. Translated and edited with a foreword by Mattia Mantovani. Locarno: Armando Dadò Editore, 2009, pp. 177-178. Source: Stefan Zweig. Briefe 1914-1919. Edited by Knut Beck, Jeffrey B. Berlin, and Natascha Weschenbach-Feggeler. Frankfurt am Main: S. Fischer Verlag, 1998, pp. 205-206. Notes, p. 499\n\nSecondary Literature\n\nDie Chronik des deutschen Dramas. 5 Teile in 2 Bänden. Berlin: Oesterheld & Co. Verlag, 1921-1926 [Reprinted Darmstadt: Wissenschaftliche Buchgesellschaft, 1972]. Zweig references, Dritter Teil:1911-1913 [1922], pp. 41-44 [“Das Haus am Meer”]. Vierter Teil:1914-1918 [1922], pp. 141-142 [“Jeremias”]\n\n“Der Krieg als ‘Motiv’?” in Die Neue Schaubühne. Monatshefte für Bühne, Drama und Film [Dresden], 1:1 [January 1919], pp. 17-23. Discussion of Zweig and his Jeremias, pp. 18-19. Reprinted: Die Neue Schaubühne. Monatsschrift für Bühne, Drama und Film. Erster Jahrgang. Dresden 1919. Nendeln/Liechtenstein: Kraus Reprint, 1969\n \n“Verhaeren” in Die Neue Rundschau [Berlin], 23:27 [July/September 1912], pp. 1020-1028. Zweig reference, pp. 1025-1027. See also Martha Becker. “Emile Verhaeren. Nachträgliches zu seiner Würdigung” in Germanisch-Romanische Monatsschrift [Heidelberg], 10:5/6 [May/June 1922], pp. 172-180. Zweig reference, p. 178",
       "sourceBlobId": 0,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -124265,12 +124339,22 @@
         "@type": "schema:Organization",
         "name": "Armando Dadò Editore"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Locarno",
+        "@type": "schema:Place",
+        "name": "Locarno"
+      },
       "allLocations": [
         "Berlin",
         "Frankfurt am Main"
       ],
       "inLanguage": "it",
       "languageName": "Italian",
+      "translator": {
+        "@id": "klawiter:person/Mattia%20Mantovani",
+        "@type": "schema:Person",
+        "name": "Mattia Mantovani"
+      },
       "categories": [
         "Correspondence / Individual Letters (Italian)"
       ],
@@ -124285,15 +124369,17 @@
       ],
       "bibliographicCitation": "Letter No. 11, Stefan Zweig to Martin Buber, No date [Presumably February 1918] in Sull'orlo dell'abisso. Diario di guerra in Svizzera. Translated and edited with a foreword by Mattia Mantovani. Locarno: Armando Dadò Editore, 2009, pp. 174-176. Source: Stefan Zweig. Briefe 1914-1919. Edited by Knut Beck, Jeffrey B. Berlin, and Natascha Weschenbach-Feggeler. Frankfurt am Main: S. Fischer Verlag, 1998, pp. 202-203. Notes, pp. 497-498",
       "sourceBlobId": 0,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -124388,6 +124474,10 @@
           "gapRule": "statement-bindings"
         },
         {
+          "gapField": "translator",
+          "gapRule": "statement-bindings"
+        },
+        {
           "gapField": "year",
           "gapRule": "statement-bindings"
         },
@@ -124456,12 +124546,22 @@
         "@type": "schema:Organization",
         "name": "Armando Dadò Editore"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Locarno",
+        "@type": "schema:Place",
+        "name": "Locarno"
+      },
       "allLocations": [
         "Berlin",
         "Frankfurt am Main"
       ],
       "inLanguage": "it",
       "languageName": "Italian",
+      "translator": {
+        "@id": "klawiter:person/Mattia%20Mantovani",
+        "@type": "schema:Person",
+        "name": "Mattia Mantovani"
+      },
       "categories": [
         "Correspondence / Individual Letters (Italian)"
       ],
@@ -124476,15 +124576,17 @@
       ],
       "bibliographicCitation": "Letter No. 16, Stefan Zweig to Hermann Hesse, 2 May 1918 in Sull'orlo dell'abisso. Diario di guerra in Svizzera. Translated and edited with a foreword by Mattia Mantovani. Locarno: Armando Dadò Editore, 2009, pp. 190-191. Source: Stefan Zweig. Briefe 1914-1919. Edited by Knut Beck, Jeffrey B. Berlin, and Natascha Weschenbach-Feggeler. Frankfurt am Main: S. Fischer Verlag, 1998, p. 219. Notes, pp. 512-513",
       "sourceBlobId": 0,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -124550,12 +124652,22 @@
         "@type": "schema:Organization",
         "name": "Armando Dadò Editore"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Locarno",
+        "@type": "schema:Place",
+        "name": "Locarno"
+      },
       "allLocations": [
         "Berlin",
         "Frankfurt am Main"
       ],
       "inLanguage": "it",
       "languageName": "Italian",
+      "translator": {
+        "@id": "klawiter:person/Mattia%20Mantovani",
+        "@type": "schema:Person",
+        "name": "Mattia Mantovani"
+      },
       "categories": [
         "Correspondence / Individual Letters (Italian)"
       ],
@@ -124570,15 +124682,17 @@
       ],
       "bibliographicCitation": "Letter No. 15, Stefan Zweig to Emil Ludwig, 29 April 1918 in Sull'orlo dell'abisso. Diario di guerra in Svizzera. Translated and edited with a foreword by Mattia Mantovani. Locarno: Armando Dadò Editore, 2009, pp. 188-189. Source: Stefan Zweig. Briefe 1914-1919. Edited by Knut Beck, Jeffrey B. Berlin, and Natascha Weschenbach-Feggeler. Frankfurt am Main: S. Fischer Verlag, 1998, p. 218. Notes, p. 512",
       "sourceBlobId": 0,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -124644,12 +124758,22 @@
         "@type": "schema:Organization",
         "name": "Armando Dadò Editore"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Locarno",
+        "@type": "schema:Place",
+        "name": "Locarno"
+      },
       "allLocations": [
         "Berlin",
         "Frankfurt am Main"
       ],
       "inLanguage": "it",
       "languageName": "Italian",
+      "translator": {
+        "@id": "klawiter:person/Mattia%20Mantovani",
+        "@type": "schema:Person",
+        "name": "Mattia Mantovani"
+      },
       "categories": [
         "Correspondence / Individual Letters (Italian)"
       ],
@@ -124664,15 +124788,17 @@
       ],
       "bibliographicCitation": "Letter No. 6, Stefan Zweig to the Neue Freie Presse, 23 December 1917 in Sull'orlo dell'abisso. Diario di guerra in Svizzera. Translated and edited with a foreword by Mattia Mantovani. Locarno: Armando Dadò Editore, 2009, pp. 155-158. Source: Stefan Zweig. Briefe 1914-1919. Edited by Knut Beck, Jeffrey B. Berlin, and Natascha Weschenbach-Feggeler. Frankfurt am Main: S. Fischer Verlag, 1998, pp. 187-189. Notes, pp. 477-479",
       "sourceBlobId": 0,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -124738,12 +124864,22 @@
         "@type": "schema:Organization",
         "name": "Armando Dadò Editore"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Locarno",
+        "@type": "schema:Place",
+        "name": "Locarno"
+      },
       "allLocations": [
         "Berlin",
         "Frankfurt am Main"
       ],
       "inLanguage": "it",
       "languageName": "Italian",
+      "translator": {
+        "@id": "klawiter:person/Mattia%20Mantovani",
+        "@type": "schema:Person",
+        "name": "Mattia Mantovani"
+      },
       "categories": [
         "Correspondence / Individual Letters (Italian)"
       ],
@@ -124758,15 +124894,17 @@
       ],
       "bibliographicCitation": "Letter No. 23, Stefan Zweig to Carl Seelig, 11 September 1918 in Sull'orlo dell'abisso. Diario di guerra in Svizzera. Translated and edited with a foreword by Mattia Mantovani. Locarno: Armando Dadò Editore, 2009, pp. 211-212. Source: Stefan Zweig. Briefe 1914-1919. Edited by Knut Beck, Jeffrey B. Berlin, and Natascha Weschenbach-Feggeler. Frankfurt am Main: S. Fischer Verlag, 1998, p. 234. Notes, p. 532",
       "sourceBlobId": 0,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -124832,12 +124970,22 @@
         "@type": "schema:Organization",
         "name": "Armando Dadò Editore"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Locarno",
+        "@type": "schema:Place",
+        "name": "Locarno"
+      },
       "allLocations": [
         "Berlin",
         "Frankfurt am Main"
       ],
       "inLanguage": "it",
       "languageName": "Italian",
+      "translator": {
+        "@id": "klawiter:person/Mattia%20Mantovani",
+        "@type": "schema:Person",
+        "name": "Mattia Mantovani"
+      },
       "categories": [
         "Correspondence / Individual Letters (Italian)"
       ],
@@ -124852,15 +125000,17 @@
       ],
       "bibliographicCitation": "Letter No. 2, Stefan Zweig's \"Testament meines Gewissens\", Villeneuve, 28 November 1917 in Sull'orlo dell'abisso. Diario di guerra in Svizzera. Translated and edited with a foreword by Mattia Mantovani. Locarno: Armando Dadò Editore, 2009, pp. 138-141. Source: Stefan Zweig. Briefe 1914-1919. Edited by Knut Beck, Jeffrey B. Berlin, and Natascha Weschenbach-Feggeler. Frankfurt am Main: S. Fischer Verlag, 1998, pp. 173-176. Notes, pp. 458-459",
       "sourceBlobId": 0,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -124926,12 +125076,22 @@
         "@type": "schema:Organization",
         "name": "Armando Dadò Editore"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Locarno",
+        "@type": "schema:Place",
+        "name": "Locarno"
+      },
       "allLocations": [
         "Berlin",
         "Frankfurt am Main"
       ],
       "inLanguage": "it",
       "languageName": "Italian",
+      "translator": {
+        "@id": "klawiter:person/Mattia%20Mantovani",
+        "@type": "schema:Person",
+        "name": "Mattia Mantovani"
+      },
       "categories": [
         "Correspondence / Individual Letters (Italian)"
       ],
@@ -124946,15 +125106,17 @@
       ],
       "bibliographicCitation": "Letter No. 19, Stefan Zweig to Friderike Maria von Winternitz, Undated [prior to 19 July 1918] in Sull'orlo dell'abisso. Diario di guerra in Svizzera. Translated and edited with a foreword by Mattia Mantovani. Locarno: Armando Dadò Editore, 2009, pp. 199-201. Source: Stefan Zweig. Briefe 1914-1919. Edited by Knut Beck, Jeffrey B. Berlin, and Natascha Weschenbach-Feggeler. Frankfurt am Main: S. Fischer Verlag, 1998, pp. 224-226. Notes, pp. 518-520",
       "sourceBlobId": 0,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -134319,7 +134481,7 @@
       "fieldProvenance": [
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "translator",
@@ -134716,6 +134878,11 @@
         1994
       ],
       "timePeriod": "post-wwii",
+      "locationCreated": {
+        "@id": "klawiter:place/Skopje",
+        "@type": "schema:Place",
+        "name": "Skopje"
+      },
       "inLanguage": "mk",
       "languageName": "Macedonian",
       "numberOfPages": 437,
@@ -134740,15 +134907,15 @@
       "sourceBlobId": 0,
       "ruleGaps": [
         {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        },
-        {
           "gapField": "publisher",
           "gapRule": "statement-bindings"
         }
       ],
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "translator",
           "provenanceClass": "regex"
@@ -136009,7 +136176,7 @@
       "fieldProvenance": [
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "pageCount",
@@ -136213,7 +136380,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "pageCount",
@@ -136337,9 +136504,9 @@
       ],
       "timePeriod": "post-wwii",
       "locationCreated": {
-        "@id": "klawiter:place/Beograd",
+        "@id": "klawiter:place/Novi%20Sad",
         "@type": "schema:Place",
-        "name": "Beograd"
+        "name": "Novi Sad"
       },
       "inLanguage": "sh",
       "languageName": "Serbo-Croatian",
@@ -136993,7 +137160,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "pageCount",
@@ -137931,7 +138098,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "pageCount",
@@ -138779,7 +138946,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "title",
@@ -140171,7 +140338,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "pageCount",
@@ -141832,7 +141999,7 @@
       "fieldProvenance": [
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "translator",
@@ -142118,7 +142285,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "pageCount",
@@ -143301,9 +143468,9 @@
         "name": "Hirzel Verlag"
       },
       "locationCreated": {
-        "@id": "klawiter:place/Stuttgart",
+        "@id": "klawiter:place/Aachen",
         "@type": "schema:Place",
-        "name": "Stuttgart"
+        "name": "Aachen"
       },
       "inLanguage": "en",
       "languageName": "English",
@@ -144298,6 +144465,11 @@
         "@type": "schema:Organization",
         "name": "University of Nebraska Press"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Lincoln%2FLondon",
+        "@type": "schema:Place",
+        "name": "Lincoln/London"
+      },
       "inLanguage": "en",
       "languageName": "English",
       "categories": [
@@ -144317,15 +144489,13 @@
       ],
       "bibliographicCitation": "“Stefan Zweig and the ‘World of Yesterday’” in Robert S. Wistrich. Laboratory for World Destruction. Germans and Jews in Central Europe. Lincoln/London: University of Nebraska Press, 2007, pp. (282)-303. Further Zweig references: Pages,(ix), (x), 4, 5, 6, 13, 14, 23, 25 [Notes 15, 21-23], 176, 192, 225, 246, 255 [Note 33], 311, 322 [Note 26], 361, 383 [Gelber, Mark H.]. 385 [Lafaye, Jean-Jacques], 388 [Strauss, Richard], 389 [Zweig, Stefan], 404 [Index]\n\nReprinted in\n\nStefan Zweig Reconsidered. New Perspectives on his Literary and Biographical Writings [2007], No. 5, pp. (59)-77",
       "sourceBlobId": 1,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
           "provenanceClass": "regex"
         },
         {
@@ -148786,6 +148956,11 @@
         "@type": "schema:Organization",
         "name": "Suhrkamp Verlag"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Berlin%2FFrankfurt%20am%20Main",
+        "@type": "schema:Place",
+        "name": "Berlin/Frankfurt am Main"
+      },
       "allLocations": [
         "Berlin",
         "Frankfurt am Main"
@@ -148806,15 +148981,13 @@
       ],
       "bibliographicCitation": "Noten zur Literatur. 4 vols. Berlin/Frankfurt am Main: Suhrkamp Verlag, 1958-1974 [Bibliothek Suhrkamp, 47]. Zweig reference, Vol. 1 [1958], pp. 14-15. In “Der Essay als Form”, pp. 9-49 \n\nReprinted in: Adorno's Gesammelte Schriften. Edited by Rolf Tiedemann with the assistance of Gretel Adorno, Susan Birck-Morss, and Klaus Schultz. 20 vols. Frankfurt am Main: Suhrkamp Verlag, 1997, Vol. 11: Noten zur Literatur, pp. 12-13. In “Der Essay als Form”, pp. (9)-33",
       "sourceBlobId": 0,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
           "provenanceClass": "regex"
         },
         {
@@ -149657,7 +149830,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "title",
@@ -150717,6 +150890,11 @@
         "@type": "schema:Organization",
         "name": "Olms Presse"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Hildesheim%2FZ%C3%BCrich%2FNew%20York",
+        "@type": "schema:Place",
+        "name": "Hildesheim/Zürich/New York"
+      },
       "allLocations": [
         "Zürich",
         "New York",
@@ -150738,16 +150916,14 @@
       ],
       "bibliographicCitation": "Edited by Hartmut Fröschle. Hildesheim/Zürich/New York: Olms Presse, 1991 [Auslandsdeutsche Literatur der Gegenwart, 15]. Zweig reference, 1905, p. 163: Briesemeister, Dietrich. “Stefan Zweig e o Brasil” in Humboldt [Goethe-Institut Inter Nationes / München], 21:45 [1982], pp. 56-60",
       "sourceBlobId": 1,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
           "provenanceClass": "llm"
+        },
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "title",
@@ -153404,7 +153580,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "title",
@@ -156356,6 +156532,11 @@
         "@type": "schema:Organization",
         "name": "K. G. Saur Verlag"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/M%C3%BCnchen",
+        "@type": "schema:Place",
+        "name": "München"
+      },
       "allLocations": [
         "Salzburg",
         "München",
@@ -156397,15 +156578,13 @@
       ],
       "bibliographicCitation": "Handschriften aus den Sammlungen Stefan Zweig und Martin Bodmer, Cologny-Genève. Eine Ausstellung der Fondation Martin Bodmer in Verbindung mit dem Museum Carolino-Augusteum Salzburg. Edited by Martin Bircher. 268p. Illustrated. München: K. G. Saur Verlag, 2002 [corona nova. Bulletin de la Bibliotheca Bodmeriana édité par Martin Bircher. Série 2. Cahier 4]\n\nContents\n\nZur Einführung [Martin Bircher], pp. 7-28\nStefan Zweig und Salzburg [Hildemar Holl], pp. 29-55\nDie Autographensammlung als Kunstwerk [Stefan Zweig], pp. 57-66\nSinn und Schönheit der Autographen [Stefan Zweig], pp. 67-76\nDie Kunst des Abschiednehmens [Stefan Zweig], pp. 77-84. From the chapter “Sonnenuntergang” in Die Welt von Gestern. Erinnerungen eines Europäers. Frankfurt am Main: S. Fischer Verlag, 1981, pp 397-404\nVorwort zum Verkaufskatalog einer “berühmten Sammlung” [Heinrich Hinterberger], pp. 85-87\nMartin Bodmers Sammlung von Musikautographen [Tilman Seebaß], pp. 89-96\nKatalog der Ausstellung. Lieder - Oper, Oratorium - Instrumentalmusik - Mozart - Drama, Lyrik, Prosa - Porträts [Martin Bircher], pp. 97-233\n#Zweig’s poem “Herbstgefühl” with musical score by Alban Berg, pp. 134-136\n#Page from the typescript of Marie Antoinette with handwritten corrections, p. 222\n#Handwritten postcard from Zweig to Ludwig Schwerin, 24 February 1927, p. 223\nDie Urkunde als Element der Geschichtlichkeit [Martin Bodmer], pp. 235-245\nÜber den Begriff des Sammelns [Martin Bodmer], pp. 247-261\nBibliographische Hinweise, pp. 263-265\nRegister der ausgestellten Komponisten und Autoren, pp. 267-268\n\nOn 5 November 2002, there was a broadcast on NDR [Norddeutscher Rundschau, Hamburg] by Christine Ruschig entitled “Musik & Dichtung” which included music, commentaries, and readings from the exhibition catalog",
       "sourceBlobId": 0,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
           "provenanceClass": "regex"
         },
         {
@@ -160813,6 +160992,11 @@
         "@type": "schema:Organization",
         "name": "Reed Library, State University of New College at Fredonia"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Fredonia%2C%20New%20York",
+        "@type": "schema:Place",
+        "name": "Fredonia, New York"
+      },
       "inLanguage": "en",
       "languageName": "English",
       "numberOfPages": 205,
@@ -160839,16 +161023,14 @@
       ],
       "bibliographicCitation": "Inventory of the Stefan Zweig Collection in Reed Library. Edited and compiled by Franciska Safran. Introduction by John P. Saulitis. 205p. Fredonia, New York: Reed Library, State University of New College at Fredonia, 1993. Contains a photograph of Stefan, Friderike and Alfred Zweig ca. 1930\n\nContents\n\nPreface [Thomas H. Goetz], p. 1\nAn Acknowledgement of Three Decades [Franciska Safran], pp. 2-4\nHistorical Introduction [John P. Saulitis], pp. 5-19\nHistorical Introduction: A Sequel [Franciska Safran], pp. 20-21\nTechnical Notes for Researchers [Franciska Safran], pp. 22-28\nCurator's Administrative Records, pp. 28-29\n\nINVENTORY\n\nI. Manuscript Correspondence Collection\n\n#Letters to Stefan Zweig, pp. 30-57\n#Stefan Zweig Archive: Correspondence from the Jewish National and University Library, pp. 58-60\n#Letters by Stefan Zweig, pp. 61-62\n#Letters by Stefan and Friderike Zweig, pp. 62\n#Letters to Friderike Zweig, p. 62\n#Letters by Friderike Zweig, p. 63\n#References, pp. 64-65\n\nII. Published Works\n#Stefan Zweig's Works, pp. 66-118\n#Friderike Zweig's Works, pp. 119-121\n#Secondary Studies, pp. 122-173\n\nIII. Periodicals, pp. 174-175\n\nIV. Miscellaneous Material\n\nA. Miscellanea Stefan Zweig\n#Stefan Zweig Writings, pp. 176-178\n#Articles, Speeches, Documents, pp. 178-187\n#Book Reviews\n#Theater Programs and Reviews\n##[Jeremias, p. 189\n##Die schweigsame Frau: Programs, p. 189\n##Die schweigsame Frau: Reviews, 190\n#Zweig on Film: Reviews, p. 191\n#Media Material, p. 191\n#Memorabilia \n##Portraits, p. 192\n##Photographs, 193\n##Paintings, p. 193-194\n##Posters, pp. 194\n#Conference and Lecture Programs, pp. 195-196\n\nB. Miscellanea Friderike Zweig\n#Friderike Zweig Writings, p. 197\n#Articles About Friderike Zweig, p. 197\n\nC. Stefan Zweig Collection Inventories, pp. 198-199\n\nD. Alfred Zweig Archive pp. 200-205",
       "sourceBlobId": 0,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
           "provenanceClass": "llm"
+        },
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "pageCount",
@@ -161238,6 +161420,11 @@
         "@id": "klawiter:publisher/Ariadne%20Press",
         "@type": "schema:Organization",
         "name": "Ariadne Press"
+      },
+      "locationCreated": {
+        "@id": "klawiter:place/Riverside%2C%20CA",
+        "@type": "schema:Place",
+        "name": "Riverside, CA"
       },
       "allLocations": [
         "New York",
@@ -161977,15 +162164,13 @@
       ],
       "bibliographicCitation": "Compiled by Randolph J. Klawiter. Design and Format by David J. Klawiter. xvii/934p. Riverside, CA: Ariadne Press, 1991 [Studies in Austrian Literature, Culture, and Thought]\n\nContents\n\nPreface, pp. ix-xi\nTable of Contents, pp. xii-xv\nAbbreviations, pp. xvi-xvii\n\nA. Collected Works\n\nGerman, 1-49, pp. 3-9. 167-170, p. 21. See A 47, p. 934\nCzech, 50-54, pp. 9-10\nEnglish, 55-64, pp. 10-11\nJapanese, 148-166, pp. 19-20\nPortuguese, 65-114, pp. 11-15\nRussian, 115-137, pp. 15-17\nSerbo-Croatian, 138-143, p. 18\nSpanish, 144-147, pp. 18-19\n\nB. Selected Works\n\nGerman, 1-8, pp. 25-26\nRussian, 9-13, p. 26\nSpanish, 14, p. 26\nTurkish, 15, p. 27\n\nC. Essays and Lectures in Bookform\n\nGerman, 1-25, pp. 31-34. 70, p. 40\nBulgarian, 26, p. 34\nDanish, 27, pp. 34-35\nEnglish, 30-33, p. 35\nFrench, 34-38, pp. 35-36\nHungarian, 39-43, p. 36\nItalian, 44, p. 37\nJapanese, 45-47, p. 37\nPortuguese, 48-51, pp. 37-38. 69, p. 40\nRussian, 52, p. 38\nSerbo-Croatian, 53, p. 38\nSlovakian, 54, p. 38\nSpanish, 55-66, pp. 39-40\nSwedish, 67-68, p. 40\n\nD. Poetry\n\nCollected Poems, 1-6, pp. 43-44\nIndividual Poems, 7-227, pp. 44-74. See D11, 38, 164, p. 934\n\nE. Dramas\n\nCollected Dramas, 1-4, p. 77\nIndividual Dramas, 5-89, pp. 77-89\n \nAdam Lux. Zehn Bilder aus dem Leben eines deutschen Revolutionärs\n\nGerman, 5, p. 77-78\n\nDie Flucht zu Gott. Ein Epilog zu Leo Tolstois unvollendetem Drama Das Licht scheinet in der Finsternis\n\nGerman, 6, p. 78\n\nDas Haus am Meer. Ein Schauspiel in zwei Teilen\n\nGerman, 7, p. 78\nGeorgian, 8, p. 78\nRussian, 9, p. 79\nSerbo-Croatian, 10, p. 79\n\nJeremias. Eine dramatische Dichtung in neun Bildern\n\nGerman, 11-12, pp. 79-80\nDutch, 13, p. 80\nEnglish, 14-15, p. 80\nFlemish, 16, p. 80\nFrench, 17, p. 81\nHebrew, 18, p. 81\nHungarian, 19, p. 81\nPolish, 20, p. 81\nPortuguese, 21-23, p. 81\nSpanish, 24, p. 81\nYiddish, 25, p. 82\n\nDas Lamm des Armen. Tragikomödie in drei Akten\n\nGerman, 26, p. 82\nEnglish, 27, p. 82\nFrench, 28, p. 82\nJapanese, 29, p. 82\nPortuguese, 30, p. 82\nSerbo-Croatian, 31, p. 82\nSpanish, 32-33, p. 83\nSwedish, 34, p. 83\n\nLegende eines Lebens. Ein Kammerspiel in drei Aufzügen\n\nGerman, 35, p. 83\nRussian, 36, p. 83\n\nMarsyas und Apoll\n\nGerman, 37, p. 84\n\nQuiproquo. Komödie\n\nGerman, 38, p. 84\n\nDie schweigsame Frau. Komische Oper in drei Aufzügen\n\nGerman, 39, pp. 84-85\nEnglish, 40, p. 85\nItalian, 41, p. 85\nJapanese, 42, p. 85\n\nTersites. Ein Trauerspiel in drei Aufzügen\n\nGerman, 43, p. 85\n\nDer verwandelte Komödiant. Ein Spiel aus dem deutschen Rokoko\n\nGerman, 44, p. 86\nSwedish, 45, p. 86\n\nVolpone. Eine lieblose Komödie in drei Akten\n\nGerman, 46, p. 87\nDanish, 47, p. 87\nEnglish, 48-49, p. 87\nFrench, 50, p. 88\nHungarian, 51, p. 88\nJapanese, 52, p. 88\nNorwegian, 53, p. 88\nRussian, 54, p. 88\nSerbo-Croatian, 55, p. 88\nSlovakian, 56, p. 88\nSpanish, 57, p. 88\nSwedish, 58, p. 89\n\nF. Fiction\n\nIndividual Stories. \n\nGerman, 1-45, pp. 93-110\n\nIndividual Volumes and Collected Stories. \n\nGerman, 46-169, pp. 110-125. 715-718, 721, 723, pp. 174-175. See F39, 109, p. 934\n\nTranslations\n\nAlbanian, 170-171, p. 125\nArmenian, 172-173, p. 125\nAzerbaijani, 174-176, p. 126\nBengali, 177-188, pp. 126-127\nBulgarian, 189-211, pp. 127-128\nCatalan, 212-213, p. 128\nChinese, 214-226, pp. 128-129\nChuvash, 227, p. 130\nCzech, 228-236, p. 130\nDanish, 237-250, pp. 131-132\nDutch, 251-260, pp. 132-133\nEnglish, 261-298, pp. 133-138\nEsperanto, 299-300, p. 138\nEstonian, 301-308, pp. 138-139\nFrench, 309-324, pp. 139-141. F 722, p. 174\nGeorgian, 325-331, p. 141\nGreek, 332-361, pp. 142-143\nGujarati, 362-364, pp. 143-144\nHebrew, 365-376, p. 144\nHindi, 377-389, p. 145\nHungarian, 390-416, pp. 146-148\nIcelandic, 417-418, p. 148\nItalian, 419-433, pp. 148-149\nJapanese, 434, p. 149\nKara-Kalpak, 435-437, p. 150\nKazakh, 438, p. 150\nKirghiz, 439-440, p. 150\nKorean, 441-442, p. 150\nLatvian, 443-450, pp. 151-151\nLithuanian, 451-455, p. 151\nMalayalam, 456-458, pp. 151-152\nMarathi, 459-463, p. 152\nNorwegian, 464-473, pp. 152-153\nOriya, 474, p. 153\nParsee, 475, p. 153\nPolish, 476-493, pp. 153-155\nPortuguese, 494-528, pp. 155-158\nRomansh, 529, p. 158\nRumanian, 530-545, pp. 158-159\nRussian, 546-579, pp. 159-163. F 719-720, p. 174\nSerbo-Croatian, 580-596, pp. 163-164\nSlovakian, 597-598, p. 164\nSlovenian, 599-604, pp. 164-165\nSpanish, 605-660, pp. 165-169\nSwedish, 661-672, pp. 169-170\nTadzhik, 673-676, pp. 170-171\nTamil, 677, p. 171\nTelugu, 678-679, p. 171\nTurkish, 680-696, pp. 171-172\nUkrainian, 697-703, pp. 172-173\nUzbek, 704-705, p. 173\nYiddish, 706-714, pp. 173-174\n\nG. Historical and Biographical Studies\n\nAmerigo. Die Geschichte eines historischen Irrtums\n\nGerman, 1-4, p. 179. G 1117, p. 304\nArmenian, 5, p. 179\nBulgarian, 6, p. 180\nCzech, 7, p. 180\nEnglish, 8-9, p. 180\nGeorgian, 10, p. 180\nItalian, 11, p. 180\nJapanese, 12, p. 180\nPortuguese, 13-15, pp. 180-181\nRussian, 16-18, p. 181\nSpanish, 19-21, pp. 182-182\nSwedish, 22, p. 182\n\nBalzac\n\nGerman, 23-37, pp. 182-183\nBulgarian, 38, p. 183\nChinese, 39-40, p. 183\nCzech, 41, p. 184\nDanish, 42, p. 184\nDutch, 43, p. 184\nEnglish, 44, p. 184\nFinnish, 45, p. 184\nFrench, 46-47, p. 184\nGeorgia, 48, p. 184\nHebrew, 49, p. 185\nHungarian, 50, p. 185\nItalian, 51, p. 185\nLithuanian, 52, p. 185\nPolish, 53-54, p. 185\nPortuguese, 55-57, p. 185\nRussian, 58, p. 186\nSerbo-Croatian, 59, p. 186\nSlovakian, 60, p. 186\nSlovenian, 61, p. 186\nSpanish, 62-63, p. 186\nSwedish, 64, p. 186\n\nBaumeister der Welt. Versuch einer Typologie des Geistes\n\nGerman, 65-71, p. 187\nEnglish, 72, p. 187\nPortuguese, 73-74, p. 187\nSerbo-Croatian, 76, p. 188. See A1 43, p. 18\nSlovenian, 77, p.188\n\nBrasilien. Ein Land der Zukunft\n\nGerman, 78-85, pp. 188-189\nBulgarian, 86, p. 189\nDutch, 87, p. 189\nEnglish, 88-90, p. 189\nFrench, 91-92, pp. 189-190\nGreek, 93, p. 190\nHungarian, 94, p. 190\nItalian, 95, p. 190\nPortuguese, 96-99, p. 190\nSpanish, 100-102, pp. 190-191\nSwedish, 103, p. 191\n\nCastellio gegen Calvin, oder Ein Gewissen gegen die Gewalt\n\nGerman, 104-111, pp. 191-192\nCzech, 112, p. 192\nDanish, 113, p. 192\nDutch, 114, p. 192\nEnglish 115-116, p. 192\nFrench, 117-119, p. 193\nHungarian, 120, p. 193\nItalian, 121, p. 193\nJapanese. See A1 63, p. 20\nPortuguese, 122-124, p. 193\nRumanian, 125, p. 194\nRussian, 126, p. 194\nSlovakian, 127, p. 194\nSpanish, 128-129, p. 194\nSwedish, 130, p. 194\n\nDrei Dichter ihres Lebens: Casanova - Stendhal - Tolstoi\n\nGerman, 131-167, pp. 195-197\nBulgarian, 168-169, p. 197\nCatalan, 170, p. 197\nDanish, 171, p. 198\nDutch, 172, p. 198\nEnglish, 173-174, p. 198\nFrench, 175-183, pp. 198-199. G 1122, 1126, p. 305\nGeorgian, 184-185, p. 199\nHebrew 186-187, p. 199\nHungarian, 188-190, p. 199\nItalian, 191, p. 200\nJapanese. See A1 57, p. 20\nPolish, 192-193, p. 300\nPortuguese, 194-199, p. 200\nRumanian, 200-201, p. 201\nRussian, 202-206, p. 201\nSerbo-Croatian, 207, p. 201\nSlovenian. See G 77, p. 188\nSpanish, 208-221, p. 202\nSwedish, 222, p. 203\nTurkish, 223, p. 203\n\nDrei Meister: Balzac - Dickens - Dostojewski\n\nGerman, 224-248, pp. 203-205\nBulgarian, 249, p. 206\nDanish, 250, p. 206\nEnglish, 251-252, p. 206\nFrench, 253-256, p. 206\nGeorgian, 257-258, p. 206\nHungarian, 259-260, p. 207\nItalian, 261-263, p. 207\nJapanese. See A 155, p. 19\nPortuguese, 264-266, p. 207\nRumanian, 267, p. 207\nRussian, (268)-271, p. 208. See A 121, p. 16\nSerbo-Croatian, 272-274, p. 208\nSlovakian. See C 54, p. 38\nSlovenian. See G 77, p. 188\nSpanish, 275-281, pp. 208-209\nSwedish, 282, p. 209\nTurkish, 283, p. 209\n\nÉmile Verhaeren\n\nGerman, 284-291, pp. 209-210\nEnglish, 292, p. 210\nFrench, 293, p. 210\nGeorgian, 294, p. 211\nGreek, 295, p. 211\n\nDie Heilung durch den Geist: Franz Anton Mesmer - Mary Baker-Eddy - Sigmund Freud\n\nGerman, 297-323, pp. 211-213\nBulgarian, 324, p. 213\nCzech, 325, p. 213. See A 53, p. 10\nDanish, 326, p. 213\nDutch, 327, p. 213\nEnglish, 328-330, pp. 213-214. G 1118, p. 304\nEstonian, 331-332, p. 214\nFinnish, 333, p. 214\nFrench, 334-341, pp. 214-215\nGreek, 342, p. 215\nHungarian, 343, p. 215\nItalian, 344, p. 215\nJapanese, 345, p. 215. See A 159, p. 20\nLatvian, 346, p. 216\nNorwegian, 347, p. 216\nPortuguese, 348-355, p. 216\nRumanian, 356, p. 217\nRussian, 357-358, p. 217. See A 125, p. 16\nSerbo-Croatian, 359, p. 217\nSpanish, 360-375, pp. 217-218\nSwedish, 376-377, p. 219\nTurkish, 378, p. 219\n\nJoseph Fouché. Bildnis eines politischen Menschen\n\nGerman, 379-402, pp. 219-221\nBulgarian, 403-405, p. 221\nCzech, 406-407, p. 221. See A 52, p. 9\nDanish, 408, p. 222\nDutch, 409-410, p. 222\nEnglish, 411, p. 222\nEstonian, 412, p. 222\nFinnish, 413, p. 222\nFrench, 414-418, pp. 222-223\nGeorgian, 419, p. 223\nGreek, 420, p. 223\nHebrew, 421, p. 223\nHindi, 422, p. 223\nHungarian, 423, p. 223\nIcelandic, 424, p. 224\nItalian, 425, p. 224\nJapanese, 426-427, p. 224\nPortuguese, 428-430, p. 224\nRumanian, 431-432, p. 224\nRussian, 433, p. 225. See A 123, p. 16\nSerbo-Croatian, 434-436, p. 225\nSlovenian, 437-438, p. 225\nSpanish, 439-G442, pp. 225-226\nSwedish, 443, p. 226\nTurkish, 444, pp. 226\n\nDer Kampf mit dem Dämon: Hölderlin - Kleist - Nietzsche\n\nGerman, 445-471, pp. 226-228\nDanish, 472, p. 228\nEnglish, 473, p. 228. See G 72, p. 187\nFrench, 474-481, pp. 228-229\nHungarian, 482-484, p. 229\nItalian, 485-486, pp. 229-230\nJapanese, 487, p. 230. See A 156, p. 20\nPortuguese, 488-490, p. 230\nRumanian, 491-492, p. 230\nRussian, 494-495, p. 230. See A 124, p.16\nSerbo-Croatian. See A 142, p. 18. G 76, p. 188\nSlovakian. See C 54, p. 38\nSlovenian. See G 77, p. 188\nSpanish, 496-502, p. 231\n\nMagellan. Der Mann und seine Tat\n\nGerman, 503-519, pp. 232-233\nBulgarian, 520-521, p. 233\nCzech, 522-524, pp. 233-234. See A 54, p. 10\nDanish, 525-526, p. 234\nDutch, 527, p. 234\nEnglish, 528-531, p. 234\nEstonian, 532, p. 234\nFinnish, 533-534, p. 235\nFrench, 535, p. 235\nGeorgian, 536, p. 235\nGreek, 537-538, p. 235\nHebrew, 539, p. 235\nHungarian, 540, p. 236\nIcelandic, 541, p. 236\nItalian, 542, p. 236\nJapanese, 543-544, p. 236. See A 162, p. 20\nLatvian, 545, p. 236\nLithuanian, 546-547, p. 236\nMoldavian, 548, p. 236\nNorwegian, 549, p. 237\nPolish, 550, p. 237\nPortuguese, 551-554, p. 237\nRumanian, 555-556, p. 237\nRussian, 557-559, p. 238\nSerbo-Croatian, 560-564, p. 238\nSlovakian, 565, p. 238\nSlovenian, 566, p. 238\nSpanish, 567-572, p. 239\nSwedish, 573-575, p. 239\n\nMarceline Desbordes-Valmore. Das Lebensbild einer Dichterin\n\nGerman, 576, p. 240\n\nMaria Stuart\n\nGerman, 577-596, pp. 240-242\nBulgarian, 597, p. 242\nCzech, 598, p. 242\nDanish, 599, p. 243\nDutch, 600-602, p. 243\nEnglish, 603-604, p. 243\nEstonian, 605, p. 243\nFinnish, 606, p. 243\nFrench, 607-608, p. 244\nGeorgian, 609, p. 244\nGreek, 610-611, p. 244\nHebrew, 612, p. 244\nHungarian, 613, p. 244\nItalian, 614, p. 245\nJapanese. See A 164, p. 20\nNorwegian, 615, p. 245\nPolish, 616, p. 245\nPortuguese, 617-619, p. 245\nRumanian, 620-621, p. 245\nRussian, 622-623, p. 246\nSerbo-Croatian, 624-625, p. 246. See A 139, p. 18\nSlovakian, 626, p. 246\nSlovenian, 627-628, p. 246\nSpanish, 629-634, pp. 246-247\nSwedish, 635, p. 247\n\nMarie Antoinette. Bildnis eines mittleren Charakters\n\nGerman, 636-671, pp. 247-250\nBulgarian, 672-674, p. 250\nDanish, 675-676, pp. 250-251\nDutch, 677-679, p. 251\nEnglish, 680-682, p. 251\nFinnish, 683, p. 252\nFrench, 684-686, p. 252\nGreek, 687-690, p. 252\nHebrew, 691, p. 252\nHungarian, 692, p. 253\nItalian, 693-694, p. 253\nJapanese, 695-696, p. 253\nLatvian, 697-698, p. 253\nNorwegian, 699-700, pp. 253-254\nPolish, 701, p. 254\nPortuguese, 702-705, p. 254\nRumanian, 706-707, p. 254\nRussian, 708-709, p. 255\nSerbo-Croatian, 710-711, p. 255\nSlovakian, 712, p. 255\nSlovenian, 713, p. 255\nSpanish, 714-719, pp. 255-256\nSwedish, 720-722, p. 256\n\nRomain Rolland. Der Mann und das Werk\n\nGerman, 723-733, pp. 256-257. G 1120, p. 305\nChinese, 734, p. 257\nCzech, 735, p. 257\nEnglish, 736, p. 258\nFrench, 737, p. 258\nHungarian, 738, p. 258\nLatvian, 739, p. 258\nPortuguese, 740-741, p. 258\nRumanian, 742, p. 258\nRussian, 743-745, p. 259. See A 126, p. 16\nSlovenian, 746, p. 259\nSpanish, 747-750, p. 259\nYiddish, 751, p. 259\n\nSternstunden der Menschheit. Hstorische Miniaturen\n\nGerman\n#Volumes, 752-775, pp. 260-262. G 1119, p. 304\n#Individual Miniatures, 776-794, pp. 262-270\nArmenian, 795, p. 270\nBulgarian, 796-799, p. 271\nCzech, 800-802, p. 271\nDanish, 803, p. 271\nDutch, 804-807, pp. 271-272\nEnglish, 808-817, pp. 272-273\nEsperanto, 818, p. 273\nEstonian, 819-821, p. 273\nFinnish, 822, p. 273\nFrench, 823-826, p. 274. G 1124-G1125, p. 305\nGeorgian, 827-829, p. 274\nGreek, 830, p. 274 \nHebrew, 831-835, p. 275\nHindi, G836, p. 275\nHungarian, 837-840, p. 275\nItalian, 841-842, p. 276\nJapanese. See A 152, p. 19\nMarathi, 843, p. 276\nNorwegian, 844, p. 276\nPolish, 845-846, p. 276\nPortuguese, 847-855, p. 277\nRumanian, 856-857, p. 278\nRussian, 858-866, pp. 278-279. G 1121, p. 305\nSerbo-Croatian, 867-868, p. 279\nSlovakian, 869, p. 279\nSlovenian, 870, p. 279\nSpanish, 871-880, pp. 279-280\nSwedish, 881-882, pp. 280-281\nTurkish, 883-885, p. 281\n\nTriumph und Tragik des Erasmus von Rotterdam\n\nGerman, 886-901, pp. 281-283\nBulgarian, 902-904, p. 283\nCzech, 905-906, p. 283\nDanish, 907, p. 283\nDutch, 908, p. 283\nEnglish, 909-910, p. 284\nFrench, 911-912, p. 284\nGreek, 913, p. 284\nHungarian, 914, p. 284\nItalian, 915, p. 284\nJapanese, 916, p. 284. See A 161, p. 20\nLithuanian, 917, p. 285\nPolish, 918, p. 285\nPortuguese, 919-921, p. 285\nRumanian, 922-923, p. 285\nRussian, 924-925, p. 285\nSerbo-Croatian, 926-927, p. 286\nSlovenian, 928-929, p. 286\nSpanish, 930-935, pp. 286-287\nSwedish, 936, p. 287\n\nVerlaine\n\nGerman, 937-938, p. 287\nEnglish, 939, p. 287\nHungarian, 940, p. 287\n\nDie Welt von Gestern. Erinnerungen eines Europäers\n\nGerman, 941-1069, pp. 288-299\nBulgarian, 1070, p. 299\nDanish, 1071, p. 299\nDutch, 1072, p. 299\nEnglish, 1073-1076, pp. 299-300\nEstonian, 1077, p. 300\nFinnish, 1078, p. 300\nFrench, 1079-1080, p. 300\nHebrew, 1081-1082, p. 300\nHungarian, 1083-1088, p. 301\nItalian, 1089-1090, p. 301\nJapanese. See A 165, p. 20\nLithuanian, 1091, p. 301\nNorwegian, 1092, p. 301\nPolish, 1093-1100, p. 302\nPortuguese, 1101-1104, pp. 302-303\nRussian, 1105-1106, p. 303\nSerbo-Croatian, 1107-1108, p. 303\nSlovenian, 1109, p. 303\nSpanish, 1110-1111, p. 303\nSwedish, 1112-1113, p. 304\nTurkish, 1114-1115, p. 304\nYiddish, 1116, p. 304\n\nH. Essays, Lectures and Reviews\n\nGerman, 1-802, pp. 309-424\n\nI. Translations\n\nBarbusse, Henri, 1, p. 427\nBaudelaire, Charles, 2-43, pp. 427-430\nBaudouin, Charles, 44, p. 430\nBlake, William, 45, p. 430\nBrowning, Elizabeth Barrett, 46, p. 430\nCamões, Luiz Vaz de, 47, pp. 430-431\nDierx, Léon, 48, p. 431\nDjevdet Bey, Abdullah [Also: Abdullah Cevdet], 49, p. 431\nEdman, Irwin, 50, p. 431\nHugo, Victor, 51, p. 431\nKeats, John, 52, p. 431\nLemonnier, Camille, 53, p. 432\nLentino, Jacopo da, 54, p. 432\nManuel, Eugène, 55, p. 432\nMarx, Magdeleine [i.e. Magdeleine Paz], 56, p. 432\nPirandello, Luigi, 57,p. 432\nRimbaud, Arthur, 58, p. 432\nRolland, Romain, 59-64, pp. 432-434\nRollinat, Maurice, 65-66, p. 434\nRomains, Jules, 67, p. 434\nRussell, Archibald B. G., 68, p. 434\nSamain, Albert, 69-71, p. 434\nSilvestre, Armand, 72-76, pp. 434-435\nSuarès, André, 77, p. 435\nSymons, Arthur, 78, p. 435\nVerhaeren, Émile, 79-158, pp. 435-446\nVerlaine, Paul, 159-169, pp. 446-447\n\nJ. Forewords and Afterwords\n\nAmbrosi, Gustinus, 1, p. 451\nAnthologie jüngster Lyrik, 2, p. 451\nAsch, Schalom, 3-4, p. 451\nBahr, Hermann, 5-6, p. 451\nBalzac, Honoré de, 7-8, pp. 451. J76, p. 462\nBarbusse, Henri, 9, p. 452\nBaudelaire, Charles, 10, p. 452\nBaum, Oskar, 11, p. 452\nBloch, Jean Richard, 12, p. 452\nBrod, Max, 13, p. 452\nDas Buch des Jahres 1931, 14, p. 452\nCasanova de Seingalt, Giacomo, 15, p. 452\nChateaubriand, François René Auguste, Vicomte de, 16, p. 452\nCoster, Charles de, 77, p. 462\nDesbordes-Valmore, Marceline, 17, pp. 452-453\nDickens, Charles, 18, p. 453\nDostoevskĭi, Fedor Mikhailovich, 19-21, pp. 453-454\nErasmus von Rotterdam, 78, p. 462\nErrante, Vincenzo, 22, p. 454\nGeering, Rudolf, 23, p. 454\nGinzkey, Franz Karl, 24, p. 454\nGoethe, Johann Wolfgang von, 25, p. 454\nGoll, Claire, 26, p. 454\nGor'kĭi, Maksim, 27, p. 454\nHearn, Lafcadio, 28, p. 455\nHellens, Franz [i.e. Friedrich van Ermengen], 29, p. 455\nHerrmann-Neisse, Max, 30, p. 455\nHeuschele, Otto, 31, p. 455\nHoffmann, E[rnst] T[heodor] A[madeus], 32, p. 455\nHorváth, Ödön, 33, p. 455\nJacobsen, Jens Peter, 34, p. 455\nLatzko, Andreas, 35, p. 455\nLeftwich, Joseph, 36, p. 455\nLemonnier, Camille, 37-38, p. 456\nLenau, Nikolaus, 39, p. 456\nLeppin, Paul, 40, p. 456\nLilien, Ephraim Mose, 41, p. 456\nLind, Emil, 42, pp. 456-457\nLiterarischer Weihnachtskalender 1975, 43, p. 457\nMayer, Paul, 44, p. 457Mercereau, Alexandre, 45, p. 457\nMozart, Wolfgang Amadeus, 46- 47, p. 457\nPauliny von Kowelsdamm. Michael, Freiherr von, 48, p. 457\nPetzold, Alfons, 79, p. 462\nPrager, Hans, 49, p. 457\nRelgis, Eugen, 50, pp. 457-458\nRenan, Ernest, 51, p. 458\nRimbaud, Arthur, 52, p. 458\nRobakidse, Grigol, 53, p. 458\nRolland, Romain, 54-57, p. 458\nRose, William [Editor], 58, p. 459\nRousseau, Jean Jacques, 59, p. 459\nSainte-Beuve, Charles Augustin, 60, p. 459\nSoulié, Gaston, 61, p. 459\nSpecht, Richard, 62, p. 459\nStefan, Paul, 63, pp. 459-460\nStendhal [i.e. Marie Henri Beyle], 64, p. 460\nStonehill, Charles Archibald, 65, p. 460\nTolstoi, Lev N., 66, pp. 460-461\nVerhaeren, Émile, 67-68, p. 461\nVerlaine, Paul 69-71, p. 461\nVoss, Hartfrid, 72, p. 461\nWittels, Fritz, 73, p. 461\nZodykow, Max, 74, p. 461\nZweig, Stefan. Sobranie sochinenii, 75, p. 461. See A 115, p. 15. A 120, p. 16\n\nK. Correspondence. 1-767, pp. 465-557. K 766, p. 934\n\nL. Secondary Literature\n\nGerman, 1-1117, pp. 561-664. 1885, 1887, 1889-1891, 1894-1895, pp. 738-739\nArmenian, 1118, p. 664\nBulgarian, 1119-1147, pp. 664-666\nCatalan, 1148-1149, p. 666\nCzech, 1150-1164, pp. 666-667\nDanish, 1165-1167, pp. 667-668\nDutch, 1168-1177, pp. 668-669\nEnglish, 1178-1417, pp. 669-694. 1884, 1888, 1892-1893, pp. 738-739\nFrench, 1418-1501, pp. 695-704\nGeorgian, 1502-1504, p. 704\nGreek, 1505-1506, p. 704\nHebrew, 1507-1522, pp. 705-706\nHindi, 1523-1525, p. 706. See F 380, 385-388\nHungarian, 1526-1534, pp. 706-707\nItalian, 1535-1551, pp. 707-709\nJapanese, 1552-1569, pp. 709-710\nLithuanian, 1570. See L 1681, 1729\nMarathi, 1571, p. 710. See F 461-463, p. 152. G 843, p. 276\nNorwegian, 1572-1575, p. 711. See L 80, p. 568\nPolish, 1576-1593, pp. 711-712\nPortuguese, 1594-1647, pp. 713-717. See F 526, p. 158\nRumaniain, 1648-1660, pp. 717-718\nRussian, 1661-1774, pp. 718-728. L 1886, p. 738\nSerbo-Croatian, 1775-1782, p. 728\nSlovakian, 1783-1785, p. 728\nSlovenian, 1786-1788, p. 729\nSpanish, 1789-1852, pp. 729-735\nSwedish, 1853-1863, pp. 735-736\nTurkish, 1864, p. 736\nUkrainian. See F 699, p. 172\nYiddish, 1865-1883, pp. 736-738\n\nM. Reviews of Zweig's Works\n\nCollected and Selected Works \n\n1-2, pp. 743. 2 volumes, 7 reviews\n\nEssays and Lectures in Bookform\n\n3-13, pp. 743-744. 11 volumes, 31 reviews\n\nPoetry\n\n14-19, pp. 744-745. 5 volumes + 1 poem [\"Der Bildner\"], 24 reviews\n\nDramas\n\n20-31, pp. 745-749. 1 volume + 11 individual dramas, 177 reviews\n\nFiction\n\n32-60, pp. 749-755. 29 volumes, 299 reviews\n\nHistorical Studies\n\nAmerigo. Die Geschichte eines historischen Irrtums, 61, p. 755. 16 reviews\nBalzac, 62, pp. 755-756. 40 reviews\nBaumeister der Welt, 63, p. 756. 16 reviews\nBrasilien. Ein Land der Zukunft, 64, pp. 756-757. 19 reviews\nCastellio gegen Calvin, oder Ein Gewissen gegen die Gewalt, 65, p. 757. 34 reviews\nDrei Dichter ihres Lebens: Casanova, Stendhal, Tolstoi, 66, pp. 757-758. 47 reviews\nDrei Meister: Balzac, Dickens, Dostojewski, 67, pp. 758-759. 52 reviews\nÉmile Verhaeren, 68, pp. 759-760. 16 reviews\nDie Heilung durch den Geist: Franz Anton Mesmer - Mary Baker-Eddy - Sigmund Freud, 69, pp. 760-761. 71 reviews\nJoseph Fouché. Bildnis eines politischen Menschen, 70, pp. 761-762. 73 reviews\nDer Kampf mit dem Dämon: Hölderlin - Kleist - Nietzsche, 71, pp. 762-763. 36 reviews\nMagellan. Der Mann und seine Tat, 72, pp. 763-764. 53 reviews\nMaria Stuart, 73, pp. 764-765. 59 reviews\nMarie Antoinette. Bildnis eines mittleren Charakters, 74, pp. 765-766. 63 reviews\nRomain Rolland. Der Mann und das Werk, 75, pp. 766-767. 38 reviews\nSternstunden der Menschheit. Historische Miniaturen, 76, pp. 767-768. 42 reviews\nTriumph und Tragik des Erasmus von Rotterdam, 77, pp. 768-769. 62 reviews\nDie Welt von Gestern. Erinnerungen eines Europäers, 78, pp. 769-770. 52 reviews\n\nTranslations\n\n79-95, pp. 770-772. 17 volumes, 73 reviews\n\nForewords and Afterwords\n\n96-121, pp. 772-775. 22 volumes, 95 reviews\n\nCorrespondence\n\n122-131, pp. 776-777. 10 volumes, 70 reviews\n\nSecondary Literature\n\n132-157, pp. 777-781. 26 volumes, 114 reviews\n\nN. Film Versions of Zweig's Works\n\nDer Amokläufer, 1-3, p. 785\nAngst, 4-7, pp. 785-786\nBrennendes Geheimnis, 8-11, pp. 786-787\nBrief einer Unbekannten, 12-14, p. 787\nDas Genie einer Nacht, 15, p. 787\nGeorg Friedrich Händels Auferstehung, 16, p. 787\nDas gestohlene Jahr, 17, p. 788\nDas Haus am Meer, 18, p. 788\nDas Lamm des Armen, 19, p. 788\nLegende eines Lebens, 20, p. 788\nMarie Antoinette, 21, pp. 788-789\nRausch der Verwandlung [Das Postfräulein], 22, p. 789\nSchachnovelle, 23-25, p. 789\nUngeduld des Herzens, 26-27, pp. 789-790\nDie unsichtbare Sammlung, 28-29, p. 790\nVerwirrung der Gefühle, 30, p. 790\nVierundzwanzig Stunden aus dem Leben einer Frau, 31-36, pp. 791-792\nVolpone, 37-39, p. 792\n\nO. Zweig's Works Set to Music\n\n1-17, pp. 795-796\n\nP. Zweig Symposia\n\nThe World of Yesterday's Humanist Today. Fredonia, New York, 1981, pp. 799-800\nStefan Zweig Symposium. Wien, 24/25 November 1981, p. 800\nThe Stefan Zweig Centenary Conference. Chattanooga, Tennessee, 28 November 1981, pp. 800-801\nColloque Stefan Zweig. Paris, 30 November-1 December 1981, p. 801\nStefan Zweig Symposium. Tel Aviv, 30 November-2December 1981, pp. 801-802\nStefan Zweig. Centenary Symposium. London, 10 December 1981, p. 802\n\nQ. Works Dedicated to Zweig\n\n1-25, pp. 805-807\n\nIndexes\n\nIndex A. Proper Names, pp. 811-882\nIndex B. Artists, pp. 882-883\nIndex C. Chronology of Zweig's Works, pp. 884-889\nIndex D. Languages Other Than German, pp. 889-893\nIndex E. Newspapers, Periodicals, Yearbooks, etc., pp. 894-934",
       "sourceBlobId": 0,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
           "provenanceClass": "regex"
         },
         {
@@ -162048,6 +162233,11 @@
         "@id": "klawiter:publisher/Ariadne%20Press",
         "@type": "schema:Organization",
         "name": "Ariadne Press"
+      },
+      "locationCreated": {
+        "@id": "klawiter:place/Riverside%2C%20CA",
+        "@type": "schema:Place",
+        "name": "Riverside, CA"
       },
       "inLanguage": "en",
       "languageName": "English",
@@ -163190,15 +163380,13 @@
       ],
       "bibliographicCitation": "Compiled with a preface by Randolph J. Klawiter. Design and Format by David J. Klawiter. vi/535p. Riverside, CA: Ariadne Press, 1999 [Studies in Austrian Literature, Culture and Thought]\n\nContents\n\nPreface, p. iii\nTable of Contents, pp. v-vi\nErrata / Stefan Zweig Bibliography [1991], pp. 1-6\nAddendum I / Abbreviations, pp. 7-11\n\nAA1. Collected Works\n\nGerman, 1-7, p. 15\n\nBA1. Selected Works\n\nGerman, 1-3, p. 19\nBulgarian, 4, pp. 20-21\nFrench, 5, pp. 21-23\nRussian, 6, p. 23\nSerbian, 7, p. 24\nSpanish, 8, p. 24\n\nCA1. Essays in Book Format\n\nGerman 1-17, pp. 27-30\nBulgarian, 18, p. 30. See BA1 4, Vol. 4, pp. 20-21\nFrench, 19-20, p. 30. See BA1 5, Vol. 3, pp. 22-23\nItalian, 21-23, pp. 31-32\n\nDA1. Poetry. See Index A1, pp. 463-464\n\nGerman, Collected Poems AA1 5: Silberne Saiten, p. 15. BA1 1: Ausgewählte Kostbarkeiten, p. 19\nGerman, Individual Poems, 1-20, pp. 35-38\nEnglish, Individual Poem, 21, p. 38\nFrench, Individual Poems, 22-24, p. 38. See GA1 85, p. 86 [\"Instant historique\"]\nHebrew, Individual Poem. See GA1 91, p. 87 [\"ha-Rega shel gedulah\"]\nMacedonian, Individual Poem, 25, p. 38\nPortuguese, Individual Poem, 26, p. 38\nSerbian, Individual Poem, 27, p. 39. See BA1 7, Vol. 4, No. 13, p. 24\nSlovenian, Individual Poems, 28-30, p. 39\nSpanish, Individual Poem. See GA1 149-150, pp. 92-93 [\"Momentos heroicos\"]\n\nEA1. Dramas. See Index A2, p. 464\n\nGerman, 1-8a, pp. 43-44\nDutch, 9, p. 44\nEnglish, 10-13, p. 44\nFrench, 14-19, p. 45\nHebrew. See Index A2: Die Flucht zu Gott, p. 464\nItalian, 20-21, p. 45\nSerbian. See BA1 7, Vol. 4, No. 15, p. 24\nSlovakian, 22, p. 46\nSpanish. See Index A2: Die Flucht zu Gott, p. 464\nSwedish, 23, p. 46\n\nFA1. Fiction. See Index A3, pp. 465-467\n\nGerman, 1-50, pp. 49-56\nAlbanian, 51, p. 56\nBosnian, 52, p. 56\nBulgarian, 53, p. 56. See BA1 4, Vols. 1-3, p. 20\nCatalan, 54-59, pp. 56-57\nChinese, 60-61, p. 57\nCzech, 62-64, p. 57\nDanish, 65-66, pp. 57-58\nDutch, 67-70, p. 58\nEnglish, 71-84, pp. 58-60\nFrench, 85-108, pp. 60-63. See BA1 5, Vols. 1-2, pp. 21-22\nGreek, 109, p. 63\nHungarian, 110, p. 63\nIcelandic, 111, p. 64\nItalian, 112-122, pp. 64-65\nJapanese, 123, p. 65\nLithuanian, 124, p. 65\nMacedonian, 125, p. 65\nPortuguese, 126-130, pp. 65-66\nRussian, 131, p. 66. See BA1 6, p. 22\nSerbian, 132, p. 66. See BA1 7, Vol. 7, p. 24\nSlovakian, 133-134, p. 66\nSlovenian, 135-149, pp. 67-68\nSpanish, 150-180, pp. 68-71. See FA1 57, p. 56\nTurkish, 181-182, p. 71\n\nGA1. Historical Studies and Biographies. See Index A4, pp. 467-469\n\nGerman 1-39, pp. 75-81\nAlbanian, 40, p. 81. An excerpt from the essay \"Sigmund Freud\"\nBosnian, 41, p. 81. An excerpt from Die Welt von Gestern\nBulgarian. See CA1 18, No. 3, p. 30. BA1 4, Vols. 2, 3, 5, pp. 20-21\nCatalan, 42, p. 81\nCzech, 43-44, pp. 81-82\nDutch, 45-46, p. 82\nEnglish, 47-63, pp. 82-84\nEstonian, 64, p. 84\nFrench, 65-90, pp. 84-87\nHebrew, 91, p. 87\nItalian, 92-99, pp. 87-88\nMacedonian, 100, p. 88\nPortuguese, 101-104, p. 88\nRussian, 105-108, pp. 88-89\nSerbian, 109-110. p. 89. See BA1 7, Vols. 1-7, p. 24\nSlovakian, 111-115, p. 89\nSlovenian, 116-127, pp. 89-90\nSpanish, 128-160, pp. 90-93\nSwedish, 161-163, p. 94\nTurkish, 164-165, p. 94\n\nAmerigo. Die Geschichte eines historischen Irrtums\n\nGerman, 1, p. 75\nFrench, 65, p. 84\nSpanish, 128, p. 90\n\nBalzac\n\nGerman, 2-3, p. 75\nFrench, 66, p. 84\nSpanish, 129, p. 90\n\nBrasilien. Ein Land der Zukunft\n\nGerman, 4-5, p. 75\nFrench, 67, p. 84\nSpanish, 130, p. 91\n\nCastellio gegen Calvin, oder Ein Gewissen gegen die Gewalt\n\nGerman, 11, p. 76\nEnglish, 58, p. 83\n\nDrei Dichter ihres Lebens: Casanova - Stendhal - Tolstoi\n\nGerman, 7-8, p. 76\nEnglish, 47, p. 82\nFrench, 88-89, p. 87\nSerbian, 110, p. 87. The essay \"Casanova\"\nSpanish, 156 [The essay \"Tolstoi\"],158, p. 93\n\nDrei Meister: Balzac - Dickens - Dostojewski\n\nGerman, 9, p. 76\nCatalan, 42, p. 81\nEstonian, 61, p. 84\nFrench, 86-87, p. 86\nPortuguese, 101-102, p. 88\nSpanish, 136 [The essay \"Dostojewski\"], p. 91; 157, p. 93\n\nJoseph Fouché. Bildnis eines politischen Menschen\n\nGerman, 14-15, pp. 76-77\nEnglish, 51, p. 82\nFrench, 76, p. 85\nItalian, 93, p. 87\nSpanish, 138-140, p. 91\nTurkish, 165, p. 94\n\nDie Heilung durch den Geist: Franz Anton Mesmer - Mary Baker-Eddy - Sigmund Freud\n\nGerman, 11-13, p. 76\nAlbanian, 40 , p. 81. An excerpt from \"Sigmund Freud\"\nCzech, 43, p. 81\nEnglish, 55, p. 83\nFrench, 73-75, p. 85\nItalian, 99, p. 88. The essay \"Sigmund Freud\"\nSpanish, 131-135, p. 91\n\nDer Kampf mit dem Dämon: Hölderlin - Kleist - Nietzsche\n\nGerman, 16-17, p. 77\nFrench, 68-69, p. 84; 84 [The essay \"Friedrich Nietzsche\"], p. 86\nItalian, 94, p. 87\nPortuguese, 101, p. 88\nSpanish, 141-142, pp. 91-92\n\nMagellan. Der Mann und seine Tat\n\nGerman, 18, p. 77\nEnglish, 62, p. 83\nFrench, 77, p. 85\nItalian, 95, p. 87\nSlovakian, 113, p. 89\nSpanish, 143-144, p. 92\nSwedish, 161, p. 94\n\nMaria Stuart\n\nGerman, 19-20, p. 77\nDutch, 45, p. 82\nEnglish, 57, p. 83\nFrench, 80, p. 86\nItalian, 97, p. 86\nRussian, 105, p. 88\nSpanish, 147-148, p. 92\nSwedish, 162, p. 94\n\nMarie Antoinette. Bildnis eines mittleren Charakters\n\nGerman, 21-22, pp. 77-78\nCzech, 44, p. 82\nEnglish, 52-54, pp. 82-83\nFrench, 78-79, pp. 85-86\nItalian, 96, p. 87\nRussian, 106, p. 88\nSpanish, 145-146, p. 92\nSwedish, 163, p. 94\n\nRomain Rolland\n\nEnglish, 59-61, p. 83\nSpanish, 155, p. 93\n\nSternstunden der Menschheit. Historische Miniaturen\n\nGerman, 23-29, pp. 78-79\nFrench, 85, p. 86\nHebrew, 91, p. 87\nRussian, 108, p. 89\nSlovakian, 111-112, 114, p. 89\nSlovenian, 116-119, 121-127, pp. 89-90\nSpanish, 149-150, 154, 160 [\"Georg Friedrich Händels Auferstehung\"], pp. 92-93\n\nTriumph und Tragik des Erasmus von Rotterdam\n\nGerman, 32-33, pp. 79-80\nEnglish, 49-50, p. 82\nFrench, 71-72, p. 85\nItalian, 92, p. 87\nSlovakian, 115, p. 89\nSpanish, 137, p. 91; 159, p. 93\n\nÉmile Verhaeren\n\nGerman, 10, p. 76\nEnglish, 48, p. 82\nFrench, 70, p. 85\n\nPaul Verlaine\n\nEnglish, 56, p. 83\nFrench, 90, p. 87\n\nDie Welt von Gestern. Erinnerungen eines Europäers\n\nGerman, 34-39, pp. 80-81\nBosnian, 41, p. 81. An excerpt\nDutch, 46, p. 82\nEnglish, 63, p. 84\nFrench, 81-83, p. 86\nItalian, 98, p. 88\nMacedonian, 100, p. 88\nPortuguese, 103, p. 88\nRussian, 107, pp. 88-89\nSerbian, 109, p. 89. An excerpt\nSlovenian, 120, 123, p. 90\nSpanish, 151-153, p. 93\nTurkish, 164, p. 94\n\nHA1. Essays, Lectures, Reviews. See Index A5, pp. 469-482\n\nGerman 1-274, pp. 97-128. See GA1, p. 6. GA1 29-30, p. 79\nAlbanian, 274a, p. 128\nBosnian, 275, p. 128\nBulgarian. See BA1 4, p. 20. BA1 18, p. 30. CA1 18, p. 30\nCatalan. See GA1 42, p. 81\nCzech. See GA1 43, p. 81\nEnglish, 277-285, pp. 129-130. See GA1 47, 55, pp. 82, 83. JA1 8, 9, pp. 143-144. LA1 229, p. 278\nEstonian. See GA1 64, p. 84\nFinnish, 286, p. 130\nFrench, 287-313, pp. 130-132. See BA1 5, pp. 21-23. GA1 69, 73, 85, 87, 89, pp. 84-87. HA1 152, pp. 113-114. JA1 10, p. 144\nHebrew. See G 91, p. 87\nItalian, 314-315, pp. 132-133. See CA1 22-23, pp. 31-32. GA1 94, p. 87\nPortuguese. See GA1 101, 102, 104, p. 88. JA1 11, p. 144\nRumanian, 317, p. 133\nRussian. See BA1 6, p. 23. GA1 107-108, pp. 88-89\nSerbian, 318-319, pp. 133-134. See BA1 7, p. 24. GA1 110, pp. 88-89\nSlovakian, 320, p. 134\nSlovenian, 321-322, p. 134. See See GA1 116-119, 121-122, 124-127, pp. 89-90\nSpanish, 323, p. 134. See GA1 131-136, 141-142, 149-150, 156-158, 160, pp. 91-93. JA1 12-13, p. 144\n\nIA1. Translations\n\nBaudelaire, Charles, 1, p. 139\nPirandello, Luigi, 2, p. 139\nRolland, Romain, 3, p. 139\nVerhaeren, Émile, 4-12, p. 139\n\nJA1. Forewords and Afterwords\n\nGerman, 1-7, p. 143. See HA1 164, p. 115. HA1, 274, p. 128\nEnglish, 8-9, pp. 143-144\nFrench, 10, p. 144. See GA1 79, No. 4, pp. 85-86\nPortuguese, 11, p. 144\nSpanish, 12-13, p. 144\n\nKA1. Correspondence\nVolumes\n\nGerman, 1-6, pp. 147-148\nBulgarian. See BA1 4, Vol. 5, p. 21\nEnglish, 7, p. 148\nFrench, 8-14, pp. 148-151\nItalian, 15, p. 151\nSpanish, 16, p. 151\n\nIndividual Letters and Cards\n\nGerman and various languages, 17-242, pp. 151-236\n\nLA1. Secondary Literature\n\nGerman\n#Books Frequently Cited, 1, 5-9, 12-14, pp. 239, 242-247, 246-250\n#Books and Periodical Articles, 16-386, pp. 250-297\n#Newspaper Articles, 387-650, pp. 297-321\n#Radio/TV, Films, Operas, Stage Readings, Ballet, 651-667, pp. 321-325. See NA1, pp. 425-436\n#Lectures, 668-674, pp. 326-329\n#Manuscripts, 675-689, pp. 329-331\n#Reviews, pp. 331-342. See MA1, pp. 393-422\nAlbanian, 690, p. 343\nBosnian, 691-695, p. 343. See MA1 30, No. 5, p. 400\nBulgarian, 696-701, pp. 343-344\nCatalan, 702, p. 344\nChinese, 703-704, p. 344. See FA1 60-61, p. 57\nCroatian, 705-707, pp. 344-345. See MA1, pp. 393-422\nCzech, 708-710, p. 345\nDanish, 711-712, p. 345\nDutch, 713-716, pp. 345-346\nEnglish\n#Books and Periodical Articles, 717-788, pp. 346-355\n#Newspaper Articles, 789-795, pp. 355-356. See LA1 396, No. 4, p. 298\n#Manuscripts, 796-799, p. 356\n#Reviews, pp. 356-357. See MA1, pp. 393-422\nFrench\n#Books and Periodical Articles, 800-912, pp. 357-368\n#Newspaper Articles, 913-926, pp. 368-369\n#Lectures / Radio & TV Programs, 927-932, pp. 369-370\n#Reviews, pp. 370-374. See MA1, pp. 393-422\nGreek, 933, p. 374\nHebrew, 934, p. 374\nHindi, 935, p. 374\nItalian\n#Books and Periodical Articles, 936-955a, pp. 375-377\n#Newspaper Articles and Reviews, 956-958, p. 377\nJapanese. See MA1 9, No. 8, p. 395\nNorwegian, 959, p. 377\nPortuguese\n#Books and Periodical Articles, 961-982, pp. 377-379\n#Newspaper Articles and Reviews, 983-989, pp. 379-380\n#Lectures. See PA1 7, pp. 446-447\nRumanian, 990, p. 380\nRussian, 991-998, pp. 380-381\nSerbian\n#Periodical Articles, 999-1000, p. 381\n#Reviews, pp. 381-382. See MA1, pp. 393-422\nSlovakian\n#Periodical Articles, 1001-1002, p. 382\n#Reviews, pp. 382-383. See MA1, pp. 393-422\nSlovenian\n#Periodical Articles, 1003-1016, pp. 383-384\n#Newspaper Articles, 1017-1019, pp. 384-385\n#Reviews, pp. 385-386. See MA1, pp. 393-422\nSpanish\n#Books and Periodical Articles, 1020-1053, pp. 386-398\n#Newspaper Articles, 1054-1060, p. 389\n#Reviews, pp. 389-390. See MA1, pp. 393-422\nYddish\n#Articles, 1061-1063, p. 390\n\nMA1. Reviews of Works by or about Zweig, 1-100, pp. 393-422\n\nNA1. Stage Productions, Movies, etc., 1-61 pp. 425-436\n\nOA1. Works Set to Music, 1-4, p. 439\n#Der Amokläufer [Under the title \"Amok\"]. See NA1, p. 425\n#Die Augen des ewigen Bruders [Under the title \"Virata\"]. A typescript copy of a radio opera by Armin Schibler is located in the Stefan Zweig Archives, London\n#Schachnovelle. See NA1 32, p. 430. NA1 36a, pp. 431-432\n#Die schweigsame Frau. See NA1 38, pp. 432-433\n\nPA1. Zweig Symposia and Exhibitions, 1-18, pp. 443-450\n\nQA1. Works Dedicated to Zweig,1-6, p. 453\n\nRA1. Some Handwritten Dedications by Zweig, 1-26, pp. 457-460\n\nSA1 Indexes\n\nA1 Works by Zweig: Poems, pp. 463-464\nA2 Works by Zweig: Dramas, p. 464\nA3 Works by Zweig: Fiction, pp. 465-467\nA4 Works by Zweig: Historical / Biographical Studies, pp. 467-469\nA5 Works by Zweig: Essays, Lectures, Reviews, pp. 469-482\nA6 Works by Zweig: Translations, p. 483\nA7 Works by Zweig: Forewords and Afterwords, p. 483\nB1 Assorted Topics, pp. 485-488\nC1 Frequently Cited Titles and Antiquarian Dealers, pp. 489-491\nC2 Newspapers and Periodicals, pp. 491-505\nD1 Proper Names, pp. 505-535",
       "sourceBlobId": 0,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
           "provenanceClass": "regex"
         },
         {
@@ -163511,7 +163699,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "pageCount",
@@ -163655,6 +163843,11 @@
         "@type": "schema:Organization",
         "name": "Piper Verlag"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/M%C3%BCnchen%2FZ%C3%BCrich",
+        "@type": "schema:Place",
+        "name": "München/Zürich"
+      },
       "allLocations": [
         "München",
         "Zürich"
@@ -163676,15 +163869,13 @@
       ],
       "bibliographicCitation": "Das Buch der Tagebücher. Selected by Rainer Wieland. 694/(3)p. München/Zürich: Piper Verlag, 2010\n\nZweig references\n\n20 May 1940, p. 254\n14 June 1940, p. 284\n4 August 1914, pp. 365-366\n19 Ocotber 1918, p. 485\n27 October 1931, p. 500\n10 November 1918, p. 528\n12 November 1931, p. 533\n\nFurther references to Zweig\n\nDie Tagebuchautoren, p. 664. See also p. (2)\nVerwendete Tagebücher, p. 681\nRegister der Tagebuchautoren, p. 695",
       "sourceBlobId": 1,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
           "provenanceClass": "regex"
         },
         {
@@ -163769,7 +163960,7 @@
       "fieldProvenance": [
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "pageCount",
@@ -164267,6 +164458,11 @@
         "@type": "schema:Organization",
         "name": "Peter Lang Verlag"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Chair",
+        "@type": "schema:Place",
+        "name": "Chair"
+      },
       "allLocations": [
         "Bern",
         "Frankfurt am Main",
@@ -164308,15 +164504,13 @@
       ],
       "bibliographicCitation": "Das Problem des Selbstmordes in Stefan Zweigs Leben und Werk. Ph.D. dissertation. Chair: Professor Ehrhard Bahr. 385p. University of California Los Angeles, 1981. See Dissertation Abstracts International. A: The Humanities and Social Sciences [Ann Arbor: University Microfilms International], 42:1 [July 1981], pp. 232-A - 233-A. Published format: 374p. Bern/Frankfurt am Main/New York: Peter Lang Verlag, 1982 [Europäische Hochschulschriften. Reihe 1: Deutsche Sprache und Literatur, 576] \n\nContents\n\nEinleitung, pp. 1-33. Anmerkungen zur Einleitung, pp. 34-39\n\nAspekte der Persönlichkeit Zweigs\n\nKapitel I. Zweig der Dichter, pp. 40-55. Anmerkungen zu Kapitel I, pp. 56-59\nKapitel II. Stefan Zweig der Wiener, pp. 60-75. Anmerkungen zu Kapitel II, pp. 76-77\nKapitel III. Stefan Zweig - Freund und Pazifist, pp. 78-93. Anmerkungen zu Kapitel III, pp. 94-98\nKapitel IV. Stefan Zweig der Ehegatte, pp. 99-122. Anmerkungen zu Kapitel IV, pp. 123-124\nKapitel V. Zweig der Rastlose, pp. 125-139. Anmerkungen zu Kapitel V, pp. 140-141\nKapitel VI. Stefan Zweig der Jude, pp. 142-158. Anmerkungen zu Kapitel VI, pp. 159-160\n\nÄussere Umstände\n\nKapitel VII. \"Die Welt der Sicherheit\" und ihr Untergang, pp. 161-176. Anmerkungen zu Kapitel VII, pp. 177-178\nKapitel VIII. Die Zwischenkriegsjahre: Erfolg und \"Stürz von der Höhe\", pp. 179-213. Anmerkungen zu Kapitel VIII, pp. 214-219\nKapitel IX. Der Zweite Weltkrieg und Stefan Zweigs Selbstmord, pp. 220-260. Anmerkungen zu Kapitel IX, pp. 261-267\nKapitel X. Selbstmordmotive in Stefan Zweigs dichterischem Werk, pp. 268-326. Anmerkungen zu Kapitel X, pp. 327-334\nAbschliessende Gedanken zum Tode Stefan Zweigs, pp. 335-347. Anmerkungen zu Abschliessende Gedanken zum Tode Stefan Zweigs, pp. 348-349\nLiteraturverzeichnis\n#Werke von Stefan Zweig, pp. 351-357\n#Sekundärliteratur, pp. 357-374\n\nReview of this volume\n\nIlsedore B. Jonas. “Das Problem des Selbstmordes in Stefan Zweigs Leben und Werk” in Modern Austrian Literature. Journal of the International Arthur Schnitzler Research Association [Riverside, CA], 18:2 [1985], pp. 104-105",
       "sourceBlobId": 0,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
           "provenanceClass": "regex"
         },
         {
@@ -164716,6 +164910,11 @@
         "@type": "schema:Organization",
         "name": "Peter Lang Verlag"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Chair",
+        "@type": "schema:Place",
+        "name": "Chair"
+      },
       "allLocations": [
         "Bern",
         "Frankfurt am Main"
@@ -164758,15 +164957,13 @@
       ],
       "bibliographicCitation": "Rosi Cohen. Ph.D. dissertation. Chair: Professor Ehrhard Bahr. 385p. University of California Los Angeles, 1981. See Dissertation Abstracts International. A: The Humanities and Social Sciences. Ann Arbor: University Microfilms International, 42:1 [July 1981], pp. 232-A - 233-A. Published format: 374p. Bern/Frankfurt am Main: Peter Lang Verlag, 1982 [Europäische Hochschulschriften. Reihe 1: Deutsche Sprache und Literatur, 576]\n\nContents\n\nEinleitung, pp. 1-33. Anmerkungen zur Einleitung, pp. 34-39\n\nAspekte der Persönlichkeit Zweigs\n\nKapitel I. Zweig der Dichter, pp. 40-55. Anmerkungen zu Kapitel I, pp. 56-59\nKapitel II. Stefan Zweig der Wiener, pp. 60-75. Anmerkungen zu Kapitel II, pp. 76-77\nKapitel III. Stefan Zweig - Freund und Pazifist, pp. 78-93. Anmerkungen zu Kapitel III, pp. 94-98\nKapitel IV. Stefan Zweig der Ehegatte, pp. 99-122. Anmerkungen zu Kapitel IV, pp. 123-124\nKapitel V. Zweig der Rastlose, pp. 125-139. Anmerkungen zu Kapitel V, pp. 140-141\nKapitel VI. Stefan Zweig der Jude, pp. 142-158. Anmerkungen zu Kapitel VI, pp. 159-160\n\nÄussere Umstände\n\nKapitel VII. \"Die Welt der Sicherheit\" und ihr Untergang, pp. 161-176. Anmerkungen zu Kapitel VII, pp. 177-178\nKapitel VIII. Die Zwischenkriegsjahre: Erfolg und \"Stürz von der Höhe\", pp. 179-213. Anmerkungen zu Kapitel VIII, pp. 214-219\nKapitel IX. Der Zweite Weltkrieg und Stefan Zweigs Selbstmord, pp. 220-260. Anmerkungen zu Kapitel IX, pp. 261-267\nKapitel X. Selbstmordmotive in Stefan Zweigs dichterischem Werk, pp. 268-326. Anmerkungen zu Kapitel X, pp. 327-334\nAbschliessende Gedanken zum Tode Stefan Zweigs, pp. 335-347. Anmerkungen zu Abschliessende Gedanken zum Tode Stefan Zweigs, pp. 348-349\nLiteraturverzeichnis\n#Werke von Stefan Zweig, pp. 351-357\n#Sekundärliteratur, pp. 357-374\n\nReview of this volume\n\nIlsedore B. Jonas. “Das Problem des Selbstmordes in Stefan Zweigs Leben und Werk” in Modern Austrian Literature. Journal of the International Arthur Schnitzler Research Association [Riverside, CA], 18:2 [1985], pp. 104-105",
       "sourceBlobId": 0,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
           "provenanceClass": "regex"
         },
         {
@@ -164917,6 +165114,11 @@
         "@type": "schema:Organization",
         "name": "Peter Lang Verlag"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Bern%2FFrankfurt%20am%20Main%2FNew%20York",
+        "@type": "schema:Place",
+        "name": "Bern/Frankfurt am Main/New York"
+      },
       "allLocations": [
         "Bern",
         "Frankfurt am Main",
@@ -164939,15 +165141,13 @@
       ],
       "bibliographicCitation": "Edited by Hans-Albrecht Koch. 203p. Bern/Frankfurt am Main/New York: Peter Lang Verlag, 1983",
       "sourceBlobId": 0,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
           "provenanceClass": "regex"
         },
         {
@@ -165628,6 +165828,11 @@
       },
       "datePublished": "2004",
       "timePeriod": "contemporary",
+      "locationCreated": {
+        "@id": "klawiter:place/Ath%C4%93na",
+        "@type": "schema:Place",
+        "name": "Athēna"
+      },
       "numberOfPages": 440,
       "categories": [
         "Main"
@@ -165636,6 +165841,10 @@
       "bibliographicCitation": "Empneusē kia dēmiourgia / Keimena tōn Tsvaich ... [k.a.]. Metaphrasē Alexandros Karatzas ... [k.a]. Prologos Ēlias Magklinēs. Epimeleia Angelikē Stathopoulou. 440 s. Athēna: Printa, 2004",
       "sourceBlobId": 3,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "pageCount",
           "provenanceClass": "regex"
@@ -165718,6 +165927,11 @@
         "@type": "schema:Organization",
         "name": "Peter Lang Verlag"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Bern%2FFrankfurt%20am%20Main%2FNew%20York",
+        "@type": "schema:Place",
+        "name": "Bern/Frankfurt am Main/New York"
+      },
       "allLocations": [
         "Bern",
         "Frankfurt am Main",
@@ -165739,15 +165953,13 @@
       ],
       "bibliographicCitation": "“‘Sie ordnen ja wirklich wunderschön das Interessante der fremdländischen Literaturen. . .’ Stefan Zweigs Briefe an Ernst Sander. Mitgeteilt und kommentiert von Hans-Albrecht Koch” in Sprachkunst und Übersetzung. Gedenkschrift Ernst Sander. Edited by Hans-Albrecht Koch. Bern/Frankfurt am Main/New York: Peter Lang Verlag, 1983, pp. (121)-146. 20 letters, 19 June 1925 - 17 October 1930, pp. (121)-139. Commentaries, pp. 140-146",
       "sourceBlobId": 3,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
           "provenanceClass": "regex"
         },
         {
@@ -166225,6 +166437,11 @@
         "@type": "schema:Organization",
         "name": "University of California Press"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Berkeley%2FLos%20Angeles%2FLondon",
+        "@type": "schema:Place",
+        "name": "Berkeley/Los Angeles/London"
+      },
       "allLocations": [
         "London",
         "Paris"
@@ -166252,10 +166469,6 @@
       "sourceBlobId": 0,
       "ruleGaps": [
         {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        },
-        {
           "gapField": "translator",
           "gapRule": "statement-bindings"
         }
@@ -166263,6 +166476,10 @@
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
           "provenanceClass": "regex"
         },
         {
@@ -169601,7 +169818,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "translator",
@@ -171155,7 +171372,7 @@
       "fieldProvenance": [
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "title",
@@ -171292,7 +171509,7 @@
       "fieldProvenance": [
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "title",
@@ -173434,6 +173651,11 @@
         "@type": "schema:Organization",
         "name": "Ullstein"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Frankfurt%20am%20Main%2FBerlin%2F%20Wien",
+        "@type": "schema:Place",
+        "name": "Frankfurt am Main/Berlin/ Wien"
+      },
       "allLocations": [
         "Frankfurt am Main",
         "Berlin",
@@ -173458,15 +173680,13 @@
       ],
       "bibliographicCitation": "“Stefan Zweig 1915-1929\" in Österreich intim. Erinnerungen 1892-1942. By Bertha Zuckerkandl. Edited by Reinhard Federmann. Frankfurt am Main/Berlin/ Wien: Verlag Ullstein / Propyläen Verlag, 1970, pp. 168-170. Contains a portrait of Zweig opposite p. 160. Reprinted in: Stefan Zweig - Triumph und Tragik. Aufsätze, Tagebuchnotizen, Briefe [1992], No. 8, pp. 20-22",
       "sourceBlobId": 0,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
           "provenanceClass": "regex"
         },
         {
@@ -174030,6 +174250,11 @@
         1986
       ],
       "timePeriod": "post-wwii",
+      "locationCreated": {
+        "@id": "klawiter:place/London",
+        "@type": "schema:Place",
+        "name": "London"
+      },
       "allLocations": [
         "Wien",
         "London",
@@ -174065,15 +174290,15 @@
       "sourceBlobId": 0,
       "ruleGaps": [
         {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        },
-        {
           "gapField": "publisher",
           "gapRule": "statement-bindings"
         }
       ],
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -175812,6 +176037,11 @@
         "@type": "schema:Organization",
         "name": "Aufbau-Verlag"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Berlin%2FWeimar",
+        "@type": "schema:Place",
+        "name": "Berlin/Weimar"
+      },
       "allLocations": [
         "Berlin",
         "Weimar"
@@ -175832,15 +176062,13 @@
       ],
       "bibliographicCitation": "Die Literatur über Thomas Mann. Eine Bibliographie 1898 - 1969. 2 vols. Berlin/Weimar: Aufbau-Verlag, 1972. Zweig references, Vol. 1, No. 2716, p. 236. No. 2717, p. 236 [See No. 224, pp. 49-50]. No. 2810, p. 241. No. 6366, p. 501. No. 6367, p. 501 [See No. 224, pp. 49-50]. No. 6368, p. 501. No. 6369, p. 502 [See No. 22, pp. 27-28]. Vol. 2, Nos. 9043 and 9044, p. 10",
       "sourceBlobId": 0,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
           "provenanceClass": "regex"
         },
         {
@@ -176130,6 +176358,11 @@
         "@type": "schema:Organization",
         "name": "Bong Verlag"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Berlin%2FLeipzig%2FWien",
+        "@type": "schema:Place",
+        "name": "Berlin/Leipzig/Wien"
+      },
       "allLocations": [
         "Berlin",
         "Leipzig",
@@ -176156,15 +176389,13 @@
       ],
       "bibliographicCitation": "\"Hymnus an die Reise\" in Saat und Ernte. Die deutsche Lyrik um 1925. In Selbstauswahlen der Dichter und Dichterinnen. Edited by Albert Sergel. Berlin/Leipzig/Wien: Bong Verlag, 1924, pp. 341-342. Expanded edition: Saat und Ernte. Die deutsche Lyrik unserer Tage [1925], pp. 397-398\n\nSee: An die Reise",
       "sourceBlobId": 6,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
           "provenanceClass": "regex"
         },
         {
@@ -177345,6 +177576,11 @@
         "@type": "schema:Organization",
         "name": "GRIN Verlag"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/M%C3%BCnchen%2FRavensburg",
+        "@type": "schema:Place",
+        "name": "München/Ravensburg"
+      },
       "inLanguage": "de",
       "languageName": "German",
       "numberOfPages": 30,
@@ -177368,15 +177604,13 @@
       ],
       "bibliographicCitation": "Stefan Zweig in einem biographischen Essay Franz Werfels: \"Stefan Zweigs Tod”. Seminararbeit. 30p. München/Ravensburg: GRIN Verlag, 2003 [PS Neuere deutsche Literatur: Stefan Zweig (SS 2003)]. See Werfel, Franz. “Stefan Zweigs Tod”\n\nContents\n\nZwei Autoren im Kampf um Humanität und ihr eigenes Leben [Franz Werfel und Stefan Zweig], pp. 3-9\nWerfels Studie - ein biographischer Essay?, pp. 9-14\nFreiwilliges Sterben, pp. 14-28\nBenutzte Quellen, pp. 29-30",
       "sourceBlobId": 0,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
           "provenanceClass": "regex"
         },
         {
@@ -177656,7 +177890,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "pageCount",
@@ -179478,7 +179712,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "pageCount",
@@ -180713,6 +180947,11 @@
         "@type": "schema:Organization",
         "name": "Attinger"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Paris%2FNeuch%C3%A2tel",
+        "@type": "schema:Place",
+        "name": "Paris/Neuchâtel"
+      },
       "inLanguage": "fr",
       "languageName": "French",
       "numberOfPages": 239,
@@ -180735,15 +180974,13 @@
       ],
       "bibliographicCitation": "Translated by Alzier Hella and Olivier Bournac. 239p. Paris/Neuchâtel: Éditions Attinger, 1928\n\nReview:\n\nA. R. \"Courrier des lettres: Idéologie et réalité\" in Ami du Peuple [Strasbourg], 20 September 1928",
       "sourceBlobId": 1,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
           "provenanceClass": "regex"
         },
         {
@@ -181050,7 +181287,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "pageCount",
@@ -183558,7 +183795,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "title",
@@ -185666,6 +185903,11 @@
         "@type": "schema:Organization",
         "name": "Bermann-Fischer Verlag"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Wien%2FStockholm",
+        "@type": "schema:Place",
+        "name": "Wien/Stockholm"
+      },
       "allLocations": [
         "Wien",
         "Stockholm",
@@ -185691,15 +185933,13 @@
       ],
       "bibliographicCitation": "Edited with an introduction by Friedrich Torberg. 425p. Wien/Stockholm: Bermann-Fischer Verlag, 1948. This is an anthology of selections from works published by the Bermann-Fischer Verlag. It contains excerpts from four of Stefan Zweig's works\n\nContents\n\n[1]. \"Vorwort\" [Friedrich Torberg], pp. 9-22\n\n[2]. \"Ungeduld des Herzens\", pp. 48-59. See: Ungeduld des Herzens. Roman. Frankfurt am Main: S. Fischer Verlag, 1981 [Gesammelte Werke in Einzelbänden], pp. 445-(456)\n\n[3]. \"Finis imperii\", pp. 197-204. See: Die Welt von Gestern. Erinnerungen eines Europäers. Frankfurt am Main: S. Fischer Verlag, 1981 [Gesammelte Werke in Einzelbänden], pp. 322-333 [From the chapter \"Heimkehr nach Österreich\"]\n\n[4]. \"Das Genie einer Nacht\", pp. 231-(239). See: Sternstunden der Menscheit. Zwölf historische Miniaturen. Frankfurt am Main: S. Fischer Verlag, 1981 [Gesammelte Werke in Einzelbänden], pp. 93-100\n\n[5]. \"Abschied in Wien\", pp. 357-363. See: Balzac. Frankfurt am Main: S. Fischer Verlag, 1990 [Gesammelte Werke in Einzelbänden], pp. 304-(310)\n\nFurther Zweig references, pp. (419), (420), 422 [Ungeduld des Herzens, Schachnovelle, Legenden, Ausgewählte Novellen], 423 [Jeremias, Brasilien. Ein Land der Zukunft, Die Welt von Gestern, Amerigo, Balzac], 424 [Sternstunden der Menschheit, Zeit und Welt]",
       "sourceBlobId": 1,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
           "provenanceClass": "regex"
         },
         {
@@ -187090,6 +187330,12 @@
       ],
       "bibliographicCitation": "[1]. \"Predislovie\" in Stefan Tsveĭg. Podvig Magellana [Magellan. Der Mann und seine Tat]. Translated by A. S. Kulisher. Introduction by I. Inozemtsev. Illustrated by S. M. Pozharskii. Edited by N. N. Vil'iam-Vil'mont. 205/(3)p. Moskva: Izdatel'stvo Molodaia Gvardiia, 1947, pp. 5-(12).\n\n[2]. \"Povest' Stefana Tsveĭga o Magellana\" in Stefan Tsveĭg. Podvig Magellana [Magellan. Der Mann und seine Tat]. Translated by A. S. Kulisher. 233/(6)p. Illustrated. Moskva: Gosudarstvennoe Izdatel'stvo Geograficheskoĭ Literaturi, 1956, pp. 5-(14).",
       "sourceBlobId": 1,
+      "ruleGaps": [
+        {
+          "gapField": "location",
+          "gapRule": "statement-bindings"
+        }
+      ],
       "fieldProvenance": [
         {
           "provenanceField": "translator",
@@ -187438,7 +187684,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "translator",
@@ -188142,6 +188388,11 @@
         "@type": "schema:Organization",
         "name": "W. W. Norton & Company"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/New%20York%2FLondon",
+        "@type": "schema:Place",
+        "name": "New York/London"
+      },
       "allLocations": [
         "New York",
         "London"
@@ -188163,16 +188414,14 @@
       ],
       "bibliographicCitation": "\"Stefan Zweig\" in Cultural Amnesia. Necessary Memories from History and the Arts. By Clive James. xxxii/876p. Illustrated. New York/London: W. W. Norton & Company, 2007, pp. 833-843. Further Zweig references, pp. xxvi, 3, 228, 390-391, 451, 452, 503, 504, 621",
       "sourceBlobId": 1,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
           "provenanceClass": "llm"
+        },
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "pageCount",
@@ -188230,6 +188479,11 @@
         "@type": "schema:Organization",
         "name": "Ariadne Press"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Riverside%2C%20CA",
+        "@type": "schema:Place",
+        "name": "Riverside, CA"
+      },
       "inLanguage": "en",
       "languageName": "English",
       "numberOfPages": 132,
@@ -188247,15 +188501,13 @@
       ],
       "bibliographicCitation": "\"Afterword\" in Stefan Zweig. Vienna Spring. Early Novellas and Stories. Translated with an Afterword by William Ruleman. Cover design by Beth Steffel. Portrait by William Ruleman. 132p. Riverside, CA: Ariadne Press, 2010, pp. 125-131 [Studies in Austrian Literature, Culture and Thought. Translation Series. General Editors: Jorun B. Johns and Richard H. Lawson]",
       "sourceBlobId": 1,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
           "provenanceClass": "regex"
         },
         {
@@ -188783,6 +189035,11 @@
         2011
       ],
       "timePeriod": "contemporary",
+      "locationCreated": {
+        "@id": "klawiter:place/Stuttgart-Ditzingen",
+        "@type": "schema:Place",
+        "name": "Stuttgart-Ditzingen"
+      },
       "inLanguage": "de",
       "languageName": "German",
       "numberOfPages": 81,
@@ -188815,6 +189072,10 @@
       "bibliographicCitation": "Stefan Zweig. Schachnovelle. 81/(1)p. Stuttgart-Ditzingen: Philipp Reclam jun. Verlag, 2006 [Reprinted 2008, 2011. Universal-Bibliothek, Nr. 15365. Lektüreschlüssel für Schülerinnen und Schüler]\n\nContents:\n\nErstinformation zum Werk, pp. 5-7\nInhalt [der Geschichte], pp. 8-12\nPersonen, pp. 13-21\nWerkaufbau, pp. 22-26\nWort- und Sacherläuterungen, pp. 27-43\nInterpretation, pp. 44-55\nAutor und Zeit, pp. 56-67\nRezeption, pp. 68-72\nCheckliste, pp. 73-75\nLektüretipps, pp. 76-79\nAnmerkungen, pp. 80-81\nRaum für Notizen, p. (82)",
       "sourceBlobId": 6,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "pageCount",
           "provenanceClass": "regex"
@@ -189180,7 +189441,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "title",
@@ -190273,7 +190534,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "title",
@@ -195200,6 +195461,11 @@
         "@type": "schema:Organization",
         "name": "Deutscher Taschenbuch Verlag"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/M%C3%BCnchen",
+        "@type": "schema:Place",
+        "name": "München"
+      },
       "allLocations": [
         "Buenos Aires",
         "München"
@@ -195221,15 +195487,13 @@
       ],
       "bibliographicCitation": "\"Schachnovelle\". The afterword to Schachnovelle. Buenos Aires 1942. Edited by Joseph Kiermeier-Debre. 142p. München: Deutscher Taschenbuch Verlag, 2013, pp. (129)-142 [dtv 2688]",
       "sourceBlobId": 1,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
           "provenanceClass": "regex"
         },
         {
@@ -217836,6 +218100,11 @@
         "@type": "schema:Organization",
         "name": "Novoe literaturnoe obozrenie"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Moskva",
+        "@type": "schema:Place",
+        "name": "Moskva"
+      },
       "inLanguage": "ru",
       "languageName": "Russian",
       "numberOfPages": 635,
@@ -217853,16 +218122,14 @@
       ],
       "bibliographicCitation": "Nikol'skaia, T. \"Stefan Zweig glasami Grigola Robakidze. Primechanie k teme\" in Rossia i Zapad. Sbornik v chest' K. M. Azadovskogo. Compiled by M. Besrodnyi et al. 635p. Moskva: Novoe literaturnoe obozrenie, 2011, pp. 341-344 [Nauchnaya biblioteka]. This is an account of the private meeting of Stefan Zweig and Grigol Robakidze in Moscow in 1928 during the 100th anniversary celebration of the birth of Leo Tolstoi. The passage from Grigol Robakidze's essay \"Dni Tolstogo\", written as a diary and his entry in this diary dated 13 September 1928, are included in this article.",
       "sourceBlobId": 1,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
           "provenanceClass": "llm"
+        },
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "pageCount",
@@ -222086,6 +222353,12 @@
       ],
       "bibliographicCitation": "\"Tragedijata na Stefan Tsvajg: Eraz\"m i Luter\" in Literaturna mis\"l. Spisanie za literaturna teorija, istorija I kritika [Sofija], 10:1 (January 1966), pp. 38-54\n\nReprinted as:\n\n\"Tragedijata na Stefan Zwejg\" in Eraz\"m - Magelan - Fushe. Biografichni romani [1971, pp. 7-32\n\n\"Tragedijata na Stefan Zwejg\" in Efrem Karanfilov. Moshtta na slovota. Varna: Knigoizdatelstvo Georgi Bakalov, 1981, pp. 224-249",
       "sourceBlobId": 2,
+      "ruleGaps": [
+        {
+          "gapField": "location",
+          "gapRule": "statement-bindings"
+        }
+      ],
       "fieldProvenance": [
         {
           "provenanceField": "title",
@@ -225976,6 +226249,11 @@
         "@type": "schema:Organization",
         "name": "Wallstein Verlag"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/G%C3%B6ttingen",
+        "@type": "schema:Place",
+        "name": "Göttingen"
+      },
       "allLocations": [
         "Düsseldorf",
         "Göttingen"
@@ -225997,15 +226275,13 @@
       ],
       "bibliographicCitation": "Joseph Roth. Drei Sensationen und zwei Katastrophen. Feuilletons zur Welt des Kinos. Edited with annotations by Helmut Peschina and Rainer-Joachim Siegel. 398/(2)p. Dust jacket by Susanne Gerhards, Düsseldorf. Göttingen: Wallstein Verlag, 2014. Zweig references, pp. 342, 378, 380, 381, 382, 383, 388, 394",
       "sourceBlobId": 2,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
           "provenanceClass": "regex"
         },
         {
@@ -230835,6 +231111,11 @@
         "@type": "schema:Organization",
         "name": "B. G. Teubner Verlag"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Leipzig%2FBerlin",
+        "@type": "schema:Place",
+        "name": "Leipzig/Berlin"
+      },
       "allLocations": [
         "Leipzig",
         "Berlin"
@@ -230855,15 +231136,13 @@
       ],
       "bibliographicCitation": "\"(Über Sprach- und Stillehre)\" in Meister des Stils über Sprach= und Stillehre. Beiträge zeitgenössischer Dichter und Schriftsteller zur Erneuerung des Aufsatzunterrichts. Edited by Wilhelm Schneider. Leipzig/Berlin: B. G. Teubner Verlag, 1922 [Reprinted 1923], pp. 137-138\n\nReprinted as:\n\n\"Zur Reform des Schulaufsaztzes\" in Zweigheft 04 [2011], No. 2, pp. 7-9",
       "sourceBlobId": 2,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
           "provenanceClass": "regex"
         },
         {
@@ -231923,7 +232202,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "pageCount",
@@ -232073,6 +232352,11 @@
         "@type": "schema:Organization",
         "name": "University of Washington Press"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Seattle%2FLondon",
+        "@type": "schema:Place",
+        "name": "Seattle/London"
+      },
       "inLanguage": "en",
       "languageName": "English",
       "numberOfPages": 209,
@@ -232090,15 +232374,13 @@
       ],
       "bibliographicCitation": "\"Autobiography as Farewell I: Stefan Zweig\" in Michael Stanislawski. Autobiographical Jews. Essays in Jewish Self-Fashioning. 209p. Seattle/London: University of Washington Press, 2004, pp. (103)-138. Further Zweig references, pp. 72, (139), 140, 196, 198, 199, 200, 201, 202, 203, 205, 209",
       "sourceBlobId": 2,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
           "provenanceClass": "regex"
         },
         {
@@ -234601,6 +234883,11 @@
         1997
       ],
       "timePeriod": "lifetime",
+      "locationCreated": {
+        "@id": "klawiter:place/Wien%2FLeipzig%2FZ%C3%BCrich",
+        "@type": "schema:Place",
+        "name": "Wien/Leipzig/Zürich"
+      },
       "allLocations": [
         "Wien",
         "Leipzig",
@@ -234642,10 +234929,6 @@
       "sourceBlobId": 2,
       "ruleGaps": [
         {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        },
-        {
           "gapField": "publisher",
           "gapRule": "statement-bindings"
         },
@@ -234655,6 +234938,10 @@
         }
       ],
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "pageCount",
           "provenanceClass": "regex"
@@ -235025,6 +235312,11 @@
         "@type": "schema:Organization",
         "name": "Otto Sagner Verlag"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/M%C3%BCnchen%2FBerlin",
+        "@type": "schema:Place",
+        "name": "München/Berlin"
+      },
       "allLocations": [
         "München",
         "Berlin"
@@ -235046,15 +235338,13 @@
       ],
       "bibliographicCitation": "Die tschechische Rezeption deutscher Belletristik 1900-1945. 249/(1)p. plus a CD-Rom containing a bibliography of German belles-lettres in Czech translation. München/Berlin: Otto Sagner Verlag, 2011. Zweig references, pp. 23, 49, 52, 107, 180, 248",
       "sourceBlobId": 2,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
           "provenanceClass": "regex"
         },
         {
@@ -235118,6 +235408,11 @@
         "@type": "schema:Organization",
         "name": "Prestel Verlag"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/M%C3%BCnchen",
+        "@type": "schema:Place",
+        "name": "München"
+      },
       "allLocations": [
         "Salzburg",
         "München"
@@ -235139,15 +235434,13 @@
       ],
       "bibliographicCitation": "Salzburg, Stadt und Land. Edited by Jacqueline Hofmann and Werner Hofmann. 299/(1)p. Illustrated. München: Prestel Verlag, 1957\n\nZweig references:\n\nPages 20-22. An excerpt from Zweig's essay \"Salzburg. Die Stadt als Rahmen\" in Begegnungen mit Menschen, Büchern, Städten [1937], No. 30, pp. (285)-287]\n\nPages 182-184. An excerpt from Die Welt von Gestern. Erinnerungen eines Europäers [1982]: \"Sonnenuntergang\", pp. 395-397\n\nPages 191-193: An excerpt from Zweig's essay \"Arturo Toscanini. Ein Bildnis\" [1936]. See Toscanini, Arturo\n\nPage 195: An excerpt from Die Welt von Gestern. Erinnerungen eines Europäers [1982]: \"Die Agonie des Friedens\", pp. 459\n\nPage 298: Index",
       "sourceBlobId": 2,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
           "provenanceClass": "regex"
         },
         {
@@ -235437,7 +235730,7 @@
       "fieldProvenance": [
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "title",
@@ -238889,12 +239182,22 @@
         "@type": "schema:Organization",
         "name": "Armando Dadò Editore"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Locarno",
+        "@type": "schema:Place",
+        "name": "Locarno"
+      },
       "allLocations": [
         "Berlin",
         "Frankfurt am Main"
       ],
       "inLanguage": "it",
       "languageName": "Italian",
+      "translator": {
+        "@id": "klawiter:person/Mattia%20Mantovani",
+        "@type": "schema:Person",
+        "name": "Mattia Mantovani"
+      },
       "categories": [
         "Correspondence / Individual Letters (Italian)"
       ],
@@ -238909,15 +239212,17 @@
       ],
       "bibliographicCitation": "Stefan Zweig. Sull'orlo dell'abisso. Diario di guerra in Svizzera. Translated and edited with a foreword by Mattia Mantovani. Locarno: Armando Dadò Editore, 2009. Contains 17 letters, Stefan Zweig to Romain Rolland, 17 November 1917-undated [Presumably end of December 1918]. Source: Stefan Zweig. Briefe 1914-1919. Edited by Knut Beck, Jeffrey B. Berlin, and Natascha Weschenbach-Feggeler. Frankfurt am Main: S. Fischer Verlag, 1998\n\nLetters\n\nLetter No. 1, 17 November 1917, pp. 135-137. Source, pp. 168-170. Translation of the letter from French into German and notes, pp. 453-456\nLetter No. 3, 29 November 1917, pp. 142-144. Source, pp. 176-177. Translation and notes, pp. 459-461\nLetter No. 4, 9 December [?] 1917, pp. 145-151. Source, pp. 179-183. Translation and notes, pp. 462-470\nLetter No. 5, 16 December 1917, pp. 152-154. Source, pp. 185-187. Translation and notes, pp. 474-477\nLetter No. 7, 23 December 1917, pp. 159-161. Source, pp. 190-191. Translation and notes, pp. 479-481\nLetter No. 8, 3 January 1918, pp. 162-164. Source, pp. 192-194. Translation and notes, pp. 483-485\nLetter No. 9, 21 January 1918, pp. 165-170. Source, pp. 195-198. Translation and notes, pp. 486-493\nLetter No. 10, 30 January 1918, pp. 171-173. Source, pp. 199-201. Translation and notes, pp. 493-497\nLetter No. 13, 3 March 1918, pp. 179-183. Source, pp. 207-209. Translation and notes, pp. 500-504\nLetter No. 14, 23 March 1918, pp. 184-187. Source, pp. 210-211. Translation and notes, pp. 504-508\nLetter No. 18, 21 June 1918, pp. 196-198. Source, pp. 222-223. Translation and notes, pp. 514-517\nLetter No. 21, 31 July 1918 [Postmark], pp. 204-208. Source, pp. 228-231. Translation and notes, pp. 525-529\nLetter No. 24, 17 September 1918, pp. 213-214. Source, p. 235. Translation and notes, pp. 533-534\nLetter No. 26, 21 October 1918, pp. 218-221. Source, pp. 240-241. Translation and notes, pp. 538-541\nLetter No. 27, 10 December 1918, pp. 222-224. Source, pp. 246-247. Translation and notes, pp. 545-547\nLetter No. 28, 18 December 1918, pp. 225-229. Source, pp. 247-249. Translation and notes, pp. 548-552\nLetter No. 29, Undated [Presumably end of December 1918], pp. 230-234. Source, pp. 250-252. Translation and notes, pp. 552-557",
       "sourceBlobId": 2,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -253806,7 +254111,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "pageCount",
@@ -254210,6 +254515,16 @@
         1999
       ],
       "timePeriod": "post-wwii",
+      "publisher": {
+        "@id": "klawiter:publisher/Ring-Film",
+        "@type": "schema:Organization",
+        "name": "Ring-Film"
+      },
+      "locationCreated": {
+        "@id": "klawiter:place/Wien",
+        "@type": "schema:Place",
+        "name": "Wien"
+      },
       "allLocations": [
         "Wien",
         "Hamburg",
@@ -254232,6 +254547,14 @@
       "bibliographicCitation": "[1951]: Ring-Film [Wien] / Kammerspiel-Film [Hamburg]\n\nDas gestohlene Jahr [A black and white film drama based on an unpublished novella by Stefan Zweig]\n\nLanguage: German\nDirector: Wilfried Fraß\nProducer: Karl F. Sommer\nScript writers: Wilfried Fraß, Berthold Viertel, and Walter von Hollander\nCast: Ewald Balser, Oskar Werner, Elisabeth Höbarth, Fita Benkhoff, Albert Florath, Heinz Klingenberg et al.\nMusic by: Alfred Uhl\nCinematographer: Karóly Kurzmayer\nRuntime: 1 hour and 29 minutes\nReleased in Austria on 4 January 1951 and in West Germany on 22 June 1951 \n\nSee: Thomas Eicher. \"Rausch der Verwandlung als Filmprojekt? Stefan Zweigs Nachlassroman, die Filmnovelle Das gestohlene Jahr und die Folgen\" in Stefan Zweig lebt. Akten des 2. Internationalen Stefan Zweig Kongresses in Salzburg 1998 [1999], No. 5, pp. 33-48",
       "sourceBlobId": 3,
       "fieldProvenance": [
+        {
+          "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -262123,6 +262446,11 @@
         "@type": "schema:Organization",
         "name": "C. J. Bucher"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Luzern%2FFrankfurt%20am%20Main",
+        "@type": "schema:Place",
+        "name": "Luzern/Frankfurt am Main"
+      },
       "inLanguage": "de",
       "languageName": "German",
       "numberOfPages": 351,
@@ -262140,15 +262468,13 @@
       ],
       "bibliographicCitation": "\"Schachnovelle\" in Lexikon für Schachfreunde [Die Welt des Schachs von A bis Z in 1400 Stichwörtern und 400 Abbildungen]. Edited by Manfred van Fondern. Articles written by Otto Borik, Manfred van Fondern et al. 351 p. Illustrated. Luzern/Frankfurt am Main: Verlag C. J. Bucher, 1980, pp. 258-259",
       "sourceBlobId": 3,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
           "provenanceClass": "regex"
         },
         {
@@ -262471,7 +262797,7 @@
       "fieldProvenance": [
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "title",
@@ -262548,6 +262874,11 @@
         "@type": "schema:Organization",
         "name": "Bertelsmann Verlag"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/M%C3%BCnchen%2FG%C3%BCtersloh%2FWien",
+        "@type": "schema:Place",
+        "name": "München/Gütersloh/Wien"
+      },
       "allLocations": [
         "München",
         "Wien"
@@ -262568,15 +262899,13 @@
       ],
       "bibliographicCitation": "\"Die 'Schachnovelle' von Stefan Zweig\" in Jacob Silbermann & Wolfgang Unzicker. Geschichte des Schachs: Mit ausgewählten und kommentierten Partien von André Philidor bis Bobby Fischer. München/Gütersloh/Wien: Bertelsmann Verlag, 1975, pp. 341-345",
       "sourceBlobId": 3,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
           "provenanceClass": "regex"
         },
         {
@@ -262631,6 +262960,11 @@
         "@type": "schema:Organization",
         "name": "Bertelsmann Verlag"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/M%C3%BCnchen%2FG%C3%BCtersloh%2FWien",
+        "@type": "schema:Place",
+        "name": "München/Gütersloh/Wien"
+      },
       "allLocations": [
         "München",
         "Wien"
@@ -262651,15 +262985,13 @@
       ],
       "bibliographicCitation": "\"Die 'Schachnovelle' von Stefan Zweig\" in Jacob Silbermann & Wolfgang Unzicker. Geschichte des Schachs: Mit ausgewählten und kommentierten Partien von André Philidor bis Bobby Fischer. München/Gütersloh/Wien: Bertelsmann Verlag, 1975, pp. 341-345",
       "sourceBlobId": 3,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
           "provenanceClass": "regex"
         },
         {
@@ -270470,6 +270802,11 @@
       },
       "datePublished": "1973",
       "timePeriod": "post-wwii",
+      "locationCreated": {
+        "@id": "klawiter:place/Publishers%20%2F%20New%20York",
+        "@type": "schema:Place",
+        "name": "Publishers / New York"
+      },
       "allLocations": [
         "London",
         "New York"
@@ -270495,13 +270832,11 @@
       ],
       "bibliographicCitation": "\"The Royal Game\" [Stefan Zweig's \"Schachnovelle\" translated by Benjamin Huebsch] in C(onel) H(ugh) O'D(onel). A Book of Chess. London: Hutchinson & Co. Publishers / New York: Harper & Row, 1973, pp. 147-150. Introductory remarks by Alexander, pp. 147. Contains 1 illustration, pp. 148",
       "sourceBlobId": 3,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "translator",
           "provenanceClass": "regex"
@@ -271494,7 +271829,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "title",
@@ -303744,6 +304079,10 @@
       "sourceBlobId": 3,
       "ruleGaps": [
         {
+          "gapField": "location",
+          "gapRule": "statement-bindings"
+        },
+        {
           "gapField": "translator",
           "gapRule": "statement-bindings"
         }
@@ -306479,12 +306818,6 @@
       },
       "inLanguage": "ar",
       "languageName": "Arabic",
-      "numberOfPages": 78,
-      "translator": {
-        "@id": "klawiter:person/Sa%E1%B8%A5ar%20Satt%C4%81lah",
-        "@type": "schema:Person",
-        "name": "Saḥar Sattālah"
-      },
       "categories": [
         "Secondary Literature / Authors (Arabic)"
       ],
@@ -306506,14 +306839,6 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "translator",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -310873,7 +311198,6 @@
       },
       "inLanguage": "ar",
       "languageName": "Arabic",
-      "numberOfPages": 214,
       "categories": [
         "Secondary Literature / Authors (Arabic)"
       ],
@@ -310895,10 +311219,6 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -314295,6 +314615,12 @@
       ],
       "bibliographicCitation": "\"Joseph Roth: A Life in Letters by Michael Hofmann\" in The Guardian [London] No. ?? [24 February 2012], pp. ??\n\nPublished online:\n\nhttps://www.theguardian.com/books/2012/feb/24/joseph-roth-letters-michael-hofmann\n\nThis is a review of Joseph Roth: A Life in Letters. Translated and edited by Michael Hofmann. London: Granta, 2012\n\nTranslation into Arabic:\n\n\"Ḥayāt fī rasāʾil Jūzīf Rūth.. Stīfān Zfāyj wa-ākharūn\" [A Life in the Letters of Joseph Roth: Stefan Zweig and Others]. Translated from English by ʿAbbās al-Mufrijī, in Manārāt [Manarat / Lighthouses] [Baghdad], Vol. 9: No. 2477 [9 May 2012]: Stefan Zweig, p. 13\n\nSee: \n\nhttp://www.almadasupplements.com/pdf/05-2477/21.pdf and http://almadasupplements.com/news.php?action=view&id=4598#sthash.gTHXawUH.dpbs. Anonymous re-edition",
       "sourceBlobId": 3,
+      "ruleGaps": [
+        {
+          "gapField": "translator",
+          "gapRule": "statement-bindings"
+        }
+      ],
       "fieldProvenance": [
         {
           "provenanceField": "location",
@@ -318161,9 +318487,9 @@
         "name": "Kitab Klubu [Book Club] / Bakumoz"
       },
       "locationCreated": {
-        "@id": "klawiter:place/Bak%C4%B1",
+        "@id": "klawiter:place/Bak%C4%B1%20%5BBaku%5D",
         "@type": "schema:Place",
-        "name": "Bakı"
+        "name": "Bakı [Baku]"
       },
       "inLanguage": "az",
       "languageName": "Azerbaijani",
@@ -318845,6 +319171,10 @@
       "bibliographicCitation": "\"Stefan Sveyq - Bəşəriyyətin Ulduzlu Saatları - Tarixi Miniatürlər\" [Stefan Zweig \"Decisive Moments in History: Historical Miniatures\"] in Niftiyen bloqu [Niftiyev's Blog] [s.l.], 12 February 2012\n\nPublished online\nhttps://niftiyevibrahim.blogspot.de/2012/02/stefan-sveyq-bsriyytin-ulduzlu-saatlar.html\n\nThis is a review of the Azerbaijani translation:\n\nBəşəriyyətin ulduzlu saatları. Tarixi miniatürlər [Sternstunden der Menschheit. Vierzehn historische Miniaturen]. Translated by Ağalar Məmmədov. Edited by Mehman Xanlaroğlu and Zaur Səttarlı. Cover design by Rasim Qaraca. 406p. Baku: Qanun Nəşriyyatı, 2010",
       "sourceBlobId": 3,
       "ruleGaps": [
+        {
+          "gapField": "location",
+          "gapRule": "statement-bindings"
+        },
         {
           "gapField": "translator",
           "gapRule": "statement-bindings"
@@ -322691,11 +323021,6 @@
         2016
       ],
       "timePeriod": "contemporary",
-      "locationCreated": {
-        "@id": "klawiter:place/Bandung",
-        "@type": "schema:Place",
-        "name": "Bandung"
-      },
       "inLanguage": "id",
       "languageName": "Indonesian",
       "categories": [
@@ -322714,15 +323039,15 @@
       "sourceBlobId": 3,
       "ruleGaps": [
         {
+          "gapField": "location",
+          "gapRule": "statement-bindings"
+        },
+        {
           "gapField": "translator",
           "gapRule": "statement-bindings"
         }
       ],
       "fieldProvenance": [
-        {
-          "provenanceField": "location",
-          "provenanceClass": "llm"
-        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -325487,6 +325812,10 @@
       "sourceBlobId": 3,
       "ruleGaps": [
         {
+          "gapField": "location",
+          "gapRule": "statement-bindings"
+        },
+        {
           "gapField": "translator",
           "gapRule": "statement-bindings"
         }
@@ -327707,6 +328036,11 @@
         "@type": "schema:Organization",
         "name": "Königshausen & Neumann GmbH"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/W%C3%BCrzburg",
+        "@type": "schema:Place",
+        "name": "Würzburg"
+      },
       "inLanguage": "de",
       "languageName": "German",
       "numberOfPages": 253,
@@ -327724,15 +328058,13 @@
       ],
       "bibliographicCitation": "[1]. \"Ein deutscher Republikaner im revolutionären Paris. Stefan Zweigs (unbekanntes) Drama Adam Lux\" in Erwin Rotermund. Artistik und Engagement. Aufsätze zur deutschen Literatur. Edited by Bernhard Spies. 253p. Würzburg: Verlag Königshausen & Neumann GmbH, 1994, pp. 138-147\n\nAn expanded and revised edition published as:\n\n[2]. \"Ein Mainzer Jakobiner im revolutionären Paris. Stefan Zweigs Drama Adam Lux\" in Adam Lux. Zehn Bilder aus dem Leben eines deutschen Revolutionärs [2003], No. 4, pp. 147-(165)",
       "sourceBlobId": 3,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
           "provenanceClass": "regex"
         },
         {
@@ -329283,14 +329615,9 @@
       ],
       "timePeriod": "contemporary",
       "locationCreated": {
-        "@id": "klawiter:place/Jakarta%3F",
+        "@id": "klawiter:place/Jakarta",
         "@type": "schema:Place",
-        "name": "Jakarta?",
-        "klawiter:hasContestedClaim": [
-          {
-            "@id": "klawiter:claim/reconciliation/location/8b41d397c7b7324c"
-          }
-        ]
+        "name": "Jakarta"
       },
       "inLanguage": "id",
       "languageName": "Indonesian",
@@ -329317,7 +329644,7 @@
       "fieldProvenance": [
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "title",
@@ -332359,6 +332686,10 @@
       "sourceBlobId": 3,
       "ruleGaps": [
         {
+          "gapField": "location",
+          "gapRule": "statement-bindings"
+        },
+        {
           "gapField": "translator",
           "gapRule": "statement-bindings"
         }
@@ -332646,6 +332977,10 @@
       "sourceBlobId": 3,
       "ruleGaps": [
         {
+          "gapField": "location",
+          "gapRule": "statement-bindings"
+        },
+        {
           "gapField": "translator",
           "gapRule": "statement-bindings"
         }
@@ -332719,6 +333054,10 @@
       "bibliographicCitation": "\"Mājillān qāhir al-biḥār - Stīfān Zfāyj\" [\"Magellan, Conqueror of the Seas\" by Stefan Zweig] in Muntadā iqraʾ al-thaqāfī : muntadā thaqāfī li-l-kutub biʾl-lughāt al-kūrdiyyah, al-ʿarabiyyah, al-fārisiyyah [\"Recite!\" A Cultural Forum: a Cultural Forum for Books in the Kurdish, Arabic and Persian Languages], [Iraq?], 21 September 2013\n\nMuntadā iqraʾ al-thaqāfī [\"Recite!\" A Cultural Forum] seems to be an Iraqi webforum\n\nPublished online:\n\nhttp://iqra.ahlamontada.com/t648-topic#711\n\nThis is a review of the Arabic translation:\n\nMājillān. Qāhir al-biḥār awwal man ṭāfa ḥawla ʾl-ʿālam waʾrtāda al-muḥīṭāt al-shāsiʿah [Magellan. Der Mann und seine Tat]. Translated by Ḥabīb Jāmātī. 143p. Damascus: Dār al-Madā li-l-Thaqāfah waʾl-Nashr, 2008",
       "sourceBlobId": 3,
       "ruleGaps": [
+        {
+          "gapField": "location",
+          "gapRule": "statement-bindings"
+        },
         {
           "gapField": "translator",
           "gapRule": "statement-bindings"
@@ -335131,11 +335470,6 @@
         2014
       ],
       "timePeriod": "contemporary",
-      "locationCreated": {
-        "@id": "klawiter:place/San%20Francisco",
-        "@type": "schema:Place",
-        "name": "San Francisco"
-      },
       "inLanguage": "ar",
       "languageName": "Arabic",
       "categories": [
@@ -335152,11 +335486,13 @@
       ],
       "bibliographicCitation": "\"Mārī Anṭūwānīt\" [Marie Antoinette] in Goodreads [San Francisco], 5 October 2014\n\n\"Bushrā\" is either a pseudonym or the first name of the reviewer. Goodreads is a social cataloging website for books, which is owned by \"Amazon.com, Inc.\"\n\nPublished online:\n\nhttps://www.goodreads.com/review/show/1072965094\n\nThis is a review of the Arabic translation:\n\nMārī Anṭuwānīt [Marie Antoinette. Bildnis eines mittleren Charakters]. Translated by the publishing house Dār Usāmah [Muḥammad Abū Ṭāʾilah?]. 301p. Damascus: Dār Usāmah, 2003",
       "sourceBlobId": 4,
-      "fieldProvenance": [
+      "ruleGaps": [
         {
-          "provenanceField": "location",
-          "provenanceClass": "llm"
-        },
+          "gapField": "location",
+          "gapRule": "statement-bindings"
+        }
+      ],
+      "fieldProvenance": [
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -335208,11 +335544,6 @@
         2016
       ],
       "timePeriod": "contemporary",
-      "locationCreated": {
-        "@id": "klawiter:place/San%20Francisco",
-        "@type": "schema:Place",
-        "name": "San Francisco"
-      },
       "inLanguage": "ar",
       "languageName": "Arabic",
       "categories": [
@@ -335229,11 +335560,13 @@
       ],
       "bibliographicCitation": "\"Mārī Anṭūwānīt\" [Marie Antoinette] in Goodreads [San Francisco], 23 October 2016\n\n\"Zahrāʾ\" is either a pseudonym or the first name of the reviewer. Goodreads is a social cataloging website for books, which is owned by \"Amazon.com, Inc.\"\n\nPublished online:\n\nhttps://www.goodreads.com/review/show?id=1777139526&order=d&page=1\n\nThis is a review of the Arabic translation:\n\nMārī Anṭuwānīt [Marie Antoinette. Bildnis eines mittleren Charakters]. Translated by the publishing house Dār Usāmah [Muḥammad Abū Ṭāʾilah?]. 301p. Damascus: Dār Usāmah, 2003",
       "sourceBlobId": 3,
-      "fieldProvenance": [
+      "ruleGaps": [
         {
-          "provenanceField": "location",
-          "provenanceClass": "llm"
-        },
+          "gapField": "location",
+          "gapRule": "statement-bindings"
+        }
+      ],
+      "fieldProvenance": [
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -343334,6 +343667,11 @@
         "@type": "schema:Organization",
         "name": "Rowohlt Taschenbuch Verlag"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Reinbek%20bei%20Hamburg",
+        "@type": "schema:Place",
+        "name": "Reinbek bei Hamburg"
+      },
       "allLocations": [
         "Hamburg",
         "Istanbul"
@@ -343381,15 +343719,13 @@
       ],
       "bibliographicCitation": "Stefan Zweig: mit Selbstzeugnissen und Bilddokumenten. Delineated by Hartmut Müller. 157/(1)p. Profusely illustrated with photographs. Reinbek bei Hamburg: Rowohlt Taschenbuch Verlag, 1988 [Rowohlts Monographien, 413]. 2nd-6th editions. 1990-1996. 7th-12th editions 154/(3)p. 1997-2008 [Rowohlts Monographien, 50413]\n\nContents:\n\nDer weltbekannte Unbekannte, pp. 7-(11)\n\"Ein Traumschloß\", pp. 12-(29)\n\"Die frühen Kränze\", pp. 30-(55)\n\"In der Mitte zwischen den Schützengräben\", pp. 56-(70)\n\"Ein Gast, den ich nie erwartet hatte\", pp. 71-(95)\n\"Die Kloaken stehen offen\", pp. 96-(121)\n\"Aus freiem Willen\", pp. 122-(132)\nAnmerkungen, pp. 133-(139)\nZeittafel, pp. 140-(143)\nZeugnisse, pp. 144-(145)\nBibliographie, pp. 146-(153). 7th-12th editions, pp. 146-152\nNamenregister, pp. 154-157. 7th-12th editions, pp. 153-(155)\nÜber den Autor, p. 157. 7th-12th editions, p. (156)\nQuellennachweis der Abbildungen, pp. (158). 7th-12th editions, p. (157)\n\nAlbanian translation:\n\nStefan Cvajg. Me vetë dëshmi dhe dokumente fotografikë [Stefan Zweig. With personal statements and photographic documents]. Translated by Elda Boriçi. 232p. Photo. Tiranë [Tirana]: 55, 2007\n\nTurkish translation:\n\nStefan Zweig. Translated by Mahmure Kahraman. 144p. Illustrated. Istanbul: Kavram yayinlari, 2000 [Yasamöyküsü, 4]",
       "sourceBlobId": 4,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
           "provenanceClass": "regex"
         },
         {
@@ -344755,6 +345091,10 @@
       "bibliographicCitation": "Alik, Ali [pseydonym?]: \"Stīfān Tsfāyj, Bunāt al-ʿālam, Dār al-Madā\" [Stefan Zweig: The Master Builders of the World. Dār al-Madā] in Muntadayāt Līlās: aḥlā ṣuḥbah wa-aṭyab nās [Liilas Online. Sweetest Company and Nicest People] [Saudi Arabia], 08 June 2011\n\nMuntadayāt Līlās[Liilas Online] is a Saudi Arabian web forum\n\nPublished online:\n\nhttps://www.liilas.com/vb3/t162606.html\n\nThis is a review of the Arabic translation:\n\nBunāt al-ʿālam [Baumeister der Welt]. Translated by Muḥammad Jadīd [Mouhammed Jadid]. 2 vol.: 334 + 406p. 2nd edition. Dimashq: Dār al-Madā li-l-Thaqāfah waʾl-Nashr, 2003",
       "sourceBlobId": 4,
       "ruleGaps": [
+        {
+          "gapField": "location",
+          "gapRule": "statement-bindings"
+        },
         {
           "gapField": "translator",
           "gapRule": "statement-bindings"
@@ -354525,6 +354865,10 @@
       "sourceBlobId": 4,
       "ruleGaps": [
         {
+          "gapField": "location",
+          "gapRule": "statement-bindings"
+        },
+        {
           "gapField": "translator",
           "gapRule": "statement-bindings"
         }
@@ -355482,7 +355826,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "translator",
@@ -361020,6 +361364,10 @@
       "sourceBlobId": 4,
       "ruleGaps": [
         {
+          "gapField": "location",
+          "gapRule": "statement-bindings"
+        },
+        {
           "gapField": "translator",
           "gapRule": "statement-bindings"
         }
@@ -365616,6 +365964,10 @@
       "bibliographicCitation": "\"Riwāyatān qaṣīratān l-Stīfān Zfāygh\" [Two Short Novels by Stefan Zweig] in ultraṣawt [s.l.], 4 October 2017\n\nPublished online:\n\nhttps://www.ultrasawt.com/%D8%B1%D9%88%D8%A7%D9%8A%D8%AA%D8%A7%D9%86-%D9%82%D8%B5%D9%8A%D8%B1%D8%AA%D8%A7%D9%86-%D9%84%D8%B3%D8%AA%D9%8A%D9%81%D8%A7%D9%86-%D8%B2%D9%81%D8%A7%D9%8A%D8%BA/%D8%A7%D9%84%D8%AA%D8%B1%D8%A7-%D8%B5%D9%88%D8%AA/%D9%86%D8%B4%D8%B1%D8%A9-%D8%AB%D9%82%D8%A7%D9%81%D9%8A%D8%A9/%D8%AB%D9%82%D8%A7%D9%81%D8%A9\n\nIn this article two recent translations by Amānī Lāzār are reviewed: [1] \"Risālah min imraʾah majhūlah\" [Brief einer Unbekannten]. Translated by Amānī Lāzār. Edited by Muḥammad Sālim. ??p. Kuwait: Dār al-Khān li-l-Tarjamah waʾl-Nashr, 2017, and [2] \"Laylah sāḥirah\" [Phantastische Nacht. Erzählungen]. Translated by Amānī Lāzār. Edited by Muḥammad Sālim. ??p. Kuwait: Dār al-Khān li-l-Tarjamah waʾl-Nashr, 2017",
       "sourceBlobId": 4,
       "ruleGaps": [
+        {
+          "gapField": "location",
+          "gapRule": "statement-bindings"
+        },
         {
           "gapField": "translator",
           "gapRule": "statement-bindings"
@@ -401052,11 +401404,6 @@
         2018
       ],
       "timePeriod": "contemporary",
-      "locationCreated": {
-        "@id": "klawiter:place/San%20Francisco",
-        "@type": "schema:Place",
-        "name": "San Francisco"
-      },
       "inLanguage": "ar",
       "languageName": "Arabic",
       "categories": [
@@ -401075,15 +401422,15 @@
       "sourceBlobId": 4,
       "ruleGaps": [
         {
+          "gapField": "location",
+          "gapRule": "statement-bindings"
+        },
+        {
           "gapField": "translator",
           "gapRule": "statement-bindings"
         }
       ],
       "fieldProvenance": [
-        {
-          "provenanceField": "location",
-          "provenanceClass": "llm"
-        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -402599,11 +402946,6 @@
         2017
       ],
       "timePeriod": "contemporary",
-      "locationCreated": {
-        "@id": "klawiter:place/San%20Francisco",
-        "@type": "schema:Place",
-        "name": "San Francisco"
-      },
       "inLanguage": "ar",
       "languageName": "Arabic",
       "categories": [
@@ -402620,11 +402962,13 @@
       ],
       "bibliographicCitation": "Iliy / Ily [pseudonym]. \"Iliy's Reviews: Arbaʿ wa-ʿishrūn sāʿah fī ḥayāt imraʾah\" [Ily's Reviews: Twenty-four Hours in the Life of a Woman (Vierundzwanzig Stunden aus dem Leben einer Frau)] in Goodreads [San Francisco], 17 July 2017\n\nGoodreads is a social cataloging website for books, which is owned by \"Amazon.com, Inc.\"\n\nPublished online:\n\nhttps://www.goodreads.com/review/show/2061555077?book_show_action=true&from_review_page=1\n\nThis is a review of the Arabic translation\n\nArbaʿ wa-ʿishrūn sāʿah fī ḥayāt imraʾah [Vierundzwanzig Stunden aus dem Leben einer Frau]. 108p. 1st ed. Damascus: Dār al-Madā li-l-Iʿlām waʾl-Ṯaqāfah waʾl-ʿUlūm, 2012",
       "sourceBlobId": 4,
-      "fieldProvenance": [
+      "ruleGaps": [
         {
-          "provenanceField": "location",
-          "provenanceClass": "llm"
-        },
+          "gapField": "location",
+          "gapRule": "statement-bindings"
+        }
+      ],
+      "fieldProvenance": [
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -402676,11 +403020,6 @@
         2017
       ],
       "timePeriod": "contemporary",
-      "locationCreated": {
-        "@id": "klawiter:place/San%20Francisco",
-        "@type": "schema:Place",
-        "name": "San Francisco"
-      },
       "inLanguage": "ar",
       "languageName": "Arabic",
       "categories": [
@@ -402697,11 +403036,13 @@
       ],
       "bibliographicCitation": "\"Eman Marhoon's Reviews: Arbaʿ wa-ʿishrūn sāʿah fī ḥayāt imraʾah\" [Eman Marhoon's Reviews: Twenty-four Hours in the Life of a Woman (Vierundzwanzig Stunden aus dem Leben einer Frau)] in Goodreads [San Francisco], 31 October 2017\n\nGoodreads is a social cataloging website for books, which is owned by \"Amazon.com, Inc.\"\n\nPublished online:\n\nhttps://www.goodreads.com/review/show/2169802172?book_show_action=false&from_review_page=2\n\nThis is a review of the Arabic translation\n\nArbaʿ wa-ʿishrūn sāʿah fī ḥayāt imraʾah [Vierundzwanzig Stunden aus dem Leben einer Frau]. 108p. Damascus: Dār al-Madā li-l-Iʿlām waʾl-Ṯaqāfah waʾl-ʿUlūm, 2012",
       "sourceBlobId": 4,
-      "fieldProvenance": [
+      "ruleGaps": [
         {
-          "provenanceField": "location",
-          "provenanceClass": "llm"
-        },
+          "gapField": "location",
+          "gapRule": "statement-bindings"
+        }
+      ],
+      "fieldProvenance": [
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -426262,7 +426603,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "pageCount",
@@ -445933,7 +446274,7 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "pageCount",
@@ -500785,6 +501126,11 @@
         "@type": "schema:Organization",
         "name": "Wallstein Verlag"
       },
+      "locationCreated": {
+        "@id": "klawiter:place/Kilcher%20G%C5%8Dttingen",
+        "@type": "schema:Place",
+        "name": "Kilcher Gōttingen"
+      },
       "inLanguage": "de",
       "languageName": "German",
       "categories": [
@@ -500804,6 +501150,10 @@
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
           "provenanceClass": "regex"
         },
         {

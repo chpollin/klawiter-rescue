@@ -1,6 +1,6 @@
 {
   "description": "Baseline metrics for regression testing. Generated from data/output/quality-report.json and the frontend dataset. Field coverage is two-sided: tests fail when a percentage moves more than 0.3 pp either way; a reviewed change is frozen here with a reason per value under reviewedUpdates.",
-  "date": "2026-12-23-aufgabe1-contradiction-fixes",
+  "date": "2026-12-24-blind-audit-remediation",
   "summary": {
     "total_entries": 6725,
     "redirects": 1538,
@@ -27,8 +27,8 @@
       "percentage": 40.9
     },
     "locationCreated": {
-      "count": 3641,
-      "percentage": 76.5
+      "count": 3691,
+      "percentage": 77.6
     },
     "inLanguage": {
       "count": 4548,
@@ -39,12 +39,12 @@
       "percentage": 0.0
     },
     "numberOfPages": {
-      "count": 1609,
-      "percentage": 33.8
+      "count": 1613,
+      "percentage": 33.9
     },
     "translator": {
-      "count": 1565,
-      "percentage": 32.9
+      "count": 1577,
+      "percentage": 33.1
     },
     "categories": {
       "count": 4747,
@@ -243,6 +243,16 @@
       "reason": "Aufgabe 1 contradiction fixes: stop extent_statement before sub-volume headings (Vol. 1 / Band 1 / [I].) so 28 multi-volume sets no longer inherit Volume 1's extent; parse two-volume 'Np. and Mp.' extents and multi-section Arabic slash pagination ('8/343/9p.', '(1)/627/37/(1)p.'); stop contents attachment across standalone See: references, non-contents reprint/also-printed/illustrations headings and nested metadata lists; drop duplicate editionStatement in series note; read undated bold headers ('[195-]: ...') and undated 'Place: Publisher, No. N' imprints on flat pages.",
       "fieldCoverage": {
         "numberOfPages": "34.4% -> 33.8% (1638 -> 1609): 28 multi-volume sets no longer carry Volume 1's page count as the set extent"
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "evidence": "snapshots/data-review-2026-12-24/agent-audit.md; tests/test_audit_2026_12_24_fixes.py",
+      "reason": "Fixed five parser defects confirmed by the 2026-12-24 blind two-agent audit: preserve '261p/(3)p.' double-p unnumbered extents, cut publication_statement before 'This is a review of' prose (and apply it to credits), split parallel bracketed film co-imprints ('Ring-Film [Wien] / Kammerspiel-Film [Hamburg]'), stop _container before standalone See: references, cut flat location/statement_bindings before '. Source: ' citations and read 'Place: Publisher, YEAR' imprints plus 'Translated and edited ... by' on flat pages.",
+      "fieldCoverage": {
+        "locationCreated": "76.5% -> 77.6% (3641 -> 3691): flat 'Place: Publisher, YEAR' imprints (e.g. Locarno on pages 1660 and 1666) are read directly before '. Source:' citations, replacing 50 LLM fills and closing 31 rule gaps",
+        "translator": "32.9% -> 33.1% (1565 -> 1577): 'Translated and edited [with ...] by' credits are extracted deterministically",
+        "numberOfPages": "33.8% -> 33.9% (1609 -> 1613): no-dot 'p' extents recovered while reviewed-book extents under 'This is a review of' are removed"
       }
     }
   ]

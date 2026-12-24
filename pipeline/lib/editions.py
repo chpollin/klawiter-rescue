@@ -76,7 +76,9 @@ SLASH_PAGE_COUNT_RE = re.compile(
 # deliberately NOT the summed total that verify.py derives with
 # lib/patterns.PARENS_PAGE_RE. Same notation, different question — kept as
 # separate grammars with this pointer instead of a false unification.
-STANDARD_PAGE_COUNT_RE = re.compile(r"(?<!\()\b(\d+)(?:/\(\d+\))*p(?:\.|(?=[,;/\s]|$))")
+STANDARD_PAGE_COUNT_RE = re.compile(
+    r"(?<!\()\b(\d+)(?:p?/\(\d+\))*p(?:\.|(?=[,;/\s]|$))"
+)
 # Prefatory pages counted apart before the numbered pages, in roman numerals or
 # unnumbered ("xi/237/(1)p.", page 892; "(4)/382p.", page 6416). They belong to
 # the raw extent notation; the numbered count stays the arabic one. "Vol. I/"
@@ -251,7 +253,13 @@ def _split_series(value: str) -> tuple[str, str | None]:
     match = SERIES_RE.search(value)
     # A bracket after a comma is an imprint segment, the supplied place of
     # "Milliyet Yayınları, [Istanbul]" or the "[s.l.]" of "[s.n.], [s.l.]".
-    if not match or value[: match.start()].rstrip().endswith(","):
+    # Parallel bracketed production places ("Ring-Film [Wien] / Kammerspiel-Film
+    # [Hamburg]", page 3563) are co-imprint places, not a trailing series.
+    if (
+        not match
+        or value[: match.start()].rstrip().endswith(",")
+        or re.search(r"\[[^\[\]]+\]\s+/\s+[^\[]+\[[^\[\]]+\]\s*$", value)
+    ):
         return value.strip(), None
     return value[: match.start()].strip(), match.group(1)
 
@@ -441,6 +449,22 @@ def split_imprint(value: str) -> tuple[Imprint, ...]:
     raw_parts = [
         (bounds[index], bounds[index + 1]) for index in range(0, len(bounds), 2)
     ]
+    # Parallel bracketed places ("Ring-Film [Wien] / Kammerspiel-Film [Hamburg]",
+    # page 3563): every co-imprint chunk names "Publisher [Place]" without commas.
+    if len(raw_parts) >= 2 and all(
+        not any(char == "," and not mask[s + i] for i, char in enumerate(text[s:e]))
+        for s, e in raw_parts
+    ):
+        bracketed = [
+            re.match(r"^(.+?)\s*\[([^\[\]]+)\]\s*$", text[s:e].strip())
+            for s, e in raw_parts
+        ]
+        if all(bracketed):
+            return tuple(
+                Imprint(_present(m.group(1)), _present(m.group(2)), True)
+                for m in bracketed
+                if m is not None
+            )
     # Merge a part without its own place into the part after it, keeping the
     # separator as the source writes it.
     parts: list[tuple[int, int]] = []
@@ -648,7 +672,8 @@ def _boundaries(
 
 
 _RELATED_SECTION = re.compile(
-    r"^[ \t]*'''[ \t]*(?:Excerpts?|Reviews?)[ \t]*:?[ \t]*'''", re.I | re.M
+    r"^[ \t]*(?:'''[ \t]*(?:Excerpts?|Reviews?)[ \t]*:?[ \t]*'''|This is a review of\b)",
+    re.I | re.M,
 )
 # A sub-volume heading inside a multi-volume set opens an individual volume's
 # description, whose extent describes only that volume, not the whole set

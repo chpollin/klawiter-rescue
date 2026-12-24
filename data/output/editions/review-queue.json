@@ -1,5 +1,5 @@
 {
-  "caseCount": 374,
+  "caseCount": 373,
   "cases": [
     {
       "editionId": "klawiter:edition/4916-2016-b",
@@ -5366,44 +5366,6 @@
       "reviewStatus": "proposed",
       "sourcePageId": 1691,
       "sourceSliceSha256": "0b3951c3f82ff2125f89bfc12eb2d180591c78c2b0bcd4bde4efce34990e7896"
-    },
-    {
-      "editionId": "klawiter:edition/1691-1973-b",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 1166,
-          "oa:start": 437
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/1691"
-        }
-      },
-      "flags": [
-        "header-series"
-      ],
-      "headerLine": "'''[1973]: Mu'assasat al-Ahrām, al-Qāhira [Cairo] / al-Sharikah al-Sharqiyyah li-l-Nashr wa'l-Tawzī', Bairūt [Beirut]'''",
-      "priority": "P2",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": null,
-        "location": [
-          "al-Qāhira [Cairo]",
-          "Bairūt"
-        ],
-        "pageCount": 197,
-        "pageCountCandidate": null,
-        "publisher": [
-          "Mu'assasat al-Ahrām",
-          "al-Sharikah al-Sharqiyyah li-l-Nashr wa'l-Tawzī'"
-        ],
-        "series": "[Beirut]",
-        "year": "1973"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 1691,
-      "sourceSliceSha256": "71bb143008a6fa75e88d7d3e37ff7a1257a302c25ed92d30f7c32969cc84526e"
     },
     {
       "editionId": "klawiter:edition/1691-2008-a",

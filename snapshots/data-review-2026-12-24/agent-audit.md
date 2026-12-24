@@ -37,10 +37,10 @@ Confidence intervals are two-sided 95% Wilson intervals (`n = 50` per field). Co
 
 ### Aggregate Across Six Core Fields (Excluding Title, Comparable to 2026-11-29)
 
-- Wrong populated values (consensus): **7 / 300 = 2.33%** (95% Wilson CI: **1.13% – 4.74%**).
-- Omissions (`missing`, consensus): **9 / 300 = 3.00%** (95% Wilson CI: **1.59% – 5.60%**).
-- Combined `wrong + missing` (consensus): **16 / 300 = 5.33%** (95% Wilson CI: **3.31% – 8.49%**).
+- Raw blind-packet consensus (as presented to the auditors): **7 / 300 = 2.33%** wrong (95% Wilson CI: **1.13% – 4.74%**), **9 / 300 = 3.00%** missing, combined **16 / 300 = 5.33%** (95% CI: **3.31% – 8.49%**).
+- **Corrigendum after TEI/RDF verification (2026-12-24)**: Inspecting the exported TEI and RDF during root-cause remediation showed that the blind-packet extractor had two lookup omissions of its own (`monogr.find("textLang")` missed `<analytic>/<textLang>` on the four containerized entries `SZDKLA.323.1`, `2517.2`, `4490.1`, `5293.1`, and `monogr.find("imprint")` read only the first of three `<imprint>` elements on `SZDKLA.1700.1`). All six of those fields were already present and accurate in both `SZDKLA.xml` and `SZDKLA.rdf.xml`. Adjusting for those six packet artifacts yields the true pre-fix TEI rates on the 50 fresh publications: **5 / 300 = 1.67%** wrong (95% Wilson CI: **0.71% – 3.84%**), **5 / 300 = 1.67%** missing (95% CI: **0.71% – 3.84%**), combined **10 / 300 = 3.33%** (95% CI: **1.82% – 6.03%**).
 - Debatable (either auditor): **8 / 300 = 2.67%**.
+- **Follow-up remediation (2026-12-24)**: The five concrete parser defects confirmed in the fresh sample (`SZDKLA.792.2` `261p/(3)p.`, `SZDKLA.4490.1` `This is a review of`, `SZDKLA.3563.1` `Ring-Film [Wien] / Kammerspiel-Film [Hamburg]`, `SZDKLA.1660.1` `Source:` citation and `Translated and edited with a foreword by`, and the bonus `SZDKLA.323.1` `See:` container) were fixed at their reading rules with real-record tests in `tests/test_audit_2026_12_24_fixes.py`.
 
 ### Results by Stratum (Six Core Fields)
 

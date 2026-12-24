@@ -425,6 +425,7 @@ TRANSLATOR_PATTERNS = [
     for prefix in (
         r"[Tt]ranslated\s+by\s+",
         r"[Tt]ranslated with a foreword and preface by\s+",
+        r"[Tt]ranslated and edited(?:\s+with\s+(?:a|an)\s+[a-z]+)?\s+by\s+",
         r"[Tt]ranslation\s+by\s+",
         r"[Üü]bersetzt\s+von\s+",
         r"[Üü]bertragen\s+von\s+",
@@ -763,6 +764,14 @@ def extract_location(text):
     return found[0] if found else None
 
 
+_SOURCE_CITATION_RE = re.compile(r"(?<=\.)\s+Source:\s+")
+_IMPRINT_PLACE_BEFORE_YEAR_RE = re.compile(
+    rf"(?:^|(?<=[.;\]]\s))({_UPPER_LETTER}[^:;.\n\[\]()\d]{{1,30}}):\s+"
+    r"[^:\n\[\]]{2,80}?,\s*(?:1[789]|20)\d{2}\b",
+    re.MULTILINE,
+)
+
+
 def find_location(text):
     """The publication location of extract_location with the span of the
     statement it was read from: the header's imprint, or the matched place."""
@@ -779,18 +788,26 @@ def find_location(text):
         loc = location_from_header(um.group(1))
         if loc:
             return loc, um.span(1)
+    source_cut = _SOURCE_CITATION_RE.search(text)
+    body = text[: source_cut.start()] if source_cut else text
     # A bracketed known city (the original journal's place, e.g. "[Berlin]") is
     # preferred over a [City, year] reprint reference, so an article keeps its
     # first place of publication rather than the city of a later anthology.
-    bk = BRACKET_KNOWN_RE.search(text)
+    bk = BRACKET_KNOWN_RE.search(body)
     if bk:
         return bk.group(1), bk.span(1)
-    bm = BRACKET_PLACE_RE.search(text)
+    bm = BRACKET_PLACE_RE.search(body)
     if bm:
         cleaned = clean_location(bm.group(1))
         if cleaned:
             return cleaned, bm.span(1)
-    m2 = LOCATION_RE.search(text)
+    if not m and not um:
+        im = _IMPRINT_PLACE_BEFORE_YEAR_RE.search(body)
+        if im:
+            cleaned = clean_location(im.group(1))
+            if cleaned:
+                return cleaned, im.span(1)
+    m2 = LOCATION_RE.search(body)
     if m2:
         return m2.group(1).strip("[]"), m2.span(1)
     return None

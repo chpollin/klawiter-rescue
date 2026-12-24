@@ -151,7 +151,7 @@ _LANGUAGE_HEADING_RE = re.compile(
 )
 _LIST_BLOCK_RE = re.compile(r"<lst[^>]*>(.*?)</lst>", re.DOTALL)
 _CATEGORY_LINK_RE = re.compile(r"\[{1,2}Category:[^\]]+\]\]")
-_EXTENT_RE = re.compile(r"(?<!\()\b(\d+)(?:/\((\d+)\))?p(?:\.|(?=[,;/\s]|$))")
+_EXTENT_RE = re.compile(r"(?<!\()\b(\d+)(?:p?/\((\d+)\))?p(?:\.|(?=[,;/\s]|$))")
 # The unnumbered component of "444/(3)p.", "(40)p.", or malformed "463/1)p."
 # that Gate 1 reads as 463 numbered pages (page 56).
 _UNNUMBERED_RE = re.compile(r"(?:/|^)\(?(\d+)\)p(?:\.|(?=[,;/\s]|$))")
@@ -742,6 +742,9 @@ def _container(block_body: str) -> tuple[dict, dict] | None:
     """Journal, place, issue and pages of an article-shaped publication, and
     the spans they were read from."""
     block_body = publication_statement(block_body)
+    see_cut = _SEE_BOUNDARY_RE.search(block_body)
+    if see_cut:
+        block_body = block_body[: see_cut.start()]
     match = next(
         (
             m
@@ -1481,7 +1484,7 @@ def _build_publication(
         if note and (not statement or note[0] != statement[0]):
             _put(publication, "note", note[0])
             regions[("note",)] = at_body(note[1])
-    readings = _credit_readings(masked_body)
+    readings = _credit_readings(publication_statement(masked_body))
     _put(publication, "credits", [credit for credit, _ in readings])
     for index, (_, spans) in enumerate(readings):
         for key, span in spans.items():
@@ -1722,6 +1725,9 @@ def first_statement_span(text: str) -> tuple[int, int] | None:
     return start, end
 
 
+_SOURCE_CITATION_SPLIT_RE = re.compile(r"(?<=\.)\s+Source:\s+")
+
+
 def _first_statement(text: str) -> str:
     """The lines of the first statement of a page.
 
@@ -1729,7 +1735,9 @@ def _first_statement(text: str) -> str:
     "in" joins the first item it introduces, one item and no more: the items
     after it are further printings, not the described publication. A line
     after the statement is not read, because author and list pages set one
-    item per line without a blank line between them (page 2542).
+    item per line without a blank line between them (page 2542). A trailing
+    "Source: ..." citation names the original work rather than this edition
+    (page 1660).
     """
     lines = [line for line in text.splitlines() if not _STATEMENT_SKIP_RE.match(line)]
     if not lines:
@@ -1742,7 +1750,9 @@ def _first_statement(text: str) -> str:
     ):
         statement.append(lines[index])
         index += 1
-    return "\n".join(statement)
+    joined = "\n".join(statement)
+    source_cut = _SOURCE_CITATION_SPLIT_RE.search(joined)
+    return joined[: source_cut.start()] if source_cut else joined
 
 
 # Legal forms a body imprint sets after the publisher's name.

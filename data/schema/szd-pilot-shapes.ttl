@@ -5,6 +5,17 @@
 @prefix szdo: <https://gams.uni-graz.at/o:szd.ontology#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+pilot:AgentNodeShape a sh:NodeShape ;
+    sh:or (
+        [ sh:class szdo:Person ]
+        [ sh:class szdo:Organisation ]
+    ) ;
+    sh:property [
+        sh:path szdo:name ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:string ; sh:minLength 1
+    ] .
+
 pilot:SearchManifestation a sh:NodeShape ;
     sh:targetClass szdo:Manifestation ;
     sh:nodeKind sh:IRI ;
@@ -34,11 +45,17 @@ pilot:SearchManifestation a sh:NodeShape ;
     ] ;
     sh:property [
         sh:path szdo:translator ;
-        sh:node [
-            sh:property [
-                sh:path szdo:name ;
-                sh:minCount 1 ; sh:maxCount 1 ;
-                sh:datatype xsd:string ; sh:minLength 1
-            ]
-        ]
+        sh:node pilot:AgentNodeShape
+    ] ;
+    sh:property [
+        sh:path szdo:editor ;
+        sh:node pilot:AgentNodeShape
+    ] ;
+    sh:property [
+        sh:path szdo:illustrator ;
+        sh:node pilot:AgentNodeShape
+    ] ;
+    sh:property [
+        sh:path szdo:partyInvolved ;
+        sh:node pilot:AgentNodeShape
     ] .

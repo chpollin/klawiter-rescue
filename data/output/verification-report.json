@@ -24,8 +24,8 @@
     },
     "publisher": {
       "total_entries": 4758,
-      "extracted": 1949,
-      "correct": 1946,
+      "extracted": 1950,
+      "correct": 1947,
       "correct_fallback": 0,
       "false_positive": 3,
       "false_negative": 89,
@@ -35,30 +35,30 @@
     },
     "location": {
       "total_entries": 4758,
-      "extracted": 3644,
-      "correct": 3628,
+      "extracted": 3691,
+      "correct": 3675,
       "correct_fallback": 0,
       "false_positive": 16,
-      "false_negative": 22,
-      "rule_gap": 499,
-      "coverage": 76.6,
+      "false_negative": 21,
+      "rule_gap": 467,
+      "coverage": 77.6,
       "precision": 99.6
     },
     "translator": {
       "total_entries": 4758,
-      "extracted": 1565,
-      "correct": 1565,
+      "extracted": 1577,
+      "correct": 1577,
       "correct_fallback": 0,
       "false_positive": 0,
-      "false_negative": 107,
-      "rule_gap": 140,
-      "coverage": 32.9,
+      "false_negative": 108,
+      "rule_gap": 142,
+      "coverage": 33.1,
       "precision": 100.0
     },
     "page_count": {
       "total_entries": 4758,
-      "extracted": 1615,
-      "correct": 1615,
+      "extracted": 1613,
+      "correct": 1613,
       "correct_fallback": 0,
       "false_positive": 0,
       "false_negative": 0,
@@ -19592,7 +19592,7 @@
         },
         "publisher_rule_gap": "statement-bindings",
         "location": {
-          "extracted": "Paris",
+          "extracted": "Reprinted Paris",
           "in_raw": true,
           "status": "correct"
         },
@@ -20580,7 +20580,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Mataró",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator": {
           "extracted": "Antoni Molinas",
           "in_raw": true,
@@ -31372,7 +31376,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Rijeka",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -31846,6 +31854,11 @@
           "extracted": "Locarno",
           "in_raw": true,
           "status": "correct"
+        },
+        "translator": {
+          "extracted": "Mattia Mantovani",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -31870,7 +31883,12 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Frankfurt am Main",
+          "extracted": "Locarno",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "translator": {
+          "extracted": "Mattia Mantovani",
           "in_raw": true,
           "status": "correct"
         }
@@ -31897,7 +31915,12 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Frankfurt am Main",
+          "extracted": "Locarno",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "translator": {
+          "extracted": "Mattia Montavani",
           "in_raw": true,
           "status": "correct"
         }
@@ -31923,7 +31946,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Locarno",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator_rule_gap": "statement-bindings"
       }
     },
@@ -31947,7 +31974,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Locarno",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "translator": {
+          "extracted": "Mattia Mantovani",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -31970,7 +32006,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Locarno",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "translator": {
+          "extracted": "Mattia Mantovani",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -32025,7 +32070,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Locarno",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "translator": {
+          "extracted": "Mattia Mantovani",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -32039,7 +32093,8 @@
           "title_source": "page_title_fallback"
         },
         "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings"
+        "location_rule_gap": "statement-bindings",
+        "translator_rule_gap": "statement-bindings"
       }
     },
     {
@@ -32062,7 +32117,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Locarno",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "translator": {
+          "extracted": "Mattia Mantovani",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -32085,7 +32149,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Locarno",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "translator": {
+          "extracted": "Mattia Mantovani",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -32108,7 +32181,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Locarno",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "translator": {
+          "extracted": "Mattia Mantovani",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -32131,7 +32213,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Locarno",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "translator": {
+          "extracted": "Mattia Mantovani",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -32154,7 +32245,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Locarno",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "translator": {
+          "extracted": "Mattia Mantovani",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -32177,7 +32277,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Locarno",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "translator": {
+          "extracted": "Mattia Mantovani",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -35061,7 +35170,11 @@
           "status": "correct"
         },
         "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Skopje",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator": {
           "extracted": "Ksenija Gavriš",
           "in_raw": true,
@@ -35511,7 +35624,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Beograd",
+          "extracted": "Novi Sad",
           "in_raw": true,
           "status": "correct"
         },
@@ -37477,7 +37590,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Stuttgart",
+          "extracted": "Aachen",
           "in_raw": true,
           "status": "correct"
         }
@@ -37710,7 +37823,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Lincoln/London",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -38844,7 +38961,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Berlin/Frankfurt am Main",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -39402,7 +39523,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Hildesheim/Zürich/New York",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -40822,7 +40947,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "München",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 268,
           "in_raw": true,
@@ -41993,7 +42122,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Fredonia, New York",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 205,
           "in_raw": true,
@@ -42107,7 +42240,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Riverside, CA",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 934,
           "in_raw": true,
@@ -42135,7 +42272,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Riverside, CA",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 535,
           "in_raw": true,
@@ -42276,7 +42417,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "München/Zürich",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 694,
           "in_raw": true,
@@ -42418,7 +42563,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Chair",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 385,
           "in_raw": true,
@@ -42503,7 +42652,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Chair",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 385,
           "in_raw": true,
@@ -42559,7 +42712,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Bern/Frankfurt am Main/New York",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 203,
           "in_raw": true,
@@ -42730,7 +42887,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Bern/Frankfurt am Main/New York",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -42864,7 +43025,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Berkeley/Los Angeles/London",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator_rule_gap": "statement-bindings"
       }
     },
@@ -44472,7 +44637,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Frankfurt am Main/Berlin/ Wien",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -44626,7 +44795,11 @@
           "status": "correct"
         },
         "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "London",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -44992,7 +45165,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Berlin/Weimar",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -45064,7 +45241,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Berlin/Leipzig/Wien",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -45289,7 +45470,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "München/Ravensburg",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 30,
           "in_raw": true,
@@ -46087,7 +46272,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Paris/Neuchâtel",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator": {
           "extracted": "Alzier Hella and Olivier Bournac",
           "in_raw": true,
@@ -47348,7 +47537,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Wien/Stockholm",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 425,
           "in_raw": true,
@@ -47656,6 +47849,7 @@
           "in_raw": true,
           "status": "correct"
         },
+        "location_rule_gap": "statement-bindings",
         "translator": {
           "extracted": "A. S. Kulisher",
           "in_raw": true,
@@ -47923,7 +48117,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "New York/London",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 876,
           "in_raw": true,
@@ -47951,7 +48149,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Riverside, CA",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 132,
           "in_raw": true,
@@ -48086,6 +48288,11 @@
         },
         "year": {
           "extracted": 2006,
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Stuttgart-Ditzingen",
           "in_raw": true,
           "status": "correct"
         },
@@ -49868,7 +50075,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "München",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 142,
           "in_raw": true,
@@ -54933,7 +55144,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Moskva",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 635,
           "in_raw": true,
@@ -55990,7 +56205,8 @@
           "extracted": 1966,
           "in_raw": true,
           "status": "correct"
-        }
+        },
+        "location_rule_gap": "statement-bindings"
       }
     },
     {
@@ -57067,7 +57283,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Göttingen",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 398,
           "in_raw": true,
@@ -58119,7 +58339,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Leipzig/Berlin",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -58429,7 +58653,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Seattle/London",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 209,
           "in_raw": true,
@@ -59008,7 +59236,11 @@
           "status": "correct"
         },
         "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Wien/Leipzig/Zürich",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator_rule_gap": "statement-bindings",
         "page_count": {
           "extracted": 72,
@@ -59106,7 +59338,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "München/Berlin",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 249,
           "in_raw": true,
@@ -59134,7 +59370,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "München",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 299,
           "in_raw": true,
@@ -60015,7 +60255,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Locarno",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "translator": {
+          "extracted": "Mattia Mantovani",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -63841,9 +64090,15 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_false_negative": {
-          "detected_in_raw": "Wien",
-          "note": "location found in raw but not in output"
+        "publisher": {
+          "extracted": "Ring-Film",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Wien",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -65869,7 +66124,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Luzern/Frankfurt am Main",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 351,
           "in_raw": true,
@@ -65991,7 +66250,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "München/Gütersloh/Wien",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -66014,7 +66277,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "München/Gütersloh/Wien",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -67926,7 +68193,11 @@
           "detected_in_raw": "Hutchinson & Co. Publishers",
           "note": "publisher found in raw but not in output"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Publishers / New York",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator": {
           "extracted": "Benjamin Huebsch",
           "in_raw": true,
@@ -76189,6 +76460,7 @@
           "in_raw": true,
           "status": "correct"
         },
+        "location_rule_gap": "statement-bindings",
         "translator_rule_gap": "statement-bindings"
       }
     },
@@ -76981,15 +77253,9 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "Saḥar Sattālah",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 78,
-          "in_raw": true,
-          "status": "correct"
+        "translator_false_negative": {
+          "detected_in_raw": "Saḥar Sattālah",
+          "note": "translator found in raw but not in output"
         }
       }
     },
@@ -78194,11 +78460,6 @@
           "extracted": "Kafr al-Zayyāt",
           "in_raw": true,
           "status": "correct"
-        },
-        "page_count": {
-          "extracted": 214,
-          "in_raw": true,
-          "status": "correct"
         }
       }
     },
@@ -79046,7 +79307,8 @@
           "extracted": "London",
           "in_raw": true,
           "status": "correct"
-        }
+        },
+        "translator_rule_gap": "statement-bindings"
       }
     },
     {
@@ -80083,7 +80345,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Bakı",
+          "extracted": "Bakı [Baku]",
           "in_raw": true,
           "status": "correct"
         },
@@ -80247,6 +80509,7 @@
           "in_raw": true,
           "status": "correct"
         },
+        "location_rule_gap": "statement-bindings",
         "translator_rule_gap": "statement-bindings"
       }
     },
@@ -81190,11 +81453,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location": {
-          "extracted": "Bandung",
-          "in_raw": true,
-          "status": "correct"
-        },
+        "location_rule_gap": "statement-bindings",
         "translator_rule_gap": "statement-bindings"
       }
     },
@@ -81833,6 +82092,7 @@
           "in_raw": true,
           "status": "correct"
         },
+        "location_rule_gap": "statement-bindings",
         "translator_rule_gap": "statement-bindings"
       }
     },
@@ -82432,7 +82692,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Würzburg",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 253,
           "in_raw": true,
@@ -82833,7 +83097,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Jakarta?",
+          "extracted": "Jakarta",
           "in_raw": true,
           "status": "correct"
         },
@@ -83622,6 +83886,7 @@
           "in_raw": true,
           "status": "correct"
         },
+        "location_rule_gap": "statement-bindings",
         "translator_rule_gap": "statement-bindings"
       }
     },
@@ -83687,6 +83952,7 @@
           "in_raw": true,
           "status": "correct"
         },
+        "location_rule_gap": "statement-bindings",
         "translator_rule_gap": "statement-bindings"
       }
     },
@@ -83705,6 +83971,7 @@
           "in_raw": true,
           "status": "correct"
         },
+        "location_rule_gap": "statement-bindings",
         "translator_rule_gap": "statement-bindings"
       }
     },
@@ -84384,11 +84651,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location": {
-          "extracted": "San Francisco",
-          "in_raw": true,
-          "status": "correct"
-        }
+        "location_rule_gap": "statement-bindings"
       }
     },
     {
@@ -84406,11 +84669,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location": {
-          "extracted": "San Francisco",
-          "in_raw": true,
-          "status": "correct"
-        }
+        "location_rule_gap": "statement-bindings"
       }
     },
     {
@@ -86750,7 +87009,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Reinbek bei Hamburg",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 157,
           "in_raw": true,
@@ -87165,6 +87428,7 @@
           "in_raw": true,
           "status": "correct"
         },
+        "location_rule_gap": "statement-bindings",
         "translator_rule_gap": "statement-bindings"
       }
     },
@@ -89997,6 +90261,7 @@
           "in_raw": true,
           "status": "correct"
         },
+        "location_rule_gap": "statement-bindings",
         "translator_rule_gap": "statement-bindings"
       }
     },
@@ -91774,6 +92039,7 @@
           "in_raw": true,
           "status": "correct"
         },
+        "location_rule_gap": "statement-bindings",
         "translator_rule_gap": "statement-bindings"
       }
     },
@@ -92902,6 +93168,7 @@
           "in_raw": true,
           "status": "correct"
         },
+        "location_rule_gap": "statement-bindings",
         "translator_rule_gap": "statement-bindings"
       }
     },
@@ -101220,11 +101487,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location": {
-          "extracted": "San Francisco",
-          "in_raw": true,
-          "status": "correct"
-        },
+        "location_rule_gap": "statement-bindings",
         "translator_rule_gap": "statement-bindings"
       }
     },
@@ -101574,11 +101837,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location": {
-          "extracted": "San Francisco",
-          "in_raw": true,
-          "status": "correct"
-        }
+        "location_rule_gap": "statement-bindings"
       }
     },
     {
@@ -101596,11 +101855,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location": {
-          "extracted": "San Francisco",
-          "in_raw": true,
-          "status": "correct"
-        }
+        "location_rule_gap": "statement-bindings"
       }
     },
     {
@@ -124078,6 +124333,11 @@
         },
         "publisher": {
           "extracted": "Wallstein Verlag",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Kilcher Gōttingen",
           "in_raw": true,
           "status": "correct"
         }

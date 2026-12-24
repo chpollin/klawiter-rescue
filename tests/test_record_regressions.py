@@ -251,8 +251,6 @@ def _flat_values(text):
         (6776, "location", "Wien"),
         # The town of a lecturer at a symposium held in Wien.
         (968, "location", "Budapest"),
-        # A person's name, "Jeffrey B. Berlin", in the source citation.
-        (1666, "location", "Berlin"),
         # "Wien/Leipzig/Zürich" of a reprint below the 1934 header.
         (53, "location", "Zürich"),
     ],
@@ -262,6 +260,15 @@ def test_an_unbound_headerless_value_is_a_gap(record_sources, page_id, field, va
     values = _flat_values(text)
     assert values[field] == value
     assert field in unbound_flat_fields(text, values)
+
+
+def test_page_1666_reads_locarno_and_rejects_source_berlin(record_sources):
+    """Page 1666 now binds its own Locarno imprint and still rejects 'Jeffrey B. Berlin'."""
+    text = record_sources[1666]["text"]
+    values = _flat_values(text)
+    assert values["location"] == "Locarno"
+    assert "location" not in unbound_flat_fields(text, values)
+    assert "location" in unbound_flat_fields(text, {"location": "Berlin"})
 
 
 def test_the_first_spanish_statement_binds_its_credit_but_no_publisher(record_sources):
