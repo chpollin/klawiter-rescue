@@ -1433,7 +1433,7 @@
         "contestedClaim": null,
         "description": "Volume 3. ''Adepts in Self-Portraiture: Casanova - Stendhal - Tolstoy'' [Drei Dichter ihres Lebens]. xxiii/357p",
         "location": null,
-        "pageCount": null,
+        "pageCount": 357,
         "pageCountCandidate": null,
         "publisher": null,
         "series": null,
@@ -2696,7 +2696,7 @@
         "contestedClaim": null,
         "description": ". ''Hommes et destins''. Translated by Hélène Denis-Jeanroy. Foreword by Raymond Jeanroy. Cover Bernard Flaguel. Cover photographs of Marcel Proust, Sigmund Freud, Romain Rolland, Theodor Herzl, Rainer Maria Rilke, Gustav Mahler, Jean Jaurès, Paul Verlaine, Stefan Zweig & Friedrich Nietzsche © Roger-Viollet Agency, Paris. 218/(3)p [Le Livre de Poche, 14918]",
         "location": "Paris",
-        "pageCount": null,
+        "pageCount": 218,
         "pageCountCandidate": null,
         "publisher": "Éditions Belford / Librairie Générale Française",
         "series": null,
@@ -4186,7 +4186,7 @@
         "@type": "oa:SpecificResource",
         "oa:hasSelector": {
           "@type": "oa:TextPositionSelector",
-          "oa:end": 1454,
+          "oa:end": 326,
           "oa:start": 0
         },
         "oa:hasSource": {
@@ -4210,7 +4210,7 @@
       },
       "reviewStatus": "proposed",
       "sourcePageId": 577,
-      "sourceSliceSha256": "8ff090e0290f3f186799ae1515822856ba84f2f65b558efafeaf68ddee961115"
+      "sourceSliceSha256": "77229084f17aa89f906ffb4075e2101d00334a63193d5c15c095e6cc3d8ed20f"
     },
     {
       "editionId": "klawiter:edition/577-2007-a",
@@ -4546,8 +4546,7 @@
         }
       },
       "flags": [
-        "reprint-year",
-        "unnumbered-page-count"
+        "reprint-year"
       ],
       "headerLine": "'''[2005. Reprinted 2006]: Schwartzkopff Buchwerke GmbH, Berlin'''",
       "priority": "P2",
@@ -4555,7 +4554,7 @@
         "contestedClaim": null,
         "description": null,
         "location": "Berlin",
-        "pageCount": null,
+        "pageCount": 261,
         "pageCountCandidate": null,
         "publisher": "Schwartzkopff Buchwerke GmbH",
         "series": null,
@@ -6437,7 +6436,7 @@
         "@type": "oa:SpecificResource",
         "oa:hasSelector": {
           "@type": "oa:TextPositionSelector",
-          "oa:end": 1244,
+          "oa:end": 166,
           "oa:start": 0
         },
         "oa:hasSource": {
@@ -6461,7 +6460,7 @@
       },
       "reviewStatus": "proposed",
       "sourcePageId": 2184,
-      "sourceSliceSha256": "7fb166000a6212e6aba61055912f962ada84b8df6d0eb0ba03216e7ab924dd08"
+      "sourceSliceSha256": "ae329f681cffd53a6d9a2336d118a52b21239a8e101f3c8521c248e6ae39ed40"
     },
     {
       "editionId": "klawiter:edition/2184-1988-a",
@@ -10586,7 +10585,7 @@
         "@type": "oa:SpecificResource",
         "oa:hasSelector": {
           "@type": "oa:TextPositionSelector",
-          "oa:end": 2013,
+          "oa:end": 1198,
           "oa:start": 916
         },
         "oa:hasSource": {
@@ -10610,7 +10609,7 @@
       },
       "reviewStatus": "proposed",
       "sourcePageId": 4992,
-      "sourceSliceSha256": "956171373870333eeb4d5ea8b8a50abac434850d5195c1b2c0f584f92b31c8d8"
+      "sourceSliceSha256": "30346b84687bd5b69387fac754e7c7b64150af8b742f775718dfd1ddbc30241b"
     },
     {
       "editionId": "klawiter:edition/5006-1979-a",
@@ -10970,7 +10969,7 @@
         "@type": "oa:SpecificResource",
         "oa:hasSelector": {
           "@type": "oa:TextPositionSelector",
-          "oa:end": 503,
+          "oa:end": 305,
           "oa:start": 0
         },
         "oa:hasSource": {
@@ -10994,7 +10993,7 @@
       },
       "reviewStatus": "proposed",
       "sourcePageId": 5149,
-      "sourceSliceSha256": "360c47827edbe3fb2ad3961268b34e211867a9067bc81f805a1ac7f6ae36f8f9"
+      "sourceSliceSha256": "2685abfe245e23831f81083d8b603909f02504da910d9394c0110fdcfff5cd1c"
     },
     {
       "editionId": "klawiter:edition/5149-2003-a",
@@ -11034,7 +11033,7 @@
         "@type": "oa:SpecificResource",
         "oa:hasSelector": {
           "@type": "oa:TextPositionSelector",
-          "oa:end": 2185,
+          "oa:end": 1526,
           "oa:start": 1225
         },
         "oa:hasSource": {
@@ -11058,7 +11057,7 @@
       },
       "reviewStatus": "proposed",
       "sourcePageId": 5149,
-      "sourceSliceSha256": "7164a4e3a1af2e33529945c3e0b1fa9f67fbee9674c39c7d6bf6bca28c98cacd"
+      "sourceSliceSha256": "0e0add517dbb5d01813e147a2cddf6075b03b2d49c81961b17f9de87770c9b12"
     },
     {
       "editionId": "klawiter:edition/5150-2001-a",
@@ -11258,7 +11257,7 @@
         "@type": "oa:SpecificResource",
         "oa:hasSelector": {
           "@type": "oa:TextPositionSelector",
-          "oa:end": 1192,
+          "oa:end": 196,
           "oa:start": 0
         },
         "oa:hasSource": {
@@ -11282,7 +11281,7 @@
       },
       "reviewStatus": "proposed",
       "sourcePageId": 5160,
-      "sourceSliceSha256": "8a05eb56cdd23d2172c6f96adeb99bdd6e5070153709a2ede1d9dd9109837e7b"
+      "sourceSliceSha256": "98e825148a67b4502ddd761dc3407d5126bcd010defd29988bd92b8d6cc9a97a"
     },
     {
       "editionId": "klawiter:edition/5160-2000-a",
@@ -11290,7 +11289,7 @@
         "@type": "oa:SpecificResource",
         "oa:hasSelector": {
           "@type": "oa:TextPositionSelector",
-          "oa:end": 2543,
+          "oa:end": 1435,
           "oa:start": 1192
         },
         "oa:hasSource": {
@@ -11314,7 +11313,7 @@
       },
       "reviewStatus": "proposed",
       "sourcePageId": 5160,
-      "sourceSliceSha256": "1426ce5cfd73844f9e68152ad8c12a5048435e06d5d7fad985087c18a64ec74f"
+      "sourceSliceSha256": "b0a968789b6819360e271711d133e9d1fab4c4e362c0ed990c2bc483ae000e81"
     },
     {
       "editionId": "klawiter:edition/5279-2008-a",

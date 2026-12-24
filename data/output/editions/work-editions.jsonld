@@ -10277,7 +10277,7 @@
         "@type": "oa:SpecificResource",
         "oa:hasSelector": {
           "@type": "oa:TextPositionSelector",
-          "oa:end": 1884,
+          "oa:end": 1518,
           "oa:start": 1405
         },
         "oa:hasSource": {
@@ -12023,7 +12023,7 @@
         "@type": "oa:SpecificResource",
         "oa:hasSelector": {
           "@type": "oa:TextPositionSelector",
-          "oa:end": 1454,
+          "oa:end": 326,
           "oa:start": 0
         },
         "oa:hasSource": {
@@ -20429,7 +20429,7 @@
         "@type": "oa:SpecificResource",
         "oa:hasSelector": {
           "@type": "oa:TextPositionSelector",
-          "oa:end": 1244,
+          "oa:end": 166,
           "oa:start": 0
         },
         "oa:hasSource": {
@@ -35297,7 +35297,7 @@
         "@type": "oa:SpecificResource",
         "oa:hasSelector": {
           "@type": "oa:TextPositionSelector",
-          "oa:end": 2013,
+          "oa:end": 1198,
           "oa:start": 916
         },
         "oa:hasSource": {
@@ -35999,7 +35999,7 @@
         "@type": "oa:SpecificResource",
         "oa:hasSelector": {
           "@type": "oa:TextPositionSelector",
-          "oa:end": 503,
+          "oa:end": 305,
           "oa:start": 0
         },
         "oa:hasSource": {
@@ -36035,7 +36035,7 @@
         "@type": "oa:SpecificResource",
         "oa:hasSelector": {
           "@type": "oa:TextPositionSelector",
-          "oa:end": 2185,
+          "oa:end": 1526,
           "oa:start": 1225
         },
         "oa:hasSource": {
@@ -36161,7 +36161,7 @@
         "@type": "oa:SpecificResource",
         "oa:hasSelector": {
           "@type": "oa:TextPositionSelector",
-          "oa:end": 1192,
+          "oa:end": 196,
           "oa:start": 0
         },
         "oa:hasSource": {
@@ -36179,7 +36179,7 @@
         "@type": "oa:SpecificResource",
         "oa:hasSelector": {
           "@type": "oa:TextPositionSelector",
-          "oa:end": 2543,
+          "oa:end": 1435,
           "oa:start": 1192
         },
         "oa:hasSource": {
@@ -37763,7 +37763,7 @@
         "@type": "oa:SpecificResource",
         "oa:hasSelector": {
           "@type": "oa:TextPositionSelector",
-          "oa:end": 523,
+          "oa:end": 131,
           "oa:start": 0
         },
         "oa:hasSource": {
@@ -37781,7 +37781,7 @@
         "@type": "oa:SpecificResource",
         "oa:hasSelector": {
           "@type": "oa:TextPositionSelector",
-          "oa:end": 1147,
+          "oa:end": 654,
           "oa:start": 523
         },
         "oa:hasSource": {
@@ -38177,7 +38177,7 @@
         "@type": "oa:SpecificResource",
         "oa:hasSelector": {
           "@type": "oa:TextPositionSelector",
-          "oa:end": 523,
+          "oa:end": 131,
           "oa:start": 0
         },
         "oa:hasSource": {
@@ -38195,7 +38195,7 @@
         "@type": "oa:SpecificResource",
         "oa:hasSelector": {
           "@type": "oa:TextPositionSelector",
-          "oa:end": 1078,
+          "oa:end": 654,
           "oa:start": 523
         },
         "oa:hasSource": {
@@ -41770,7 +41770,7 @@
       "@id": "klawiter:edition/36-1932-a",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1932]: Iinsel-Verlag, Leipzig'''",
-      "klawiter:pageCountRaw": "575/(1)p.",
+      "klawiter:pageCountRaw": "639/(1)p",
       "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 36,
@@ -41781,7 +41781,7 @@
         "@id": "klawiter:work/36"
       },
       "schema:locationCreated": "Leipzig",
-      "schema:numberOfPages": 575,
+      "schema:numberOfPages": 639,
       "schema:publisher": "Iinsel-Verlag"
     },
     {
@@ -42580,6 +42580,7 @@
       "@id": "klawiter:edition/40-1990-a",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1990]:  S. Fischer Verlag, Frankfurt am Main'''",
+      "klawiter:pageCountRaw": "212/(1)p",
       "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 40,
@@ -42590,6 +42591,7 @@
         "@id": "klawiter:work/40"
       },
       "schema:locationCreated": "Frankfurt am Main",
+      "schema:numberOfPages": 212,
       "schema:publisher": "S. Fischer Verlag"
     },
     {
@@ -44235,6 +44237,7 @@
       "@id": "klawiter:edition/190-2000-a",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[2000]: Éditions Belford / Librairie Générale Française, Paris'''. ''Hommes et destins''. Translated by Hélène Denis-Jeanroy. Foreword by Raymond Jeanroy.   Cover Bernard Flaguel. Cover photographs of Marcel Proust, Sigmund Freud, Romain Rolland, Theodor Herzl, Rainer Maria Rilke, Gustav Mahler, Jean Jaurès, Paul Verlaine, Stefan Zweig & Friedrich Nietzsche © Roger-Viollet Agency, Paris. 218/(3)p [Le Livre de Poche, 14918]",
+      "klawiter:pageCountRaw": "218/(3)p",
       "klawiter:reviewFlags": [
         "header-suffix"
       ],
@@ -44248,6 +44251,7 @@
         "@id": "klawiter:work/190"
       },
       "schema:locationCreated": "Paris",
+      "schema:numberOfPages": 218,
       "schema:publisher": "Éditions Belford / Librairie Générale Française"
     },
     {
@@ -49007,7 +49011,7 @@
       "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 413,
-      "klawiter:sourceSliceSha256": "70db3ed49ecd4681c031d398013435f8c9a6f4e9d190f45bc9346e9f3d8cd0f1",
+      "klawiter:sourceSliceSha256": "817d6f385e625d29a9ff277e287a594e65cd099e3a4f1a946caaf669018693d8",
       "klawiter:yearRaw": "1994",
       "schema:datePublished": "1994",
       "schema:exampleOfWork": {
@@ -49272,6 +49276,7 @@
       "@id": "klawiter:edition/413-2005-d",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[2005]: Zhongguo Shui Chubanshe, Beijing'''",
+      "klawiter:pageCountRaw": "187p",
       "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 413,
@@ -49282,6 +49287,7 @@
         "@id": "klawiter:work/413"
       },
       "schema:locationCreated": "Beijing",
+      "schema:numberOfPages": 187,
       "schema:publisher": "Zhongguo Shui Chubanshe"
     },
     {
@@ -50781,7 +50787,7 @@
       ],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 577,
-      "klawiter:sourceSliceSha256": "8ff090e0290f3f186799ae1515822856ba84f2f65b558efafeaf68ddee961115",
+      "klawiter:sourceSliceSha256": "77229084f17aa89f906ffb4075e2101d00334a63193d5c15c095e6cc3d8ed20f",
       "klawiter:yearRaw": "2004",
       "schema:datePublished": "2004",
       "schema:exampleOfWork": {
@@ -52579,10 +52585,9 @@
       "@id": "klawiter:edition/792-2005-a",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[2005. Reprinted 2006]: Schwartzkopff Buchwerke GmbH, Berlin'''",
-      "klawiter:pageCountRaw": "(3)p.",
+      "klawiter:pageCountRaw": "261p",
       "klawiter:reviewFlags": [
-        "reprint-year",
-        "unnumbered-page-count"
+        "reprint-year"
       ],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 792,
@@ -52593,6 +52598,7 @@
         "@id": "klawiter:work/792"
       },
       "schema:locationCreated": "Berlin",
+      "schema:numberOfPages": 261,
       "schema:publisher": "Schwartzkopff Buchwerke GmbH"
     },
     {
@@ -54193,6 +54199,7 @@
       "@id": "klawiter:edition/886-1952-a",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1952]: Cassell & Company, London et al.''' ",
+      "klawiter:pageCountRaw": "xxii/335p",
       "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 886,
@@ -54203,6 +54210,7 @@
         "@id": "klawiter:work/886"
       },
       "schema:locationCreated": "London et al.",
+      "schema:numberOfPages": 335,
       "schema:publisher": "Cassell & Company"
     },
     {
@@ -57771,6 +57779,7 @@
       "@id": "klawiter:edition/1771-1999-a",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1999]: Tyto Alba, Vilnius'''",
+      "klawiter:pageCountRaw": "370p",
       "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 1771,
@@ -57781,6 +57790,7 @@
         "@id": "klawiter:work/1771"
       },
       "schema:locationCreated": "Vilnius",
+      "schema:numberOfPages": 370,
       "schema:publisher": "Tyto Alba"
     },
     {
@@ -57823,6 +57833,7 @@
       "@id": "klawiter:edition/1781-1984-a",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1984]: Nauka i Izkustvo, Sofija'''",
+      "klawiter:pageCountRaw": "119p",
       "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 1781,
@@ -57833,6 +57844,7 @@
         "@id": "klawiter:work/1781"
       },
       "schema:locationCreated": "Sofija",
+      "schema:numberOfPages": 119,
       "schema:publisher": "Nauka i Izkustvo"
     },
     {
@@ -59283,7 +59295,7 @@
       ],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 2184,
-      "klawiter:sourceSliceSha256": "7fb166000a6212e6aba61055912f962ada84b8df6d0eb0ba03216e7ab924dd08",
+      "klawiter:sourceSliceSha256": "ae329f681cffd53a6d9a2336d118a52b21239a8e101f3c8521c248e6ae39ed40",
       "klawiter:yearRaw": "1965-1972",
       "schema:datePublished": "1965",
       "schema:exampleOfWork": {
@@ -64237,6 +64249,7 @@
       "@id": "klawiter:edition/2861-1929-b",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1929]:''' Volume 3. ''Adepts in Self-Portraiture: Casanova - Stendhal - Tolstoy'' [Drei Dichter ihres Lebens]. xxiii/357p",
+      "klawiter:pageCountRaw": "xxiii/357p",
       "klawiter:reviewFlags": [
         "missing-location",
         "header-suffix"
@@ -64249,7 +64262,8 @@
       "schema:description": "Volume 3. ''Adepts in Self-Portraiture: Casanova - Stendhal - Tolstoy'' [Drei Dichter ihres Lebens]. xxiii/357p",
       "schema:exampleOfWork": {
         "@id": "klawiter:work/2861"
-      }
+      },
+      "schema:numberOfPages": 357
     },
     {
       "@id": "klawiter:edition/2861-1930-a",
@@ -74390,7 +74404,7 @@
       ],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 4992,
-      "klawiter:sourceSliceSha256": "956171373870333eeb4d5ea8b8a50abac434850d5195c1b2c0f584f92b31c8d8",
+      "klawiter:sourceSliceSha256": "30346b84687bd5b69387fac754e7c7b64150af8b742f775718dfd1ddbc30241b",
       "klawiter:yearRaw": "2016",
       "schema:datePublished": "2016",
       "schema:exampleOfWork": {
@@ -75123,7 +75137,7 @@
       ],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 5149,
-      "klawiter:sourceSliceSha256": "360c47827edbe3fb2ad3961268b34e211867a9067bc81f805a1ac7f6ae36f8f9",
+      "klawiter:sourceSliceSha256": "2685abfe245e23831f81083d8b603909f02504da910d9394c0110fdcfff5cd1c",
       "klawiter:yearRaw": "2001",
       "schema:datePublished": "2001",
       "schema:exampleOfWork": {
@@ -75165,7 +75179,7 @@
       ],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 5149,
-      "klawiter:sourceSliceSha256": "7164a4e3a1af2e33529945c3e0b1fa9f67fbee9674c39c7d6bf6bca28c98cacd",
+      "klawiter:sourceSliceSha256": "0e0add517dbb5d01813e147a2cddf6075b03b2d49c81961b17f9de87770c9b12",
       "klawiter:yearRaw": "2016",
       "schema:datePublished": "2016",
       "schema:exampleOfWork": {
@@ -75312,7 +75326,7 @@
       ],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 5160,
-      "klawiter:sourceSliceSha256": "8a05eb56cdd23d2172c6f96adeb99bdd6e5070153709a2ede1d9dd9109837e7b",
+      "klawiter:sourceSliceSha256": "98e825148a67b4502ddd761dc3407d5126bcd010defd29988bd92b8d6cc9a97a",
       "klawiter:yearRaw": "1994",
       "schema:datePublished": "1994",
       "schema:exampleOfWork": {
@@ -75333,7 +75347,7 @@
       ],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 5160,
-      "klawiter:sourceSliceSha256": "1426ce5cfd73844f9e68152ad8c12a5048435e06d5d7fad985087c18a64ec74f",
+      "klawiter:sourceSliceSha256": "b0a968789b6819360e271711d133e9d1fab4c4e362c0ed990c2bc483ae000e81",
       "klawiter:yearRaw": "2000",
       "schema:datePublished": "2000",
       "schema:exampleOfWork": {
@@ -76969,32 +76983,36 @@
       "@id": "klawiter:edition/6527-1912-a",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1912]: Verlag Ernst Reinhardt, München'''",
+      "klawiter:pageCountRaw": "466p",
       "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 6527,
-      "klawiter:sourceSliceSha256": "3fa43fdad7210981e71281348f2bff22b4de36c4541e03afbab634a61623f061",
+      "klawiter:sourceSliceSha256": "25dadc6411b38f1203cd6e4bb2efb151f97fab5fb6260394a52b9502398a5ea1",
       "klawiter:yearRaw": "1912",
       "schema:datePublished": "1912",
       "schema:exampleOfWork": {
         "@id": "klawiter:work/6527"
       },
       "schema:locationCreated": "München",
+      "schema:numberOfPages": 466,
       "schema:publisher": "Verlag Ernst Reinhardt"
     },
     {
       "@id": "klawiter:edition/6527-1922-a",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1922]: Oldenburg & Co. Verlag, Berlin '''",
+      "klawiter:pageCountRaw": "469p",
       "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 6527,
-      "klawiter:sourceSliceSha256": "459311a8c2d6ba0aa5412c8db69d102fb3759e72f7d04842fd8a7fba9922fd59",
+      "klawiter:sourceSliceSha256": "cb811b3d45c54cc77f96337d5c963011b2b9b71e32150cdcf202977a574bc902",
       "klawiter:yearRaw": "1922",
       "schema:datePublished": "1922",
       "schema:exampleOfWork": {
         "@id": "klawiter:work/6527"
       },
       "schema:locationCreated": "Berlin",
+      "schema:numberOfPages": 469,
       "schema:publisher": "Oldenburg & Co. Verlag"
     },
     {
@@ -77385,32 +77403,36 @@
       "@id": "klawiter:edition/6743-1912-a",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1912]: Verlag Ernst Reinhardt, München'''",
+      "klawiter:pageCountRaw": "466p",
       "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 6743,
-      "klawiter:sourceSliceSha256": "3fa43fdad7210981e71281348f2bff22b4de36c4541e03afbab634a61623f061",
+      "klawiter:sourceSliceSha256": "25dadc6411b38f1203cd6e4bb2efb151f97fab5fb6260394a52b9502398a5ea1",
       "klawiter:yearRaw": "1912",
       "schema:datePublished": "1912",
       "schema:exampleOfWork": {
         "@id": "klawiter:work/6743"
       },
       "schema:locationCreated": "München",
+      "schema:numberOfPages": 466,
       "schema:publisher": "Verlag Ernst Reinhardt"
     },
     {
       "@id": "klawiter:edition/6743-1922-a",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1922]: Oldenburg & Co. Verlag, Berlin '''",
+      "klawiter:pageCountRaw": "469p",
       "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 6743,
-      "klawiter:sourceSliceSha256": "7b6f8c97ae192fcb0927250c18002c27861f02c81abd33cbcc49d6ab05ce55e7",
+      "klawiter:sourceSliceSha256": "cb811b3d45c54cc77f96337d5c963011b2b9b71e32150cdcf202977a574bc902",
       "klawiter:yearRaw": "1922",
       "schema:datePublished": "1922",
       "schema:exampleOfWork": {
         "@id": "klawiter:work/6743"
       },
       "schema:locationCreated": "Berlin",
+      "schema:numberOfPages": 469,
       "schema:publisher": "Oldenburg & Co. Verlag"
     },
     {

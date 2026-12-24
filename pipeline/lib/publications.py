@@ -151,10 +151,10 @@ _LANGUAGE_HEADING_RE = re.compile(
 )
 _LIST_BLOCK_RE = re.compile(r"<lst[^>]*>(.*?)</lst>", re.DOTALL)
 _CATEGORY_LINK_RE = re.compile(r"\[{1,2}Category:[^\]]+\]\]")
-_EXTENT_RE = re.compile(r"(?<!\()\b(\d+)(?:/\((\d+)\))?p\.")
+_EXTENT_RE = re.compile(r"(?<!\()\b(\d+)(?:/\((\d+)\))?p(?:\.|(?=[,;/\s]|$))")
 # The unnumbered component of "444/(3)p.", "(40)p.", or malformed "463/1)p."
 # that Gate 1 reads as 463 numbered pages (page 56).
-_UNNUMBERED_RE = re.compile(r"(?:/|^)\(?(\d+)\)p\.")
+_UNNUMBERED_RE = re.compile(r"(?:/|^)\(?(\d+)\)p(?:\.|(?=[,;/\s]|$))")
 _VOLUME_UNNUMBERED_RE = re.compile(r"/\((\d+)\)")
 _EDITION_STATEMENT_RE = re.compile(
     r"\b((?:\d{1,2}(?:st|nd|rd|th)|New|Newly|Revised)(?:\s+[a-z]+){0,2}\s+edition)\b"
@@ -190,11 +190,30 @@ _CONTAINER_TAIL_RE = re.compile(
 )
 _URL_RE = re.compile(r"https?://\S+")
 _URL_NOTE_RE = re.compile(r"\[([^\[\]\n]{2,60})\]\s*:?\s*$")
+_PLAIN_URL_NOTE_RE = re.compile(r'^([^"\'\[\]\n]{3,90}?):\s*$')
+_ONLINE_LABEL_CUE_RE = re.compile(
+    r"\b(?:online|cover|bookshop|bookseller|publishing house|poster|audio|"
+    r"streaming|preview|pdf|download|digitized|e-?book|contents|title page|"
+    r"full text|cast and crew)\b",
+    re.IGNORECASE,
+)
 # A contribution's own pages are the first page statement outside brackets.
 # What follows it states the pages of a part ("Notes, pp. 319-320") or of
 # another printing ("An excerpt from the chapter … [1981], pp. 386-390",
 # page 202), which the line-final statement used to be mistaken for.
-_CONTRIBUTION_PAGES_RE = re.compile(r",\s*pp?\.\s*([()\-–]*\d[\d()\-–]*)")
+# Accepts Arabic ranges, Roman numeral ranges (including mixed "(vi)-170"),
+# and explicit unknown markers ("pp. ??").
+_CONTRIBUTION_PAGES_RE = re.compile(
+    r",\s*pp?\.\s*("
+    r"[()\-–]*\d[\d()\-–]*"
+    r"|\(?[ivxlcdmIVXLCDM]+\)?(?:\s*[-–]\s*\(?(?:[ivxlcdmIVXLCDM]+|\d+)\)?)?(?![A-Za-z])"
+    r"|\?\?"
+    r")"
+)
+_ARABIC_PAGES_RE = re.compile(r"^[\d()\-–]+$")
+_CONTENTS_HEADING_RE = re.compile(
+    r"^(?:contents|contains(?:\s+.+)?|.+?\[contents\])$", re.IGNORECASE
+)
 _TRAILING_NOTE_RE = re.compile(r"^\s*\[(.+)\]\s*\.?\s*$")
 # A cross-reference opens a new sentence or a bold label. The pages after it
 # belong to the referenced publication ("pp. (339)-371. See: [[Gesamtausgabe
@@ -245,6 +264,9 @@ _LANGUAGE_EDITION_RE = re.compile(
     re.MULTILINE,
 )
 _CONTRIBUTION_NOTE_RE = re.compile(r"^(.*?)\s*\[(.+)\]$", re.DOTALL)
+_CONTRIBUTION_NOTE_TAIL_RE = re.compile(
+    r"^(.*?)\s*\[([^\[\]]+)\]\s*[.,]\s*(.+)$", re.DOTALL
+)
 _PAGE_NUMBER_RE = re.compile(r"\d+")
 _NAME_SHAPED_RE = re.compile(
     r"^[^\W\d_][^\W\d_'’.\- ]*(?:[ ]+(?:[^\W\d_]\.|[^\W\d_][^\W\d_'’.\-]*))+$"
@@ -750,10 +772,27 @@ def _online(block_body: str) -> tuple[dict, dict] | None:
     spans = {"url": (match.start(), match.start() + len(online["url"]))}
     head = block_body[: match.start()].rstrip()
     line_start = head.rfind("\n") + 1
-    note = _URL_NOTE_RE.search(head[line_start:])
+    prefix = head[line_start:]
+    note = _URL_NOTE_RE.search(prefix)
     if note:
         online["note"] = _flat(note.group(1))
         spans["note"] = (line_start + note.start(1), line_start + note.end(1))
+        return online, spans
+    # Plain-text label on the same line ("Online: https://...") or the line
+    # immediately above (at most one blank line between label and URL, e.g.
+    # "Published online:\nhttps://...", page 1685; "Title page and contents
+    # published online:\n\nhttp://...", page 5167).
+    between_newlines = block_body[len(head) : match.start()].count("\n")
+    if between_newlines <= 2:
+        stripped = prefix.lstrip()
+        plain = _PLAIN_URL_NOTE_RE.match(stripped)
+        if plain and _ONLINE_LABEL_CUE_RE.search(plain.group(1)):
+            lead = len(prefix) - len(stripped)
+            online["note"] = _flat(plain.group(1))
+            spans["note"] = (
+                line_start + lead + plain.start(1),
+                line_start + lead + plain.end(1),
+            )
     return online, spans
 
 
@@ -912,10 +951,11 @@ def _contributions(section_text: str) -> list[tuple[dict, dict]]:
                     at + pages.start(1),
                     at + pages.end(1),
                 )
-                numbers = [int(n) for n in _PAGE_NUMBER_RE.findall(pages.group(1))]
-                if numbers:
-                    scope["pageStart"] = numbers[0]
-                    scope["pageEnd"] = numbers[-1]
+                if _ARABIC_PAGES_RE.fullmatch(scope["pages"]):
+                    numbers = [int(n) for n in _PAGE_NUMBER_RE.findall(pages.group(1))]
+                    if numbers:
+                        scope["pageStart"] = numbers[0]
+                        scope["pageEnd"] = numbers[-1]
                 remainder = _TRAILING_NOTE_RE.match(line[pages.end() :])
                 after_pages = pages.end()
                 line = line[: pages.start()].strip()
@@ -943,8 +983,28 @@ def _contributions(section_text: str) -> list[tuple[dict, dict]]:
                 if credits:
                     scope["credits"] = credits
             else:
-                title = _flat(line)
-                spans["title"] = (at, at + len(line))
+                tail_note = _CONTRIBUTION_NOTE_TAIL_RE.match(line)
+                tail_credits = _credits(tail_note.group(3)) if tail_note else []
+                if tail_note and tail_credits:
+                    title = _flat(tail_note.group(1))
+                    spans["title"] = (at, at + tail_note.end(1))
+                    scope["note"] = _flat(tail_note.group(2))
+                    spans["note"] = (
+                        at + tail_note.start(2),
+                        at + tail_note.end(2),
+                    )
+                    combined = _credits(f"[{tail_note.group(2)}]")
+                    for cr in tail_credits:
+                        if cr not in combined:
+                            combined.append(cr)
+                    scope["credits"] = combined
+                    spans["credits"] = (
+                        at + tail_note.start(2),
+                        at + tail_note.end(3),
+                    )
+                else:
+                    title = _flat(line)
+                    spans["title"] = (at, at + len(line))
             contribution = {"title": title, **scope} if title else scope
             if contribution:
                 contributions.append((contribution, spans))
@@ -1231,7 +1291,7 @@ def _attach_contributions(
     record the pagination flag of each contents list against its extent."""
     last_contents_start: dict[int, int] = {}
     for section in sections:
-        if section["heading"].strip().lower() != "contents":
+        if not _CONTENTS_HEADING_RE.match(section["heading"].strip()):
             continue
         owner = None
         for start, end, publication in publications:
@@ -1247,9 +1307,8 @@ def _attach_contributions(
             text, prev_start, section["start"]
         ):
             continue
-        readings = _contributions(
-            _contents_text(text[section["start"] : section["end"]])
-        )
+        contents_slice = _contents_text(text[section["start"] : section["end"]])
+        readings = _contributions(contents_slice)
         if not readings:
             continue
         last_contents_start[id(publication)] = section["start"]
@@ -1262,6 +1321,20 @@ def _attach_contributions(
                     section["start"] + part_end,
                 )
             listed.append(contribution)
+        if "online" not in publication:
+            list_matches = list(_LIST_BLOCK_RE.finditer(contents_slice))
+            if list_matches:
+                tail_start = list_matches[-1].end()
+                tail_text = contents_slice[tail_start:]
+                if not _SEE_BOUNDARY_RE.search(tail_text):
+                    online_read = _online(tail_text)
+                    if online_read:
+                        _put(publication, "online", online_read[0])
+                        for part_key, (os, oe) in online_read[1].items():
+                            publication["_regions"][("online", part_key)] = (
+                                section["start"] + tail_start + os,
+                                section["start"] + tail_start + oe,
+                            )
         contributions = [contribution for contribution, _ in readings]
         # A set can paginate its volumes continuously (page 363) or anew (page
         # 1875), so the contents fit if they fit either extent.
@@ -1332,6 +1405,22 @@ def _build_publication(
         )
     for key in ("imprint", "publisher", "places", "imprints"):
         regions[(key,)] = imprint_span
+    if len(pairs) > 1 and imprint:
+        raw_imp = block[imprint_span[0] - start : imprint_span[1] - start]
+        seg_spans: list[tuple[int, int]] = []
+        cursor = 0
+        for sep in re.finditer(r"\s+/\s+", raw_imp):
+            seg_spans.append((imprint_span[0] + cursor, imprint_span[0] + sep.start()))
+            cursor = sep.end()
+        seg_spans.append((imprint_span[0] + cursor, imprint_span[1]))
+        if len(seg_spans) == len(pairs):
+            for idx, seg_span in enumerate(seg_spans):
+                regions[("imprints", idx)] = seg_span
+            for p_idx, place_val in enumerate(places):
+                for idx, pair in enumerate(pairs):
+                    if pair.get("place") == place_val:
+                        regions[("places", p_idx)] = seg_spans[idx]
+                        break
     series = _series(masked_body)
 
     publication: dict = {

@@ -57,13 +57,13 @@
     },
     "page_count": {
       "total_entries": 4758,
-      "extracted": 1609,
-      "correct": 1609,
+      "extracted": 1615,
+      "correct": 1615,
       "correct_fallback": 0,
       "false_positive": 0,
       "false_negative": 0,
       "rule_gap": 0,
-      "coverage": 33.8,
+      "coverage": 33.9,
       "precision": 100.0
     }
   },
@@ -1194,7 +1194,7 @@
           "status": "correct"
         },
         "page_count": {
-          "extracted": 575,
+          "extracted": 639,
           "in_raw": true,
           "status": "correct"
         }
@@ -1318,6 +1318,11 @@
         },
         "location": {
           "extracted": "Frankfurt am Main",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "page_count": {
+          "extracted": 212,
           "in_raw": true,
           "status": "correct"
         }
@@ -18506,6 +18511,11 @@
           "extracted": "Taiyuan/Xi'an",
           "in_raw": true,
           "status": "correct"
+        },
+        "page_count": {
+          "extracted": 703,
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -19146,6 +19156,11 @@
         },
         "translator": {
           "extracted": "Vilma Jürisalu",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "page_count": {
+          "extracted": 507,
           "in_raw": true,
           "status": "correct"
         }
@@ -60136,6 +60151,11 @@
         },
         "translator": {
           "extracted": "Will Stone",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "page_count": {
+          "extracted": 216,
           "in_raw": true,
           "status": "correct"
         }
@@ -109210,6 +109230,11 @@
         "translator_false_negative": {
           "detected_in_raw": "Stefan Zweig",
           "note": "translator found in raw but not in output"
+        },
+        "page_count": {
+          "extracted": 466,
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -112806,6 +112831,11 @@
         "translator_false_negative": {
           "detected_in_raw": "Stefan Zweig",
           "note": "translator found in raw but not in output"
+        },
+        "page_count": {
+          "extracted": 466,
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },

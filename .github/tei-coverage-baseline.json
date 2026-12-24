@@ -1,0 +1,214 @@
+{
+  "measuredOn": "2026-12-24",
+  "note": "Committed TEI source-text coverage baseline (Aufgabe 2). Measures word-character coverage inside <standOff>/<quote> via @source segs and string-range pointers, not factual accuracy. Lowering coveredWordChars or raising missed_contents_or_citations / unclassified_residual fails tests/test_tei_coverage.py.",
+  "totals": {
+    "pages": 4758,
+    "totalWordChars": 3926202,
+    "coveredWordChars": 1548340,
+    "uncoveredWordChars": 2377862,
+    "coveredPct": 39.44,
+    "uncoveredPct": 60.56
+  },
+  "byPageKind": {
+    "author-page": {
+      "pages": 1191,
+      "totalWordChars": 789548,
+      "coveredWordChars": 111818,
+      "uncoveredWordChars": 677730,
+      "coveredPct": 14.16
+    },
+    "edition-page": {
+      "pages": 3044,
+      "totalWordChars": 2377815,
+      "coveredWordChars": 1071315,
+      "uncoveredWordChars": 1306500,
+      "coveredPct": 45.05
+    },
+    "other": {
+      "pages": 222,
+      "totalWordChars": 127013,
+      "coveredWordChars": 8524,
+      "uncoveredWordChars": 118489,
+      "coveredPct": 6.71
+    },
+    "undetermined": {
+      "pages": 118,
+      "totalWordChars": 86952,
+      "coveredWordChars": 31983,
+      "uncoveredWordChars": 54969,
+      "coveredPct": 36.78
+    },
+    "work-hub": {
+      "pages": 183,
+      "totalWordChars": 544874,
+      "coveredWordChars": 324700,
+      "uncoveredWordChars": 220174,
+      "coveredPct": 59.59
+    }
+  },
+  "categories": {
+    "exported_credit_labels": {
+      "wordChars": 61478,
+      "lines": 3701,
+      "pctOfUncovered": 2.59,
+      "pctOfTotal": 1.57
+    },
+    "structural_headings_and_glue": {
+      "wordChars": 81059,
+      "lines": 18189,
+      "pctOfUncovered": 3.41,
+      "pctOfTotal": 2.06
+    },
+    "author_page_unsegmented": {
+      "wordChars": 580110,
+      "lines": 5305,
+      "pctOfUncovered": 24.4,
+      "pctOfTotal": 14.78
+    },
+    "other_and_undetermined_pages": {
+      "wordChars": 88341,
+      "lines": 971,
+      "pctOfUncovered": 3.72,
+      "pctOfTotal": 2.25
+    },
+    "reprint_and_impression_history": {
+      "wordChars": 267001,
+      "lines": 4553,
+      "pctOfUncovered": 11.23,
+      "pctOfTotal": 6.8
+    },
+    "translations_section_remainder": {
+      "wordChars": 63034,
+      "lines": 1429,
+      "pctOfUncovered": 2.65,
+      "pctOfTotal": 1.61
+    },
+    "secondary_lit_and_reviews": {
+      "wordChars": 206080,
+      "lines": 2279,
+      "pctOfUncovered": 8.67,
+      "pctOfTotal": 5.25
+    },
+    "multivolume_subdivisions": {
+      "wordChars": 24677,
+      "lines": 380,
+      "pctOfUncovered": 1.04,
+      "pctOfTotal": 0.63
+    },
+    "correspondence_and_letter_lists": {
+      "wordChars": 64513,
+      "lines": 893,
+      "pctOfUncovered": 2.71,
+      "pctOfTotal": 1.64
+    },
+    "archival_and_auction_notes": {
+      "wordChars": 24598,
+      "lines": 133,
+      "pctOfUncovered": 1.03,
+      "pctOfTotal": 0.63
+    },
+    "see_crossrefs": {
+      "wordChars": 42172,
+      "lines": 821,
+      "pctOfUncovered": 1.77,
+      "pctOfTotal": 1.07
+    },
+    "editorial_and_physical_notes": {
+      "wordChars": 309165,
+      "lines": 4373,
+      "pctOfUncovered": 13.0,
+      "pctOfTotal": 7.87
+    },
+    "missed_contents_or_citations": {
+      "wordChars": 497402,
+      "lines": 6991,
+      "pctOfUncovered": 20.92,
+      "pctOfTotal": 12.67
+    },
+    "unclassified_residual": {
+      "wordChars": 68232,
+      "lines": 2068,
+      "pctOfUncovered": 2.87,
+      "pctOfTotal": 1.74
+    }
+  },
+  "sentinels": {
+    "40": {
+      "pageKind": "work-hub",
+      "totalWordChars": 2039,
+      "coveredWordChars": 795,
+      "uncoveredWordChars": 1244,
+      "categories": {
+        "exported_credit_labels": 23,
+        "missed_contents_or_citations": 270,
+        "reprint_and_impression_history": 534,
+        "secondary_lit_and_reviews": 214,
+        "structural_headings_and_glue": 101,
+        "translations_section_remainder": 24,
+        "unclassified_residual": 78
+      }
+    },
+    "912": {
+      "pageKind": "edition-page",
+      "totalWordChars": 3768,
+      "coveredWordChars": 2362,
+      "uncoveredWordChars": 1406,
+      "categories": {
+        "editorial_and_physical_notes": 498,
+        "exported_credit_labels": 126,
+        "missed_contents_or_citations": 351,
+        "secondary_lit_and_reviews": 330,
+        "structural_headings_and_glue": 101
+      }
+    },
+    "1685": {
+      "pageKind": "edition-page",
+      "totalWordChars": 1366,
+      "coveredWordChars": 862,
+      "uncoveredWordChars": 504,
+      "categories": {
+        "editorial_and_physical_notes": 238,
+        "exported_credit_labels": 72,
+        "missed_contents_or_citations": 126,
+        "structural_headings_and_glue": 52,
+        "unclassified_residual": 16
+      }
+    },
+    "4992": {
+      "pageKind": "edition-page",
+      "totalWordChars": 1407,
+      "coveredWordChars": 942,
+      "uncoveredWordChars": 465,
+      "categories": {
+        "editorial_and_physical_notes": 191,
+        "exported_credit_labels": 192,
+        "see_crossrefs": 30,
+        "structural_headings_and_glue": 44,
+        "unclassified_residual": 8
+      }
+    },
+    "5167": {
+      "pageKind": "edition-page",
+      "totalWordChars": 642,
+      "coveredWordChars": 545,
+      "uncoveredWordChars": 97,
+      "categories": {
+        "editorial_and_physical_notes": 35,
+        "exported_credit_labels": 12,
+        "structural_headings_and_glue": 32,
+        "unclassified_residual": 18
+      }
+    },
+    "6527": {
+      "pageKind": "edition-page",
+      "totalWordChars": 637,
+      "coveredWordChars": 449,
+      "uncoveredWordChars": 188,
+      "categories": {
+        "editorial_and_physical_notes": 124,
+        "exported_credit_labels": 16,
+        "structural_headings_and_glue": 48
+      }
+    }
+  }
+}

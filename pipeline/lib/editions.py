@@ -69,12 +69,14 @@ MULTI_VOLUME_PAGE_COUNT_RE = re.compile(
 # Multi-section Arabic pagination joined by '/' ("8/343/9p.", page 824;
 # "(1)/627/37/(1)p.", page 2525; "8/342/(1)p.", page 824). Every bare Arabic
 # segment counts numbered pages; parenthesized segments stay unnumbered.
-SLASH_PAGE_COUNT_RE = re.compile(r"(?<!\()\b(\d+(?:/\d+)+)(?:/\(\d+\))*p\.")
+SLASH_PAGE_COUNT_RE = re.compile(
+    r"(?<!\()\b(\d+(?:/\d+)+)(?:/\(\d+\))*p(?:\.|(?=[,;/\s]|$))"
+)
 # Edition-block page counts: N of 'N/(M)p.' is the numbered-page component,
 # deliberately NOT the summed total that verify.py derives with
 # lib/patterns.PARENS_PAGE_RE. Same notation, different question — kept as
 # separate grammars with this pointer instead of a false unification.
-STANDARD_PAGE_COUNT_RE = re.compile(r"(?<!\()\b(\d+)(?:/\(\d+\))*p\.")
+STANDARD_PAGE_COUNT_RE = re.compile(r"(?<!\()\b(\d+)(?:/\(\d+\))*p(?:\.|(?=[,;/\s]|$))")
 # Prefatory pages counted apart before the numbered pages, in roman numerals or
 # unnumbered ("xi/237/(1)p.", page 892; "(4)/382p.", page 6416). They belong to
 # the raw extent notation; the numbered count stays the arabic one. "Vol. I/"
@@ -89,9 +91,11 @@ PUBLISHER_PERIOD_RE = re.compile(
     re.IGNORECASE,
 )
 STRUCTURAL_SECTION_RE = re.compile(
-    r"^'''\s*(Contents|Anhang|Appendix|Photographs|Some excerpts|Excerpts|"
-    r"Related topics|Translations|Original Manuscripts|Volumes|Individual Stories|"
-    r"First printing|New edition|Page Proofs|German|Note|See)\s*:?[\s']*$",
+    r"^(?:'''\s*(?:Contents|Contains(?:\s+[^'\n:]{0,60})?|"
+    r"[^'\n:\[\]]{1,40}\s*\[Contents\]|Anhang|Appendix(?:es)?|Photographs|"
+    r"Some excerpts|Excerpts|Related topics|Translations|Original Manuscripts|"
+    r"Volumes|Individual Stories|First printing|New edition|Page Proofs|German|"
+    r"Note|See)\s*:?[\s']*|[ \t]*Contents\s*:[ \t]*)$",
     re.IGNORECASE,
 )
 

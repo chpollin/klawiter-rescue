@@ -14,7 +14,7 @@
   },
   "frozenResultCount": 3905,
   "workingResultCount": 0,
-  "cacheMissCount": 370,
+  "cacheMissCount": 368,
   "networkCallsAllowed": false,
   "networkCallsMade": false,
   "rejectedCachedValues": 2034,

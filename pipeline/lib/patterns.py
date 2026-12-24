@@ -372,7 +372,9 @@ _UNDATED_NO_IMPRINT_PUB_RE = re.compile(
     re.MULTILINE,
 )
 # Multi-section Arabic pagination ("8/343/9p.", "(1)/627/37/(1)p.", page 2525).
-_SLASH_PAGE_COUNT_RE = re.compile(r"(?<!\()\b(\d+(?:/\d+)+)(?:/\(\d+\))*p\.")
+_SLASH_PAGE_COUNT_RE = re.compile(
+    r"(?<!\()\b(\d+(?:/\d+)+)(?:/\(\d+\))*p(?:\.|(?=[,;/\s]|$))"
+)
 
 # Page count patterns: numbered extents only ("500p.", "253/(2)p.", "38p").
 # Citation locators ("p. N", "pp. N", "pp. N-M") are deliberately excluded,
@@ -382,7 +384,9 @@ PAGE_COUNT_PATTERNS = [
     re.compile(
         r"(?<!\()\b(\d{1,5})\s*(?:pp?\.|pages?|Seiten|S\.)", re.IGNORECASE
     ),  # 500p. (standard)
-    re.compile(r"(?<!\()\b(\d{1,5})(?:/\(\d+\))+\s*p\.", re.IGNORECASE),  # 253/(2)p.
+    re.compile(
+        r"(?<!\()\b(\d{1,5})(?:/\(\d+\))+\s*p(?:\.|(?=[,;/\s]|$))", re.IGNORECASE
+    ),  # 253/(2)p.
     re.compile(r"(?<!\()\b(\d{1,5})\s*p\b"),  # 38p
 ]
 

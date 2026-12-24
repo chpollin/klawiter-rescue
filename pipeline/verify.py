@@ -86,7 +86,7 @@ def page_count_in_content(page_count, content):
         if sum(int(p.split("/")[0]) for p in parts) == pc:
             return True
     for m in SLASH_PAGE_COUNT_RE.finditer(content):
-        if sum(int(p) for p in m.group(1).split("/")) == pc:
+        if max(int(p) for p in m.group(1).split("/")) == pc:
             return True
     return False
 

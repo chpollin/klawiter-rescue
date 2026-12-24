@@ -4326,7 +4326,7 @@
       ],
       "inLanguage": "de",
       "languageName": "German",
-      "numberOfPages": 575,
+      "numberOfPages": 639,
       "categories": [
         "Collected and Selected Works",
         "Historical Studies / Volumes (German)"
@@ -4880,6 +4880,7 @@
       ],
       "inLanguage": "de",
       "languageName": "German",
+      "numberOfPages": 212,
       "categories": [
         "Collected and Selected Works",
         "Fiction / Volumes (German)"
@@ -4931,6 +4932,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -73687,6 +73692,7 @@
       },
       "inLanguage": "zh",
       "languageName": "Chinese",
+      "numberOfPages": 703,
       "categories": [
         "Fiction / Volumes (Chinese)",
         "Historical Studies / Volumes (Chinese)"
@@ -73737,6 +73743,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -75929,6 +75939,7 @@
       },
       "inLanguage": "et",
       "languageName": "Estonian",
+      "numberOfPages": 507,
       "translator": {
         "@id": "klawiter:person/Vilma%20J%C3%BCrisalu",
         "@type": "schema:Person",
@@ -75959,6 +75970,10 @@
         },
         {
           "provenanceField": "translator",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -239443,6 +239458,7 @@
       ],
       "inLanguage": "en",
       "languageName": "English",
+      "numberOfPages": 216,
       "translator": {
         "@id": "klawiter:person/Will%20Stone",
         "@type": "schema:Person",
@@ -239495,6 +239511,10 @@
         },
         {
           "provenanceField": "translator",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -436889,6 +436909,7 @@
       ],
       "inLanguage": "de",
       "languageName": "German",
+      "numberOfPages": 466,
       "categories": [
         "Poetry / Volumes (German)",
         "Translations by Zweig"
@@ -436916,6 +436937,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -450185,6 +450210,7 @@
         "München",
         "Berlin"
       ],
+      "numberOfPages": 466,
       "categories": [
         "Translations by Zweig"
       ],
@@ -450207,6 +450233,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {

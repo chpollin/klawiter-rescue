@@ -4,11 +4,11 @@
     "candidates.json": "33068d1811fd23e871592dd45fd9b4e39a93574a42dbc47aefe1fa400b0c9257",
     "contested-claims.json": "cd1358a13695f10a408b76a167d054bacae6115c21af538e7bdbc24bed6cbc27",
     "decisions.json": "ae86fbdb61a3c6f13fe7d95bb70e892e95ae4a0cf8a508aa192d125490d399e2",
-    "earl.jsonld": "cd82bda353c23b24a634d1103e5a28bfa7e162ee93959a00ca88e2262a7fb56d",
-    "provenance.jsonld": "20732f43d48be6704413037de009573664a42eda70d2a09bee04bc14fd343cc3",
+    "earl.jsonld": "7460fe9fd5fcd93d80389c0c86108600a8e33bcfabed30c576ec4625410776fa",
+    "provenance.jsonld": "e02fd8d0f8a425156a9bcbf5614024437f22e61fe9ab516521693e803d7ad768",
     "publishable-links.json": "625c7ea9bb41e1ae31168d570c6100b51514825dace1f367894e15ed1fac2fd6",
     "review-queue.json": "a6c931d73bfc6cfe7dad9e72004ba639ca77240a0468a2b881906e0078fd5c26",
-    "validation-report.json": "37f74c2a48adc275520848c6c58ef9664ad7fa23165ecd93f453598fb6a671da"
+    "validation-report.json": "a782c282607db2e0316c56770bf20e4964e7fcc43e49d5cbadca9b65d57b2f99"
   },
   "codeSha256": "85d5e25cdd9386505e861a387a06fcb0bf9cd9603d4af15abdb5c27ebdf7f7f0",
   "counts": {
@@ -37,7 +37,7 @@
     "path": "docs/data/reconciliation.json",
     "sha256": "a0f13b1ee3e0e96b8d7cd619362a9b63bde4eec89c2115fbe9b2cefda40bd4a1"
   },
-  "generatedAt": "2026-12-23T21:49:20.722049+00:00",
+  "generatedAt": "2026-12-24T08:17:31.066539+00:00",
   "inputs": {
     "agent-decisions": {
       "path": "data/reconciliation/agent-decisions.json",
@@ -49,7 +49,7 @@
     },
     "classified-source": {
       "path": "data/intermediate/04_classified.csv",
-      "sha256": "d6c1719a892ed23d7af6283da7ff85c4beb6cf7e015f97f1591b0564c78c2bcd"
+      "sha256": "ee9f7dee03655e12432dfbf06dd63ac82ae3d7a246984b4476d41134a5ced3c9"
     },
     "edition-modeling-decisions": {
       "path": "data/reconciliation/edition-modeling-decisions.json",
@@ -57,7 +57,7 @@
     },
     "editions": {
       "path": "data/output/editions/work-editions.jsonld",
-      "sha256": "7eaec56d72b4f3b4e6bbc6457175dc3839c0a10b727b3d5fa2504d3de50e152f"
+      "sha256": "aef3c61f24b5c6b359decdf6afdddcf4f5f2bbb6a2575a174190a6e70634ab59"
     },
     "location-decisions": {
       "path": "data/reconciliation/location-decisions.json",
