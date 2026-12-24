@@ -63,7 +63,7 @@ node pipeline/print_volumes/viewer/check_review.mjs
 
 `knowledge/testing.md`, Check Commands, owns this list and explains the order, each flag and the browser smoke test `smoke.mjs` with its trial server.
 
-Gate 1 must pass SHACL, exact selectors and hashes, stable IDs, complete queue, claim contract and deterministic rebuild. Gate 2 must pass decision separation, contested claims, input hashes, JSON-LD and frontend projection as well as deterministic rebuild. Known semantic failures are documented and stay visible through fixed expectations.
+Gate 1 must pass SHACL, exact selectors and hashes, stable IDs, complete queue, claim contract and deterministic rebuild. Gate 2 must pass decision separation, contested claims, input hashes, JSON-LD and frontend projection as well as deterministic rebuild. Known semantic failures are documented and stay visible through fixed expectations. `data/schema/README.md` registers the three active production SHACL contracts (`work-edition-shapes.ttl`, `flat-shapes.ttl`, `szd-pilot-shapes.ttl` for `pipeline/szd_preflight.py`) separately from the four frozen local research pilots.
 
 ## Print Strand
 

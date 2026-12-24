@@ -379,6 +379,21 @@ The comparison counts Wiki main-namespace edition pages typed `schema:Book` in t
 
 The data hold one exact field mask and one period per observation, including an explicit unknown-period group. Summing periods reproduces the existing book-field patterns. Period shares use the full source denominator. Field shares and patterns use the selected source and period denominator. Periods describe source composition over unequal spans. The Explorer preserves the Wiki page and print object units across the comparison.
 
+## Extraction quality, text coverage and schema contracts
+
+Three empirical measurement layers govern Wiki extraction quality and must stay distinct in reporting and decisions (distilled from the 2026-12-24 audits):
+
+| Layer | Executable / empirical artefact | What it measures | What it does not prove |
+|---|---|---|---|
+| Structural invariants | `pipeline/publication_audit.py`, `tests/test_record_invariants.py`, `tests/test_contradiction_fixes.py` | Internal contradictions across all publications (extent overruns, multi-volume bounds, source-conditioned empty imprints, place distinct from publisher) | Factual accuracy where no internal contradiction exists |
+| Source-text coverage | `pipeline/tei_coverage.py`, `tests/test_tei_coverage.py`, `.github/tei-coverage-baseline.json` | Share of source word characters mapped into structured TEI values vs intentionally unparsed full text partitioned across 14 deterministic domain categories (reprint lists, holdings, contents, notes, cross-references, headerless author-page entries, etc.) | Extraction error rate (intentionally unparsed prose is not a defect) |
+| Double-blind agent sampling | [agent-audit.md](../snapshots/data-review-2026-12-24/agent-audit.md) (`snapshots/data-review-2026-12-24/agent-audit.json`) | Per-field wrong and missing rates with 95% Wilson confidence intervals on fresh, non-development pages, judged independently by two agents | Scholarly confirmation (agent verdicts remain proposals until human cross-check) |
+
+RDF and SHACL validation likewise separates two distinct contract tiers registered in [data/schema/README.md](../data/schema/README.md):
+
+- Three active production contracts govern live outputs: `work-edition-shapes.ttl` (Gate 1/2 canonical Work/Edition graph), `flat-shapes.ttl` (derived flat `klawiter.jsonld`), and `szd-pilot-shapes.ttl` (the `o:szd.klawiter` GAMS search RDF emitted by `szd-TORDF.xsl`, aligned with `SZDO` v2.1.0 on `szdo:Manifestation`, active `szdo:name` and typed `szdo:Person`/`szdo:Organisation` contributor nodes while retaining GAMS v0.x literal `pubPlace`/`publisher` and `sh` language fallback).
+- Four frozen local research pilots (`szd-pilot-standard-shapes.ttl`, `role-pilot-shapes.ttl`, `curation-212-shapes.ttl`, `curation-529-shapes.ttl`) stay pinned by unit tests as exploratory prototypes and do not govern production delivery.
+
 ## Canonical evidence
 
 [Status](status.md) links current counts and open work; [Testing](testing.md) defines what the evidence proves. Quality population, source occurrence, semantic correctness, complete modelling and user acceptance are separate measurements. The pair comparison selects cases by text similarity, title and year. Several pairs may cite the same Wiki page, so the selection profile counts distinct pages. The profile's change across selection stages describes the resulting subset. A corpus-wide accuracy estimate requires independently reviewed cases, including cases with no proposed match.

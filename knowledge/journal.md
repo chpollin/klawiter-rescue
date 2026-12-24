@@ -44,6 +44,13 @@ Open decisions and code fixes from the 2026-12-24 Wiki delivery, blind audit and
 
 ## Entries
 
+### 2026-12-24 — Promptotyping `distill` (quality layers, schema contracts and SZD delivery requirements)
+
+- Trigger: operator invocation of `/promptotyping curate and distill` following the 2026-12-24 contradiction audit, TEI coverage partition, two-agent blind audit, schema consolidation (`30edab9`) and `curate review` (`f502438`).
+- Target: [Data and model](data.md#extraction-quality-text-coverage-and-schema-contracts), [Specification](specification.md#szd-delivery-and-verification-stories-proposals-agent-2026-12-24), [CLAUDE.md](../CLAUDE.md).
+- Result: distilled the three distinct extraction-quality measurement layers (corpus-wide structural invariants, 14-category source-text coverage partition, and double-blind two-agent sampling as proposals) and the two SHACL contract tiers (three active production contracts vs four frozen local research pilots) into `data.md`. Distilled three proposed scholar-/operator-centred requirements (`R18` author-page `<standOff>` discovery in SZD, `R19` unified RDFLib preflight/read-back contract for `041254c`+, and `R20` fail-closed regression suite without silent skips or timeouts) with observable acceptance criteria into `specification.md`. Routed `CLAUDE.md` to `data/schema/README.md` so future sessions separate active contracts from frozen pilots immediately.
+- Evidence: mechanical link and anchor check across `knowledge/` (`0` broken links in declarative docs and recent journal entries) and `git diff --check`. Open: operator adoption of proposed requirements `R18`–`R20`.
+
 ### 2026-12-24 — Promptotyping `curate` (against the project and fresh-context review)
 
 - Trigger: operator invocation of `/promptotyping curate` after the SHACL schema consolidation (`30edab9`) and `SZD` ontology remediation (`5213f05a`).
