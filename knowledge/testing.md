@@ -12,7 +12,7 @@ language: en
 version: 1.2
 tags: [testing, validation, quality, evidence]
 created: 2026-04-01
-updated: 2026-12-23
+updated: 2026-12-24
 authors: [Christopher Pollin]
 template:
   name: Vorlage Testing
@@ -183,7 +183,7 @@ Frontend, canonical JSON-LD and classified rows are shared session fixtures. Sem
 
 ### Invariants over all records
 
-`tests/test_record_invariants.py` checks every published record, not a sample: every LLM value occurs as a whole word in its source; flat year, publisher and extent agree with the first publication wherever a publication layer exists; a publisher is no editor credit, pronoun or sentence opening; a year lies between 1897 and the last revision year of the dump; the translations list keeps every language heading of its section; every regex value survives a round trip to the raw dump text; no published string carries a dump escape, U+FFFD or a C0 control character. Known exceptions are listed by page identifier with a reason, never as a count, so a new case fails and a repaired one must leave the list. `tests/test_record_regressions.py` holds the real-record cases of each defect class, with source texts in `tests/record_sources.json` checked against the dump. A further test forbids carriage returns in tracked evidence files, since a manifest hash taken on a Windows working copy cannot be reproduced from a clean checkout.
+`tests/test_record_invariants.py` checks every published record, not a sample: every LLM value occurs as a whole word in its source; flat year, publisher and extent agree with the first publication wherever a publication layer exists; a publisher is no editor credit, pronoun or sentence opening; a year lies between 1897 and the last revision year of the dump; the translations list keeps every language heading of its section; every regex value survives a round trip to the raw dump text; no published string carries a dump escape, U+FFFD or a C0 control character; contents pagination does not exceed the stated extent by more than 30 pages (outside three source-verified typo/folio exceptions); no publication duplicates its edition statement as a note or equates place and publisher. Known exceptions are listed by page identifier with a reason, never as a count, so a new case fails and a repaired one must leave the list. `tests/test_record_regressions.py`, `tests/test_contradiction_fixes.py` and `tests/test_uncaptured_fixes.py` hold the real-record cases of each defect class, with source texts checked against the dump. `pipeline/lib/tei_coverage.py` and `tests/test_tei_coverage.py` measure exact word-character coverage of `<standOff>/<quote>` in TEI, classify uncovered lines into 14 deterministic domain categories and guard `.github/tei-coverage-baseline.json` against coverage regressions or new uncaptured gaps. `tests/records_view.test.js`, `tests/edit_session.test.js` and `tests/test_tei_export.py` additionally cover list filters, `year-desc` sorting, pagination, full-result batch BibTeX export, `localStorage` session persistence, cancel-after-export retention and complete TEI export on pages with more than 31 publications. A further test forbids carriage returns in tracked evidence files, since a manifest hash taken on a Windows working copy cannot be reproduced from a clean checkout.
 
 The review round of 2026-10-23 is the reason for this layer: eight defects found by reviews had passed every unit test, because the tests used shortened or synthetic strings, asserted current behaviour, or ratcheted counts that a fix commit could raise. Coverage baselines now fail on movement in both directions beyond a small tolerance unless a reviewed update is recorded.
 
@@ -195,7 +195,7 @@ The location review examined the remaining low-scored cases independently. Confi
 
 Agentic decisions are traceable through reviewer, input hash, result and evidence file. They are proposals by agent review and confirm nothing (2026-10-24). A later external expert review is additional validation.
 
-The ratio of corrections to reviewed values is no evidence of success, and the wiki curation is evaluated qualitatively against the source. Correctness figures arise only where persons decide on a frozen sample under rules fixed in advance, as in the print strand ([Merged bibliography](print-wiki-merge.md), Measurement).
+The ratio of corrections to reviewed values is no evidence of success, and the wiki curation is evaluated qualitatively against the source. Correctness figures arise only where persons decide on a frozen sample under rules fixed in advance, as in the print strand ([Merged bibliography](print-wiki-merge.md), Measurement). On 2026-12-24, two independent blind agents audited a stratified sample of 50 publications on fresh pages (excluding 388 rule-development, fixture and earlier-review pages; [agent-audit.md](../snapshots/data-review-2026-12-24/agent-audit.md)), establishing agent-review per-field rates with 95% Wilson confidence intervals and a 10-publication cross-check list for human review; these remain agent proposals until checked by persons.
 
 ## Semantic Sample
 

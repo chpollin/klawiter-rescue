@@ -9,7 +9,7 @@ method:
 status: maintained
 language: en
 created: 2026-09-05
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Current project status
@@ -17,6 +17,21 @@ updated: 2026-12-23
 The Wiki bibliography has been public on Stefan Zweig Digital since the operator's direct production ingest of 2026-12-19. A newer delivery file waits for its ingest, and three things on the server are open. The file, the read-back and the open points stand in the next section, the order of the operator's steps in [Plan](plan.md) under D4. The print strand, Wiki/print merge and human verification round are deferred under the operator decision of 2026-12-18 ([Governance](governance.md#operator-principles)).
 
 This snapshot records the current verified evidence and its limits. [Plan](plan.md) owns milestones, [Governance](governance.md) owns acceptance, and [Journal](journal.md) records the chronological work and open findings.
+
+## Wiki-only SZD delivery on 24 December 2026
+
+The delivery file is `SZD/data/Klawiter/SZDKLA.xml` on `master` (`2d36f52b`, not pushed), exported in a fresh clone from `4854c75` with `sha256: bffc6b779d83f537e4e837c5813cbb08fe99436c5bfbddb350c069ac3223798a` in its LF form. It keeps all 5,054 `SZDKLA.<page>.<n>` identifiers unchanged against the previous delivery (`d99771d3...`) and updates 350 publications (125 extents, 121 contributions lists, 116 online links or labels, 12 notes, 8 publishers and 5 places) after the contradiction fixes and overlooked-field recoveries of 23–24 December. The 29 publications that remain without a title wait for a person's decision in the local [title review](../data/corrections/README.md#missing-publication-titles).
+
+| Check on 24 December | Result |
+|---|---|
+| Fresh-clone full pipeline and `CLAUDE.md` suite | passed: `test_source_inventory.py` green, `1,251` regular tests + `record_coverage.test.js` (`3/3` individually), `171` semantic tests, Ruff lint and format, `verify_committed_evidence.py` |
+| `pipeline/szd_preflight.py` in a fresh clone | passed: 18 TEI checks including pinned `tei_all` 4.12.0, SZD data gate (`0` findings), DE and EN HTML renders (`SZDKLA.212.1`), RDF with 5,054 manifestations and 45,247 triples (`shacl: conforms`) |
+| `SZD/scripts/check_data.py` on the placed file | exit 0, 0 unexpected, 0 findings on `SZDKLA.xml` |
+| TEI source-text coverage baseline (`.github/tei-coverage-baseline.json`) | `39.44%` covered (`1,548,340 / 3,926,202` word chars); `60.56%` uncovered partitioned across 14 deterministic domain categories (`tests/test_tei_coverage.py`) |
+| Independent two-agent blind audit (`snapshots/data-review-2026-12-24/agent-audit.md`) | agent review on 50 fresh publications (388 pages excluded): `98.29%` agreement (Cohen's kappa `0.958`); across 6 core fields `2.33%` wrong (`7/300`, 95% Wilson CI `1.13–4.74%`), `3.00%` missing (`9/300`), `5.33%` combined (`16/300`, 95% CI `3.31–8.49%`); proposals only, not human confirmed |
+| Public GAMS state (`o:szd.klawiter`, `query:szd.fulltext`, live search) | unchanged from 23 December; awaits operator D4 steps and GAMS HTTP 500 check |
+
+The preflight ran against a scratch checkout of `gams-www` refreshed from all 22 publicly served `https://gams.uni-graz.at/szd/szd-*.xsl` stylesheets on 2026-12-24 (content identical to local `e2b13a5`) and a clean clone of `SZD@2bb27d22`. The leak check of `p14_gate.py` was not performed because local print data are absent on this machine.
 
 ## Wiki-only SZD delivery on 23 December 2026
 
@@ -66,9 +81,9 @@ Figures below come from the regenerated production artifacts (`data/output/quali
 | Title (`name`) | 4,757 | 100.0% |
 | Year (`datePublished`) | 4,415 | 92.8% |
 | Language (`inLanguage`) | 4,560 | 95.8% |
-| Place (`locationCreated`) | 3,641 | 76.5% |
-| Publisher (`publisher`) | 1,942 | 40.8% |
-| Numbered extent (`numberOfPages`) | 1,638 | 34.4% |
+| Place (`locationCreated`) | 3,644 | 76.6% |
+| Publisher (`publisher`) | 1,949 | 41.0% |
+| Numbered extent (`numberOfPages`) | 1,615 | 33.9% |
 | Translator (`translator`) | 1,565 | 32.9% |
 
 Known source limits remain unchanged:
@@ -89,6 +104,7 @@ Outside the active Wiki-only SZD delivery, the following local components remain
 
 Dated reviews, snapshots and evaluations are preserved without rewriting history:
 
+- **2026-12-24 two-agent blind audit**: [Independent blind agent audit](../snapshots/data-review-2026-12-24/agent-audit.md) (`snapshots/data-review-2026-12-24/agent-audit.json`), measuring per-field error and omission rates with 95% Wilson CIs on 50 fresh publications (agent review only; 10-item selection prepared for human cross-check).
 - **2026-11-29 data reviews**: [Wiki review](../snapshots/data-review-2026-11-29/wiki.md) and [Exports review](../snapshots/data-review-2026-11-29/exports.md) (`snapshots/data-review-2026-11-29/`); the deterministic Wiki and export findings and both operator decisions of 2026-11-29 were implemented on 2026-12-16 and 2026-12-18 ([Journal](journal.md)). Local print and concordance reviews stay under `data/print/derived/reviews/2026-11-29/`.
 - **2026-11-28 semantic source review**: [Wiki semantic source review](../snapshots/semantic-source-review-2026-11-28.md) (18 recorded deviations on 13 pages checked against the pinned SQL/BLOB dump).
 - **2026-09-05 project review and evaluations**: [Project review](../snapshots/project-review-2026-09-05.md), [five-case owner worksheet](../snapshots/evaluations/2026-09-05/owner-evaluation.md) (cases 1–4 accepted under delegation on 2026-09-22; case 5 withdrawn on 2026-09-23), [validation details](../snapshots/evaluations/2026-09-05/validation.json) and [dashboard QA](../snapshots/evaluations/2026-09-05/dashboard-browser-qa.json).
