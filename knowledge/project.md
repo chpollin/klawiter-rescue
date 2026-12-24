@@ -41,7 +41,7 @@ From these the project reconstructs a static research interface, complete JSON-L
 
 ## Data Integrity
 
-Bibliographic statements must be documented in the MediaWiki source. Source-conditioned gaps stay empty. Rule-based and frozen LLM extraction may only structure existing values. The frontend tracks provenance for publisher, location, translator and page count; this projection does not yet cover every field or every canonical artifact. Authority-data relations arise exclusively from documented `confirm` or `correct` decisions.
+Bibliographic statements must be documented in the MediaWiki source. Source-conditioned gaps stay empty. Rule-based and frozen LLM extraction may only structure existing values. The pipeline tracks per-field producer provenance across the tracked flat fields in `docs/data/klawiter.json` and emits `klawiter:fieldProvenance` in `data/output/klawiter.jsonld`, while publication-level and print-strand provenance remain bounded as documented in [Data and model](data.md) and [Current status](status.md). Authority-data relations arise exclusively from documented `confirm` or `correct` decisions.
 
 Uncertainty is a data state of its own. Contested statements have a stable identity, a documented occurrence, competing interpretations, review history and an open decision status. They belong to the final holdings, yet produce no confirmed relation.
 

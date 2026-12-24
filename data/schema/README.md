@@ -8,7 +8,7 @@ This directory holds SHACL shape files for the Klawiter Bibliography (`klawiter-
 |---|---|---|---|
 | `work-edition-shapes.ttl` | `data/output/editions/work-editions.jsonld` (Gate 1 & Gate 2 canonical Work/Edition graph) | `pipeline/validate_editions.py`, `pipeline/validate_reconciliation.py` | Internal `klawiter:` + `schema:` + `oa:` + `prov:` canonical dataset |
 | `flat-shapes.ttl` | `data/output/klawiter.jsonld` (derived convenience projection) | `pipeline/06_validate.py` | Internal `klawiter:` + `schema:` + `dcterms:` flat projection |
-| `szd-pilot-shapes.ttl` | GAMS search RDF for `o:szd.klawiter` emitted by `szd-TORDF.xsl` | `pipeline/szd_preflight.py`, `pipeline/szd_pilot.py` | Conforms to `SZDO` v2.1.0 (`szdo:Manifestation`, active `szdo:name`, typed `szdo:Person`/`szdo:Organisation` contributor blank nodes, ISO 639-2 `szdo:language` URI with literal fallback); runs without RDFS inference so `sh:not [ sh:class lrm:E4 ]` verifies raw XSLT graph separation from `szd-pilot-standard-shapes.ttl` |
+| `szd-pilot-shapes.ttl` | GAMS search RDF for `o:szd.klawiter` emitted by `szd-TORDF.xsl` | `pipeline/szd_preflight.py`, `pipeline/szd_pilot.py` | Validates the GAMS search projection aligned with `SZDO` v2.1.0 on `szdo:Manifestation`, active `szdo:name`, typed `szdo:Person`/`szdo:Organisation` contributor blank nodes, and ISO 639-2 `szdo:language` URIs, while retaining three documented GAMS v0.x search-projection departures (deprecated literal `szdo:pubPlace`/`szdo:publisher` and literal fallback on `szdo:language` instead of `szdo:languageLabel`); runs without RDFS inference so `sh:not [ sh:class lrm:E4 ]` verifies raw XSLT graph separation from `szd-pilot-standard-shapes.ttl` |
 
 ## Frozen local research pilots (non-production)
 
