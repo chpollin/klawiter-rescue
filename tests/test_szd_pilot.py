@@ -97,7 +97,7 @@ def test_separate_graphs_pass_shacl_and_check_parity(
         "<szd:title>Tolstoi, Nietzsche: Studii</szd:title>"
         '<szd:dateOfPublication rdf:datatype="http://www.w3.org/2001/XMLSchema#gYear">'
         "1996</szd:dateOfPublication>"
-        '<szd:translator rdf:parseType="Resource"><szd:name>Eugen Relgis</szd:name></szd:translator>'
+        "<szd:translator><szd:Person><szd:name>Eugen Relgis</szd:name></szd:Person></szd:translator>"
         "</szd:Manifestation>"
         '<szd:Manifestation rdf:about="https://gams.uni-graz.at/o:szd.klawiter#SZDKLA.54.7"/>'
         "</rdf:RDF>",
@@ -161,6 +161,20 @@ def test_separate_graphs_pass_shacl_and_check_parity(
     legacy.add((edition, RDF.type, pilot.LRM_MANIFESTATION))
     with pytest.raises(ValueError, match="NotConstraintComponent"):
         pilot._validate_rdf(legacy, pilot.SEARCH_SHAPES)
+
+    untyped = Graph().parse(
+        data=(
+            '<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" '
+            'xmlns:szd="https://gams.uni-graz.at/o:szd.ontology#">'
+            '<szd:Manifestation rdf:about="https://gams.uni-graz.at/o:szd.klawiter#SZDKLA.212.1">'
+            "<szd:title>Tolstoi, Nietzsche: Studii</szd:title>"
+            '<szd:translator rdf:parseType="Resource"><szd:name>Eugen Relgis</szd:name></szd:translator>'
+            "</szd:Manifestation></rdf:RDF>"
+        ),
+        format="xml",
+    )
+    with pytest.raises(ValueError, match="OrConstraintComponent"):
+        pilot._validate_rdf(untyped, pilot.SEARCH_SHAPES)
 
 
 def test_selected_translator_keeps_the_wiki_selector() -> None:

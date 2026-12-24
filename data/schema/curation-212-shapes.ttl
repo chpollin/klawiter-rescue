@@ -8,6 +8,10 @@
 @prefix szd: <https://gams.uni-graz.at/o:szd.ontology#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+# Status: Frozen local research pilot (see data/schema/README.md).
+# Validates the entry-212 curation and review-journal prototype
+# (pipeline/curation_case_212.py); not a production delivery contract.
+
 case:EditionShape a sh:NodeShape ;
     sh:targetNode <https://gams.uni-graz.at/o:szd.klawiter#SZDKLA.212.1> ;
     sh:class szd:Manifestation ;

@@ -51,6 +51,7 @@ The print documents carry no print text and paraphrase with PDF pages instead.
 | `CLAUDE.md` | the sole repository agent instruction; no parallel `AGENTS.md` |
 | `pipeline/README.md` | local quick entry to the stages, linking back to [Pipeline architecture](pipeline-architecture.md) |
 | `data/corrections/README.md` | exact patch-store examples, validation and replay semantics |
+| `data/schema/README.md` | authoritative register of active production SHACL contracts vs frozen local research pilots and vocabulary alignment to `SZDO` v2.1.0 |
 | `.github/ISSUE_TEMPLATE/*.md` | explicitly labelled proposals that point to the current scope and claim no implemented evaluation feature |
 | `snapshots/*.md` | dated reviews and change records; a current-status pointer may be added, the original findings stay |
 | `snapshots/evaluations/2026-09-05/` | independent review, owner worksheet and hashed evidence; the manifest hashes are maintained when bytes change |

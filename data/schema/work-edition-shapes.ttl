@@ -5,6 +5,9 @@
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+# Status: Active production SHACL contract (see data/schema/README.md).
+# Validates data/output/editions/work-editions.jsonld in Gate 1 and Gate 2.
+#
 # A page work groups the two or more editions of its source page. A work that
 # a claim decision created stands on no page of its own: it must say what it
 # derives from and name the edition the decision bound to it.

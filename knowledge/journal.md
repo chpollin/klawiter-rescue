@@ -41,6 +41,13 @@ Open decisions from the 2026-12-24 Wiki delivery and audit round (non-blocking f
 
 ## Entries
 
+### 2026-12-24 — SHACL profile consolidation, `test_szd_pilot.py` fix and vocabulary alignment to SZDO v2.1.0
+
+- Trigger: operator instruction to complete the Klawiter schema consolidation after the `SZD` estate ontology remediation (`nachlass:` v0.3.0, `szdo:` v2.1.0) and prepare both repositories for push.
+- Found: `tests/test_szd_pilot.py` failed against `data/schema/szd-pilot-shapes.ttl` because its synthetic search-RDF fixture still used an untyped `szd:translator` blank node after `pilot:AgentNodeShape` was tightened; the seven SHACL files in `data/schema/` lacked an index separating active production contracts from frozen local research pilots; `pipeline/build_vocab_pages.py` (`docs/vocab/index.html`) still described Stefan Zweig Digital alignment as future CIDOC-CRM/LRMoo work.
+- Changed: updated `tests/test_szd_pilot.py` to use a typed `szd:Person` contributor node matching `gams-www` `041254c` and `SZDO` v2.1.0 and added a negative test rejecting untyped contributor blank nodes; added `szdo:language` shape checks and explicit status headers across all seven SHACL files in `data/schema/`; added `data/schema/README.md` registering the three active production contracts (`work-edition-shapes.ttl`, `flat-shapes.ttl`, `szd-pilot-shapes.ttl`) separately from the four frozen local research pilots; updated `pipeline/build_vocab_pages.py` alignment notes to `SZDO` v2.1.0 / `nachlass:` v0.3.0 and regenerated `docs/vocab/`; updated `knowledge/{INDEX,status,tei-profile,journal}.md`.
+- Evidence: `pipeline/build_vocab_pages.py`, full `CLAUDE.md` verification suite (`pytest --require-test-inputs`, `pytest -m semantic --require-test-inputs`, `ruff check`, `ruff format --check`, `git diff --check`) and `docs/` public-site leak checks passed.
+
 ### 2026-12-24 — Knowledge curation against project state and independent fresh-context review
 
 - Trigger: operator request to curate the project knowledge base (`promptotyping` `curate` against the project plus `curate review`).

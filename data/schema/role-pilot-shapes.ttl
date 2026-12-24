@@ -9,6 +9,10 @@
 @prefix schema: <https://schema.org/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 
+# Status: Frozen local research pilot (see data/schema/README.md).
+# Validates the 3-page BIBFRAME/MARC role export (pipeline/role_pilot.py,
+# tests/test_role_pilot.py); not a production delivery contract.
+
 pilot:Contribution a sh:NodeShape ;
     sh:targetObjectsOf bf:contribution ;
     sh:targetClass bf:Contribution ;

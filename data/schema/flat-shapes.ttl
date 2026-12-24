@@ -4,6 +4,7 @@
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+# Status: Active production SHACL contract (see data/schema/README.md).
 # Shapes for the flat dataset (klawiter.jsonld), the derived convenience
 # projection of the canonical Work/Edition graph. Kept separate from
 # work-edition-shapes.ttl so each layer is validated only against its own

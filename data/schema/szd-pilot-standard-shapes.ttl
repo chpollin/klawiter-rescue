@@ -6,6 +6,10 @@
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+# Status: Frozen local research pilot (see data/schema/README.md).
+# Validates the compact LRM-ER (lrm:E4) standards RDF of the 3-page pilot
+# (pipeline/szd_pilot.py, tests/test_szd_pilot.py); not a production contract.
+
 pilot:StandardManifestation a sh:NodeShape ;
     sh:targetSubjectsOf rdf:type, dcterms:title, dcterms:issued, schema:translator ;
     sh:nodeKind sh:IRI ;

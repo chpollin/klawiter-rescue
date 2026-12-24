@@ -93,7 +93,7 @@ a {{ color: #7a1f1f; }}
 <p><em>{html.escape(kind)}</em> — {html.escape(label)}</p>
 <p>{html.escape(comment)}</p>
 <table>{rows}</table>
-<p>Serializations: <a href="../klawiter.ttl">Turtle</a> ·
+<p>Serializations: <a href="../klawiter.ttl">Turtle</a> |
 <a href="../klawiter.vocab.jsonld">JSON-LD</a></p>
 </body>
 </html>
@@ -141,9 +141,15 @@ ALIGNMENT_NOTES = """<h2>Alignment Notes</h2>
 
 <h3>Stefan Zweig Digital</h3>
 <p>
-  The <a href="https://www.stefanzweig.digital/">Stefan Zweig Digital</a> project at the Stefan Zweig Centre Salzburg (University of Salzburg)
-  uses CIDOC-CRM for cultural heritage modeling. A future alignment between this vocabulary and
-  CIDOC-CRM / LRMoo is planned as a separate research project to enable cross-project linked data queries.
+  The <a href="https://www.stefanzweig.digital/">Stefan Zweig Digital</a> estate ontology
+  (<a href="https://chpollin.github.io/SZD/ontology/">SZDO v2.1.0</a>, namespace
+  <code>https://gams.uni-graz.at/o:szd.ontology#</code>, specializing the generic
+  <code>nachlass:</code> v0.3.0 core) combines Records in Contexts (RiC-O 1.0),
+  IFLA LRM-ER (<code>lrm:E2</code>&ndash;<code>E5</code>, <code>R2</code>&ndash;<code>R4</code>),
+  and CIDOC-CRM. The Klawiter bibliography is delivered to Stefan Zweig Digital as
+  <code>o:szd.klawiter</code> TEI XML and projected into the search graph as
+  <code>szdo:Manifestation</code> resources with typed <code>szdo:Person</code> and
+  <code>szdo:Organisation</code> contributor nodes.
 </p>
 
 <h3>Wikidata</h3>

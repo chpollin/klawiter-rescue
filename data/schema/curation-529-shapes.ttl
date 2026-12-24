@@ -10,6 +10,11 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+# Status: Frozen local research pilot (see data/schema/README.md).
+# Validates the local print/wiki comparison case 529 (pipeline/curation_case_529.py,
+# tests/test_curation_case_529.py). Uses the pilot-local placeholder namespace
+# cur: <https://example.invalid/klawiter-curation#>; not a production contract.
+
 cur:samePublicationAs a rdf:Property ;
     rdfs:comment "Relates two descriptions scoped to the same bibliographic manifestation. An open proposal records this as the reified predicate."@en .
 

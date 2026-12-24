@@ -5,6 +5,13 @@
 @prefix szdo: <https://gams.uni-graz.at/o:szd.ontology#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+# Status: Active production SHACL contract (see data/schema/README.md).
+# Validates the GAMS search RDF emitted by szd-TORDF.xsl for o:szd.klawiter
+# (used by pipeline/szd_preflight.py and pipeline/szd_pilot.py).
+# Runs without RDFS inference so `sh:not [ sh:class lrm:E4 ]` verifies that
+# the raw XSLT search graph stays separate from the compact LRM-ER pilot graph,
+# even though szdo:Manifestation rdfs:subClassOf lrm:E4 in SZDO v2.1.0.
+
 pilot:AgentNodeShape a sh:NodeShape ;
     sh:or (
         [ sh:class szdo:Person ]
@@ -42,6 +49,13 @@ pilot:SearchManifestation a sh:NodeShape ;
     sh:property [
         sh:path szdo:publisher ;
         sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path szdo:language ;
+        sh:or (
+            [ sh:nodeKind sh:IRI ]
+            [ sh:datatype xsd:string ; sh:minLength 1 ]
+        )
     ] ;
     sh:property [
         sh:path szdo:translator ;
