@@ -1,0 +1,1908 @@
+{
+  "auditDate": "2026-12-24",
+  "kind": "agent-review",
+  "confirmed": false,
+  "commit": "4854c75",
+  "seed": 20261224,
+  "excludedPageCount": 388,
+  "poolSizes": {
+    "work-hub": 26,
+    "edition-page": 2820,
+    "other-or-undetermined": 107,
+    "author-page": 156
+  },
+  "quotas": {
+    "edition-page": 15,
+    "work-hub": 15,
+    "author-page": 10,
+    "other-or-undetermined": 10
+  },
+  "agreement": {
+    "exact": 344,
+    "total": 350,
+    "pct": 98.29,
+    "cohenKappa": 0.958
+  },
+  "auditorA": [
+    {
+      "sampleIndex": 1,
+      "teiId": "SZDKLA.31.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 2,
+      "teiId": "SZDKLA.70.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 3,
+      "teiId": "SZDKLA.397.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 4,
+      "teiId": "SZDKLA.923.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 5,
+      "teiId": "SZDKLA.1305.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "absent-correct",
+        "place": "correct",
+        "extent": "absent-correct",
+        "translator": "correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 6,
+      "teiId": "SZDKLA.1660.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "wrong",
+        "extent": "absent-correct",
+        "translator": "missing",
+        "language": "correct"
+      },
+      "notes": {
+        "place": "Source says 'Locarno: Armando Dadò Editore, 2009'; 'Frankfurt am Main' comes from the separate 'Source: Stefan Zweig. [[Auf Reisen]]... Frankfurt am Main: S. Fischer Verlag, 2004' reference.",
+        "translator": "Source explicitly states 'Translated and edited with a foreword by Mattia Montavani.', but credits is empty."
+      }
+    },
+    {
+      "sampleIndex": 7,
+      "teiId": "SZDKLA.2566.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 8,
+      "teiId": "SZDKLA.3062.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 9,
+      "teiId": "SZDKLA.4362.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 10,
+      "teiId": "SZDKLA.5528.1",
+      "verdicts": {
+        "title": "wrong",
+        "year": "correct",
+        "publisher": "absent-correct",
+        "place": "correct",
+        "extent": "absent-correct",
+        "translator": "correct",
+        "language": "correct"
+      },
+      "notes": {
+        "title": "Body text quotes full title '\"Confusión de sentimientos. Apuntes personales del Consejero Privado R. V. D.\"', whereas extracted title is truncated to the shorter pageTitle 'Confusión de sentimientos'."
+      }
+    },
+    {
+      "sampleIndex": 11,
+      "teiId": "SZDKLA.5684.1",
+      "verdicts": {
+        "title": "page-label",
+        "year": "correct",
+        "publisher": "absent-correct",
+        "place": "correct",
+        "extent": "absent-correct",
+        "translator": "correct",
+        "language": "correct"
+      },
+      "notes": {
+        "title": "Uses wiki page label 'Balzac, Honoré de / Spanish' instead of the publication title '\"Balzac\"' in the body text."
+      }
+    },
+    {
+      "sampleIndex": 12,
+      "teiId": "SZDKLA.5700.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "absent-correct",
+        "place": "correct",
+        "extent": "absent-correct",
+        "translator": "correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 13,
+      "teiId": "SZDKLA.6132.1",
+      "verdicts": {
+        "title": "page-label",
+        "year": "correct",
+        "publisher": "absent-correct",
+        "place": "missing",
+        "extent": "absent-correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {
+        "title": "Uses wiki page label with disambiguator 'Yifeng mosheng nüzi de laixin / Individual Story' instead of the body title '\"Yifeng mosheng nüzi de laixin\"'.",
+        "place": "Source explicitly states '[Harbin, 2002]' for the primary/first listed publication (and '[T'aipei, 2002]', '[Beijing, 2004]' for the others), but places is empty."
+      }
+    },
+    {
+      "sampleIndex": 14,
+      "teiId": "SZDKLA.6602.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "absent-correct",
+        "translator": "correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 15,
+      "teiId": "SZDKLA.7388.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "absent-correct",
+        "publisher": "absent-correct",
+        "place": "absent-correct",
+        "extent": "absent-correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 16,
+      "teiId": "SZDKLA.147.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 17,
+      "teiId": "SZDKLA.160.3",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 18,
+      "teiId": "SZDKLA.167.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 19,
+      "teiId": "SZDKLA.284.2",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "absent-correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 20,
+      "teiId": "SZDKLA.299.2",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 21,
+      "teiId": "SZDKLA.303.3",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 22,
+      "teiId": "SZDKLA.323.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "missing"
+      },
+      "notes": {
+        "language": "Categories explicitly state 'Fiction / Volumes (German)', but language and languageCode are null."
+      }
+    },
+    {
+      "sampleIndex": 23,
+      "teiId": "SZDKLA.782.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 24,
+      "teiId": "SZDKLA.1700.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "wrong",
+        "place": "wrong",
+        "extent": "correct",
+        "translator": "correct",
+        "language": "correct"
+      },
+      "notes": {
+        "publisher": "Imprint header reads '[1939]: Longsmans, Green & Co., London/New York/Bombay / David McKay Publications, Philadelphia / Cassell & Co., London'; extracted publishers omits 'David McKay Publications' and 'Cassell & Co.'.",
+        "place": "Imprint header includes 'David McKay Publications, Philadelphia', but extracted places omits 'Philadelphia'."
+      }
+    },
+    {
+      "sampleIndex": 25,
+      "teiId": "SZDKLA.2277.2",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 26,
+      "teiId": "SZDKLA.2333.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 27,
+      "teiId": "SZDKLA.2336.8",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 28,
+      "teiId": "SZDKLA.2826.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 29,
+      "teiId": "SZDKLA.3224.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "debatable",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {
+        "extent": "Source reads '\"Arturo Toscanini. Ein Bildnis\" in Paul Stefan. ''Arturo Toscanini''. With a foreword by Stefan Zweig. 72p. ... Stefan Zweig's foreword, pp. (7)-14.'; '72p.' is the extent of the host book rather than the analytic essay itself."
+      }
+    },
+    {
+      "sampleIndex": 30,
+      "teiId": "SZDKLA.7460.3",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 31,
+      "teiId": "SZDKLA.792.2",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "wrong",
+        "translator": "correct",
+        "language": "absent-correct"
+      },
+      "notes": {
+        "extent": "Source states '261p/(3)p.', but extracted extent is truncated to '261p', omitting '/(3)p.'."
+      }
+    },
+    {
+      "sampleIndex": 32,
+      "teiId": "SZDKLA.2517.2",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "absent-correct",
+        "place": "missing",
+        "extent": "absent-correct",
+        "translator": "absent-correct",
+        "language": "missing"
+      },
+      "notes": {
+        "place": "Source explicitly states 'in ''The Observer'' [Dunkirk, N. Y.], 10 March 2013', but places is empty.",
+        "language": "Categories explicitly state 'Secondary Literature / Authors (English)', but language and languageCode are null."
+      }
+    },
+    {
+      "sampleIndex": 33,
+      "teiId": "SZDKLA.3793.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 34,
+      "teiId": "SZDKLA.4490.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "wrong",
+        "translator": "wrong",
+        "language": "missing"
+      },
+      "notes": {
+        "extent": "'78p.' belongs to the reviewed book ('This is a review of... ''Lāʿib al-shaṭranj''... 78p. Tunis: ... 2017'), not to Al-Shahrī's newspaper review article.",
+        "translator": "'Translated by Saḥar Sattālah' belongs to the reviewed Arabic translation of 'Schachnovelle', not to Al-Shahrī's review article.",
+        "language": "Categories explicitly state 'Secondary Literature / Authors (Arabic)', but language and languageCode are null."
+      }
+    },
+    {
+      "sampleIndex": 35,
+      "teiId": "SZDKLA.4971.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 36,
+      "teiId": "SZDKLA.4977.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 37,
+      "teiId": "SZDKLA.5293.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "debatable",
+        "translator": "debatable",
+        "language": "missing"
+      },
+      "notes": {
+        "extent": "Source reads '\"Antaŭparolo\" [Preface] in ''Brulanta sekreto kaj aliaj rakontoj''... 158/(2)p. ... Preface, p. (6)'; '158/(2)p.' is the host volume's extent rather than the preface's.",
+        "translator": "'Translated with a preface by Kathe R. Schwerin and Paul E. Schwerin' describes their translation of the host book 'Brulanta sekreto kaj aliaj rakontoj', whereas the titled item '\"Antaŭparolo\"' is the preface itself.",
+        "language": "Categories explicitly state 'Secondary Literature / Authors (Esperanto)', but language and languageCode are null."
+      }
+    },
+    {
+      "sampleIndex": 38,
+      "teiId": "SZDKLA.6354.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 39,
+      "teiId": "SZDKLA.6504.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 40,
+      "teiId": "SZDKLA.6595.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "absent-correct",
+        "translator": "correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 41,
+      "teiId": "SZDKLA.1854.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "absent-correct",
+        "translator": "correct",
+        "language": "missing"
+      },
+      "notes": {
+        "language": "Source explicitly states 'Translated into Serbo-Croatian by Vladislav Šarić' (and categories include 'Historical Studies / Volumes (Serbo-Croatian)'), but language and languageCode are null."
+      }
+    },
+    {
+      "sampleIndex": 42,
+      "teiId": "SZDKLA.2269.2",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "absent-correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 43,
+      "teiId": "SZDKLA.3563.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "wrong",
+        "place": "missing",
+        "extent": "absent-correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {
+        "publisher": "Imprint header reads '[1951]: Ring-Film [Wien] / Kammerspiel-Film [Hamburg]'; extracted publisher 'Ring-Film [Wien] / Kammerspiel-Film' garbles entity types by keeping place '[Wien]' inside the publisher string while stripping '[Hamburg]'.",
+        "place": "Imprint header explicitly gives '[Wien]' and '[Hamburg]', but places is empty."
+      }
+    },
+    {
+      "sampleIndex": 44,
+      "teiId": "SZDKLA.3678.8",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "absent-correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 45,
+      "teiId": "SZDKLA.4477.3",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "absent-correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 46,
+      "teiId": "SZDKLA.4493.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "absent-correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 47,
+      "teiId": "SZDKLA.4631.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "absent-correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 48,
+      "teiId": "SZDKLA.4673.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "absent-correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 49,
+      "teiId": "SZDKLA.4875.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "absent-correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 50,
+      "teiId": "SZDKLA.4898.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "absent-correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    }
+  ],
+  "auditorB": [
+    {
+      "sampleIndex": 1,
+      "teiId": "SZDKLA.31.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 2,
+      "teiId": "SZDKLA.70.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 3,
+      "teiId": "SZDKLA.397.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 4,
+      "teiId": "SZDKLA.923.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 5,
+      "teiId": "SZDKLA.1305.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "absent-correct",
+        "place": "correct",
+        "extent": "absent-correct",
+        "translator": "correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 6,
+      "teiId": "SZDKLA.1660.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "wrong",
+        "extent": "absent-correct",
+        "translator": "missing",
+        "language": "correct"
+      },
+      "notes": {
+        "place": "Source says 'Locarno: Armando Dadò Editore, 2009'; extracted 'Frankfurt am Main' comes from the separate 'Source: Stefan Zweig. [[Auf Reisen]]... Frankfurt am Main: S. Fischer Verlag, 2004' citation.",
+        "translator": "Source explicitly states 'Translated and edited with a foreword by Mattia Montavani.', but credits is empty."
+      }
+    },
+    {
+      "sampleIndex": 7,
+      "teiId": "SZDKLA.2566.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 8,
+      "teiId": "SZDKLA.3062.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 9,
+      "teiId": "SZDKLA.4362.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 10,
+      "teiId": "SZDKLA.5528.1",
+      "verdicts": {
+        "title": "debatable",
+        "year": "debatable",
+        "publisher": "absent-correct",
+        "place": "debatable",
+        "extent": "absent-correct",
+        "translator": "debatable",
+        "language": "correct"
+      },
+      "notes": {
+        "title": "Body quotes '\"Confusión de sentimientos. Apuntes personales del Consejero Privado R. V. D.\"', while extracted uses the shorter main title 'Confusión de sentimientos' from pageTitle, omitting the subtitle.",
+        "year": "Page lists three co-equal anthology appearances alphabetically: '[Barcelona, 2012]', '[Buenos Aires/Barcelona, 2018]', and '[Barcelona, 2011]'; extracting only '2012' follows first-listed order rather than earliest (2011).",
+        "place": "Extracts 'Barcelona' from the first-listed (and third-listed) entry, whereas the second co-equal entry gives '[Buenos Aires/Barcelona, 2018]'.",
+        "translator": "Extracts only 'Joan Fontcuberta' from the first-listed entry, while the page lists two other co-equal translations by 'Nicolás Gelormini' (2018) and 'Genoveva Dietrich' (2011)."
+      }
+    },
+    {
+      "sampleIndex": 11,
+      "teiId": "SZDKLA.5684.1",
+      "verdicts": {
+        "title": "page-label",
+        "year": "correct",
+        "publisher": "absent-correct",
+        "place": "correct",
+        "extent": "absent-correct",
+        "translator": "correct",
+        "language": "correct"
+      },
+      "notes": {
+        "title": "Extracted 'Balzac, Honoré de / Spanish' is the wiki page label/subject heading with language disambiguator; the body gives the publication title '\"Balzac\"'."
+      }
+    },
+    {
+      "sampleIndex": 12,
+      "teiId": "SZDKLA.5700.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "absent-correct",
+        "place": "correct",
+        "extent": "absent-correct",
+        "translator": "correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 13,
+      "teiId": "SZDKLA.6132.1",
+      "verdicts": {
+        "title": "page-label",
+        "year": "correct",
+        "publisher": "absent-correct",
+        "place": "missing",
+        "extent": "absent-correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {
+        "title": "Extracted 'Yifeng mosheng nüzi de laixin / Individual Story' carries the wiki disambiguator '/ Individual Story' instead of the body title '\"Yifeng mosheng nüzi de laixin\"'.",
+        "place": "Source explicitly lists container places '[Harbin, 2002]', '[T'aipei, 2002]', and '[Beijing, 2004]', but places is empty."
+      }
+    },
+    {
+      "sampleIndex": 14,
+      "teiId": "SZDKLA.6602.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "absent-correct",
+        "translator": "correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 15,
+      "teiId": "SZDKLA.7388.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "absent-correct",
+        "publisher": "absent-correct",
+        "place": "absent-correct",
+        "extent": "absent-correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 16,
+      "teiId": "SZDKLA.147.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 17,
+      "teiId": "SZDKLA.160.3",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 18,
+      "teiId": "SZDKLA.167.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 19,
+      "teiId": "SZDKLA.284.2",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "absent-correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 20,
+      "teiId": "SZDKLA.299.2",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 21,
+      "teiId": "SZDKLA.303.3",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 22,
+      "teiId": "SZDKLA.323.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "missing"
+      },
+      "notes": {
+        "language": "Categories explicitly state 'Fiction / Volumes (German)' for this German volume, but language/languageCode is null."
+      }
+    },
+    {
+      "sampleIndex": 23,
+      "teiId": "SZDKLA.782.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 24,
+      "teiId": "SZDKLA.1700.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "wrong",
+        "place": "wrong",
+        "extent": "correct",
+        "translator": "debatable",
+        "language": "correct"
+      },
+      "notes": {
+        "publisher": "Header states '[1939]: Longsmans, Green & Co., London/New York/Bombay / David McKay Publications, Philadelphia / Cassell & Co., London'; extracted publishers omits 'David McKay Publications' and 'Cassell & Co.'.",
+        "place": "Header states 'London/New York/Bombay / David McKay Publications, Philadelphia / Cassell & Co., London'; extracted places omits 'Philadelphia'.",
+        "translator": "Extracts 'Foreword translated by June Barrows Mussey', while source also notes 'Selections from the Nathan Haskell Dole translation of Tolstoi’s works.' (debatable whether the pre-existing Tolstoi translator belongs in volume credits)."
+      }
+    },
+    {
+      "sampleIndex": 25,
+      "teiId": "SZDKLA.2277.2",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 26,
+      "teiId": "SZDKLA.2333.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 27,
+      "teiId": "SZDKLA.2336.8",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 28,
+      "teiId": "SZDKLA.2826.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 29,
+      "teiId": "SZDKLA.3224.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "debatable",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {
+        "extent": "Source says '\"Arturo Toscanini. Ein Bildnis\" in Paul Stefan. ''Arturo Toscanini''. With a foreword by Stefan Zweig. 72p. ... Stefan Zweig's foreword, pp. (7)-14.'; '72p.' is the physical extent of the host book rather than Zweig's foreword itself."
+      }
+    },
+    {
+      "sampleIndex": 30,
+      "teiId": "SZDKLA.7460.3",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 31,
+      "teiId": "SZDKLA.792.2",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "wrong",
+        "translator": "correct",
+        "language": "absent-correct"
+      },
+      "notes": {
+        "extent": "Source states '261p/(3)p.'; extracted '261p' truncates '/(3)p.'."
+      }
+    },
+    {
+      "sampleIndex": 32,
+      "teiId": "SZDKLA.2517.2",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "absent-correct",
+        "place": "missing",
+        "extent": "absent-correct",
+        "translator": "absent-correct",
+        "language": "missing"
+      },
+      "notes": {
+        "place": "Source explicitly gives container place 'in ''The Observer'' [Dunkirk, N. Y.]', but places is empty.",
+        "language": "Categories explicitly state 'Secondary Literature / Authors (English)', but language/languageCode is null."
+      }
+    },
+    {
+      "sampleIndex": 33,
+      "teiId": "SZDKLA.3793.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 34,
+      "teiId": "SZDKLA.4490.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "wrong",
+        "translator": "wrong",
+        "language": "missing"
+      },
+      "notes": {
+        "extent": "Extracted '78p.' belongs to the reviewed book ('Lāʿib al-shaṭranj ... 78p. Tunis: ... 2017'), not to the newspaper review in Al-Jazīrah.",
+        "translator": "Extracted 'Translated by Saḥar Sattālah' belongs to the reviewed Arabic translation of Schachnovelle, not to Al-Shahrī's review.",
+        "language": "Categories explicitly state 'Secondary Literature / Authors (Arabic)', but language/languageCode is null."
+      }
+    },
+    {
+      "sampleIndex": 35,
+      "teiId": "SZDKLA.4971.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 36,
+      "teiId": "SZDKLA.4977.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 37,
+      "teiId": "SZDKLA.5293.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "debatable",
+        "translator": "debatable",
+        "language": "missing"
+      },
+      "notes": {
+        "extent": "Source says '\"Antaŭparolo\" [Preface] in ''Brulanta sekreto kaj aliaj rakontoj'' ... 158/(2)p. ... Preface, p. (6)'; '158/(2)p.' is the host volume's extent rather than the 1-page preface.",
+        "translator": "Source says 'Translated with a preface by Kathe R. Schwerin and Paul E. Schwerin'; this verbatim credit describes their translation of the host book (whereas they authored, rather than translated, the preface 'Antaŭparolo').",
+        "language": "Categories explicitly state 'Secondary Literature / Authors (Esperanto)', but language/languageCode is null."
+      }
+    },
+    {
+      "sampleIndex": 38,
+      "teiId": "SZDKLA.6354.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 39,
+      "teiId": "SZDKLA.6504.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 40,
+      "teiId": "SZDKLA.6595.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "absent-correct",
+        "translator": "correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 41,
+      "teiId": "SZDKLA.1854.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "absent-correct",
+        "translator": "correct",
+        "language": "missing"
+      },
+      "notes": {
+        "language": "Source explicitly states 'Translated into Serbo-Croatian by Vladislav Šarić' (and includes category 'Historical Studies / Volumes (Serbo-Croatian)'), yet language/languageCode is null."
+      }
+    },
+    {
+      "sampleIndex": 42,
+      "teiId": "SZDKLA.2269.2",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "correct",
+        "translator": "absent-correct",
+        "language": "debatable"
+      },
+      "notes": {
+        "language": "Categories list both 'Correspondence / Volumes (German)' and 'Correspondence / Volumes (French)' across 4 publications and sourceSlice has no explicit language label, though the German title and Frankfurt imprint indicate German."
+      }
+    },
+    {
+      "sampleIndex": 43,
+      "teiId": "SZDKLA.3563.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "wrong",
+        "place": "missing",
+        "extent": "absent-correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {
+        "publisher": "Header states '[1951]: Ring-Film [Wien] / Kammerspiel-Film [Hamburg]'; extracted 'Ring-Film [Wien] / Kammerspiel-Film' retains place '[Wien]' inside the publisher string while stripping '[Hamburg]'.",
+        "place": "Header explicitly gives places '[Wien]' and '[Hamburg]', yet places is empty."
+      }
+    },
+    {
+      "sampleIndex": 44,
+      "teiId": "SZDKLA.3678.8",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "absent-correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 45,
+      "teiId": "SZDKLA.4477.3",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "absent-correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 46,
+      "teiId": "SZDKLA.4493.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "absent-correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 47,
+      "teiId": "SZDKLA.4631.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "absent-correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 48,
+      "teiId": "SZDKLA.4673.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "absent-correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 49,
+      "teiId": "SZDKLA.4875.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "absent-correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    },
+    {
+      "sampleIndex": 50,
+      "teiId": "SZDKLA.4898.1",
+      "verdicts": {
+        "title": "correct",
+        "year": "correct",
+        "publisher": "correct",
+        "place": "correct",
+        "extent": "absent-correct",
+        "translator": "absent-correct",
+        "language": "correct"
+      },
+      "notes": {}
+    }
+  ],
+  "sampleSummary": [
+    {
+      "sampleIndex": 1,
+      "teiId": "SZDKLA.31.1",
+      "sourcePageId": 31,
+      "stratum": "edition-page",
+      "recordLayer": "publication",
+      "pageTitle": "Das Lamm des Armen. Dramen"
+    },
+    {
+      "sampleIndex": 2,
+      "teiId": "SZDKLA.70.1",
+      "sourcePageId": 70,
+      "stratum": "edition-page",
+      "recordLayer": "publication",
+      "pageTitle": "Ausgewählte Kostbarkeiten"
+    },
+    {
+      "sampleIndex": 3,
+      "teiId": "SZDKLA.397.1",
+      "sourcePageId": 397,
+      "stratum": "edition-page",
+      "recordLayer": "publication",
+      "pageTitle": "Sidifen Ciweige xiaoshuo sipian"
+    },
+    {
+      "sampleIndex": 4,
+      "teiId": "SZDKLA.923.1",
+      "sourcePageId": 923,
+      "stratum": "edition-page",
+      "recordLayer": "publication",
+      "pageTitle": "Shpirti që shëron: Mesmer - Meri Beker-Edi - Zigmund Frojd"
+    },
+    {
+      "sampleIndex": 5,
+      "teiId": "SZDKLA.1305.1",
+      "sourcePageId": 1305,
+      "stratum": "edition-page",
+      "recordLayer": "flat",
+      "pageTitle": "Menre de huanghun"
+    },
+    {
+      "sampleIndex": 6,
+      "teiId": "SZDKLA.1660.1",
+      "sourcePageId": 1660,
+      "stratum": "edition-page",
+      "recordLayer": "flat",
+      "pageTitle": "La Svizzera in soccorso dell' Europa"
+    },
+    {
+      "sampleIndex": 7,
+      "teiId": "SZDKLA.2566.1",
+      "sourcePageId": 2566,
+      "stratum": "edition-page",
+      "recordLayer": "publication",
+      "pageTitle": "Mariam Sţiuarţi"
+    },
+    {
+      "sampleIndex": 8,
+      "teiId": "SZDKLA.3062.1",
+      "sourcePageId": 3062,
+      "stratum": "edition-page",
+      "recordLayer": "publication",
+      "pageTitle": "Zvezdnye chasy chelovechestva. Istoricheskie miniatiury * Magellan"
+    },
+    {
+      "sampleIndex": 9,
+      "teiId": "SZDKLA.4362.1",
+      "sourcePageId": 4362,
+      "stratum": "edition-page",
+      "recordLayer": "publication",
+      "pageTitle": "Amok. Noveller om den stora lidelsen"
+    },
+    {
+      "sampleIndex": 10,
+      "teiId": "SZDKLA.5528.1",
+      "sourcePageId": 5528,
+      "stratum": "edition-page",
+      "recordLayer": "flat",
+      "pageTitle": "Confusión de sentimientos"
+    },
+    {
+      "sampleIndex": 11,
+      "teiId": "SZDKLA.5684.1",
+      "sourcePageId": 5684,
+      "stratum": "edition-page",
+      "recordLayer": "flat",
+      "pageTitle": "Balzac, Honoré de / Spanish"
+    },
+    {
+      "sampleIndex": 12,
+      "teiId": "SZDKLA.5700.1",
+      "sourcePageId": 5700,
+      "stratum": "edition-page",
+      "recordLayer": "flat",
+      "pageTitle": "El pescador junto al Sena"
+    },
+    {
+      "sampleIndex": 13,
+      "teiId": "SZDKLA.6132.1",
+      "sourcePageId": 6132,
+      "stratum": "edition-page",
+      "recordLayer": "flat",
+      "pageTitle": "Yifeng mosheng nüzi de laixin / Individual Story"
+    },
+    {
+      "sampleIndex": 14,
+      "teiId": "SZDKLA.6602.1",
+      "sourcePageId": 6602,
+      "stratum": "edition-page",
+      "recordLayer": "publication",
+      "pageTitle": "A unidade espiritual da Europa"
+    },
+    {
+      "sampleIndex": 15,
+      "teiId": "SZDKLA.7388.1",
+      "sourcePageId": 7388,
+      "stratum": "edition-page",
+      "recordLayer": "flat",
+      "pageTitle": "Anfang des Abschieds"
+    },
+    {
+      "sampleIndex": 16,
+      "teiId": "SZDKLA.147.1",
+      "sourcePageId": 147,
+      "stratum": "work-hub",
+      "recordLayer": "publication",
+      "pageTitle": "Arturo Toscanini. Ein Bildnis"
+    },
+    {
+      "sampleIndex": 17,
+      "teiId": "SZDKLA.160.3",
+      "sourcePageId": 160,
+      "stratum": "work-hub",
+      "recordLayer": "publication",
+      "pageTitle": "Menschen und Schicksale. Aufsätze und Vorträge aus den Jahren 1902-1942"
+    },
+    {
+      "sampleIndex": 18,
+      "teiId": "SZDKLA.167.1",
+      "sourcePageId": 167,
+      "stratum": "work-hub",
+      "recordLayer": "publication",
+      "pageTitle": "Reise nach Rußland"
+    },
+    {
+      "sampleIndex": 19,
+      "teiId": "SZDKLA.284.2",
+      "sourcePageId": 284,
+      "stratum": "work-hub",
+      "recordLayer": "publication",
+      "pageTitle": "Untergang eines Herzens (VIST)"
+    },
+    {
+      "sampleIndex": 20,
+      "teiId": "SZDKLA.299.2",
+      "sourcePageId": 299,
+      "stratum": "work-hub",
+      "recordLayer": "publication",
+      "pageTitle": "Der begrabene Leuchter (VIST)"
+    },
+    {
+      "sampleIndex": 21,
+      "teiId": "SZDKLA.303.3",
+      "sourcePageId": 303,
+      "stratum": "work-hub",
+      "recordLayer": "publication",
+      "pageTitle": "Buchmendel (Eine Erzählung) (VIST)"
+    },
+    {
+      "sampleIndex": 22,
+      "teiId": "SZDKLA.323.1",
+      "sourcePageId": 323,
+      "stratum": "work-hub",
+      "recordLayer": "publication",
+      "pageTitle": "Die unsichtbare Sammlung (VIST)"
+    },
+    {
+      "sampleIndex": 23,
+      "teiId": "SZDKLA.782.1",
+      "sourcePageId": 782,
+      "stratum": "work-hub",
+      "recordLayer": "publication",
+      "pageTitle": "Der Flüchtling. Episode vom/am Genfer See (VIST)"
+    },
+    {
+      "sampleIndex": 24,
+      "teiId": "SZDKLA.1700.1",
+      "sourcePageId": 1700,
+      "stratum": "work-hub",
+      "recordLayer": "publication",
+      "pageTitle": "The Living Thoughts of Tolstoi"
+    },
+    {
+      "sampleIndex": 25,
+      "teiId": "SZDKLA.2277.2",
+      "sourcePageId": 2277,
+      "stratum": "work-hub",
+      "recordLayer": "publication",
+      "pageTitle": "Der Zwang. Eine Novelle (VIST)"
+    },
+    {
+      "sampleIndex": 26,
+      "teiId": "SZDKLA.2333.1",
+      "sourcePageId": 2333,
+      "stratum": "work-hub",
+      "recordLayer": "publication",
+      "pageTitle": "Stefan Zweig - Friderike Zweig. \\\"Wenn einen Augenblick die Wolken weichen\\\". Briefwechsel 1912-1942"
+    },
+    {
+      "sampleIndex": 27,
+      "teiId": "SZDKLA.2336.8",
+      "sourcePageId": 2336,
+      "stratum": "work-hub",
+      "recordLayer": "publication",
+      "pageTitle": "Angst. Novelle (VIST)"
+    },
+    {
+      "sampleIndex": 28,
+      "teiId": "SZDKLA.2826.1",
+      "sourcePageId": 2826,
+      "stratum": "work-hub",
+      "recordLayer": "publication",
+      "pageTitle": "Rilke, Rainer Maria / Essays"
+    },
+    {
+      "sampleIndex": 29,
+      "teiId": "SZDKLA.3224.1",
+      "sourcePageId": 3224,
+      "stratum": "work-hub",
+      "recordLayer": "publication",
+      "pageTitle": "Toscanini, Arturo"
+    },
+    {
+      "sampleIndex": 30,
+      "teiId": "SZDKLA.7460.3",
+      "sourcePageId": 7460,
+      "stratum": "work-hub",
+      "recordLayer": "publication",
+      "pageTitle": "Brief einer Unbekannten (VIST)"
+    },
+    {
+      "sampleIndex": 31,
+      "teiId": "SZDKLA.792.2",
+      "sourcePageId": 792,
+      "stratum": "author-page",
+      "recordLayer": "publication",
+      "pageTitle": "Barbusse, Henri"
+    },
+    {
+      "sampleIndex": 32,
+      "teiId": "SZDKLA.2517.2",
+      "sourcePageId": 2517,
+      "stratum": "author-page",
+      "recordLayer": "publication",
+      "pageTitle": "Calhoun, Rebekah"
+    },
+    {
+      "sampleIndex": 33,
+      "teiId": "SZDKLA.3793.1",
+      "sourcePageId": 3793,
+      "stratum": "author-page",
+      "recordLayer": "publication",
+      "pageTitle": "Bohnert, Gunther"
+    },
+    {
+      "sampleIndex": 34,
+      "teiId": "SZDKLA.4490.1",
+      "sourcePageId": 4490,
+      "stratum": "author-page",
+      "recordLayer": "publication",
+      "pageTitle": "Al-Shahrī, Fayṣal"
+    },
+    {
+      "sampleIndex": 35,
+      "teiId": "SZDKLA.4971.1",
+      "sourcePageId": 4971,
+      "stratum": "author-page",
+      "recordLayer": "publication",
+      "pageTitle": "Vangansbeke, Jeannick"
+    },
+    {
+      "sampleIndex": 36,
+      "teiId": "SZDKLA.4977.1",
+      "sourcePageId": 4977,
+      "stratum": "author-page",
+      "recordLayer": "publication",
+      "pageTitle": "Henze, Volker"
+    },
+    {
+      "sampleIndex": 37,
+      "teiId": "SZDKLA.5293.1",
+      "sourcePageId": 5293,
+      "stratum": "author-page",
+      "recordLayer": "publication",
+      "pageTitle": "Schwerin, Kathe R. and Paul E."
+    },
+    {
+      "sampleIndex": 38,
+      "teiId": "SZDKLA.6354.1",
+      "sourcePageId": 6354,
+      "stratum": "author-page",
+      "recordLayer": "publication",
+      "pageTitle": "Bermann Fischer, Gottfried"
+    },
+    {
+      "sampleIndex": 39,
+      "teiId": "SZDKLA.6504.1",
+      "sourcePageId": 6504,
+      "stratum": "author-page",
+      "recordLayer": "publication",
+      "pageTitle": "Brand, Guido Karl"
+    },
+    {
+      "sampleIndex": 40,
+      "teiId": "SZDKLA.6595.1",
+      "sourcePageId": 6595,
+      "stratum": "author-page",
+      "recordLayer": "publication",
+      "pageTitle": "Le Rider, Jacques / Spanish"
+    },
+    {
+      "sampleIndex": 41,
+      "teiId": "SZDKLA.1854.1",
+      "sourcePageId": 1854,
+      "stratum": "other-or-undetermined",
+      "recordLayer": "publication",
+      "pageTitle": "Zvjezdani sati čovječanstva * Jučerašnji svijet"
+    },
+    {
+      "sampleIndex": 42,
+      "teiId": "SZDKLA.2269.2",
+      "sourcePageId": 2269,
+      "stratum": "other-or-undetermined",
+      "recordLayer": "publication",
+      "pageTitle": "Stefan Zweig - Friderike Zweig. Unrast der Liebe. Ihr Leben und ihre Zeit im Spiegel ihres Briefwechsels"
+    },
+    {
+      "sampleIndex": 43,
+      "teiId": "SZDKLA.3563.1",
+      "sourcePageId": 3563,
+      "stratum": "other-or-undetermined",
+      "recordLayer": "publication",
+      "pageTitle": "Das gestohlene Jahr"
+    },
+    {
+      "sampleIndex": 44,
+      "teiId": "SZDKLA.3678.8",
+      "sourcePageId": 3678,
+      "stratum": "other-or-undetermined",
+      "recordLayer": "publication",
+      "pageTitle": "Volpone"
+    },
+    {
+      "sampleIndex": 45,
+      "teiId": "SZDKLA.4477.3",
+      "sourcePageId": 4477,
+      "stratum": "other-or-undetermined",
+      "recordLayer": "publication",
+      "pageTitle": "Amok / Film"
+    },
+    {
+      "sampleIndex": 46,
+      "teiId": "SZDKLA.4493.1",
+      "sourcePageId": 4493,
+      "stratum": "other-or-undetermined",
+      "recordLayer": "publication",
+      "pageTitle": "La Ruelle au clair de lune / Film"
+    },
+    {
+      "sampleIndex": 47,
+      "teiId": "SZDKLA.4631.1",
+      "sourcePageId": 4631,
+      "stratum": "other-or-undetermined",
+      "recordLayer": "publication",
+      "pageTitle": "Etsi esvise i zoi mou"
+    },
+    {
+      "sampleIndex": 48,
+      "teiId": "SZDKLA.4673.1",
+      "sourcePageId": 4673,
+      "stratum": "other-or-undetermined",
+      "recordLayer": "publication",
+      "pageTitle": "Marie Antoinette / Film"
+    },
+    {
+      "sampleIndex": 49,
+      "teiId": "SZDKLA.4875.1",
+      "sourcePageId": 4875,
+      "stratum": "other-or-undetermined",
+      "recordLayer": "publication",
+      "pageTitle": "Erasmus von Rotterdam / Dramatic Reading"
+    },
+    {
+      "sampleIndex": 50,
+      "teiId": "SZDKLA.4898.1",
+      "sourcePageId": 4898,
+      "stratum": "other-or-undetermined",
+      "recordLayer": "publication",
+      "pageTitle": "Brennendes Geheimnis / Dramatic Reading"
+    }
+  ]
+}

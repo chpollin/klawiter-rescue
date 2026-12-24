@@ -1,0 +1,78 @@
+# Independent Blind Agent Audit of TEI Publications (2026-12-24)
+
+This document records an independent two-agent blind audit (*Agentenprüfung*) of 50 publications from the Klawiter Stefan Zweig Bibliography TEI export (`data/output/tei/klawiter-all.xml`, built from commit `4854c75`). All ratings below are agent proposals based on reading the verbatim MediaWiki source text; they confirm nothing in the data and require human scholarly review for confirmation.
+
+## Protocol and Sampling
+
+The sample, exclusion rules and scoring rubric were fixed before any sampled page was read (`seed = 20261224`).
+
+- Excluded pages: 388 pages used in rule development, unit or regression fixtures (`tests/test_sample_20.json`, `tests/wiki_ground_truth.json`, `tests/publication_cases.json`, `tests/record_sources.json`, `tests/wikidata_ground_truth.json`, `tests/test_contradiction_fixes.py`, `tests/test_uncaptured_fixes.py`, `tests/test_publication_title_rules.py`, `tests/test_record_invariants.py`, `tests/test_record_regressions.py`), all pages named in `snapshots/data-review-2026-11-29/wiki.md`, and the reconstructed 60-page sample drawn with `random.Random(20261129)`.
+- Eligible fresh pools: 2,820 `edition-page`, 26 `work-hub`, 156 `author-page`, and 107 `other`/`undetermined` pages carrying at least one exported `SZDKLA.<page>.<n>` publication.
+- Stratified sample: 50 distinct fresh pages (15 `edition-page`, 15 `work-hub`, 10 `author-page`, 10 `other`/`undetermined`), one publication chosen deterministically per page (350 field judgements across 7 fields).
+- Blind reading: Two independent read-only subagents (`Blind Auditor A` and `Blind Auditor B`) received identical 10-item JSON chunks containing only the verbatim raw source text (plus the publication's `sourceSlice` where layered), page metadata (`pageTitle`, `categories`), and the exported TEI values. Neither auditor saw pipeline rules, audit flags or the other auditor's output.
+- Scoring rubric: `correct` (populated and faithful to source wording for this publication, including verbatim source typos), `absent-correct` (empty and absent in source for this publication), `wrong` (populated but factually wrong, foreign-block, wrong entity type, or truncated), `missing` (empty despite an explicit unambiguous statement in source), `debatable` (genuinely ambiguous scope or wording), and `page-label` (for `title` only, when the wiki page label or disambiguator stands in place of a body title).
+- Verification: Every non-`correct` rating and every inter-agent disagreement was checked by the coordinating agent against the verbatim raw source text.
+
+## Inter-Agent Agreement
+
+- Total field judgements: 350 (50 publications x 7 fields).
+- Exact agreement: 344 / 350 (98.29%), Cohen's kappa = 0.958.
+- Disagreements: 6 field judgements across 3 publications (`SZDKLA.5528.1` title, year, place, translator; `SZDKLA.1700.1` translator; `SZDKLA.2269.2` language). Every disagreement is a boundary judgement (`debatable` against `correct`, `absent-correct` or `wrong`), not a factual contradiction about what the source says.
+
+## Per-Field Results (Agentenprüfung)
+
+Confidence intervals are two-sided 95% Wilson intervals (`n = 50` per field). Consensus counts require both auditors to agree; conservative upper bounds count cases flagged by either auditor.
+
+| Field | Wrong (consensus) | 95% Wilson CI (wrong) | Missing (consensus) | Wrong + Missing | 95% Wilson CI (wrong + missing) | Debatable (either) | Page-label |
+|---|---:|---|---:|---:|---|---:|---:|
+| title | 0 / 50 (0.0%)* | 0.0% – 7.1% | 0 / 50 (0.0%) | 0 / 50 (0.0%) | 0.0% – 7.1% | 1 | 2 |
+| year | 0 / 50 (0.0%) | 0.0% – 7.1% | 0 / 50 (0.0%) | 0 / 50 (0.0%) | 0.0% – 7.1% | 1 | 0 |
+| publisher | 2 / 50 (4.0%) | 1.1% – 13.5% | 0 / 50 (0.0%) | 2 / 50 (4.0%) | 1.1% – 13.5% | 0 | 0 |
+| place | 2 / 50 (4.0%) | 1.1% – 13.5% | 3 / 50 (6.0%) | 5 / 50 (10.0%) | 4.3% – 21.4% | 1 | 0 |
+| extent | 2 / 50 (4.0%) | 1.1% – 13.5% | 0 / 50 (0.0%) | 2 / 50 (4.0%) | 1.1% – 13.5% | 2 | 0 |
+| translator | 1 / 50 (2.0%) | 0.4% – 10.5% | 1 / 50 (2.0%) | 2 / 50 (4.0%) | 1.1% – 13.5% | 3 | 0 |
+| language | 0 / 50 (0.0%) | 0.0% – 7.1% | 5 / 50 (10.0%) | 5 / 50 (10.0%) | 4.3% – 21.4% | 1 | 0 |
+
+*For `title`, Auditor A rated `SZDKLA.5528.1` as `wrong` (omits subtitle from body quote, using shorter `pageTitle`) while Auditor B rated it `debatable`. Two further flat records (`SZDKLA.5684.1`, `SZDKLA.6132.1`) carry documented wiki page labels (`Balzac, Honoré de / Spanish`, `Yifeng mosheng nüzi de laixin / Individual Story`).
+
+### Aggregate Across Six Core Fields (Excluding Title, Comparable to 2026-11-29)
+
+- Wrong populated values (consensus): **7 / 300 = 2.33%** (95% Wilson CI: **1.13% – 4.74%**).
+- Omissions (`missing`, consensus): **9 / 300 = 3.00%** (95% Wilson CI: **1.59% – 5.60%**).
+- Combined `wrong + missing` (consensus): **16 / 300 = 5.33%** (95% Wilson CI: **3.31% – 8.49%**).
+- Debatable (either auditor): **8 / 300 = 2.67%**.
+
+### Results by Stratum (Six Core Fields)
+
+| Stratum | Publications | Field judgements | Wrong | Missing | Wrong + Missing | Debatable (either) |
+|---|---:|---:|---:|---:|---:|---:|
+| edition-page | 15 | 90 | 1 (1.1%) | 2 (2.2%) | 3 (3.3%) | 3 |
+| work-hub | 15 | 90 | 2 (2.2%) | 1 (1.1%) | 3 (3.3%) | 2 |
+| author-page | 10 | 60 | 3 (5.0%) | 4 (6.7%) | 7 (11.7%) | 2 |
+| other-or-undetermined | 10 | 60 | 1 (1.7%) | 2 (3.3%) | 3 (5.0%) | 1 |
+| All | 50 | 300 | 7 (2.3%) | 9 (3.0%) | 16 (5.3%) | 8 |
+
+Compared with the 2026-11-29 review (`20 / 360 = 5.6%` to `6.1%` wrong, with `extent` wrong on 11 of 60 pages), factual field errors in this fresh sample dropped to 2.3% (95% CI 1.1% – 4.7%), with zero page-locator extents and zero wrong years. Strata are unweighted; weighted corpus totals would lean closer to the `edition-page` rate (3.3% wrong + missing) because edition pages form the majority of the holding.
+
+## Documented Defect Classes Found in the Fresh Sample
+
+1. **Co-imprints with multiple `/` places or bracketed production places**: `SZDKLA.1700.1` (`Longsmans, Green & Co., London/New York/Bombay / David McKay Publications, Philadelphia / Cassell & Co., London`) drops the second and third publishers and `Philadelphia`. `SZDKLA.3563.1` (`Ring-Film [Wien] / Kammerspiel-Film [Hamburg]`) retains `[Wien]` inside the publisher string while dropping both places.
+2. **Inline `Source:` or `This is a review of ...:` citations inside a block**: On flat page `SZDKLA.1660.1`, `Frankfurt am Main` is read from `Source: Stefan Zweig. [[Auf Reisen]]... Frankfurt am Main: S. Fischer Verlag, 2004` rather than `Locarno: Armando Dadò Editore, 2009`, and `Translated and edited with a foreword by Mattia Montavani` is missed. On `SZDKLA.4490.1`, the extent `78p.` and translator `Saḥar Sattālah` belong to the reviewed book under `This is a review of ...:`, not to the newspaper review.
+3. **Malformed double-`p` unnumbered extent (`261p/(3)p.`)**: On `SZDKLA.792.2`, the no-dot extent rule reads `261p` and drops `/(3)p.`.
+4. **Missing language on layered records without a bold language heading**: `SZDKLA.323.1`, `SZDKLA.2517.2`, `SZDKLA.4490.1` and `SZDKLA.5293.1` have a single unambiguous language in their page categories yet `language` is null in TEI; `SZDKLA.1854.1` carries three South Slavic categories (`Croatian`, `Serbian`, `Serbo-Croatian`) where automatic selection is intentionally withheld, although the body states `Translated into Serbo-Croatian by Vladislav Šarić`.
+5. **Missing container places**: `SZDKLA.2517.2` (`in ''The Observer'' [Dunkirk, N. Y.], 10 March 2013`, date without `[YYYY]` brackets) and `SZDKLA.6132.1` (`in"` typo before `<lst>`).
+6. **Host-book extent/credit on foreword or preface entries (debatable scope)**: `SZDKLA.3224.1` (`72p.`) and `SZDKLA.5293.1` (`158/(2)p.`, translator credit) attach host-volume attributes to an analytic contribution.
+7. **Bonus observation outside the 7 scored fields**: On `SZDKLA.323.1`, `containerTitle` was read from a `'''See:''' ... in ''Börsenblatt für den Deutschen Buchhandlung / Frankfurter Ausgabe''` reference after the book statement.
+
+## Recommended Selection for Human Cross-Check (10 Publications)
+
+1. `SZDKLA.1660.1` (page 1660) — flat page with `Source:` citation causing wrong place (`Frankfurt am Main` instead of `Locarno`) and missed translator.
+2. `SZDKLA.1700.1` (page 1700) — co-imprint dropping two publishers and `Philadelphia`, plus auditor disagreement on `Nathan Haskell Dole` translator credit.
+3. `SZDKLA.3563.1` (page 3563) — film header `Ring-Film [Wien] / Kammerspiel-Film [Hamburg]` with garbled publisher and missing places.
+4. `SZDKLA.4490.1` (page 4490) — Arabic review article inheriting extent `78p.` and translator from `This is a review of ...:`.
+5. `SZDKLA.792.2` (page 792) — `261p/(3)p.` truncated to `261p`.
+6. `SZDKLA.5528.1` (page 5528) — main inter-agent disagreement (4 fields: flat page listing three co-equal Spanish anthology printings and subtitle omitted by `pageTitle`).
+7. `SZDKLA.3224.1` (page 3224) — scope judgement: should a foreword entry carry the host book's `72p.` extent or stay empty?
+8. `SZDKLA.5293.1` (page 5293) — scope judgement: Esperanto preface entry carrying host book's `158/(2)p.` and translation credit.
+9. `SZDKLA.1854.1` (page 1854) — South Slavic multi-category page with explicit body text `Translated into Serbo-Croatian`.
+10. `SZDKLA.323.1` (page 323) — missing language on single-language German work-hub publication plus `See:` journal read as container.
