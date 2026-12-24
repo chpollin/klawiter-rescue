@@ -20,18 +20,19 @@ This snapshot records the current verified evidence and its limits. [Plan](plan.
 
 ## Wiki-only SZD delivery on 24 December 2026
 
-The delivery file is `SZD/data/Klawiter/SZDKLA.xml` on `master` (`2d36f52b`, not pushed), exported in a fresh clone from `4854c75` with `sha256: bffc6b779d83f537e4e837c5813cbb08fe99436c5bfbddb350c069ac3223798a` in its LF form. It keeps all 5,054 `SZDKLA.<page>.<n>` identifiers unchanged against the previous delivery (`d99771d3...`) and updates 350 publications (125 extents, 121 contributions lists, 116 online links or labels, 12 notes, 8 publishers and 5 places) after the contradiction fixes and overlooked-field recoveries of 23–24 December. The 29 publications that remain without a title wait for a person's decision in the local [title review](../data/corrections/README.md#missing-publication-titles).
+The delivery file is `SZD/data/Klawiter/SZDKLA.xml` on `master` (`65befa5f`, pushed to `origin/master`), exported in a fresh clone from `949eea4` with `sha256: 8f8b95f63ed933576ccaad0b837af5fba417fa524066a06638b2470e78540d0e` in its LF form. It keeps all 5,054 `SZDKLA.<page>.<n>` identifiers unchanged against the 23 December delivery (`d99771d3...`), incorporating both the contradiction/coverage fixes (350 changed publications in `4854c75`) and five blind-audit parser fixes (41 further changed publications in `949eea4`: 29 places, 20 credits, 3 extents, 2 analytic/monogr titles, 2 languages, 2 notes and 1 publisher). The 29 publications that remain without a title wait for a person's decision in the local [title review](../data/corrections/README.md#missing-publication-titles).
 
 | Check on 24 December | Result |
 |---|---|
-| Fresh-clone full pipeline and `CLAUDE.md` suite | passed: `test_source_inventory.py` green, `1,251` regular tests + `record_coverage.test.js` (`3/3` individually), `171` semantic tests, Ruff lint and format, `verify_committed_evidence.py` |
-| `pipeline/szd_preflight.py` in a fresh clone | passed: 18 TEI checks including pinned `tei_all` 4.12.0, SZD data gate (`0` findings), DE and EN HTML renders (`SZDKLA.212.1`), RDF with 5,054 manifestations and 45,247 triples (`shacl: conforms`) |
+| Fresh-clone full pipeline and `CLAUDE.md` suite | passed: `test_source_inventory.py` green, `1,251` regular tests + `record_coverage.test.js` (`3/3` individually), `171` semantic tests, Ruff lint and format (`185` files), `verify_committed_evidence.py` |
+| `pipeline/szd_preflight.py` in a fresh clone (`949eea4`) | passed: 18 TEI checks including pinned `tei_all` 4.12.0, SZD data gate (`0` findings), DE and EN HTML renders (`SZDKLA.212.1`), RDF with 5,054 manifestations and 48,851 triples (`shacl: conforms` with typed `szd:Person`/`szd:Organisation` blank nodes) |
 | `SZD/scripts/check_data.py` on the placed file | exit 0, 0 unexpected, 0 findings on `SZDKLA.xml` |
-| TEI source-text coverage baseline (`.github/tei-coverage-baseline.json`) | `39.44%` covered (`1,548,340 / 3,926,202` word chars); `60.56%` uncovered partitioned across 14 deterministic domain categories (`tests/test_tei_coverage.py`) |
-| Independent two-agent blind audit (`snapshots/data-review-2026-12-24/agent-audit.md`) | agent review on 50 fresh publications (388 pages excluded): `98.29%` agreement (Cohen's kappa `0.958`); across 6 core fields `2.33%` wrong (`7/300`, 95% Wilson CI `1.13–4.74%`), `3.00%` missing (`9/300`), `5.33%` combined (`16/300`, 95% CI `3.31–8.49%`); proposals only, not human confirmed |
-| Public GAMS state (`o:szd.klawiter`, `query:szd.fulltext`, live search) | unchanged from 23 December; awaits operator D4 steps and GAMS HTTP 500 check |
+| `SZD/ontology/validate.py` and `local-test-build/test/tordf.strict.mjs` | passed: 0 ontology errors, 22/22 Competency Questions; 6 non-Klawiter SZD RDF files byte-identical to `e2b13a5` |
+| TEI source-text coverage baseline (`.github/tei-coverage-baseline.json`) | `39.44%` covered (`1,548,549 / 3,926,202` word chars); `60.56%` uncovered partitioned across 14 deterministic domain categories (`tests/test_tei_coverage.py`) |
+| Independent two-agent blind audit (`snapshots/data-review-2026-12-24/agent-audit.md`) | agent review on 50 fresh publications (388 pages excluded): `98.29%` agreement (Cohen's kappa `0.958`); adjusted for six blind-packet lookup omissions (`<analytic>/<textLang>` and secondary `<imprint>` already present in TEI/RDF), pre-fix TEI rates across 6 core fields were `1.67%` wrong (`5/300`, 95% Wilson CI `0.71–3.84%`), `1.67%` missing (`5/300`), `3.33%` combined (`10/300`, 95% CI `1.82–6.03%`); five confirmed defects subsequently fixed in `949eea4`; proposals only, not human confirmed |
+| Public GAMS state (`o:szd.klawiter`, `query:szd.fulltext`, live search) | awaits operator D4 steps (`SZDKLA.xml` ingest, RDF regeneration, `QUERY` update); GAMS HTTP 500 is an existing platform issue left aside per operator |
 
-The preflight ran against a scratch checkout of `gams-www` refreshed from all 22 publicly served `https://gams.uni-graz.at/szd/szd-*.xsl` stylesheets on 2026-12-24 (content identical to local `e2b13a5`) and a clean clone of `SZD@2bb27d22`. The leak check of `p14_gate.py` was not performed because local print data are absent on this machine.
+The preflight ran against `SZD@cdd600e2` and `ZIMLAB/gams-www@041254c` (which adds typed `szd:Person`/`szd:Organisation` blank nodes and maps `cmn` to ISO 639-2 `chi` on top of the stylesheets matching live GAMS `e2b13a5`). The leak check of `p14_gate.py` was not performed because local print data are absent on this machine.
 
 ## Wiki-only SZD delivery on 23 December 2026
 
@@ -81,10 +82,10 @@ Figures below come from the regenerated production artifacts (`data/output/quali
 | Title (`name`) | 4,757 | 100.0% |
 | Year (`datePublished`) | 4,415 | 92.8% |
 | Language (`inLanguage`) | 4,560 | 95.8% |
-| Place (`locationCreated`) | 3,644 | 76.6% |
-| Publisher (`publisher`) | 1,949 | 41.0% |
-| Numbered extent (`numberOfPages`) | 1,615 | 33.9% |
-| Translator (`translator`) | 1,565 | 32.9% |
+| Place (`locationCreated`) | 3,691 | 77.6% |
+| Publisher (`publisher`) | 1,950 | 41.0% |
+| Numbered extent (`numberOfPages`) | 1,613 | 33.9% |
+| Translator (`translator`) | 1,577 | 33.1% |
 
 Known source limits remain unchanged:
 
