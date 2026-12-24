@@ -52,27 +52,27 @@ Confidence intervals are two-sided 95% Wilson intervals (`n = 50` per field). Co
 | other-or-undetermined | 10 | 60 | 1 (1.7%) | 2 (3.3%) | 3 (5.0%) | 1 |
 | All | 50 | 300 | 7 (2.3%) | 9 (3.0%) | 16 (5.3%) | 8 |
 
-Compared with the 2026-11-29 review (`20 / 360 = 5.6%` to `6.1%` wrong, with `extent` wrong on 11 of 60 pages), factual field errors in this fresh sample dropped to 2.3% (95% CI 1.1% – 4.7%), with zero page-locator extents and zero wrong years. Strata are unweighted; weighted corpus totals would lean closer to the `edition-page` rate (3.3% wrong + missing) because edition pages form the majority of the holding.
+Compared with the 2026-11-29 review (`20 / 360 = 5.6%` to `6.1%` wrong, with `extent` wrong on 11 of 60 pages), factual field errors in this fresh sample dropped to **1.67%** pre-fix TEI wrong after the Corrigendum above (95% CI **0.71% – 3.84%**; `2.33%`, 95% CI `1.13% – 4.74%` on the raw blind packet), with zero page-locator extents and zero wrong years. Strata are unweighted; weighted corpus totals would lean closer to the `edition-page` rate because edition pages form the majority of the holding.
 
 ## Documented Defect Classes Found in the Fresh Sample
 
-1. **Co-imprints with multiple `/` places or bracketed production places**: `SZDKLA.1700.1` (`Longsmans, Green & Co., London/New York/Bombay / David McKay Publications, Philadelphia / Cassell & Co., London`) drops the second and third publishers and `Philadelphia`. `SZDKLA.3563.1` (`Ring-Film [Wien] / Kammerspiel-Film [Hamburg]`) retains `[Wien]` inside the publisher string while dropping both places.
-2. **Inline `Source:` or `This is a review of ...:` citations inside a block**: On flat page `SZDKLA.1660.1`, `Frankfurt am Main` is read from `Source: Stefan Zweig. [[Auf Reisen]]... Frankfurt am Main: S. Fischer Verlag, 2004` rather than `Locarno: Armando Dadò Editore, 2009`, and `Translated and edited with a foreword by Mattia Montavani` is missed. On `SZDKLA.4490.1`, the extent `78p.` and translator `Saḥar Sattālah` belong to the reviewed book under `This is a review of ...:`, not to the newspaper review.
-3. **Malformed double-`p` unnumbered extent (`261p/(3)p.`)**: On `SZDKLA.792.2`, the no-dot extent rule reads `261p` and drops `/(3)p.`.
-4. **Missing language on layered records without a bold language heading**: `SZDKLA.323.1`, `SZDKLA.2517.2`, `SZDKLA.4490.1` and `SZDKLA.5293.1` have a single unambiguous language in their page categories yet `language` is null in TEI; `SZDKLA.1854.1` carries three South Slavic categories (`Croatian`, `Serbian`, `Serbo-Croatian`) where automatic selection is intentionally withheld, although the body states `Translated into Serbo-Croatian by Vladislav Šarić`.
+1. **Co-imprints with multiple `/` places or bracketed production places**: On `SZDKLA.3563.1` (`Ring-Film [Wien] / Kammerspiel-Film [Hamburg]`), the parser retained `[Wien]` inside the publisher string while dropping both places (fixed in `949eea4`). *Corrigendum on `SZDKLA.1700.1`*: the apparent loss of the second/third publishers and `Philadelphia` in the blind packet came from `monogr.find("imprint")` reading only the first of three `<imprint>` elements; `SZDKLA.xml` and `SZDKLA.rdf.xml` already emitted all three imprints and places.
+2. **Inline `Source:` or `This is a review of ...:` citations inside a block**: On flat page `SZDKLA.1660.1`, `Frankfurt am Main` was read from `Source: Stefan Zweig. [[Auf Reisen]]... Frankfurt am Main: S. Fischer Verlag, 2004` rather than `Locarno: Armando Dadò Editore, 2009`, and `Translated and edited with a foreword by Mattia Montavani` was missed (fixed in `949eea4`). On `SZDKLA.4490.1`, the extent `78p.` and translator `Saḥar Sattālah` belonged to the reviewed book under `This is a review of ...:`, not to the newspaper review (fixed in `949eea4`).
+3. **Malformed double-`p` unnumbered extent (`261p/(3)p.`)**: On `SZDKLA.792.2`, the no-dot extent rule read `261p` and dropped `/(3)p.` (fixed in `949eea4`).
+4. **Missing language on South Slavic multi-category pages**: `SZDKLA.1854.1` carries three South Slavic categories (`Croatian`, `Serbian`, `Serbo-Croatian`) where automatic selection is intentionally withheld, although the body states `Translated into Serbo-Croatian by Vladislav Šarić`. *Corrigendum on `SZDKLA.323.1`, `2517.2`, `4490.1`, `5293.1`*: these four entries already carried their language in `<analytic>/<textLang>` in `SZDKLA.xml` and `SZDKLA.rdf.xml`; the blind packet missed them because it queried `monogr.find("textLang")` only.
 5. **Missing container places**: `SZDKLA.2517.2` (`in ''The Observer'' [Dunkirk, N. Y.], 10 March 2013`, date without `[YYYY]` brackets) and `SZDKLA.6132.1` (`in"` typo before `<lst>`).
 6. **Host-book extent/credit on foreword or preface entries (debatable scope)**: `SZDKLA.3224.1` (`72p.`) and `SZDKLA.5293.1` (`158/(2)p.`, translator credit) attach host-volume attributes to an analytic contribution.
-7. **Bonus observation outside the 7 scored fields**: On `SZDKLA.323.1`, `containerTitle` was read from a `'''See:''' ... in ''Börsenblatt für den Deutschen Buchhandlung / Frankfurter Ausgabe''` reference after the book statement.
+7. **Bonus observation outside the 7 scored fields**: On `SZDKLA.323.1`, `containerTitle` was read from a `'''See:''' ... in ''Börsenblatt für den Deutschen Buchhandlung / Frankfurter Ausgabe''` reference after the book statement (fixed in `949eea4`).
 
 ## Recommended Selection for Human Cross-Check (10 Publications)
 
-1. `SZDKLA.1660.1` (page 1660) — flat page with `Source:` citation causing wrong place (`Frankfurt am Main` instead of `Locarno`) and missed translator.
-2. `SZDKLA.1700.1` (page 1700) — co-imprint dropping two publishers and `Philadelphia`, plus auditor disagreement on `Nathan Haskell Dole` translator credit.
-3. `SZDKLA.3563.1` (page 3563) — film header `Ring-Film [Wien] / Kammerspiel-Film [Hamburg]` with garbled publisher and missing places.
-4. `SZDKLA.4490.1` (page 4490) — Arabic review article inheriting extent `78p.` and translator from `This is a review of ...:`.
-5. `SZDKLA.792.2` (page 792) — `261p/(3)p.` truncated to `261p`.
+1. `SZDKLA.1660.1` (page 1660) — flat page with `Source:` citation (fixed in `949eea4`; verify `Locarno`, `Armando Dadò Editore`, `Mattia Montavani`).
+2. `SZDKLA.1700.1` (page 1700) — auditor disagreement on `Nathan Haskell Dole` translator credit (*Corrigendum*: all three imprints and `Philadelphia` were already present in `SZDKLA.xml`).
+3. `SZDKLA.3563.1` (page 3563) — film header `Ring-Film [Wien] / Kammerspiel-Film [Hamburg]` (fixed in `949eea4`; verify parallel co-imprint split).
+4. `SZDKLA.4490.1` (page 4490) — Arabic review article inheriting extent `78p.` and translator from `This is a review of ...:` (fixed in `949eea4`).
+5. `SZDKLA.792.2` (page 792) — `261p/(3)p.` extent (fixed in `949eea4`).
 6. `SZDKLA.5528.1` (page 5528) — main inter-agent disagreement (4 fields: flat page listing three co-equal Spanish anthology printings and subtitle omitted by `pageTitle`).
 7. `SZDKLA.3224.1` (page 3224) — scope judgement: should a foreword entry carry the host book's `72p.` extent or stay empty?
 8. `SZDKLA.5293.1` (page 5293) — scope judgement: Esperanto preface entry carrying host book's `158/(2)p.` and translation credit.
 9. `SZDKLA.1854.1` (page 1854) — South Slavic multi-category page with explicit body text `Translated into Serbo-Croatian`.
-10. `SZDKLA.323.1` (page 323) — missing language on single-language German work-hub publication plus `See:` journal read as container.
+10. `SZDKLA.323.1` (page 323) — `See:` journal read as container (fixed in `949eea4`; *Corrigendum*: German language was already present in `<analytic>/<textLang>` in `SZDKLA.xml`).

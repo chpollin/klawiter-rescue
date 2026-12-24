@@ -10,7 +10,7 @@ Experiment. The Stefan Zweig Bibliography (Klawiter) is a research prototype dev
 
 ## Purpose
 
-The repository preserves the current-page inventory of the wiki and models it as bibliographic data. Complete bibliographic modelling and product acceptance remain open: a wiki page can describe several publications, while search and citation still use a flat page record. The work/edition graph is a complementary, source-anchored representation of the selected multi-edition corpus. A second, local strand reads Klawiter's three printed volumes as the ground for a merged bibliography. Counts and current acceptance evidence belong in [Status](knowledge/status.md), with links to the generated reports.
+The repository preserves the current-page inventory of the wiki, models it as bibliographic data and projects it to TEI XML for Stefan Zweig Digital ([TEI profile](knowledge/tei-profile.md)). Complete bibliographic modelling and product acceptance remain open: a wiki page can describe several publications, search indexes page records with publication-layer union facets, and BibTeX/RIS exports cite individual publications from the publication layer where present (falling back to the flat record where no layer exists). The work/edition graph is a complementary, source-anchored representation of the selected multi-edition corpus. A second, local strand reads Klawiter's three printed volumes as the ground for a merged bibliography. Counts and current acceptance evidence belong in [Status](knowledge/status.md), with links to the generated reports.
 
 ## Checking a bibliographic identification
 
@@ -30,6 +30,7 @@ For a second check, find the newspaper page in the [interview entry](https://chp
 | `data/intermediate/`, `data/output/entries/` | regenerable, ignored intermediate and individual-entry files |
 | `data/output/klawiter.jsonld` | complete flat JSON-LD holdings |
 | `data/output/editions/`, `data/output/reconciliation/` | structured graphs, queues, claims and gate evidence |
+| `data/output/tei/` | Wiki-only TEI XML delivery projection for Stefan Zweig Digital (`pipeline/export_tei.py`, validated by `pipeline/szd_preflight.py`) |
 | `docs/data/`, `docs/vocab/` | frontend projections and vocabulary publication |
 | `pipeline/`, `tests/`, `docs/` | pipeline, checks and static interface |
 | `knowledge/` | maintained project knowledge |
@@ -37,7 +38,7 @@ For a second check, find the newspaper page in the [interview entry](https://chp
 
 Field patches currently update the frontend projection, history and review state. They do not update every canonical graph or report; closing this propagation gap is an acceptance task. Reconciliation patches are applied before the Gate 2 rebuild. See the [patch-store contract](data/corrections/README.md).
 
-BibTeX and RIS exports cite flat records. Browser JSON-LD exports and the full canonical graphs have different scopes, documented in [Frontend architecture](knowledge/frontend-architecture.md).
+BibTeX and RIS exports cite individual publications from the publication layer where present (with batch export writing one citation per publication of every listed entry), falling back to the flat record where no layer exists. Browser JSON-LD exports and the full canonical graphs have different scopes, documented in [Frontend architecture](knowledge/frontend-architecture.md).
 
 The rights in the printed volumes are unresolved. The PDFs and everything derived from them stay under `data/print/`, which Git ignores, and nothing of the print strand is published until the operator decides so. [Project](knowledge/project.md) holds the rights and publication frame.
 
@@ -76,7 +77,7 @@ python -m uv run ruff format --check pipeline tests
 git diff --check
 ```
 
-The default suite blocks new or changed failures against exact reviewed page/field/value inventories. The semantic suite deliberately retains known source/expectation disagreements as red assertions; it is not an acceptance score. Missing committed test inputs fail, and `--require-test-inputs` also fails on a missing Node.js or missing stage CSVs, which the production run writes. [Testing](knowledge/testing.md), Check Commands, holds the complete list with the checks of the print strand and explains fixtures, independent evidence, CI and the limits of these checks.
+The default suite blocks new or changed failures against exact reviewed page/field/value inventories. The semantic suite runs exact field-level diagnostics over 30 reviewed records (its known-mismatch baselines are currently empty, so any regression turns red); it is not a corpus-wide acceptance score. Missing committed test inputs fail, and `--require-test-inputs` also fails on a missing Node.js or missing stage CSVs, which the production run writes. [Testing](knowledge/testing.md), Check Commands, holds the complete list with the checks of the print strand and explains fixtures, independent evidence, CI and the limits of these checks.
 
 ### Local RDF explorer
 
@@ -108,7 +109,7 @@ Checking is layered. Verification runs a fixed check order of production run, de
 
 ## Limits
 
-The known limits stand in [Status](knowledge/status.md), whose self-assessment rates the project lower as a completed scholarly research product than as preservation and engineering work. Edition confirmations and authority links depend on a person's decisions; their current figures are in the [Gate 1](data/output/editions/manifest.json) and [Gate 2](data/output/reconciliation/manifest.json) manifests. Search and citation still use one flat record per wiki page, and the complete edition graph is not yet independently browsable in the interface. The print strand stays local while the rights in the printed volumes are unresolved.
+The known limits, current verified counts and open acceptance steps stand in [Status](knowledge/status.md). Edition confirmations and authority links depend on a person's decisions; their current figures are in the [Gate 1](data/output/editions/manifest.json) and [Gate 2](data/output/reconciliation/manifest.json) manifests. Search still indexes one flat record per wiki page (with publication-layer union facets), and the complete edition graph is not yet independently browsable in the interface. The print strand stays local while the rights in the printed volumes are unresolved.
 
 ## Licence and citation
 

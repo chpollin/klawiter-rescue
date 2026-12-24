@@ -9,7 +9,7 @@ method:
 status: draft
 language: en
 created: 2026-10-24
-updated: 2026-11-29
+updated: 2026-12-24
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 template:
@@ -17,7 +17,7 @@ template:
   version: 0.3
   url: https://dhcraft.org/Promptotyping/promptotyping-document/specification
 topics: ["[[Requirements Engineering]]", "[[User Stories]]", "[[Scholar-Centered Design]]"]
-related: [design, frontend-architecture, specification, print-wiki-merge, governance, plan, data, project]
+related: [design, frontend-architecture, print-wiki-merge, governance, plan, data, project]
 ---
 
 # Specification
@@ -49,7 +49,7 @@ The project overview in the operator's vault (`Projects/szd/Project Overview Kla
 
 ### G3 Editors of Stefan Zweig Digital
 
-They take over Klawiter as an object of its own and link it to their curated work index, which is linked and never extended ([Merged bibliography](print-wiki-merge.md#principles)). They need one agreed sample object, JSON-LD with provenance per value, work links with evidence and state, and a stable group identifier ([Merged bibliography](print-wiki-merge.md#merged-bibliography-and-delivery)). The data architecture note in the operator's vault adds reconciliation at publication level through `#entry=<id>&pub=<n>`, explicit contribution roles and an Expression level for translations reprinted across editions. The Gate 1 ratification of 2026-07-19, recorded in the vault log of the research coordination (`Projects/Forschungsleitstelle/Forschungsleitstelle Log.md`), names that level as a third depth decision through `schema:translationOfWork`, which `pipeline/lib/editions.py` emits. The repository knowledge does not record it yet.
+They take over Klawiter as an object of its own (`o:szd.klawiter`) and link it to their curated work index, which is linked and never extended ([Merged bibliography](print-wiki-merge.md#principles)). Under the operator decisions of 2026-10-30 and 2026-12-18, the delivery format is TEI XML in the profile of [TEI profile](tei-profile.md) with its `szd-TORDF.xsl` search RDF projection alongside canonical JSON-LD, carrying work links with evidence and state and a frozen edition identifier register (`SZDKLA.<page>.<n>`) for the Wiki-only delivery while the merged-bibliography group identifier waits for M2. The data architecture note in the operator's vault adds reconciliation at publication level through `#entry=<id>&pub=<n>`, explicit contribution roles and an Expression level for translations reprinted across editions. The Gate 1 ratification of 2026-07-19, recorded in the vault log of the research coordination (`Projects/Forschungsleitstelle/Forschungsleitstelle Log.md`), names that level as a third depth decision through `schema:translationOfWork`, which `pipeline/lib/editions.py` can emit once a work-binding resolution is confirmed by a person (0 emitted currently with `decidedEditionClaims: 0`). The repository knowledge does not record it yet.
 
 ### G4 The antiquarian trade and librarians
 
@@ -132,7 +132,7 @@ The committed workbench shows field conflicts in its Wiki drawer. The separate e
 - The record coverage test counts only what a reader sees, and an element hidden from the reader satisfies no criterion.
 - `check_render.mjs` reports no error over all print objects.
 
-Sources are the Goal, second point, and the record desk exit condition of [Plan](plan.md#m1-ready-for-review). The workbench meets the criterion for print values, and `check_render.mjs` passes over all print objects. The reader card still has disclosure gaps, and its source-slice row shows character offsets as plain text. The coverage test counts visible content. A derived film language code now has its own accessible control in the language row and leads to the source span of its derivation. The browser regression was exercised on page 2967 with mouse and keyboard at wide and narrow widths. Publication headings with separately located titles and years now link each value to its own source span. Page 4133 exercises title, year and extent in the same publication block. Other disclosure gaps belong to record desk increment 2. [Source review](../snapshots/semantic-source-review-2026-11-28.md#what-the-source-checks-establish)
+Sources are the Goal, second point, and the record desk exit condition of [Plan](plan.md#m1-ready-for-review). The workbench meets the criterion for print values, and `check_render.mjs` passes over all print objects. The reader card now opens provenance chains with source marks via `RecordCard` (`docs/js/record-card.js`), while remaining pinned disclosure gaps live in `tests/record_coverage_expected.json`. The coverage test counts visible content. A derived film language code now has its own accessible control in the language row and leads to the source span of its derivation. The browser regression was exercised on page 2967 with mouse and keyboard at wide and narrow widths. Publication headings with separately located titles and years now link each value to its own source span. Page 4133 exercises title, year and extent in the same publication block. Other disclosure gaps belong to record desk increment 2. [Source review](../snapshots/semantic-source-review-2026-11-28.md#what-the-source-checks-establish)
 
 ### T6 Decide a print value
 
@@ -165,7 +165,7 @@ Sources are worksheet cases 1 and 3, [Data and model](data.md#publication-and-co
 - A place decision never reads as a check of the whole entry.
 - The default producer statement is visible on arrival at a permalink.
 
-Sources are the principle "Who confirms" and the decisions of 2026-10-24 in [Governance](governance.md#operator-principles), and [Data and model](data.md#provenance-and-review-scope). The committed card writes publication headings as an LLM agent review with no person and publishes no agent link. The About and Data pages still say that authority links were decided by LLM agents under delegation, which reads as a decision where the data hold proposals, and the default-producer disclosure of a permalink sits under the sticky header on arrival. Documentation corrects the first ([Plan](plan.md#m1-ready-for-review), record desk, increment 1).
+Sources are the principle "Who confirms" and the decisions of 2026-10-24 in [Governance](governance.md#operator-principles), and [Data and model](data.md#provenance-and-review-scope). The committed card writes publication headings as an LLM agent review with no person and publishes no agent link. Documentation (`AUTHORITY_DECISION_NOTE` in `docs/js/pages.js`) still states that authority links were decided by LLM agents under delegation rather than reading proposals from `reconciliation.json`, tracked as open departure D3 in [Design](design.md#departures-of-the-committed-code) and [Plan](plan.md#m1-ready-for-review).
 
 ### T10 An open claim
 
@@ -210,7 +210,7 @@ Sources are [Data and model](data.md#cited-print-addresses), [Governance](govern
 - The imprint keeps its source wording and its co-imprint pairs.
 - A field emptied because no rule binds it to the described publication reads differently from a field the source does not give.
 
-Sources are [Data and model](data.md#publication-fields) and the principle "A gap before a wrong value". The needs of the trade are inferred, since no source states them. In the committed data a value emptied by the binding rule carries the provenance `missing` like a source gap, so the third criterion fails, and the distinction of gap kinds waits for the wiki data item of [Plan](plan.md#m1-ready-for-review).
+Sources are [Data and model](data.md#publication-fields) and the principle "A gap before a wrong value". The needs of the trade are inferred, since no source states them. In the committed data, a value emptied by the binding rule carries `ruleGaps` and the provenance `rule-gap`, distinct from a source gap (`missing`); aligning `_gapOf` labels in `detail.js` (`category-markup`, `page-title`) remains open under [Plan](plan.md#m1-ready-for-review).
 
 ### T15 Export of a filtered set
 
@@ -276,13 +276,13 @@ Each requirement names an observable check and the sources that carry it. The ch
 | R7 | Keys act on the active object alone, under the rules of [Card workbench](design.md#workbench-decisions) and [Frontend architecture](frontend-architecture.md#research-views). | `check_review.mjs`, `smoke.mjs`, `routing_guard.test.js` | the two linked sections | T6, T18 |
 | R8 | Density follows the card catalogue, under the rules of [Design](design.md). | screen check of dense and scrolled states with the screenshots read | [Card workbench requirements](#card-workbench-requirements) | T6, T8 |
 | R9 | Every count names its unit and opens the list it counts. | `search_logic.test.js` for the publication axis; Overview counts against the desk not built | [Frontend architecture](frontend-architecture.md#explore); vault UI-Praxis note | T11, T12, T20 |
-| R10 | The interface is English, titles carry language tags and `dir="auto"`, search folds diacritics, source wording stays verbatim, and a non-Latin search that finds nothing explains the romanisation. | `search_logic.test.js` | [Frontend architecture](frontend-architecture.md#research-views) | T1, T14 |
+| R10 | The interface is English, titles carry language tags and `dir="auto"`, search folds diacritics and written-out special letters without consonant folding (ranking name pages first), source wording stays verbatim, and a non-Latin search that finds nothing explains the romanisation. | `search_logic.test.js` | [Frontend architecture](frontend-architecture.md#research-views) | T1, T14 |
 | R11 | Measurement is blind where it needs to be, in the order of [Merged bibliography](print-wiki-merge.md#measurement). | reviewer filter of the server; claim sheet written only after both blind sheets; page check withholding not built | [Merged bibliography](print-wiki-merge.md#how-results-are-checked) | T7, T19 |
 | R12 | States are addressable and the back path works, and a selection survives the step from list to card. | `routing_guard.test.js` for history; selection from list to card not built | [Frontend architecture](frontend-architecture.md#navigation-routes-and-page-layout) | T8, T13 |
 | R13 | Narrow screens and zoom keep the task intact, with no horizontal page scroll and the relations a task needs kept together at 320 px and at 200 % zoom. | browser check at 320, 390 and 1440 px and at 200 % zoom | [Design](design.md#accessibility-minima); vault UI-Praxis note | T6, T12, T17 |
-| R14 | The local boundary holds. Nothing of the print strand, the concordance or the merge reaches a versioned or published file until the operator instructs it, the public site shows no hint of the local data, and an unlinked wiki page never reads as absent from print. | leak check of `p14_gate.py` over versioned code and knowledge, which leaves out `docs/data/` and does not test for hints | guardrails; [Governance](governance.md#operator-principles); [Data and model](data.md#cited-print-addresses) | T3, T12, T19 |
+| R14 | The local boundary holds. Nothing of the print strand, the concordance or the merge reaches a versioned or published file until the operator instructs it, the public site shows no hint of the local data, and an unlinked wiki page never reads as absent from print. | field-aware leak check of `p14_gate.py` over versioned files and published data directories (does not test for UI hints) | guardrails; [Governance](governance.md#operator-principles); [Data and model](data.md#cited-print-addresses) | T3, T12, T19 |
 | R15 | A message with consequences names its object and stays until its cause is resolved, and a load failure differs visibly from a clean holding. | `smoke.mjs` (status error, live region); load states of the data-quality page | [Card workbench](design.md#workbench-decisions); [Frontend architecture](frontend-architecture.md) | T6, T20 |
-| R16 | The local sitemap is Overview, Records and Documentation. Documentation joins the Data and About pages, help is a dialog, the imprint stands in the footer, and old addresses redirect. | redirect cases in `routing_guard.test.js` for the new addresses, not built | operator decision of 2026-10-24 ([Governance](governance.md#operator-principles)); [Plan](plan.md#m1-ready-for-review), record desk, increment 1 | T9, T17 |
+| R16 | The local sitemap is Overview, Records and Documentation. Documentation joins the Data and About pages, help is a dialog, the imprint stands in the footer, and old addresses redirect. | redirect and view checks in `routing_guard.test.js` and `records_view.test.js` | operator decision of 2026-10-24 ([Governance](governance.md#operator-principles)); [Plan](plan.md#m1-ready-for-review), record desk, increment 1 | T9, T17 |
 | R17 | A person's decision on a wiki value reaches every canonical artifact as a patch with the producer person. | end-to-end replay of one released patch, not built | [Governance](governance.md#acceptance-matrix), Canonical curation; [Plan](plan.md#release-backlog-of-the-wiki-edition) | T18 |
 
 The independent review on real tasks that [Plan](plan.md#m2-merged-and-accepted), Interface acceptance, names works through the adopted tasks on the running interface, and the operator's acceptance stays separate from it.

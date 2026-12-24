@@ -9,7 +9,7 @@ method:
 status: maintained
 language: en
 created: 2026-04-12
-updated: 2026-11-29
+updated: 2026-12-24
 template:
   name: Vorlage Index
   version: 0.4
@@ -54,7 +54,7 @@ The print documents carry no print text and paraphrase with PDF pages instead.
 | `.github/ISSUE_TEMPLATE/*.md` | explicitly labelled proposals that point to the current scope and claim no implemented evaluation feature |
 | `snapshots/*.md` | dated reviews and change records; a current-status pointer may be added, the original findings stay |
 | `snapshots/evaluations/2026-09-05/` | independent review, owner worksheet and hashed evidence; the manifest hashes are maintained when bytes change |
-| `snapshots/evaluations/2026-10-*/` | dated claim checks and reviews; their findings stay, and their closure is recorded in the responsible document |
+| `snapshots/evaluations/2026-10-*/`, `snapshots/data-review-*/` | dated claim checks, data reviews and blind agent audits; their findings stay, and their closure is recorded in the responsible document |
 | `data/output/edition-samples/REVIEW.md`, `data/output/unmatched_locations_review.md` | evidence tied to its sampled or generated data, preserved as an artifact |
 
 ## Storage zones
@@ -78,6 +78,7 @@ The print documents carry no print text and paraphrase with PDF pages instead.
 | [Data review of the Wiki](../snapshots/data-review-2026-11-29/wiki.md) | completeness recounted from the dump, stratified field judgements, header grammar, LLM values |
 | [Data review of the exports](../snapshots/data-review-2026-11-29/exports.md) | completeness, fidelity and provenance across projection, JSON-LD, TEI and explorer indexes |
 | [Wiki semantic source review](../snapshots/semantic-source-review-2026-11-28.md) | exact scope of the corrected cases, the remaining dissertation fields and the PDF text-layer counterexample |
+| [Blind agent audit of TEI publications](../snapshots/data-review-2026-12-24/agent-audit.md) | two-agent blind audit on 50 fresh publications, corrigendum, per-field 95% Wilson CIs and 10-publication human cross-check list |
 
 These are dated observations. Follow their status links before acting on an old finding.
 

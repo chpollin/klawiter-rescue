@@ -10,7 +10,7 @@ method:
 status: draft
 language: en
 created: 2026-10-24
-updated: 2026-12-23
+updated: 2026-12-24
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 template:
@@ -18,12 +18,12 @@ template:
   version: 0.3
   url: https://dhcraft.org/Promptotyping/promptotyping-document/design
 topics: ["[[Information Visualisation]]", "[[Scholar-Centered Design]]"]
-related: [specification, frontend-architecture, design, governance, print-wiki-merge, plan, data]
+related: [specification, frontend-architecture, governance, print-wiki-merge, plan, data]
 ---
 
 # Design
 
-The interface of the Klawiter bibliography is a reading and review instrument for one rescued reference work, laid out like a card catalogue on a desk, where the evidence of every value stands beside it and a machine proposal never looks stronger than a person's decision. It belongs to the visual family of Stefan Zweig Digital, shares that family's burgundy and gold and its `--sz-*` token names with the ontology site of the same family (`SZD/docs/css/szd-ontology.css`), and sets itself apart by accent emphasis, since gold carries the section headings here where the ontology site heads its sections in burgundy. The values live in two stylesheets, `docs/css/styles.css` for the published reader and `pipeline/print_volumes/viewer/cards.css` for the local card workbench. Routes, keys and behaviour stand in [Frontend architecture](frontend-architecture.md) and [Card workbench](#card-workbench), and the tasks the design serves in [Specification](specification.md).
+The interface of the Klawiter bibliography is a reading and review instrument for one rescued reference work, laid out like a card catalogue on a desk, where the evidence of every value stands beside it and a machine proposal never looks stronger than a person's decision. It belongs to the visual family of Stefan Zweig Digital, shares that family's burgundy and gold and its `--sz-*` token names with the ontology site of the same family (`SZD/docs/css/szd-ontology.css`), and sets itself apart by accent emphasis, since gold carries the section headings here where the ontology site heads its sections in burgundy. The values live in `docs/css/tokens.css`, `docs/css/styles.css`, `docs/css/records.css` and `docs/css/title-review.css` for the published reader and `pipeline/print_volumes/viewer/cards.css` for the local card workbench. Routes, keys and behaviour stand in [Frontend architecture](frontend-architecture.md) and [Card workbench](#card-workbench), and the tasks the design serves in [Specification](specification.md).
 
 ## Design stance
 
@@ -42,7 +42,7 @@ When two design rules compete, the one higher in this order prevails. The order 
 
 ## Surfaces
 
-The published reader stays as it is while development is local ([Governance](governance.md#operator-principles)). Locally the operator's decision of 2026-10-24 reduces the sitemap to three destinations, and [Plan](plan.md#m1-ready-for-review) builds them in the increments of the record desk. A departure of the published reader from the rules below is closed in the local surface that succeeds it.
+On 2026-10-25 the operator had increments 1 and 2 (first cut) of the record desk merged on `main` and pushed, so the published site carries the unified sitemap (`Overview`, `Records`, `Explore`, `Documentation`, help dialog, footer imprint) while print-strand development stays local under `data/print/` ([Governance](governance.md#operator-principles), [Plan](plan.md#m1-ready-for-review)). Remaining departures of the committed code are tracked in the table below.
 
 Overview
 : The first screen holds title, one sentence on what the bibliography is, the search field and the way into Records on one line, and below them the white data block with the model table and the section table of the compiler's sections A to R against the sources. Every count is a link, a thin gold bar under it shows its share of the largest count in its column, and the explanation of the model opens behind an (i). Below 40rem each section becomes a block with the sources as labelled values. The committed start page has this form, and its local successor is increment 1.
@@ -342,7 +342,7 @@ The workbench comment in `cards.css` says that its tokens follow the production 
 
 | ID | Aspect | Target |
 |---|---|---|
-| U1 | Token source | one `docs/css/tokens.css` with the `--sz-*` names, linked from both pages, which the review server already serves at `/css/tokens.css` because it serves `docs/` at its root |
+| U1 | Token source | one `docs/css/tokens.css` with the `--sz-*` names, committed for the reader and served at `/css/tokens.css` for both surfaces |
 | U2 | Secondary grey | the production value everywhere as the family value |
 | U3 | Fonts | the workbench links `/fonts/fonts.css` |
 | U4 | Base type | each surface keeps its base face and size and shares the role table |
@@ -365,27 +365,15 @@ The workbench comment in `cards.css` says that its tokens follow the production 
 
 ## Departures of the committed code
 
-The published reader stays as it is while development is local, so each departure is closed in the local surface that succeeds the view, in the increment of the record desk that [Plan](plan.md#m1-ready-for-review) names. Rows without an increment belong to the browser review that the exit condition of the record desk requires, and to Interface acceptance in [M2](plan.md#m2-merged-and-accepted).
+Increments 1 and 2 (first cut) closed departures D1, D2, D5, D7, D8, D10, D11 (reflow), D12 to D17 and D26 (`53b9397`, `8a01287`, `cb13e6c`, `tests/record_coverage_expected.json` now pinning `renderedGarbage.records: 0` without hidden elements). The table below retains the remaining open departures tracked in [Plan](plan.md#m1-ready-for-review) and Interface acceptance in [M2](plan.md#m2-merged-and-accepted).
 
 | ID | Rule | Departure | Increment |
 |---|---|---|---|
-| D1 | A disclosure counts only when perceived | `detail.js` emits empty hidden `data-key` and `data-provenance-for` markers for a fixed key list, and the record coverage test counts them | exit condition |
-| D2 | The chain opens at the value | the "Source slice" row shows character offsets as plain text and leads to no passage, and no value discloses its producer from `pub.provenance` | 2 |
-| D3 | A proposal never reads as a decision | the About and Data pages say that authority links were decided by LLM agents under delegation (`AUTHORITY_DECISION_NOTE` in `pages.js`) | 1 |
+| D3 | A proposal never reads as a decision | Documentation (`AUTHORITY_DECISION_NOTE` in `pages.js`) still states that authority links were decided by LLM agents under delegation rather than deriving its summary from `reconciliation.json` | 1 (still open) |
 | D4 | A selection survives into the card | a filtered list opens the card at its top, far above the first matching publication | 2 |
-| D5 | A value is shown at the level it holds for | `_pageRows` renders a flat translator or contents list no publication carries as a page-level row without a first-match note | 2 |
 | D6 | Readings are told apart in the block | two readings can carry identical labels, and evidence pages are plain text | 2 |
-| D7 | Every row renders text | the page-classification row passes `wikiPageKindEvidence`, an array of objects, through `esc()` and shows "[object Object]" | 2 |
-| D8 | A count names its unit | a start-page print count of entries opens a workbench view that counts print objects | 1 |
 | D9 | A count names its unit | the data-quality queue of open authority claims counts entries under a label that reads as claims | 5 |
-| D10 | No control without function | on localhost the "Print cards" navigation item and the print address links appear whether or not the review server serves the workbench | 1 |
-| D11 | No horizontal page scroll | the start-page model table overflows at 200 % zoom, and the stacked section table leaves the merged wiki cell of sections A and B unnamed in the second row | 1 |
-| D12 | A permalink arrives clear of the header | view headings carry no scroll margin, so the heading and the (i) of a permalink sit under the sticky header | 2 |
-| D13 | A list value keeps its spacing | page-level contents rows lack the space between title and page reference that contributions have | 2 |
-| D14 | Reading text below 80 characters | `.page-content` and the Data page body run wider | 1 |
-| D15 | The decision bar stays in reach | below the three-column width of the workbench the decision bar lies below the whole card and the filter strip takes the first screen | 2 |
-| D16 | Candidates grouped by page | the drawer lists routes of one wiki page apart and does not show which fields agreed | 2 |
-| D17 | Sections before apparatus | the section column mixes apparatus parts into the sections | 2 |
+| D11 | No horizontal page scroll | the stacked start-page section table leaves the merged wiki cell of sections A and B unnamed in the second row | 1 (second half) |
 | D18 | Text contrast | the header search placeholder and `.subject-reach` stay below 4.5:1 | |
 | D19 | Boundary and focus contrast | `--sz-border` as a field edge and the workbench control edge stay below 3:1, gold focus outlines on light grounds stay below 3:1, and `.editable-field` removes its outline | |
 | D20 | Graphic contrast | the chart categories "Not recorded", gold and "Other" stay below 3:1 against white | |
@@ -394,11 +382,10 @@ The published reader stays as it is while development is local, so each departur
 | D23 | Capitals for the view title | further small labels (`.badge`, `.ov-title`, `.contested-claim h4`, `.sort-label` among them) are uppercase and tracked | |
 | D24 | Two button styles | `.edit-save-btn` is gold-filled, `.geo-toggle` has a filled active state and `.queue-btn` is white-filled | |
 | D25 | Targets of 24 pixels | `.card-nav-btn`, the chip close button, `.results-actions .action-btn` and `button.slip-move` are smaller by an estimate from the CSS | |
-| D26 | Reduced motion everywhere | the workbench smooth-scrolls the active card into view below its stacking width without checking `prefers-reduced-motion` (`cards.js`) | 2 |
 | D27 | Colours come from tokens | the contested block, the edit-mode marks and several highlights use literal colours outside `:root` | 2 |
 
 ## Open design decisions
 
 The swap of faces in the value row changes the published card, so it waits for the operator. The proposal is a subdued sans label and a serif value on both surfaces, which leaves burgundy for links and titles and sets the value and its source passage in the same reading face in which review compares them.
 
-The producer words differ between code and knowledge. The committed reader writes "LLM agent", "person" and "rule" beside state words, "… by LLM agent, no person" on proposals and "LLM agent review (…), no person" on publication headings, the field badges read "LLM-enriched" and "expert-curated", and the workbench tags a value "LLM proposal" in semibold red. [Frontend architecture](frontend-architecture.md#rendering-of-contested-statements) still documents "LLM agent, delegated", which the code no longer writes. Since every decision of an LLM agent is a proposal ([Data and model](data.md#statement-states)), U12 proposes "LLM proposal" as the one word for it, in subdued type, with the deciding agent role inside the disclosure. The wording is the operator's decision, and [Frontend architecture](frontend-architecture.md) follows it.
+The producer words differ between code and knowledge. The committed reader writes "LLM agent", "person" and "rule" beside state words, "… by LLM agent, no person" on proposals and "LLM agent review (…), no person" on publication headings, the field badges read "LLM-enriched" and "expert-curated", and the workbench tags a value "LLM proposal" in semibold red. Since every decision of an LLM agent is a proposal ([Data and model](data.md#statement-states)), U12 proposes "LLM proposal" as the one word for it, in subdued type, with the deciding agent role inside the disclosure. The wording is the operator's decision, and [Frontend architecture](frontend-architecture.md) follows it.

@@ -9,7 +9,7 @@ method:
 status: maintained
 language: en
 created: 2026-07-18
-updated: 2026-12-18
+updated: 2026-12-24
 related: [status, plan, data, specification, testing, journal, INDEX]
 ---
 
@@ -61,14 +61,14 @@ On 22 September the operator delegated four open questions to the main instance.
 
 - Worksheet cases 1 to 4 accept the display as it stood that day, recorded in the [worksheet](../snapshots/evaluations/2026-09-05/owner-evaluation.md#responses). The operator withdrew case 5 on 2026-09-23, so it is no release condition.
 - The author of a citation follows the role in the source, as described in [Frontend architecture](frontend-architecture.md#export).
-- The graphic novel on page 4916 is a work of its own, an adaptation of the Schachnovelle with a change of medium, whose German edition translates the French graphic novel of 2015. The claim is resolved in `data/reconciliation/edition-modeling-decisions.json`, see [Data](data.md#statement-states).
+- The graphic novel on page 4916 was read as a work of its own, an adaptation of the Schachnovelle with a change of medium, whose German edition translates the French graphic novel of 2015; under the 2026-10-24 operator principle (Operator principles below), that delegated LLM-agent decision was demoted to a proposal in `data/reconciliation/edition-modeling-decisions.json` and the claim stays open until a person decides, see [Data](data.md#statement-states).
 - The archive triage is outside version 1.0, see the release scope below.
 
 On 23 September the operator approved the recommended course after four read-only reviews. The domain decisions of that round carry the provenance "decided by the main instance after delegation by the operator on 2026-09-23, revisable".
 
 - A page the wiki's Redirect fixer overwrote with an unrelated redirect is published from the compiler's last revision before the overwrite, and the fixer redirect resolves no reference. Where that revision is not delivered, the redirect is withheld under an open claim. See [Data](data.md#pages-overwritten-by-the-redirect-fixer).
 - The 26 Maria Stuart references resolve to the restored page 35.
-- The compound place claims "Sofija, Varna", "Varna, Sofija" and "Bloemfontein, Kaapstad" are decided as two places each, and their components are decided on their own, except Sofija, whose standalone decision left with the fixture demotion of 2026-10-23. Tyresö is decided for the municipality; Saint-Aignan stays open.
+- The compound place claims "Sofija, Varna", "Varna, Sofija" and "Bloemfontein, Kaapstad" were read as two places each and Tyresö for the municipality (Saint-Aignan stayed open); under the 2026-10-24 operator principle (Operator principles below), those delegated LLM-agent decisions were demoted to open proposals (`decidedAuthorityClaims: 0`), see [Data](data.md#statement-states).
 - Systematic false review flags are removed by rule for version 1.0. Genuine source conflicts stay open claims, and version 1.0 does not require their resolution.
 - Editing per publication stays outside version 1.0.
 
