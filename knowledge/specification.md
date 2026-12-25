@@ -9,7 +9,7 @@ method:
 status: draft
 language: en
 created: 2026-10-24
-updated: 2026-12-24
+updated: 2026-12-25
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 template:
@@ -22,13 +22,13 @@ related: [design, frontend-architecture, print-wiki-merge, governance, plan, dat
 
 # Specification
 
-The Klawiter bibliography is research data for Zweig research and Stefan Zweig Digital, and its interface counts as carried when the people who use it can complete their research and review tasks in it. Its criterion of done is the Goal of [Merged bibliography](print-wiki-merge.md#goal), and what a person must accept, with the moment it becomes ready, stands in [Governance](governance.md#what-the-operator-accepts). The user groups change rarely, the research tasks are proposals until the operator adopts them, and each acceptance criterion names the source it rests on. Visual rules stand in [Design](design.md), the behaviour of the published reader in [Frontend architecture](frontend-architecture.md), the behaviour of the local card workbench in [Design](design.md#card-workbench), the meaning of every field in [Data and model](data.md), and the order of the remaining work in [Plan](plan.md).
+The Klawiter bibliography is research data for Zweig research and Stefan Zweig Digital, and its interface counts as carried when the people who use it can complete their research and review tasks in it. Its criterion of done is the Goal of [Merged bibliography](print-wiki-merge.md#goal), and what a person must accept, with the moment it becomes ready, stands in [Governance](governance.md#what-the-operator-accepts). The user groups change rarely, the [epics and user stories](#epics-and-user-stories) group the research tasks under the questions they serve and are proposals, and each acceptance criterion names the source it rests on. Visual rules stand in [Design](design.md), the behaviour of the published reader in [Frontend architecture](frontend-architecture.md), the behaviour of the local card workbench in [Design](design.md#card-workbench), the meaning of every field in [Data and model](data.md), and the order of the remaining work in [Plan](plan.md).
 
 Development is local. The print strand, the concordance and the merge are built and checked under `data/print/`, and nothing of them is published until the operator instructs it ([Governance](governance.md#operator-principles)). The published reader stays as it is meanwhile, so a criterion it misses is closed in the local surface that succeeds it and reaches the public site only with the operator's instruction. Every criterion below that concerns print data is therefore checked on the local surfaces, and no criterion requires publishing print data.
 
 ## Basis of the tasks
 
-The knowledge does not yet fix the research tasks. [Merged bibliography](print-wiki-merge.md#open-questions) leaves to the operator and Stefan Zweig Digital which research tasks the merged bibliography must support, and [Governance](governance.md#what-the-operator-accepts) lists the trial tasks as an open acceptance item. A task leaves the state of a proposal when the operator adopts it there.
+The knowledge does not yet fix the research tasks. [Merged bibliography](print-wiki-merge.md#open-questions) leaves to the operator and Stefan Zweig Digital which research tasks the merged bibliography must support, and [Governance](governance.md#what-the-operator-accepts) lists the trial tasks as an open acceptance item. The operator's decision there puts a task into the scope of the trial. It does not show that a researcher needs the task, which only a documented statement or an observed episode of a researcher can.
 
 The tasks rest on bases of different weight, and the Basis column of the task table names the one each task rests on.
 
@@ -62,6 +62,72 @@ The first reviewer decides values on the record desk, a second reviewer decides 
 ### Further roles
 
 The operator accepts the interface by reading, reviewing and citing on the operator's own tasks ([Governance](governance.md#what-the-operator-accepts), Interface on real tasks), and so stands in for G1 until specialists join a session. The vault project overview names a developer in the loop who reads aggregated correction patterns and invariant breaks to sharpen parser rules. How that role uses the desk is an assumption, which T20 and T19 make concrete.
+
+## Epics and user stories
+
+The epics are the questions behind the research tasks, and each story states what one of the user groups wants and why. A story keeps the identifiers of its tasks. Its acceptance criteria are those of the linked task sections, and its derivation is the task's row in the [task table](#research-tasks) together with the requirements that name the task in their Tasks column.
+
+Status of all stories: proposal (agent), wording of 2026-12-25. The occasion is the acceptance item "Research tasks for the trial" in [Governance](governance.md#what-the-operator-accepts), for which no date is set. No researcher of any group has adopted a story. Where the operator required the matter, the Basis column of the task table says so.
+
+"Today" is read from the code and the task sections on 2026-12-25. No test and no browser was run for it.
+
+### Which editions and translations of a work exist?
+
+[T1](#t1-translations-of-one-work-into-one-language). *As a translation and reception researcher, I want to see all translations of one work into one language with the people who translated them, so that I can reconstruct who brought the work into that language and when.*
+
+Today: partly. The card names the credited translators, while the translator filter reads only the flat field (`translatorKeys` in `docs/js/utils.js`), and no work link gathers the translations.
+
+[T8](#t8-which-publication-a-field-describes), [T14](#t14-an-item-in-hand). *As a Zweig researcher, or as a dealer with a copy in hand, I want to tell which of several publications on a page a statement describes, so that I do not take a later printing for the edition I mean.*
+
+Today: partly. Publications stand in blocks of their own, and a flat value no publication holds is labelled as a first match (`_pageRows` in `docs/js/detail.js`). A filtered list still opens the card at its top, and two of the gap words written by the pipeline have no wording of their own in `_gapOf`.
+
+### How is a printed edition cited, and what does a citation mean?
+
+[T2](#t2-cite-one-edition), [T15](#t15-export-of-a-filtered-set). *As a Zweig researcher, I want to cite exactly the edition I used, singly or as part of a list, so that a reader of my text finds the same edition.*
+
+Today: partly. Single and batch export cite each publication (`docs/js/export.js`). The note on an open place claim is missing where the imprint spells the place differently, and group identifiers wait for a decision.
+
+[T3](#t3-resolve-a-citation), [T13](#t13-references-and-see-also). *As a dealer or a Zweig researcher, I want to follow a Klawiter number or a reference of the compiler to the entry it means, so that I can check what an older text or a catalogue refers to.*
+
+Today: partly. See-also references and cited print addresses stand on the wiki card, and an address becomes a link only where the local print records answer (`printCitationHref` in `docs/js/records.js`). The ambiguity of a bare number is not reported.
+
+### How did Zweig's work spread over time, languages and places?
+
+[T11](#t11-reception-across-time-and-space). *As a translation and reception researcher, I want to compare how many publications appeared in which decade, language and place and open the records behind each figure, so that I can tell a change in reception from a gap in the bibliography.*
+
+Today: partly. Explore links its figures to lists and keeps records without a year visible. It counts pages, and which unit reception research needs is an open question below.
+
+### What does a statement in the bibliography rest on?
+
+[T5](#t5-a-value-back-to-its-passage-and-producer), [T9](#t9-decision-scope-and-producer). *As a Zweig researcher, I want to see for a value the passage it was read from and who or what decided it, so that I can judge whether I may rely on it.*
+
+Today: partly. The card opens provenance chains (`docs/js/record-card.js`), and `tests/record_coverage_expected.json` pins the values still without one. The Documentation text on authority links is outdated (`AUTHORITY_DECISION_NOTE` in `docs/js/pages.js`).
+
+[T10](#t10-an-open-claim). *As a Zweig researcher, I want to see the competing readings of an unresolved statement with their evidence, so that I can form my own judgement instead of taking over a silent decision.*
+
+Today: partly. Readings, evidence and history stand open on the card. The evidence pages are plain text, and the readings lack a description that tells them apart (`_contestedAuthorityCell` in `docs/js/detail.js`).
+
+### Where do the printed bibliography and the wiki agree?
+
+[T4](#t4-print-and-wiki-side-by-side), [T12](#t12-print-only-wiki-only-or-both). *As a Zweig researcher, I want to see what only the print or only the wiki records and where both differ, so that I know which of the two I have to consult and which statement needs checking.*
+
+Today: partly, on the local surfaces only. The workbench sets conflicting fields side by side (`drawerHtml` in `pipeline/print_volumes/viewer/cards.js`). Nothing of the print side is public.
+
+[T6](#t6-decide-a-print-value), [T18](#t18-decide-a-wiki-value), [T7](#t7-blind-second-review-and-adjudication). *As a reviewer, I want to decide a value beside its source text and independently of another reviewer, so that the agreement between us says something about the reliability of the data.*
+
+Today: partly. Print values can be decided locally. Wiki values can be edited in four flat fields only (`TRACKED_FIELDS` in `docs/js/edit.js`), and the workbench has no control for an adjudication.
+
+[T19](#t19-check-what-was-read-from-one-print-page), [T20](#t20-work-through-one-data-quality-class). *As a reviewer, I want to go through one printed page or one kind of doubtful value as a whole, so that I notice omissions and recurring errors that a single record does not show.*
+
+Today: partly. The local page check shows a PDF page beside the lines and values read from it (`pipeline/print_volumes/viewer/page.js`). The data quality classes are not yet filters of the desk.
+
+### How does the bibliography connect with the works in Stefan Zweig Digital?
+
+[T16](#t16-work-link-and-sample-object). *As an editor of Stefan Zweig Digital, I want to link a publication with the work in our work index and see what the link rests on, so that readers reach the printed editions from a work without our index asserting an unchecked identity.*
+
+Today: partly. The TEI export writes proposed work links (`sameWorkAs` in `pipeline/export_tei.py`), none is confirmed, and the card shows no work link. The search by the author of a contribution in Stefan Zweig Digital is requirement R18.
+
+[T17](#t17-acceptance-on-the-operators-tasks) is an acceptance run of the operator and has no story, because it tests the stories above and names no research question of its own.
 
 ## Research tasks
 
@@ -156,7 +222,7 @@ Sources are [Merged bibliography](print-wiki-merge.md#measurement) and [Governan
 - No block and no page-level row shows a value that belongs to one publication only. A flat value that no publication carries is labelled as a first match in the page text.
 - After a filter, the step from the list to the card reaches the first matching publication.
 
-Sources are worksheet cases 1 and 3, [Data and model](data.md#publication-and-contribution-scope) and [Frontend architecture](frontend-architecture.md#research-views), which reserves the page level for what holds for every publication. The committed card meets the first criterion. It renders a flat translator or contents list that no publication carries as a page-level row without a first-match note (`_pageRows` in `detail.js`), and a filtered list opens the card at its top. Both are open under [Plan](plan.md#m1-ready-for-review), record desk, increment 2.
+Sources are worksheet cases 1 and 3, [Data and model](data.md#publication-and-contribution-scope) and [Frontend architecture](frontend-architecture.md#research-views), which reserves the page level for what holds for every publication. The committed card meets the first criterion, and it labels a flat publisher, language, translator or contents list that no publication holds as a first match on the page (`_pageRows` in `detail.js`). A filtered list opens the card at its top, which is open under [Plan](plan.md#m1-ready-for-review), record desk, increment 2.
 
 ### T9 Decision scope and producer
 
@@ -251,7 +317,7 @@ Sources are the decision for one record desk ([Governance](governance.md#operato
 - The tool runs locally over `data/print/` alone, and nothing it shows enters a versioned file.
 - While the blind sheets of `p09_human_sample` are incomplete, the tool withholds the readings of their pages.
 
-Sources are the decision for a local page check tool ([Plan](plan.md#m1-ready-for-review), record desk, increment 1), the guardrail that print stays local, and [Merged bibliography](print-wiki-merge.md#how-results-are-checked), which requires blind annotation from the source page alone before a person sees any method output. The tool is open.
+Sources are the decision for a local page check tool ([Plan](plan.md#m1-ready-for-review), record desk, increment 1), the guardrail that print stays local, and [Merged bibliography](print-wiki-merge.md#how-results-are-checked), which requires blind annotation from the source page alone before a person sees any method output. The tool is committed as `pipeline/print_volumes/viewer/page.html` with `page.js` ([Plan](plan.md#m1-ready-for-review), status of the record desk). Whether it withholds the readings of the blind pages was not checked here, and R11 names that check as not built.
 
 ### T20 Work through one data quality class
 
@@ -284,9 +350,9 @@ Each requirement names an observable check and the sources that carry it. The ch
 | R15 | A message with consequences names its object and stays until its cause is resolved, and a load failure differs visibly from a clean holding. | `smoke.mjs` (status error, live region); load states of the data-quality page | [Card workbench](design.md#workbench-decisions); [Frontend architecture](frontend-architecture.md) | T6, T20 |
 | R16 | The local sitemap is Overview, Records and Documentation. Documentation joins the Data and About pages, help is a dialog, the imprint stands in the footer, and old addresses redirect. | redirect and view checks in `routing_guard.test.js` and `records_view.test.js` | operator decision of 2026-10-24 ([Governance](governance.md#operator-principles)); [Plan](plan.md#m1-ready-for-review), record desk, increment 1 | T9, T17 |
 | R17 | A person's decision on a wiki value reaches every canonical artifact as a patch with the producer person. | end-to-end replay of one released patch, not built | [Governance](governance.md#acceptance-matrix), Canonical curation; [Plan](plan.md#release-backlog-of-the-wiki-edition) | T18 |
-| R18 | Author-page contributions in `o:szd.klawiter` are findable by their author's name in Stefan Zweig Digital full-text and author search (proposal, agent, 2026-12-24). | not built (`szd-TORDF.xsl` currently ignores empty `<author ref="#SZDKLA.<page>.person"/>` links into `<standOff>/<listPerson>`) | [TEI profile](tei-profile.md#local-szd-preflight); `curate review` 2026-12-24 | SZD delivery |
-| R19 | `pipeline/szd_preflight.py` and `--readback` validate the same RDFLib contract (`szdo:Person`/`szdo:Organisation` blank nodes, contributors and `szdo:language` across all manifestations) that deployed `szd-TORDF.xsl` emits (proposal, agent, 2026-12-24). | `szd_preflight.py` checks `title`, `pubPlace`, `publisher`, `dateOfPublication` over all manifestations and SHACL; bulk contributor/language comparison and RDFLib refactor of `szd_pilot.py:_verify_fields` not built | [Testing](testing.md#szd-read-back); [data/schema/README.md](../data/schema/README.md) | SZD delivery |
-| R20 | Every extraction and TEI coverage regression test fails closed under `--require-test-inputs` / `CI=true` without silent skips or load-induced subprocess timeouts (proposal, agent, 2026-12-24). | `tests/test_test_inputs.py`; open fixes on `test_audit_2026_12_24_fixes.py`, `test_uncaptured_fixes.py`, `test_tei_coverage.py` and `test_frontend_logic.py` | [Testing](testing.md#check-commands); `curate review` 2026-12-24 | Pipeline QA |
+| R18 | Author-page contributions in `o:szd.klawiter` are findable by their author's name in Stefan Zweig Digital full-text and author search, for example those of page 1818. `szd-TORDF.xsl` resolves `#SZDKLA.<page>.person` into `szdo:author` and `gams:textualContent` (proposal, agent, 2026-12-24). | `szd_preflight.py` verifies author-page names across the corpus; not built (`szd-TORDF.xsl` currently ignores empty `<author ref="#SZDKLA.<page>.person"/>` links into `<standOff>/<listPerson>`) | [TEI profile](tei-profile.md#local-szd-preflight); `curate review` 2026-12-24 | SZD delivery |
+| R19 | `pipeline/szd_preflight.py` and `--readback` validate the same RDFLib contract (`szdo:Person`/`szdo:Organisation` blank nodes, contributors and `szdo:language` across all manifestations) that deployed `szd-TORDF.xsl` (`041254c` or later) emits, so that a green local preflight guarantees the read-back without XPath failures that depend on the serialization (proposal, agent, 2026-12-24). | `--readback` passes on the live GAMS `RDF` after ingest; `szd_preflight.py` checks `title`, `pubPlace`, `publisher`, `dateOfPublication` over all manifestations and SHACL; bulk contributor/language comparison and RDFLib refactor of `szd_pilot.py:_verify_fields` not built | [Testing](testing.md#szd-read-back); [data/schema/README.md](../data/schema/README.md) | SZD delivery |
+| R20 | Every extraction and TEI coverage regression test fails closed under `--require-test-inputs` / `CI=true` without silent skips or load-induced subprocess timeouts, also where intermediates or the full TEI are absent (proposal, agent, 2026-12-24). | all stage-02 regression tests consume `source_rows` of `conftest.py`, full-corpus TEI coverage runs as part of the delivery check, and `record_coverage.test.js` completes inside `pytest -q --require-test-inputs`; `tests/test_test_inputs.py`; open fixes on `test_audit_2026_12_24_fixes.py`, `test_uncaptured_fixes.py`, `test_tei_coverage.py` and `test_frontend_logic.py` | [Testing](testing.md#check-commands); `curate review` 2026-12-24 | Pipeline QA |
 
 The independent review on real tasks that [Plan](plan.md#m2-merged-and-accepted), Interface acceptance, names works through the adopted tasks on the running interface, and the operator's acceptance stays separate from it.
 
@@ -300,13 +366,17 @@ The draft trials compare work-level discovery, direct edition lookup and access 
 
 For each trial, record the route, the object actually reached, the scope of its displayed fields and any query that gives a misleading or incomplete result. Test the data and navigation before asking the operator to choose research-facing priorities. The trials are a proposal for acceptance, with the local output and GAMS Staging checked as separate environments. [Plan](plan.md#open-decisions-and-dependencies)
 
-### SZD delivery and verification stories (proposals, agent, 2026-12-24)
+<a id="szd-delivery-and-verification-stories-proposals-agent-2026-12-24"></a>
+
+### SZD delivery and verification requirements (proposals, agent, 2026-12-24)
 
 Distilled from the 2026-12-24 SZD delivery preflight, schema consolidation and `curate review`; open for operator adoption:
 
-- **Author-page discovery (R18)**: As a researcher searching Stefan Zweig Digital by a correspondent or secondary author whose Klawiter entries sit on an author page (for example page 1818), I want their contributions to appear in full-text and author searches, so that empty `<author ref="#SZDKLA.<page>.person"/>` elements pointing to `<standOff>/<listPerson>` do not hide their publications. Acceptance: `szd-TORDF.xsl` resolves `#SZDKLA.<page>.person` into `szdo:author` and `gams:textualContent`, and `szd_preflight.py` verifies author-page names across the corpus.
-- **Unified preflight and read-back contract (R19)**: As an operator releasing `o:szd.klawiter` to GAMS, I want the local preflight, the post-ingest `--readback` check and the deployed `szd-TORDF.xsl` (`041254c`+) to enforce one explicit RDFLib contract, so that a green local preflight guarantees live read-back conformance without serialization-dependent XPath failures. Acceptance: `szd_preflight.py` checks contributor names and `szdo:language` across all manifestations via RDFLib, and `--readback` passes on live GAMS `RDF` after ingest.
-- **Fail-closed regression suite (R20)**: As a maintainer running the binding `CLAUDE.md` check commands, I want every extraction and coverage regression test to fail rather than silently skip when intermediates or full TEI are absent and to complete without timing out under normal CPU load. Acceptance: all stage-02 regression tests consume `conftest.py`'s `source_rows`, full-corpus TEI coverage runs as part of the delivery check, and `record_coverage.test.js` completes cleanly inside `pytest -q --require-test-inputs`.
+- R18, author-page discovery. The contributions listed on an author page appear in the full-text search and the author search of Stefan Zweig Digital under the name of their author.
+- R19, one contract for preflight and read-back. The local preflight, the `--readback` check after the ingest and the deployed `szd-TORDF.xsl` enforce the same explicit RDFLib contract.
+- R20, fail-closed regression suite. Extraction and coverage regression tests fail when their inputs are absent and complete without a timeout under normal CPU load.
+
+Their full wording, checks and sources stand in the table under [Requirements](#requirements).
 
 ## Card workbench requirements
 

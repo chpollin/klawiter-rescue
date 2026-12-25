@@ -55,6 +55,13 @@ Deferred (outside the 2026-12-18 Wiki-only SZD delivery):
 
 ## Entries
 
+### 2026-12-25 — Epics and user stories over the research tasks
+
+- Trigger: operator instruction of 2026-12-25 that every project specification holds epics and user stories.
+- Changed: [Specification](specification.md#epics-and-user-stories) groups T1 to T20 under six research questions with one story sentence per task or group, their status and what the code does today; the task identifiers and criteria stay. R18 to R20 are plain requirements in the table instead of stories, with their identifiers and acceptance checks. The task sections T8 and T19 no longer report the first-match label and the page check tool as missing, because `docs/js/detail.js` and `pipeline/print_volumes/viewer/page.js` hold them. An operator decision on a task counts as scope and no longer as adoption by researchers.
+- Evidence: reading of code and knowledge; no test and no browser run.
+- Open: no researcher has adopted a story, and the occasion ([Governance](governance.md#what-the-operator-accepts), Research tasks for the trial) has no date.
+
 ### 2026-12-24 — Session handoff (Wiki delivery, schema consolidation, `curate` and `distill`)
 
 - Trigger: operator invocation of `/promptotyping curate and distil and handoff` closing the 2026-12-24 delivery, ontology, curation and distillation session.
