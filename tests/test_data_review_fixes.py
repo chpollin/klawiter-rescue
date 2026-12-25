@@ -24,15 +24,21 @@ def test_flat_jsonld_marks_llm_producers_and_historical_study_author() -> None:
     )
     by_id = {entry["sourcePageId"]: entry for entry in dataset["entries"]}
 
-    # Batch A1: page 212's LLM-filled publisher and location carry provenanceClass 'llm'.
+    # Batch A1: LLM-filled values carry provenanceClass 'llm'. The parser itself reads the
+    # place of page 212 from "Bucureşti: Editura Ştiinţifică, 1996", so only its publisher is one.
     p212 = by_id[212]
     prov212 = {
         item["provenanceField"]: item["provenanceClass"]
         for item in p212.get("fieldProvenance", [])
     }
     assert prov212.get("publisher") == "llm"
-    assert prov212.get("location") == "llm"
+    assert prov212.get("location") == "regex"
     assert prov212.get("year") == "regex"
+    prov853 = {
+        item["provenanceField"]: item["provenanceClass"]
+        for item in by_id[853].get("fieldProvenance", [])
+    }
+    assert prov853.get("location") == "llm"
 
     # Batch A2: all 535 historical-study pages carry schema:Book and Stefan Zweig as author.
     hist = [e for e in dataset["entries"] if e.get("entryType") == "historical-study"]

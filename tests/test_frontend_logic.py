@@ -23,7 +23,8 @@ def test_frontend_behavior(node_executable, path):
         text=True,
         encoding="utf-8",
         errors="replace",
-        timeout=60,
+        # record_coverage.test.js reads every record and needs about a minute on a laptop.
+        timeout=180,
         cwd=PROJECT_ROOT,
     )
     assert result.returncode == 0, result.stdout + result.stderr
