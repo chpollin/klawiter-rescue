@@ -1,0 +1,67 @@
+[
+ {"page": "5348", "items": [
+  {"kind": "record", "title": ["Stefan Cvajg Historia dhe jehona e përkthimit në shqip", 1], "year": ["2010", 1], "place": [["Tiranë/Tirana", 1]], "language": ["Albanian", "C"], "unsure": ["place"]}
+ ], "note": "Two spellings of one place."},
+ {"page": "2618", "items": [
+  {"kind": "record", "title": ["Le style narratif de Stefan Zweig", 3], "year": ["2011", 3], "place": [["Wũrzburg", 3]], "language": ["French", 1], "unsure": []}
+ ], "note": "No headers with year and no numbers, so only the publication described first. The page names five more texts of the author under 'German' (lines 7, 9, 11, 13, 15), each in another volume, which could also count as records."},
+ {"page": "5613", "items": [
+  {"kind": "record", "title": ["La lucha contra el mundo", 1], "year": ["1952", 1], "place": [["Barcelona", 1]], "translator": [["G. Almagro Rodiera", 1]], "language": ["Spanish", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "2141", "items": [
+  {"kind": "record", "title": ["Stefan Zweig heute", 3], "year": ["1987", 1], "place": [["New York", 1], ["Bern", 1], ["Frankfurt am Main", 1], ["Paris", 1]], "publisher": [["Peter Lang Verlag", 1]], "editor": [["Mark. H. Gelber", 3]], "pages": ["226p.", 3], "language": ["German", "C"], "unsure": []}
+ ], "note": "The editor of the series (Joseph Strelka) is not taken as editor of the volume."},
+ {"page": "2971", "items": [
+  {"kind": "record", "title": ["El mundo insomne. Ideas, ciudades y paisajes de la vida contemporánea", 3], "year": ["1940", 1], "place": [["Buenos Aires", 1]], "publisher": [["Editorial Claridad", 1]], "translator": [["Sigfrido Krebs", 3]], "pages": ["189/(1)p.", 3], "language": ["Spanish", "C"], "unsure": []},
+  {"kind": "record", "title": ["El Mundo insomne. Ideas, ciudades y paisajes de la vida contemporánea", 37], "year": ["1947", 35], "place": [["Barcelona", 35]], "publisher": [["Luis de Caralt Editor", 35]], "translator": [["Sigfrido Krebs", 37]], "pages": ["189/(2)p.", 37], "language": ["Spanish", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "2459", "items": [
+  {"kind": "record", "title": ["Marie Antoinette - Bericht über die Wiederentdeckung eines Werkmanuskripts Stefan Zweigs", 1], "year": ["2012", 1], "place": [["Bonn", 1]], "publisher": [["Verband der Bibliotheken des Landes Nordrhein-Westfalen", 1]], "language": ["German", "C"], "unsure": ["publisher"]}
+ ], "note": "The association in the bracket after the journal issues it, but is not a publishing house."},
+ {"page": "5733", "items": [
+  {"kind": "record", "title": ["Brandend geheim. Vier verhalen van jeugdleven", 3], "year": ["1929", 1], "place": [["Zeist", 1]], "publisher": [["Ploegsma Uitgeverji", 1]], "translator": [["Mien Labberton", 3]], "pages": ["223p.", 3], "language": ["Dutch", "C"], "unsure": []},
+  {"kind": "record", "title": ["Brandend geheim. Vier verhalen van jeugdleven", 7], "year": ["1931", 5], "place": [["Amsterdam", 5]], "publisher": [["Wereldbibliotheek", 5]], "translator": [["Mien Labberton", 7]], "pages": ["223p.", 7], "language": ["Dutch", "C"], "unsure": []},
+  {"kind": "later", "year": ["1939", 7], "pages": ["229p.", 7], "unsure": []},
+  {"kind": "later", "year": ["1940", 7], "pages": ["229p.", 7], "unsure": []}
+ ], "note": ""},
+ {"page": "1509", "items": [
+  {"kind": "record", "title": ["Prva beseda čez ocean. Cyrus W. Field, 28. Julija 1858", "T"], "year": ["2004", 1], "place": [["Celovec", 1]], "translator": [["Stanko Jarc", 1]], "language": ["Slovenian", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "1272", "items": [
+  {"kind": "record", "title": ["Fengjing", "T"], "year": ["2000", 1], "place": [["Beijing", 1]], "translator": [["Yan Zhu", 1]], "language": ["Chinese", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "2357", "items": [
+  {"kind": "record", "title": ["Die Vision des geistlichen Morgens", 1], "year": ["1918", 1], "place": [["Berlin", 1]], "translator": [["Zweig", "C"]], "unsure": ["translator", "language"]},
+  {"kind": "later", "year": ["1932", 5], "place": [["Köln", 5]], "unsure": []}
+ ], "note": "Translator only from the category; language (German) not stated. Reprint in a periodical with its own place taken as later; the collection and the French original not listed."},
+ {"page": "4068", "items": [
+  {"kind": "record", "title": ["Maria Stuart * Marie Antoinette. Bildnis eines mittleren Charakters", 3], "year": ["1968", 1], "place": [["Frankfurt am Main", 1]], "publisher": [["S. Fischer Verlag", 1]], "edition": ["1st edition", 5], "pages": ["780/(4)p.", 3], "language": ["German", "C"], "unsure": []},
+  {"kind": "later", "year": ["1974", 6], "pages": ["767/(1)p.", 6], "unsure": []},
+  {"kind": "later", "year": ["1976", 7], "pages": ["767/(1)p.", 7], "unsure": []}
+ ], "note": "2nd and 3rd edition stand in the list of printings but have their own page count, so taken as later."},
+ {"page": "2755", "items": [
+  {"kind": "record", "title": ["\"I counted on your word, and it was like a rock\". How Stefan Zweig saved the doctor Giuseppe Germani from Mussolini's prisons. Unpublished letters from the correspondence between Stefan Zweig and Elsa Germani 1921-1937 / \"Contei com sua palavra, e ela foi como una rocha\". Como Zweig salvou Giuseppe Germani dos cárceres de Mussolini. Cartas inéditas de Zweig para Elsa Germani 1921-1937", 3], "year": ["2011", 1], "place": [["Rio de Janiero", 1], ["Petrópolis", 3]], "publisher": [["Gráfica Editora Stampa", 1], ["Casa Stefan Zweig", 3]], "translator": [["Kristina Michahelles", 3], ["Hugo Moss", 3]], "editor": [["Kristina Michahelles", 3]], "pages": ["75/(1)p.", 3], "language": ["English", "C"], "unsure": ["year", "place", "publisher", "language"]}
+ ], "note": "Header says 2011, Rio, Stampa; line 3 ends 'Petrópolis: Casa Stefan Zweig, 2013'. Bilingual, English and Portuguese in the categories."},
+ {"page": "4511", "items": [
+  {"kind": "record", "title": ["Stīfān Zfāyj.. yaʿūd ilā dāʾirat al-ḍawʾ : al-manfā athnāʾa fatrat al-nāziyyah ḥawwalahū ilā mughtarib abadī wa-rajul bi-lā waṭan", 1], "year": ["2014", 1], "place": [["London", 1]], "publisher": [["Al-Majmūʿah al-Suʿūdiyyah li-l-Abḥāth waʾl-Taswīq [Saudi Research and Marketing Group (SRMG)]", 1]], "language": ["Arabic", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "7007", "items": [
+  {"kind": "record", "title": ["Hartrott and Hitler", 1], "year": ["1942", 1], "place": [["New York", 1]], "language": ["English", "C"], "unsure": []}
+ ], "note": "Translations in collections not listed."},
+ {"page": "4471", "items": [
+  {"kind": "record", "title": ["'Imraʾat' Stīfān Zfāygh fī khaybat al-sāʿāt al-24 (al-arbaʿ waʾl-ʿishrīn) masraḥiyyan", 1], "year": ["2015", 1], "place": [["London", 1]], "language": ["Arabic", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "6658", "items": [
+  {"kind": "record", "title": ["Verlaine. Auswahl französisch-deutsch", 3], "year": ["1921", 1], "place": [["Berlin", 1]], "publisher": [["Pantheon-Verlag", 1]], "translator": [["Hermann Hesse", 3], ["Alfred Kuhn", 3], ["Stefan Zweig", 3]], "editor": [["Alfred Kuhn", 3]], "pages": ["96p.", 3], "language": ["French and German", 5], "unsure": []}
+ ], "note": ""},
+ {"page": "1957", "items": [
+  {"kind": "record", "title": ["Stefan Zweig and the ‘World of Yesterday’", 1], "year": ["2007", 1], "place": [["Lincoln", 1], ["London", 1]], "publisher": [["University of Nebraska Press", 1]], "language": ["English", "C"], "unsure": []}
+ ], "note": "Reprint in a collection not listed."},
+ {"page": "4801", "items": [], "note": "Only a reference to a film page."},
+ {"page": "6866", "items": [
+  {"kind": "record", "title": ["Réponse de Stefan Zweig à une lettre ouverte de Romain Rolland", 1], "place": [["Toulouse", 1], ["Paris", 1]], "language": ["French", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "2568", "items": [
+  {"kind": "record", "title": ["Mariah Stiuart", 3], "year": ["1934", 1], "place": [["Tel Aviv", 1]], "publisher": [["Mitsapeh Yosef Sherberk", 1]], "translator": [["Dov Kimhi", 3]], "edition": ["1st edition", 5], "pages": ["367p.", 3], "language": ["Hebrew", "C"], "unsure": []}
+ ], "note": ""}
+]

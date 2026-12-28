@@ -1,0 +1,97 @@
+[
+ {"page": "6366", "items": [
+   {"kind": "record", "title": ["Sternstunden der Menschheit. Drei historische Miniaturen", 3], "year": ["1930", 1], "place": [["London", 1]], "publisher": [["George Bell and Sons Ltd.", 1]], "editor": [["Dr. Robert Pick", 3]], "pages": ["VIII/93p.", 3], "language": ["German", "C"], "unsure": []}
+  ], "note": ""},
+ {"page": "2969", "items": [
+   {"kind": "record", "title": ["Los Ojos del hermano eterno y Miedo", 3], "year": ["1957", 1], "place": [["Barcelona", 1]], "publisher": [["Editorial Juventud", 1]], "translator": [["Editorial Juventud", 3]], "edition": ["1st edition", 3], "pages": ["159/(1)p.", 3], "language": ["Spanish", "C"], "unsure": ["translator"]}
+  ], "note": "The translator is a publishing house"},
+ {"page": "275", "items": [
+   {"kind": "record", "title": ["Phantastische Nacht. Vier Erzählungen", 3], "year": ["1954", 1], "place": [["Frankfurt am Main", 1], ["Hamburg", 1]], "publisher": [["Fischer Bücherei", 1]], "edition": ["1st edition", 5], "pages": ["231/(1)p.", 3], "language": ["German", "C"], "unsure": []},
+   {"kind": "record", "title": ["Phantastische Nacht. Vier Erzählungen", 28], "year": ["1966", 26], "place": [["Frankfurt am Main", 26], ["Hamburg", 26]], "publisher": [["Fischer Bücherei", 26]], "edition": ["14th edition", 30], "pages": ["161/(1)p.", 28], "language": ["German", "C"], "unsure": ["edition"]},
+   {"kind": "record", "title": ["Phantastische Nacht. Vier Erzählungen", 46], "year": ["1972", 44], "place": [["Frankfurt am Main", 44]], "publisher": [["S. Fischer Verlag", 44]], "edition": ["20th edition", 48], "pages": ["166/(1)p.", 46], "language": ["German", "C"], "unsure": []}
+  ], "note": "The 1966 record has both New edition (line 28) and a list of printings beginning with the 14th edition"},
+ {"page": "6360", "items": [
+   {"kind": "record", "title": ["Jeremias. Eine dramatische Dichtung in neun Bildern", 3], "year": ["1917", 1], "place": [["Leipzig", 1]], "publisher": [["Insel-Verlag", 1]], "edition": ["1st edition", 5], "pages": ["216/(1)p.", 3], "language": ["German", "C"], "unsure": []},
+   {"kind": "record", "title": ["Jeremias. Eine dramatische Dichtung in neun Bildern", 16], "year": ["1928", 14], "place": [["Leipzig", 14]], "publisher": [["Insel-Verlag", 14]], "pages": ["191p.", 16], "language": ["German", "C"], "unsure": ["edition"]},
+   {"kind": "record", "title": ["Jeremias. Eine dramatische Dichtung in neun Bildern", 20], "year": ["1936", 18], "place": [["Wien", 18]], "publisher": [["Reichner Verlag", 18]], "pages": ["191p.", 20], "language": ["German", "C"], "unsure": []},
+   {"kind": "record", "title": ["Jeremias. Eine dramatische Dichtung in neun Bildern", 24], "year": ["1939", 22], "place": [["Stockholm", 22], ["Amsterdam", 22]], "publisher": [["Bermann-Fischer Verlag", 22], ["Uitgeverij Allert de Lange", 22]], "pages": ["153p.", 24], "language": ["German", "C"], "unsure": []},
+   {"kind": "record", "title": ["Jeremias. Eine dramatische Dichtung in sieben Bildern", 28], "year": ["1940", 26], "place": [["Zwolle", 26]], "publisher": [["Tjeenk Willink", 26]], "editor": [["L. Wery", 28]], "pages": ["131p.", 28], "language": ["German", "C"], "unsure": []},
+   {"kind": "record", "title": ["Jeremias. Eine dramatische Dichtung in sieben Bildern", 37], "year": ["1958", 35], "place": [["Frankfurt am Main", 35]], "publisher": [["S. Fischer Verlag", 35]], "pages": ["123p.", 37], "language": ["German", "C"], "unsure": ["edition"]}
+  ], "note": "A shortened, final version (line 16) and Dramaturgical and textual new version (line 37) describe the text and are not taken as edition statements; the excerpts from line 41 on are not listed"},
+ {"page": "2478", "items": [
+   {"kind": "record", "title": ["Das Genie einer Nacht, \"Die Marseillaise\", 25. April 1792", 1], "year": ["1954", 3], "place": [["Paris", 3]], "publisher": [["Hachette", 3]], "language": ["German", "C"], "unsure": ["year", "place", "publisher"]}
+  ], "note": "The text stands in many collections of equal rank, the first one is taken; Hachette is part of its short title"},
+ {"page": "1684", "items": [
+   {"kind": "record", "title": ["Kāzānūfā", 3], "year": ["1964", 1], "place": [["al-Qāhirah [Cairo]", 1]], "publisher": [["Dār al-Hilāl", 1]], "translator": [["Dār al-Hilāl", 3]], "pages": ["218p.", 3], "language": ["Arabic", "C"], "unsure": ["translator"]},
+   {"kind": "record", "title": ["Kāzānūfā", 7], "year": ["1985", 5], "place": [["Dimashq [Damascus]", 5]], "publisher": [["Dār Ṭalās li-l-Dirāsāt waʾl-Tarjamah waʾl-Nashr", 5]], "translator": [["Quṣayy Atāsī", 7], ["Mīshīl Wākīm", 7]], "edition": ["1st edition", 7], "pages": ["204p.", 7], "language": ["Arabic", "C"], "unsure": []}
+  ], "note": "The translator of the first record is the publishing house"},
+ {"page": "3318", "items": [
+   {"kind": "record", "title": ["Original-Interview mit Stefan Zweig", 1], "year": ["1939", 1], "place": [["Chicago", 1]], "language": ["German", "C"], "unsure": []},
+   {"kind": "later", "year": ["1939", 5], "place": [["Paris", 5]], "unsure": []},
+   {"kind": "later", "year": ["1939", 6], "place": [["Zürich", 6]], "unsure": []}
+  ], "note": "Reprints in periodicals with their own place are listed as later; the Russian translation (line 15) is neither an edition nor a reprint and is not listed"},
+ {"page": "3263", "items": [
+   {"kind": "record", "title": ["Ben Jonson's 'Volpone. A Loveless Comedy in 3 Acts'", 3], "year": ["1928", 1], "place": [["London", 1], ["New York", 1]], "publisher": [["Allen & Unwin", 1], ["The Viking Press", 1]], "translator": [["Ruth Langner", 3]], "pages": ["159p.", 3], "language": ["English", "C"], "unsure": []},
+   {"kind": "record", "title": ["Dramatic Scenes from Athens to Broadway", 7], "year": ["1937", 5], "place": [["New York", 5]], "publisher": [["Longmans, Green & Company", 5]], "language": ["English", "C"], "unsure": ["title"]}
+  ], "note": "The second block describes a volume that contains an excerpt under the title Volpone"},
+ {"page": "7204", "items": [
+   {"kind": "record", "title": ["Jaurès. Ein Porträt", 1], "year": ["1916", 1], "place": [["Wien", 1]], "language": ["German", "C"], "unsure": []},
+   {"kind": "later", "year": ["1916", 7], "place": [["Berlin", 7]], "unsure": []}
+  ], "note": "The reprint in the newspaper Vorwärts is listed as later; the translations stand in collections and are not listed"},
+ {"page": "1642", "items": [
+   {"kind": "record", "title": ["Les Derniers Jours de Stefan Zweig. Roman", 5], "year": ["2010", 3], "place": [["Paris", 3]], "publisher": [["Éditions Flammarion", 3]], "pages": ["187/(5)p.", 5], "language": ["French", 1], "unsure": []},
+   {"kind": "record", "title": ["Les Derniers Jours de Stefan Zweig", 19], "year": ["2012", 17], "place": [["Paris", 17]], "publisher": [["Éditions Casterman", 17]], "pages": ["85/(1)p.", 19], "language": ["French", 1], "unsure": []},
+   {"kind": "record", "title": ["L'exil, de l'épuisement au désespoir", 23], "year": ["2013", 21], "place": [["Paris", 23]], "language": ["French", 1], "unsure": []},
+   {"kind": "record", "title": ["Interview de Laurent Seksik", 27], "year": ["2013", 25], "publisher": [["Éditions Flammarion", 27]], "language": ["French", 1], "unsure": []},
+   {"kind": "record", "title": ["The Last Days", 35], "year": ["2013", 33], "place": [["London", 33]], "publisher": [["Pushkin Press", 33]], "translator": [["André Naffis-Sahely", 35]], "pages": ["155/(5)p.", 35], "language": ["English", 31], "unsure": []},
+   {"kind": "record", "title": ["Vorgefühl der nahen Nacht", 56], "year": ["2011", 54], "place": [["München", 54]], "publisher": [["Karl Blessing Verlag", 54]], "translator": [["Hanna van Laak", 56]], "pages": ["239p.", 56], "language": ["German", 52], "unsure": []},
+   {"kind": "record", "title": ["Die letzten Tage von Stefan Zweig", 70], "year": ["2012", 68], "place": [["Berlin", 68]], "publisher": [["Verlagshaus Jacoby & Stuart", 68]], "translator": [["Edmund Jacoby", 70]], "pages": ["85/(1)p.", 70], "language": ["German", 52], "unsure": []}
+  ], "note": "The numbered reviews and the interview (lines 75 to 83) and the review in line 50 are texts about the described books and are not listed, although they are numbered"},
+ {"page": "4986", "items": [
+   {"kind": "record", "title": ["Stefan Zweig i el món d’avui", 1], "year": ["2018", 1], "place": [["Barcelona", 1]], "language": ["Catalan", "C"], "unsure": []}
+  ], "note": ""},
+ {"page": "49", "items": [
+   {"kind": "record", "title": ["Sternstunden der Menschheit. Vierzehn historische Miniaturen", 3], "year": ["1987", 1], "place": [["Frankfurt am Main", 1]], "publisher": [["S. Fischer Verlag", 1]], "editor": [["Knut Beck", 3]], "edition": ["1st edition", 5], "pages": ["302/(1)p.", 3], "language": ["German", "C"], "unsure": []},
+   {"kind": "record", "title": ["Sternstunden der Menschheit. Vierzehn historische Minaturen", 40], "year": ["1997", 38], "place": [["Frankfurt am Main", 38]], "publisher": [["S. Fischer Verlag", 38]], "editor": [["Knut Beck", 40]], "edition": ["1st edition", 42], "pages": ["302/(1)p.", 40], "language": ["German", "C"], "unsure": []},
+   {"kind": "later", "year": ["2009", 47], "pages": ["303/(1)p.", 40], "unsure": []},
+   {"kind": "record", "title": ["Sternstunden der Menschheit. Vierzehn historische Minaturen", 70], "year": ["1998", 68], "place": [["Frankfurt am Main", 68]], "publisher": [["Fischer Taschenbuch Verlag", 68]], "editor": [["Knut Beck", 70]], "edition": ["1st edition", 72], "pages": ["302/(1)p.", 70], "language": ["German", "C"], "unsure": ["edition"]},
+   {"kind": "record", "title": ["Sternstunden der Menschheit. Vierzehn historische Miniaturen", 95], "year": ["1998", 93], "place": [["Frankfurt am Main", 93]], "publisher": [["Fischer Taschenbuch Verlag", 93]], "editor": [["Knut Beck", 95]], "edition": ["44th edition", 97], "pages": ["303/(1)p.", 95], "language": ["German", "C"], "unsure": []},
+   {"kind": "record", "title": ["Sternstunden der Menschheit. Vierzehn historische Miniaturen", 131], "year": ["2002", 129], "place": [["Frankfurt am Main", 129]], "publisher": [["Fischer Taschenbuch Verlag", 129]], "edition": ["1st edition", 133], "pages": ["302/(1)p.", 131], "language": ["German", "C"], "unsure": ["edition"]},
+   {"kind": "record", "title": ["Sternstunden der Menschheit. Vierzehn historische Miniaturen", 157], "year": ["2006", 155], "place": [["Frankfurt am Main", 155]], "publisher": [["Fischer Taschenbuch Verlag", 155]], "editor": [["Knut Beck", 157]], "edition": ["1st edition", 159], "pages": ["303/(1)p.", 157], "language": ["German", "C"], "unsure": ["edition"]},
+   {"kind": "record", "title": ["Sternstunden der Menschheit. Vierzehn historische Miniaturen", 183], "year": ["2009", 181], "place": [["Frankfurt am Main", 181]], "publisher": [["Fischer Taschenbuch Verlag", 181]], "edition": ["1st edition", 185], "pages": ["286/(1)p.", 183], "language": ["German", "C"], "unsure": []},
+   {"kind": "record", "title": ["Sternstunden der Menschheit. Vierzehn historische Miniaturen", 214], "year": ["2012", 212], "place": [["Frankfurt am Main", 212]], "publisher": [["Fischer Taschenbuch Verlag", 212]], "edition": ["1st edition", 216], "pages": ["393/(1)p.", 214], "language": ["German", "C"], "unsure": []},
+   {"kind": "record", "title": ["Sternstunden der Menschheit. Vierzehn historische Miniaturen", 238], "year": ["2013", 236], "place": [["Zürich", 236]], "publisher": [["Diogenes Verlag", 236]], "pages": ["330/(1)p.", 238], "language": ["German", "C"], "unsure": []},
+   {"kind": "record", "title": ["Sternstunden der Menschheit. Vierzehn historische Miniaturen", 260], "year": ["2013", 258], "place": [["Berlin", 258]], "publisher": [["Insel Verlag", 258]], "pages": ["298/(2)p.", 260], "language": ["German", "C"], "unsure": []},
+   {"kind": "record", "title": ["Sternstunden der Menschheit. Vierzehn historische Miniaturen", 283], "year": ["2016", 281], "place": [["Frankfurt am Main", 281]], "publisher": [["S. Fischer Verlag", 281]], "editor": [["Knut Beck", 283]], "pages": ["270/(1)p.", 283], "language": ["German", "C"], "unsure": []}
+  ], "note": "Three records have both a statement such as A limited special edition (lines 70, 131, 157) and a list of printings, the first printing is taken; the 6th printing of the 1997 record has its own page count and is listed as later"},
+ {"page": "3171", "items": [
+   {"kind": "record", "title": ["Stefan Zweig and World Literature. Twenty-First-Century Perspectives", 3], "year": ["2014", 1], "place": [["Rochester, NY", 1]], "publisher": [["Camden House [Boydell & Brewer]", 1]], "editor": [["Birger Vanwesenbeeck", 3], ["Mark H. Gelber", 3]], "pages": ["(xii)/266p.", 3], "language": ["English", "C"], "unsure": ["publisher"]}
+  ], "note": "Boydell & Brewer in the bracket may be a second publisher or the parent house"},
+ {"page": "4186", "items": [
+   {"kind": "record", "title": ["La okuloj de la eternal frato: legendo", 3], "year": ["1932", 1], "place": [["Köln [Cologne]", 1]], "publisher": [["En komisio ĉe Heroldo de Esperanto", 1]], "translator": [["Helene Wolff", 3]], "pages": ["64p.", 3], "language": ["Esperanto", "C"], "unsure": []}
+  ], "note": ""},
+ {"page": "3532", "items": [
+   {"kind": "record", "title": ["Préface: Éloge de la dévoration", 1], "year": ["2013", 1], "language": ["French", "C"], "unsure": []}
+  ], "note": ""},
+ {"page": "4761", "items": [], "note": "a television film"},
+ {"page": "5791", "items": [
+   {"kind": "record", "title": ["Dante", 1], "year": ["1963", 3], "place": [["Barcelona", 3]], "translator": [["Editorial Juventud", 3]], "language": ["Spanish", "C"], "unsure": ["year", "place", "translator"]}
+  ], "note": "The text stands in three collections of equal rank, the first one is taken; the translator is a publishing house"},
+ {"page": "1334", "items": [
+   {"kind": "record", "title": ["Shiren", "T"], "year": ["2000", 1], "place": [["Beijing", 1]], "translator": [["Yan Zhu", 1]], "language": ["Chinese", "C"], "unsure": []}
+  ], "note": ""},
+ {"page": "3259", "items": [
+   {"kind": "record", "title": ["Juninacht", 1], "year": ["1902", 1], "place": [["Berlin", 1]], "translator": [["Zweig", "C"]], "unsure": ["translator"]}
+  ], "note": "The translator is named only by the category; the French original and its editions are not listed"},
+ {"page": "2225", "items": [
+   {"kind": "record", "title": ["Jugend in Wien", 1], "year": ["1961", 1], "place": [["Wien", 1]], "language": ["German", "C"], "unsure": []},
+   {"kind": "record", "title": ["Stefan Zweig als Dramatiker", 3], "year": ["1928", 3], "place": [["Hamburg", 3]], "language": ["German", "C"], "unsure": []},
+   {"kind": "record", "title": ["Stefan Zweig als Essayist", 5], "year": ["1928", 5], "place": [["Köln", 5]], "language": ["German", "C"], "unsure": []},
+   {"kind": "record", "title": ["Stefan Zweig auf dem Theater", 7], "year": ["1931", 7], "place": [["Wien", 7]], "language": ["German", "C"], "unsure": []},
+   {"kind": "record", "title": ["Stefan Zweig. ‘Der begrabene Leuchter’", 9], "year": ["1937", 9], "place": [["Wien", 9]], "language": ["German", "C"], "unsure": []},
+   {"kind": "record", "title": ["Stefan Zweig. Der Mann und das Werk", 11], "year": ["1928", 11], "place": [["Berlin", 11]], "publisher": [["J. M. Spaeth Verlag", 11]], "pages": ["230/(1)p.", 11], "language": ["German", "C"], "unsure": []},
+   {"kind": "record", "title": ["Stefan Zweig und Anton Wildgans", 13], "year": ["1937", 13], "place": [["Wien", 13]], "publisher": [["Carl Fromme Verlag", 13]], "editor": [["Johann Willibald Nagl", 13], ["Jakob Zeidler", 13], ["Eduard Castle", 13]], "language": ["German", "C"], "unsure": ["year"]},
+   {"kind": "record", "title": ["Stefan Zweig. Zu seinem 50. Geburtstag am 28. November 1931", 15], "year": ["1931", 15], "place": [["Wien", 15]], "language": ["German", "C"], "unsure": []},
+   {"kind": "record", "title": ["Stefan Zweigs neues Novellenbuch", 17], "year": ["1922", 17], "place": [["Wien", 17]], "language": ["German", "C"], "unsure": []}
+  ], "note": "In item 7 the four volumes appeared 1898-1937, the volume with the article in 1937"}
+]

@@ -1,0 +1,261 @@
+{
+ "weighted": {
+  "wrong": [
+   0.0081,
+   0.0024,
+   0.016
+  ],
+  "pageLabelAsTitle": [
+   0.0076,
+   0.0022,
+   0.0147
+  ],
+  "debatable": [
+   0.006,
+   0.0016,
+   0.0104
+  ],
+  "missingOrIncomplete": [
+   0.0796,
+   0.0518,
+   0.1067
+  ]
+ },
+ "fields": {
+  "random/title": {
+   "correct": 127,
+   "label": 6,
+   "incomplete": 5,
+   "filled": 138,
+   "wrongInterval": [
+    0.0,
+    0.0271
+   ]
+  },
+  "random/year": {
+   "correct": 133,
+   "empty": 5,
+   "filled": 133,
+   "wrongInterval": [
+    0.0,
+    0.0281
+   ]
+  },
+  "random/place": {
+   "correct": 121,
+   "missing": 10,
+   "empty": 5,
+   "incomplete": 2,
+   "filled": 123,
+   "wrongInterval": [
+    0.0,
+    0.0303
+   ]
+  },
+  "random/publisher": {
+   "correct": 85,
+   "debatable": 1,
+   "missing": 7,
+   "empty": 41,
+   "wrong": 3,
+   "incomplete": 1,
+   "filled": 90,
+   "wrongInterval": [
+    0.0114,
+    0.0935
+   ]
+  },
+  "random/translator": {
+   "debatable": 2,
+   "empty": 82,
+   "missing": 6,
+   "incomplete": 4,
+   "correct": 44,
+   "filled": 50,
+   "wrongInterval": [
+    0.0,
+    0.0714
+   ]
+  },
+  "random/editor": {
+   "wrong": 2,
+   "empty": 98,
+   "correct": 22,
+   "missing": 16,
+   "filled": 24,
+   "wrongInterval": [
+    0.0232,
+    0.2585
+   ]
+  },
+  "random/edition": {
+   "correct": 22,
+   "empty": 96,
+   "debatable": 4,
+   "missing": 15,
+   "wrong": 1,
+   "filled": 27,
+   "wrongInterval": [
+    0.0066,
+    0.1828
+   ]
+  },
+  "random/pages": {
+   "correct": 77,
+   "empty": 58,
+   "incomplete": 3,
+   "filled": 80,
+   "wrongInterval": [
+    0.0,
+    0.0458
+   ]
+  },
+  "random/language": {
+   "empty": 4,
+   "correct": 132,
+   "missing": 2,
+   "filled": 132,
+   "wrongInterval": [
+    0.0,
+    0.0283
+   ]
+  },
+  "hard/title": {
+   "correct": 85,
+   "incomplete": 1,
+   "label": 4,
+   "filled": 90,
+   "wrongInterval": [
+    0.0,
+    0.0409
+   ]
+  },
+  "hard/year": {
+   "correct": 90,
+   "filled": 90,
+   "wrongInterval": [
+    0.0,
+    0.0409
+   ]
+  },
+  "hard/place": {
+   "missing": 5,
+   "correct": 83,
+   "empty": 2,
+   "filled": 83,
+   "wrongInterval": [
+    0.0,
+    0.0442
+   ]
+  },
+  "hard/publisher": {
+   "wrong": 1,
+   "correct": 75,
+   "empty": 13,
+   "missing": 1,
+   "filled": 76,
+   "wrongInterval": [
+    0.0023,
+    0.0708
+   ]
+  },
+  "hard/translator": {
+   "empty": 37,
+   "debatable": 3,
+   "incomplete": 5,
+   "correct": 40,
+   "missing": 4,
+   "wrong": 1,
+   "filled": 49,
+   "wrongInterval": [
+    0.0036,
+    0.1069
+   ]
+  },
+  "hard/editor": {
+   "missing": 3,
+   "empty": 83,
+   "correct": 3,
+   "incomplete": 1,
+   "filled": 4,
+   "wrongInterval": [
+    0.0,
+    0.4899
+   ]
+  },
+  "hard/edition": {
+   "empty": 77,
+   "missing": 3,
+   "correct": 7,
+   "debatable": 1,
+   "wrong": 2,
+   "filled": 10,
+   "wrongInterval": [
+    0.0567,
+    0.5098
+   ]
+  },
+  "hard/pages": {
+   "correct": 67,
+   "empty": 21,
+   "missing": 1,
+   "wrong": 1,
+   "filled": 68,
+   "wrongInterval": [
+    0.0026,
+    0.0787
+   ]
+  },
+  "hard/language": {
+   "correct": 83,
+   "missing": 7,
+   "filled": 83,
+   "wrongInterval": [
+    0.0,
+    0.0442
+   ]
+  }
+ },
+ "unrecordedPages": {
+  "collected-and-other": {
+   "pagesWithPublication": 12,
+   "withoutRecord": 2,
+   "interval": [
+    0.047,
+    0.448
+   ]
+  },
+  "individual-works": {
+   "pagesWithPublication": 48,
+   "withoutRecord": 3,
+   "interval": [
+    0.021,
+    0.168
+   ]
+  },
+  "secondary-authors": {
+   "pagesWithPublication": 39,
+   "withoutRecord": 36,
+   "interval": [
+    0.797,
+    0.973
+   ]
+  },
+  "secondary-titles-and-events": {
+   "pagesWithPublication": 8,
+   "withoutRecord": 0,
+   "interval": [
+    0.0,
+    0.324
+   ]
+  },
+  "volumes": {
+   "pagesWithPublication": 31,
+   "withoutRecord": 0,
+   "interval": [
+    0.0,
+    0.11
+   ]
+  }
+ }
+}

@@ -1,0 +1,77 @@
+[
+ {"page": "4098", "items": [
+   {"kind": "record", "title": ["Maria Stuart * Marie Antoinette. Zwei Romane", 3], "year": ["1969", 1], "place": [["Stuttgart", 1], ["Gütersloh", 1], ["Wien", 1]], "publisher": [["Europäischer Buch- und Phonoklub", 1], ["Bertelsmann-Lesering", 1], ["Buchgemeinschaft Donauland", 1]], "edition": ["Licensed edition", 3], "pages": ["767/(1)p.", 3], "language": ["German", "C"], "unsure": ["title"]},
+   {"kind": "record", "title": ["Maria Stuart * Marie Antoinette. Zwei Romane", 13], "year": ["1975", 11], "place": [["Berlin", 11], ["Darmstadt", 11], ["Wien", 11], ["Gütersloh", 11], ["Stuttgart", 11]], "publisher": [["Deutsche Buchgemeinschaft", 11], ["Bertelsmann Verlag", 11], ["Europäische Bildungsgemeinschaft", 11], ["Buchgemeinschaft Donauland", 11]], "edition": ["Licensed edition", 13], "pages": ["767/(1)p.", 13], "language": ["German", "C"], "unsure": ["title"]}
+  ], "note": "The source names the single text \"Maria Stuart\" in the volume, but the page describes the whole volume"},
+ {"page": "4395", "items": [
+   {"kind": "record", "title": ["Os construtores do mundo: Balzac - Dickens - Dostoievsky - Hölderlin - Kleist -Nietzsche", 3], "year": ["1938", 1], "place": [["Rio de Janeiros", 1]], "publisher": [["Editora Guanabara", 1]], "translator": [["Heitor Moniz", 3], ["Faustino Nascimento", 3], ["Aurelia Pinheiro", 3]], "pages": ["472p.", 3], "language": ["Portuguese", "C"], "unsure": []},
+   {"kind": "later", "year": ["1942", 3], "pages": ["377p.", 3], "unsure": []},
+   {"kind": "record", "title": ["Os construtores do mundo. Trés mestres: Balzac, Dickens e Dostoievsky", 7], "year": ["1938", 5], "place": [["Porto", 5]], "publisher": [["Livraria Civilização", 5]], "translator": [["Alice Ogando", 7]], "pages": ["233/(4)p.", 7], "language": ["Portuguese", "C"], "unsure": []},
+   {"kind": "record", "title": ["Os construtores do mundo: Balzac - Dickens - Dostoievsky - Hölderlin - Kleist -Nietzsche", 11], "year": ["1953", 9], "place": [["Rio de Janeiro", 9]], "publisher": [["Editora Delta", 9]], "translator": [["Heitor Moniz", 11], ["Faustino Nascimento", 11], ["Aurelia Pinheiro", 11]], "pages": ["365p.", 11], "language": ["Portuguese", "C"], "unsure": []},
+   {"kind": "record", "title": ["Os construtores do mundo", 15], "year": ["1960", 13], "place": [["Rio de Janeiro", 13]], "publisher": [["Editora Delta", 13]], "translator": [["Heitor Moniz", 15], ["Faustino Nascimento", 15], ["Aurelia Pinheiro", 15]], "language": ["Portuguese", "C"], "unsure": []}
+  ], "note": ""},
+ {"page": "4708", "items": [
+   {"kind": "record", "title": ["'Fahrt in die Nacht'. Hinweis auf Albert Otto Rust", 1], "year": ["1928", 1], "place": [["München", 1]], "language": ["German", "C"], "unsure": []},
+   {"kind": "later", "year": ["1928", 5], "place": [["Frankfurt am Main", 5]], "unsure": []}
+  ], "note": "The partial reprint in the journal Börsenblatt is listed as later because it has its own place"},
+ {"page": "4483", "items": [
+   {"kind": "record", "title": ["Ben Jonson's 'Volpone' und andere Nachdichtungen und Übertragungen für das Theater", 3], "year": ["1987", 1], "place": [["Frankfurt am Main", 1]], "publisher": [["S. Fischer Verlag", 1]], "translator": [["Zweig", "C"]], "editor": [["Knut Beck", 3]], "pages": ["568/(3)p.", 3], "unsure": ["translator"]}
+  ], "note": "The translator is named only by the category"},
+ {"page": "2790", "items": [
+   {"kind": "record", "title": ["The Unpublished Correspondence between Albert Einstein and Stefan Zweig (with an unpublished Zweig Manifesto of 1933 and letters to Max Brod, Ben Huebsch, and Felix Salten)", 1], "year": ["1994", 1], "language": ["German", "C"], "unsure": ["language"]}
+  ], "note": "The category German concerns the letters, the article has an English title"},
+ {"page": "4730", "items": [
+   {"kind": "record", "title": ["Al-Thaqāfah al-almāniyyah fī ʾl-ḥiqbah al-nāziyyah wa-burūz ẓāhirat al-manfā", 1], "year": ["2012", 1], "language": ["Arabic", "C"], "unsure": []},
+   {"kind": "record", "title": ["Kālfin: al-iṣlāḥī alladhī taḥawwala dīktātūran", 7], "year": ["2013", 7], "place": [["Sidon", 7]], "language": ["Arabic", "C"], "unsure": []}
+  ], "note": ""},
+ {"page": "2057", "items": [
+   {"kind": "record", "title": ["‘Aus dem schönsten Tollhaus der Erde’. Stefan Zweig: Heimatlos, rastlos", 1], "year": ["2006", 1], "place": [["Zürich", 1]], "language": ["German", "C"], "unsure": []}
+  ], "note": ""},
+ {"page": "268", "items": [
+   {"kind": "record", "title": ["Meisternovellen", 3], "year": ["1950", 1], "place": [["Gütersloh", 1]], "publisher": [["Im Bertelsmann Lesering", 1]], "edition": ["Licensed edition", 3], "pages": ["381/(1)p.", 3], "language": ["German", "C"], "unsure": []},
+   {"kind": "record", "title": ["Meisternovellen", 19], "year": ["1970", 17], "place": [["Frankfurt am Main", 17]], "publisher": [["S. Fischer Verlag", 17]], "edition": ["1st edition", 21], "pages": ["401/(1)p.", 19], "language": ["German", "C"], "unsure": []},
+   {"kind": "later", "year": ["1973", 43], "place": [["Gütersloh", 43], ["Darmstadt", 43], ["Wien", 43]], "publisher": [["Europäische Bildungsgemeinschaft", 43]], "pages": ["401/(1)p.", 43], "unsure": []},
+   {"kind": "later", "year": ["1974", 43], "place": [["Stuttagrt", 43]], "publisher": [["Deutscher Bücherbund", 43]], "pages": ["401/(1)p.", 43], "unsure": []},
+   {"kind": "record", "title": ["Meisternovellen", 47], "year": ["2000", 45], "place": [["Frankfurt am Main", 45]], "publisher": [["Fischer Taschenbuch Verlag", 45]], "edition": ["A limited special edition", 47], "pages": ["490/(1)p.", 47], "language": ["German", "C"], "unsure": []},
+   {"kind": "record", "title": ["Meisternovellen", 63], "year": ["2001", 61], "place": [["Frankfurt am Main", 61]], "publisher": [["Fischer Taschenbuch Verlag", 61]], "edition": ["1st edition", 65], "pages": ["490/(1)p.", 63], "language": ["German", "C"], "unsure": []}
+  ], "note": ""},
+ {"page": "4626", "items": [], "note": "a television film"},
+ {"page": "5352", "items": [
+   {"kind": "record", "title": ["Stefan Zweig përballë varrit të Tolstoy-t", 1], "year": ["2016", 1], "place": [["Prishtina", 1]], "translator": [["Aristidh Ristani", 1]], "language": ["Albanian", "C"], "unsure": []}
+  ], "note": ""},
+ {"page": "7400", "items": [
+   {"kind": "record", "title": ["Als rings im Land die Waffen starrten ...", 1], "year": ["1917", 1], "place": [["Leipzig", 1]], "publisher": [["Insel-Verlag", 1]], "language": ["German", "C"], "unsure": ["year", "place", "publisher"]}
+  ], "note": "The poem comes from the manuscript of Jeremias; the imprint in the bracket belongs to the printed Jeremias. The volumes named under Reprinted in and Translations contain the single text and are not listed, although they have a full imprint"},
+ {"page": "603", "items": [
+   {"kind": "record", "title": ["The Old-Book Peddler. A Viennese Tale for Bibliophiles", 1], "year": ["1937", 1], "place": [["Evanston, IL", 1]], "language": ["English", "C"], "unsure": []}
+  ], "note": ""},
+ {"page": "3183", "items": [
+   {"kind": "record", "title": ["Durch das Jahr auf den Spuren von Stefan Zweig", 1], "year": ["2015", 1], "place": [["Sulzbach", 1]], "publisher": [["Edition Leuchtkäfer", 1]], "editor": [["Petra M. Lorenz", 1]], "pages": ["24p.", 1], "language": ["German", "C"], "unsure": []}
+  ], "note": ""},
+ {"page": "5179", "items": [
+   {"kind": "record", "title": ["5 [Năm] truyện hay nhất", 3], "year": ["2006", 1], "place": [["Hà Nội [Hanoi]", 1]], "publisher": [["Nhà xuất bản Hội nhà văn", 1], ["Công ty phát hành sách Hà Nội", 1]], "translator": [["Dương Tường", 3], ["Phùng Đệ", 3], ["Lê Phát", 3], ["Trịnh Xuân Hoành", 3]], "pages": ["378p.", 3], "language": ["Vietnamese", "C"], "unsure": []}
+  ], "note": ""},
+ {"page": "5925", "items": [], "note": "only a See reference"},
+ {"page": "3593", "items": [
+   {"kind": "record", "title": ["Gabriele D'Annunzio: Gesänge", 1], "year": ["1904", 1], "place": [["Hamburg", 1]], "language": ["German", "C"], "unsure": []},
+   {"kind": "record", "title": ["Römische Elegien. Von Gabriele D'Annunzio", 9], "year": ["1904", 9], "place": [["Berlin", 9]], "language": ["German", "C"], "unsure": []},
+   {"kind": "record", "title": ["Venedigs glückhaftes Schiff", 19], "year": ["1908", 19], "place": [["Wien", 19]], "language": ["German", "C"], "unsure": []}
+  ], "note": ""},
+ {"page": "1314", "items": [
+   {"kind": "record", "title": ["Qingyan shengkong", "T"], "year": ["2000", 1], "place": [["Beijing", 1]], "translator": [["Yan Zhu", 1]], "language": ["Chinese", "C"], "unsure": []}
+  ], "note": ""},
+ {"page": "5049", "items": [
+   {"kind": "record", "title": ["De legende van de derde duif", 3], "year": ["1952", 1], "place": [["Amsterdam", 1], ["Antwerp", 1]], "publisher": [["Wereldbibliotheek-Vereniging", 1]], "translator": [["Paul Huf", 3]], "pages": ["12/(1)p.", 3], "language": ["Dutch", "C"], "unsure": []},
+   {"kind": "record", "title": ["De legende van de derde duif", 7], "year": ["2000", 5], "place": [["Gorredijk", 5]], "publisher": [["Grafisch Atelier \"de Prent\"", 5]], "translator": [["Paul Huf", 7]], "pages": ["45p.", 7], "language": ["Dutch", "C"], "unsure": []}
+  ], "note": ""},
+ {"page": "1799", "items": [
+   {"kind": "record", "title": ["Pokoriteliat na moretata. Chovekŭt Magelan i negovija podvig", 3], "year": ["1939", 1], "place": [["Sofija", 1]], "publisher": [["Slavcho Atanasov", 1]], "translator": [["Asen Razcvetnikov", 3]], "pages": ["264/(2)p.", 3], "language": ["Bulgarian", "C"], "unsure": []},
+   {"kind": "record", "title": ["Magelan", 7], "year": ["1946", 5], "place": [["Sofija", 5]], "publisher": [["Biser", 5]], "translator": [["Asen Razcvetnikov", 7]], "pages": ["272/(2)p.", 7], "language": ["Bulgarian", "C"], "unsure": []},
+   {"kind": "record", "title": ["Magelan", 11], "year": ["1966", 9], "place": [["Sofija", 9], ["Varna", 9]], "publisher": [["Nauka i izkustvo", 9], ["DPK St. Dobrev-Strandzhata", 9]], "translator": [["Asen Razcvetnikov", 11]], "pages": ["220/(2)p.", 11], "language": ["Bulgarian", "C"], "unsure": []},
+   {"kind": "record", "title": ["Magelan", 15], "year": ["1971", 13], "place": [["Sofija", 13]], "publisher": [["Narodna Kultura", 13]], "translator": [["Strashimir Dzhamdzhiev", 15]], "language": ["Bulgarian", "C"], "unsure": []},
+   {"kind": "record", "title": ["Magelan", 19], "year": ["1979", 17], "place": [["Varna", 17]], "publisher": [["Knigoizdatelstvo Georgi Bakalov", 17]], "translator": [["Asen Razcvetnikov", 19]], "edition": ["6th edition", 19], "pages": ["233/(3)p.", 19], "language": ["Bulgarian", "C"], "unsure": []}
+  ], "note": ""},
+ {"page": "1880", "items": [
+   {"kind": "record", "title": ["Bal'zak * Novelly", 3], "year": ["1992", 1], "place": [["Moskva", 1]], "publisher": [["Izdatel’stvo “Druzhba Narodov”", 1], ["SP “Lexica”", 1]], "editor": [["E. Borsuk", 3]], "pages": ["477/(2)p.", 3], "language": ["Russian", "C"], "unsure": ["translator"]}
+  ], "note": "Translators are named only for the single texts of the contents, not for the volume, so left out"}
+]

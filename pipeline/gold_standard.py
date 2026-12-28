@@ -13,6 +13,7 @@ Usage:
     python pipeline/gold_standard.py draw TEI OUT
     python pipeline/gold_standard.py packets TEI SAMPLE PACKET_DIR
     python pipeline/gold_standard.py compare TEI SAMPLE READING_A READING_B REPORT
+    python pipeline/gold_standard.py rates SAMPLE REPORT ADJUDICATION OUT
 """
 
 import argparse
@@ -392,6 +393,98 @@ def summarise(result: dict) -> dict:
     return {f"{part}/{field}": dict(count) for (part, field), count in table.items()}
 
 
+def statuses(result: dict, judged: dict) -> list[dict]:
+    """Settle every value both readers saw, an adjudicated one by its verdict."""
+    known = {"same": "correct", "wording": "correct", "missing": "missing"}
+    known |= {"incomplete": "incomplete", "both-empty": "empty"}
+    settled, open_cases = [], []
+    for page in result["pages"]:
+        found = defaultdict(dict)
+        for row in page["fields"]:
+            found[row["id"], row["field"]][row["reader"]] = row["verdict"]
+        for (key, field), verdicts in found.items():
+            if len(verdicts) < 2:
+                continue
+            status = judged.get((key, field)) or known.get(verdicts["A"])
+            if (key, field) not in judged and len(set(verdicts.values())) > 1:
+                status = None
+            if status is None:
+                open_cases.append(f"{key}/{field}: {verdicts}")
+                continue
+            settled.append({**{k: page[k] for k in ("page", "part", "stratum")}})
+            settled[-1] |= {"id": key, "field": field, "status": status}
+    if open_cases:
+        raise SystemExit("not adjudicated:\n" + "\n".join(open_cases))
+    return settled
+
+
+def _estimate(rows: list, pages: dict, frame: dict, top: set, base: set) -> float:
+    """Ratio of two stratified totals, one row counting for its page."""
+    upper = lower = 0.0
+    for name, keys in pages.items():
+        weight = frame[name] / len(keys)
+        for key in keys:
+            upper += weight * sum(r["status"] in top for r in rows.get(key, ()))
+            lower += weight * sum(r["status"] in base for r in rows.get(key, ()))
+    return upper / lower if lower else 0.0
+
+
+def rates(sample: dict, result: dict, judged: dict) -> dict:
+    rows = statuses(result, judged)
+    filled = {"correct", "wrong", "label", "incomplete", "debatable"}
+    questions = {
+        "wrong": ({"wrong"}, filled),
+        "pageLabelAsTitle": ({"label"}, filled),
+        "debatable": ({"debatable"}, filled),
+        "missingOrIncomplete": ({"missing", "incomplete"}, filled | {"missing"}),
+    }
+    by_page, pages = defaultdict(list), defaultdict(list)
+    for row in rows:
+        if row["part"] == "random":
+            by_page[row["page"]].append(row)
+    for row in sample["random"]:
+        pages[row["stratum"]].append(row["page"])
+    rng = random.Random(SEED)
+    out = {"weighted": {}, "fields": {}, "unrecordedPages": {}}
+    for name, (top, base) in questions.items():
+        draws = sorted(
+            _estimate(
+                by_page,
+                {s: rng.choices(keys, k=len(keys)) for s, keys in pages.items()},
+                sample["frame"],
+                top,
+                base,
+            )
+            for _ in range(2000)
+        )
+        share = _estimate(by_page, pages, sample["frame"], top, base)
+        out["weighted"][name] = [round(v, 4) for v in (share, draws[50], draws[1949])]
+    for part in ("random", "hard"):
+        for field in FIELDS:
+            count = Counter(
+                r["status"] for r in rows if r["part"] == part and r["field"] == field
+            )
+            n = sum(count[s] for s in filled)
+            low, high = wilson(count["wrong"], n)
+            out["fields"][f"{part}/{field}"] = {
+                **dict(count),
+                "filled": n,
+                "wrongInterval": [round(low, 4), round(high, 4)],
+            }
+    for name in sorted(pages):
+        some = [
+            p for p in result["pages"] if p["part"] == "random" and p["stratum"] == name
+        ]
+        read = [p for p in some if p["counts"]["A"] and p["counts"]["B"]]
+        lost = sum(not p["counts"]["data"] for p in read)
+        out["unrecordedPages"][name] = {
+            "pagesWithPublication": len(read),
+            "withoutRecord": lost,
+            "interval": [round(v, 3) for v in wilson(lost, len(read))],
+        }
+    return out
+
+
 def _digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
@@ -408,11 +501,20 @@ def main() -> None:
         ("draw", ("tei", "out")),
         ("packets", ("tei", "sample", "out")),
         ("compare", ("tei", "sample", "reading_a", "reading_b", "out")),
+        ("rates", ("sample", "result", "adjudication", "out")),
     ):
         command = commands.add_parser(name)
         for argument in arguments:
             command.add_argument(argument, type=Path)
     args = parser.parse_args()
+    if args.command == "rates":
+        sample, result, cases = (
+            json.loads(path.read_text("utf-8"))
+            for path in (args.sample, args.result, args.adjudication)
+        )
+        judged = {(c["id"], c["field"]): c["verdict"] for c in cases}
+        _write(args.out, rates(sample, result, judged))
+        return
     pages = load(args.tei)
     if args.command == "draw":
         if args.out.exists():

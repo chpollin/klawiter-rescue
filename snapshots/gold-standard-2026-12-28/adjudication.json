@@ -1,0 +1,266 @@
+[
+ {
+  "id": "SZDKLA.6427.1",
+  "field": "editor",
+  "verdict": "wrong",
+  "reason": "Editor of a later reprint of the French original"
+ },
+ {
+  "id": "SZDKLA.6427.1",
+  "field": "translator",
+  "verdict": "debatable",
+  "reason": "Named only by the category"
+ },
+ {
+  "id": "SZDKLA.49.2",
+  "field": "edition",
+  "verdict": "debatable",
+  "reason": "6th edition stands in the description, the list of printings starts with the 1st"
+ },
+ {
+  "id": "SZDKLA.2986.3",
+  "field": "publisher",
+  "verdict": "debatable",
+  "reason": "The header names a newspaper"
+ },
+ {
+  "id": "SZDKLA.2986.18",
+  "field": "edition",
+  "verdict": "debatable",
+  "reason": "New edition stands beside a list of printings"
+ },
+ {
+  "id": "SZDKLA.2986.20",
+  "field": "edition",
+  "verdict": "debatable",
+  "reason": "New edition stands beside a list of printings"
+ },
+ {
+  "id": "SZDKLA.275.2",
+  "field": "edition",
+  "verdict": "debatable",
+  "reason": "New edition stands beside a list of printings"
+ },
+ {
+  "id": "SZDKLA.2357.1",
+  "field": "title",
+  "verdict": "label",
+  "reason": "Page label instead of the title"
+ },
+ {
+  "id": "SZDKLA.2993.1",
+  "field": "title",
+  "verdict": "label",
+  "reason": "Page label instead of the title"
+ },
+ {
+  "id": "SZDKLA.2790.1",
+  "field": "title",
+  "verdict": "label",
+  "reason": "Page label instead of the title"
+ },
+ {
+  "id": "SZDKLA.2352.1",
+  "field": "title",
+  "verdict": "label",
+  "reason": "Page label with a prefixed subject"
+ },
+ {
+  "id": "SZDKLA.7255.1",
+  "field": "title",
+  "verdict": "label",
+  "reason": "Page label with a disambiguator"
+ },
+ {
+  "id": "SZDKLA.5726.1",
+  "field": "title",
+  "verdict": "label",
+  "reason": "Page label instead of the title"
+ },
+ {
+  "id": "SZDKLA.7007.1",
+  "field": "publisher",
+  "verdict": "wrong",
+  "reason": "Publisher of a novel discussed in the text"
+ },
+ {
+  "id": "SZDKLA.2352.1",
+  "field": "publisher",
+  "verdict": "wrong",
+  "reason": "Publisher of a later reprint"
+ },
+ {
+  "id": "SZDKLA.6795.1",
+  "field": "title",
+  "verdict": "correct",
+  "reason": "The page title corrects a typing error of the text"
+ },
+ {
+  "id": "SZDKLA.6795.1",
+  "field": "place",
+  "verdict": "correct",
+  "reason": "Normalised form of the same city"
+ },
+ {
+  "id": "SZDKLA.2141.1",
+  "field": "editor",
+  "verdict": "wrong",
+  "reason": "The second name edits the series"
+ },
+ {
+  "id": "SZDKLA.405.1",
+  "field": "edition",
+  "verdict": "wrong",
+  "reason": "Statement of a later online edition"
+ },
+ {
+  "id": "SZDKLA.5308.1",
+  "field": "publisher",
+  "verdict": "wrong",
+  "reason": "The year stands inside the publisher"
+ },
+ {
+  "id": "SZDKLA.1875.1",
+  "field": "translator",
+  "verdict": "debatable",
+  "reason": "Translators of single volumes given for the set"
+ },
+ {
+  "id": "SZDKLA.1880.1",
+  "field": "translator",
+  "verdict": "debatable",
+  "reason": "Translators of single texts given for the volume"
+ },
+ {
+  "id": "SZDKLA.226.1",
+  "field": "translator",
+  "verdict": "debatable",
+  "reason": "Translators of single texts given for the volume"
+ },
+ {
+  "id": "SZDKLA.6568.1",
+  "field": "translator",
+  "verdict": "debatable",
+  "reason": "Translators of single texts given for the volume"
+ },
+ {
+  "id": "SZDKLA.2795.1",
+  "field": "pages",
+  "verdict": "incomplete",
+  "reason": "Roman page numbers lost"
+ },
+ {
+  "id": "SZDKLA.2993.1",
+  "field": "pages",
+  "verdict": "incomplete",
+  "reason": "Unnumbered page lost"
+ },
+ {
+  "id": "SZDKLA.5121.1",
+  "field": "pages",
+  "verdict": "incomplete",
+  "reason": "Only one of two volumes"
+ },
+ {
+  "id": "SZDKLA.4098.1",
+  "field": "title",
+  "verdict": "incomplete",
+  "reason": "Second novel of the volume lost"
+ },
+ {
+  "id": "SZDKLA.4098.2",
+  "field": "title",
+  "verdict": "incomplete",
+  "reason": "Second novel of the volume lost"
+ },
+ {
+  "id": "SZDKLA.3299.1",
+  "field": "title",
+  "verdict": "incomplete",
+  "reason": "Subtitle lost"
+ },
+ {
+  "id": "SZDKLA.2478.1",
+  "field": "title",
+  "verdict": "incomplete",
+  "reason": "Subtitle lost"
+ },
+ {
+  "id": "SZDKLA.6983.1",
+  "field": "title",
+  "verdict": "incomplete",
+  "reason": "Title cut"
+ },
+ {
+  "id": "SZDKLA.2670.1",
+  "field": "title",
+  "verdict": "incomplete",
+  "reason": "Second half of the title lost"
+ },
+ {
+  "id": "SZDKLA.4321.1",
+  "field": "edition",
+  "verdict": "wrong",
+  "reason": "Second printing taken because the first is misspelt in the source"
+ },
+ {
+  "id": "SZDKLA.4321.2",
+  "field": "edition",
+  "verdict": "wrong",
+  "reason": "Second printing taken because the first is misspelt in the source"
+ },
+ {
+  "id": "SZDKLA.824.4",
+  "field": "translator",
+  "verdict": "wrong",
+  "reason": "Translator of the Russian version the book was made from"
+ },
+ {
+  "id": "SZDKLA.3217.1",
+  "field": "pages",
+  "verdict": "wrong",
+  "reason": "Pages of text of a portfolio taken as its extent"
+ },
+ {
+  "id": "SZDKLA.2860.1",
+  "field": "publisher",
+  "verdict": "wrong",
+  "reason": "The places stand inside the publisher"
+ },
+ {
+  "id": "SZDKLA.6360.2",
+  "field": "edition",
+  "verdict": "debatable",
+  "reason": "A version of the text or an edition"
+ },
+ {
+  "id": "SZDKLA.6855.1",
+  "field": "translator",
+  "verdict": "correct",
+  "reason": "All six translators are recorded, in other combinations and with a spelling variant"
+ },
+ {
+  "id": "SZDKLA.3593.1",
+  "field": "title",
+  "verdict": "label",
+  "reason": "Page label instead of the title"
+ },
+ {
+  "id": "SZDKLA.4708.1",
+  "field": "title",
+  "verdict": "label",
+  "reason": "Page label instead of the title"
+ },
+ {
+  "id": "SZDKLA.3217.1",
+  "field": "title",
+  "verdict": "label",
+  "reason": "Page label instead of the title"
+ },
+ {
+  "id": "SZDKLA.2669.1",
+  "field": "title",
+  "verdict": "label",
+  "reason": "Page label instead of the title"
+ }
+]

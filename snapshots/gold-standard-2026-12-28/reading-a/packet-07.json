@@ -1,0 +1,61 @@
+[
+ {"page": "2830", "items": [
+  {"kind": "record", "title": ["Pis'mo neznakomki", 1], "year": ["2003", 1], "place": [["Moskva", 1]], "translator": [["D. M. Gorfinkel'", 1]], "language": ["Russian", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "591", "items": [
+  {"kind": "record", "title": ["The Eyes of My Brother, Forever", "T"], "year": ["2001", 1], "place": [["Miami", 1], ["London", 1], ["Rio de Janeiro", 1], ["New Delhi", 1]], "publisher": [["Minerva Publishing Co.", 1]], "translator": [["Cornelia Fuykschot", 1]], "pages": ["104p.", 1], "language": ["English", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "6741", "items": [
+  {"kind": "record", "title": ["Singende Fontäne", 1], "year": ["1911", 1], "place": [["Leipzig", 1]], "publisher": [["Insel-Verlag", 1]], "language": ["German", "C"], "unsure": []}
+ ], "note": "Reprints in anthologies (lines 12-28) have their own publishers but are collections in which the single text also stands; not listed"},
+ {"page": "1504", "items": [
+  {"kind": "record", "title": ["Odločilna minuta pri Waterlooju. Napoleon, 18. Junija 1815", "T"], "year": ["2004", 1], "place": [["Celovec", 1]], "translator": [["Stanko Jarc", 1]], "language": ["Slovenian", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "3090", "items": [
+  {"kind": "record", "title": ["Joseph Roth. Drei Sensationen und zwei Katastrophen. Feuilletons zur Welt des Kinos", 1], "year": ["2014", 1], "place": [["Göttingen", 1]], "publisher": [["Wallstein Verlag", 1]], "editor": [["Helmut Peschina", 1], ["Rainer-Joachim Siegel", 1]], "pages": ["398/(2)p.", 1], "language": ["German", "C"], "unsure": ["title"]}
+ ], "note": "Joseph Roth may be the author and not part of the title"},
+ {"page": "1830", "items": [
+  {"kind": "record", "title": ["Stefan Zweigs Verwirrung der Gefühle und die Entwirrung konstruierter Geschlechterverhältnisse", 1], "year": ["2008", 1], "place": [["Bielefeld", 1]], "publisher": [["Aisthesis Verlag", 1]], "editor": [["Rolf Füllmann", 1]], "pages": ["393p.", 1], "language": ["German", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "1674", "items": [
+  {"kind": "record", "title": ["Romain Rolland. Zwischen den Völkern. Aufzeichnungen und Dokumente aus den Jahren 1914-1919", 1], "year": ["1954", 1], "place": [["Stuttgart", 1]], "publisher": [["Deutsche Verlags-Anstalt", 1]], "translator": [["Ré Soupault", 1]], "pages": ["897/(1)p.", 3], "language": ["German", "C"], "unsure": ["title", "pages"]}
+ ], "note": "Romain Rolland may be the author and not part of the title; two volumes with separate extents (line 3 and line 96), the first is given"},
+ {"page": "7128", "items": [
+  {"kind": "record", "title": ["(Zwei provenzalische Städte. I. Avignon): Die Stadt der Päpste", 1], "year": ["1905", 1], "place": [["Berlin", 1]], "language": ["German", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "7278", "items": [
+  {"kind": "record", "title": ["Am Abend", 1], "year": ["1899", 1], "place": [["Berlin", 1]], "language": ["German", "C"], "unsure": []}
+ ], "note": "Reprints are collections in which the single poem also stands; not listed"},
+ {"page": "3225", "items": [
+  {"kind": "record", "title": ["Aquel minute en Waterloo", 1], "year": ["2015", 1], "place": [["Montevideo, Uruguay", 1]], "language": ["Spanish", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "2860", "items": [
+  {"kind": "record", "title": ["Einigung Europas. Eine Rede", 3], "year": ["2013", 1], "place": [["Salzburg", 1], ["Paris", 1]], "publisher": [["Tartin Editionen", 1]], "editor": [["Klemens Renoldner", 3]], "pages": ["44p.", 3], "language": ["German", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "5091", "items": [], "note": "A symposium, no publication"},
+ {"page": "5855", "items": [
+  {"kind": "record", "title": ["Godhulir Gan", 3], "year": ["1953", 1], "place": [["Kolkata [Calcutta]", 1]], "publisher": [["Calcutta Publishers", 1]], "translator": [["Shantiranjan Banerji", 3]], "language": ["Bengali", "C"], "unsure": []}
+ ], "note": "Extent given only as '?p.', so left out"},
+ {"page": "6979", "items": [
+  {"kind": "record", "title": ["Ne vous mêlez pas de politique!", 1], "year": ["2020", 1], "place": [["Paris", 1]], "language": ["French", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "6427", "items": [
+  {"kind": "record", "title": ["Rubens", 3], "year": ["1913", 1], "place": [["Leipzig", 1]], "publisher": [["Insel-Verlag", 1]], "edition": ["1st edition", 5], "pages": ["84/(3)p.", 3], "unsure": ["translator", "language"]}
+ ], "note": "Zweig as translator only through the category 'Translations by Zweig'; language not stated; the French original of 1910 and its reprint are not further editions of this translation"},
+ {"page": "740", "items": [
+  {"kind": "record", "title": ["E gennese tes Aphrodites", "T"], "language": ["Greek", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "6489", "items": [
+  {"kind": "record", "title": ["Stefan Zweig", 1], "year": ["1912", 1], "place": [["Wien", 1]], "language": ["German", "C"], "unsure": []},
+  {"kind": "later", "year": ["1913", 5], "place": [["Wien", 5]], "unsure": []}
+ ], "note": "Partial reprint in another journal with its own place, counted as later"},
+ {"page": "6795", "items": [
+  {"kind": "record", "title": ["Vorum der Geschichte", 1], "year": ["1937", 1], "place": [["Moskau", 1]], "language": ["German", "C"], "unsure": []}
+ ], "note": "Title spelled differently in the page title (Votum); excerpts not listed"},
+ {"page": "6057", "items": [
+  {"kind": "record", "title": ["Zwischen Partikularismus und Universalismus: Jüdische Existenz und Kosmopolitismus in den Prosaschriften Stefan Zweigs", 1], "year": ["2017", 1], "language": ["German", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "5335", "items": [
+  {"kind": "record", "title": ["Ylli mbi pyll", 1], "year": ["2004", 1], "place": [["Tiranë (Tirana)", 1]], "language": ["Albanian", "C"], "unsure": []}
+ ], "note": ""}
+]

@@ -6,7 +6,7 @@ project:
 status: active
 language: en
 created: 2026-10-24
-updated: 2026-12-24
+updated: 2026-12-28
 generated-with: Claude Code (Claude Opus 5.5)
 method:
   name: Promptotyping
@@ -85,6 +85,7 @@ Entry: none. Exit: all items below done, `p14_gate.py --export` green with an em
 Wiki data true to their source passage
 - Done when every verified defect class has its root-cause fix, a real-record test and an invariant over all records; every statement carries a typed producer and decisions of LLM agents are proposals; flat values no rule binds are gaps; translations are one statement per printing ([Data](data.md)).
 - Still open: human cross-check of the remaining scope questions from the 2026-12-24 blind agent audit ([agent-audit.md](../snapshots/data-review-2026-12-24/agent-audit.md)) and operator decision on deferred TEI coverage data-model extensions (`4854c75`). The 2026-11-29 data-review fixes landed on 2026-12-16 and the contradiction, coverage and five blind-audit parser fixes landed on 2026-12-24 (`44d100b`, `4854c75`, `949eea4`).
+- Still open since the [measurement of 2026-12-28](../snapshots/gold-standard-2026-12-28/report.md), in the order of their effect: publication records for the pages of secondary literature by author; the gaps and errors the report names by kind, each fixed at its reading rule; the operator's reading of part of the sample; then one closing measurement on the sealed sample.
 
 Print data ready for review
 - Done when the reading gaps of [Print pipeline](print-pipeline.md), Known reading gaps, that a rule can close are closed, a match to a contents line carries a containment predicate, the agreeing second field is named by its field, an overlap report states per volume and section what exists only in print, in both or only in the wiki, and p12 writes data only.

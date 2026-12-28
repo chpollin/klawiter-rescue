@@ -12,7 +12,7 @@ language: en
 version: 0.6
 tags: [journal]
 created: 2026-03-29
-updated: 2026-12-25
+updated: 2026-12-28
 template:
   name: Vorlage Journal
   version: 0.6
@@ -56,6 +56,13 @@ Deferred (outside the 2026-12-18 Wiki-only SZD delivery):
 ## Entries
 
 The full wording of the condensed older entries stands in [Journal archive](journal-archive.md), which is read only when the ground of a decision is needed.
+
+### 2026-12-28 First measurement against independent readings
+
+- Trigger: operator request of 2026-12-28 for a hard gold standard, and the operator's consent to read a sample with LLM agents.
+- Changed: `pipeline/gold_standard.py` draws the samples, writes packets without extracted values, compares two readings with the export and computes the rates. Samples and rules were committed before any page was read (`7cae3ad`). The readings, the settled cases and the [report](../snapshots/gold-standard-2026-12-28/report.md) stand beside them. No value of the data changed.
+- Result: few recorded values are wrong. The largest gap is the secondary literature sorted by author, whose pages mostly have no publication record ([Plan](plan.md#m1-ready-for-review)).
+- Open: no person has checked a reading, so the result is a proposal. The sealed sample stays unread until the corrections are finished.
 
 ### 2026-12-25 Journal condensed, entries of 2026-03-29 to 2026-12-24
 

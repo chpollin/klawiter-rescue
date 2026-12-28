@@ -1,0 +1,78 @@
+[
+ {"page": "7585", "items": [], "note": "Only a reference to another page."},
+ {"page": "2670", "items": [
+  {"kind": "record", "title": ["Abschied von Wien - Erwin Rieger und Paul Wertheimer", 1], "year": ["1921", 1], "place": [["Wien", 1]], "language": ["German", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "7312", "items": [
+  {"kind": "record", "title": ["Spinoza", 1], "year": ["1901", 1], "place": [["Wien", 1]], "language": ["German", "C"], "unsure": []}
+ ], "note": "The Juedischer Almanach (Berlin: Jüdischer Verlag, 1902, line 5) is read as a collection in which the poem also stands; it could count as later."},
+ {"page": "197", "items": [
+  {"kind": "record", "title": ["Oi dianooumenoi brosta stē dynamē", 3], "place": [["Athena", 1]], "publisher": [["Logotechnikē Gōnia", 1]], "translator": [["G. Stauropoulos", 3]], "pages": ["78p.", 3], "language": ["Greek", "C"], "unsure": []}
+ ], "note": "Header says no date indicated, so no year."},
+ {"page": "2004", "items": [
+  {"kind": "record", "title": ["Schachmatt in Brasilien. Vor 55 Jahren begingen Stefan und Lotte Zweig in Petrópolis Selbstmord", 1], "year": ["1997", 1], "place": [["Bonn", 1]], "publisher": [["Deutsch-Brasilianische Gesellschaft. Lateinamerika-Zentrum", 1]], "language": ["German", "C"], "unsure": ["publisher"]}
+ ], "note": "The society in the bracket after the journal issues it, but is not a publishing house. The Portuguese translation in the same issue is not listed."},
+ {"page": "1294", "items": [
+  {"kind": "record", "title": ["Kewang de xuanlü", "T"], "year": ["2000", 1], "place": [["Beijing", 1]], "translator": [["Yan Zhu", 1]], "language": ["Chinese", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "2795", "items": [
+  {"kind": "record", "title": ["What will happen to the Jews?", 1], "year": ["1936", 1], "place": [["London", 1]], "publisher": [["P. S. King & Sons, Ltd.", 1]], "pages": ["xii/268p.", 1], "unsure": ["language"]}
+ ], "note": "Language (English) not stated in categories or text."},
+ {"page": "2887", "items": [
+  {"kind": "record", "title": ["Das zukünftige Theater des Geistes", 3], "year": ["1921", 1], "place": [["Augsburg", 3], ["Stuttgart", 3]], "language": ["German", "C"], "unsure": []},
+  {"kind": "record", "title": ["Das zukünftige Theater des Geistes", 9], "year": ["2013", 7], "language": ["German", "C"], "unsure": []}
+ ], "note": "The reprint of 2013 stands in a collection but has its own header, so it is a record."},
+ {"page": "4112", "items": [
+  {"kind": "record", "title": ["Marie Antoinette. Et gennemsnitsmenneskes portraet", 3], "year": ["1933", 1], "place": [["København", 1]], "publisher": [["Jespersen & Pio Forlag", 1]], "translator": [["Kristine Jespersen", 3]], "pages": ["480/(1)p.", 3], "language": ["Danish", "C"], "unsure": []},
+  {"kind": "later", "year": ["1951", 7], "pages": ["446/(1)", 7], "unsure": []},
+  {"kind": "later", "year": ["1961", 9], "pages": ["432/(1)p.", 9], "unsure": []},
+  {"kind": "record", "title": ["Marie Antoinette", 13], "year": ["1969", 11], "place": [["København", 11]], "publisher": [["Det Bedstes", 11]], "translator": [["Kristine Jespersen", 13]], "language": ["Danish", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "1236", "items": [
+  {"kind": "record", "title": ["Taoxiang cangtian", "T"], "year": ["1986", 3], "place": [["Beijing", 3]], "translator": [["Changshan Shu", 3]], "language": ["Chinese", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "7230", "items": [
+  {"kind": "record", "title": ["Les grandes figures européennes vues par Stefan Zweig. Les Bâtisseurs du monde de l'esprit: Balzac", 1], "year": ["1996", 1], "place": [["Nanterre (Hauts-de-Seine)", 1]], "language": ["French", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "2669", "items": [
+  {"kind": "record", "title": ["Abschied von Hermann Bahr", 3], "year": ["1934", 3], "place": [["Wien", 3]], "language": ["German", 1], "unsure": []},
+  {"kind": "record", "title": ["Austriaca", 9], "year": ["1911", 9], "place": [["Dachau bei München", 9]], "language": ["German", 1], "unsure": []},
+  {"kind": "record", "title": ["Geburtstagsbrief an Hermann Bahr", 11], "year": ["1923", 11], "place": [["Wien", 11]], "language": ["German", 1], "unsure": []},
+  {"kind": "record", "title": ["(Hermann Bahr)", 24], "year": ["1923", 24], "place": [["Berlin", 24], ["Stockholm", 24], ["Frankfurt am Main", 24]], "language": ["German", 1], "unsure": []},
+  {"kind": "record", "title": ["Hermann Bahr, der Fünfzigjährige", 26], "year": ["1913", 26], "place": [["Wien", 26]], "language": ["German", 1], "unsure": []},
+  {"kind": "record", "title": ["Hermann Bahr. `Die schöne Frau'", 32], "year": ["1925", 32], "place": [["Wien", 32]], "language": ["German", 1], "unsure": []},
+  {"kind": "record", "title": ["Die schöne Frau. Novellen", 34], "year": ["1924", 34], "place": [["Leipzig", 34]], "publisher": [["Philipp Reclam jun. Verlag", 34]], "language": ["German", 1], "unsure": []},
+  {"kind": "record", "title": ["Hermann Bahr zum 70. Geburtstag: Der Don Juan der Erkenntnis", 36], "year": ["1933", 36], "place": [["Wien", 36]], "language": ["German", 1], "unsure": []},
+  {"kind": "record", "title": ["Hermann Bahrs Herbstlese", 42], "year": ["1921", 42], "place": [["Wien", 42]], "language": ["German", 1], "unsure": []},
+  {"kind": "record", "title": ["Hermann Bahrs neuer Roman", 44], "year": ["1910", 44], "place": [["Berlin", 44]], "language": ["German", 1], "unsure": []},
+  {"kind": "record", "title": ["Hermann Bahrs politisches Tagebuch `Austriaca'", 46], "year": ["1911", 46], "place": [["Wien", 46]], "language": ["German", 1], "unsure": []},
+  {"kind": "record", "title": ["Tagebuch. Von Hermann Bahr", 48], "year": ["1921", 48], "place": [["Wien", 48]], "language": ["German", 1], "unsure": []},
+  {"kind": "record", "title": ["Theaterskandale", 50], "language": ["German", 1], "unsure": []},
+  {"kind": "record", "title": ["ÜdvözlölevélHermann Bahrhoz", 57], "year": ["1939", 57], "language": ["Hungarian", 55], "unsure": []}
+ ], "note": "Lines 61, 64 and 68 hold only codes for translations, no publication data, so no records."},
+ {"page": "2993", "items": [
+  {"kind": "record", "title": ["Die Größe Popper-Lynkeus", 1], "year": ["1932", 1], "place": [["Wien", 1]], "publisher": [["Verlag des Vereins \"Allgemeine Nährpflicht\"", 1]], "pages": ["51/(1)p.", 1], "language": ["German", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "5726", "items": [
+  {"kind": "record", "title": ["Busoni", 1], "year": ["1963", 3], "place": [["Barcelona", 3]], "translator": [["Editorial Juventud", 3]], "language": ["Spanish", "C"], "unsure": ["year", "place", "translator"]}
+ ], "note": "Only a list of collections holding the text; the first one named is taken as its publication. Translator is a publishing house."},
+ {"page": "5231", "items": [
+  {"kind": "record", "title": ["Yige zhengke de huaxaing", 3], "year": ["2008", 1], "place": [["Changsha", 1]], "publisher": [["Hunan Wenyi Chubanshe", 1]], "translator": [["Zheng'an Zhou", 3]], "pages": ["286p.", 3], "language": ["Chinese", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "3004", "items": [
+  {"kind": "record", "title": ["Escape to Life", 5], "year": ["1939", 3], "place": [["Boston", 3]], "publisher": [["Houghton Mifflin Company", 3]], "pages": ["ix/384p.", 5], "language": ["English", 1], "unsure": []},
+  {"kind": "record", "title": ["Escape to Life. Deutsche Kultur im Exil", 11], "year": ["1991", 9], "place": [["München", 9]], "publisher": [["Edition Spangenberg", 9]], "pages": ["421p.", 11], "language": ["German", 7], "unsure": []}
+ ], "note": ""},
+ {"page": "4045", "items": [
+  {"kind": "record", "title": ["\"Ich gehöre nirgends mehr hin!\" Stefan Zweigs Schachnovelle - Eine Geschichte aus dem Exil", 1], "year": ["2017", 1], "place": [["Salzburg", 1]], "publisher": [["Verlag des Salzburg Museum", 1]], "editor": [["Klemens Renoldner", 1], ["Peter Karlhuber", 1]], "pages": ["79/(1)p.", 1], "unsure": ["language"]}
+ ], "note": "The page is about an exhibition, but describes its accompanying volume in full with contents, so the volume is a record. Language (German) not stated."},
+ {"page": "3299", "items": [
+  {"kind": "record", "title": ["Zwischen den Völkern. Aufzeichnungen und Dokumente aus den Jahren 1914-1919", 1], "year": ["1954", 1], "place": [["Stuttgart", 1]], "publisher": [["Deutsche Verlags-Anstalt", 1]], "translator": [["Ré Soupault", 1]], "language": ["German", "C"], "unsure": []}
+ ], "note": "Two volumes, 1954 and 1955; first year taken."},
+ {"page": "6545", "items": [
+  {"kind": "record", "title": ["Stefan Zweig - Richard Strauss : Brevveksling", 3], "year": ["1966", 1], "place": [["København [Copenhagen]", 1]], "publisher": [["Steen Hasselbalch", 1]], "translator": [["Herbert Davidsen", 3]], "editor": [["Steen Hasselbalch", 3]], "pages": ["(viii)/59p.", 3], "language": ["Danish", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "6950", "items": [
+  {"kind": "record", "title": ["Pour la Tribune libre, Paris", 1], "year": ["2020", 1], "place": [["Paris", 1]], "translator": [["Jacques Le Rider", 1]], "language": ["French", "C"], "unsure": []}
+ ], "note": "Line 3 names a second French translation (Isabelle Hausser, in Essais, Paris 1996); without header or number only the first is a record."}
+]

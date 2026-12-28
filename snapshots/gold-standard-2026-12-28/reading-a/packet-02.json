@@ -1,0 +1,60 @@
+[
+ {"page": "4887", "items": [
+   {"kind": "record", "title": ["Review: The Grand Budapest Hotel", 1], "year": ["2014", 1], "place": [["Jember, East Java", 1]], "language": ["Indonesian", "C"], "unsure": []}
+  ], "note": ""},
+ {"page": "4743", "items": [
+   {"kind": "record", "title": ["Tsfāygh (Shtīfān)...... adīb nimsawī", 1], "year": ["2017", 1], "place": [["Homs", 1]], "publisher": [["Muʾassasat al-Waḥdah li-l-Ṣaḥāfah waʾl-Ṭibāʿah waʾl-Nashr waʾl-Tawzīʿ", 1]], "language": ["Arabic", "C"], "unsure": []}
+  ], "note": ""},
+ {"page": "4571", "items": [
+   {"kind": "record", "title": ["Riwāyat «Arbaʿ wa-ʿishrūn sāʿah min ḥayāt imraʾah» li-Istīfān Zfāygh : al-tajribah al-ḥayātiyyah fī ʿayn al-ākhar", 1], "year": ["2017", 1], "place": [["London", 1]], "publisher": [["Muʾassasat al-Quds al-ʿArabī li-l-Nashr waʾl-Iʿlān", 1]], "language": ["Arabic", "C"], "unsure": []},
+   {"kind": "record", "title": ["Hîva Nebi's Reviews: Arbaʿ wa-ʿishrūn sāʿah fī ḥayāt imraʾah", 11], "year": ["2017", 11], "place": [["San Francisco", 11]], "language": ["Arabic", "C"], "unsure": []},
+   {"kind": "record", "title": ["Hîva Soro's Reviews: Arbaʿ wa-ʿishrūn sāʿah fī ḥayāt imraʾah", 23], "year": ["2018", 23], "place": [["San Francisco", 23]], "language": ["Arabic", "C"], "unsure": []}
+  ], "note": ""},
+ {"page": "7505", "items": [
+   {"kind": "record", "title": ["The Resurrected Master. The Subtle Fiction of Stefan Zweig", 1], "year": ["2009", 1], "place": [["London", 1]], "language": ["English", "C"], "unsure": []}
+  ], "note": ""},
+ {"page": "3555", "items": [], "note": "The page describes a lecture; only newspaper reviews of the lecture are named, and they are not the thing described"},
+ {"page": "3885", "items": [
+   {"kind": "record", "title": ["Neuaufgelegter Klassiker: Stefan Zweig", 1], "year": ["1979", 1], "place": [["Bielefeld", 1]], "language": ["German", "C"], "unsure": []}
+  ], "note": ""},
+ {"page": "6779", "items": [
+   {"kind": "record", "title": ["Bilanz eines Jahres", 3], "year": ["1920", 1], "place": [["Berlin", 3]], "language": ["German", "C"], "unsure": ["title"]}
+  ], "note": "The page describes an undated letter; its print under the title Bilanz eines Jahres is only named after See, the title could also be the description of the letter"},
+ {"page": "1130", "items": [
+   {"kind": "record", "title": ["Landuo de shengli", 1], "year": ["1998", 3], "place": [["Taiyuan", 3], ["Xi'an", 3]], "language": ["Chinese", "C"], "unsure": []}
+  ], "note": ""},
+ {"page": "4853", "items": [
+   {"kind": "record", "title": ["Adam Lux. Mit Essays von Franz Dumont und Erwin Rotermung, einer Zeittafel und einer Bibliographie", 3], "year": ["2003", 1], "place": [["Obernburg am Main", 1]], "publisher": [["LOGO VERLAG Eric Erfurth", 1]], "edition": ["1st edition", 3], "pages": ["204/(4)p.", 3], "language": ["German", "C"], "unsure": ["title"]}
+  ], "note": "The title may end after Adam Lux"},
+ {"page": "4253", "items": [
+   {"kind": "record", "title": ["ʿAzīzī al-qāriʾ", 3], "year": ["2002", 1], "place": [["al-Qāhirah [Cairo]", 1]], "publisher": [["al-Muʾassasah al-ʿArabiyyah al-Ḥadīthah li-l-Ṭabʿ waʾl-Nashr waʾl-Tawzīʿ", 1]], "translator": [["Ḥilmī Murād", 3]], "pages": ["280p.", 3], "language": ["Arabic", "C"], "unsure": ["translator"]},
+   {"kind": "record", "title": ["ʿAzīzī al-qāriʾ", 9], "year": ["2003", 7], "place": [["al-Qāhirah [Cairo]", 7]], "publisher": [["al-Muʾassasah al-ʿArabiyyah al-Ḥadīthah li-l-Ṭabʿ waʾl-Nashr waʾl-Tawzīʿ", 7]], "translator": [["Ḥilmī Murād", 9]], "pages": ["221p.", 9], "language": ["Arabic", "C"], "unsure": ["translator"]}
+  ], "note": "The translator is named for the volume, not for the text on the back cover, which that person wrote"},
+ {"page": "6983", "items": [
+   {"kind": "record", "title": ["À l'intention du Comité américain pour la participation de la Palestine juive à la Foire internationale de New York de 1939", 1], "year": ["2020", 1], "place": [["Paris", 1]], "translator": [["Jacques Le Rider", 1]], "language": ["French", "C"], "unsure": []}
+  ], "note": ""},
+ {"page": "759", "items": [
+   {"kind": "record", "title": ["Ek stree ki jindagi ke chaubees. Vishwa ke mahan kathashilpi Stefan Zweig ki shreyshtha kahaniyan", 3], "year": ["2004", 1], "place": [["Meerut", 1]], "publisher": [["Samvad Prakashan", 1]], "translator": [["Anuradha Mahendra", 3]], "pages": ["154p.", 3], "language": ["Hindi", "C"], "unsure": []}
+  ], "note": ""},
+ {"page": "2654", "items": [
+   {"kind": "record", "title": ["Die Flucht zu Gott. Ende Oktober 1910. Ein Epilog zu Leo Tolstois unvollendetem Drama 'Und das Licht scheinet in der Finsternis'", 3], "year": ["1927", 1], "place": [["Berlin-Wilmersdorf", 1]], "publisher": [["Felix Bloch Erben Verlag GmbH", 1]], "pages": ["34 pages", 3], "language": ["German", "C"], "unsure": []},
+   {"kind": "later", "year": ["1928", 10], "place": [["Berlin", 10]], "unsure": []}
+  ], "note": "The reprint in the journal Das Nationaltheater is listed as later because it has its own place; the two excerpts (lines 20 and 22) are not listed"},
+ {"page": "6580", "items": [], "note": "only a See reference"},
+ {"page": "1875", "items": [
+   {"kind": "record", "title": ["Sobranie sochinenii Stefana Tsveiga v shesti tomakh", 3], "year": ["1994", 1], "place": [["Tula", 1]], "publisher": [["AO \"Grif\": Levsha", 1]], "language": ["Russian", "C"], "unsure": ["publisher", "translator", "pages"]}
+  ], "note": "The publisher may be two names; page counts and translators are given only for single volumes and texts; the compilers are not named as editors"},
+ {"page": "6341", "items": [
+   {"kind": "record", "title": ["Stefan Zweig. A Critical Biography", 3], "year": ["1972", 1], "place": [["Chicago", 1], ["London", 1], ["Scarborough", 1]], "publisher": [["J. Philip O'Hara", 1], ["W. H. Allen", 1], ["Van Nostrand Reinhold", 1]], "pages": ["248p.", 3], "language": ["English", "C"], "unsure": []}
+  ], "note": ""},
+ {"page": "548", "items": [
+   {"kind": "record", "title": ["Ámok", 1], "year": ["1977", 3], "place": [["Budapest", 3]], "language": ["Hungarian", "C"], "unsure": ["year"]}
+  ], "note": "The text stands in three collections of equal rank, the first one is taken"},
+ {"page": "6162", "items": [], "note": "only See references"},
+ {"page": "4034", "items": [
+   {"kind": "record", "title": ["Stefan Tsveĭg v SSSP: 1920-e gody", 1], "language": ["Russian", "C"], "unsure": []}
+  ], "note": ""},
+ {"page": "5108", "items": [
+   {"kind": "record", "title": ["Fīrātā", 3], "place": [["Bairūt [Beirut]", 1]], "publisher": [["Dār al-Qalam", 1]], "pages": ["158p.", 3], "language": ["Arabic", "C"], "unsure": []}
+  ], "note": ""}
+]
