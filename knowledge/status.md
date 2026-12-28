@@ -22,15 +22,15 @@ This snapshot records the current verified evidence and its limits. [Plan](plan.
 
 | | In production since 28 December 2026 | Next file, waiting for ingest |
 |---|---|---|
-| Source state of this repository | `949eea4` | `f8421e8` |
-| SHA-256 of `SZDKLA.xml` (LF) | `8f8b95f63ed933576ccaad0b837af5fba417fa524066a06638b2470e78540d0e` | `b27417d6b9fce52117b9456aa7358071e10a00fc7591867f3d86307be0bcf36b` |
+| Source state of this repository | `949eea4` | `567ecd2` |
+| SHA-256 of `SZDKLA.xml` (LF) | `8f8b95f63ed933576ccaad0b837af5fba417fa524066a06638b2470e78540d0e` | `5d21d138e5580bfaa268dbfc6b23d55d448916ece7f7b7b6bc3120a60fc7d84e` |
 | Commit in `SZD` (`data/Klawiter/SZDKLA.xml`) | `65befa5f` | `cd6d950f` |
 | Publications | 5,054 | 6,919, all 5,054 earlier identifiers kept |
 | Publications without a title | 29 | 29 |
 | RDF triples built by `szd-TORDF.xsl` | 48,851 on 24 December, before the stylesheet was corrected | 70,335 |
-| Source text a value points to | 39.4 % | 44.5 % |
+| Source text a value points to | 39.4 % | 44.7 % |
 
-The new publications are the plain citations on the pages of secondary literature by author ([report](../snapshots/author-page-rule-2026-12-28/report.md)). The corrected values follow the kinds of errors that the first measurement named ([report](../snapshots/publication-readings-2026-12-28/report.md)).
+The new publications are the plain citations on the pages of secondary literature by author ([report](../snapshots/author-page-rule-2026-12-28/report.md)). The corrected values follow the kinds of errors that the first measurement named ([report](../snapshots/publication-readings-2026-12-28/report.md)), and the gaps that were left open there ([report](../snapshots/closing-measurement-2026-12-28/report.md#corrected-before-the-measurement)).
 
 The RDF in production comes from the `szd-TORDF.xsl` released on 28 December and has the same triples as the local build with that stylesheet (`SZD/knowledge/plan.md`, Production ingest). It names the authors of the author pages. The query `query:szd.fulltext` does not include the bibliography yet, and the search of Stefan Zweig Digital answers HTTP 500 because of a fault in GAMS. What the operator does next stands in [Plan](plan.md) under D4.
 
@@ -49,21 +49,21 @@ The RDF in production comes from the `szd-TORDF.xsl` released on 28 December and
 
 | | Count |
 |---|---:|
-| External `@ref` on places / persons / publishers / organisations | 7,745 / 714 / 593 / 1 |
+| External `@ref` on places / persons / publishers / organisations | 7,752 / 722 / 593 / 1 |
 | `sameWorkAs` / `describes` / `seeAlso` | 58 / 8,110 / 1,102 |
-| `#not-reviewed` / `#proposed` / `#contested` / `#confirmed` | 114,458 / 9,826 / 18 / 0 |
-| Values filled by the language model (`#app-llm`) | 28, of which 26 places and 2 extents |
+| `#not-reviewed` / `#proposed` / `#contested` / `#confirmed` | 114,589 / 9,841 / 18 / 0 |
+| Values filled by the language model (`#app-llm`) | 27, of which 26 places and 1 extent |
 
 ## What is known about the correctness
 
 - The [first measurement](../snapshots/gold-standard-2026-12-28/report.md) compared the file in production with two readings of 200 pages by LLM agents. About 0.8 % of the recorded values are wrong or belong to another publication (interval 0.2 to 1.6 %), and about 8 % of the values the source gives for a recorded publication are missing or incomplete (5 to 11 %).
-- For the next file the only comparison is with readings that were in view while it was corrected ([report](../snapshots/publication-readings-2026-12-28/report.md)). It shows progress and is no measurement. The closing measurement on 150 pages that were kept unread is still to be made and runs once.
+- The [closing measurement](../snapshots/closing-measurement-2026-12-28/report.md) compared the next file with two readings of 150 pages that were kept unread until then. About 0.9 % of the recorded values are wrong (0.4 to 1.5 %), about 1.0 % are a page label in place of the title, and about 4 % of the values the source gives are missing or incomplete (2.4 to 5.4 %). The errors found stay in the file and are listed there.
 - The [blind audit of 24 December](../snapshots/data-review-2026-12-24/agent-audit.md) on 50 publications is an agent review as well.
 - All readers were LLM agents, so a misreading they share stays invisible. No figure here is a scholarly validation.
 
 ## Current Wiki corpus metrics
 
-Figures of the production run of 28 December (`f8421e8`), from the artifacts named in the table.
+Figures of the production run of 28 December (`567ecd2`), from the artifacts named in the table.
 
 | Population | Current count | Source artifact |
 |---|---:|---|
@@ -73,7 +73,7 @@ Figures of the production run of 28 December (`f8421e8`), from the artifacts nam
 | Content bibliography entries (namespace 0) | 4,758 | [quality-report.json](../data/output/quality-report.json), [klawiter.json](../docs/data/klawiter.json) |
 | Gate 1 works / editions / annotations | 463 / 2,130 / 2,130 (1 candidate work, 3 moved IDs) | [editions/manifest.json](../data/output/editions/manifest.json) |
 | Confirmed / contested editions (Gate 1) | 0 / 1 | [editions/manifest.json](../data/output/editions/manifest.json) |
-| Prioritized edition / reconciliation review cases | 373 / 946 | [editions/manifest.json](../data/output/editions/manifest.json), [reconciliation/manifest.json](../data/output/reconciliation/manifest.json) |
+| Prioritized edition / reconciliation review cases | 372 / 946 | [editions/manifest.json](../data/output/editions/manifest.json), [reconciliation/manifest.json](../data/output/reconciliation/manifest.json) |
 | Publishable location / work / agent links (Gate 2) | 0 / 0 / 0 | [reconciliation/manifest.json](../data/output/reconciliation/manifest.json) |
 | Proposed / contested reconciliation decisions | 481 / 17 (0 confirmed) | [reconciliation/manifest.json](../data/output/reconciliation/manifest.json) |
 | Open authority / source-revision / edition claims | 17 / 10 / 1 | [reconciliation/manifest.json](../data/output/reconciliation/manifest.json) |
@@ -87,10 +87,10 @@ The TEI holds more publications than the layer, because an edition page without 
 | Title (`name`) | 4,757 | 100.0% |
 | Year (`datePublished`) | 4,412 | 92.7% |
 | Language (`inLanguage`) | 4,560 | 95.8% |
-| Place (`locationCreated`) | 3,893 | 81.8% |
-| Publisher (`publisher`) | 2,036 | 42.8% |
-| Numbered extent (`numberOfPages`) | 1,606 | 33.8% |
-| Translator (`translator`) | 1,603 | 33.7% |
+| Place (`locationCreated`) | 3,902 | 82.0% |
+| Publisher (`publisher`) | 2,045 | 43.0% |
+| Numbered extent (`numberOfPages`) | 1,632 | 34.3% |
+| Translator (`translator`) | 1,645 | 34.6% |
 
 Known source limits remain unchanged:
 
