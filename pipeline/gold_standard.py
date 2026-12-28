@@ -539,7 +539,10 @@ def probe(pages: dict, sample: dict, a: dict, b: dict, size: int = 200) -> dict:
     rest is put before a person anyway.
     """
     rng = random.Random(SEED + 2)
-    keys = [r["page"] for r in sample["random"] if r["page"] in a and r["page"] in b]
+    drawn_pages = [r["page"] for r in sample["random"] + sample.get("sealed", [])]
+    keys = [key for key in drawn_pages if key in a and key in b]
+    if not keys:
+        raise SystemExit("no page of the sample has both readings")
     everything = [r for k in keys for r in pages[k]["records"]]
     cases: dict[str, list[tuple]] = defaultdict(list)
     for key in keys:

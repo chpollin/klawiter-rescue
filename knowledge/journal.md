@@ -37,13 +37,11 @@ Code and tests (proposals, agents, 2026-12-24 and 2026-12-28; requirements `R19`
 - The mark `uncertain` of a credited name is lost in the TEI ([TEI profile](tei-profile.md#open)).
 - `.github/baseline-metrics.json` differs by one or two from the quality report on some entry types.
 - Values the [second measurement](../snapshots/second-measurement-2026-12-28/report.md) found wrong or missing, listed there by kind. They stand in the next file.
-- `SZDKLA.2159.1` has the issue 14, the Wiki has "No. 14.635". The rule stops at the point in the number. It is the only such case, and the measurements do not cover the issue. It is to be corrected together with what the operator finds in the ten entries.
 - `AUTHORITY_DECISION_NOTE` in `docs/js/pages.js` is fixed text, which `tests/static_pages.test.js` pins.
-- `export_tei.py` and `acceptance.py` call agent links "verified" in comments, `06_validate.py` reports a `languageCode` that is always 0.
+- `06_validate.py` reports a `languageCode` that is always 0.
 
 Decisions of the operator:
 
-- Whether the page of Stefan Zweig Digital says that LLM agents proposed the Wikidata links. The TEI says it since 2026-12-28, the page does not.
 - Adoption of `R18` to `R22` in [Specification](specification.md#szd-delivery-and-verification-requirements-proposals-agent-2026-12-24). R18 and R21 are built.
 - The publications without a title ([title review](../data/corrections/README.md#missing-publication-titles)).
 - The pages that name a text and only refer to another page for it, among them the 84 a rule had removed for a few hours on 2026-12-28. They keep their record and identifier until the operator decides ([report](../snapshots/second-measurement-2026-12-28/report.md#a-change-after-the-readings)).

@@ -396,7 +396,7 @@ Four measurements describe the quality of the Wiki extraction and stay distinct 
 
 RDF and SHACL validation likewise separates two distinct contract tiers registered in [data/schema/README.md](../data/schema/README.md):
 
-- Three active production contracts govern live outputs: `work-edition-shapes.ttl` (Gate 1/2 canonical Work/Edition graph), `flat-shapes.ttl` (derived flat `klawiter.jsonld`), and `szd-pilot-shapes.ttl` (the `o:szd.klawiter` GAMS search RDF emitted by `szd-TORDF.xsl`, aligned with `SZDO` v2.1.0 on `szdo:Manifestation`, active `szdo:name` and typed `szdo:Person`/`szdo:Organisation` contributor nodes while retaining GAMS v0.x literal `pubPlace`/`publisher` and `sh` language fallback).
+- Three active production contracts govern live outputs: `work-edition-shapes.ttl` (Gate 1/2 canonical Work/Edition graph), `flat-shapes.ttl` (derived flat `klawiter.jsonld`), and `szd-pilot-shapes.ttl` (the `o:szd.klawiter` GAMS search RDF emitted by `szd-TORDF.xsl`, aligned with `SZDO` v2.2.0 on `szdo:Manifestation`, active `szdo:name` and typed `szdo:Person`/`szdo:Organisation` contributor nodes while retaining GAMS v0.x literal `pubPlace`/`publisher` and `sh` language fallback).
 - One frozen local research pilot (`curation-529-shapes.ttl`) stays pinned by unit tests, because the RDF explorer reads its case, and does not govern production delivery.
 
 ## Canonical evidence

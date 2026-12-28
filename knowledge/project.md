@@ -41,7 +41,7 @@ From these the project reconstructs a static research interface, complete JSON-L
 
 ## Data Integrity
 
-Bibliographic statements must be documented in the MediaWiki source. Source-conditioned gaps stay empty. Rule-based and frozen LLM extraction may only structure existing values. The pipeline tracks per-field producer provenance across the tracked flat fields in `docs/data/klawiter.json` and emits `klawiter:fieldProvenance` in `data/output/klawiter.jsonld`, while publication-level and print-strand provenance remain bounded as documented in [Data and model](data.md) and [Current status](status.md). Authority-data relations arise exclusively from documented `confirm` or `correct` decisions.
+Bibliographic statements must be documented in the MediaWiki source. Source-conditioned gaps stay empty. Rule-based and frozen LLM extraction may only structure existing values. The pipeline tracks per-field producer provenance across the tracked flat fields in `docs/data/klawiter.json` and emits `klawiter:fieldProvenance` in `data/output/klawiter.jsonld`, while publication-level and print-strand provenance remain bounded as documented in [Data and model](data.md) and [Current status](status.md). Authority-data relations of the canonical data arise exclusively from documented `confirm` or `correct` decisions. The TEI for Stefan Zweig Digital also carries links that LLM agents proposed, with their producer named ([TEI profile](tei-profile.md)).
 
 Uncertainty is a data state of its own. Contested statements have a stable identity, a documented occurrence, competing interpretations, review history and an open decision status. They belong to the final holdings, yet produce no confirmed relation.
 
@@ -78,7 +78,7 @@ Two sibling projects drew the same core lesson independently. A result that look
 - Data model: JSON-LD with Schema.org as the base vocabulary and the project's own `klawiter:` vocabulary, published under `docs/vocab/` in Turtle and JSON-LD, which draws on SKOS, Dublin Core terms and PROV-O.
 - Validation: SHACL shapes for the Gate 1 and Gate 2 graphs, whose results are recorded as EARL reports, and for the print records of the local print strand.
 - Provenance: PROV activities with input and code hashes in the gate artifacts.
-- Authority data: Wikidata identifiers, published only from a person's or an exact rule's `confirm` or `correct` decision.
+- Authority data: Wikidata identifiers, published in the canonical data only from a person's or an exact rule's `confirm` or `correct` decision, and in the TEI for Stefan Zweig Digital also as named proposals.
 - Citation export: BibTeX and RIS.
 
 These standards let the data be reused outside this interface. The reach of each graph is stated in [Data and model](data.md) and [Frontend architecture](frontend-architecture.md#export).
