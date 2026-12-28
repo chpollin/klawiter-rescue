@@ -52,6 +52,15 @@ The operator agreed on the condition that the result is very good („wenn das a
 4. Matching by fixed rules. An equal name is not enough where several persons are possible. A work also needs evidence that the text is by Zweig, since "Balzac" is not always his book. What the rule cannot settle stays a proposal.
 5. Contributions. The records on the pages `1195`, `5390`, `1182` and `4623` stand with `title[@level='m']` and no `analytic`, although the Wiki text describes a contribution to a collection or a newspaper. On page `3160` the note "[Can Yayinlari, 1494; Yasam, 98]" became one series with volume 98, presumably it names two. Both are readings of an agent. The operator's own judgement on the ten entries is still awaited.
 
+How it could be built (proposal, agent, 2026-12-29, from reading `export_tei.py`, `szd-klawiter.xsl` and `szd-TORDF.xsl`; nothing of it is built):
+
+- The short form is a last, reversible step after the present export. A function `expand` restores the full form, so the present checks and mutations keep running on it, and the comparison of the two files is `expand(short) = full`.
+- The defaults stand once as a `respons` with an XPath in `@match`, explained in `editorialDecl`. The values with text carry `#app-rules` and `#not-reviewed` in the great majority. Page titles, page identifiers and similar carry neither and must be named as such.
+- A place, publisher or person without an entry in the registers of Stefan Zweig Digital gets an entry in a list of the Klawiter file. Each spelling stands there as a name with its own `@resp` and `@ana`, and Wikidata once per entry. This replaces the `respons` per spelling.
+- One line per record without indentation keeps the file readable in a comparison and costs little.
+- `szd-klawiter.xsl` shows a link only where `@ref` begins with `http`, so pointers and prefixes need a change there first. It and the Klawiter part of `szd-TORDF.xsl` do not evaluate the defaults.
+- `SZDSTA` lists holding institutions and offers no match for places of publication.
+
 To be shown before delivery:
 
 - An automatic comparison of the old and the new file after defaults and prefixes are resolved. No value and no published identifier is missing, every difference is intended and listed, and the comparison fails on a file damaged on purpose.
