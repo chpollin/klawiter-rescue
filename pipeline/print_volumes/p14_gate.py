@@ -583,12 +583,15 @@ def published_data_leak_failures(
     print_set: set[tuple[str, ...]],
     allowed: frozenset[str] = frozenset(),
     exempt_fields: frozenset[str] = WIKI_SOURCE_FIELDS,
+    wiki_excerpts: dict[str, frozenset[str]] | None = None,
 ) -> list[str]:
     """Scan published JSON/JSON-LD files field-aware and non-JSON files whole.
 
     Fields carrying verbatim wiki source text are exempted by key name; any
-    other field repeating LEAK_WORDS consecutive words of the print fails.
+    other field repeating LEAK_WORDS consecutive words of the print fails,
+    unless the run is pinned for that path as found in the Wiki text.
     """
+    everywhere, pinned = allowed, wiki_excerpts or {}
     failures: list[str] = []
 
     def walk(obj, key: str, name: str) -> bool:
@@ -614,6 +617,7 @@ def published_data_leak_failures(
         return False
 
     for name, text in sorted(files.items()):
+        allowed = everywhere | pinned.get(name, frozenset())
         if name.endswith((".json", ".jsonld")):
             try:
                 data = json.loads(text)
@@ -1066,7 +1070,9 @@ class Gate:
         data_files = published_data_texts()
         allowed = frozenset(allowed_shingles())
         failures = leak_failures(files, pset, allowed, excerpts)
-        failures += published_data_leak_failures(data_files, pset, allowed)
+        failures += published_data_leak_failures(
+            data_files, pset, allowed, wiki_excerpts=excerpts
+        )
         return failures, {
             "files": len(files),
             "published_data_files": len(data_files),

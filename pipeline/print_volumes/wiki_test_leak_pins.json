@@ -1,5 +1,5 @@
 {
-  "_about": "Print-shingle matches in tests verified against restored Wiki text and page titles. Two large Wiki fixtures are pinned by SHA-256 of UTF-8 content with normalized newlines. All other allowances apply only to existing matching shingles at the named path. In test_publications.py the shortened page-2083 regression joins two source phrases (commit 2284af8). The readings and comparisons under snapshots/ of 2026-12-24 and 2026-12-28, title-suggestions.json and test_citations.py quote the Wiki; each run was found on 2026-12-28 in the Wiki text of the published docs/data/klawiter.json at origin/main (3c1a5ec). In both packet-04.json readings one run joins the title of page 4483 and the line number after it.",
+  "_about": "Print-shingle matches in tests verified against restored Wiki text and page titles. Two large Wiki fixtures are pinned by SHA-256 of UTF-8 content with normalized newlines. All other allowances apply only to existing matching shingles at the named path. In test_publications.py the shortened page-2083 regression joins two source phrases (commit 2284af8). The readings and comparisons under snapshots/ of 2026-12-24 and 2026-12-28, title-suggestions.json and test_citations.py quote the Wiki; each run was found on 2026-12-28 in the Wiki text of the published docs/data/klawiter.json at origin/main (3c1a5ec). In both packet-04.json readings one run joins the title of page 4483 and the line number after it. In the published publications of pages 367, 413 and 973 the credit label quotes the Wiki text of the same page.",
   "fixtures": {
     "tests/record_sources.json": "e08f60e7a4501c82399179253bb3bc1afab1d259a35c952a2d05b72efe7cf31e",
     "tests/test_sample_20.json": "dab5a4dc1c59915e88243ea112c8e859ff9ffd154c553da51726765354503fb6"
@@ -746,6 +746,15 @@
       "f4ea43d711cd1be4f2d70999383a920cfa9b5cc43d9818412e8a4468ae3aedef",
       "fa10f7c10ad763603675d323e50142c709b5f4d34d4b5b56bb92ef6161d9b21c",
       "feb6d97e44d0202497726ee92df4f90f000f5673ecceec8ae142be48c931bbd3"
+    ],
+    "docs/data/publications/367.json": [
+      "2abdb29807f20bc6ef6780edf0f502605a9e7821edabdad906cd4043e9a01794"
+    ],
+    "docs/data/publications/413.json": [
+      "2abdb29807f20bc6ef6780edf0f502605a9e7821edabdad906cd4043e9a01794"
+    ],
+    "docs/data/publications/973.json": [
+      "2abdb29807f20bc6ef6780edf0f502605a9e7821edabdad906cd4043e9a01794"
     ]
   },
   "_wiki_pages_by_path": {
@@ -1168,6 +1177,15 @@
       2050,
       2398,
       2765
+    ],
+    "docs/data/publications/367.json": [
+      367
+    ],
+    "docs/data/publications/413.json": [
+      413
+    ],
+    "docs/data/publications/973.json": [
+      973
     ]
   }
 }

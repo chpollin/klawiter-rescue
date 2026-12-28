@@ -57,6 +57,14 @@ Deferred (outside the 2026-12-18 Wiki-only SZD delivery):
 
 The full wording of the condensed older entries stands in [Journal archive](journal-archive.md), which is read only when the ground of a decision is needed.
 
+### 2026-12-28 Readings corrected and the export prepared for delivery
+
+- Trigger: the operator's consent of 2026-12-28 to correct the named errors one kind at a time, and the instruction to bring the new state to Stefan Zweig Digital.
+- Changed: `lib/publications.py`, `lib/citations.py`, `lib/patterns.py`, `lib/editions.py` and `03_parse_entries.py` read publisher and place from the publication's own imprint, full titles, further edition statements, lists of people, the place of a periodical and the extent as the source writes it. `export_tei.py` names the LLM agents as producer of the links to the work index. `acceptance.py` validates the four long lists of the export in parts that together hold every element, because the full TEI schema took over ten minutes on the whole document.
+- Result: the [report](../snapshots/publication-readings-2026-12-28/report.md) names each kind of correction and compares the export with the same two readings. No identifier changed.
+- Evidence: the regular and the semantic test suite, ruff, the format check and the leak check pass. The full local preflight passes against clean checkouts of `SZD` and `gams-www`, with the German and English page and the RDF. In `acceptance.py` the checks `szd-check-data` and `harness-render` stay red, because they read the old worktree `SZD-split`.
+- Open: the closing measurement on the sealed sample and the cases the report leaves open. No person has checked a reading.
+
 ### 2026-12-28 Publications on the pages of secondary literature
 
 - Trigger: the operator's consent of 2026-12-28 to correct one kind of error at a time, to measure each correction and to begin with the secondary literature by author. It covers the extension of the frozen identifier register that was deferred on 2026-12-24.

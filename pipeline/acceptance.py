@@ -26,6 +26,7 @@ Exit code 0 when every check that ran passed, 1 otherwise.
 from __future__ import annotations
 
 import argparse
+import copy
 import dataclasses
 import datetime as dt
 import hashlib
@@ -278,6 +279,16 @@ class Check:
             self.d["examples"].append({"page": page, "detail": detail})
 
 
+# The lists of the export that grow with the data, and the items validated at once.
+LONG_LISTS = (
+    f"{T}standOff/{T}listBibl",
+    f"{T}standOff/{T}listPerson",
+    f"{T}standOff/{T}listRelation",
+    f"{T}text/{T}body/{T}listBibl",
+)
+PART_ITEMS = 400
+
+
 def _tei_all() -> etree.RelaxNG:
     if not TEI_ALL.is_file():
         TEI_ALL.parent.mkdir(parents=True, exist_ok=True)
@@ -289,15 +300,40 @@ def _tei_all() -> etree.RelaxNG:
     return etree.RelaxNG(etree.parse(str(TEI_ALL)))
 
 
+def _schema_parts(doc):
+    """The document in parts that hold every element once, each complete in itself.
+
+    The validator slows down out of proportion to the length of a list, and the full
+    TEI schema took over ten minutes on the whole export. The four long lists hold
+    independent items of one kind, so each part takes the next items of every list
+    inside the unchanged frame of the document. A list without further items keeps
+    its last one, because the schema allows no empty list."""
+    frame = copy.deepcopy(doc)
+    lists = [
+        (el, list(el))
+        for path in LONG_LISTS
+        for el in frame.iterfind(path)
+        if len(el) > PART_ITEMS and len({child.tag for child in el}) == 1
+    ]
+    longest = max((len(items) for _, items in lists), default=1)
+    for start in range(0, longest, PART_ITEMS):
+        for el, items in lists:
+            el[:] = items[start : start + PART_ITEMS] or items[-1:]
+        yield frame
+
+
 def _schema_check(
     cid: str, title: str, proves: str, schema: etree.RelaxNG, doc
 ) -> dict:
     c = Check(cid, "D1", title, proves)
-    if schema.validate(doc):
+    errors = []
+    for part in _schema_parts(doc):
+        if not schema.validate(part):
+            errors += [(err.line, err.message) for err in schema.error_log]
+    if not errors:
         c.ok()
-    else:
-        for err in list(schema.error_log)[:MAX_EXAMPLES]:
-            c.fail(None, f"line {err.line}: {err.message}")
+    for line, message in errors[:MAX_EXAMPLES]:
+        c.fail(None, f"line {line}: {message}")
     return c.d
 
 
@@ -489,7 +525,19 @@ def _expected_structs(
             vals.append(flat("date", "year", str(rec["year"]), **d_attrs))
         if rec.get("pageCount"):
             n = str(rec["pageCount"])
-            vals.append(flat("measure", "pageCount", n, unit="page", quantity=n))
+            # The notation of the source around the number, read back here
+            # without the exporter's rule.
+            stated = n
+            entry = rec.get("fullBibliographicEntry") or ""
+            for ev in evid.get("pageCount") or []:
+                at = ev.get("textStart")
+                if isinstance(at, int):
+                    left = re.search(r"[\divxlcdmIVXLCDM()/]*$", entry[:at]).group()
+                    right = re.match(r"[\d()/p]*\.?", entry[at:]).group()
+                    if "p" in right:
+                        stated = (left if left.endswith("/") else "") + right
+                    break
+            vals.append(flat("measure", "pageCount", stated, unit="page", quantity=n))
         content_ev = evid.get("contentItems") or []
         for idx, item in enumerate(rec.get("contentItems") or []):
             ev = [content_ev[idx]] if idx < len(content_ev) else []
@@ -974,6 +1022,7 @@ def check_export(
             ("app-concordance", "klawiter-concordance", version),
             # @version takes a number; the date the model cache was frozen stands in for it.
             ("app-llm", llm.get("model"), frozen[:10].replace("-", ".")),
+            ("app-agents", "klawiter-agents", version),
         ):
             el = by_id.get(xml_id)
             got = (el.get("ident"), el.get("version")) if el is not None else None
@@ -1611,7 +1660,7 @@ def check_export(
         "work-relations",
         "D2",
         "Verified work links are emitted as proposed sameWorkAs relations",
-        "Every confirm decision in work-decisions.json for an exported page appears as a sameWorkAs relation with resp=#app-llm and ana=#proposed, and none are added.",
+        "Every confirm decision in work-decisions.json for an exported page appears as a sameWorkAs relation with resp=#app-agents and ana=#proposed, and none are added.",
     )
     got_works: dict[int, list] = {}
     for rel in doc.iterfind(f".//{T}relation[@name='sameWorkAs']"):
@@ -1634,7 +1683,7 @@ def check_export(
                 rel = rels[0]
                 if (rel.get("passive"), rel.get("resp"), rel.get("ana")) == (
                     want_uri,
-                    "#app-llm",
+                    "#app-agents",
                     "#proposed",
                 ):
                     c_work.ok()

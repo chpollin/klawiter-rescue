@@ -1752,7 +1752,7 @@ const Detail = {
     if (!Number.isFinite(n)) return { label: 'Extent', html: '' };
     const text = entry.fullBibliographicEntry;
     const match = text
-      ? new RegExp(`(?<!\\d)${n}(?:\\s*/\\s*\\(\\d+\\))?\\s*pp?\\.`).exec(text)
+      ? new RegExp(`(?<![\\w/])(?:(?:[ivxlcdm]+|[IVXLCDM]+|\\(?\\d+\\)?)/)*${n}(?:\\s*/\\s*\\(\\d+\\))?\\s*pp?\\.`).exec(text)
       : null;
     if (!match) return { label: 'Extent (numbered)', html: `<span>${n} pp.</span>`, text: `${n} pp.` };
     const numbered = match[0].replace(/\s+/g, '') === `${n}p.`

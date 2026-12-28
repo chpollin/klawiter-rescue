@@ -110,12 +110,12 @@ _THESIS = re.compile(
     r"Hausarbeit|Magisterarbeit|C-Aufsatz|Habilitationsschrift|Staatsexamensarbeit)\b",
     re.IGNORECASE,
 )
-_PAGES = re.compile(
+PAGES_RE = re.compile(
     r",?\s*pp?\.\s*(?P<pages>\(?(?:\d|[ivxlc]+\b|[IVXLC]+\b)[\d()ivxlcIVXLC\-–]*)"
 )
-_ISSUE = re.compile(
+ISSUE_RE = re.compile(
     r"[\s,\[](?P<issue>(?:(?P<volume>Vol\.?\s*\d+)(?!\d| of)[,:]?\s*)?"
-    r"Nos?\.\s*\d[\d/\-–]*|Vol\.?\s*\d+(?!\d| of)|\d+:\s?\d[\d/\-–]*)"
+    r"Nos?\.\s*\d[\d/\-–]*|Vol\.?\s*\d+(?!\d| of)|\d+:(?:(?<!\d{4}:)\s)?\d[\d/\-–]*)"
 )
 # "No. 531 [May 2013]" numbers an issue, "No. 4, pp. 1-9" a text in a volume.
 _DATED = re.compile(r"\s*\[[^\[\]\n]*\d{4}\]")
@@ -186,6 +186,12 @@ def _article(line: str) -> tuple[Span, re.Match] | None:
             title = opening.end() + (doubled.end() if doubled else 0), at
             return None if _NO_TITLE.search(line, *title) else (title, found)
     return None
+
+
+def article_title(line: str) -> tuple[Span, str] | None:
+    """The span of an article's title and the host text behind it."""
+    found = _article(line)
+    return (found[0], line[found[1].end() :]) if found else None
 
 
 def _year(line: str, start: int, end: int) -> Span | None:
@@ -285,9 +291,9 @@ def _read_article(
     if cite.year and _RANGE_TAIL.match(line, cite.year[1]):
         dated = _BRACKET_YEAR.search(line, cite.year[1], end)
         cite.year = dated.span(1) if dated else cite.year
-    pages = _PAGES.search(line, host.end(), end)
+    pages = PAGES_RE.search(line, host.end(), end)
     cite.pages = pages.span("pages") if pages else None
-    issue = _ISSUE.search(line, host.end(), pages.start() if pages else end)
+    issue = ISSUE_RE.search(line, host.end(), pages.start() if pages else end)
     if issue:
         cite.issue = issue.span("issue")
         counted = "No" in issue["issue"] and (imprint or name == "link")

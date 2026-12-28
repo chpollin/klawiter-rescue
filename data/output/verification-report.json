@@ -3,8 +3,8 @@
     "title": {
       "total_entries": 4758,
       "extracted": 4756,
-      "correct": 2549,
-      "correct_fallback": 2207,
+      "correct": 2553,
+      "correct_fallback": 2203,
       "false_positive": 0,
       "false_negative": 0,
       "rule_gap": 0,
@@ -24,35 +24,35 @@
     },
     "publisher": {
       "total_entries": 4758,
-      "extracted": 2007,
-      "correct": 2004,
+      "extracted": 2036,
+      "correct": 2033,
       "correct_fallback": 0,
       "false_positive": 3,
-      "false_negative": 180,
-      "rule_gap": 181,
-      "coverage": 42.2,
+      "false_negative": 173,
+      "rule_gap": 177,
+      "coverage": 42.8,
       "precision": 99.9
     },
     "location": {
       "total_entries": 4758,
-      "extracted": 3844,
-      "correct": 3827,
+      "extracted": 3893,
+      "correct": 3875,
       "correct_fallback": 0,
-      "false_positive": 17,
-      "false_negative": 92,
-      "rule_gap": 296,
-      "coverage": 80.8,
-      "precision": 99.6
+      "false_positive": 18,
+      "false_negative": 85,
+      "rule_gap": 254,
+      "coverage": 81.8,
+      "precision": 99.5
     },
     "translator": {
       "total_entries": 4758,
-      "extracted": 1599,
-      "correct": 1599,
+      "extracted": 1603,
+      "correct": 1603,
       "correct_fallback": 0,
       "false_positive": 0,
-      "false_negative": 183,
+      "false_negative": 182,
       "rule_gap": 67,
-      "coverage": 33.6,
+      "coverage": 33.7,
       "precision": 100.0
     },
     "page_count": {
@@ -181,14 +181,14 @@
         "detected_in_raw": "Fredonia"
       },
       {
-        "page_id": 1553,
-        "title": "Introduction / Rainer Maria Rilke",
-        "detected_in_raw": "Sidgwick & Jackson"
-      },
-      {
         "page_id": 1556,
         "title": "The Tower of Babel",
         "detected_in_raw": "Peter Lang"
+      },
+      {
+        "page_id": 1563,
+        "title": "The Everlasting Road",
+        "detected_in_raw": "NY. No date indicated. Willey Hance"
       }
     ],
     "location": [
@@ -196,11 +196,6 @@
         "page_id": 34,
         "title": "Magellan. Der Mann und seine Tat",
         "detected_in_raw": "Prag"
-      },
-      {
-        "page_id": 165,
-        "title": "Altenberg, Peter",
-        "detected_in_raw": "Wien"
       },
       {
         "page_id": 317,
@@ -241,6 +236,11 @@
         "page_id": 1646,
         "title": "Yang, Li",
         "detected_in_raw": "Wien"
+      },
+      {
+        "page_id": 1682,
+        "title": "Siegel, Rainer-Joachim",
+        "detected_in_raw": "Köln"
       }
     ],
     "translator": [
@@ -3039,8 +3039,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings"
+        "publisher": {
+          "extracted": "Bukum Verlag",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Wien",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -3417,9 +3425,10 @@
           "detected_in_raw": "Niemeyer Verlag",
           "note": "publisher found in raw but not in output"
         },
-        "location_false_negative": {
-          "detected_in_raw": "Wien",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "Eberswalde",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -3514,8 +3523,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings"
+        "publisher": {
+          "extracted": "Edition Graphischer Zirkel",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Wien",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -4051,10 +4068,10 @@
     },
     {
       "page_id": 198,
-      "title": "O kosmos tes technes",
+      "title": "O kosmos tes technes: Dante, Gaite, Renan, Rilke, Tolstoï, Gorki",
       "fields": {
         "title": {
-          "extracted": "O kosmos tes technes",
+          "extracted": "O kosmos tes technes: Dante, Gaite, Renan, Rilke, Tolstoï, Gorki",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -5595,8 +5612,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings",
+        "publisher": {
+          "extracted": "Deutsche Blindenstudienanstalt",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Marburg",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator_false_negative": {
           "detected_in_raw": "Oswald Burkard",
           "note": "translator found in raw but not in output"
@@ -6505,8 +6530,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings",
+        "publisher": {
+          "extracted": "Volksverband der Bücherfreunde, Wegweiser-Verlag",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Berlin",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator_false_negative": {
           "detected_in_raw": "K. A. Meranaios",
           "note": "translator found in raw but not in output"
@@ -6639,7 +6672,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher": {
+          "extracted": "S. Fischer Verlag",
+          "in_raw": true,
+          "status": "correct"
+        },
         "location": {
           "extracted": "Frankfurt am Main",
           "in_raw": true,
@@ -8834,6 +8871,11 @@
           "in_raw": true,
           "status": "correct"
         },
+        "translator": {
+          "extracted": "Ying Chen",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 196,
           "in_raw": true,
@@ -10703,7 +10745,7 @@
           "status": "correct"
         },
         "translator": {
-          "extracted": "Eden and Cedar Paul with a new Introduction by Leon Botstein",
+          "extracted": "Eden and Cedar Paul",
           "in_raw": true,
           "status": "correct"
         },
@@ -12500,7 +12542,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "publisher": {
+          "extracted": "Minerva Publishing Co.",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Miami/London/Rio de Janeiro/New Delhi",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator": {
           "extracted": "Cornelia Fuykschot",
           "in_raw": true,
@@ -16916,7 +16967,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Leipzig",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -16934,8 +16989,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings"
+        "publisher": {
+          "extracted": "Julius Zeitler Veralg",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Leipzig",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -17009,7 +17072,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher": {
+          "extracted": "Fischer Taschenbuch Verlag + Rowohlt Taschenbuch Verlag",
+          "in_raw": true,
+          "status": "correct"
+        },
         "location": {
           "extracted": "Frankfurt am Main",
           "in_raw": true,
@@ -17214,6 +17281,11 @@
         },
         "year": {
           "extracted": 2004,
+          "in_raw": true,
+          "status": "correct"
+        },
+        "publisher": {
+          "extracted": "Acantilado / Quaderns Crema, S. A.",
           "in_raw": true,
           "status": "correct"
         },
@@ -18484,6 +18556,11 @@
           "extracted": "Milano",
           "in_raw": true,
           "status": "correct"
+        },
+        "translator": {
+          "extracted": "Roberto Di Vanni",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -18851,6 +18928,11 @@
         },
         "year": {
           "extracted": 2002,
+          "in_raw": true,
+          "status": "correct"
+        },
+        "publisher": {
+          "extracted": "Signet Hardbacks",
           "in_raw": true,
           "status": "correct"
         },
@@ -19292,6 +19374,11 @@
           "in_raw": true,
           "status": "correct"
         },
+        "publisher": {
+          "extracted": "Eesti Raamat",
+          "in_raw": true,
+          "status": "correct"
+        },
         "location": {
           "extracted": "Tallinn",
           "in_raw": true,
@@ -19311,16 +19398,21 @@
     },
     {
       "page_id": 899,
-      "title": "Kuninganna tapalaval",
+      "title": "Kuninganna tapalaval. Ajalooline romaan",
       "fields": {
         "title": {
-          "extracted": "Kuninganna tapalaval",
+          "extracted": "Kuninganna tapalaval. Ajalooline romaan",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1935,
+          "in_raw": true,
+          "status": "correct"
+        },
+        "publisher": {
+          "extracted": "Uus Eesti",
           "in_raw": true,
           "status": "correct"
         },
@@ -19535,7 +19627,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher": {
+          "extracted": "Éditions de l’Aube",
+          "in_raw": true,
+          "status": "correct"
+        },
         "location": {
           "extracted": "La Tour d’Aigues",
           "in_raw": true,
@@ -19590,9 +19686,13 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher": {
+          "extracted": "Mercure de France",
+          "in_raw": true,
+          "status": "correct"
+        },
         "location": {
-          "extracted": "Reprinted Paris",
+          "extracted": "Paris",
           "in_raw": true,
           "status": "correct"
         },
@@ -20831,6 +20931,11 @@
         },
         "year": {
           "extracted": 1998,
+          "in_raw": true,
+          "status": "correct"
+        },
+        "publisher": {
+          "extracted": "Can Yayinlari LTD.",
           "in_raw": true,
           "status": "correct"
         },
@@ -22973,6 +23078,11 @@
         },
         "year": {
           "extracted": 1951,
+          "in_raw": true,
+          "status": "correct"
+        },
+        "publisher": {
+          "extracted": "Shanghai Wenhua Gongzuoshe",
           "in_raw": true,
           "status": "correct"
         },
@@ -27492,11 +27602,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher": {
-          "extracted": "Chenge liang shou",
-          "in_raw": true,
-          "status": "correct"
-        },
+        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Beijing",
           "in_raw": true,
@@ -28798,6 +28904,11 @@
           "in_raw": true,
           "status": "correct"
         },
+        "publisher": {
+          "extracted": "“Svjetlost”, Izdavačko produzeče",
+          "in_raw": true,
+          "status": "correct"
+        },
         "location": {
           "extracted": "Sarajevo",
           "in_raw": true,
@@ -29252,16 +29363,8 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher": {
-          "extracted": "S. Fischer Verlag",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "location": {
-          "extracted": "Frankfurt am Main",
-          "in_raw": true,
-          "status": "correct"
-        },
+        "publisher_rule_gap": "statement-bindings",
+        "location_rule_gap": "statement-bindings",
         "translator": {
           "extracted": "Fran Albreht",
           "in_raw": true,
@@ -29916,6 +30019,11 @@
           "in_raw": true,
           "status": "correct"
         },
+        "publisher": {
+          "extracted": "Cankarjeva Založba",
+          "in_raw": true,
+          "status": "correct"
+        },
         "location": {
           "extracted": "Ljubljana",
           "in_raw": true,
@@ -30002,11 +30110,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher": {
-          "extracted": "Kiepenheuer Verlag",
-          "in_raw": true,
-          "status": "correct"
-        },
+        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Ljubljana",
           "in_raw": true,
@@ -30152,9 +30256,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_false_negative": {
-          "detected_in_raw": "Sidgwick & Jackson",
-          "note": "publisher found in raw but not in output"
+        "publisher": {
+          "extracted": "Sidgwick & Jackson, Ltd.",
+          "in_raw": true,
+          "status": "correct"
         },
         "location": {
           "extracted": "London",
@@ -35127,6 +35232,11 @@
           "in_raw": true,
           "status": "correct"
         },
+        "publisher": {
+          "extracted": "Khermes 7",
+          "in_raw": true,
+          "status": "correct"
+        },
         "location": {
           "extracted": "Sofija",
           "in_raw": true,
@@ -35255,7 +35365,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher": {
+          "extracted": "Kultura / Nova Makedonija",
+          "in_raw": true,
+          "status": "correct"
+        },
         "location": {
           "extracted": "Skopje",
           "in_raw": true,
@@ -35613,6 +35727,11 @@
           "in_raw": true,
           "status": "correct"
         },
+        "publisher": {
+          "extracted": "Svietoslavu Slavianski",
+          "in_raw": true,
+          "status": "correct"
+        },
         "location": {
           "extracted": "Sofija",
           "in_raw": true,
@@ -35709,6 +35828,11 @@
           "in_raw": true,
           "status": "correct"
         },
+        "publisher": {
+          "extracted": "Matica Srpska",
+          "in_raw": true,
+          "status": "correct"
+        },
         "location": {
           "extracted": "Novi Sad",
           "in_raw": true,
@@ -35770,6 +35894,11 @@
         },
         "year": {
           "extracted": 1952,
+          "in_raw": true,
+          "status": "correct"
+        },
+        "publisher": {
+          "extracted": "Prosveta",
           "in_raw": true,
           "status": "correct"
         },
@@ -37608,7 +37737,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher": {
+          "extracted": "Peter Lang Publishing Inc.",
+          "in_raw": true,
+          "status": "correct"
+        },
         "location": {
           "extracted": "New York",
           "in_raw": true,
@@ -38044,7 +38177,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher": {
+          "extracted": "Editorial Planeta, S. A. / BackList",
+          "in_raw": true,
+          "status": "correct"
+        },
         "location": {
           "extracted": "Barcelona",
           "in_raw": true,
@@ -38563,8 +38700,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings",
+        "publisher": {
+          "extracted": "Stift Reinhardsbrunn Thüringen",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Reinhardsbrunn",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 52,
           "in_raw": true,
@@ -38732,9 +38877,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_false_negative": {
-          "detected_in_raw": "Verlag der Stefan-Zweig-Gesellschaft",
-          "note": "publisher found in raw but not in output"
+        "publisher": {
+          "extracted": "Verlag der Stefan-Zweig-Gesellschaft",
+          "in_raw": true,
+          "status": "correct"
         },
         "location": {
           "extracted": "Wien",
@@ -39854,7 +40000,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Zürich",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -41368,11 +41518,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher": {
-          "extracted": "Insel-Verlag",
-          "in_raw": true,
-          "status": "correct"
-        },
+        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Wien",
           "in_raw": true,
@@ -41710,7 +41856,7 @@
           "status": "correct"
         },
         "publisher": {
-          "extracted": "Praesens",
+          "extracted": "Verlag Praesens",
           "in_raw": true,
           "status": "correct"
         },
@@ -42269,7 +42415,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher": {
+          "extracted": "Münchner Stadtbibliothek Am Gasteig",
+          "in_raw": true,
+          "status": "correct"
+        },
         "location": {
           "extracted": "München",
           "in_raw": true,
@@ -42788,7 +42938,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher": {
+          "extracted": "Peter Lang Verlag AG",
+          "in_raw": true,
+          "status": "correct"
+        },
         "location": {
           "extracted": "Bern",
           "in_raw": true,
@@ -42921,16 +43075,8 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher": {
-          "extracted": "Peter Lang Verlag",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "location": {
-          "extracted": "Chair",
-          "in_raw": true,
-          "status": "correct"
-        },
+        "publisher_rule_gap": "statement-bindings",
+        "location_rule_gap": "statement-bindings",
         "page_count": {
           "extracted": 385,
           "in_raw": true,
@@ -42958,7 +43104,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Frankfurt am Main/Bern/New York/Paris",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 298,
           "in_raw": true,
@@ -43018,7 +43168,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Frankfurt am Main/Bern/New York/Paris",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 429,
           "in_raw": true,
@@ -43041,8 +43195,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings",
+        "publisher": {
+          "extracted": "Peter Lang Verlag",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Bern/Frankfurt am Main/New York/Paris",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 365,
           "in_raw": true,
@@ -44017,11 +44179,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher": {
-          "extracted": "Schuster & Loeffler Verlag",
-          "in_raw": true,
-          "status": "correct"
-        },
+        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Berlin",
           "in_raw": true,
@@ -44498,6 +44656,11 @@
           "in_raw": true,
           "status": "correct"
         },
+        "publisher": {
+          "extracted": "Verlag für Pädagogische Dokumentation",
+          "in_raw": true,
+          "status": "correct"
+        },
         "location": {
           "extracted": "Duisburg",
           "in_raw": true,
@@ -44529,6 +44692,11 @@
         },
         "year": {
           "extracted": 1984,
+          "in_raw": true,
+          "status": "correct"
+        },
+        "publisher": {
+          "extracted": "Verlag für Pädagogische Dokumentation",
           "in_raw": true,
           "status": "correct"
         },
@@ -46146,12 +46314,12 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher": {
-          "extracted": "Deutscher Taschenbuch Verlag",
+        "publisher_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Berlin",
           "in_raw": true,
           "status": "correct"
-        },
-        "location_rule_gap": "statement-bindings"
+        }
       }
     },
     {
@@ -46169,11 +46337,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher": {
-          "extracted": "Insel Verlag",
-          "in_raw": true,
-          "status": "correct"
-        },
+        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Berlin",
           "in_raw": true,
@@ -46517,8 +46681,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings"
+        "publisher": {
+          "extracted": "Edition Fotohof im Otto Müller Verlag",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Salzburg",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -46711,7 +46883,7 @@
           "status": "correct"
         },
         "publisher": {
-          "extracted": "Attinger",
+          "extracted": "Éditions Attinger",
           "in_raw": true,
           "status": "correct"
         },
@@ -47634,7 +47806,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Coimbra",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 115,
           "in_raw": true,
@@ -48259,10 +48435,10 @@
     },
     {
       "page_id": 2478,
-      "title": "Das Genie einer Nacht",
+      "title": "Das Genie einer Nacht, \"Die Marseillaise\", 25. April 1792",
       "fields": {
         "title": {
-          "extracted": "Das Genie einer Nacht",
+          "extracted": "Das Genie einer Nacht, \"Die Marseillaise\", 25. April 1792",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -50855,9 +51031,10 @@
           "detected_in_raw": "S. Fischer Verlag",
           "note": "publisher found in raw but not in output"
         },
-        "location_false_negative": {
-          "detected_in_raw": "Zürich",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "Hamburg",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -51050,9 +51227,10 @@
           "detected_in_raw": "Insel Verlag",
           "note": "publisher found in raw but not in output"
         },
-        "location_false_negative": {
-          "detected_in_raw": "Wien",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "Wien/Leipzig",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -51357,7 +51535,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Wien",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator_rule_gap": "statement-bindings"
       }
     },
@@ -51434,10 +51616,10 @@
     },
     {
       "page_id": 2645,
-      "title": "Flucht in die Unsterblichkeit",
+      "title": "Flucht in die Unsterblichkeit. Die Entdeckung des Pazifischen Ozeans, 25. September 1513",
       "fields": {
         "title": {
-          "extracted": "Flucht in die Unsterblichkeit",
+          "extracted": "Flucht in die Unsterblichkeit. Die Entdeckung des Pazifischen Ozeans, 25. September 1513",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -51457,10 +51639,10 @@
     },
     {
       "page_id": 2646,
-      "title": "Die Eroberung von Byzanz",
+      "title": "Die Eroberung von Byzanz, 29. Mai 1453",
       "fields": {
         "title": {
-          "extracted": "Die Eroberung von Byzanz",
+          "extracted": "Die Eroberung von Byzanz, 29. Mai 1453",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -51479,10 +51661,10 @@
     },
     {
       "page_id": 2648,
-      "title": "Die Weltminute von Waterloo",
+      "title": "Die Weltminute von Waterloo. Napoleon (und Grouchy), 18. Juni 1815",
       "fields": {
         "title": {
-          "extracted": "Die Weltminute von Waterloo",
+          "extracted": "Die Weltminute von Waterloo. Napoleon (und Grouchy), 18. Juni 1815",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -51525,10 +51707,10 @@
     },
     {
       "page_id": 2650,
-      "title": "Die Entdeckung Eldorados",
+      "title": "Die Entdeckung Eldorados. J. A. Suter, Kalifornien, Januar 1848",
       "fields": {
         "title": {
-          "extracted": "Die Entdeckung Eldorados",
+          "extracted": "Die Entdeckung Eldorados. J. A. Suter, Kalifornien, Januar 1848",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -51574,10 +51756,10 @@
     },
     {
       "page_id": 2652,
-      "title": "Das erste Wort über den Ozean",
+      "title": "Das erste Wort über den Ozean, Cyrus W. Field, 28. Juli 1858",
       "fields": {
         "title": {
-          "extracted": "Das erste Wort über den Ozean",
+          "extracted": "Das erste Wort über den Ozean, Cyrus W. Field, 28. Juli 1858",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -51650,10 +51832,10 @@
     },
     {
       "page_id": 2657,
-      "title": "Der versiegelte Zug",
+      "title": "Der versiegelte Zug, Lenin, 9. April 1917",
       "fields": {
         "title": {
-          "extracted": "Der versiegelte Zug",
+          "extracted": "Der versiegelte Zug, Lenin, 9. April 1917",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -51685,11 +51867,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher": {
-          "extracted": "Dufrane-Friart",
-          "in_raw": true,
-          "status": "correct"
-        },
+        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "München",
           "in_raw": true,
@@ -51721,10 +51899,10 @@
     },
     {
       "page_id": 2660,
-      "title": "Darf der Dichter in seinem Werk Privatpersonen porträtieren?",
+      "title": "'Darf der Dichter in seinem Werk Privatpersonen porträtieren?' - Eine Umfrage",
       "fields": {
         "title": {
-          "extracted": "Darf der Dichter in seinem Werk Privatpersonen porträtieren?",
+          "extracted": "'Darf der Dichter in seinem Werk Privatpersonen porträtieren?' - Eine Umfrage",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -51799,10 +51977,10 @@
     },
     {
       "page_id": 2665,
-      "title": "Die gefangenen Dinge",
+      "title": "Die gefangenen Dinge. Gedanken über die Brüsseler Weltausstellung",
       "fields": {
         "title": {
-          "extracted": "Die gefangenen Dinge",
+          "extracted": "Die gefangenen Dinge. Gedanken über die Brüsseler Weltausstellung",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -51888,10 +52066,10 @@
     },
     {
       "page_id": 2670,
-      "title": "Abschied von Wien",
+      "title": "Abschied von Wien - Erwin Rieger und Paul Wertheimer",
       "fields": {
         "title": {
-          "extracted": "Abschied von Wien",
+          "extracted": "Abschied von Wien - Erwin Rieger und Paul Wertheimer",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -52114,10 +52292,10 @@
     },
     {
       "page_id": 2687,
-      "title": "Jugend in Wien. Literatur um 1900",
+      "title": "Jugend in Wien. Literatur um 1900. Eine Ausstellung des Deutschen Literaturarchivs im Schiller-Nationalmuseum, Marbach am Neckar, vom 11. Mai bis 31. Oktober 1974",
       "fields": {
         "title": {
-          "extracted": "Jugend in Wien. Literatur um 1900",
+          "extracted": "Jugend in Wien. Literatur um 1900. Eine Ausstellung des Deutschen Literaturarchivs im Schiller-Nationalmuseum, Marbach am Neckar, vom 11. Mai bis 31. Oktober 1974",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -52132,7 +52310,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "München",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator_rule_gap": "statement-bindings",
         "page_count": {
           "extracted": 445,
@@ -52352,7 +52534,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher": {
+          "extracted": "Der Neue Geist-Verlag / Dr. Peter Reinhold",
+          "in_raw": true,
+          "status": "correct"
+        },
         "location": {
           "extracted": "Leipzig",
           "in_raw": true,
@@ -53015,7 +53201,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Stuttgart",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -53103,7 +53293,7 @@
           "status": "correct"
         },
         "publisher": {
-          "extracted": "José Olympio",
+          "extracted": "Editora José Olympio",
           "in_raw": true,
           "status": "correct"
         },
@@ -53754,9 +53944,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_false_negative": {
-          "detected_in_raw": "P. S. King & Sons",
-          "note": "publisher found in raw but not in output"
+        "publisher": {
+          "extracted": "P. S. King & Sons, Ltd.",
+          "in_raw": true,
+          "status": "correct"
         },
         "location": {
           "extracted": "London",
@@ -54395,16 +54586,8 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher": {
-          "extracted": "Pushlin Press",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "location": {
-          "extracted": "London",
-          "in_raw": true,
-          "status": "correct"
-        }
+        "publisher_rule_gap": "statement-bindings",
+        "location_rule_gap": "statement-bindings"
       }
     },
     {
@@ -54522,10 +54705,10 @@
     },
     {
       "page_id": 2848,
-      "title": "Mater dolorosa",
+      "title": "Mater dolorosa. Die Briefe von Nietzsches Mutter an Overbeck",
       "fields": {
         "title": {
-          "extracted": "Mater dolorosa",
+          "extracted": "Mater dolorosa. Die Briefe von Nietzsches Mutter an Overbeck",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -54612,9 +54795,15 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_false_negative": {
-          "detected_in_raw": "Salzburg",
-          "note": "location found in raw but not in output"
+        "publisher": {
+          "extracted": "Tartin Editionen",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Salzburg",
+          "in_raw": true,
+          "status": "correct"
         },
         "page_count": {
           "extracted": 44,
@@ -55030,9 +55219,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_false_negative": {
-          "detected_in_raw": "Stuttgart",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "Augsburg/Stuttgart",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -55106,10 +55296,10 @@
     },
     {
       "page_id": 2892,
-      "title": "Etwas über Macht und Moral",
+      "title": "Etwas über Macht und Moral. Eine kleine Anmerkung zu meinem Drama Das Lamm de Armen",
       "fields": {
         "title": {
-          "extracted": "Etwas über Macht und Moral",
+          "extracted": "Etwas über Macht und Moral. Eine kleine Anmerkung zu meinem Drama Das Lamm de Armen",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -58756,7 +58946,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Wien",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -58889,10 +59083,10 @@
     },
     {
       "page_id": 3162,
-      "title": "El exilio imposible",
+      "title": "El exilio imposible. Stefan Zweig en el fin del mundo",
       "fields": {
         "title": {
-          "extracted": "El exilio imposible",
+          "extracted": "El exilio imposible. Stefan Zweig en el fin del mundo",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -58903,7 +59097,7 @@
           "status": "correct"
         },
         "publisher": {
-          "extracted": "Ariel",
+          "extracted": "Editorial Ariel",
           "in_raw": true,
           "status": "correct"
         },
@@ -59751,7 +59945,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Wien/Leipzig",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 4,
           "in_raw": true,
@@ -59971,7 +60169,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher": {
+          "extracted": "Herbert Reichner Verlag",
+          "in_raw": true,
+          "status": "correct"
+        },
         "location": {
           "extracted": "Wien/Leipzig/Zürich",
           "in_raw": true,
@@ -60707,7 +60909,7 @@
           "status": "correct"
         },
         "translator": {
-          "extracted": "Ahmet Arpad with a foreword by Ahmet Arpad and Burhan Arpad",
+          "extracted": "Ahmet Arpad",
           "in_raw": true,
           "status": "correct"
         },
@@ -60765,9 +60967,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_false_negative": {
-          "detected_in_raw": "Philipp Reclam jun. Verlag",
-          "note": "publisher found in raw but not in output"
+        "publisher": {
+          "extracted": "Philipp Reclam jun. Verlag",
+          "in_raw": true,
+          "status": "correct"
         },
         "location": {
           "extracted": "Leipzig",
@@ -60818,8 +61021,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings"
+        "publisher": {
+          "extracted": "Philipp Verlag jun. Verlag",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Leipzig",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -60951,10 +61162,10 @@
     },
     {
       "page_id": 3299,
-      "title": "Zwischen den Völkern",
+      "title": "Zwischen den Völkern. Aufzeichnungen und Dokumente aus den Jahren 1914-1919",
       "fields": {
         "title": {
-          "extracted": "Zwischen den Völkern",
+          "extracted": "Zwischen den Völkern. Aufzeichnungen und Dokumente aus den Jahren 1914-1919",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -64466,11 +64677,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher": {
-          "extracted": "S. Fischer Verlag",
-          "in_raw": true,
-          "status": "correct"
-        },
+        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Hamburg",
           "in_raw": true,
@@ -64519,11 +64726,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher": {
-          "extracted": "J. C. C. Brun Verlag",
-          "in_raw": true,
-          "status": "correct"
-        },
+        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Berlin",
           "in_raw": true,
@@ -64546,11 +64749,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher": {
-          "extracted": "Insel Verlag",
-          "in_raw": true,
-          "status": "correct"
-        },
+        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Hamburg",
           "in_raw": true,
@@ -64573,11 +64772,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher": {
-          "extracted": "Harmonie Verlag",
-          "in_raw": true,
-          "status": "correct"
-        },
+        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Hamburg",
           "in_raw": true,
@@ -64600,11 +64795,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher": {
-          "extracted": "A. Bonz Verlag",
-          "in_raw": true,
-          "status": "correct"
-        },
+        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Hamburg",
           "in_raw": true,
@@ -64627,11 +64818,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher": {
-          "extracted": "Hesse Verlag",
-          "in_raw": true,
-          "status": "correct"
-        },
+        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Hamburg",
           "in_raw": true,
@@ -64654,11 +64841,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher": {
-          "extracted": "Hesse Verlag",
-          "in_raw": true,
-          "status": "correct"
-        },
+        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Hamburg",
           "in_raw": true,
@@ -64877,10 +65060,10 @@
     },
     {
       "page_id": 3566,
-      "title": "Die Welt von gestern heute",
+      "title": "Die Welt von gestern heute. Eine virtuelle Ausstellung von Susanna Poldauf präsentiert Stefan Zweigs 'Schachnovelle'",
       "fields": {
         "title": {
-          "extracted": "Die Welt von gestern heute",
+          "extracted": "Die Welt von gestern heute. Eine virtuelle Ausstellung von Susanna Poldauf präsentiert Stefan Zweigs 'Schachnovelle'",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -65688,6 +65871,11 @@
         },
         "location": {
           "extracted": "Bambaī",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "translator": {
+          "extracted": "Śobhācandr Jośī",
           "in_raw": true,
           "status": "correct"
         },
@@ -68433,11 +68621,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_false_negative": {
-          "detected_in_raw": "Verlag des Allgemeinen Österreichischen Frauenvereins",
-          "note": "publisher found in raw but not in output"
+        "publisher": {
+          "extracted": "Verlag des Allgemeinen Österreichischen Frauenvereins",
+          "in_raw": true,
+          "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Wien",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 19,
           "in_raw": true,
@@ -70389,10 +70582,10 @@
     },
     {
       "page_id": 3945,
-      "title": "Klarheit",
+      "title": "Klarheit. Der neue Roman von Henri Barbusse",
       "fields": {
         "title": {
-          "extracted": "Klarheit",
+          "extracted": "Klarheit. Der neue Roman von Henri Barbusse",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -70402,11 +70595,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher": {
-          "extracted": "Flammarion",
-          "in_raw": true,
-          "status": "correct"
-        },
+        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Wien",
           "in_raw": true,
@@ -70579,10 +70768,10 @@
     },
     {
       "page_id": 3954,
-      "title": "Den Fünfzigjährigen!",
+      "title": "Den Fünfzigjährigen! Eine öffentliche Anregung",
       "fields": {
         "title": {
-          "extracted": "Den Fünfzigjährigen!",
+          "extracted": "Den Fünfzigjährigen! Eine öffentliche Anregung",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -70793,7 +70982,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Wien",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -70842,10 +71035,10 @@
     },
     {
       "page_id": 3977,
-      "title": "Ein Blättchen Papier",
+      "title": "'Ein Blättchen Papier...' Eine Apologie des Autographensammelns",
       "fields": {
         "title": {
-          "extracted": "Ein Blättchen Papier",
+          "extracted": "'Ein Blättchen Papier...' Eine Apologie des Autographensammelns",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -70864,10 +71057,10 @@
     },
     {
       "page_id": 3979,
-      "title": "Was Sammler sagen",
+      "title": "Was Sammler sagen. Ergebnisse einer Rundfrage der Buchhandlung Perles",
       "fields": {
         "title": {
-          "extracted": "Was Sammler sagen",
+          "extracted": "Was Sammler sagen. Ergebnisse einer Rundfrage der Buchhandlung Perles",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -71051,10 +71244,10 @@
     },
     {
       "page_id": 3993,
-      "title": "Bericht über ein Goethe-Museum",
+      "title": "Bericht über ein Goethe-Museum (Der Katalog der Sammlung Kippenberg)",
       "fields": {
         "title": {
-          "extracted": "Bericht über ein Goethe-Museum",
+          "extracted": "Bericht über ein Goethe-Museum (Der Katalog der Sammlung Kippenberg)",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -71064,11 +71257,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher": {
-          "extracted": "Insel Verlag",
-          "in_raw": true,
-          "status": "correct"
-        },
+        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Wien",
           "in_raw": true,
@@ -71193,10 +71382,10 @@
     },
     {
       "page_id": 4003,
-      "title": "Karl Geigy-Hagenbach und seine Sammlung",
+      "title": "Karl Geigy-Hagenbach und seine Sammlung: Zum siebzigsten Geburtstage",
       "fields": {
         "title": {
-          "extracted": "Karl Geigy-Hagenbach und seine Sammlung",
+          "extracted": "Karl Geigy-Hagenbach und seine Sammlung: Zum siebzigsten Geburtstage",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -71260,10 +71449,10 @@
     },
     {
       "page_id": 4008,
-      "title": "Die Tragödie der Deutschamerikaner",
+      "title": "Die Tragödie der Deutschamerikaner: Ein Wort der Teilnahme. Von einem österreichischen Dichter",
       "fields": {
         "title": {
-          "extracted": "Die Tragödie der Deutschamerikaner",
+          "extracted": "Die Tragödie der Deutschamerikaner: Ein Wort der Teilnahme. Von einem österreichischen Dichter",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -71326,10 +71515,10 @@
     },
     {
       "page_id": 4012,
-      "title": "Die Stimmung in Frankreich",
+      "title": "Die Stimmung in Frankreich nach dem Siege und vor dem Frieden",
       "fields": {
         "title": {
-          "extracted": "Die Stimmung in Frankreich",
+          "extracted": "Die Stimmung in Frankreich nach dem Siege und vor dem Frieden",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -71419,10 +71608,10 @@
     },
     {
       "page_id": 4017,
-      "title": "Bilanz eines Jahres",
+      "title": "Bilanz eines Jahres. Ein Brief an Henri Barbusse",
       "fields": {
         "title": {
-          "extracted": "Bilanz eines Jahres",
+          "extracted": "Bilanz eines Jahres. Ein Brief an Henri Barbusse",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -71760,7 +71949,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher": {
+          "extracted": "Verlag des Salzburg Museum",
+          "in_raw": true,
+          "status": "correct"
+        },
         "location": {
           "extracted": "Salzburg",
           "in_raw": true,
@@ -75334,10 +75527,10 @@
     },
     {
       "page_id": 4333,
-      "title": "Laḥẓah ḥāsimah",
+      "title": "Laḥẓah ḥāsimah: Dīstūyifskī, Bitirsbūrgh, Mīdān Sīminūfsk; 22 dīsimbir 1849",
       "fields": {
         "title": {
-          "extracted": "Laḥẓah ḥāsimah",
+          "extracted": "Laḥẓah ḥāsimah: Dīstūyifskī, Bitirsbūrgh, Mīdān Sīminūfsk; 22 dīsimbir 1849",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -75698,9 +75891,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator_false_negative": {
-          "detected_in_raw": "Brita Edfeldt",
-          "note": "translator found in raw but not in output"
+        "translator": {
+          "extracted": "Brita Edfeldt",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -77327,9 +77521,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_false_negative": {
-          "detected_in_raw": "London",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "London",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -81736,7 +81931,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Jena",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 221,
           "in_raw": true,
@@ -84946,10 +85145,10 @@
     },
     {
       "page_id": 4910,
-      "title": "Das Jüdische in meinem Wesen und Schaffen",
+      "title": "Das Jüdische in meinem Wesen und Schaffen. Antworten auf eine Rundfrage von: Max Brod, Kurt Walter Goldschmidt, Georg Hermann, Kurt Hiller, Siegfried Jacobsohn, Isidor Landau, Ernst Lissauer, Jakob Loewenberg, Arthur Silbergleit, Ernst Toller, Arnold Zweig, Stefan Zweig",
       "fields": {
         "title": {
-          "extracted": "Das Jüdische in meinem Wesen und Schaffen",
+          "extracted": "Das Jüdische in meinem Wesen und Schaffen. Antworten auf eine Rundfrage von: Max Brod, Kurt Walter Goldschmidt, Georg Hermann, Kurt Hiller, Siegfried Jacobsohn, Isidor Landau, Ernst Lissauer, Jakob Loewenberg, Arthur Silbergleit, Ernst Toller, Arnold Zweig, Stefan Zweig",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -85843,10 +86042,10 @@
     },
     {
       "page_id": 4959,
-      "title": "Invité am Moies-Magazin",
+      "title": "Invité am Moies-Magazin - Dr. Klemens Renoldner iwwert de Stefan Zweig",
       "fields": {
         "title": {
-          "extracted": "Invité am Moies-Magazin",
+          "extracted": "Invité am Moies-Magazin - Dr. Klemens Renoldner iwwert de Stefan Zweig",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -87533,7 +87732,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "St. Gallen",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 18,
           "in_raw": true,
@@ -92100,7 +92303,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "München",
+          "extracted": "Stuttgart/Berlin/Leipzig",
           "in_raw": true,
           "status": "correct"
         },
@@ -92671,7 +92874,7 @@
           "status": "correct"
         },
         "translator": {
-          "extracted": "Ahmet Arpad with a foreword by Ahmet Arpad and Burhan Arpad",
+          "extracted": "Ahmet Arpad",
           "in_raw": true,
           "status": "correct"
         },
@@ -92708,7 +92911,7 @@
           "status": "correct"
         },
         "translator": {
-          "extracted": "Ahmet Arpad with a foreword by Ahmet Arpad and Burhan Arpad",
+          "extracted": "Ahmet Arpad",
           "in_raw": true,
           "status": "correct"
         },
@@ -92735,7 +92938,7 @@
           "status": "correct"
         },
         "publisher": {
-          "extracted": "Shtëpia Botuese \"8 Nëntori\", 1989",
+          "extracted": "Shtëpia Botuese \"8 Nëntori\"",
           "in_raw": true,
           "status": "correct"
         },
@@ -93320,10 +93523,10 @@
     },
     {
       "page_id": 5350,
-      "title": "Një lamtumirë për Moisiun",
+      "title": "Një lamtumirë për Moisiun: (Aktori Aleksandër Moisiu)",
       "fields": {
         "title": {
-          "extracted": "Një lamtumirë për Moisiun",
+          "extracted": "Një lamtumirë për Moisiun: (Aktori Aleksandër Moisiu)",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -94153,10 +94356,10 @@
     },
     {
       "page_id": 5396,
-      "title": "Ne thoshim shkollë",
+      "title": "Ne thoshim shkollë; Naivitet; 60 vjeçari falenderon",
       "fields": {
         "title": {
-          "extracted": "Ne thoshim shkollë",
+          "extracted": "Ne thoshim shkollë; Naivitet; 60 vjeçari falenderon",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -94219,10 +94422,10 @@
     },
     {
       "page_id": 5399,
-      "title": "Zweig kujton Rilken",
+      "title": "Zweig kujton Rilken: Ylli lirik dhe miku parisien. Shkëputur nga kujtimet e shkrimtarit Stefan Zweig mbi poetin e madh Rainer Maria Rilke",
       "fields": {
         "title": {
-          "extracted": "Zweig kujton Rilken",
+          "extracted": "Zweig kujton Rilken: Ylli lirik dhe miku parisien. Shkëputur nga kujtimet e shkrimtarit Stefan Zweig mbi poetin e madh Rainer Maria Rilke",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -100317,10 +100520,10 @@
     },
     {
       "page_id": 5773,
-      "title": "La hora entre dos océanos",
+      "title": "La hora entre dos océanos. El canal de Panamá antes de su terminación en 1912",
       "fields": {
         "title": {
-          "extracted": "La hora entre dos océanos",
+          "extracted": "La hora entre dos océanos. El canal de Panamá antes de su terminación en 1912",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -105837,10 +106040,10 @@
     },
     {
       "page_id": 6174,
-      "title": "Yameilige",
+      "title": "Yameilige. Yige lishi miulun de gushi",
       "fields": {
         "title": {
-          "extracted": "Yameilige",
+          "extracted": "Yameilige. Yige lishi miulun de gushi",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -105899,7 +106102,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Beijing",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -107157,7 +107364,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Leipzig",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -107241,11 +107452,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher": {
-          "extracted": "S. Fischer Verlag",
-          "in_raw": true,
-          "status": "correct"
-        },
+        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "Berlin",
           "in_raw": true,
@@ -107353,10 +107560,10 @@
     },
     {
       "page_id": 6261,
-      "title": "Die Stunde zwischen zwei Ozeanen",
+      "title": "Die Stunde zwischen zwei Ozeanen: Der Panamakanal",
       "fields": {
         "title": {
-          "extracted": "Die Stunde zwischen zwei Ozeanen",
+          "extracted": "Die Stunde zwischen zwei Ozeanen: Der Panamakanal",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -107841,10 +108048,10 @@
     },
     {
       "page_id": 6310,
-      "title": "The Conquest of Byzantium",
+      "title": "The Conquest of Byzantium. May 29, 1453",
       "fields": {
         "title": {
-          "extracted": "The Conquest of Byzantium",
+          "extracted": "The Conquest of Byzantium. May 29, 1453",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -107863,10 +108070,10 @@
     },
     {
       "page_id": 6311,
-      "title": "Flight into Immortality",
+      "title": "Flight into Immortality. Núñez de Balboa Discovers the Pacific, September 25, 1513",
       "fields": {
         "title": {
-          "extracted": "Flight into Immortality",
+          "extracted": "Flight into Immortality. Núñez de Balboa Discovers the Pacific, September 25, 1513",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -107885,10 +108092,10 @@
     },
     {
       "page_id": 6312,
-      "title": "The Lord Gave the Word",
+      "title": "The Lord gave the Word. Handel's Messiah, August 21, 1741",
       "fields": {
         "title": {
-          "extracted": "The Lord Gave the Word",
+          "extracted": "The Lord gave the Word. Handel's Messiah, August 21, 1741",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -107907,10 +108114,10 @@
     },
     {
       "page_id": 6313,
-      "title": "The Genius of One Night",
+      "title": "The Genius of One Night. \"The Marseillaise\", April 25, 1792",
       "fields": {
         "title": {
-          "extracted": "The Genius of One Night",
+          "extracted": "The Genius of One Night. \"The Marseillaise\", April 25, 1792",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -107929,10 +108136,10 @@
     },
     {
       "page_id": 6314,
-      "title": "The Decisive Hour at Waterloo",
+      "title": "The Decisive Hour at Waterloo. Grouchy Obeys Orders, June 18, 1815",
       "fields": {
         "title": {
-          "extracted": "The Decisive Hour at Waterloo",
+          "extracted": "The Decisive Hour at Waterloo. Grouchy Obeys Orders, June 18, 1815",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -107951,10 +108158,10 @@
     },
     {
       "page_id": 6315,
-      "title": "The Marienbad Elegy",
+      "title": "The Marienbad Elegy. Goethe's Last Love, September 5, 1823",
       "fields": {
         "title": {
-          "extracted": "The Marienbad Elegy",
+          "extracted": "The Marienbad Elegy. Goethe's Last Love, September 5, 1823",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -107973,10 +108180,10 @@
     },
     {
       "page_id": 6316,
-      "title": "El Dorado",
+      "title": "El Dorado. The Gold of California, January 12, 1848",
       "fields": {
         "title": {
-          "extracted": "El Dorado",
+          "extracted": "El Dorado. The Gold of California, January 12, 1848",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -107995,10 +108202,10 @@
     },
     {
       "page_id": 6317,
-      "title": "First Word across the Atlantic",
+      "title": "First Word across the Atlantic. Cyrus Field's Cable, August 5 (?), 1858",
       "fields": {
         "title": {
-          "extracted": "First Word across the Atlantic",
+          "extracted": "First Word across the Atlantic. Cyrus Field's Cable, August 5 (?), 1858",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -108017,10 +108224,10 @@
     },
     {
       "page_id": 6318,
-      "title": "Quest of the South Pole",
+      "title": "Quest of the South Pole. Scott Reaches the Pole, January 16, 1912",
       "fields": {
         "title": {
-          "extracted": "Quest of the South Pole",
+          "extracted": "Quest of the South Pole. Scott Reaches the Pole, January 16, 1912",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -108039,10 +108246,10 @@
     },
     {
       "page_id": 6319,
-      "title": "The Sealed Train",
+      "title": "The Sealed Train. Lenin Leaves Zürich, April 9, 1917",
       "fields": {
         "title": {
-          "extracted": "The Sealed Train",
+          "extracted": "The Sealed Train. Lenin Leaves Zürich, April 9, 1917",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -108065,10 +108272,10 @@
     },
     {
       "page_id": 6320,
-      "title": "Wilson's Failure",
+      "title": "Wilson's Failure, March 15, 1919",
       "fields": {
         "title": {
-          "extracted": "Wilson's Failure",
+          "extracted": "Wilson's Failure, March 15, 1919",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -108131,10 +108338,10 @@
     },
     {
       "page_id": 6323,
-      "title": "Wilson versagt",
+      "title": "Wilson versagt, 15. März 1919",
       "fields": {
         "title": {
-          "extracted": "Wilson versagt",
+          "extracted": "Wilson versagt, 15. März 1919",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -108425,7 +108632,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Mengen",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator": {
           "extracted": "Charlotte Rau",
           "in_raw": true,
@@ -108951,8 +109162,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings",
+        "publisher": {
+          "extracted": "Klingspor-Museum der Stadt Offenabch am Main",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Offenbach am Main",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator_rule_gap": "statement-bindings"
       }
     },
@@ -109335,8 +109554,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings",
+        "publisher": {
+          "extracted": "Insel-Verlag",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Leipzig",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator_rule_gap": "statement-bindings"
       }
     },
@@ -110884,7 +111111,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "München",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -114561,16 +114792,8 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher": {
-          "extracted": "Richard Löwit",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "location": {
-          "extracted": "Wien",
-          "in_raw": true,
-          "status": "correct"
-        }
+        "publisher_rule_gap": "statement-bindings",
+        "location_rule_gap": "statement-bindings"
       }
     },
     {
@@ -114655,7 +114878,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher": {
+          "extracted": "Insel-Verlag",
+          "in_raw": true,
+          "status": "correct"
+        },
         "location": {
           "extracted": "Leipzig",
           "in_raw": true,
@@ -115185,7 +115412,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Zürich",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 14,
           "in_raw": true,
@@ -115230,9 +115461,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_false_negative": {
-          "detected_in_raw": "Berlin",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "Berlin",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -115353,10 +115585,10 @@
     },
     {
       "page_id": 6788,
-      "title": "Beim Donner der Geschütze",
+      "title": "Beim Donner der Geschütze - Der Krieg gegen die UdSSR soll der Ausweg aus der Krise werden",
       "fields": {
         "title": {
-          "extracted": "Beim Donner der Geschütze",
+          "extracted": "Beim Donner der Geschütze - Der Krieg gegen die UdSSR soll der Ausweg aus der Krise werden",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -115375,10 +115607,10 @@
     },
     {
       "page_id": 6790,
-      "title": "Ruf eines Menschenfreundes",
+      "title": "Ruf eines Menschenfreundes: Einheitsfront gegen den Krieg!",
       "fields": {
         "title": {
-          "extracted": "Ruf eines Menschenfreundes",
+          "extracted": "Ruf eines Menschenfreundes: Einheitsfront gegen den Krieg!",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -115437,7 +115669,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Heide in Holstein",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -115512,10 +115748,10 @@
     },
     {
       "page_id": 6797,
-      "title": "The Future of Writing in a World at War",
+      "title": "The Future of Writing in a World at War. Stefan Zweig Talks on the Plight of the European Artist and the Probable Form of the Literature of the Coming Years",
       "fields": {
         "title": {
-          "extracted": "The Future of Writing in a World at War",
+          "extracted": "The Future of Writing in a World at War. Stefan Zweig Talks on the Plight of the European Artist and the Probable Form of the Literature of the Coming Years",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -116250,10 +116486,10 @@
     },
     {
       "page_id": 6847,
-      "title": "Aidez les enfants juifs d'Allemagne",
+      "title": "Aidez les enfants juifs d'Allemagne: Allocution prononcé au domicile de Mme Anthony de Rothschild",
       "fields": {
         "title": {
-          "extracted": "Aidez les enfants juifs d'Allemagne",
+          "extracted": "Aidez les enfants juifs d'Allemagne: Allocution prononcé au domicile de Mme Anthony de Rothschild",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -116778,10 +117014,10 @@
     },
     {
       "page_id": 6881,
-      "title": "Enquête sur l'esprit européen",
+      "title": "Enquête sur l'esprit européen. Réponse de Stefan Zweig",
       "fields": {
         "title": {
-          "extracted": "Enquête sur l'esprit européen",
+          "extracted": "Enquête sur l'esprit européen. Réponse de Stefan Zweig",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -116843,10 +117079,10 @@
     },
     {
       "page_id": 6886,
-      "title": "Carmen et Bizet",
+      "title": "Carmen et Bizet. Réponse de Stefan Zweig",
       "fields": {
         "title": {
-          "extracted": "Carmen et Bizet",
+          "extracted": "Carmen et Bizet. Réponse de Stefan Zweig",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -116865,13 +117101,13 @@
     },
     {
       "page_id": 6887,
-      "title": "La cause française...",
+      "title": "La cause française est celle de l'humanité entière",
       "fields": {
         "title": {
-          "extracted": "La cause française...",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "La cause française est celle de l'humanité entière",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1939,
@@ -116957,10 +117193,10 @@
     },
     {
       "page_id": 6893,
-      "title": "Que pensez-vous de la France?",
+      "title": "Que pensez-vous de la France? Réponse de Stefan Zweig",
       "fields": {
         "title": {
-          "extracted": "Que pensez-vous de la France?",
+          "extracted": "Que pensez-vous de la France? Réponse de Stefan Zweig",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -117216,10 +117452,10 @@
     },
     {
       "page_id": 6913,
-      "title": "Dank an Romain Rolland",
+      "title": "Dank an Romain Rolland. Zum siebzigsten Geburtstag des Dichters",
       "fields": {
         "title": {
-          "extracted": "Dank an Romain Rolland",
+          "extracted": "Dank an Romain Rolland. Zum siebzigsten Geburtstag des Dichters",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -117309,13 +117545,13 @@
     },
     {
       "page_id": 6919,
-      "title": "Projet d'une collection allemande...",
+      "title": "Projet d'une collection allemande à bon marché indépendante de toute restriction étatique",
       "fields": {
         "title": {
-          "extracted": "Projet d'une collection allemande...",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Projet d'une collection allemande à bon marché indépendante de toute restriction étatique",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2020,
@@ -117331,13 +117567,13 @@
     },
     {
       "page_id": 6920,
-      "title": "Exposé of an inexpensive series of German books...",
+      "title": "Exposé of an inexpensive series of German books, a series independent of any government restrictions",
       "fields": {
         "title": {
-          "extracted": "Exposé of an inexpensive series of German books...",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Exposé of an inexpensive series of German books, a series independent of any government restrictions",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2019,
@@ -118514,10 +118750,10 @@
     },
     {
       "page_id": 6981,
-      "title": "Zweig Says Unrest Hampers Writers",
+      "title": "Zweig Says Unrest Hampers Writers. General Instability Blamed for a Decline in Standard of Literature. Western World Excepted. Exiled Author Asserts There is Little Chance for Great Work of Art",
       "fields": {
         "title": {
-          "extracted": "Zweig Says Unrest Hampers Writers",
+          "extracted": "Zweig Says Unrest Hampers Writers. General Instability Blamed for a Decline in Standard of Literature. Western World Excepted. Exiled Author Asserts There is Little Chance for Great Work of Art",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -118536,10 +118772,10 @@
     },
     {
       "page_id": 6982,
-      "title": "Les livres résistent au feu",
+      "title": "Les livres résistent au feu. Un entretien à Chicago en janvier 1939",
       "fields": {
         "title": {
-          "extracted": "Les livres résistent au feu",
+          "extracted": "Les livres résistent au feu. Un entretien à Chicago en janvier 1939",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -118558,10 +118794,10 @@
     },
     {
       "page_id": 6983,
-      "title": "À l'intention du Comité américain",
+      "title": "À l'intention du Comité américain pour la participation de la Palestine juive à la Foire internationale de New York de 1939",
       "fields": {
         "title": {
-          "extracted": "À l'intention du Comité américain",
+          "extracted": "À l'intention du Comité américain pour la participation de la Palestine juive à la Foire internationale de New York de 1939",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -118980,13 +119216,13 @@
     },
     {
       "page_id": 7006,
-      "title": "Aller en Amérique du Nord...",
+      "title": "Aller en Amérique du Nord veut presque dire en ce moment, pour un écrivain, revenir en Europe",
       "fields": {
         "title": {
-          "extracted": "Aller en Amérique du Nord...",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Aller en Amérique du Nord veut presque dire en ce moment, pour un écrivain, revenir en Europe",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2020,
@@ -119015,11 +119251,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher": {
-          "extracted": "Prometeo",
-          "in_raw": true,
-          "status": "correct"
-        },
+        "publisher_rule_gap": "statement-bindings",
         "location": {
           "extracted": "New York",
           "in_raw": true,
@@ -119837,10 +120069,10 @@
     },
     {
       "page_id": 7053,
-      "title": "Georg Friedrich Händels Auferstehung",
+      "title": "Georg Friedrich Händels Auferstehung, 21. August 1741",
       "fields": {
         "title": {
-          "extracted": "Georg Friedrich Händels Auferstehung",
+          "extracted": "Georg Friedrich Händels Auferstehung, 21. August 1741",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -119850,7 +120082,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher": {
+          "extracted": "Edition S, Verlag der Österreichischen Staatsdruckerei",
+          "in_raw": true,
+          "status": "correct"
+        },
         "location": {
           "extracted": "Wien",
           "in_raw": true,
@@ -121738,10 +121974,10 @@
     },
     {
       "page_id": 7154,
-      "title": "Hugo von Hofmannsthal. Gedächtnisrede",
+      "title": "Hugo von Hofmannsthal. Gedächtnisrede zur Trauerfeier im Wiener Burgtheater",
       "fields": {
         "title": {
-          "extracted": "Hugo von Hofmannsthal. Gedächtnisrede",
+          "extracted": "Hugo von Hofmannsthal. Gedächtnisrede zur Trauerfeier im Wiener Burgtheater",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -122236,7 +122472,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "publisher": {
+          "extracted": "Festspielhaus-Gemeinde",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Salzburg",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 87,
           "in_raw": true,
@@ -122427,7 +122672,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "publisher": {
+          "extracted": "V. Porchet & Cie.",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Lausanne",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 140,
           "in_raw": true,
@@ -123187,7 +123441,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Leipzig",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 592,
           "in_raw": true,
@@ -124181,7 +124439,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Praha",
+          "in_raw": false,
+          "status": "false_positive"
+        }
       }
     },
     {
@@ -124307,7 +124569,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Leipzig",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -124520,8 +124786,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings"
+        "publisher": {
+          "extracted": "Verlag der 'Lustigen Blätter'",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Berlin",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -124626,11 +124900,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_false_negative": {
-          "detected_in_raw": "Verlag der Dichtergabe",
-          "note": "publisher found in raw but not in output"
+        "publisher": {
+          "extracted": "Verlag der Dichtergabe",
+          "in_raw": true,
+          "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Leipzig",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -124762,7 +125041,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Basel",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -124803,7 +125086,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Bielefeld/Leipzig",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -124884,7 +125171,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Stuttgart",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -124929,7 +125220,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Leipzig",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -124952,7 +125247,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Dresden",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -125116,11 +125415,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_false_negative": {
-          "detected_in_raw": "Philipp Reclam jun. Verlag",
-          "note": "publisher found in raw but not in output"
+        "publisher": {
+          "extracted": "Philipp Reclam jun. Verlag",
+          "in_raw": true,
+          "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Leipzig",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {

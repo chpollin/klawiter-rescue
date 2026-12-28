@@ -1,14 +1,14 @@
 {
   "algorithmVersion": "1.3",
   "artifacts": {
-    "candidates.json": "94cb28b04db4f44212a30fa011576995db9f694c0db09e7454b25cbb6cc35ac3",
+    "candidates.json": "34eabd200373c356d988fd25549ef998327663720a61a12586a8c2f43f181d27",
     "contested-claims.json": "cd1358a13695f10a408b76a167d054bacae6115c21af538e7bdbc24bed6cbc27",
-    "decisions.json": "5a9b1c527c9af75809c9632b48e695552b3b02b4db7c17dc454957c86914b6b2",
-    "earl.jsonld": "1a9737c2dc13e947c44433ba901794fb3377acc8f9273f9e1cf0f48180bb2cdc",
-    "provenance.jsonld": "7a8cc5be87c04e936b5c0ba67b0b0934451a4bba6c161c7318791b81ca08c1ba",
+    "decisions.json": "b393e2a591a829db8638b0f784d391d72d0b72bdc26a5915a12e4e0e46542560",
+    "earl.jsonld": "0cb835f8cc086297b11ca586e5324158ec2991134cb9776f7e8d213f62a6dd20",
+    "provenance.jsonld": "9587ea08abcc6af0a878d027e7f7e14bfb87007ab3fe96feb3c1345ec56090e4",
     "publishable-links.json": "625c7ea9bb41e1ae31168d570c6100b51514825dace1f367894e15ed1fac2fd6",
-    "review-queue.json": "177c7292d49e7f2e3bcf5e20a6a7c7e619a8662cb21ef4b8aca4128250c6edfe",
-    "validation-report.json": "9371a87b5fdcecbfd4f94c5e6339f6f2e51606b50e3597abc038eff26c5c68d6"
+    "review-queue.json": "e5a8dad32763999483b7b16d7cf9dbe70c5ecc34c7b66dab81dfca5d415c7e9f",
+    "validation-report.json": "f05968d2947a6a60b67fda263c058c9ea7579680554f36dce8cb78e65ce0116f"
   },
   "codeSha256": "85d5e25cdd9386505e861a387a06fcb0bf9cd9603d4af15abdb5c27ebdf7f7f0",
   "counts": {
@@ -35,9 +35,9 @@
   },
   "frontendArtifact": {
     "path": "docs/data/reconciliation.json",
-    "sha256": "ea670ca372e1003fa88b0082e24feb5d33481c368cb4324443f5a2f93ab72413"
+    "sha256": "40b58ab9ed13005da6786625a7a565db0c740de6672c4c78ec07ed9fea9c13db"
   },
-  "generatedAt": "2026-12-28T15:07:17.238017+00:00",
+  "generatedAt": "2026-12-28T17:34:54.879960+00:00",
   "inputs": {
     "agent-decisions": {
       "path": "data/reconciliation/agent-decisions.json",
@@ -49,7 +49,7 @@
     },
     "classified-source": {
       "path": "data/intermediate/04_classified.csv",
-      "sha256": "75f83e76fd8b6fa613c7a9b7b6a488e1e8913387c340b56842543fa66d8b56ab"
+      "sha256": "8a88b49283b292375bd76b5c389c1903202e6707391f35359e4df0907f5bf542"
     },
     "edition-modeling-decisions": {
       "path": "data/reconciliation/edition-modeling-decisions.json",
@@ -57,7 +57,7 @@
     },
     "editions": {
       "path": "data/output/editions/work-editions.jsonld",
-      "sha256": "7a7d1f3af48d5d5b6cd0139aa98107df3405d1ec2c64a3b531f4f7d19e06230c"
+      "sha256": "57ff67ac617175d91f5dd4361c17d686690f6c90565a19399e84ea3dfcd3013e"
     },
     "location-decisions": {
       "path": "data/reconciliation/location-decisions.json",

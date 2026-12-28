@@ -13,7 +13,11 @@ sys.path.insert(0, str(PROJECT_ROOT / "pipeline" / "print_volumes"))
 from lib.page_kinds import classify_wiki_page  # noqa: E402
 from lib.patterns import find_explicit_language, find_page_count  # noqa: E402
 from lib.publications import first_statement_span  # noqa: E402
-from p14_gate import LEAK_WORDS, published_data_leak_failures  # noqa: E402
+from p14_gate import (  # noqa: E402
+    LEAK_WORDS,
+    published_data_leak_failures,
+    shingle_hash,
+)
 
 
 def test_flat_jsonld_marks_llm_producers_and_historical_study_author() -> None:
@@ -24,21 +28,21 @@ def test_flat_jsonld_marks_llm_producers_and_historical_study_author() -> None:
     )
     by_id = {entry["sourcePageId"]: entry for entry in dataset["entries"]}
 
-    # Batch A1: LLM-filled values carry provenanceClass 'llm'. The parser itself reads the
-    # place of page 212 from "Bucureşti: Editura Ştiinţifică, 1996", so only its publisher is one.
+    # Batch A1: LLM-filled values carry provenanceClass 'llm'. The parser itself reads place
+    # and publisher of page 212 from "Bucureşti: Editura Ştiinţifică, 1996".
     p212 = by_id[212]
     prov212 = {
         item["provenanceField"]: item["provenanceClass"]
         for item in p212.get("fieldProvenance", [])
     }
-    assert prov212.get("publisher") == "llm"
+    assert prov212.get("publisher") == "regex"
     assert prov212.get("location") == "regex"
     assert prov212.get("year") == "regex"
-    prov853 = {
+    prov1167 = {
         item["provenanceField"]: item["provenanceClass"]
-        for item in by_id[853].get("fieldProvenance", [])
+        for item in by_id[1167].get("fieldProvenance", [])
     }
-    assert prov853.get("location") == "llm"
+    assert prov1167.get("location") == "llm"
 
     # Batch A2: all 535 historical-study pages carry schema:Book and Stefan Zweig as author.
     hist = [e for e in dataset["entries"] if e.get("entryType") == "historical-study"]
@@ -117,3 +121,9 @@ def test_published_data_leak_scan_catches_non_exempt_field_only() -> None:
     hits = published_data_leak_failures({"docs/data/sample.json": bad_doc}, pset)
     assert len(hits) == 1
     assert "docs/data/sample.json:publisher" in hits[0]
+
+    # A run pinned as Wiki text passes in the named file alone.
+    pins = {"docs/data/sample.json": frozenset({shingle_hash(words)})}
+    both = {"docs/data/sample.json": bad_doc, "docs/data/other.json": bad_doc}
+    hits = published_data_leak_failures(both, pset, wiki_excerpts=pins)
+    assert [h.split(":")[0] for h in hits] == ["docs/data/other.json"]

@@ -3299,7 +3299,7 @@
       "decisionId": "agent/person/Ahmet-Arpad/Q6082346",
       "decisionState": "proposed",
       "producer": "llm-agent",
-      "sourceOccurrences": 25
+      "sourceOccurrences": 32
     },
     "person/Alfredo Cahn": {
       "decisionId": "agent/person/Alfredo-Cahn/Q94791017",
@@ -3503,7 +3503,7 @@
       "decisionId": "agent/publisher/Eesti-Raamat/Q16413178",
       "decisionState": "proposed",
       "producer": "llm-agent",
-      "sourceOccurrences": 5
+      "sourceOccurrences": 6
     },
     "publisher/Fischer Taschenbuch": {
       "decisionId": "agent/publisher/Fischer-Taschenbuch/Q20088183",
@@ -3521,7 +3521,7 @@
       "decisionId": "agent/publisher/Flammarion/Q3117417",
       "decisionState": "proposed",
       "producer": "llm-agent",
-      "sourceOccurrences": 1
+      "sourceOccurrences": 0
     },
     "publisher/Gallimard": {
       "decisionId": "agent/publisher/Gallimard/Q273819",
@@ -3533,7 +3533,7 @@
       "decisionId": "agent/publisher/Herbert-Reichner-Verlag/Q122922233",
       "decisionState": "proposed",
       "producer": "llm-agent",
-      "sourceOccurrences": 9
+      "sourceOccurrences": 10
     },
     "publisher/Huaxia Chubanshe": {
       "decisionId": "agent/publisher/Huaxia-Chubanshe/Q1354419",
@@ -3545,13 +3545,13 @@
       "decisionId": "agent/publisher/Insel-Verlag/Q316015",
       "decisionState": "proposed",
       "producer": "llm-agent",
-      "sourceOccurrences": 19
+      "sourceOccurrences": 16
     },
     "publisher/Insel-Verlag": {
       "decisionId": "agent/publisher/Insel-Verlag-ab33e77c/Q316015",
       "decisionState": "proposed",
       "producer": "llm-agent",
-      "sourceOccurrences": 56
+      "sourceOccurrences": 69
     },
     "publisher/Kindler Verlag": {
       "decisionId": "agent/publisher/Kindler-Verlag/Q1741966",
@@ -3599,7 +3599,7 @@
       "decisionId": "agent/publisher/Philipp-Reclam-jun-Verlag/Q558781",
       "decisionState": "proposed",
       "producer": "llm-agent",
-      "sourceOccurrences": 6
+      "sourceOccurrences": 8
     },
     "publisher/Pushkin Press": {
       "decisionId": "agent/publisher/Pushkin-Press/Q18161302",
@@ -3611,13 +3611,13 @@
       "decisionId": "agent/publisher/S-Fischer-Verlag/Q481576",
       "decisionState": "proposed",
       "producer": "llm-agent",
-      "sourceOccurrences": 89
+      "sourceOccurrences": 87
     },
     "publisher/Schuster & Loeffler Verlag": {
       "decisionId": "agent/publisher/Schuster-Loeffler-Verlag/Q109497803",
       "decisionState": "proposed",
       "producer": "llm-agent",
-      "sourceOccurrences": 8
+      "sourceOccurrences": 7
     },
     "publisher/Skoglunds Bokförlag": {
       "decisionId": "agent/publisher/Skoglunds-Bokforlag/Q10670302",

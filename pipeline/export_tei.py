@@ -574,6 +574,16 @@ def _header(tei: ET.Element, meta: dict) -> None:
         f"Language model filling gaps the rules left, read from a cache frozen at "
         f"{frozen}, prompt sha256 {llm.get('promptSha256', '')}",
     )
+    # Links to the work index come from recorded decisions of LLM agents, not from the model
+    # that filled gaps, so they name a producer of their own.
+    _application(
+        app_info,
+        "klawiter-agents",
+        version,
+        "app-agents",
+        "LLM agents proposing links to the work index of Stefan Zweig Digital, "
+        "recorded in data/reconciliation/work-decisions.json",
+    )
     if meta.get("reviewedCase"):
         _application(
             app_info,
@@ -916,6 +926,33 @@ class Values:
             node.set("source", resolved.get(ptr, ptr))
 
 
+_BEFORE_COUNT_RE = re.compile(
+    r"(?<![\w/])(?<!Vol\. )(?:\(?(?:[ivxlcdm]+|[IVXLCDM]+|\d+)\)?/)+\Z"
+)
+_AFTER_COUNT_RE = re.compile(r"(?:p?/\(?\d+\)?)*p\b\.?")
+
+
+def extent_notation(text: str, start: int, end: int) -> str | None:
+    """The extent statement around a page count, as the source writes it
+    ("xii/268p.", page 2795; "51/(1)p.", page 2993)."""
+    after = _AFTER_COUNT_RE.match(text, end)
+    if not after:
+        return None
+    before = _BEFORE_COUNT_RE.search(text, 0, start)
+    return text[before.start() if before else start : after.end()]
+
+
+def _page_extent(rec: dict, evidence: list[dict]) -> str:
+    """The extent of a flat record in the notation of the source, else its number."""
+    text = rec.get("fullBibliographicEntry") or ""
+    for ev in evidence:
+        start, end = ev.get("textStart"), ev.get("textEnd")
+        if isinstance(start, int) and isinstance(end, int):
+            if notation := extent_notation(text, start, end):
+                return notation
+    return str(rec["pageCount"])
+
+
 def _publication_from_record(
     body: ET.Element,
     rec: dict,
@@ -980,7 +1017,7 @@ def _publication_from_record(
             extent,
             "measure",
             "pageCount",
-            str(rec["pageCount"]),
+            _page_extent(rec, evid.get("pageCount") or []),
             unit="page",
             quantity=str(rec["pageCount"]),
         )
@@ -1529,7 +1566,7 @@ def render_records(
                 name="sameWorkAs",
                 active=f"#{src.sid}",
                 passive=work_uri,
-                resp="#app-llm",
+                resp="#app-agents",
                 ana="#proposed",
             )
         for claim in sorted(

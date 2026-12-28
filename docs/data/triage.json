@@ -40,8 +40,7 @@
   },
   "165": {
    "detectable": {
-    "publisher": "Niemeyer Verlag",
-    "location": "Wien"
+    "publisher": "Niemeyer Verlag"
    }
   },
   "172": {
@@ -231,11 +230,6 @@
     "publisher": "Fredonia"
    }
   },
-  "1553": {
-   "detectable": {
-    "publisher": "Sidgwick & Jackson"
-   }
-  },
   "1556": {
    "detectable": {
     "publisher": "Peter Lang"
@@ -409,11 +403,6 @@
    "detectable": {
     "publisher": "Pushkin Press",
     "location": "London"
-   }
-  },
-  "1987": {
-   "detectable": {
-    "publisher": "Verlag der Stefan-Zweig-Gesellschaft"
    }
   },
   "1993": {
@@ -836,8 +825,7 @@
   },
   "2613": {
    "detectable": {
-    "publisher": "S. Fischer Verlag",
-    "location": "Zürich"
+    "publisher": "S. Fischer Verlag"
    }
   },
   "2621": {
@@ -847,8 +835,7 @@
   },
   "2622": {
    "detectable": {
-    "publisher": "Insel Verlag",
-    "location": "Wien"
+    "publisher": "Insel Verlag"
    }
   },
   "2624": {
@@ -905,19 +892,9 @@
     "translator": "J. Fontcuberta and A. Orzeszek"
    }
   },
-  "2795": {
-   "detectable": {
-    "publisher": "P. S. King & Sons"
-   }
-  },
   "2826": {
    "detectable": {
     "translator": "Marion Sonnenfeld"
-   }
-  },
-  "2860": {
-   "detectable": {
-    "location": "Salzburg"
    }
   },
   "2863": {
@@ -938,11 +915,6 @@
   "2882": {
    "detectable": {
     "publisher": "Residenz Verlag"
-   }
-  },
-  "2887": {
-   "detectable": {
-    "location": "Stuttgart"
    }
   },
   "2942": {
@@ -1052,11 +1024,6 @@
     "translator": "Ré Soupault"
    }
   },
-  "3278": {
-   "detectable": {
-    "publisher": "Philipp Reclam jun. Verlag"
-   }
-  },
   "3279": {
    "detectable": {
     "publisher": "Mercure de France"
@@ -1142,11 +1109,6 @@
   "3806": {
    "detectable": {
     "location": "Wien"
-   }
-  },
-  "3815": {
-   "detectable": {
-    "publisher": "Verlag des Allgemeinen Österreichischen Frauenvereins"
    }
   },
   "3816": {
@@ -1255,19 +1217,9 @@
     "publisher"
    ]
   },
-  "4358": {
-   "detectable": {
-    "translator": "Brita Edfeldt"
-   }
-  },
   "4382": {
    "detectable": {
     "translator": "Lavinia Mazzucchetti"
-   }
-  },
-  "4446": {
-   "detectable": {
-    "location": "London"
    }
   },
   "4470": {
@@ -1906,11 +1858,6 @@
     "translator": "Stefan Zweig"
    }
   },
-  "6779": {
-   "detectable": {
-    "location": "Berlin"
-   }
-  },
   "6782": {
    "detectable": {
     "publisher": "Fredonia\n\nCategory"
@@ -2041,19 +1988,14 @@
     "publisher": "Kunstgewerbeschule"
    }
   },
-  "7347": {
-   "detectable": {
-    "publisher": "Verlag der Dichtergabe"
-   }
+  "7326": {
+   "notInSource": [
+    "location"
+   ]
   },
   "7369": {
    "detectable": {
     "publisher": "November 1904"
-   }
-  },
-  "7378": {
-   "detectable": {
-    "publisher": "Philipp Reclam jun. Verlag"
    }
   },
   "7383": {

@@ -63661,7 +63661,7 @@
       "@id": "klawiter:edition/2751-1948-a",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1948]: British Publishers Guild, London'''",
-      "klawiter:pageCountRaw": "224p.",
+      "klawiter:pageCountRaw": "(ii)/224p.",
       "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 2751,

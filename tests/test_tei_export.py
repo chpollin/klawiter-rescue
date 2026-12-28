@@ -1,12 +1,13 @@
 """The TEI delivery profile: schema, pointers and provenance of page 212.
 
-Page 212 is a single-publication page whose place and publisher came from
-the language model and whose other values were read by rule, so one record
-carries both producers, a value from the page title and one from a category.
+Page 212 is a single-publication page whose values were read by rule, among
+them one from the page title and one from a category. The place of page 1167
+came from the language model, so its record carries both producers.
 """
 
 from __future__ import annotations
 
+import copy
 import re
 import sys
 from pathlib import Path
@@ -17,6 +18,7 @@ lxml_etree = pytest.importorskip("lxml.etree")
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
+import acceptance  # noqa: E402
 import export_tei  # noqa: E402
 
 SCHEMA = ROOT / "docs" / "schema" / "klawiter-tei.rng"
@@ -68,13 +70,30 @@ def test_each_value_names_its_producer_and_its_passage(doc) -> None:
     assert publisher.text == "Editura Ştiinţifică", (
         "the source spelling, not a normalised one"
     )
-    assert publisher.get("resp") == "#app-llm"
+    assert publisher.get("resp") == "#app-rules"
     assert imprint.find(f"{TEI}date").get("resp") == "#app-rules"
     seg = doc.find(f".//{TEI}seg[@{XML_ID}='{publisher.get('source')[1:]}']")
     assert seg.text == "Editura Ştiinţifică", "the passage is the value's own words"
     # Values from page metadata point to the title and the category of the source entry.
     assert doc.find(f".//{TEI}monogr/{TEI}title").get("source") == "#src-wiki-212-title"
     assert doc.find(f".//{TEI}textLang").get("source") == "#src-wiki-212-cat1"
+
+
+def test_a_value_from_the_language_model_names_it_beside_values_read_by_rule() -> None:
+    page = lxml_etree.fromstring(export_tei.serialize(export_tei.build([1167])))
+    imprint = page.find(f".//{TEI}imprint")
+    place = imprint.find(f"{TEI}pubPlace")
+    assert (place.text, place.get("resp")) == ("Nanjing", "#app-llm")
+    assert imprint.find(f"{TEI}date").get("resp") == "#app-rules"
+    seg = page.find(f".//{TEI}seg[@{XML_ID}='{place.get('source')[1:]}']")
+    assert seg.text == "Nanjing"
+
+
+def test_a_link_to_the_work_index_names_the_agents_that_proposed_it() -> None:
+    page = lxml_etree.fromstring(export_tei.serialize(export_tei.build([9])))
+    link = page.find(f".//{TEI}relation[@name='sameWorkAs']")
+    assert (link.get("resp"), link.get("ana")) == ("#app-agents", "#proposed")
+    assert page.find(f".//{TEI}application[@{XML_ID}='app-agents']") is not None
 
 
 def test_the_source_text_survives_whole_and_unread_text_stays_unmarked(doc) -> None:
@@ -146,7 +165,7 @@ def test_a_work_hub_gives_the_publications_its_entry_yields(kinds) -> None:
     assert work_rels[0].get("passive") == (
         "https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.133"
     )
-    assert work_rels[0].get("resp") == "#app-llm"
+    assert work_rels[0].get("resp") == "#app-agents"
     assert work_rels[0].get("ana") == "#proposed"
 
 
@@ -497,3 +516,25 @@ def test_new_publications_take_the_next_number_and_keep_the_old_ones() -> None:
         "klawiter:publication/7-1948-a": "SZDKLA.7.3",
         "klawiter:publication/8-undated-a": "SZDKLA.8.1",
     }
+
+
+def test_schema_parts_hold_every_item_and_show_a_late_fault(kinds, monkeypatch) -> None:
+    monkeypatch.setattr(acceptance, "PART_ITEMS", 2)
+    doc = copy.deepcopy(kinds)
+    items = [el for path in acceptance.LONG_LISTS for el in doc.find(path)]
+    seen = {
+        lxml_etree.tostring(el, with_tail=False)
+        for part in acceptance._schema_parts(doc)
+        for path in acceptance.LONG_LISTS
+        for el in part.find(path)
+    }
+    assert seen == {lxml_etree.tostring(el, with_tail=False) for el in items}
+
+    profile = acceptance._profile()
+    check = acceptance._schema_check("x", "x", "x", profile, doc)
+    assert check["status"] == "pass"
+    for path in acceptance.LONG_LISTS:
+        broken = copy.deepcopy(doc)
+        broken.find(path)[-1].set("unknown", "x")
+        check = acceptance._schema_check("x", "x", "x", profile, broken)
+        assert check["status"] == "fail", path

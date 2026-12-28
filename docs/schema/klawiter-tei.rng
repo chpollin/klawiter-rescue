@@ -76,6 +76,7 @@
       <value>#app-derivation</value>
       <value>#app-concordance</value>
       <value>#app-llm</value>
+      <value>#app-agents</value>
       <value>#app-editor</value>
     </choice>
   </define>
@@ -149,6 +150,7 @@
                   <value type="ID">app-derivation</value>
                   <value type="ID">app-concordance</value>
                   <value type="ID">app-llm</value>
+                  <value type="ID">app-agents</value>
                   <value type="ID">app-editor</value>
                 </choice>
               </attribute>
@@ -724,7 +726,7 @@
       <attribute name="name"><value>sameWorkAs</value></attribute>
       <attribute name="active"><data type="string"><param name="pattern">#src-wiki-[0-9]+</param></data></attribute>
       <attribute name="passive"><data type="string"><param name="pattern">https://gams\.uni-graz\.at/o:szd\.werkindex#SZDWRK\.[0-9]+</param></data></attribute>
-      <attribute name="resp"><value>#app-llm</value></attribute>
+      <attribute name="resp"><value>#app-agents</value></attribute>
       <attribute name="ana"><ref name="statePointer"/></attribute>
       <empty/>
     </element>

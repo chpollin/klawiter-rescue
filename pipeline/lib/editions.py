@@ -80,11 +80,12 @@ STANDARD_PAGE_COUNT_RE = re.compile(
     r"(?<!\()\b(\d+)(?:p?/\(\d+\))*p(?:\.|(?=[,;/\s]|$))"
 )
 # Prefatory pages counted apart before the numbered pages, in roman numerals or
-# unnumbered ("xi/237/(1)p.", page 892; "(4)/382p.", page 6416). They belong to
+# unnumbered ("xi/237/(1)p.", page 892; "(4)/382p.", page 6416; "(xii)/266p.",
+# page 3171). They belong to
 # the raw extent notation; the numbered count stays the arabic one. "Vol. I/"
 # names a volume, not prefatory pages.
 PREFATORY_PAGES_RE = re.compile(
-    r"(?:^|(?<=[\s.,;]))(?<!Vol\. )((?:(?:[ivxlcdm]+|[IVXLCDM]+|\(\d+\))/)+)\Z"
+    r"(?:^|(?<=[\s.,;]))(?<!Vol\. )((?:(?:\(?(?:[ivxlcdm]+|[IVXLCDM]+)\)?|\(\d+\))/)+)\Z"
 )
 PAREN_PAGE_COUNT_RE = re.compile(r"\((\d+)\)p\.")
 MALFORMED_PAGE_COUNT_RE = re.compile(r"\b(\d+)/(\d+)\)p\.")

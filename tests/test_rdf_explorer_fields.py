@@ -71,7 +71,7 @@ def test_field_route_partitions_pairs_and_matches_overview(tmp_path):
             origin, _, _, tei = fields.decode(data["codes"][field][index])
             assert (stages["origin"][origin], stages["tei"][tei]) == ("llm", "same")
     ids = data["pages"]["id"]
-    assert ids.index(175) in data["teiLlm"]["Verlag"]
+    assert ids.index(1167) in data["teiLlm"]["Ort"]
     # Page 208 is a layer page; its flat translator now comes from the first
     # publication by rule (wiki.md Finding 4), matching the TEI rule value.
     translator = fields.decode(data["codes"]["Übersetzer"][ids.index(208)])
@@ -83,9 +83,9 @@ def test_field_route_partitions_pairs_and_matches_overview(tmp_path):
 
     # Pages whose TEI publication comes from the flat record were compared.
     assert data["checks"]["teiCompared"] > 0
-    position = data["pages"]["id"].index(529)
-    publisher = fields.decode(data["codes"]["Verlag"][position])
-    assert (stages["origin"][publisher[0]], stages["evidence"][publisher[1]]) == (
+    position = data["pages"]["id"].index(1167)
+    place = fields.decode(data["codes"]["Ort"][position])
+    assert (stages["origin"][place[0]], stages["evidence"][place[1]]) == (
         "llm",
         "passage",
     )

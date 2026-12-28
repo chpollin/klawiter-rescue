@@ -42,6 +42,8 @@ from lib.publications import (
     first_publication_fields,
     first_statement_span,
     load_attested_places,
+    own_imprint,
+    stated_title,
     unbound_flat_fields,
 )
 from lib.value_spans import category_links, cleaned_form, raw_span
@@ -460,6 +462,11 @@ def process_entry(row, attested_places=None):
             }
         )
     else:
+        # The page holds one publication and its title is this publication's,
+        # so the wording of the text goes before a shortened page title.
+        if stated := stated_title(content, result["title"]):
+            result["title"] = remove_wiki_markup(stated[0])
+            contribution_title_span = stated[1]
         stmt_span = first_statement_span(content)
         page_count_found = None
         if stmt_span is not None:
@@ -549,6 +556,14 @@ def process_entry(row, attested_places=None):
     # describes another publication (a reprint, a translation, a note).
     result["unbound_fields"] = ""
     if scoped is None or scoped.get("headerless"):
+        # Place and publisher stand together in the page's own imprint; read
+        # apart, one came from a journal and the other from the book the
+        # article reviews (page 1543).
+        own = own_imprint(content) if scoped is None else None
+        if own:
+            result["publisher"] = own["publisher"]
+            result["location"] = own["places"][0]
+            spans.update({field: list(span) for field, span in own["spans"].items()})
         unbound = unbound_flat_fields(content, result)
         letter_categories = [
             category

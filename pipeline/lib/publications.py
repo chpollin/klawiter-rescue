@@ -30,7 +30,13 @@ import re
 from difflib import SequenceMatcher
 from pathlib import Path
 
-from lib.citations import Citation, read_citations
+from lib.citations import (
+    ISSUE_RE,
+    PAGES_RE,
+    Citation,
+    article_title,
+    read_citations,
+)
 from lib.config import LOCATIONS_JSON
 from lib.editions import (
     BODY_IMPRINT_RE as _BODY_IMPRINT_RE,
@@ -48,6 +54,7 @@ from lib.editions import (
     SLASH_PAGE_COUNT_RE,
     STANDARD_PAGE_COUNT_RE,
     HeaderFields,
+    Imprint,
     _continues_imprint,
     extent_statement,
     parse_header_line,
@@ -67,17 +74,20 @@ from lib.editions import (
 )
 from lib.encoding import source_value, unescape_dump_quotes
 from lib.patterns import (
+    _TRANSLATOR_NAME_RE,
     ABSENCE_MARKS,
     BRACKET_KNOWN_RE,
     BRACKET_PLACE_RE,
     CATEGORY_LANGUAGE_RE,
     CORPORATE_SUFFIXES,
+    LOCATION_RE,
     clean_location,
     credited_name,
     extract_language_from_title,
     extract_translator,
     find_explicit_language,
     location_from_header,
+    publisher_shape_ok,
 )
 from lib.value_spans import (
     category_gap,
@@ -160,8 +170,11 @@ _EXTENT_RE = re.compile(r"(?<!\()\b(\d+)(?:p?/\((\d+)\))?p(?:\.|(?=[,;/\s]|$))")
 _UNNUMBERED_RE = re.compile(r"(?:/|^)\(?(\d+)\)p(?:\.|(?=[,;/\s]|$))")
 _VOLUME_UNNUMBERED_RE = re.compile(r"/\((\d+)\)")
 _EDITION_STATEMENT_RE = re.compile(
-    r"\b((?:\d{1,2}(?:st|nd|rd|th)|New|Newly|Revised)(?:\s+[a-z]+){0,2}\s+edition)\b"
+    r"\b((?:\d{1,2}(?:st|nd|rd|th)|lst|New|Newly|Revised)"
+    r"(?:\s+[a-z]+){0,2}\s+edition)\b"
 )
+# What kind of edition it is, read where the block numbers none.
+_EDITION_KIND_RE = re.compile(r"\b((?:Licensed|Special)\s+edition)\b")
 # "Sereis" is the source's misspelling of the label on page 3772.
 _SERIES_LABEL_RE = re.compile(r"\[\s*(?:Series|Sereis)\s*:")
 _SERIES_LABEL_PREFIX_RE = re.compile(r"^(?:Series|Sereis)\s*:\s*")
@@ -408,6 +421,9 @@ def _clean_publisher(raw: str | None) -> str | None:
     if not raw:
         return None
     cleaned = _TRAILING_DASH_RE.sub("", _flat(raw))
+    # "Shtëpia Botuese "8 Nëntori", 1989, Tiranë" repeats the year of the
+    # header behind the publisher (page 5308).
+    cleaned = re.sub(r",\s*(?:1[89]|20)\d\d$", "", cleaned)
     if (
         not cleaned
         or _DATE_SEGMENT_RE.match(cleaned)
@@ -428,6 +444,13 @@ def _split_imprint(
     undecided is reported as a review flag.
     """
     imprints, run_places = resolve_imprints(fields, attested)
+    # "Tartin Editionen / Salzburg & Paris" sets the places behind a slash
+    # (page 2860).
+    if len(imprints) == 1 and not imprints[0].place and imprints[0].publisher:
+        head, slash, tail = imprints[0].publisher.rpartition(" / ")
+        names = [_flat(name) for name in tail.split("&")]
+        if slash and all(name in attested for name in names):
+            imprints, run_places = [Imprint(head, None, True)], names
     segments = [_flat(part) for part in (fields.imprint or "").split(",")]
     segments = [segment for segment in segments if segment]
     # A film header can set its broadcast date where an imprint names the
@@ -459,6 +482,11 @@ def _split_imprint(
             ),
         }
     return (publishers[0] if publishers else None), places, pairs, flag
+
+
+_VOLUME_HOST_RE = re.compile(
+    r"\A\s*\\?[\"“][^\n]+?\\?[\"”] in Stefan Zweig\. \'\'(.+?)\'\'"
+)
 
 
 def _title(block_body: str) -> tuple[str, tuple[int, int]] | None:
@@ -741,10 +769,61 @@ _HISTORY_BEFORE_IN_RE = re.compile(
 )
 
 
-def _container(block_body: str) -> tuple[dict, dict] | None:
+# The brackets directly after a periodical's title: a translation of the title,
+# then the place ("''Al-Sharq al-awsaṭ'' [The Middle East] [London] No. 13482",
+# page 4500).
+_CONTAINER_NOTES_RE = re.compile(r"(?:\s*\[[^\[\]\n]+\])+")
+_CONTAINER_NOTE_RE = re.compile(r"\[([^\[\]\n]+)\]")
+# The issue and the pages follow within the statement of the article, which a
+# sentence break after a bracket, a page number or a year closes.
+_ARTICLE_END_RE = re.compile(r"(?<=[\]\d)])\.(?=\s|$)|\n")
+
+
+def _article_parts(text: str, at: int, attested: set[str]) -> dict[str, tuple]:
+    """Spans of place, issue and pages behind the title of a periodical."""
+    spans: dict[str, tuple] = {}
+    notes = _CONTAINER_NOTES_RE.match(text, at)
+    if not notes:
+        return spans
+    place = list(_CONTAINER_NOTE_RE.finditer(text, at, notes.end()))[-1]
+    names = [_flat(name) for name in place.group(1).split("/")]
+    if not all(name in attested for name in names):
+        return spans
+    spans["place"] = place.span(1)
+    end = _ARTICLE_END_RE.search(text, notes.end())
+    stop = end.start() if end else len(text)
+    pages = PAGES_RE.search(text, notes.end(), stop)
+    issue = ISSUE_RE.search(text, notes.end() - 1, pages.start() if pages else stop)
+    # Another host or an imprint between them belongs to another statement.
+    between = text[notes.end() : (pages or issue).start()] if pages or issue else ""
+    if (
+        "''" in between
+        or "[[" in between
+        or re.search(r"(?<=[^\W\d_]): ", _BRACKET_RE.sub("", between))
+    ):
+        return spans
+    if issue:
+        spans["issue"] = issue.span("issue")
+    if pages:
+        spans["pages"] = pages.span("pages")
+    return spans
+
+
+# A heading over the reviews of a book, whose newspapers are no container of the
+# book ("Review of this volume:", page 3009; "Reviews/Interview of the 2011
+# German version", page 1642).
+_REVIEWS_HEADING_RE = re.compile(r"^[ \t']*Reviews?\b[^\n]{0,60}$", re.MULTILINE)
+
+
+def _container(
+    block_body: str, attested: set[str] = frozenset()
+) -> tuple[dict, dict] | None:
     """Journal, place, issue and pages of an article-shaped publication, and
     the spans they were read from."""
     block_body = publication_statement(block_body)
+    reviews = _REVIEWS_HEADING_RE.search(block_body)
+    if reviews:
+        block_body = block_body[: reviews.start()]
     see_cut = _SEE_BOUNDARY_RE.search(block_body)
     if see_cut:
         block_body = block_body[: see_cut.start()]
@@ -765,6 +844,10 @@ def _container(block_body: str) -> tuple[dict, dict] | None:
         for index, part in enumerate(("place", "issue", "pages"), start=1):
             container[part] = _flat(tail.group(index))
             spans[part] = tail.span(index)
+    else:
+        for part, span in _article_parts(block_body, match.end(), attested).items():
+            container[part] = _flat(block_body[slice(*span)])
+            spans[part] = span
     return container, spans
 
 
@@ -832,13 +915,21 @@ def _credit_readings(text: str) -> list[tuple[dict, dict]]:
         elif label in _AUTHOR_LABELS:
             role = "author"
         else:
-            if len(tokens) > 8 or tokens[0] in _CREDIT_STOP_TOKENS:
+            if len(tokens) > 12 or tokens[0] in _CREDIT_STOP_TOKENS:
                 continue
             if not tokens[0][:1].isupper():
                 continue
             lowered = label.lower()
             role = next((role for stem, role in _ROLE_STEMS if stem in lowered), None)
-            if role is None:
+            # "Edited with introductions, copious notes, translations, and an
+            # appendix by" (page 1969) names the editor.
+            if lowered.startswith("edited with") and "translated" not in lowered:
+                role = "editor"
+            # A long wording around an illustration describes a picture ("Page
+            # 64 contains a photograph of an illustration by", page 3795).
+            if role is None or (role == "illustrator" and len(tokens) > 8):
+                continue
+            if role == "editor" and _in_series_bracket(text, match.start()):
                 continue
         chained = _CHAINED_CREDIT_RE.match(text, match.end())
         if chained:
@@ -873,7 +964,84 @@ def _credit_readings(text: str) -> list[tuple[dict, dict]]:
                 "creditLabel": match.span(1),
             },
         )
+        if text.startswith(name, match.end()):
+            second = _SECOND_CREDIT_RE.match(text, match.end() + len(name))
+            if second and (second_name := credited_name(text, second.end())):
+                second_label = _flat(second.group(1))
+                second_role = next(
+                    (r for stem, r in _ROLE_STEMS if stem in second_label.lower()), None
+                )
+                if second_role:
+                    add(
+                        {
+                            "role": second_role,
+                            "name": second_name,
+                            "creditLabel": second_label,
+                        },
+                        {
+                            "name": _name_region(text, second.end(), second_name),
+                            "creditLabel": second.span(1),
+                        },
+                    )
+            for further, span in _further_names(text, match.end() + len(name)):
+                add(
+                    {"role": role, "name": further, "creditLabel": label},
+                    {"name": span, "creditLabel": match.span(1)},
+                )
     return readings
+
+
+def _in_series_bracket(text: str, at: int) -> bool:
+    """Whether a credit stands in the bracket of a series, which has editors of
+    its own ("226p. [New Yorker Studien … Edited by Joseph Strelka. 7]", page
+    2141).
+
+    That bracket follows the end of a statement. One directly behind a title
+    is a gloss and names the people of the title ("Bal'zak [Balzac. … Edited
+    by E. Zaks]", page 2991; "Orient [Haifa. Edited by …]", page 2312).
+    """
+    line = text[text.rfind("\n", 0, at) + 1 : at]
+    opened = line.rfind("[")
+    return (
+        opened > line.rfind("]")
+        and bool(line[opened + 1 :].strip())
+        and bool(re.search(r"(?:[.()\d]|Illustrated)\s*$", line[:opened]))
+    )
+
+
+# "… with a new Introduction by Leon Botstein" (page 495).
+_SECOND_CREDIT_RE = re.compile(r"\s+(?:with|and)\s+(an?\s[^.,;\[\]\n]{3,40}?\bby)\s+")
+# A credit that lists its people sets commas between them and closes the clause
+# after the last ("Translated by Heitor Moniz, Faustino Nascimento, Aurelia
+# Pinheiro.", page 4395; "… Yuan Lin et al.", page 405).
+_NAME_SEPARATOR_RE = re.compile(r",[ \t]+(?:and[ \t]+)?|[ \t]+and[ \t]+")
+_LISTED_NAME_RE = re.compile(r"[^\W\d_a-zß-ÿ]\S*(?:[ \t]+\S+){1,8}")
+_NAME_LIST_END_RE = re.compile(r"[ \t]*(?:,?[ \t]*et al\b|[.;\[(\])]|$)", re.MULTILINE)
+
+
+def _further_names(text: str, start: int) -> list[tuple[str, tuple[int, int]]]:
+    """The people a credit lists after the first, each with its span.
+
+    A list counts only as a whole: every member has the shape of a full name
+    and the clause ends after the last. One name after a bare comma is none,
+    because an affiliation or a place stands there too ("Harry Zohn, Brandeis
+    University", page 1586; "Inter Nationes, Bad Godesberg", page 4118).
+    """
+    names = []
+    listed = False
+    while separator := _NAME_SEPARATOR_RE.match(text, start):
+        name = _TRANSLATOR_NAME_RE.match(text, separator.end())
+        if not name:
+            return []
+        value = name.group(1)
+        if not _LISTED_NAME_RE.fullmatch(value) or " by " in value:
+            return []
+        listed = listed or "and" in separator.group(0) or value.endswith(" et al")
+        names.append((_flat(value), name.span(1)))
+        start = name.end(1)
+    if len(names) < 2 and not listed:
+        return []
+    return names if _NAME_LIST_END_RE.match(text, start) else []
 
 
 # The source's mark of a doubtful attribution right after a name ("Translated
@@ -1415,6 +1583,7 @@ def _build_publication(
     attested: set[str],
     display,
     part: int = 0,
+    page_title: str = "",
 ) -> dict:
     """One publication record, built only from its own source block.
 
@@ -1477,6 +1646,11 @@ def _build_publication(
     _put(publication, "year", edition.get("schema:datePublished"), int)
     _put(publication, "yearRaw", edition.get("klawiter:yearRaw"))
     title = _title(masked_body)
+    # '"Maria Stuart" in Stefan Zweig. ''Maria Stuart * Marie Antoinette. Zwei
+    # Romane'' (page 4098) opens with a part; the page describes the volume.
+    host = _VOLUME_HOST_RE.search(masked_body)
+    if title and host and _folded(host.group(1)) == _folded(page_title):
+        title = _flat(host.group(1)), host.span(1)
     if title:
         _put(publication, "title", title[0])
         regions[("title",)] = at_body(title[1])
@@ -1534,8 +1708,10 @@ def _build_publication(
     for index, (_, spans) in enumerate(readings):
         for key, span in spans.items():
             regions[("credits", index, key)] = at_body(span)
-    for key, reader in (("container", _container), ("online", _online)):
-        read = reader(masked_body)
+    for key, read in (
+        ("container", _container(masked_body, attested)),
+        ("online", _online(masked_body)),
+    ):
         if read:
             _put(publication, key, read[0])
             for part_key, span in read[1].items():
@@ -1571,10 +1747,13 @@ def _source_slice(block: str, start: int, end: int, display) -> dict:
 # What follows an edition statement that dates it: ", 1945", " of 1936", a
 # bracketed extent before the year ("5th edition [116p.], 2000", page 675), or
 # an imprint closing the same clause ("23rd edition, Éditions Grasset, Paris,
-# 2004", page 675). A sentence break or semicolon ends the clause.
+# 2004", page 675). A sentence break or semicolon ends the clause. After a colon
+# the statement introduces a whole description ("2nd edition: Computer File
+# Online Resource. 438p. 1999", page 405).
 _EDITION_DATE_RE = re.compile(
     r"\s*(?:,|:|\bof\b|\bin\b)?\s*(?:\[[^\[\]\n]*\]\s*,?\s*)?\(?(\d{4})\b"
     r"|,(?:[^;.\n]|\.(?=\S)){0,80}?\b(\d{4})\b"
+    r"|:[^;\n]{0,80}?\b(\d{4})\b"
 )
 
 
@@ -1592,12 +1771,16 @@ def _edition_statement(
     without_brackets = _BRACKET_RE.sub(lambda m: " " * len(m.group(0)), block_body)
     for match in _EDITION_STATEMENT_RE.finditer(without_brackets):
         dated = _EDITION_DATE_RE.match(block_body, match.end())
-        if dated and (dated.group(1) or dated.group(2)) != str(year):
+        if dated and next(filter(None, dated.groups())) != str(year):
             # The reprint history starts here; what follows lists later
             # printings ("2nd edition 1936. … 3rd edition. 370p. 1938").
             return None
-        return _flat(match.group(1)), match.span(1)
-    return None
+        # The source types the figure one as a small letter on some pages
+        # ("*lst edition. 17,000 copies. 1952", page 33).
+        statement = re.sub(r"^lst\b", "1st", _flat(match.group(1)))
+        return statement, match.span(1)
+    kind = _EDITION_KIND_RE.search(without_brackets)
+    return (_flat(kind.group(1)), kind.span(1)) if kind else None
 
 
 def imprint_publisher(text: str, attested_places: set[str]) -> str | None:
@@ -1722,9 +1905,12 @@ def first_publication_fields(
 # described publication stands in, read before any reprint list, translations
 # section, review list, note or cross-reference that follows it.
 _STATEMENT_SKIP_RE = re.compile(
-    r"^\s*(?:\[{1,2}Category:|\{\{DEFAULTSORT|</?lst\b|__[A-Z]+__\s*$|<!--|$)",
+    r"^\s*(?:\[{1,2}Category:|\{\{DEFAULTSORT|</?lst\b[^>\n]*>?\s*$|__[A-Z]+__\s*$"
+    r"|<!--|$)",
     re.IGNORECASE,
 )
+# The list tag stands on the line of its first item on some pages (page 2352).
+_LIST_TAG_RE = re.compile(r"^\s*<lst\b[^>\n]*>\s*", re.IGNORECASE)
 # A line that only labels what follows: a bold label ("'''Volume:'''",
 # "'''English'''", "'''Printed in'''"), a wiki heading ("===German===") or the
 # bracket of an original title alone ("[Joseph Fouché. Bildnis eines
@@ -1763,28 +1949,96 @@ _UNDATED_NO_IMPRINT_RE = re.compile(
 )
 
 
-def first_statement_span(text: str) -> tuple[int, int] | None:
-    """Raw character span (start, end) of _first_statement(text) in text."""
+def _statement_lines(text: str) -> list[tuple[int, int, str]]:
+    """Start, end and wording of each line of the first statement of a page.
+
+    A label, heading or header joins the line after it, and a line ending in
+    "in" joins the first item it introduces, one item and no more: the items
+    after it are further printings, not the described publication.
+    """
     lines: list[tuple[int, int, str]] = []
     offset = 0
     for line_with_end in text.splitlines(keepends=True):
         line = line_with_end.rstrip("\r\n")
         if not _STATEMENT_SKIP_RE.match(line):
-            lines.append((offset, offset + len(line), line))
+            tag = _LIST_TAG_RE.match(line)
+            lead = tag.end() if tag else 0
+            lines.append((offset + lead, offset + len(line), line[lead:]))
         offset += len(line_with_end)
-    if not lines:
-        return None
-    start = lines[0][0]
-    end = lines[0][1]
-    last = lines[0][2]
-    index = 1
-    while index < len(lines) and (
-        _STATEMENT_LABEL_RE.match(last) or _STATEMENT_CONTINUES_RE.search(last)
+    count = min(1, len(lines))
+    while 0 < count < len(lines) and (
+        _STATEMENT_LABEL_RE.match(lines[count - 1][2])
+        or _STATEMENT_CONTINUES_RE.search(lines[count - 1][2])
     ):
-        end = lines[index][1]
-        last = lines[index][2]
-        index += 1
-    return start, end
+        count += 1
+    return lines[:count]
+
+
+def first_statement_span(text: str) -> tuple[int, int] | None:
+    """Raw character span (start, end) of _first_statement(text) in text."""
+    lines = _statement_lines(text)
+    return (lines[0][0], lines[-1][1]) if lines else None
+
+
+# A bracket or a colon at the end of a stated title is not part of it
+# ("Sytë e vëllait të përjetshëm. [Prozë]", page 5483).
+_TITLE_TAIL_RE = re.compile(r"\s*(?:\[[^\[\]]*\]|:)\s*$")
+
+
+# An article whose printings follow as a list ('"Das Genie einer Nacht, …" in:',
+# page 2478).
+_LISTED_ARTICLE_RE = re.compile(r'\s*\\?["“]([^\n]+?)\\?["”]\s+in:?[ \t]*(?:\n|\Z)')
+
+
+def _folded(title: str) -> str:
+    return " ".join(re.findall(r"\w+", title)).casefold()
+
+
+def stated_title(text: str, page_title: str) -> tuple[str, tuple[int, int]] | None:
+    """The title of the first statement where the page title cuts it short.
+
+    The wiki titles a page "Zwischen den Völkern" whose text states "Zwischen
+    den Völkern. Aufzeichnungen und Dokumente aus den Jahren 1914-1919" (page
+    3299). Only a title that begins with the page title is read.
+    """
+    statement = first_statement_span(text)
+    short = _folded(page_title)
+    if statement is None or not short:
+        return None
+    start = statement[0]
+    line = text[start : statement[1]]
+    article = article_title(line)
+    if article:
+        spans = [article[0]]
+    elif listed := _LISTED_ARTICLE_RE.match(line):
+        spans = [listed.span(1)]
+    else:
+        spans = [
+            match.span(match.lastindex) for match in _TITLE_ITALIC_RE.finditer(line)
+        ]
+    for left, right in spans:
+        while tail := _TITLE_TAIL_RE.search(line, left, right):
+            right = tail.start()
+        # "(Was Sammler sagen. Ergebnisse einer Rundfrage …)", page 3979.
+        if line[left] == "(" and line.find(")", left) == right - 1:
+            left, right = left + 1, right - 1
+        title = line[left:right]
+        # A first inner quote that closes one ends the title before it.
+        inner = re.search(r'\\?["”]', title)
+        if (
+            inner
+            and inner[0] != "”"
+            and re.search(r"(?:^|[\s(])$", title[: inner.start()])
+        ):
+            inner = None
+        if (
+            not inner
+            and "\n" not in title
+            and len(title) <= 300
+            and _folded(title).startswith(short + " ")
+        ):
+            return _flat(title), (start + left, start + right)
+    return None
 
 
 _SOURCE_CITATION_SPLIT_RE = re.compile(r"(?<=\.)\s+Source:\s+")
@@ -1793,28 +2047,126 @@ _SOURCE_CITATION_SPLIT_RE = re.compile(r"(?<=\.)\s+Source:\s+")
 def _first_statement(text: str) -> str:
     """The lines of the first statement of a page.
 
-    A label, heading or header joins the line after it, and a line ending in
-    "in" joins the first item it introduces, one item and no more: the items
-    after it are further printings, not the described publication. A line
-    after the statement is not read, because author and list pages set one
-    item per line without a blank line between them (page 2542). A trailing
+    A line after the statement is not read, because author and list pages set
+    one item per line without a blank line between them (page 2542). A trailing
     "Source: ..." citation names the original work rather than this edition
     (page 1660).
     """
-    lines = [line for line in text.splitlines() if not _STATEMENT_SKIP_RE.match(line)]
-    if not lines:
-        return ""
-    statement = [lines[0]]
-    index = 1
-    while index < len(lines) and (
-        _STATEMENT_LABEL_RE.match(statement[-1])
-        or _STATEMENT_CONTINUES_RE.search(statement[-1])
-    ):
-        statement.append(lines[index])
-        index += 1
-    joined = "\n".join(statement)
+    joined = "\n".join(line for _, _, line in _statement_lines(text))
     source_cut = _SOURCE_CITATION_SPLIT_RE.search(joined)
     return joined[: source_cut.start()] if source_cut else joined
+
+
+# What the first statement says about another publication starts here: a later
+# printing (page 908), the book a review discusses (page 3545), a source or a
+# cross-reference (pages 1497, 1345).
+_OTHER_PUBLICATION_RE = re.compile(
+    r"\b(?:Repri?nt(?:ed)?\b|[Rr]eviews? of\b|See\b|Published (?:format|as)\b|"
+    r"Source:|Printed simultaneously|plagiari[sz]ed from|Later\b)"
+    r"|\b\d+(?:st|nd|rd|th) (?:edition|printing)\b[:,]"
+)
+# An article stands in a periodical or a set whose bracket names its place and
+# goes on with the issue ("in ''Free World'' [New York], 4 December 1942", page
+# 7007). An imprint further on belongs to a book the text mentions.
+_PERIODICAL_RE = re.compile(
+    r"(?:^\s*|\bin\s*:?\s*)(?:''(?:(?!'')[^\n])+''|\[\[[^\]\n]+\]\])"
+    r"\s*\[[^\[\]\n]+\]\s*,",
+    re.MULTILINE,
+)
+_INNER_BRACKET_RE = re.compile(r"\[([^\[\]\n]*)\]")
+# A date where the publisher would stand ("Premiere: Burgtheater, 6 November
+# 1926") is none.
+_MONTH_RE = re.compile(
+    r"\b(?:January|February|March|April|May|June|July|August|September|October|"
+    r"November|December|Jan(?:uar|vier)|Februar|März|Mai|Juni|Juli|Oktober|Dezember)$"
+)
+_PLACE_WORD_RE = re.compile(
+    r"(?:[^\W\d_a-zà-ÿ][^\s]*|[^\W\d_][’'ʿʾ]\S+|a[mn]|der|de[ils]?|d[oa]s?|in|la|le|les|"
+    r"im|ob|on|sur|und|upon|y|e|et|al\.|/)$"
+)
+
+
+def _bracketless(statement: str) -> str:
+    """The statement with its brackets blanked in place, except a bracket that
+    holds an imprint and nothing else ("[München: Heller Verlag 1936]", page
+    4001)."""
+
+    def blank(match: re.Match[str]) -> str:
+        imprint = _LOOSE_IMPRINT_RE.match(match.group(0), 1)
+        if (
+            imprint
+            and imprint.end() >= match.end() - match.start() - 2
+            and LOCATION_RE.match(imprint.group(1))
+        ):
+            return match.group(0).replace("[", "\x01").replace("]", "\x02")
+        return " " * len(match.group(0))
+
+    previous = None
+    while previous != statement:
+        previous, statement = statement, _INNER_BRACKET_RE.sub(blank, statement)
+    return statement.replace("\x01", "[").replace("\x02", "]")
+
+
+def own_imprint(text: str) -> dict | None:
+    """Publisher and places of the publication a headerless page describes.
+
+    It is the first "Place: Publisher, YEAR" of the first statement that no
+    bracket encloses and nothing about another publication precedes. Returned
+    are the values and their raw spans in text.
+    """
+    lines = _statement_lines(text)
+    if not lines:
+        return None
+    start = lines[0][0]
+    statement = _bracketless(text[start : lines[-1][1]])
+    other = _OTHER_PUBLICATION_RE.search(statement, 1)
+    if other:
+        statement = statement[: other.start()]
+    periodical = _PERIODICAL_RE.search(text[start : lines[-1][1]])
+    readings = []
+    for match in _BODY_IMPRINT_RE.finditer(statement):
+        publisher, places = _imprint_chain(match.group("chain"))
+        at = match.start("chain") + match.group("chain").find(": ") + 1
+        readings.append(
+            (match.start("chain"), publisher, places, (at, match.end("chain")))
+        )
+    for pattern in (_LOOSE_IMPRINT_RE, _UNDATED_NO_IMPRINT_RE):
+        for match in pattern.finditer(statement):
+            readings.append(
+                (
+                    match.start(1),
+                    _flat(match[2]).rstrip(" ,("),
+                    [_flat(match[1])],
+                    match.span(2),
+                )
+            )
+    readings = [
+        reading
+        for reading in readings
+        if reading[1]
+        and not (periodical and periodical.start() < reading[0])
+        and publisher_shape_ok(reading[1])
+        and not _MONTH_RE.search(reading[1])
+        and not _EXTENT_RE.search(reading[1])
+        and all(_PLACE_WORD_RE.match(w) for p in reading[2] for w in p.split())
+    ]
+    if not readings:
+        return None
+    # The widest reading at the first position: "Kultura / Nova Makedonija"
+    # before "Kultura" (page 1814).
+    at, publisher, places, span = min(readings, key=lambda r: (r[0], -len(r[1])))
+    # The period of "St. Gallen" is no sentence end (page 5051).
+    saint = re.search(r"\bSt\. $", statement[:at])
+    if saint:
+        at, places = saint.start(), [f"St. {places[0]}", *places[1:]]
+    return {
+        "publisher": publisher,
+        "places": places,
+        "spans": {
+            "publisher": (start + span[0], start + span[1]),
+            "location": (start + at, start + span[0]),
+        },
+    }
 
 
 # Legal forms a body imprint sets after the publisher's name.
@@ -1834,10 +2186,10 @@ def statement_bindings(text: str) -> dict:
     """The places, publishers and translator a rule reads from the first
     statement of a page without a publication header.
 
-    A place is bound where it is the place of a header, of a "Place:
-    Publisher, YEAR" imprint or of a place bracket, or stands as a word in the
+    A place is bound where it is the place of a header, of the page's own
+    imprint (own_imprint) or of a place bracket, or stands as a word in the
     bracket after a container title; a publisher where it is the publisher of
-    a header or an imprint; a translator where a translation credit of the
+    a header or the own imprint; a translator where a translation credit of the
     statement names it.
     """
     statement = _first_statement(text)
@@ -1856,17 +2208,10 @@ def statement_bindings(text: str) -> dict:
     places += [
         clean_location(match.group(1)) for match in BRACKET_PLACE_RE.finditer(statement)
     ]
-    for match in _BODY_IMPRINT_RE.finditer(statement):
-        publisher, chain_places = _imprint_chain(match.group("chain"))
-        places += chain_places
-        if publisher:
-            publishers.append(publisher)
-    for match in _LOOSE_IMPRINT_RE.finditer(statement):
-        places.append(_flat(match.group(1)))
-        publishers.append(_flat(match.group(2)))
-    for match in _UNDATED_NO_IMPRINT_RE.finditer(statement):
-        places.append(_flat(match.group(1)))
-        publishers.append(_flat(match.group(2)))
+    own = own_imprint(text)
+    if own:
+        places += own["places"]
+        publishers.append(own["publisher"])
     return {
         "statement": statement,
         "places": _unique(places),
@@ -2162,6 +2507,7 @@ def build_page_publications(
                     attested_places,
                     display,
                     part,
+                    page_title,
                 ),
             )
         )

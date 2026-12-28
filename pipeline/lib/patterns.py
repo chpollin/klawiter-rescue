@@ -861,7 +861,28 @@ def find_page_count(text):
     return None
 
 
+# What follows the people of a credit without a sentence break: a second
+# credit ("Eden and Cedar Paul with a new Introduction by Leon
+# Botstein", page 495), the body the work was done for (page 1435), a topic
+# (page 358), or the next sentence after an initial or a doubled blank (pages
+# 877, 1925).
+_CREDIT_TAIL_RE = re.compile(
+    r"\s+(?:with|and)\s+an?\s.*|\s+(?:for the|of earlier)\s.*|\s+about\s.*"
+    r"|\.\s+(?:Cover|Art editor|Artistic|Illustrated|Edited|Foreword|Afterword|Preface)\b.*",
+    re.DOTALL,
+)
+
+
 def credited_name(text, start):
+    """The people credited at ``start`` without what the clause adds to them."""
+    name = _credited_wording(text, start)
+    if name is None:
+        return None
+    name = _CREDIT_TAIL_RE.sub("", name).strip()
+    return name if len(name) >= 3 else None
+
+
+def _credited_wording(text, start):
     """Read the person name credited at ``start``, the position after a 'by'.
 
     Shared by the flat translator scalar and the publication-scoped credit
