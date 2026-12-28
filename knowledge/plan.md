@@ -97,9 +97,6 @@ Measurement design, second correction
 - Before the human round, run `p13_review.py --fix-rule` again, because every later change of code in the hashed closure invalidates the fixed classes.
 - Still open: the review mode of the desk presents each reviewer's queue in the order of `review-protocol.json`, hides a reviewer's earlier decision on a repeat showing, posts it as a repeat and never marks it as one; `p14_gate.py` pins the protocol among the frozen samples; the disagreements of the segmentation benchmark are shown in a seeded order.
 
-Reviewable workbench
-- Reached on 2026-10-24 (fffcb29), see the status tracker.
-
 One record desk and the sitemap
 - The operator decided on 2026-10-24 that one card view holds print objects and wiki records, replaces the wiki catalogue locally and carries the review of both sources, and that the sitemap becomes Overview, Records and Documentation ([Governance](governance.md), Operator principles).
 - Increments in order: (1) Documentation joining the Data and About pages, help as a dialog, the imprint in the footer, start-page clarity, and a local page check tool that shows a PDF page beside every line and value read from it; (2) the record desk with print and wiki cards in one design; (3) the review of wiki values in the desk, where a person's decision becomes a patch that confirms the value with the producer person, which also gives the end-to-end proof of a human patch through canonical graphs, frontend and exports; (4) Explore as an arrangement of the filtered records; (5) data quality as filters and the review mode of the desk.
@@ -121,7 +118,6 @@ One record desk and the sitemap
      - in the stacked start-page table, write "Wiki: see A" in the second row of a merged wiki cell (D11, second half);
      - bring text, focus and boundary contrast, link underlines and 16px inputs to the minima of Design (D18 to D22, D25) as part of the browser review of step 1.
   9. After the operator's decision on the open question of [Specification](specification.md): apply an open place claim to a publication by its evidence (page and line within the block) in one function shared by card and export, with page 4426 as fixture, so that a differing spelling of the place is no longer missed.
-  10. Done on 2026-10-30 (e6bef6f, 35f9574): producer signs with a legend per card, the source beside the values, print citations as exact address links with a stated reason when no print record carries the address, start-page counts of values with a located passage. The review of that day found what the reading card still lacks for checking; those points belong to the curation surface below, not to the reading card.
 - Curation surface, prototyped as a local route `#review` on the same components and a trial log outside `data/print/review/` (operator, 2026-10-30: interfaces differ by problem type, and Klawiter's is data curation; the reading card stays calm). Its requirements, from the review of 2026-10-30 and the tool findings of the DIA-XAI repository (`knowledge/usecases.md`):
   - checkability first: a value with a located passage reads apart from one without at rest, and the page title and category line stand as source lines so their values can be checked;
   - text read into a value whose passage is ambiguous reads apart from text no value was read from, and deliberately unread text names its reason (such as the bare numbers after a See address, which may be entries or pages);
@@ -222,7 +218,7 @@ The operator's steps of D4. The website release with the new `szd-TORDF.xsl`, th
 
 Each milestone closes with a statement list for the Promptotyping case study and the DIA-XAI proposal, which the operator accepts or rejects; nothing enters the paper or the proposal text without that acceptance.
 
-The instrument of verification and acceptance is the local acceptance view (`docs/acceptance/`, served by the review server at `/acceptance/`). `pipeline/acceptance.py` builds the export of every content page, checks it against the canonical data by recomputing what it expects, and writes the report the view reads (`docs/local/acceptance.json`, local). The view leads with the operator's open decisions, each with its reason, a recommendation and the sample page that makes it decidable; the checks and the field ledger stand below it for reviewers. The operator answers in the chat; the session records the answer in `pipeline/data/acceptance-decisions.json`, from which the view shows it. The table above holds the states of the milestones. The report still describes D4 as an ingest into the retired staging server.
+The instrument of verification and acceptance is the local acceptance view (`docs/acceptance/`, served by the review server at `/acceptance/`). `pipeline/acceptance.py` builds the export of every content page, checks it against the canonical data by recomputing what it expects, and writes the report the view reads (`docs/local/acceptance.json`, local). The view leads with the operator's open decisions, each with its reason, a recommendation and the sample page that makes it decidable; the checks and the field ledger stand below it for reviewers. The operator answers in the chat; the session records the answer in `pipeline/data/acceptance-decisions.json`, from which the view shows it. The table above holds the states of the milestones.
 
 ### Working mode
 
@@ -232,21 +228,6 @@ The operator stays in the loop at the points that only the operator can decide, 
 - The coordinator finds out by research before asking: conventions of Stefan Zweig Digital and GAMS from both repositories and the vault, TEI from the Guidelines, the state of the data from the reports. Subagents run these in parallel, read-only, and their findings count only after a check against the files.
 - The operator is asked, conceptually and with the context needed: domain readings (such as a series in a source entry or a numbering of print addresses), rights, identifiers, the place of Klawiter in the navigation of Stefan Zweig Digital, Cirilo and GAMS operations, which the operator knows from practice and which are asked early, pushes and publication, and every statement for the paper and the proposal.
 - GAMS Staging is out of use since 2026-12-28. Everything is built and tested locally and ingested directly into production, and the operator looks at the result there.
-
-
-
-Historical working-mode snapshot of 24 October 2026. The maintained [Status](status.md) records the current verified state.
-
-| Milestone or item | Status | Notes |
-|---|---|---|
-| Wiki data true to their source passage | in progress | proposals, gaps and translation statements (71a0fe0); section mentions typed and the coverage test made honest (217acef); revision dates, damaged letters, reader-form values, gaps by rule, namespace-aware redirects with a report of the broken ones, edition graph at Gate 1 algorithm 1.5 and no author on structure pages (64cbaea); the second fresh-context review round is open |
-| Print data ready for review | completed | 7147b94: reading gaps closed, containment predicate, named second field, overlap report `p07b_overlap.py`, p12 writes data only; admissible classes refixed without rehash, remap or redrawn sample |
-| Measurement design corrected | completed | 5db70c1 |
-| Measurement design, second correction | in progress | decision rule at zero errors, agreement coefficients, anchoring, seeded order, hidden repeats and reporting fields implemented; protocol in the review mode, its pin in the gate and the benchmark order open |
-| Reviewable workbench | completed | fffcb29 with the reviewer filter of the review server |
-| Record desk and sitemap | in progress | increment 1 committed (53b9397: Documentation, help dialog, footer imprint, start-page labels, page check tool); increment 2 first cut committed (cb13e6c) with the open steps listed under One record desk; the coverage test counts only what a reader sees (217acef); Frontend architecture and the card workbench sections of Design and Specification describe the state before increment 1 until the knowledge pass |
-| Knowledge and action layer | in progress | unified along the Promptotyping templates on 2026-10-28: dated reviews and evaluations under `snapshots/`, INDEX with responsibility table and glossary, Project, Governance, Pipeline and Frontend architecture, the card workbench in Specification and Design; the print documents keep their names until the refreeze; handoff and plan created; README and `CLAUDE.md` route into them, name the producer rule and the print strand, and testing.md holds the one list of check commands (c63ad3d); [Specification](specification.md) and [Design](design.md) brought to the record desk and the sitemap after their reviews, linked from the index, still drafts until the operator adopts the tasks; [Print volumes](print-volumes.md) split into the volumes as domain and [Print pipeline](print-pipeline.md) |
-| M2 | pending | entry: M1 |
 
 ## Tracks
 

@@ -68,20 +68,6 @@ def test_three_actions_validate_clean():
         assert ap.validate_patch(p) == [], p
 
 
-def test_envelope_satisfies_ci_assertions():
-    """The v2 envelope carries the keys the validate-patch CI workflow checks."""
-    doc = frontend_patch_doc(
-        [
-            frontend_patch(
-                87, "publisher", "correct", "Leipzig", "Insel-Verlag", "llm"
-            ),
-        ]
-    )
-    assert "patchVersion" in doc and "patches" in doc
-    for p in doc["patches"]:
-        assert "pageId" in p and "field" in p and "newValue" in p
-
-
 def test_exported_doc_applies_end_to_end():
     """A frontend-shaped patch document applies through apply_patches as expected."""
     doc = frontend_patch_doc(

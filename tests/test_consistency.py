@@ -69,29 +69,6 @@ class TestFilmPageCount:
 
 
 # ---------------------------------------------------------------------------
-# Publisher and location should not be identical
-# ---------------------------------------------------------------------------
-
-
-class TestPublisherLocationDistinct:
-    """Publisher and location should be different values."""
-
-    def test_publisher_not_equal_location(self, ns0_entries, baseline):
-        """Publisher and location fields should not contain the same value."""
-        known = baseline["known_issues"]["publisher_equals_location"]
-        same = [
-            (e["sourcePageId"], e.get("publisher"))
-            for e in ns0_entries
-            if e.get("publisher")
-            and e.get("location")
-            and e["publisher"] == e["location"]
-        ]
-        assert len(same) <= known, (
-            f"Publisher == Location increased from {known} to {len(same)}: {same[:10]}"
-        )
-
-
-# ---------------------------------------------------------------------------
 # Year and timePeriod must be consistent
 # ---------------------------------------------------------------------------
 

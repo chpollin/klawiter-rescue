@@ -1,6 +1,6 @@
 """Production-runner and frozen-model-input contract tests.
 
-These tests protect the boundaries added during the production-readiness lane.
+These tests protect the boundaries added for the frozen production run (knowledge/pipeline-architecture.md).
 They do not execute the expensive source extraction or make network calls.
 """
 

@@ -162,17 +162,6 @@ Version 1.0 covers the current pages of the wiki. The titles that the wiki's del
 
 The version stays 0.9 in `pyproject.toml`, the single version source; the 0.9.1 tied to the owner worksheet on 2026-09-08 was never cut, and the next version number belongs to the operator's tag.
 
-Use the [five-case worksheet](../snapshots/evaluations/2026-09-05/owner-evaluation.md) to evaluate concrete edition boundaries, contribution roles, conflicting imprints and the research workflow. The questions are not a request to reapprove the work/edition principle.
-
-## Evidence ownership
-
-- [Data](data.md): source and entity contracts, statuses and correction limits.
-- [Pipeline architecture](pipeline-architecture.md): stage order, inputs and deterministic boundary.
-- [Testing](testing.md): executable checks, independent samples and CI limits.
-- [Frontend architecture](frontend-architecture.md): user-facing behaviour and export scope.
-- [Status](status.md): one prioritized current work list and current artifact links.
-- Dated reviews under `snapshots/`: observations at a particular state, preserved without silently rewriting history.
-
 ## Roles
 
 One session works on this repository, the research coordinator, and delegates bounded parts to subagents. From 2026-10-23 to 2026-10-24 a second session worked in parallel as AI operator on the interface; the operator paused it on 2026-10-24 and retired the role on 2026-10-30, and the [Journal](journal.md) keeps that period.

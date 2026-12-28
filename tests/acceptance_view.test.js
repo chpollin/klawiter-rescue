@@ -50,7 +50,7 @@ test('each milestone is one plain line of checks and decisions', () => {
   assert.strictEqual(lines.D1, 'D1 Faithful export3 of 5 checks pass, 1 fail, 1 open, no decision open');
   assert.strictEqual(lines.D2, 'D2 Complete model0 of 2 checks pass, 2 fail, 3 decisions open');
   assert.strictEqual(lines.D3, 'D3 SZD page local0 of 1 check passes, 1 skipped, no decision open, 1 decided');
-  assert.match(lines.D4, /^D4 Stagingno checks yet, no decision open, blocked: Needs the operator's VPN/);
+  assert.match(lines.D4, /^D4 Ingest into GAMSno checks yet, no decision open, blocked: Needs the operator's VPN/);
   assert.match(V.program(report), /<a href="#E8">3 decisions open<\/a>/);
   // No goal paragraph and no empty disclosure in the program.
   assert.doesNotMatch(V.program(report), /<details|acc-ms-goal|Verified/);

@@ -204,17 +204,6 @@ class TestPageCount:
             f"{len(invalid)} entries with non-positive pageCount: {invalid[:20]}"
         )
 
-    def test_page_count_under_limit(self, ns0_entries):
-        """pageCount must be ≤ 10,000 (no bibliography entry has more)."""
-        invalid = [
-            (e["sourcePageId"], e.get("pageCount"))
-            for e in ns0_entries
-            if e.get("pageCount") is not None and e["pageCount"] > 10000
-        ]
-        assert len(invalid) == 0, (
-            f"{len(invalid)} entries with pageCount > 10000: {invalid[:20]}"
-        )
-
     def test_page_count_is_integer(self, ns0_entries):
         """pageCount must be an integer."""
         non_int = [

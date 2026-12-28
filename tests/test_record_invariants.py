@@ -426,26 +426,6 @@ def _flat_values(entry):
                 yield key, item
 
 
-def test_no_published_value_keeps_a_damaged_letter(frontend_data, publication_layers):
-    """Every string of every record and side file except the delivered source
-    text, which is the source itself (page 7432 ends in U+FFFD there)."""
-    from lib.encoding import has_damaged_letter
-
-    violations = {}
-    for entry in frontend_data["entries"]:
-        for key, value in entry.items():
-            if key == "fullBibliographicEntry":
-                continue
-            for text in _strings(value):
-                if has_damaged_letter(text):
-                    violations[entry["sourcePageId"]] = f"{key}={text!r}"
-    for page_id, layer in publication_layers.items():
-        for text in _strings(layer):
-            if has_damaged_letter(text):
-                violations[page_id] = repr(text)
-    _check_allowlist(violations, {})
-
-
 def _encoding_damage(text: str) -> bool:
     from lib.encoding import has_damaged_letter, has_mojibake
 

@@ -7,67 +7,18 @@ data-model field rather than leaving it only in unparsed full text.
 
 from __future__ import annotations
 
-import csv
 import sys
 from pathlib import Path
-
-import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
 
-from lib.publications import (  # noqa: E402
-    build_page_publications,
-    load_attested_places,
-)
 from lib.value_spans import display_form  # noqa: E402
 
-STAGE_02 = ROOT / "data/intermediate/02_encoding_fixed.csv"
 
-
-@pytest.fixture(scope="module")
-def attested() -> set[str]:
-    return load_attested_places()
-
-
-@pytest.fixture(scope="module")
-def stage02_rows() -> dict[int, dict]:
-    if not STAGE_02.is_file():
-        pytest.skip("stage 02 CSV not built")
-    csv.field_size_limit(10**7)
-    rows: dict[int, dict] = {}
-    with STAGE_02.open(encoding="utf-8") as fh:
-        for row in csv.DictReader(fh):
-            rows[int(row["page_id"])] = row
-    return rows
-
-
-def _build(rows: dict[int, dict], page_id: int, attested: set[str]) -> dict:
-    row = rows[page_id]
-    text = row["content"]
-    cats = []
-    for line in text.splitlines():
-        if "[[Category:" in line:
-            start = line.find("[[Category:") + len("[[Category:")
-            end = line.find("]]", start)
-            if end > start:
-                cats.append(line[start:end])
-    layer = build_page_publications(
-        page_id=page_id,
-        text=text,
-        page_title=row["page_title"],
-        categories=cats,
-        attested_places=attested,
-    )
-    assert layer is not None, f"expected publication layer on page {page_id}"
-    return layer
-
-
-def test_contains_heading_and_nodot_extent_on_page_6527(
-    stage02_rows: dict[int, dict], attested: set[str]
-) -> None:
+def test_contains_heading_and_nodot_extent_on_page_6527(build_layer) -> None:
     """Page 6527 uses '466p' (no trailing dot) and '''Contains:''' with two <lst> blocks."""
-    layer = _build(stage02_rows, 6527, attested)
+    layer = build_layer(6527)
     pub0, pub1 = layer["publications"][0], layer["publications"][1]
     assert pub0.get("extent", {}).get("numbered") == 466
     assert pub1.get("extent", {}).get("numbered") == 469
@@ -78,10 +29,10 @@ def test_contains_heading_and_nodot_extent_on_page_6527(
 
 
 def test_localized_contents_heading_and_plain_online_note_on_page_5167(
-    stage02_rows: dict[int, dict], attested: set[str]
+    build_layer,
 ) -> None:
     """Page 5167 uses '''Mục lục [Contents]:''' and a plain-text online note line."""
-    layer = _build(stage02_rows, 5167, attested)
+    layer = build_layer(5167)
     pub = layer["publications"][0]
     contribs = pub.get("contributions", [])
     assert len(contribs) == 6
@@ -94,10 +45,10 @@ def test_localized_contents_heading_and_plain_online_note_on_page_5167(
 
 
 def test_plain_contents_and_outside_credits_and_unknown_pages_on_page_4992(
-    stage02_rows: dict[int, dict], attested: set[str]
+    build_layer,
 ) -> None:
     """Page 4992 has plain 'Contents:', 'pp. ??', and credits outside brackets."""
-    layer = _build(stage02_rows, 4992, attested)
+    layer = build_layer(4992)
     pub0, pub1 = layer["publications"][0], layer["publications"][1]
     c0 = pub0.get("contributions", [])
     assert len(c0) == 7
@@ -116,10 +67,10 @@ def test_plain_contents_and_outside_credits_and_unknown_pages_on_page_4992(
 
 
 def test_roman_numeral_contribution_pages_and_coimprint_spans_on_page_912(
-    stage02_rows: dict[int, dict], attested: set[str]
+    build_layer,
 ) -> None:
     """Page 912 has Roman-numeral contribution pages and repeated 'New York' in co-imprints."""
-    layer = _build(stage02_rows, 912, attested)
+    layer = build_layer(912)
     pub = layer["publications"][0]
     by_title = {c["title"]: c for c in pub.get("contributions", [])}
     assert by_title["Table of Contents"].get("pages") == "vii-viii"
@@ -134,10 +85,10 @@ def test_roman_numeral_contribution_pages_and_coimprint_spans_on_page_912(
 
 
 def test_mixed_roman_to_arabic_pages_do_not_invent_arabic_start_on_page_94(
-    stage02_rows: dict[int, dict], attested: set[str]
+    build_layer,
 ) -> None:
     """Page 94 has 'Erasmus [XI chapters], pp. (vi)-170'; pages is kept without false pageStart=170."""
-    layer = _build(stage02_rows, 94, attested)
+    layer = build_layer(94)
     pub = layer["publications"][0]
     erasmus = [c for c in pub.get("contributions", []) if c["title"] == "Erasmus"]
     assert erasmus
@@ -146,13 +97,11 @@ def test_mixed_roman_to_arabic_pages_do_not_invent_arabic_start_on_page_94(
     assert "pageEnd" not in erasmus[0]
 
 
-def test_nodot_extent_with_trailing_slash_and_comma(
-    stage02_rows: dict[int, dict], attested: set[str]
-) -> None:
+def test_nodot_extent_with_trailing_slash_and_comma(build_layer) -> None:
     """Pages 40 ('212/(1)p,') and 413-2005-d ('187p,') capture extent."""
-    layer40 = _build(stage02_rows, 40, attested)
+    layer40 = build_layer(40)
     assert layer40["publications"][0].get("extent", {}).get("numbered") == 212
-    layer413 = _build(stage02_rows, 413, attested)
+    layer413 = build_layer(413)
     pub413 = next(
         p
         for p in layer413["publications"]
@@ -161,11 +110,9 @@ def test_nodot_extent_with_trailing_slash_and_comma(
     assert pub413.get("extent", {}).get("numbered") == 187
 
 
-def test_published_online_plain_note_on_page_1685(
-    stage02_rows: dict[int, dict], attested: set[str]
-) -> None:
+def test_published_online_plain_note_on_page_1685(build_layer, source_row) -> None:
     """Page 1685-2003-a has 'Published online:' directly above the URL."""
-    layer = _build(stage02_rows, 1685, attested)
+    layer = build_layer(1685)
     pub = next(
         p
         for p in layer["publications"]
@@ -179,6 +126,6 @@ def test_published_online_plain_note_on_page_1685(
     ]
     assert note_spans and "textStart" in note_spans[0]
     # Verify span maps cleanly into display text
-    disp = display_form(stage02_rows[1685]["content"]).text
+    disp = display_form(source_row(1685)["content"]).text
     s0 = note_spans[0]
     assert disp[s0["textStart"] : s0["textEnd"]] == "Published online"

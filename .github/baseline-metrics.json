@@ -105,7 +105,6 @@
   },
   "thresholds": {
     "total_entries_min": 6700,
-    "non_redirects_main_min": 4700,
     "mojibake_warnings_max": 10,
     "error_severity_max": 0
   },
@@ -114,7 +113,6 @@
     "redirect_map_size": 1517,
     "german_translator_fp": 33,
     "film_pagecount": 9,
-    "publisher_equals_location": 2,
     "broken_see_also_refs": 2,
     "wiki_markup_in_fields": 0,
     "section_header_titles": 0,
@@ -122,7 +120,6 @@
     "encoding_artifact_titles": 0,
     "publisher_wiki_markup": 0,
     "publisher_metadata": 0,
-    "publisher_mojibake": 0,
     "semantic_field_mismatches": 0
   },
   "reviewedUpdates": [

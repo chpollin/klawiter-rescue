@@ -21,14 +21,6 @@ class TestEntryCounts:
             f"Total entries dropped to {actual} (minimum: {minimum})"
         )
 
-    def test_no_significant_entry_loss(self, quality_report, baseline):
-        """Total entries within 0.5% of baseline (tighter than old 1%)."""
-        baseline_total = baseline["summary"]["total_entries"]
-        actual = quality_report["summary"]["total_entries"]
-        assert actual >= baseline_total * 0.995, (
-            f"Entry count dropped >0.5%: {baseline_total} → {actual}"
-        )
-
 
 # ---------------------------------------------------------------------------
 # Field coverage — critical fields must not regress

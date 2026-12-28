@@ -11,71 +11,32 @@
     {
       "id": "D1",
       "title": "Faithful export",
-      "goal": "The TEI keeps the source text character for character, with review states, passages and producers, for every record.",
-      "verifiedBy": "Invariant tests over all records, tei_all at a pinned release and the profile schema; a fresh agent's hand mutations must all fail.",
-      "acceptedBy": "No acceptance needed; the operator decides the profile questions it raises.",
-      "repos": [
-        "klawiter-rescue"
-      ],
       "state": "in-progress"
     },
     {
       "id": "D2",
       "title": "Complete model",
-      "goal": "One biblStruct per publication, author pages and work hubs as links, and every field exported or excluded with a reason.",
-      "verifiedBy": "The D1 invariants extended; every field exported or a documented exclusion.",
-      "acceptedBy": "Three sample objects: a single publication, a page with several, a work hub.",
-      "repos": [
-        "klawiter-rescue"
-      ],
       "state": "open"
     },
     {
       "id": "D3",
       "title": "SZD page local",
-      "goal": "The bibliography renders as a page of Stefan Zweig Digital in the local harness.",
-      "verifiedBy": "The harness of Stefan Zweig Digital (smoke, golden, RDF structure), screenshots in both languages and an independent interface review.",
-      "acceptedBy": "None locally; Stefan Zweig Digital is accepted on staging only.",
-      "repos": [
-        "SZD",
-        "gams-www"
-      ],
       "state": "open"
     },
     {
       "id": "D4",
-      "title": "Staging",
-      "goal": "The object o:szd.klawiter is ingested on GAMS Staging and rendered with its stylesheet.",
-      "verifiedBy": "Read-only checks of the staging data streams and the RDF, rendered examples before and after.",
-      "acceptedBy": "The rendered pages on GAMS Staging, in both languages.",
-      "repos": [
-        "gams-www",
-        "SZD"
-      ],
+      "title": "Ingest into GAMS",
       "state": "blocked",
       "blockedBy": "Needs the operator's VPN and the Cirilo ingest."
     },
     {
       "id": "C1",
       "title": "Curation surface",
-      "goal": "A local review route with a queue, checkability first and decisions per value.",
-      "verifiedBy": "Node tests, browser screenshots and an independent review against the reviewer tasks.",
-      "acceptedBy": "The operator tries it on real records.",
-      "repos": [
-        "klawiter-rescue"
-      ],
       "state": "open"
     },
     {
       "id": "P",
       "title": "Production",
-      "goal": "The reviewed bibliography reaches the production instance.",
-      "verifiedBy": "The D1 to D4 checks on the reviewed data.",
-      "acceptedBy": "The operator instructs the production ingest.",
-      "repos": [
-        "klawiter-rescue",
-        "SZD"
-      ],
       "state": "open",
       "blockedBy": "Follows the human round of M2 and the identifier scheme."
     }

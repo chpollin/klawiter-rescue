@@ -32,14 +32,13 @@ Next steps of the delivery to Stefan Zweig Digital ([Plan](plan.md#program-from-
 
 Code and tests (proposals, agents, 2026-12-24 and 2026-12-28; requirements `R19`, `R20` and `R22`):
 
-- `tests/test_audit_2026_12_24_fixes.py` and `tests/test_uncaptured_fixes.py` skip through their own `stage02_rows` instead of `source_rows` of `conftest.py`, so `--require-test-inputs` does not reach them.
 - `pipeline/szd_pilot.py` reads fields and credits by XPath (`_verify_fields`, `_rdf_ids(..., probe_credit=True)`) instead of the graph. `szd_preflight.py` compares no contributors, authors or languages over all publications.
 - The mutation suite does not read the identifier register, and no check compares what an identifier denotes in two deliveries (`R22`).
 - The authority links in the TEI name no producer, and the mark `uncertain` of a name is lost ([TEI profile](tei-profile.md#open)).
-- `.github/baseline-metrics.json` still has `publisher_equals_location: 2` and small differences in the entry types.
+- `.github/baseline-metrics.json` differs by one or two from the quality report on some entry types.
 - Values the [closing measurement](../snapshots/closing-measurement-2026-12-28/report.md) found wrong or missing, listed there by kind. They stand in the delivered file. Edition statements come first, because 3 of 13 were wrong and 5 were missing ([Status](status.md#what-is-known-about-the-correctness)). `915.2` and `915.3` give their extent as a bare number (`503.`), which no rule reads.
 - `AUTHORITY_DECISION_NOTE` in `docs/js/pages.js` is fixed text, which `tests/static_pages.test.js` pins.
-- `acceptance.py` still names Staging in the texts of its milestones, `export_tei.py` and `acceptance.py` call agent links "verified" in comments, `06_validate.py` reports a `languageCode` that is always 0.
+- `export_tei.py` and `acceptance.py` call agent links "verified" in comments, `06_validate.py` reports a `languageCode` that is always 0.
 
 Decisions of the operator:
 
@@ -68,6 +67,13 @@ Deferred (outside the 2026-12-18 Wiki-only SZD delivery):
 ## Entries
 
 The full wording of the condensed older entries stands in [Journal archive](journal-archive.md), which is read only when the ground of a decision is needed.
+
+### 2026-12-28 Doubled tests, texts and one workflow removed
+
+- Trigger: the operator asked what is overbuilt or redundant and to remove it.
+- Found: two test modules skipped without the stage rows even under `--require-test-inputs`. Six tests asserted what stricter ones assert as well (publisher equal to place, damaged letters twice, lost entries, page count, patch envelope), and three bounds of `.github/baseline-metrics.json` had no other reader. `validate-patch.yml` repeated a part of `tests.yml`. Several documents repeated the list of checks, the requirements R18 to R22 and the list of snapshots.
+- Changed: the shared fixtures `source_row` and `build_layer` in `tests/conftest.py`. `acceptance.py` names the ingest into GAMS as D4 and no longer holds texts the view does not read. The doubled passages are links to the one place that keeps them. The milestone table of 24 October left the plan, and its commits stand in the archive.
+- Evidence: a review by an LLM agent without the reasoning of the author found for each removed test the one that covers it, and corrected five references. The default suite, the semantic suite, Ruff, the leak check and the check of the gate evidence pass. No file that builds data or the export changed.
 
 ### 2026-12-28 Knowledge curated and distilled after the closing measurement
 
@@ -231,7 +237,7 @@ The full wording of the condensed older entries stands in [Journal archive](jour
 - Decided:
   - the header grammar widens, and the historical studies name Zweig as author ([Governance](governance.md#what-the-operator-accepts)).
   - Use separate development examples for any parser or matching change. The comparison makes no editorial confirmations. The replay creates no editorial decision.
-- Corrected: the author rule and the extent statement in [Data](data.md#flat-compatibility-model), the provenance gap of the flat JSON-LD in [Data](data.md#provenance-and-review-scope), the export fault in [TEI profile](tei-profile.md#open), two limits in [Testing](testing.md#limits-of-what-is-asserted), the explorer state and a review table in [Status](status.md#historical-evidence-pointers). The literal spelling of one imprint supersedes the previous cross-revision oracle.
+- Corrected: the author rule and the extent statement in [Data](data.md#flat-compatibility-model), the provenance gap of the flat JSON-LD in [Data](data.md#provenance-and-review-scope), the export fault in [TEI profile](tei-profile.md#open), two limits in [Testing](testing.md#limits-of-what-is-asserted), the explorer state and a review table in Status, Historical evidence pointers (section removed on 2026-12-28). The literal spelling of one imprint supersedes the previous cross-revision oracle.
 - Changed: A local TEI corpus joins wiki and print inputs ([Export profile](tei-profile.md#local-joint-research-corpus)), a local command computes the statistics ([Data contract](data.md#statistical-exploration)), and the [merge experiment](print-wiki-merge.md#local-merge-experiment) and the [image comparison](print-pipeline.md#independent-image-comparison) have their protocols. The implementation agent was stopped at the operator's request to end the session. Its partial work was set aside in a named stash, and the working tree was returned to the recorded decisions, so no unverified change is committed.
 - Not carried out: grounding against outside sources, and a fresh-context review of the knowledge documents themselves.
 - Evidence: claim `30ae5bd47d418e37` (containment example), [Wiki semantic source review](../snapshots/semantic-source-review-2026-11-28.md), [Wiki review](../snapshots/data-review-2026-11-29/wiki.md), [Exports review](../snapshots/data-review-2026-11-29/exports.md) and the local print reports.
@@ -297,7 +303,7 @@ The full wording of the condensed older entries stands in [Journal archive](jour
 
 - Trigger:
   - 2026-10-25: Increment 2 implemented by a workflow of three build strands and the value positions by a pipeline agent, checked and committed by the coordinator after a session restart had stopped the workflow before its browser and integrated reviews.
-  - 2026-10-30, provenance signs: The operator's review of the permalink card of page 212 ("too text-heavy", signs instead of words) and of the start page, in a guided session with read screenshots and an independent read-only review agent.
+  - 2026-10-30, provenance signs (e6bef6f, 35f9574): The operator's review of the permalink card of page 212 ("too text-heavy", signs instead of words) and of the start page, in a guided session with read screenshots and an independent read-only review agent.
   - 2026-10-30, TEI: The operator's decision, as the side of Stefan Zweig Digital, that the bibliography is delivered as TEI fitting the data repository of Stefan Zweig Digital, with a RELAX NG schema instead of an ODD.
 - Found:
   - 2026-10-25: Values without a visible chain fell from 17,790 to 4,271 on records and from 16,862 to 2,042 in publications, and `check_render.mjs` finds a visible chain for every print value.

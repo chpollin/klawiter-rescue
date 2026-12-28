@@ -162,6 +162,33 @@ def source_rows(required_intermediates):
 
 
 @pytest.fixture(scope="session")
+def source_row(source_rows):
+    """The stage-02 row of a page, by page ID."""
+    by_id = {int(row["page_id"]): row for row in source_rows}
+    return by_id.__getitem__
+
+
+@pytest.fixture(scope="session")
+def build_layer(source_row):
+    """The publication layer the reading rules build from a page of the dump."""
+    from lib.publications import build_page_publications, load_attested_places
+    from lib.wiki_parser import extract_categories
+
+    attested = load_attested_places()
+
+    def build(page_id: int) -> dict:
+        row = source_row(page_id)
+        categories, _ = extract_categories(row["content"])
+        layer = build_page_publications(
+            page_id, row["content"], row["page_title"], categories, attested
+        )
+        assert layer is not None, f"expected publication layer on page {page_id}"
+        return layer
+
+    return build
+
+
+@pytest.fixture(scope="session")
 def classified_rows(required_intermediates):
     from lib.config import load_csv
 

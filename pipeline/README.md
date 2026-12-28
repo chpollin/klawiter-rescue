@@ -124,14 +124,8 @@ Serve `docs/` on loopback and open `#titles`. Follow the [release contract](../d
 
 Run both commands after the pipeline finishes, including the field patch step. The audit checks the registered publications, including flat records. A finding asks a question about the source. It can describe a correctly recorded value. The local queue selects missing titles and a subset of structural findings from the publication layers. The pilot requires the pinned P5 cache populated by acceptance. It writes a separate [annotated TEI](../knowledge/tei-profile.md#ai-correction-pilot) outside the delivery.
 
-## Comparing SZD with a saved export
-
-    uv run --locked python pipeline/szd_preflight.py --readback SZDKLA.xml SZDKLA.rdf
-
-Use the TEI and RDF/XML files of the same version. The check compares publication identifiers, title, place, publisher and date for each record, alongside SHACL and search text checks. A successful comparison does not test the live search index.
-
 ## Local SZD preflight
 
     uv run --locked python pipeline/szd_preflight.py
 
-The preflight builds the current Wiki-only TEI, checks its two schemas, PID and source invariants, and runs the local Stefan Zweig Digital data checker, German and English page transforms and the RDF transform. The evidence directory contains a single ingest file, `ingest/SZDKLA.xml`, and separate HTML, RDF and checksum reports. The default sibling checkouts are `SZD` and `ZIMLAB/szd`. Override them with `--szd` and `--www`. The report records the exact data-checker and presentation revisions used for the local transfer.
+The preflight builds the current Wiki-only TEI, checks its two schemas, PID and source invariants, and runs the local Stefan Zweig Digital data checker, German and English page transforms and the RDF transform. The evidence directory contains a single ingest file, `ingest/SZDKLA.xml`, and separate HTML, RDF and checksum reports. The default sibling checkouts are `SZD` and `ZIMLAB/szd`. Override them with `--szd` and `--www`. The report records the exact data-checker and presentation revisions used for the local transfer. With `--readback` it compares a downloaded TEI and RDF instead ([SZD read-back](../knowledge/testing.md#szd-read-back)).

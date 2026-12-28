@@ -68,16 +68,7 @@ python -m uv run python pipeline/run_pipeline.py --llm-mode off
 
 ### Verify changes
 
-```bash
-python -m uv run python pipeline/run_pipeline.py
-python -m uv run pytest -q --require-test-inputs
-python -m uv run pytest -q -m semantic --require-test-inputs
-python -m uv run ruff check pipeline tests
-python -m uv run ruff format --check pipeline tests
-git diff --check
-```
-
-The default suite blocks new or changed failures against exact reviewed page/field/value inventories. The semantic suite runs exact field-level diagnostics over 30 reviewed records (its known-mismatch baselines are currently empty, so any regression turns red); it is not a corpus-wide acceptance score. Missing committed test inputs fail, and `--require-test-inputs` also fails on a missing Node.js or missing stage CSVs, which the production run writes. [Testing](knowledge/testing.md), Check Commands, holds the complete list with the checks of the print strand and explains fixtures, independent evidence, CI and the limits of these checks.
+[Testing](knowledge/testing.md#check-commands) holds the list of commands to run before a commit, with their order and the checks of the print strand. The default suite blocks new or changed failures against exact reviewed page, field and value inventories. The semantic suite runs field-level diagnostics over 30 reviewed records and is no corpus-wide acceptance score. Missing committed test inputs fail.
 
 ### Local RDF explorer
 
