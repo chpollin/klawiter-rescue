@@ -151,12 +151,14 @@ class TestSeeAlsoIntegrity:
                 stacklevel=1,
             )
 
-    def test_see_also_not_self_referencing(self, ns0_entries):
-        """No entry references itself."""
+    def test_see_also_not_self_referencing(self, ns0_entries, source_rows):
+        """No entry references itself. A story may share the title of the volume
+        it refers to (page 7112), so the wiki page titles are compared."""
+        page_titles = {int(row["page_id"]): row["page_title"] for row in source_rows}
         self_refs = [
             (e["sourcePageId"], e.get("title"))
             for e in ns0_entries
-            if e.get("seeAlso") and e.get("title") in (e.get("seeAlso") or [])
+            if page_titles[e["sourcePageId"]] in (e.get("seeAlso") or [])
         ]
         assert len(self_refs) == 0, (
             f"{len(self_refs)} entries reference themselves: {self_refs[:10]}"

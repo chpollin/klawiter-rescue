@@ -1,7 +1,7 @@
 """The TEI delivery profile: schema, pointers and provenance of page 212.
 
 Page 212 is a single-publication page whose values were read by rule, among
-them one from the page title and one from a category. The place of page 1167
+them one from the page title and one from a category. The place of page 1168
 came from the language model, so its record carries both producers.
 """
 
@@ -80,7 +80,7 @@ def test_each_value_names_its_producer_and_its_passage(doc) -> None:
 
 
 def test_a_value_from_the_language_model_names_it_beside_values_read_by_rule() -> None:
-    page = lxml_etree.fromstring(export_tei.serialize(export_tei.build([1167])))
+    page = lxml_etree.fromstring(export_tei.serialize(export_tei.build([1168])))
     imprint = page.find(f".//{TEI}imprint")
     place = imprint.find(f"{TEI}pubPlace")
     assert (place.text, place.get("resp")) == ("Nanjing", "#app-llm")
@@ -457,11 +457,30 @@ def test_edition_id_register_is_valid_and_fail_fast() -> None:
 
 
 def test_authority_refs_and_honest_provenance(doc, kinds) -> None:
-    # Page 212 gets the verified Wikidata @ref for Eugen Relgis from agent-decisions.json.
+    # The person the operator assigned on page 212 precedes the agents' Wikidata proposal.
     relgis = doc.find(f".//{TEI}persName[@role='translator']")
     assert relgis is not None
-    assert relgis.get("ref") == "http://www.wikidata.org/entity/Q2904922"
+    assert relgis.get("ref") == "https://gams.uni-graz.at/o:szd.personen#SZDPER.1153"
     assert relgis.get("ana") != "#confirmed"
+
+    # Who made the links is stated once for each origin.
+    assert {
+        (r.get("match"), r.get("resp"), r.get("ana")) for r in doc.iter(f"{TEI}respons")
+    } == {
+        (
+            "//persName/@ref[. = 'https://gams.uni-graz.at/o:szd.personen#SZDPER.1153']",
+            "#app-editor",
+            "#confirmed",
+        ),
+        *(
+            (
+                "//@ref[starts-with(., 'http://www.wikidata.org/entity/')]",
+                "#app-agents",
+                "#proposed",
+            )
+            for _ in doc.xpath("(//@ref[contains(., 'wikidata')])[1]")
+        ),
+    }
 
     # Page 1818 has Beograd (verified location in location-decisions.json).
     beograd = next(

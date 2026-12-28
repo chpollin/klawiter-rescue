@@ -16,6 +16,7 @@ sys.path.insert(0, str(PROJECT_ROOT / "pipeline"))
 import acceptance  # noqa: E402
 import export_tei  # noqa: E402
 from lib.editions import _page_count  # noqa: E402
+from lib.page_kinds import classify_wiki_page  # noqa: E402
 from lib.publications import (  # noqa: E402
     _container,
     build_page_publications,
@@ -306,4 +307,77 @@ def test_imprint_after_two_blanks() -> None:
         "Barcelona",
         "Quaderns Crema",
         531,
+    )
+
+
+@pytest.mark.parametrize(
+    ("page", "field", "expected"),
+    [
+        # A page titled with a label takes the title its text gives.
+        (6732, "title", "Die Nacht auf dem alten Markt"),
+        (3547, "title", "Flauberts Nachlaß"),
+        (5816, "title", "Tolstoi"),
+        (7082, "title", "Amok"),
+        (2352, "title", "Das neue Pathos"),
+        # The translator of the reviewed book is none of the review.
+        (6732, "translator", ""),
+        (3547, "translator", ""),
+        # A remark in brackets names a reviewed book and the text goes on.
+        (5768, "translator", "the Editorial Juventud"),
+        # The volume is of 1955, the set it belongs to began in 1952.
+        (5538, "year", 1955),
+        (479, "location", "Aalborg"),
+        (5664, "location", "Barcelona/Madrid"),
+    ],
+)
+def test_flat_values_come_from_the_first_citation(page, field, expected) -> None:
+    assert flat(page)[field] == expected
+
+
+@pytest.mark.parametrize(
+    ("page", "identifier", "field", "expected"),
+    [
+        # What stands after "//" or under a volume heading is another text.
+        (474, "474-1958-a", "editionStatement", None),
+        (6423, "6423-1906-a", "container", None),
+        (92, "92-1968-a", "editionStatement", None),
+        # A programme names the event by its dates, the page by its title.
+        (
+            2070,
+            "2070-2000-a",
+            "title",
+            "Stefan Zweig. Literaturprojekt der Stadt Augsburg",
+        ),
+        (915, "915-1982-a", "extent", {"raw": "503.", "numbered": 503}),
+        # The first printing a work page or an author page cites.
+        (306, "306-1917-a", "title", "Die Frau und die Landschaft"),
+        (
+            306,
+            "306-1917-a",
+            "container",
+            {"title": "Donauland", "issue": "1:5", "pages": "494-503"},
+        ),
+        (6025, "6025-1965-a", "places", ["Rijeka"]),
+        (3259, "3259-1902-a", "title", "Juninacht"),
+    ],
+)
+def test_value_of_a_publication(page, identifier, field, expected) -> None:
+    assert publication(page, identifier).get(field) == expected
+
+
+def test_translator_of_an_intermediate_translation() -> None:
+    assert names(publication(5832, "5832-2009-a"), "translator") == ["Viva Suḷphi"]
+    # "Translation by" after the pages opens a credit, no other translation.
+    assert names(publication(7090, "7090-2001-a"), "translator") == [
+        "Alzir Hella and Olivier Bournac"
+    ]
+    assert "Pavel Spasov" in names(publication(1796, "1796-1984-a"), "translator")
+
+
+def test_a_page_that_names_only_another_page_gives_no_publication() -> None:
+    row = PAGES["5894"]
+    kind = classify_wiki_page(row["pageTitle"], row["text"], row["categories"])
+    assert (kind["wikiPageKind"], kind["wikiPageKindRule"]) == (
+        "other",
+        "cross-reference-page",
     )

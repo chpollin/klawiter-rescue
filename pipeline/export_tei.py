@@ -24,6 +24,7 @@ concordance under `data/print/` go into one TEI document:
   its text unaltered and one `seg` per passage a value points to. The entries
   stand outside the header, so that the header's first title stays the title
   of the object (the Dublin Core mapping of GAMS reads it).
+- `standOff/respons`: who proposed or assigned the authority links in `@ref`.
 - `standOff/listRelation`: which source describes which publication or person, and the
   proposed identities of print records with wiki pages.
 
@@ -66,6 +67,8 @@ EDITION_IDS = ROOT / "data" / "provenance" / "szd-edition-ids.json"
 LOCATION_DECISIONS = ROOT / "data" / "reconciliation" / "location-decisions.json"
 AGENT_DECISIONS = ROOT / "data" / "reconciliation" / "agent-decisions.json"
 WORK_DECISIONS = ROOT / "data" / "reconciliation" / "work-decisions.json"
+# The person the operator assigned to the translator of page 212.
+OPERATOR_AUTHORITY = ROOT / "data" / "provenance" / "szd-pilot-edition-ids.json"
 CONCORDANCE = ROOT / "data" / "print" / "derived" / "claims" / "concordance.jsonl"
 OUT_PUBLIC = ROOT / "data" / "output" / "tei"
 OUT_LOCAL = ROOT / "data" / "print" / "derived" / "tei"
@@ -364,6 +367,7 @@ def load_authority_refs(
     location_path: Path = LOCATION_DECISIONS,
     agent_path: Path = AGENT_DECISIONS,
     work_path: Path = WORK_DECISIONS,
+    operator_path: Path = OPERATOR_AUTHORITY,
 ) -> dict[str, dict]:
     """Verified authority URIs from reconciliation decisions (proposals, never #confirmed)."""
     locations: dict[str, str] = {}
@@ -407,11 +411,20 @@ def load_authority_refs(
                     pid = int(subject_id.removeprefix("klawiter:work/"))
                     works[pid] = f"{SZD_WORK_URI}{dec['szdId']}"
 
+    operator: dict[tuple[int, str], str] = {}
+    if operator_path.is_file():
+        doc = json.loads(operator_path.read_text(encoding="utf-8"))
+        link = doc.get("translatorAuthority") or {}
+        if link.get("decision") == "confirmed-by-operator":
+            page = int(link["record"].removeprefix("klawiter:entry/"))
+            operator[page, link["literal"]] = link["ref"]
+
     return {
         "locations": locations,
         "publishers": publishers,
         "persons": persons,
         "works": works,
+        "operator": operator,
     }
 
 
@@ -420,16 +433,16 @@ def _authority_ref(
     text: str,
     state: str,
     auth: Mapping[str, Mapping],
-    existing_ref: str | None = None,
+    page: int | None = None,
 ) -> str | None:
-    if existing_ref:
-        return existing_ref
+    """The authority URI of a value; what the operator assigned precedes a proposal."""
     if tag == "pubPlace":
         return auth["locations"].get(text) if state != "contested" else None
     if tag == "publisher":
         return auth["publishers"].get(text)
     if tag == "persName":
-        return auth["persons"].get(text)
+        assigned = auth.get("operator", {}).get((page, text))
+        return assigned or auth["persons"].get(text)
     return None
 
 
@@ -573,15 +586,15 @@ def _header(tei: ET.Element, meta: dict) -> None:
         f"Language model filling gaps the rules left, read from a cache frozen at "
         f"{frozen}, prompt sha256 {llm.get('promptSha256', '')}",
     )
-    # Links to the work index come from recorded decisions of LLM agents, not from the model
-    # that filled gaps, so they name a producer of their own.
+    # Links to Wikidata and to the work index come from recorded decisions of LLM agents,
+    # not from the model that filled gaps, so they name a producer of their own.
     _application(
         app_info,
         "klawiter-agents",
         version,
         "app-agents",
-        "LLM agents proposing links to the work index of Stefan Zweig Digital, "
-        "recorded in data/reconciliation/work-decisions.json",
+        "LLM agents proposing links to Wikidata and to the work index of Stefan Zweig "
+        "Digital, recorded in data/reconciliation",
     )
     if meta.get("reviewedCase"):
         _application(
@@ -599,7 +612,7 @@ def _header(tei: ET.Element, meta: dict) -> None:
         ),
         (
             "proposed",
-            "a proposal that publishes nothing until a person or an exact rule decides",
+            "a proposal that no person and no exact rule has decided",
         ),
         ("confirmed", "confirmed by a person or an exact deterministic rule"),
         ("contested", "an open statement with competing interpretations"),
@@ -968,7 +981,7 @@ def _publication_from_record(
     def put(parent, tag, field, text, **attrs):
         state = states.get(field, "not-reviewed")
         if tag in ("pubPlace", "publisher", "persName") and "ref" not in attrs:
-            if ref := _authority_ref(tag, text, state, auth):
+            if ref := _authority_ref(tag, text, state, auth, rec["sourcePageId"]):
                 attrs["ref"] = ref
         return vals.put(
             parent,
@@ -1126,7 +1139,7 @@ def _publications_from_layer(
                 ):
                     state = flat_states[sf]
             if tag in ("pubPlace", "publisher", "persName") and "ref" not in attrs:
-                if ref := _authority_ref(tag, text, state, auth):
+                if ref := _authority_ref(tag, text, state, auth, page):
                     attrs["ref"] = ref
             ev = spans.get(field, []) if evidence is None else evidence
             return vals.put(
@@ -1598,9 +1611,42 @@ def render_records(
         stand_off.append(persons)
     if len(relations):
         stand_off.append(relations)
+    needs_editor |= _link_responsibility(stand_off, tei, auth)
     _header(tei, meta | {"reviewedCase": needs_editor})
     _indent(tei)
     return tei
+
+
+def _link_responsibility(
+    stand_off: ET.Element, tei: ET.Element, auth: Mapping[str, Mapping]
+) -> bool:
+    """State who proposed or assigned the authority links of the values.
+
+    @resp of a value names who read its wording, a rule in most cases. Who
+    linked the wording to an authority is a statement of its own, made once for
+    all links of one origin. Returns whether a link rests on the operator.
+    """
+    refs = {el.get("ref") for el in tei.iter() if el.get("ref")}
+    if any(ref.startswith(WIKIDATA_URI) for ref in refs):
+        _el(
+            stand_off,
+            "respons",
+            match=f"//@ref[starts-with(., '{WIKIDATA_URI}')]",
+            locus="value",
+            resp="#app-agents",
+            ana="#proposed",
+        )
+    assigned = refs & set(auth.get("operator", {}).values())
+    for ref in sorted(assigned):
+        _el(
+            stand_off,
+            "respons",
+            match=f"//persName/@ref[. = '{ref}']",
+            locus="value",
+            resp="#app-editor",
+            ana="#confirmed",
+        )
+    return bool(assigned)
 
 
 def _indent(elem: ET.Element, level: int = 0) -> None:

@@ -25,16 +25,16 @@
       "percentage": 100.0
     },
     "datePublished": {
-      "count": 4412,
+      "count": 4411,
       "percentage": 92.7
     },
     "publisher": {
-      "count": 2045,
+      "count": 2048,
       "percentage": 43.0
     },
     "locationCreated": {
-      "count": 3902,
-      "percentage": 82.0
+      "count": 4035,
+      "percentage": 84.8
     },
     "inLanguage": {
       "count": 4560,
@@ -49,8 +49,8 @@
       "percentage": 34.3
     },
     "translator": {
-      "count": 1645,
-      "percentage": 34.6
+      "count": 1641,
+      "percentage": 34.5
     },
     "categories": {
       "count": 4749,
@@ -137,16 +137,16 @@
     "yi": 17
   },
   "time_period_distribution": {
-    "contemporary": 1437,
+    "contemporary": 1436,
     "late-20c": 1108,
-    "lifetime": 948,
-    "post-wwii": 929,
+    "lifetime": 949,
+    "post-wwii": 928,
     "pre-zweig": 1
   },
   "year_range": {
     "min": 1857,
     "max": 2020,
-    "count": 4423
+    "count": 4422
   },
   "sample_issues": [
     {

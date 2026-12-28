@@ -17,10 +17,15 @@ from pathlib import Path
 
 import pytest
 from lib.config import SQL_DUMP_PATH
-from lib.encoding import unescape_dump_quotes, value_in_content
+from lib.encoding import source_value, unescape_dump_quotes, value_in_content
 from lib.llm_extract import occurs_in_source, page_count_in_source
 from lib.patterns import ABSENCE_MARKS, publisher_shape_ok
-from lib.publications import unbound_flat_fields
+from lib.publications import (
+    cited_place,
+    load_attested_places,
+    page_citation,
+    unbound_flat_fields,
+)
 from lib.wiki_parser import (
     _LANGUAGE_HEAD,
     _TRANSLATIONS_HEAD,
@@ -159,6 +164,7 @@ def test_flat_fields_belong_to_the_first_publication(ns0_entries, publication_la
 PUBLISHER_SHAPE_ALLOWLIST: dict[int, str] = {
     153: "header imprint 'Im Verlag der Internationalen Stefan-Zweig-Gesellschaft'",
     257: "header imprint 'Im Verlag der Internationalen Stefan-Zweig-Gesellschaft'",
+    261: "header imprint 'Im Verlag der Internationalen Stefan-Zweig-Gesellschaft'",
     268: "header imprint 'Im Bertelsmann Lesering', the book club's own wording",
     2118: "imprint 'edition text + kritik', the publisher's lowercase name",
     2414: "imprint 'le cherche midi éditeur', the publisher's lowercase name",
@@ -295,6 +301,7 @@ def test_headerless_flat_values_are_bound_to_the_first_statement(
     source_rows, ns0_by_id
 ):
     violations = {}
+    attested = load_attested_places()
     for row in source_rows:
         entry = ns0_by_id.get(int(row["page_id"]))
         if entry is None or entry.get("publicationCount"):
@@ -307,6 +314,11 @@ def test_headerless_flat_values_are_bound_to_the_first_statement(
             spellings = {value}
             if field == "location":
                 spellings |= _normalized_variants().get(value, set())
+                # The first citation binds a place no stock attests ("[Baghdad]").
+                cite = page_citation(row["content"], attested)
+                place = cited_place(row["content"], cite, "")
+                if place and source_value(place[0]) in spellings:
+                    continue
             if all(
                 unbound_flat_fields(row["content"], {field: spelling})
                 for spelling in spellings

@@ -3,18 +3,18 @@
     "title": {
       "total_entries": 4758,
       "extracted": 4756,
-      "correct": 2553,
-      "correct_fallback": 2203,
-      "false_positive": 0,
+      "correct": 2719,
+      "correct_fallback": 2030,
+      "false_positive": 7,
       "false_negative": 0,
       "rule_gap": 0,
       "coverage": 100.0,
-      "precision": 100.0
+      "precision": 99.9
     },
     "year": {
       "total_entries": 4758,
-      "extracted": 4412,
-      "correct": 4412,
+      "extracted": 4411,
+      "correct": 4411,
       "correct_fallback": 0,
       "false_positive": 0,
       "false_negative": 0,
@@ -24,35 +24,35 @@
     },
     "publisher": {
       "total_entries": 4758,
-      "extracted": 2045,
-      "correct": 2042,
+      "extracted": 2048,
+      "correct": 2045,
       "correct_fallback": 0,
       "false_positive": 3,
-      "false_negative": 172,
-      "rule_gap": 174,
+      "false_negative": 214,
+      "rule_gap": 129,
       "coverage": 43.0,
       "precision": 99.9
     },
     "location": {
       "total_entries": 4758,
-      "extracted": 3902,
-      "correct": 3884,
+      "extracted": 4035,
+      "correct": 4020,
       "correct_fallback": 0,
-      "false_positive": 18,
-      "false_negative": 85,
-      "rule_gap": 249,
-      "coverage": 82.0,
-      "precision": 99.5
+      "false_positive": 15,
+      "false_negative": 88,
+      "rule_gap": 149,
+      "coverage": 84.8,
+      "precision": 99.6
     },
     "translator": {
       "total_entries": 4758,
-      "extracted": 1645,
-      "correct": 1645,
+      "extracted": 1641,
+      "correct": 1641,
       "correct_fallback": 0,
       "false_positive": 0,
-      "false_negative": 200,
-      "rule_gap": 83,
-      "coverage": 34.6,
+      "false_negative": 214,
+      "rule_gap": 75,
+      "coverage": 34.5,
       "precision": 100.0
     },
     "page_count": {
@@ -68,6 +68,43 @@
     }
   },
   "false_positive_examples": {
+    "title": [
+      {
+        "page_id": 2237,
+        "title": "Verhaerens Abendstunden",
+        "extracted_value": "Verhaerens Abendstunden"
+      },
+      {
+        "page_id": 2345,
+        "title": "Die demokratische Menge und ihre Dichter",
+        "extracted_value": "Die demokratische Menge und ihre Dichter"
+      },
+      {
+        "page_id": 2346,
+        "title": "Ein Dichter des Universums. Das Werk Emile Verhaerens",
+        "extracted_value": "Ein Dichter des Universums. Das Werk Emile Verhaerens"
+      },
+      {
+        "page_id": 2351,
+        "title": "Emile Verhaeren. Zu seinem 10. Todestag am 27. November",
+        "extracted_value": "Emile Verhaeren. Zu seinem 10. Todestag am 27. November"
+      },
+      {
+        "page_id": 2354,
+        "title": "Stunden mit Emile Verhaeren",
+        "extracted_value": "Stunden mit Emile Verhaeren"
+      },
+      {
+        "page_id": 2355,
+        "title": "Verhaerens Sommer",
+        "extracted_value": "Verhaerens Sommer"
+      },
+      {
+        "page_id": 2356,
+        "title": "Zu Verhaerens 10. Todestag. Persönliche Erinnerungen",
+        "extracted_value": "Zu Verhaerens 10. Todestag. Persönliche Erinnerungen"
+      }
+    ],
     "publisher": [
       {
         "page_id": 4346,
@@ -102,11 +139,6 @@
         "extracted_value": "Moskva"
       },
       {
-        "page_id": 4022,
-        "title": "Daß jeder Krieg Barbarei darstellt",
-        "extracted_value": "Moskva"
-      },
-      {
         "page_id": 4472,
         "title": "Exhibition about Stefan Zweig opens in Prague",
         "extracted_value": "Praha"
@@ -123,18 +155,23 @@
       },
       {
         "page_id": 4755,
-        "title": "Derviş, Kemal / Dervis, Kemal / Darwīsh, Kamāl",
-        "extracted_value": "Praha"
-      },
-      {
-        "page_id": 4897,
-        "title": "Kesser, Hermann",
+        "title": "Restoring Yesterday's Hope for Tomorrow's World",
         "extracted_value": "Praha"
       },
       {
         "page_id": 5504,
         "title": "Vjena",
         "extracted_value": "Wien"
+      },
+      {
+        "page_id": 6725,
+        "title": "Gorky, Maxim",
+        "extracted_value": "Moskva"
+      },
+      {
+        "page_id": 6784,
+        "title": "Wie würden Sie sich im Falle eines Krieges gegen die UdSSR verhalten?",
+        "extracted_value": "Moskva"
       }
     ]
   },
@@ -166,29 +203,29 @@
         "detected_in_raw": "Amalthea-Veralg"
       },
       {
-        "page_id": 329,
-        "title": "Widerstand der Wirklichkeit (VIST)",
-        "detected_in_raw": "Verlag des Gesamtverbandes schaffender Künstler Österreichs"
+        "page_id": 272,
+        "title": "Sommernovellette (VIST)",
+        "detected_in_raw": "Fischer Taschenbuch Verlag"
       },
       {
-        "page_id": 969,
-        "title": "The Stefan Zweig Centenary Conference",
-        "detected_in_raw": "Fredonia"
+        "page_id": 297,
+        "title": "Die Augen des ewigen Bruders. Eine Legende (VIST)",
+        "detected_in_raw": "Company"
       },
       {
-        "page_id": 1556,
-        "title": "The Tower of Babel",
-        "detected_in_raw": "Peter Lang"
+        "page_id": 308,
+        "title": "Kleine Legende von den gleich-ungleichen Schwestern (VIST)",
+        "detected_in_raw": "Piper Verlag"
       },
       {
-        "page_id": 1563,
-        "title": "The Everlasting Road",
-        "detected_in_raw": "NY. No date indicated. Willey Hance"
+        "page_id": 310,
+        "title": "Die Gouvernante (VIST)",
+        "detected_in_raw": "Willi Weismann Verlag"
       },
       {
-        "page_id": 1586,
-        "title": "Zweig, Friderike Maria",
-        "detected_in_raw": "Stock"
+        "page_id": 319,
+        "title": "Rahel rechtet mit Gott (VIST)",
+        "detected_in_raw": "Allert de Lange"
       }
     ],
     "location": [
@@ -196,6 +233,11 @@
         "page_id": 34,
         "title": "Magellan. Der Mann und seine Tat",
         "detected_in_raw": "Prag"
+      },
+      {
+        "page_id": 307,
+        "title": "Geschichte in der Dämmerung (VIST)",
+        "detected_in_raw": "Frankfurt am Main"
       },
       {
         "page_id": 317,
@@ -206,6 +248,11 @@
         "page_id": 321,
         "title": "Die spät bezahlte Schuld (VIST)",
         "detected_in_raw": "Wien"
+      },
+      {
+        "page_id": 438,
+        "title": "Novela o šahu",
+        "detected_in_raw": "Rijeka"
       },
       {
         "page_id": 843,
@@ -231,16 +278,6 @@
         "page_id": 1643,
         "title": "Touverey, Baptiste",
         "detected_in_raw": "Paris"
-      },
-      {
-        "page_id": 1646,
-        "title": "Yang, Li",
-        "detected_in_raw": "Wien"
-      },
-      {
-        "page_id": 1682,
-        "title": "Siegel, Rainer-Joachim",
-        "detected_in_raw": "Köln"
       }
     ],
     "translator": [
@@ -5293,8 +5330,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings",
+        "publisher": {
+          "extracted": "Im Verlag der Internationalen Stefan-Zweig-Gesellschaft",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Wien",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator_false_negative": {
           "detected_in_raw": "Wei Xie",
           "note": "translator found in raw but not in output"
@@ -5604,8 +5649,15 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Fischer Taschenbuch Verlag",
+          "note": "publisher found in raw but not in output"
+        },
+        "location": {
+          "extracted": "Wien",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator_false_negative": {
           "detected_in_raw": "Mien Labberton",
           "note": "translator found in raw but not in output"
@@ -5754,7 +5806,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Wien",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -6227,7 +6283,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Company",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Berlin",
           "in_raw": true,
@@ -6376,7 +6435,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Wien",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator_false_negative": {
           "detected_in_raw": "Vladislav (Valtko) Šarić",
           "note": "translator found in raw but not in output"
@@ -6398,7 +6461,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location_false_negative": {
+          "detected_in_raw": "Frankfurt am Main",
+          "note": "location found in raw but not in output"
+        },
         "translator_false_negative": {
           "detected_in_raw": "Dimitūr Stoevski",
           "note": "translator found in raw but not in output"
@@ -6420,7 +6486,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Piper Verlag",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Wien",
           "in_raw": true,
@@ -6447,7 +6516,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Willi Weismann Verlag",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Wien",
           "in_raw": true,
@@ -6624,10 +6696,9 @@
           "detected_in_raw": "Stuttgart",
           "note": "location found in raw but not in output"
         },
-        "translator": {
-          "extracted": "Alzir Hella and Olivier Bournac",
-          "in_raw": true,
-          "status": "correct"
+        "translator_false_negative": {
+          "detected_in_raw": "Laure Bernardi",
+          "note": "translator found in raw but not in output"
         }
       }
     },
@@ -6646,7 +6717,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Eberswalde",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -6664,8 +6739,15 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Allert de Lange",
+          "note": "publisher found in raw but not in output"
+        },
+        "location": {
+          "extracted": "Berlin",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator_false_negative": {
           "detected_in_raw": "Alzir Hella",
           "note": "translator found in raw but not in output"
@@ -6798,7 +6880,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Wien",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator_false_negative": {
           "detected_in_raw": "Liliana Scalero",
           "note": "translator found in raw but not in output"
@@ -6842,7 +6928,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Heyne Verlag",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Berlin",
           "in_raw": true,
@@ -6865,8 +6954,15 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings"
+        "publisher_false_negative": {
+          "detected_in_raw": "Fischer E-Books",
+          "note": "publisher found in raw but not in output"
+        },
+        "location": {
+          "extracted": "Wien",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -6928,7 +7024,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Berlin",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -6958,7 +7058,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Eberswalde",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -7313,13 +7417,13 @@
     },
     {
       "page_id": 356,
-      "title": "Els ulls del germà etern / Volume and Individual Story",
+      "title": "Els ulls del germà etern",
       "fields": {
         "title": {
-          "extracted": "Els ulls del germà etern / Volume and Individual Story",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Els ulls del germà etern",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1984,
@@ -8162,7 +8266,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Warszawa",
+          "extracted": "Ṿarshe/Warszawa/Warsaw",
           "in_raw": true,
           "status": "correct"
         }
@@ -9341,7 +9445,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Novi Sad",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -9359,7 +9467,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location_false_negative": {
+          "detected_in_raw": "Rijeka",
+          "note": "location found in raw but not in output"
+        }
       }
     },
     {
@@ -9480,7 +9591,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Novi Sad",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -10211,7 +10326,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "København",
+          "extracted": "København/Copenhagen",
           "in_raw": true,
           "status": "correct"
         },
@@ -10261,7 +10376,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "København",
+          "extracted": "København/Copenhagen",
           "in_raw": true,
           "status": "correct"
         }
@@ -10320,7 +10435,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "København",
+          "extracted": "Aalborg",
           "in_raw": true,
           "status": "correct"
         }
@@ -10381,7 +10496,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "København",
+          "extracted": "Aalborg",
           "in_raw": true,
           "status": "correct"
         }
@@ -11203,7 +11318,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Lanzhou",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -11243,7 +11362,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Yanji",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -11339,7 +11462,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Taiyuan/Xi'an",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -11401,7 +11528,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Yanji",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -12463,7 +12594,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Jiangxi",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator": {
           "extracted": "Liangkang Ni",
           "in_raw": true,
@@ -12972,7 +13107,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Taiyuan/Xi'an",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -13056,7 +13195,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Changsha",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -13108,7 +13251,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Ürümqi",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -13170,7 +13317,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Taiyuan/Xi'an",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -13188,7 +13339,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Yanji",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -13206,7 +13361,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Lanzhou",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -13224,7 +13383,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Lanzhou",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -13313,7 +13476,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Taiyuan/Xi'an",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -13353,7 +13520,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Taiyuan/Xi'an",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -13371,7 +13542,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Taiyuan/Xi'an",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -13411,7 +13586,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Taiyuan/Xi'an",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -13496,7 +13675,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Lanzhou",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -13514,7 +13697,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Yanji",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -13554,7 +13741,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Yanji",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -13638,7 +13829,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Taiyuan/Xi'an",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -13806,7 +14001,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Changsha",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -14808,13 +15007,13 @@
     },
     {
       "page_id": 693,
-      "title": "La Collection invisible / Individual Story",
+      "title": "La Collection invisible",
       "fields": {
         "title": {
-          "extracted": "La Collection invisible / Individual Story",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "La Collection invisible",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2001,
@@ -20602,13 +20801,13 @@
     },
     {
       "page_id": 943,
-      "title": "Strakh / Bulgarian",
+      "title": "Strakh",
       "fields": {
         "title": {
-          "extracted": "Strakh / Bulgarian",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Strakh",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1936,
@@ -21439,7 +21638,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Yanji",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -21457,7 +21660,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Ürümqi",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -21475,7 +21682,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Yanji",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -21552,7 +21763,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Taiyuan/Xi'an",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -22718,7 +22933,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Tianjin",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -23156,13 +23375,13 @@
     },
     {
       "page_id": 1087,
-      "title": "Tuo'ersitai de sixiang / Xulun",
+      "title": "Tuo'ersitai de sixiang",
       "fields": {
         "title": {
-          "extracted": "Tuo'ersitai de sixiang / Xulun",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Tuo'ersitai de sixiang",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1951,
@@ -23201,7 +23420,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Nanjing",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -23241,7 +23464,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Nanjing",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -23259,7 +23486,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Nanjing",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator_rule_gap": "statement-bindings"
       }
     },
@@ -23300,7 +23531,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Nanjing",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator_rule_gap": "statement-bindings"
       }
     },
@@ -23319,7 +23554,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Nanjing",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -23359,7 +23598,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Nanjing",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -23377,7 +23620,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Nanjing",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -23476,6 +23723,11 @@
           "extracted": 1998,
           "in_raw": true,
           "status": "correct"
+        },
+        "location": {
+          "extracted": "Taiyuan/Xi'an",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -23511,7 +23763,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Taiyuan/Xi'an",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -23551,7 +23807,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Taiyuan/Xi'an",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -23643,25 +23903,33 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Taiyuan/Xi'an",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
       "page_id": 1113,
-      "title": "Nicai, Fulidelixi",
+      "title": "Nicai",
       "fields": {
         "title": {
-          "extracted": "Nicai, Fulidelixi",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Nicai",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2002,
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Tianjin",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -23679,7 +23947,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Taiyuan/Xi'an",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -23697,25 +23969,33 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Taiyuan/Xi'an",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
       "page_id": 1116,
-      "title": "Tuo'ersitai / Essays",
+      "title": "Tuo'ersitai",
       "fields": {
         "title": {
-          "extracted": "Tuo'ersitai / Essays",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Tuo'ersitai",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1998,
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Taiyuan/Xi'an",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -24321,7 +24601,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Taiyuan/Xi'an",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -24883,13 +25167,13 @@
     },
     {
       "page_id": 1195,
-      "title": "Zuozhe de hua / Chinese",
+      "title": "Zuozhe de hua",
       "fields": {
         "title": {
-          "extracted": "Zuozhe de hua / Chinese",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Zuozhe de hua",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1998,
@@ -24940,7 +25224,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Lanzhou",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -30746,13 +31034,13 @@
     },
     {
       "page_id": 1581,
-      "title": "Hofmannsthal, Hugo von / Spanish",
+      "title": "Hugo von Hosmannstahl",
       "fields": {
         "title": {
-          "extracted": "Hofmannsthal, Hugo von / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Hugo von Hosmannstahl",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2010,
@@ -34282,9 +34570,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator_false_negative": {
-          "detected_in_raw": "Margarita Dilova",
-          "note": "translator found in raw but not in output"
+        "translator": {
+          "extracted": "Margarita Dilova",
+          "in_raw": true,
+          "status": "correct"
         },
         "page_count": {
           "extracted": 343,
@@ -34964,9 +35253,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator_false_negative": {
-          "detected_in_raw": "Pavel Spasov",
-          "note": "translator found in raw but not in output"
+        "translator": {
+          "extracted": "Pavel Spasov",
+          "in_raw": true,
+          "status": "correct"
         },
         "page_count": {
           "extracted": 545,
@@ -35430,7 +35720,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "October",
+          "extracted": "Skopje",
           "in_raw": true,
           "status": "correct"
         }
@@ -43479,13 +43769,13 @@
     },
     {
       "page_id": 2187,
-      "title": "Sander, Ernst",
+      "title": "‘Sie ordnen ja wirklich wunderschön das Interessante der fremdländischen Literaturen. . .’ Stefan Zweigs Briefe an Ernst Sander. Mitgeteilt und kommentiert von Hans-Albrecht Koch",
       "fields": {
         "title": {
-          "extracted": "Sander, Ernst",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "‘Sie ordnen ja wirklich wunderschön das Interessante der fremdländischen Literaturen. . .’ Stefan Zweigs Briefe an Ernst Sander. Mitgeteilt und kommentiert von Hans-Albrecht Koch",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1983,
@@ -44261,7 +44551,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Fischer Taschenbuch Verlag",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Leipzig",
           "in_raw": true,
@@ -44307,7 +44600,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Plon",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Budapest",
           "in_raw": true,
@@ -44344,13 +44640,13 @@
     },
     {
       "page_id": 2235,
-      "title": "Verhaeren / Ausgewählte Gedichte",
+      "title": "Ausgewählte Gedichte",
       "fields": {
         "title": {
-          "extracted": "Verhaeren / Ausgewählte Gedichte",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Ausgewählte Gedichte",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1904,
@@ -44377,13 +44673,13 @@
     },
     {
       "page_id": 2236,
-      "title": "Verhaeren / La multiple splendeur. Poèmes",
+      "title": "Emile Verhaeren. La multiple Slendeur. Poèmes",
       "fields": {
         "title": {
-          "extracted": "Verhaeren / La multiple splendeur. Poèmes",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Emile Verhaeren. La multiple Slendeur. Poèmes",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1907,
@@ -44400,13 +44696,13 @@
     },
     {
       "page_id": 2237,
-      "title": "Verhaeren / Verhaerens Abendstunden",
+      "title": "Verhaerens Abendstunden",
       "fields": {
         "title": {
-          "extracted": "Verhaeren / Verhaerens Abendstunden",
+          "extracted": "Verhaerens Abendstunden",
           "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "status": "false_positive",
+          "title_source": "unknown"
         },
         "year": {
           "extracted": 1911,
@@ -46345,13 +46641,13 @@
     },
     {
       "page_id": 2345,
-      "title": "Verhaeren / Die demokratische Menge und ihre Dichter",
+      "title": "Die demokratische Menge und ihre Dichter",
       "fields": {
         "title": {
-          "extracted": "Verhaeren / Die demokratische Menge und ihre Dichter",
+          "extracted": "Die demokratische Menge und ihre Dichter",
           "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "status": "false_positive",
+          "title_source": "unknown"
         },
         "year": {
           "extracted": 1910,
@@ -46367,13 +46663,13 @@
     },
     {
       "page_id": 2346,
-      "title": "Verhaeren / Ein Dichter des Universums. Das Werk Emile Verhaerens",
+      "title": "Ein Dichter des Universums. Das Werk Emile Verhaerens",
       "fields": {
         "title": {
-          "extracted": "Verhaeren / Ein Dichter des Universums. Das Werk Emile Verhaerens",
+          "extracted": "Ein Dichter des Universums. Das Werk Emile Verhaerens",
           "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "status": "false_positive",
+          "title_source": "unknown"
         },
         "year": {
           "extracted": 1910,
@@ -46389,13 +46685,13 @@
     },
     {
       "page_id": 2347,
-      "title": "Verhaeren / Das Drama Verhaerens",
+      "title": "Das Drama Verhaerens",
       "fields": {
         "title": {
-          "extracted": "Verhaeren / Das Drama Verhaerens",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Das Drama Verhaerens",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1909,
@@ -46448,13 +46744,13 @@
     },
     {
       "page_id": 2350,
-      "title": "Verhaeren / Emile Verhaeren",
+      "title": "Emile Verhaeren",
       "fields": {
         "title": {
-          "extracted": "Verhaeren / Emile Verhaeren",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Emile Verhaeren",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1904,
@@ -46470,13 +46766,13 @@
     },
     {
       "page_id": 2351,
-      "title": "Verhaeren / Emile Verhaeren. Zu seinem 10. Todestag am 27. November",
+      "title": "Emile Verhaeren. Zu seinem 10. Todestag am 27. November",
       "fields": {
         "title": {
-          "extracted": "Verhaeren / Emile Verhaeren. Zu seinem 10. Todestag am 27. November",
+          "extracted": "Emile Verhaeren. Zu seinem 10. Todestag am 27. November",
           "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "status": "false_positive",
+          "title_source": "unknown"
         },
         "year": {
           "extracted": 1926,
@@ -46492,13 +46788,13 @@
     },
     {
       "page_id": 2352,
-      "title": "Verhaeren / Das neue Pathos",
+      "title": "Das neue Pathos",
       "fields": {
         "title": {
-          "extracted": "Verhaeren / Das neue Pathos",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Das neue Pathos",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1909,
@@ -46515,13 +46811,13 @@
     },
     {
       "page_id": 2353,
-      "title": "Verhaeren / Die neue Zeit",
+      "title": "Die neue Zeit",
       "fields": {
         "title": {
-          "extracted": "Verhaeren / Die neue Zeit",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Die neue Zeit",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1910,
@@ -46543,13 +46839,13 @@
     },
     {
       "page_id": 2354,
-      "title": "Verhaeren / Stunden mit Emile Verhaeren",
+      "title": "Stunden mit Emile Verhaeren",
       "fields": {
         "title": {
-          "extracted": "Verhaeren / Stunden mit Emile Verhaeren",
+          "extracted": "Stunden mit Emile Verhaeren",
           "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "status": "false_positive",
+          "title_source": "unknown"
         },
         "year": {
           "extracted": 1926,
@@ -46565,13 +46861,13 @@
     },
     {
       "page_id": 2355,
-      "title": "Verhaeren / Verhaerens Sommer",
+      "title": "Verhaerens Sommer",
       "fields": {
         "title": {
-          "extracted": "Verhaeren / Verhaerens Sommer",
+          "extracted": "Verhaerens Sommer",
           "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "status": "false_positive",
+          "title_source": "unknown"
         },
         "year": {
           "extracted": 1919,
@@ -46587,13 +46883,13 @@
     },
     {
       "page_id": 2356,
-      "title": "Verhaeren / Zu Verhaerens 10. Todestag. Persönliche Erinnerungen",
+      "title": "Zu Verhaerens 10. Todestag. Persönliche Erinnerungen",
       "fields": {
         "title": {
-          "extracted": "Verhaeren / Zu Verhaerens 10. Todestag. Persönliche Erinnerungen",
+          "extracted": "Zu Verhaerens 10. Todestag. Persönliche Erinnerungen",
           "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "status": "false_positive",
+          "title_source": "unknown"
         },
         "year": {
           "extracted": 1926,
@@ -47750,7 +48046,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Poeschel & Trpte Verlag",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Budapest",
           "in_raw": true,
@@ -48218,7 +48517,11 @@
           "status": "correct"
         },
         "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Springfield, OH",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -48626,7 +48929,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Allert de Lange Verlag",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Paris",
           "in_raw": true,
@@ -48956,7 +49262,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Warehouse",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Berlin",
           "in_raw": true,
@@ -51459,7 +51768,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Eberswalde",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -51750,7 +52063,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator_false_negative": {
+          "detected_in_raw": "Eden and Cedar Paul",
+          "note": "translator found in raw but not in output"
+        }
       }
     },
     {
@@ -51863,7 +52179,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Wien",
+          "extracted": "Wien/Leipzig/Zürich",
           "in_raw": true,
           "status": "correct"
         }
@@ -51931,7 +52247,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Wien",
+          "extracted": "Wien/Leipzig/Zürich",
           "in_raw": true,
           "status": "correct"
         }
@@ -52253,13 +52569,13 @@
     },
     {
       "page_id": 2669,
-      "title": "Bahr, Hermann",
+      "title": "Abschied von Hermann Bahr",
       "fields": {
         "title": {
-          "extracted": "Bahr, Hermann",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Abschied von Hermann Bahr",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1934,
@@ -52321,13 +52637,13 @@
     },
     {
       "page_id": 2672,
-      "title": "Andreas-Salomé, Lou",
+      "title": "Gestaltung einer Jugend - Lou Andreas-Salomé",
       "fields": {
         "title": {
-          "extracted": "Andreas-Salomé, Lou",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Gestaltung einer Jugend - Lou Andreas-Salomé",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1924,
@@ -52343,13 +52659,13 @@
     },
     {
       "page_id": 2673,
-      "title": "Feld, Leo",
+      "title": "Gedächtnis eines Freundes - Leo Feld",
       "fields": {
         "title": {
-          "extracted": "Feld, Leo",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Gedächtnis eines Freundes - Leo Feld",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1925,
@@ -52731,13 +53047,13 @@
     },
     {
       "page_id": 2703,
-      "title": "Fried, Alfred H.",
+      "title": "Alfred H. Fried",
       "fields": {
         "title": {
-          "extracted": "Fried, Alfred H.",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Alfred H. Fried",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1922,
@@ -52911,13 +53227,13 @@
     },
     {
       "page_id": 2717,
-      "title": "Kainz, Josef",
+      "title": "Die Stimme. In memoriam Josef Kainz",
       "fields": {
         "title": {
-          "extracted": "Kainz, Josef",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Die Stimme. In memoriam Josef Kainz",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1911,
@@ -53017,7 +53333,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator_false_negative": {
+          "detected_in_raw": "Hannah Szass",
+          "note": "translator found in raw but not in output"
+        }
       }
     },
     {
@@ -54640,7 +54959,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Aalborg",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -54797,8 +55120,14 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings"
+        "publisher_false_negative": {
+          "detected_in_raw": "Pushlin Press",
+          "note": "publisher found in raw but not in output"
+        },
+        "location_false_negative": {
+          "detected_in_raw": "London",
+          "note": "location found in raw but not in output"
+        }
       }
     },
     {
@@ -54916,10 +55245,10 @@
     },
     {
       "page_id": 2848,
-      "title": "Mater dolorosa. Die Briefe von Nietzsches Mutter an Overbeck",
+      "title": "Mater dolorosa",
       "fields": {
         "title": {
-          "extracted": "Mater dolorosa. Die Briefe von Nietzsches Mutter an Overbeck",
+          "extracted": "Mater dolorosa",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -54929,7 +55258,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Bermann-Fischer Verlag",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Wien",
           "in_raw": true,
@@ -55074,7 +55406,11 @@
           "detected_in_raw": "Revue Littéraire des Primaires",
           "note": "publisher found in raw but not in output"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Genève",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -56088,7 +56424,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Chicago",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -56371,13 +56711,19 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Tor",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Berlin",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator_false_negative": {
+          "detected_in_raw": "Hugo Moss",
+          "note": "translator found in raw but not in output"
+        }
       }
     },
     {
@@ -56751,13 +57097,13 @@
     },
     {
       "page_id": 2993,
-      "title": "Popper-Lynkeus, Josef",
+      "title": "Die Größe Popper-Lynkeus",
       "fields": {
         "title": {
-          "extracted": "Popper-Lynkeus, Josef",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Die Größe Popper-Lynkeus",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1932,
@@ -58795,10 +59141,9 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "Alzir Hella and Olivier Bournac",
-          "in_raw": true,
-          "status": "correct"
+        "translator_false_negative": {
+          "detected_in_raw": "Alzir Hella and Olivier Bournac",
+          "note": "translator found in raw but not in output"
         }
       }
     },
@@ -59148,13 +59493,13 @@
     },
     {
       "page_id": 3157,
-      "title": "Autographen / Essays",
+      "title": "Die Autographensammlung als Kunstwerk",
       "fields": {
         "title": {
-          "extracted": "Autographen / Essays",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Die Autographensammlung als Kunstwerk",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1914,
@@ -59660,7 +60005,11 @@
           "detected_in_raw": "Bonnier",
           "note": "publisher found in raw but not in output"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Pleasantville, NY",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -59682,8 +60031,15 @@
           "detected_in_raw": "Bonnier",
           "note": "publisher found in raw but not in output"
         },
-        "location_rule_gap": "statement-bindings",
-        "translator_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Pleasantville, NY",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "translator_false_negative": {
+          "detected_in_raw": "Elemer Diamant",
+          "note": "translator found in raw but not in output"
+        }
       }
     },
     {
@@ -60089,13 +60445,13 @@
     },
     {
       "page_id": 3203,
-      "title": "Adelt, Leonhard (Review)",
+      "title": "Der Flug und das Wort",
       "fields": {
         "title": {
-          "extracted": "Adelt, Leonhard (Review)",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Der Flug und das Wort",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1913,
@@ -60148,13 +60504,13 @@
     },
     {
       "page_id": 3217,
-      "title": "Ambrosi, Gustinus (Essays)",
+      "title": "Stefan Zweig über Ambrosi",
       "fields": {
         "title": {
-          "extracted": "Ambrosi, Gustinus (Essays)",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Stefan Zweig über Ambrosi",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1919,
@@ -60396,11 +60752,14 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Wien/Leipzig/Zürich",
+          "extracted": "Wien",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings",
+        "translator_false_negative": {
+          "detected_in_raw": "Wu Mei",
+          "note": "translator found in raw but not in output"
+        },
         "page_count": {
           "extracted": 72,
           "in_raw": true,
@@ -60857,7 +61216,11 @@
           "detected_in_raw": "Alphonse Lemerre",
           "note": "publisher found in raw but not in output"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Eberswalde",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -60875,7 +61238,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Gallimard",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Berlin",
           "in_raw": true,
@@ -60918,7 +61284,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Littéraires et Artistiques",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Wien",
           "in_raw": true,
@@ -60941,8 +61310,16 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings"
+        "publisher": {
+          "extracted": "Rikola Verlag",
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Wien",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -60993,7 +61370,7 @@
           "title_source": "page_title_fallback"
         },
         "year": {
-          "extracted": 2019,
+          "extracted": 1902,
           "in_raw": true,
           "status": "correct"
         },
@@ -61002,7 +61379,7 @@
           "note": "publisher found in raw but not in output"
         },
         "location": {
-          "extracted": "Krems an der Donau",
+          "extracted": "Eberswalde",
           "in_raw": true,
           "status": "correct"
         }
@@ -61060,7 +61437,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Gallimard",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Dresden",
           "in_raw": true,
@@ -61198,7 +61578,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator_false_negative": {
+          "detected_in_raw": "Philip Hale and the German translation by Stefan Zweig",
+          "note": "translator found in raw but not in output"
+        }
       }
     },
     {
@@ -61273,7 +61656,11 @@
           "detected_in_raw": "Bibliothèque-Charpentier",
           "note": "publisher found in raw but not in output"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Eberswalde",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -61341,7 +61728,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "A. Hartlebens Verlag",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Wien",
           "in_raw": true,
@@ -61768,7 +62158,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Chicago",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -62018,13 +62412,13 @@
     },
     {
       "page_id": 3331,
-      "title": "Rousseau, Jean Jacques",
+      "title": "Rousseau, der Erzieher zur neuen Gesellschaft",
       "fields": {
         "title": {
-          "extracted": "Rousseau, Jean Jacques",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Rousseau, der Erzieher zur neuen Gesellschaft",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1918,
@@ -62259,13 +62653,13 @@
     },
     {
       "page_id": 3343,
-      "title": "Soergel, Albert",
+      "title": "Albert Sorgel. Dichtung und Dichter der Zeit: Bücher, Manuskripte, Briefe aus dem Nachlaß von Albert Soergel",
       "fields": {
         "title": {
-          "extracted": "Soergel, Albert",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Albert Sorgel. Dichtung und Dichter der Zeit: Bücher, Manuskripte, Briefe aus dem Nachlaß von Albert Soergel",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2016,
@@ -64572,7 +64966,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Grove Press",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Paris",
           "in_raw": true,
@@ -64890,13 +65287,13 @@
     },
     {
       "page_id": 3545,
-      "title": "Hauptmann, Gerhart",
+      "title": "Der arme Heinrich. Eine deutsche Sage",
       "fields": {
         "title": {
-          "extracted": "Hauptmann, Gerhart",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Der arme Heinrich. Eine deutsche Sage",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1902,
@@ -64913,13 +65310,13 @@
     },
     {
       "page_id": 3546,
-      "title": "Ginzkey, Franz Karl",
+      "title": "Ergebnisse. Ein Buch Lyrik",
       "fields": {
         "title": {
-          "extracted": "Ginzkey, Franz Karl",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Ergebnisse. Ein Buch Lyrik",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1902,
@@ -64939,13 +65336,13 @@
     },
     {
       "page_id": 3547,
-      "title": "Flaubert, Gustave",
+      "title": "Flauberts Nachlaß",
       "fields": {
         "title": {
-          "extracted": "Flaubert, Gustave",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Flauberts Nachlaß",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1911,
@@ -64958,22 +65355,18 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "Paul Zifferer",
-          "in_raw": true,
-          "status": "correct"
-        }
+        "translator_rule_gap": "statement-bindings"
       }
     },
     {
       "page_id": 3548,
-      "title": "Kassner, Rudolf",
+      "title": "Der Tod und die Maske",
       "fields": {
         "title": {
-          "extracted": "Kassner, Rudolf",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Der Tod und die Maske",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1902,
@@ -64990,13 +65383,13 @@
     },
     {
       "page_id": 3549,
-      "title": "Schlaf, Johannes",
+      "title": "Johannes Schlaf. Peter Boies Freite",
       "fields": {
         "title": {
-          "extracted": "Schlaf, Johannes",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Johannes Schlaf. Peter Boies Freite",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1903,
@@ -65013,13 +65406,13 @@
     },
     {
       "page_id": 3550,
-      "title": "Hauser, Otto",
+      "title": "Lucidor der Unglückliche",
       "fields": {
         "title": {
-          "extracted": "Hauser, Otto",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Lucidor der Unglückliche",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1904,
@@ -65036,13 +65429,13 @@
     },
     {
       "page_id": 3551,
-      "title": "Bethge, Hans",
+      "title": "Lyrik-Anthologien",
       "fields": {
         "title": {
-          "extracted": "Bethge, Hans",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Lyrik-Anthologien",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1906,
@@ -65059,13 +65452,13 @@
     },
     {
       "page_id": 3552,
-      "title": "Gregori, Ferdinand",
+      "title": "Lyrik-Anthologien",
       "fields": {
         "title": {
-          "extracted": "Gregori, Ferdinand",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Lyrik-Anthologien",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1906,
@@ -65082,13 +65475,13 @@
     },
     {
       "page_id": 3553,
-      "title": "Hille, Peter",
+      "title": "Semiramis - Cleopatra",
       "fields": {
         "title": {
-          "extracted": "Hille, Peter",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Semiramis - Cleopatra",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1902,
@@ -65588,13 +65981,13 @@
     },
     {
       "page_id": 3592,
-      "title": "Swedenborg, Emanuel",
+      "title": "Emanuel Swedenborg: Theologische Schriften",
       "fields": {
         "title": {
-          "extracted": "Swedenborg, Emanuel",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Emanuel Swedenborg: Theologische Schriften",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1904,
@@ -65612,13 +66005,13 @@
     },
     {
       "page_id": 3593,
-      "title": "D'Annunzio, Gabriele",
+      "title": "Gabriele D'Annunzio: Gesänge",
       "fields": {
         "title": {
-          "extracted": "D'Annunzio, Gabriele",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Gabriele D'Annunzio: Gesänge",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1904,
@@ -70871,7 +71264,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Berlin",
+          "extracted": "Berlin/Leipzig",
           "in_raw": true,
           "status": "correct"
         }
@@ -71121,7 +71514,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Bremen",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -71962,9 +72359,9 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Moskva",
-          "in_raw": false,
-          "status": "false_positive"
+          "extracted": "Moskau/Berlin",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -72946,10 +73343,9 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "Benjamin W. Huebsch and Helmut Rippergar",
-          "in_raw": true,
-          "status": "correct"
+        "translator_false_negative": {
+          "detected_in_raw": "Benjamin W. Huebsch and Helmut Rippergar",
+          "note": "translator found in raw but not in output"
         }
       }
     },
@@ -73891,6 +74287,11 @@
           "extracted": 1946,
           "in_raw": true,
           "status": "correct"
+        },
+        "location": {
+          "extracted": "Luxembourg City, Luxembourg",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -73909,7 +74310,12 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings"
+        "publisher_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Luxembourg City, Luxembourg",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -75803,6 +76209,11 @@
           "in_raw": true,
           "status": "correct"
         },
+        "location": {
+          "extracted": "Tunis",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator": {
           "extracted": "Abū ʾl-ʿĪd Dūdū",
           "in_raw": true,
@@ -75825,6 +76236,11 @@
           "in_raw": true,
           "status": "correct"
         },
+        "location": {
+          "extracted": "Tunis",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator": {
           "extracted": "Abū ʾl-ʿĪd Dūdū",
           "in_raw": true,
@@ -75844,6 +76260,11 @@
         },
         "year": {
           "extracted": 1962,
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Tunis",
           "in_raw": true,
           "status": "correct"
         },
@@ -77398,13 +77819,13 @@
     },
     {
       "page_id": 4421,
-      "title": "Relgis, Eugen / German",
+      "title": "Ein unbekanntes Vorwort Stefan Zweigs: Vorwort zu dem Roman Miron der Taube von Eugen Relgis",
       "fields": {
         "title": {
-          "extracted": "Relgis, Eugen / German",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Ein unbekanntes Vorwort Stefan Zweigs: Vorwort zu dem Roman Miron der Taube von Eugen Relgis",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1960,
@@ -79064,6 +79485,11 @@
           "extracted": 2017,
           "in_raw": true,
           "status": "correct"
+        },
+        "location": {
+          "extracted": "Amman",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -80088,7 +80514,11 @@
           "status": "correct"
         },
         "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Dubai",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -80297,6 +80727,11 @@
         },
         "year": {
           "extracted": 2012,
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Kuwait",
           "in_raw": true,
           "status": "correct"
         }
@@ -80729,6 +81164,11 @@
           "extracted": 2012,
           "in_raw": true,
           "status": "correct"
+        },
+        "location": {
+          "extracted": "Baghdad",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -80775,6 +81215,11 @@
           "extracted": 2012,
           "in_raw": true,
           "status": "correct"
+        },
+        "location": {
+          "extracted": "Baghdad",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -80790,6 +81235,11 @@
         },
         "year": {
           "extracted": 2012,
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Baghdad",
           "in_raw": true,
           "status": "correct"
         }
@@ -80810,7 +81260,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Baghdad",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -80859,7 +81313,11 @@
           "status": "correct"
         },
         "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Baghdad",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -80922,6 +81380,11 @@
         },
         "year": {
           "extracted": 2012,
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Baghdad",
           "in_raw": true,
           "status": "correct"
         }
@@ -81173,7 +81636,11 @@
           "status": "correct"
         },
         "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Dubai",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -81688,13 +82155,13 @@
     },
     {
       "page_id": 4676,
-      "title": "Stevenson, Robert Louis",
+      "title": "Robert Louis Stevenson. Erste deutsche Gesamtausgabe in zwölf Bänden",
       "fields": {
         "title": {
-          "extracted": "Stevenson, Robert Louis",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Robert Louis Stevenson. Erste deutsche Gesamtausgabe in zwölf Bänden",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1924,
@@ -81703,7 +82170,7 @@
         },
         "publisher_rule_gap": "statement-bindings",
         "location": {
-          "extracted": "München",
+          "extracted": "Frankfurt am Main",
           "in_raw": true,
           "status": "correct"
         }
@@ -82216,13 +82683,13 @@
     },
     {
       "page_id": 4708,
-      "title": "Rust, Albert Otto",
+      "title": "'Fahrt in die Nacht'. Hinweis auf Albert Otto Rust",
       "fields": {
         "title": {
-          "extracted": "Rust, Albert Otto",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "'Fahrt in die Nacht'. Hinweis auf Albert Otto Rust",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1928,
@@ -82239,13 +82706,13 @@
     },
     {
       "page_id": 4709,
-      "title": "Specht, Richard",
+      "title": "Stefan Zweig über Richard Specht: Johannes Brahms. Leben und Werk eines deutschen Meisters",
       "fields": {
         "title": {
-          "extracted": "Specht, Richard",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Stefan Zweig über Richard Specht: Johannes Brahms. Leben und Werk eines deutschen Meisters",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1928,
@@ -82262,13 +82729,13 @@
     },
     {
       "page_id": 4710,
-      "title": "Robakidse, Grigol",
+      "title": "Geleitwort",
       "fields": {
         "title": {
-          "extracted": "Robakidse, Grigol",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Geleitwort",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1928,
@@ -82603,7 +83070,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Baghdad",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator_rule_gap": "statement-bindings"
       }
     },
@@ -82851,7 +83322,12 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings"
+        "publisher_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Homs",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -82941,7 +83417,11 @@
           "status": "correct"
         },
         "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Amman",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator_rule_gap": "statement-bindings"
       }
     },
@@ -83018,13 +83498,13 @@
     },
     {
       "page_id": 4755,
-      "title": "Derviş, Kemal / Dervis, Kemal / Darwīsh, Kamāl",
+      "title": "Restoring Yesterday's Hope for Tomorrow's World",
       "fields": {
         "title": {
-          "extracted": "Derviş, Kemal / Dervis, Kemal / Darwīsh, Kamāl",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Restoring Yesterday's Hope for Tomorrow's World",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2015,
@@ -83265,6 +83745,11 @@
           "extracted": 2012,
           "in_raw": true,
           "status": "correct"
+        },
+        "location": {
+          "extracted": "Abu Dhabi",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -83332,6 +83817,11 @@
           "in_raw": true,
           "status": "correct"
         },
+        "location": {
+          "extracted": "Astana",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator": {
           "extracted": "A'. Salykbai'",
           "in_raw": true,
@@ -83351,6 +83841,11 @@
         },
         "year": {
           "extracted": 2013,
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "True Kazakhstan",
           "in_raw": true,
           "status": "correct"
         },
@@ -83410,6 +83905,11 @@
           "extracted": 2007,
           "in_raw": true,
           "status": "correct"
+        },
+        "location": {
+          "extracted": "Almaty",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -83455,6 +83955,11 @@
           "in_raw": true,
           "status": "correct"
         },
+        "location": {
+          "extracted": "Astana",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator": {
           "extracted": "O. Turjan",
           "in_raw": true,
@@ -83476,6 +83981,11 @@
           "extracted": 2000,
           "in_raw": true,
           "status": "correct"
+        },
+        "location": {
+          "extracted": "Almaty",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -83491,6 +84001,11 @@
         },
         "year": {
           "extracted": 2014,
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Almaty",
           "in_raw": true,
           "status": "correct"
         },
@@ -83669,7 +84184,11 @@
           "status": "correct"
         },
         "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Damascus",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -83920,6 +84439,11 @@
           "in_raw": true,
           "status": "correct"
         },
+        "location": {
+          "extracted": "Damascus",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator_rule_gap": "statement-bindings"
       }
     },
@@ -83938,7 +84462,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Damascus",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -84237,6 +84765,11 @@
           "extracted": 2017,
           "in_raw": true,
           "status": "correct"
+        },
+        "location": {
+          "extracted": "Tunis",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -84517,6 +85050,11 @@
         },
         "year": {
           "extracted": 2015,
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Gorizia",
           "in_raw": true,
           "status": "correct"
         }
@@ -84801,13 +85339,13 @@
     },
     {
       "page_id": 4879,
-      "title": "Stefan Zweig / Indonesian",
+      "title": "Stefan Zweig",
       "fields": {
         "title": {
-          "extracted": "Stefan Zweig / Indonesian",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Stefan Zweig",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2013,
@@ -85213,13 +85751,13 @@
     },
     {
       "page_id": 4897,
-      "title": "Kesser, Hermann",
+      "title": "Für Hermann Kesser!",
       "fields": {
         "title": {
-          "extracted": "Kesser, Hermann",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Für Hermann Kesser!",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1930,
@@ -85227,9 +85765,9 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Praha",
-          "in_raw": false,
-          "status": "false_positive"
+          "extracted": "Prag/Prague",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -85667,7 +86205,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Amman",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator_rule_gap": "statement-bindings"
       }
     },
@@ -86306,7 +86848,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Luxembourg City",
+          "extracted": "Luxembourg City, Luxembourg",
           "in_raw": true,
           "status": "correct"
         }
@@ -86411,7 +86953,11 @@
           "status": "correct"
         },
         "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Baghdad",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -86426,6 +86972,11 @@
         },
         "year": {
           "extracted": 2018,
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Luxembourg City, Luxembourg",
           "in_raw": true,
           "status": "correct"
         }
@@ -87468,7 +88019,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "St. Petersburg",
+          "extracted": "St. Petersburg, FL",
           "in_raw": true,
           "status": "correct"
         },
@@ -88071,13 +88622,13 @@
     },
     {
       "page_id": 5050,
-      "title": "Welche Werke würden Sie aufführenn, wenn Sie Theaterdirektor wären?",
+      "title": "Welche Werke würden Sie aufführen, wenn Sie Theaterdirektor wären?",
       "fields": {
         "title": {
-          "extracted": "Welche Werke würden Sie aufführenn, wenn Sie Theaterdirektor wären?",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Welche Werke würden Sie aufführen, wenn Sie Theaterdirektor wären?",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1928,
@@ -88093,13 +88644,13 @@
     },
     {
       "page_id": 5051,
-      "title": "Ambrosi, Gustinus / Forewords and Afterwords",
+      "title": "Ausstellung Gustinus Ambrosi im Kunstmuseum",
       "fields": {
         "title": {
-          "extracted": "Ambrosi, Gustinus / Forewords and Afterwords",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Ausstellung Gustinus Ambrosi im Kunstmuseum",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1923,
@@ -89616,7 +90167,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Philipp Reclam",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Wien",
           "in_raw": true,
@@ -89794,13 +90348,13 @@
     },
     {
       "page_id": 5131,
-      "title": "Schachnovelle / Wikipedia",
+      "title": "Schachnovelle",
       "fields": {
         "title": {
-          "extracted": "Schachnovelle / Wikipedia",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Schachnovelle",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "page_count": {
           "extracted": 7,
@@ -91048,20 +91602,29 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Hvannasund",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
       "page_id": 5190,
-      "title": "Stefan Zweig / Faeroese",
+      "title": "Stefan Zweig",
       "fields": {
         "title": {
-          "extracted": "Stefan Zweig / Faeroese",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Stefan Zweig",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
-        "publisher_rule_gap": "statement-bindings"
+        "publisher_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Tórshavn",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -91384,7 +91947,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Thailand",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -92237,6 +92804,11 @@
           "extracted": 2011,
           "in_raw": true,
           "status": "correct"
+        },
+        "location": {
+          "extracted": "Nablus",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -92340,6 +92912,11 @@
         },
         "year": {
           "extracted": 2011,
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "San Francisco",
           "in_raw": true,
           "status": "correct"
         }
@@ -93409,7 +93986,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Tiranë (Tirana)",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -93424,6 +94005,11 @@
         },
         "year": {
           "extracted": 1999,
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Tiranë/Tirana",
           "in_raw": true,
           "status": "correct"
         }
@@ -93441,6 +94027,11 @@
         },
         "year": {
           "extracted": 2000,
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Tiranë/Tirana",
           "in_raw": true,
           "status": "correct"
         },
@@ -93476,20 +94067,24 @@
     },
     {
       "page_id": 5318,
-      "title": "Qyteti në kornizë / Tregim",
+      "title": "Qyteti në kornizë",
       "fields": {
         "title": {
-          "extracted": "Qyteti në kornizë / Tregim",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Qyteti në kornizë",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2001,
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Tiranë/Tirana",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator": {
           "extracted": "P. Revania",
           "in_raw": true,
@@ -93513,7 +94108,11 @@
           "status": "correct"
         },
         "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Tiranë/Tirana",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -93528,6 +94127,11 @@
         },
         "year": {
           "extracted": 2001,
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Tiranë/Tirana",
           "in_raw": true,
           "status": "correct"
         }
@@ -93697,13 +94301,13 @@
     },
     {
       "page_id": 5334,
-      "title": "Dashuria e Erika Evaldit / Novelle",
+      "title": "Dashuria e Erika Evaldit",
       "fields": {
         "title": {
-          "extracted": "Dashuria e Erika Evaldit / Novelle",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Dashuria e Erika Evaldit",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2004,
@@ -93799,7 +94403,11 @@
           "status": "correct"
         },
         "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Tiranë/Tirana",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -93848,13 +94456,13 @@
     },
     {
       "page_id": 5343,
-      "title": "Al-Umm al-ʿāshiqah / Brennendes Geheimnis",
+      "title": "Al-Umm al-ʿāshiqah",
       "fields": {
         "title": {
-          "extracted": "Al-Umm al-ʿāshiqah / Brennendes Geheimnis",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Al-Umm al-ʿāshiqah",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         }
       }
     },
@@ -93870,6 +94478,11 @@
         },
         "year": {
           "extracted": 2016,
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Tiranë/Tirana",
           "in_raw": true,
           "status": "correct"
         },
@@ -94676,7 +95289,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Kolkata",
+          "extracted": "Kolkata/Calcutta",
           "in_raw": true,
           "status": "correct"
         }
@@ -94737,7 +95350,7 @@
           "title_source": "wiki_extract"
         },
         "year": {
-          "extracted": 1960,
+          "extracted": 1961,
           "in_raw": true,
           "status": "correct"
         },
@@ -94765,6 +95378,11 @@
         },
         "year": {
           "extracted": 2004,
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Prishtinë",
           "in_raw": true,
           "status": "correct"
         },
@@ -94834,7 +95452,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Prishtina",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator": {
           "extracted": "Aristidh Ristani",
           "in_raw": true,
@@ -94877,7 +95499,7 @@
           "title_source": "wiki_extract"
         },
         "year": {
-          "extracted": 1960,
+          "extracted": 1961,
           "in_raw": true,
           "status": "correct"
         },
@@ -94899,7 +95521,7 @@
           "title_source": "wiki_extract"
         },
         "year": {
-          "extracted": 1960,
+          "extracted": 1961,
           "in_raw": true,
           "status": "correct"
         },
@@ -94921,7 +95543,7 @@
           "title_source": "wiki_extract"
         },
         "year": {
-          "extracted": 1960,
+          "extracted": 1961,
           "in_raw": true,
           "status": "correct"
         },
@@ -94943,7 +95565,7 @@
           "title_source": "wiki_extract"
         },
         "year": {
-          "extracted": 1960,
+          "extracted": 1961,
           "in_raw": true,
           "status": "correct"
         },
@@ -95101,7 +95723,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Tirana",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator": {
           "extracted": "Aristidh Ristani",
           "in_raw": true,
@@ -95337,13 +95963,13 @@
     },
     {
       "page_id": 5431,
-      "title": "Khaos na chuvstvata / Indivdual Story",
+      "title": "Khaos na chuvstvata",
       "fields": {
         "title": {
-          "extracted": "Khaos na chuvstvata / Indivdual Story",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Khaos na chuvstvata",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1945,
@@ -96087,13 +96713,13 @@
     },
     {
       "page_id": 5472,
-      "title": "Guvernantkata / Bulgarian",
+      "title": "Guvernantkata",
       "fields": {
         "title": {
-          "extracted": "Guvernantkata / Bulgarian",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Guvernantkata",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2008,
@@ -96445,6 +97071,11 @@
           "extracted": 2013,
           "in_raw": true,
           "status": "correct"
+        },
+        "location": {
+          "extracted": "Tirana",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -96464,7 +97095,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Praha",
+          "extracted": "Praha/Prague",
           "in_raw": true,
           "status": "correct"
         },
@@ -96514,6 +97145,11 @@
         },
         "year": {
           "extracted": 2018,
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Tirana",
           "in_raw": true,
           "status": "correct"
         },
@@ -96663,7 +97299,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Praha",
+          "extracted": "Praha/Prague",
           "in_raw": true,
           "status": "correct"
         },
@@ -96747,13 +97383,13 @@
     },
     {
       "page_id": 5521,
-      "title": "Guvernanten / Bokmål",
+      "title": "Guvernanten",
       "fields": {
         "title": {
-          "extracted": "Guvernanten / Bokmål",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Guvernanten",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1968,
@@ -96783,7 +97419,7 @@
           "title_source": "wiki_extract"
         },
         "year": {
-          "extracted": 1952,
+          "extracted": 1955,
           "in_raw": true,
           "status": "correct"
         },
@@ -96810,7 +97446,7 @@
           "title_source": "wiki_extract"
         },
         "year": {
-          "extracted": 1952,
+          "extracted": 1955,
           "in_raw": true,
           "status": "correct"
         },
@@ -96837,7 +97473,7 @@
           "title_source": "wiki_extract"
         },
         "year": {
-          "extracted": 1952,
+          "extracted": 1955,
           "in_raw": true,
           "status": "correct"
         },
@@ -96864,7 +97500,7 @@
           "title_source": "wiki_extract"
         },
         "year": {
-          "extracted": 1952,
+          "extracted": 1955,
           "in_raw": true,
           "status": "correct"
         },
@@ -97047,7 +97683,7 @@
           "title_source": "wiki_extract"
         },
         "year": {
-          "extracted": 1952,
+          "extracted": 1955,
           "in_raw": true,
           "status": "correct"
         },
@@ -97074,7 +97710,7 @@
           "title_source": "wiki_extract"
         },
         "year": {
-          "extracted": 1952,
+          "extracted": 1955,
           "in_raw": true,
           "status": "correct"
         },
@@ -97101,7 +97737,7 @@
           "title_source": "wiki_extract"
         },
         "year": {
-          "extracted": 1952,
+          "extracted": 1955,
           "in_raw": true,
           "status": "correct"
         },
@@ -97128,7 +97764,7 @@
           "title_source": "wiki_extract"
         },
         "year": {
-          "extracted": 1952,
+          "extracted": 1955,
           "in_raw": true,
           "status": "correct"
         },
@@ -97155,7 +97791,7 @@
           "title_source": "wiki_extract"
         },
         "year": {
-          "extracted": 1952,
+          "extracted": 1955,
           "in_raw": true,
           "status": "correct"
         },
@@ -97182,7 +97818,7 @@
           "title_source": "wiki_extract"
         },
         "year": {
-          "extracted": 1952,
+          "extracted": 1955,
           "in_raw": true,
           "status": "correct"
         },
@@ -97209,7 +97845,7 @@
           "title_source": "wiki_extract"
         },
         "year": {
-          "extracted": 1952,
+          "extracted": 1955,
           "in_raw": true,
           "status": "correct"
         },
@@ -97236,7 +97872,7 @@
           "title_source": "wiki_extract"
         },
         "year": {
-          "extracted": 1952,
+          "extracted": 1955,
           "in_raw": true,
           "status": "correct"
         },
@@ -97263,7 +97899,7 @@
           "title_source": "wiki_extract"
         },
         "year": {
-          "extracted": 1952,
+          "extracted": 1955,
           "in_raw": true,
           "status": "correct"
         },
@@ -97293,6 +97929,11 @@
           "extracted": 2017,
           "in_raw": true,
           "status": "correct"
+        },
+        "location": {
+          "extracted": "Los Angeles, CA",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -97316,13 +97957,13 @@
     },
     {
       "page_id": 5554,
-      "title": "Casanova de Seingalt, Giacomo / Spanish",
+      "title": "Casanova",
       "fields": {
         "title": {
-          "extracted": "Casanova de Seingalt, Giacomo / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Casanova",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1952,
@@ -97392,13 +98033,13 @@
     },
     {
       "page_id": 5557,
-      "title": "Stendhal, i.e. Marie Henri Beyle / Spanish",
+      "title": "Stendhal",
       "fields": {
         "title": {
-          "extracted": "Stendhal, i.e. Marie Henri Beyle / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Stendhal",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1952,
@@ -97508,7 +98149,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Tirana",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -97523,6 +98168,11 @@
         },
         "year": {
           "extracted": 2018,
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Tirana",
           "in_raw": true,
           "status": "correct"
         }
@@ -97708,7 +98358,7 @@
           "title_source": "wiki_extract"
         },
         "year": {
-          "extracted": 1952,
+          "extracted": 1953,
           "in_raw": true,
           "status": "correct"
         },
@@ -97822,13 +98472,13 @@
     },
     {
       "page_id": 5586,
-      "title": "Verhaeren, Emile / Spanish",
+      "title": "Emilio Verhaeren",
       "fields": {
         "title": {
-          "extracted": "Verhaeren, Emile / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Emilio Verhaeren",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1963,
@@ -98050,13 +98700,13 @@
     },
     {
       "page_id": 5598,
-      "title": "Hölderlin, Friedrich / Spanish",
+      "title": "Hölderlin",
       "fields": {
         "title": {
-          "extracted": "Hölderlin, Friedrich / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Hölderlin",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1952,
@@ -98077,13 +98727,13 @@
     },
     {
       "page_id": 5599,
-      "title": "Kleist, Heinrich von / Spanish",
+      "title": "Heinrich von Kleist",
       "fields": {
         "title": {
-          "extracted": "Kleist, Heinrich von / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Heinrich von Kleist",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1952,
@@ -98104,13 +98754,13 @@
     },
     {
       "page_id": 5600,
-      "title": "Nietzsche, Friedrich / Spanish",
+      "title": "Nietzsche",
       "fields": {
         "title": {
-          "extracted": "Nietzsche, Friedrich / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Nietzsche",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1952,
@@ -98140,7 +98790,7 @@
           "title_source": "wiki_extract"
         },
         "year": {
-          "extracted": 1952,
+          "extracted": 1955,
           "in_raw": true,
           "status": "correct"
         },
@@ -98304,13 +98954,13 @@
     },
     {
       "page_id": 5610,
-      "title": "Mesmer, Franz Anton / Spanish",
+      "title": "Franz Anton Mesmer",
       "fields": {
         "title": {
-          "extracted": "Mesmer, Franz Anton / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Franz Anton Mesmer",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2006,
@@ -98331,13 +98981,13 @@
     },
     {
       "page_id": 5611,
-      "title": "Baker-Eddy, Mary",
+      "title": "Mary Baker-Eddy",
       "fields": {
         "title": {
-          "extracted": "Baker-Eddy, Mary",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Mary Baker-Eddy",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2006,
@@ -98358,13 +99008,13 @@
     },
     {
       "page_id": 5612,
-      "title": "Freud, Sigmund / Spanish",
+      "title": "Sigmund Freud",
       "fields": {
         "title": {
-          "extracted": "Freud, Sigmund / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Sigmund Freud",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2006,
@@ -98593,13 +99243,13 @@
     },
     {
       "page_id": 5624,
-      "title": "La Viena de ayer / Essay",
+      "title": "La Viena de ayer (Conferencia. París 1940)",
       "fields": {
         "title": {
-          "extracted": "La Viena de ayer / Essay",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "La Viena de ayer (Conferencia. París 1940)",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1952,
@@ -98705,13 +99355,13 @@
     },
     {
       "page_id": 5630,
-      "title": "Oxford / Spanish",
+      "title": "Oxford",
       "fields": {
         "title": {
-          "extracted": "Oxford / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Oxford",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1952,
@@ -98984,7 +99634,7 @@
           "title_source": "wiki_extract"
         },
         "year": {
-          "extracted": 1952,
+          "extracted": 1955,
           "in_raw": true,
           "status": "correct"
         },
@@ -99236,7 +99886,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Barcelona",
+          "extracted": "Barcelona/Madrid",
           "in_raw": true,
           "status": "correct"
         },
@@ -99275,7 +99925,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Barcelona",
+          "extracted": "Barcelona/Madrid",
           "in_raw": true,
           "status": "correct"
         },
@@ -99302,7 +99952,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Barcelona",
+          "extracted": "Barcelona/Madrid",
           "in_raw": true,
           "status": "correct"
         },
@@ -99329,7 +99979,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Barcelona",
+          "extracted": "Barcelona/Madrid",
           "in_raw": true,
           "status": "correct"
         },
@@ -99356,7 +100006,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Barcelona",
+          "extracted": "Barcelona/Madrid",
           "in_raw": true,
           "status": "correct"
         },
@@ -99410,7 +100060,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Buenos Aires",
+          "extracted": "Buenos Aires/Barcelona",
           "in_raw": true,
           "status": "correct"
         },
@@ -99437,7 +100087,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Buenos Aires",
+          "extracted": "Buenos Aires/Barcelona",
           "in_raw": true,
           "status": "correct"
         },
@@ -99526,13 +100176,13 @@
     },
     {
       "page_id": 5684,
-      "title": "Balzac, Honoré de / Spanish",
+      "title": "Balzac",
       "fields": {
         "title": {
-          "extracted": "Balzac, Honoré de / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Balzac",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1952,
@@ -99553,13 +100203,13 @@
     },
     {
       "page_id": 5685,
-      "title": "Dickens, Charles / Spanish",
+      "title": "Dickens",
       "fields": {
         "title": {
-          "extracted": "Dickens, Charles / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Dickens",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1952,
@@ -99580,13 +100230,13 @@
     },
     {
       "page_id": 5686,
-      "title": "Dostojewski, Fedor / Spanish",
+      "title": "Dostoievski",
       "fields": {
         "title": {
-          "extracted": "Dostojewski, Fedor / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Dostoievski",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1952,
@@ -99783,13 +100433,13 @@
     },
     {
       "page_id": 5704,
-      "title": "Rilke, Rainer Maria / Spanish",
+      "title": "Despedida de Rilke (Conferencia pronunciada en el \"Staat(s)theater\" de Munich el 20 de febrero de 1927",
       "fields": {
         "title": {
-          "extracted": "Rilke, Rainer Maria / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Despedida de Rilke (Conferencia pronunciada en el \"Staat(s)theater\" de Munich el 20 de febrero de 1927",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1963,
@@ -99810,13 +100460,13 @@
     },
     {
       "page_id": 5706,
-      "title": "Rodin, Auguste / Spanish",
+      "title": "Augusto Rodin",
       "fields": {
         "title": {
-          "extracted": "Rodin, Auguste / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Augusto Rodin",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1963,
@@ -99856,13 +100506,13 @@
     },
     {
       "page_id": 5715,
-      "title": "Herzl, Theodor / Spanish",
+      "title": "Evocación de Teodoro Herzl",
       "fields": {
         "title": {
-          "extracted": "Herzl, Theodor / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Evocación de Teodoro Herzl",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1963,
@@ -99907,13 +100557,13 @@
     },
     {
       "page_id": 5719,
-      "title": "Gorki, Máximo",
+      "title": "Alocución en honor de Máximo Gorki con motivo de cumplir este autor sesenta años de vida 26 de marzo de 1928",
       "fields": {
         "title": {
-          "extracted": "Gorki, Máximo",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Alocución en honor de Máximo Gorki con motivo de cumplir este autor sesenta años de vida 26 de marzo de 1928",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1940,
@@ -99958,13 +100608,13 @@
     },
     {
       "page_id": 5723,
-      "title": "Bahr, Hermann / Spanish",
+      "title": "Carta de felicitación a Hermann Bahr. En su sexagésimo aniversario, 19 de junio de 1923",
       "fields": {
         "title": {
-          "extracted": "Bahr, Hermann / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Carta de felicitación a Hermann Bahr. En su sexagésimo aniversario, 19 de junio de 1923",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1963,
@@ -100009,13 +100659,13 @@
     },
     {
       "page_id": 5726,
-      "title": "Busoni, Ferruccio / Spanish",
+      "title": "Busoni",
       "fields": {
         "title": {
-          "extracted": "Busoni, Ferruccio / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Busoni",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1963,
@@ -100036,13 +100686,13 @@
     },
     {
       "page_id": 5727,
-      "title": "Schweitzer, Albert / Spanish",
+      "title": "Una vivencia inolvidable. Un día al lado de Alberto Schweitzer",
       "fields": {
         "title": {
-          "extracted": "Schweitzer, Albert / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Una vivencia inolvidable. Un día al lado de Alberto Schweitzer",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1963,
@@ -100087,13 +100737,13 @@
     },
     {
       "page_id": 5730,
-      "title": "Mahler, Gustav / Spanish",
+      "title": "El director de orquesta. In memoriam Gustavo Mahler",
       "fields": {
         "title": {
-          "extracted": "Mahler, Gustav / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "El director de orquesta. In memoriam Gustavo Mahler",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1963,
@@ -100354,13 +101004,13 @@
     },
     {
       "page_id": 5745,
-      "title": "Walter, Bruno / Spanish",
+      "title": "Bruno Walter: el arte de la entrega",
       "fields": {
         "title": {
-          "extracted": "Walter, Bruno / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Bruno Walter: el arte de la entrega",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1963,
@@ -100381,13 +101031,13 @@
     },
     {
       "page_id": 5746,
-      "title": "Masereel, Frans / Spanish",
+      "title": "Franz/Francisco Masereel",
       "fields": {
         "title": {
-          "extracted": "Masereel, Frans / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Franz/Francisco Masereel",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1963,
@@ -100408,13 +101058,13 @@
     },
     {
       "page_id": 5747,
-      "title": "Kainz, Josef / Spanish",
+      "title": "La voz. In memoriam Joseph Kainz",
       "fields": {
         "title": {
-          "extracted": "Kainz, Josef / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "La voz. In memoriam Joseph Kainz",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1963,
@@ -100435,13 +101085,13 @@
     },
     {
       "page_id": 5748,
-      "title": "Drinkwater, John / Spanish",
+      "title": "Despedida de John Drinkwater",
       "fields": {
         "title": {
-          "extracted": "Drinkwater, John / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Despedida de John Drinkwater",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1963,
@@ -100528,13 +101178,13 @@
     },
     {
       "page_id": 5754,
-      "title": "El mundo insomne / Essay",
+      "title": "El mundo insomne",
       "fields": {
         "title": {
-          "extracted": "El mundo insomne / Essay",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "El mundo insomne",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1963,
@@ -100781,13 +101431,13 @@
     },
     {
       "page_id": 5765,
-      "title": "Suttner, Berta von / Spanish",
+      "title": "Berta von Suttner (Discurso pronunciado en 1917, o sea en plena guerra mundial, con motivo de la inauguración del Congreso Femenino Internacional para la Comprensión entre los Pueblos, celebrado en Berna)",
       "fields": {
         "title": {
-          "extracted": "Suttner, Berta von / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Berta von Suttner (Discurso pronunciado en 1917, o sea en plena guerra mundial, con motivo de la inauguración del Congreso Femenino Internacional para la Comprensión entre los Pueblos, celebrado en Berna)",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1963,
@@ -101023,6 +101673,11 @@
           "extracted": "Cuttack",
           "in_raw": true,
           "status": "correct"
+        },
+        "translator": {
+          "extracted": "Lakshmanayam Mohanty",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -101229,13 +101884,13 @@
     },
     {
       "page_id": 5788,
-      "title": "Desbordes-Valmore, Marceline / Spanish",
+      "title": "Marcelina Desbordes-Valmore",
       "fields": {
         "title": {
-          "extracted": "Desbordes-Valmore, Marceline / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Marcelina Desbordes-Valmore",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1963,
@@ -101256,20 +101911,24 @@
     },
     {
       "page_id": 5789,
-      "title": "Renán, Ernest / Spanish",
+      "title": "Ernesto Renán",
       "fields": {
         "title": {
-          "extracted": "Renán, Ernest / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Ernesto Renán",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1994,
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Ciudad de México",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator": {
           "extracted": "Alfredo Cahn",
           "in_raw": true,
@@ -101306,13 +101965,13 @@
     },
     {
       "page_id": 5792,
-      "title": "Goethe, Johann Wolfgang von / Spanish",
+      "title": "La poesía de Goethe",
       "fields": {
         "title": {
-          "extracted": "Goethe, Johann Wolfgang von / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "La poesía de Goethe",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1963,
@@ -101333,13 +101992,13 @@
     },
     {
       "page_id": 5793,
-      "title": "Sainte-Beuve, Charles Augustin / Spanish",
+      "title": "Sainte-Beuve",
       "fields": {
         "title": {
-          "extracted": "Sainte-Beuve, Charles Augustin / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Sainte-Beuve",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1963,
@@ -101360,13 +102019,13 @@
     },
     {
       "page_id": 5794,
-      "title": "Joyce, James / Spanish",
+      "title": "Notas sobre el 'Ulysses' de James Joyce",
       "fields": {
         "title": {
-          "extracted": "Joyce, James / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Notas sobre el 'Ulysses' de James Joyce",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1963,
@@ -101387,13 +102046,13 @@
     },
     {
       "page_id": 5795,
-      "title": "Carossa, Hans / Spanish",
+      "title": "Hans Carossa. Carta a un amigo francés",
       "fields": {
         "title": {
-          "extracted": "Carossa, Hans / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Hans Carossa. Carta a un amigo francés",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1963,
@@ -101414,13 +102073,13 @@
     },
     {
       "page_id": 5798,
-      "title": "Rimbaud, Arthur / Spanish",
+      "title": "Arturo Rimbaud",
       "fields": {
         "title": {
-          "extracted": "Rimbaud, Arthur / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Arturo Rimbaud",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1963,
@@ -101544,13 +102203,13 @@
     },
     {
       "page_id": 5816,
-      "title": "Tolstoi, Lev Nikolaevich / Spanish",
+      "title": "Tolstoi",
       "fields": {
         "title": {
-          "extracted": "Tolstoi, Lev Nikolaevich / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Tolstoi",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1952,
@@ -101761,6 +102420,11 @@
           "in_raw": true,
           "status": "correct"
         },
+        "translator": {
+          "extracted": "Viva Suḷphi",
+          "in_raw": true,
+          "status": "correct"
+        },
         "page_count": {
           "extracted": 74,
           "in_raw": true,
@@ -101882,13 +102546,13 @@
     },
     {
       "page_id": 5842,
-      "title": "Montaigne, Michel / Spanish",
+      "title": "Montaigne",
       "fields": {
         "title": {
-          "extracted": "Montaigne, Michel / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Montaigne",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2003,
@@ -101909,13 +102573,13 @@
     },
     {
       "page_id": 5843,
-      "title": "Chateaubriand, François René Auguste, Vicomte de / Spanish",
+      "title": "Chateaubriand",
       "fields": {
         "title": {
-          "extracted": "Chateaubriand, François René Auguste, Vicomte de / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Chateaubriand",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2003,
@@ -101936,13 +102600,13 @@
     },
     {
       "page_id": 5846,
-      "title": "Jaurès, Jean-Léon / Spanish",
+      "title": "Jaurès",
       "fields": {
         "title": {
-          "extracted": "Jaurès, Jean-Léon / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Jaurès",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2003,
@@ -101963,13 +102627,13 @@
     },
     {
       "page_id": 5849,
-      "title": "Bazalgette, Léon / Spanish",
+      "title": "Léon Bazalgette",
       "fields": {
         "title": {
-          "extracted": "Bazalgette, Léon / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Léon Bazalgette",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2003,
@@ -101990,13 +102654,13 @@
     },
     {
       "page_id": 5851,
-      "title": "Jaloux, Edmond / Spanish",
+      "title": "Edmond Jaloux",
       "fields": {
         "title": {
-          "extracted": "Jaloux, Edmond / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Edmond Jaloux",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2003,
@@ -102017,13 +102681,13 @@
     },
     {
       "page_id": 5852,
-      "title": "Rolland, Romain / Spanish",
+      "title": "Romain Rolland",
       "fields": {
         "title": {
-          "extracted": "Rolland, Romain / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Romain Rolland",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2003,
@@ -102044,20 +102708,24 @@
     },
     {
       "page_id": 5853,
-      "title": "Ramuz, Charles F. / Spanish",
+      "title": "Pour Ramuz",
       "fields": {
         "title": {
-          "extracted": "Ramuz, Charles F. / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Pour Ramuz",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1940,
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Santiago de Chile",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator_rule_gap": "statement-bindings"
       }
     },
@@ -102159,13 +102827,13 @@
     },
     {
       "page_id": 5857,
-      "title": "Hearn, Lafcadio / Spanish",
+      "title": "Lafcadio Hearn",
       "fields": {
         "title": {
-          "extracted": "Hearn, Lafcadio / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Lafcadio Hearn",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2003,
@@ -102186,13 +102854,13 @@
     },
     {
       "page_id": 5858,
-      "title": "Jacobsen, Jens Peter / Spanish",
+      "title": "'Niels Lyhne' de Jens Peter Jacobsen",
       "fields": {
         "title": {
-          "extracted": "Jacobsen, Jens Peter / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "'Niels Lyhne' de Jens Peter Jacobsen",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2003,
@@ -102237,13 +102905,13 @@
     },
     {
       "page_id": 5861,
-      "title": "Tagore, Rabindranath / Spanish",
+      "title": "'Sadhâna' de Rabindranath Tagore",
       "fields": {
         "title": {
-          "extracted": "Tagore, Rabindranath / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "'Sadhâna' de Rabindranath Tagore",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2003,
@@ -102291,13 +102959,13 @@
     },
     {
       "page_id": 5863,
-      "title": "Hoffmann, Ernst Theodor Amadeus / Spanish",
+      "title": "E. T. A. Hoffmann",
       "fields": {
         "title": {
-          "extracted": "Hoffmann, Ernst Theodor Amadeus / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "E. T. A. Hoffmann",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2003,
@@ -102330,13 +102998,13 @@
     },
     {
       "page_id": 5865,
-      "title": "Schnitzler, Arthur / Spanish",
+      "title": "Arthur Schnitzler en su LX aniversario",
       "fields": {
         "title": {
-          "extracted": "Schnitzler, Arthur / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Arthur Schnitzler en su LX aniversario",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2003,
@@ -102369,13 +103037,13 @@
     },
     {
       "page_id": 5867,
-      "title": "Wassermann, Jakob / Spanish",
+      "title": "Jakob Wassermann",
       "fields": {
         "title": {
-          "extracted": "Wassermann, Jakob / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Jakob Wassermann",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2003,
@@ -102396,13 +103064,13 @@
     },
     {
       "page_id": 5868,
-      "title": "Rosegger, Peter / Spanish",
+      "title": "Peter Rosegger",
       "fields": {
         "title": {
-          "extracted": "Rosegger, Peter / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Peter Rosegger",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2003,
@@ -102423,13 +103091,13 @@
     },
     {
       "page_id": 5869,
-      "title": "Kippenberg, Anton / Spanish",
+      "title": "Anton Kippenberg",
       "fields": {
         "title": {
-          "extracted": "Kippenberg, Anton / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Anton Kippenberg",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2003,
@@ -102450,13 +103118,13 @@
     },
     {
       "page_id": 5871,
-      "title": "Weininger, Otto / Spanish",
+      "title": "Sin prestar atención a un hombre discreto: Otto Weininger",
       "fields": {
         "title": {
-          "extracted": "Weininger, Otto / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Sin prestar atención a un hombre discreto: Otto Weininger",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2003,
@@ -102489,13 +103157,13 @@
     },
     {
       "page_id": 5875,
-      "title": "Moissi, Alexander / Spanish",
+      "title": "Despedida de Alexander Moissi",
       "fields": {
         "title": {
-          "extracted": "Moissi, Alexander / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Despedida de Alexander Moissi",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2003,
@@ -102528,13 +103196,13 @@
     },
     {
       "page_id": 5878,
-      "title": "Rathenau, Walther / Spanish",
+      "title": "Walther Rathenau",
       "fields": {
         "title": {
-          "extracted": "Rathenau, Walther / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Walther Rathenau",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2003,
@@ -102555,13 +103223,13 @@
     },
     {
       "page_id": 5879,
-      "title": "Roth, Joseph / Spanish",
+      "title": "Joseph Roth",
       "fields": {
         "title": {
-          "extracted": "Roth, Joseph / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Joseph Roth",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2003,
@@ -103322,13 +103990,13 @@
     },
     {
       "page_id": 5935,
-      "title": "Romain Rolland / Essay",
+      "title": "Romain Rolland",
       "fields": {
         "title": {
-          "extracted": "Romain Rolland / Essay",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Romain Rolland",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         }
       }
     },
@@ -103346,25 +104014,25 @@
     },
     {
       "page_id": 5938,
-      "title": "Joseph Roth / Essay",
+      "title": "Joseph Roth",
       "fields": {
         "title": {
-          "extracted": "Joseph Roth / Essay",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Joseph Roth",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         }
       }
     },
     {
       "page_id": 5941,
-      "title": "Casanova / German",
+      "title": "Casanova",
       "fields": {
         "title": {
-          "extracted": "Casanova / German",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Casanova",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         }
       }
     },
@@ -104279,7 +104947,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Korçë/Korce",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -105333,7 +106005,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator_false_negative": {
+          "detected_in_raw": "Vladislav Šarić",
+          "note": "translator found in raw but not in output"
+        }
       }
     },
     {
@@ -105419,13 +106094,13 @@
     },
     {
       "page_id": 6080,
-      "title": "Confusió de sentiments / Individual Story",
+      "title": "Confusió de sentiments",
       "fields": {
         "title": {
-          "extracted": "Confusió de sentiments / Individual Story",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Confusió de sentiments",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1989,
@@ -106063,13 +106738,13 @@
     },
     {
       "page_id": 6132,
-      "title": "Yifeng mosheng nüzi de laixin / Individual Story",
+      "title": "Yifeng mosheng nüzi de laixin",
       "fields": {
         "title": {
-          "extracted": "Yifeng mosheng nüzi de laixin / Individual Story",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Yifeng mosheng nüzi de laixin",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2002,
@@ -106113,13 +106788,13 @@
     },
     {
       "page_id": 6139,
-      "title": "Yige mosheng nüren de laixin / Individual Story",
+      "title": "Yige mosheng nüren de laixin",
       "fields": {
         "title": {
-          "extracted": "Yige mosheng nüren de laixin / Individual Story",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Yige mosheng nüren de laixin",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2002,
@@ -106135,13 +106810,13 @@
     },
     {
       "page_id": 6142,
-      "title": "Yige mosheng nüzi de laixin / Individual Story",
+      "title": "Yige mosheng nüzi de laixin",
       "fields": {
         "title": {
-          "extracted": "Yige mosheng nüzi de laixin / Individual Story",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Yige mosheng nüzi de laixin",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         }
       }
     },
@@ -106166,20 +106841,24 @@
     },
     {
       "page_id": 6148,
-      "title": "Yige nüren yishengzhong de ershisi xiaoshi / Individual Story",
+      "title": "Yige nüren yishengzhong de ershisi xiaoshi",
       "fields": {
         "title": {
-          "extracted": "Yige nüren yishengzhong de ershisi xiaoshi / Individual Story",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Yige nüren yishengzhong de ershisi xiaoshi",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2000,
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Yanji",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator_rule_gap": "statement-bindings"
       }
     },
@@ -106320,13 +106999,13 @@
     },
     {
       "page_id": 6158,
-      "title": "Qianyan / Chinese",
+      "title": "Qianyan",
       "fields": {
         "title": {
-          "extracted": "Qianyan / Chinese",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Qianyan",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1998,
@@ -106531,13 +107210,13 @@
     },
     {
       "page_id": 6179,
-      "title": "Zuozhe xuyan / Chinese",
+      "title": "Zuozhe xuyan",
       "fields": {
         "title": {
-          "extracted": "Zuozhe xuyan / Chinese",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Zuozhe xuyan",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1986,
@@ -106553,13 +107232,13 @@
     },
     {
       "page_id": 6180,
-      "title": "Zuozhe xu / Chinese",
+      "title": "Zuozhe xu",
       "fields": {
         "title": {
-          "extracted": "Zuozhe xu / Chinese",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Zuozhe xu",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1983,
@@ -107168,7 +107847,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Berlin",
+          "extracted": "Berlin/Zürich",
           "in_raw": true,
           "status": "correct"
         }
@@ -107265,13 +107944,13 @@
     },
     {
       "page_id": 6220,
-      "title": "Stendhal i.e Marie Henri Beyle / German",
+      "title": "Stendhals deutsche Wiederkehr",
       "fields": {
         "title": {
-          "extracted": "Stendhal i.e Marie Henri Beyle / German",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Stendhals deutsche Wiederkehr",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1921,
@@ -107311,13 +107990,13 @@
     },
     {
       "page_id": 6222,
-      "title": "Balzac, Honoré de / Essays",
+      "title": "Anmerkungen zu Balzac",
       "fields": {
         "title": {
-          "extracted": "Balzac, Honoré de / Essays",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Anmerkungen zu Balzac",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1906,
@@ -107330,11 +108009,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "Alfred Brieger",
-          "in_raw": true,
-          "status": "correct"
-        }
+        "translator_rule_gap": "statement-bindings"
       }
     },
     {
@@ -107370,7 +108045,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher": {
+          "extracted": "Concordia Deutsche Verlags-Anstalt",
+          "in_raw": true,
+          "status": "correct"
+        },
         "location": {
           "extracted": "Berlin",
           "in_raw": true,
@@ -107407,13 +108086,13 @@
     },
     {
       "page_id": 6227,
-      "title": "Bernus, Alexander von",
+      "title": "Aus Rauch und Raum",
       "fields": {
         "title": {
-          "extracted": "Bernus, Alexander von",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Aus Rauch und Raum",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1903,
@@ -107498,13 +108177,13 @@
     },
     {
       "page_id": 6232,
-      "title": "Byron, George Gordon, Lord",
+      "title": "Byroniana",
       "fields": {
         "title": {
-          "extracted": "Byron, George Gordon, Lord",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Byroniana",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1929,
@@ -107600,7 +108279,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "C. H. Beck Verlag",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Berlin",
           "in_raw": true,
@@ -107667,13 +108349,19 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Rotapfel-Verlag",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Wien",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator_false_negative": {
+          "detected_in_raw": "Erna Grautoff",
+          "note": "translator found in raw but not in output"
+        }
       }
     },
     {
@@ -107687,7 +108375,7 @@
           "title_source": "wiki_extract"
         },
         "year": {
-          "extracted": 1981,
+          "extracted": 1993,
           "in_raw": true,
           "status": "correct"
         },
@@ -107851,7 +108539,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Praha",
+          "extracted": "Prag/Praha",
           "in_raw": true,
           "status": "correct"
         }
@@ -107859,13 +108547,13 @@
     },
     {
       "page_id": 6252,
-      "title": "Whitman, Walt",
+      "title": "Das deutsche Walt Whitman-Werk",
       "fields": {
         "title": {
-          "extracted": "Whitman, Walt",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Das deutsche Walt Whitman-Werk",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1922,
@@ -107878,11 +108566,7 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "Hans Reisiger",
-          "in_raw": true,
-          "status": "correct"
-        }
+        "translator_rule_gap": "statement-bindings"
       }
     },
     {
@@ -107926,7 +108610,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Insel Verlag",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Wien",
           "in_raw": true,
@@ -107980,10 +108667,10 @@
     },
     {
       "page_id": 6261,
-      "title": "Die Stunde zwischen zwei Ozeanen: Der Panamakanal",
+      "title": "Die Stunde zwischen zwei Ozeanen",
       "fields": {
         "title": {
-          "extracted": "Die Stunde zwischen zwei Ozeanen: Der Panamakanal",
+          "extracted": "Die Stunde zwischen zwei Ozeanen",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -108002,13 +108689,13 @@
     },
     {
       "page_id": 6263,
-      "title": "Das Geheimnis des künstlerischen Schaffens / Essay",
+      "title": "Das Geheimnis des künstlerischen Schaffens",
       "fields": {
         "title": {
-          "extracted": "Das Geheimnis des künstlerischen Schaffens / Essay",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Das Geheimnis des künstlerischen Schaffens",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1990,
@@ -108020,13 +108707,13 @@
     },
     {
       "page_id": 6267,
-      "title": "Mann, Thomas / Essay",
+      "title": "Thomas Mann: 'Lotte in Weimar'",
       "fields": {
         "title": {
-          "extracted": "Mann, Thomas / Essay",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Thomas Mann: 'Lotte in Weimar'",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1940,
@@ -108075,13 +108762,13 @@
     },
     {
       "page_id": 6269,
-      "title": "Hesse, Hermann / Essay",
+      "title": "Der Weg Hermann Hesses",
       "fields": {
         "title": {
-          "extracted": "Hesse, Hermann / Essay",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Der Weg Hermann Hesses",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1923,
@@ -108347,13 +109034,13 @@
     },
     {
       "page_id": 6303,
-      "title": "Cicero / German",
+      "title": "Cicero",
       "fields": {
         "title": {
-          "extracted": "Cicero / German",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Cicero",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1982,
@@ -108370,13 +109057,13 @@
     },
     {
       "page_id": 6304,
-      "title": "Cicero / English",
+      "title": "The Head upon the Rostrum. Cicero's Death, December 7, 43 B.C.",
       "fields": {
         "title": {
-          "extracted": "Cicero / English",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "The Head upon the Rostrum. Cicero's Death, December 7, 43 B.C.",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1940,
@@ -108736,13 +109423,13 @@
     },
     {
       "page_id": 6322,
-      "title": "Mesmer, Franz Anton / German",
+      "title": "Franz Anton Mesmer. Bildnis eines Vorausgängers",
       "fields": {
         "title": {
-          "extracted": "Mesmer, Franz Anton / German",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Franz Anton Mesmer. Bildnis eines Vorausgängers",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1930,
@@ -108990,13 +109677,13 @@
     },
     {
       "page_id": 6334,
-      "title": "Garibaldi, Giuseppe",
+      "title": "Garibaldis romantische Existenz",
       "fields": {
         "title": {
-          "extracted": "Garibaldi, Giuseppe",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Garibaldis romantische Existenz",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1934,
@@ -109592,7 +110279,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator_false_negative": {
+          "detected_in_raw": "Karl Wolfskehl",
+          "note": "translator found in raw but not in output"
+        }
       }
     },
     {
@@ -110024,13 +110714,13 @@
     },
     {
       "page_id": 6387,
-      "title": "Verhaeren, Emile / Essays",
+      "title": "Die Bewunderung als Weltgefühl",
       "fields": {
         "title": {
-          "extracted": "Verhaeren, Emile / Essays",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Die Bewunderung als Weltgefühl",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1911,
@@ -110107,7 +110797,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Moskva",
+          "extracted": "Moskva/Moscow",
           "in_raw": true,
           "status": "correct"
         }
@@ -110469,7 +111159,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Insel-Verlag",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Berlin",
           "in_raw": true,
@@ -111018,13 +111711,13 @@
     },
     {
       "page_id": 6480,
-      "title": "Guvernanta / Nynorsk.",
+      "title": "Guvernanta",
       "fields": {
         "title": {
-          "extracted": "Guvernanta / Nynorsk.",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Guvernanta",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1931,
@@ -111320,20 +112013,24 @@
     },
     {
       "page_id": 6497,
-      "title": "Le Chandelier enterré / Individual Story",
+      "title": "Le Chandelier enterré",
       "fields": {
         "title": {
-          "extracted": "Le Chandelier enterré / Individual Story",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Le Chandelier enterré",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1937,
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings",
+        "location": {
+          "extracted": "Genève/Geneva",
+          "in_raw": true,
+          "status": "correct"
+        },
         "translator": {
           "extracted": "Alzir Hella",
           "in_raw": true,
@@ -113271,13 +113968,13 @@
     },
     {
       "page_id": 6619,
-      "title": "Macedo Soares, José Carlos de / German",
+      "title": "Begleitbrief von José Carlos de Macedo Soares zum verschenkten Manuskript von Stefan Zweig",
       "fields": {
         "title": {
-          "extracted": "Macedo Soares, José Carlos de / German",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Begleitbrief von José Carlos de Macedo Soares zum verschenkten Manuskript von Stefan Zweig",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2017,
@@ -113293,13 +113990,13 @@
     },
     {
       "page_id": 6621,
-      "title": "Macedo Soares, José Carlos de / Spanish",
+      "title": "Carta de José Carlos de Macedo Soares ofrecendo el manuscrito de Stefan Zweig",
       "fields": {
         "title": {
-          "extracted": "Macedo Soares, José Carlos de / Spanish",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Carta de José Carlos de Macedo Soares ofrecendo el manuscrito de Stefan Zweig",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2017,
@@ -113315,13 +114012,13 @@
     },
     {
       "page_id": 6622,
-      "title": "Macedo Soares, José Carlos de / English",
+      "title": "Letter from José Carlos de Macedo Soares offering Stefan Zweig's manuscript",
       "fields": {
         "title": {
-          "extracted": "Macedo Soares, José Carlos de / English",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Letter from José Carlos de Macedo Soares offering Stefan Zweig's manuscript",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2017,
@@ -113449,13 +114146,13 @@
     },
     {
       "page_id": 6637,
-      "title": "Macedo Soares, Jose Carlos de / Portuguese",
+      "title": "Carta de José Carlos de Macedo Soares oferecendo o manuscrito de Stefan Zweig",
       "fields": {
         "title": {
-          "extracted": "Macedo Soares, Jose Carlos de / Portuguese",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Carta de José Carlos de Macedo Soares oferecendo o manuscrito de Stefan Zweig",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2017,
@@ -113471,13 +114168,13 @@
     },
     {
       "page_id": 6638,
-      "title": "Macedo Soares, José Carlos de / French",
+      "title": "Lettre de José Carlos de Macedo Soares offrant le manuscrit de Stefan Zweig",
       "fields": {
         "title": {
-          "extracted": "Macedo Soares, José Carlos de / French",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Lettre de José Carlos de Macedo Soares offrant le manuscrit de Stefan Zweig",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2017,
@@ -113674,7 +114371,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Buenos Aires",
+          "extracted": "Buenos Aires/Barcelona",
           "in_raw": true,
           "status": "correct"
         },
@@ -113701,7 +114398,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Buenos Aires",
+          "extracted": "Buenos Aires/Barcelona",
           "in_raw": true,
           "status": "correct"
         },
@@ -113728,7 +114425,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Buenos Aires",
+          "extracted": "Buenos Aires/Barcelona",
           "in_raw": true,
           "status": "correct"
         },
@@ -113755,7 +114452,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Buenos Aires",
+          "extracted": "Buenos Aires/Barcelona",
           "in_raw": true,
           "status": "correct"
         }
@@ -115200,13 +115897,13 @@
     },
     {
       "page_id": 6732,
-      "title": "Peretz (Perez), Isaac Leib",
+      "title": "Die Nacht auf dem alten Markt",
       "fields": {
         "title": {
-          "extracted": "Peretz (Perez), Isaac Leib",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Die Nacht auf dem alten Markt",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1916,
@@ -115215,11 +115912,7 @@
         },
         "publisher_rule_gap": "statement-bindings",
         "location_rule_gap": "statement-bindings",
-        "translator": {
-          "extracted": "Hugo Zuckermann",
-          "in_raw": true,
-          "status": "correct"
-        }
+        "translator_rule_gap": "statement-bindings"
       }
     },
     {
@@ -115612,7 +116305,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Bruxelles",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -115918,7 +116615,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator_false_negative": {
+          "detected_in_raw": "Alzir Hella",
+          "note": "translator found in raw but not in output"
+        }
       }
     },
     {
@@ -116331,13 +117031,13 @@
     },
     {
       "page_id": 6811,
-      "title": "Shakespeare, William",
+      "title": "'An Caliban'. Epilog zu Shakespeares Sturm",
       "fields": {
         "title": {
-          "extracted": "Shakespeare, William",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "'An Caliban'. Epilog zu Shakespeares Sturm",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1932,
@@ -116376,13 +117076,13 @@
     },
     {
       "page_id": 6815,
-      "title": "Sternstunden der Menschheit / Vorwort",
+      "title": "Vorwort",
       "fields": {
         "title": {
-          "extracted": "Sternstunden der Menschheit / Vorwort",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Vorwort",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1998,
@@ -116583,13 +117283,13 @@
     },
     {
       "page_id": 6827,
-      "title": "Werfel, Franz / Letters",
+      "title": "Der unveröffentlichte Briefwechsel zwischen Franz Werfel und Stefan Zweig",
       "fields": {
         "title": {
-          "extracted": "Werfel, Franz / Letters",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Der unveröffentlichte Briefwechsel zwischen Franz Werfel und Stefan Zweig",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1991,
@@ -116601,10 +117301,10 @@
     },
     {
       "page_id": 6828,
-      "title": "Verlag Wremja, Leningrad",
+      "title": "Unbekannte Briefe an den Verlag Wremja, Leningrad",
       "fields": {
         "title": {
-          "extracted": "Verlag Wremja, Leningrad",
+          "extracted": "Unbekannte Briefe an den Verlag Wremja, Leningrad",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -116751,13 +117451,13 @@
     },
     {
       "page_id": 6836,
-      "title": "Kleist, Heinrich von / French",
+      "title": "Heinrich von Kleist",
       "fields": {
         "title": {
-          "extracted": "Kleist, Heinrich von / French",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Heinrich von Kleist",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1983,
@@ -116778,13 +117478,13 @@
     },
     {
       "page_id": 6837,
-      "title": "Hölderlin, Friedrich / French",
+      "title": "Hölderlin",
       "fields": {
         "title": {
-          "extracted": "Hölderlin, Friedrich / French",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Hölderlin",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1983,
@@ -117266,7 +117966,7 @@
           "title_source": "wiki_extract"
         },
         "location": {
-          "extracted": "Paris",
+          "extracted": "Toulouse/Paris",
           "in_raw": true,
           "status": "correct"
         }
@@ -117621,7 +118321,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Paris",
+          "extracted": "Paris/Neuchâtel",
           "in_raw": true,
           "status": "correct"
         }
@@ -117720,9 +118420,9 @@
         },
         "publisher_rule_gap": "statement-bindings",
         "location": {
-          "extracted": "Praha",
-          "in_raw": false,
-          "status": "false_positive"
+          "extracted": "Prag/Prague",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -117798,7 +118498,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Paris",
+          "extracted": "Paris/Neuchâtel",
           "in_raw": true,
           "status": "correct"
         }
@@ -118368,8 +119068,15 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings"
+        "publisher_false_negative": {
+          "detected_in_raw": "Brandstätter Verlag",
+          "note": "publisher found in raw but not in output"
+        },
+        "location": {
+          "extracted": "Buenos Aires",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -118396,13 +119103,13 @@
     },
     {
       "page_id": 6940,
-      "title": "Für die Maccabi-Association, London Oktober 1937",
+      "title": "Für die Maccabi-Association, London Okt. 1937",
       "fields": {
         "title": {
-          "extracted": "Für die Maccabi-Association, London Oktober 1937",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Für die Maccabi-Association, London Okt. 1937",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2016,
@@ -120174,13 +120881,13 @@
     },
     {
       "page_id": 7033,
-      "title": "Mockel, Albert",
+      "title": "Deux lettres inédites de Stefan Zweig",
       "fields": {
         "title": {
-          "extracted": "Mockel, Albert",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Deux lettres inédites de Stefan Zweig",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2012,
@@ -120197,13 +120904,13 @@
     },
     {
       "page_id": 7034,
-      "title": "Mistral, Gabriela / Letter",
+      "title": "Brief von Gabriela Mistral an Eduardo Mallea",
       "fields": {
         "title": {
-          "extracted": "Mistral, Gabriela / Letter",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Brief von Gabriela Mistral an Eduardo Mallea",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2013,
@@ -120590,11 +121297,14 @@
           "title_source": "wiki_extract"
         },
         "year": {
-          "extracted": 1911,
+          "extracted": 1930,
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Colloquium Verlag",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Leipzig",
           "in_raw": true,
@@ -120613,11 +121323,14 @@
           "title_source": "wiki_extract"
         },
         "year": {
-          "extracted": 1922,
+          "extracted": 1931,
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Fink Verlag",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Leipzig",
           "in_raw": true,
@@ -120645,7 +121358,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Wien",
+          "extracted": "Wien/Leipzig/Zürich",
           "in_raw": true,
           "status": "correct"
         }
@@ -121030,13 +121743,13 @@
     },
     {
       "page_id": 7081,
-      "title": "Le Joueur d'échecs / Individual Story",
+      "title": "Le Joueur d'échecs",
       "fields": {
         "title": {
-          "extracted": "Le Joueur d'échecs / Individual Story",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Le Joueur d'échecs",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1996,
@@ -121052,13 +121765,13 @@
     },
     {
       "page_id": 7082,
-      "title": "Amok / Individual Story",
+      "title": "Amok",
       "fields": {
         "title": {
-          "extracted": "Amok / Individual Story",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Amok",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1999,
@@ -121074,13 +121787,13 @@
     },
     {
       "page_id": 7083,
-      "title": "La Peur / Individual Story",
+      "title": "La Peur",
       "fields": {
         "title": {
-          "extracted": "La Peur / Individual Story",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "La Peur",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2001,
@@ -121096,13 +121809,13 @@
     },
     {
       "page_id": 7084,
-      "title": "Vingt-quatre heures de la vie d'une femme / Individual Story",
+      "title": "Vingt-quatre heures de la vie d' une femme",
       "fields": {
         "title": {
-          "extracted": "Vingt-quatre heures de la vie d'une femme / Individual Story",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Vingt-quatre heures de la vie d' une femme",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2001,
@@ -121360,10 +122073,10 @@
     },
     {
       "page_id": 7101,
-      "title": "Instant héroïque, Dostoïevski",
+      "title": "Instant héroïque, Dostoïevski, Saint-Pétersbourg, Place Semenow, 22 décembre 1849",
       "fields": {
         "title": {
-          "extracted": "Instant héroïque, Dostoïevski",
+          "extracted": "Instant héroïque, Dostoïevski, Saint-Pétersbourg, Place Semenow, 22 décembre 1849",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -121453,10 +122166,10 @@
     },
     {
       "page_id": 7106,
-      "title": "Le Wagon plombé, Lénine",
+      "title": "Le Wagon plombé, Lénine, 9 avril 1917",
       "fields": {
         "title": {
-          "extracted": "Le Wagon plombé, Lénine",
+          "extracted": "Le Wagon plombé, Lénine, 9 avril 1917",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -121590,13 +122303,13 @@
     },
     {
       "page_id": 7112,
-      "title": "Ivresse de la métamorphose / Individual Story",
+      "title": "Ivresse de la métamorphose",
       "fields": {
         "title": {
-          "extracted": "Ivresse de la métamorphose / Individual Story",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Ivresse de la métamorphose",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2013,
@@ -121612,13 +122325,13 @@
     },
     {
       "page_id": 7113,
-      "title": "La Pitié dangereuse / Individual Story",
+      "title": "La Pitié dangereuse",
       "fields": {
         "title": {
-          "extracted": "La Pitié dangereuse / Individual Story",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "La Pitié dangereuse",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2001,
@@ -121661,13 +122374,13 @@
     },
     {
       "page_id": 7115,
-      "title": "Clarissa / Individual Story",
+      "title": "Clarissa (Inachevé)",
       "fields": {
         "title": {
-          "extracted": "Clarissa / Individual Story",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Clarissa (Inachevé)",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2013,
@@ -122026,7 +122739,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Fischer Taschenbuch Verlag",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Basel",
           "in_raw": true,
@@ -122036,13 +122752,13 @@
     },
     {
       "page_id": 7134,
-      "title": "Anvers / French",
+      "title": "Anvers",
       "fields": {
         "title": {
-          "extracted": "Anvers / French",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Anvers",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2002,
@@ -122190,13 +122906,13 @@
     },
     {
       "page_id": 7141,
-      "title": "Arles / French",
+      "title": "Arles",
       "fields": {
         "title": {
-          "extracted": "Arles / French",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Arles",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 2002,
@@ -122402,7 +123118,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Paris",
+          "extracted": "Paris/Neuchâtel",
           "in_raw": true,
           "status": "correct"
         }
@@ -122424,7 +123140,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Paris",
+          "extracted": "Paris/Neuchâtel",
           "in_raw": true,
           "status": "correct"
         }
@@ -122446,7 +123162,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Paris",
+          "extracted": "Paris/Neuchâtel",
           "in_raw": true,
           "status": "correct"
         }
@@ -122454,10 +123170,10 @@
     },
     {
       "page_id": 7154,
-      "title": "Hugo von Hofmannsthal. Gedächtnisrede zur Trauerfeier im Wiener Burgtheater",
+      "title": "Hugo von Hofmannsthal. Gedächtnisrede",
       "fields": {
         "title": {
-          "extracted": "Hugo von Hofmannsthal. Gedächtnisrede zur Trauerfeier im Wiener Burgtheater",
+          "extracted": "Hugo von Hofmannsthal. Gedächtnisrede",
           "in_raw": true,
           "status": "correct",
           "title_source": "wiki_extract"
@@ -122490,7 +123206,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Paris",
+          "extracted": "Paris/Neuchâtel",
           "in_raw": true,
           "status": "correct"
         }
@@ -122512,7 +123228,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Paris",
+          "extracted": "Paris/Neuchâtel",
           "in_raw": true,
           "status": "correct"
         }
@@ -122556,7 +123272,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Paris",
+          "extracted": "Paris/Neuchâtel",
           "in_raw": true,
           "status": "correct"
         }
@@ -122573,7 +123289,7 @@
           "title_source": "wiki_extract"
         },
         "year": {
-          "extracted": 1943,
+          "extracted": 1946,
           "in_raw": true,
           "status": "correct"
         },
@@ -122600,7 +123316,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Paris",
+          "extracted": "Paris/Neuchâtel",
           "in_raw": true,
           "status": "correct"
         }
@@ -122797,7 +123513,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Insel-Verlag",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Wien",
           "in_raw": true,
@@ -123106,13 +123825,19 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Schmiede Verlag",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Wien",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator_false_negative": {
+          "detected_in_raw": "Rudolf Schottlaender",
+          "note": "translator found in raw but not in output"
+        }
       }
     },
     {
@@ -123184,7 +123909,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Victor Attinger",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Frankfurt am Main",
           "in_raw": true,
@@ -123207,7 +123935,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Kösel Verlag",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Berlin",
           "in_raw": true,
@@ -123365,7 +124096,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Richard Friedenthal. \\\"Stefan Zweigs Montaigne\\\"",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Berlin",
           "in_raw": true,
@@ -123423,7 +124157,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Insel-Verlag",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Berlin",
           "in_raw": true,
@@ -123446,7 +124183,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Fischer Verlag",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Wien",
           "in_raw": true,
@@ -123473,16 +124213,18 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Kultur und Fortschritt",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Wien",
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "Klara Brauner",
-          "in_raw": true,
-          "status": "correct"
+        "translator_false_negative": {
+          "detected_in_raw": "Klara Brauner",
+          "note": "translator found in raw but not in output"
         }
       }
     },
@@ -123501,13 +124243,19 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Insel-Verlag",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Berlin",
           "in_raw": true,
           "status": "correct"
         },
-        "translator_rule_gap": "statement-bindings"
+        "translator_false_negative": {
+          "detected_in_raw": "K. L. Ammer",
+          "note": "translator found in raw but not in output"
+        }
       }
     },
     {
@@ -123525,7 +124273,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Insel-Verlag",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Wien",
           "in_raw": true,
@@ -123637,13 +124388,13 @@
     },
     {
       "page_id": 7232,
-      "title": "Verlaine, Paul / Hungarian",
+      "title": "Paul Verlaine",
       "fields": {
         "title": {
-          "extracted": "Verlaine, Paul / Hungarian",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Paul Verlaine",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1943,
@@ -123796,13 +124547,13 @@
     },
     {
       "page_id": 7255,
-      "title": "Derṿakhung / Individual Story",
+      "title": "Derṿakhung",
       "fields": {
         "title": {
-          "extracted": "Derṿakhung / Individual Story",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Derṿakhung",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1928,
@@ -123818,25 +124569,25 @@
     },
     {
       "page_id": 7260,
-      "title": "Amok / English",
+      "title": "Amok",
       "fields": {
         "title": {
-          "extracted": "Amok / English",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Amok",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         }
       }
     },
     {
       "page_id": 7261,
-      "title": "Amok / Individual Stories (Italian)",
+      "title": "Amok",
       "fields": {
         "title": {
-          "extracted": "Amok / Individual Stories (Italian)",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Amok",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1961,
@@ -123852,13 +124603,13 @@
     },
     {
       "page_id": 7262,
-      "title": "Amok / Individual Stories (Portuguese)",
+      "title": "Amok",
       "fields": {
         "title": {
-          "extracted": "Amok / Individual Stories (Portuguese)",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Amok",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         }
       }
     },
@@ -123953,7 +124704,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Eberswalde",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -124637,7 +125392,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Eberswalde",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -125129,7 +125888,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "Berlin",
+          "extracted": "Berlin/Leipzig",
           "in_raw": true,
           "status": "correct"
         }
@@ -125234,7 +125993,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Knauer Nachfolger Verlag",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Leipzig",
           "in_raw": true,
@@ -125457,7 +126219,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "publisher_rule_gap": "statement-bindings",
+        "publisher_false_negative": {
+          "detected_in_raw": "Bong Verlag",
+          "note": "publisher found in raw but not in output"
+        },
         "location": {
           "extracted": "Wien",
           "in_raw": true,
@@ -125609,7 +126374,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Esslingen",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -125895,7 +126664,7 @@
           "status": "correct"
         },
         "location": {
-          "extracted": "November",
+          "extracted": "Eberswalde",
           "in_raw": true,
           "status": "correct"
         }
@@ -125952,13 +126721,13 @@
     },
     {
       "page_id": 7383,
-      "title": "Der Sechzigjährige dankt / Letztes Gedicht",
+      "title": "Der Sechzigjährige dankt",
       "fields": {
         "title": {
-          "extracted": "Der Sechzigjährige dankt / Letztes Gedicht",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "Der Sechzigjährige dankt",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1960,
@@ -126005,13 +126774,14 @@
           "status": "correct",
           "title_source": "wiki_extract"
         },
-        "year": {
-          "extracted": 1955,
-          "in_raw": true,
-          "status": "correct"
+        "publisher_false_negative": {
+          "detected_in_raw": "Wolff Verlag",
+          "note": "publisher found in raw but not in output"
         },
-        "publisher_rule_gap": "statement-bindings",
-        "location_rule_gap": "statement-bindings"
+        "location_false_negative": {
+          "detected_in_raw": "Leipzig",
+          "note": "location found in raw but not in output"
+        }
       }
     },
     {
@@ -126135,7 +126905,7 @@
         },
         "publisher_rule_gap": "statement-bindings",
         "location": {
-          "extracted": "Leipzig",
+          "extracted": "Leipzig/Wien",
           "in_raw": true,
           "status": "correct"
         }
@@ -126565,9 +127335,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_false_negative": {
-          "detected_in_raw": "Riverside, CA",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "Riverside, CA.",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -126950,7 +127721,11 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_rule_gap": "statement-bindings"
+        "location": {
+          "extracted": "Moskva/Leningrad",
+          "in_raw": true,
+          "status": "correct"
+        }
       }
     },
     {
@@ -127732,13 +128507,13 @@
     },
     {
       "page_id": 7614,
-      "title": "La paura (IS)",
+      "title": "La paura",
       "fields": {
         "title": {
-          "extracted": "La paura (IS)",
-          "in_raw": false,
-          "status": "correct_fallback",
-          "title_source": "page_title_fallback"
+          "extracted": "La paura",
+          "in_raw": true,
+          "status": "correct",
+          "title_source": "wiki_extract"
         },
         "year": {
           "extracted": 1938,

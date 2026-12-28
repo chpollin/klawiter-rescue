@@ -75,7 +75,7 @@ _STOP = re.compile(
     r"broadcast|issued)|Original(?:ly)?|A (?:corrected|retelling)|"
     r"This is|This was|On the same page|Contains|"
     r"An? (?:expanded|abridged|review|Spanish|German)|Also|Zweig references|"
-    r"Stefan Zweig references|Translation|Review of|Quotations|Excerpts?|Includes|"
+    r"Stefan Zweig references|Translation(?! by\b)|Review of|Quotations|Excerpts?|Includes|"
     rf"Published online|(?:{_LANGUAGE_WORD}|American|British) "
     r"(?:translation|version|edition|original))\b)"
 )
@@ -88,7 +88,10 @@ _PLACE = r"(?:St\. )?[^\W\d_][^\[\]\d,/;:.]{1,40}"
 _REGION = r"(?:,\s?(?:[^\W\d_][^\[\]\d,/;:.]{1,30}|D\.\s?[CF]\.)\.?)?"
 _PLACES = re.compile(
     rf"\[(?P<places>{_PLACE}{_REGION}(?:\s*/\s*{_PLACE}{_REGION})*)"
-    r"(?P<year>,?\s*(?:ca\.\s*)?\d{4}(?:\s*[-–/]\s*\d{2,4})?)?\]"
+    r"(?P<year>,?\s*(?:ca\.\s*)?\d{4}(?:\s*[-–/]\s*\d{2,4})*)?"
+    # The place and year of a second printing ("[Aalborg 1949 and København
+    # 1954]", page 479) are its own.
+    rf"(?(year)(?:\s+and\s+{_PLACE}\d{{4}})?)\]"
 )
 _NEXT_BRACKET = re.compile(rf"\s*({_GLOSS})")
 # A body, a medium or a place the source itself doubts.
@@ -263,7 +266,7 @@ def _bracket_places(
         if head not in attested and re.match(r"[^\W\d_A-Z]|The (?!Hague)", head):
             if not head[0].isupper() or head.startswith("The "):
                 continue
-        if comma and head not in attested and len(tail) > 2:
+        if comma and head not in attested and len(tail.rstrip(".")) > 2:
             # "[Pirckheimer-Gesellschaft, Wiesbaden]" names a body first.
             if tail not in attested:
                 continue
@@ -324,7 +327,7 @@ def _read_book(line: str) -> Citation | None:
     return cite if cite.year else None
 
 
-def _read(line: str, attested: set[str]) -> Citation | None:
+def read_citation(line: str, attested: set[str]) -> Citation | None:
     """Read the citation a line opens with, positions relative to the line."""
     if article := _article(line):
         return _read_article(line, *article, attested)
@@ -381,7 +384,7 @@ def read_citations(text: str, person: str, attested: set[str]) -> list[Citation]
         elif is_open and not _REFERENCE.match(line):
             online = False
             skip = _named_first(line, person)
-            if cite := _read(line[skip:], attested):
+            if cite := read_citation(line[skip:], attested):
                 found.append(cite.shifted(offset + skip))
         if bare:
             under_heading = bool(_HEADING.fullmatch(bare))

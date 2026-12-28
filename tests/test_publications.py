@@ -257,10 +257,10 @@ def test_headerless_thesis_keeps_author_and_publication_scope(
     for field in ("title", "year", "note", "extent", "online"):
         for span in publication["valueSpans"][field]:
             assert displayed[span["textStart"] : span["textEnd"]] == span["value"]
-    assert (
-        build_page_publications(4133, text, row["page_title"], [], attested_places)
-        == {}
-    )
+    # Without its categories the page is no author page; its statement is one
+    # publication all the same.
+    bare = build_page_publications(4133, text, row["page_title"], [], attested_places)
+    assert (bare["pageKind"], bare["publicationCount"]) == ("single-publication", 1)
 
 
 def test_attested_place_stock_is_available(attested_places) -> None:

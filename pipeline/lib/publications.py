@@ -35,13 +35,12 @@ from lib.citations import (
     PAGES_RE,
     Citation,
     article_title,
+    read_citation,
     read_citations,
 )
 from lib.config import LOCATIONS_JSON
 from lib.editions import (
-    BODY_IMPRINT_RE as _BODY_IMPRINT_RE,
-)
-from lib.editions import (
+    _SUB_VOLUME_HEAD_RE,
     COMPOUND_HEADER_RE,
     EDITION_HEADER_RE,
     HEADER_RE,
@@ -64,6 +63,9 @@ from lib.editions import (
     segment_page,
     split_imprint,
 )
+from lib.editions import (
+    BODY_IMPRINT_RE as _BODY_IMPRINT_RE,
+)
 from lib.editions import _letter_suffix as letter_suffix
 from lib.editions import _page_count as page_count
 from lib.editions import (
@@ -73,6 +75,7 @@ from lib.editions import (
     imprint_chain as _imprint_chain,
 )
 from lib.encoding import source_value, unescape_dump_quotes
+from lib.page_kinds import INVERTED_NAME_RE, classify_wiki_page
 from lib.patterns import (
     _TRANSLATOR_NAME_RE,
     ABSENCE_MARKS,
@@ -129,9 +132,12 @@ _ROLE_STEMS = (
 # A credit label opens a line, a sentence or a bracket. Anchoring it there keeps
 # a mid-sentence "…and translated into French by" out of the credit list.
 _CREDIT_RE = re.compile(
-    r"(?:^|(?<=\. )|(?<=\[))("
+    r"(?:^|(?<=\. )|(?<=\[)|(?<=\] )(?=[A-Z]))("
     r"(?P<via>Translated from the [^\W\d_]+ version entitled "
-    r"[^\[\]\n;]{1,160}?\([^()\n;]{1,80}, \d{4}\) by)(?=[ \t]+\S)"
+    r"[^\[\]\n;]{1,160}?\([^()\n;]{1,80}, \d{4}\) by"
+    # "Translated from the English intermediate translation \"…\" by" (page 5832).
+    r"|Translated from the [^\W\d_]+ intermediate translation"
+    r"(?: \\?\"[^\"\n]{1,80}\")? by)(?=[ \t]+\S)"
     r"|[^.\[\]\n;]{2,80}?\bby)\s+",
     re.MULTILINE,
 )
@@ -172,11 +178,11 @@ _EXTENT_RE = re.compile(r"(?<!\()\b(\d+)(?:p?/\((\d+)\))?p(?:\.|(?=[,;/\s]|$))")
 _UNNUMBERED_RE = re.compile(r"(?:/|^)\(?(\d+)\)(?: ?p(?:\.|(?=[,;/\s]|$))|\.$)")
 _VOLUME_UNNUMBERED_RE = re.compile(r"/\((\d+)\)")
 _EDITION_STATEMENT_RE = re.compile(
-    r"\b((?:\d{1,2}(?:st|nd|rd|th)|lst|New|Newly|Revised)"
-    r"(?:\s+[a-z]+){0,2}\s+edition)\b"
+    r"\b((?:\d{1,2}(?:st|nd|rd|th)|lst|First|New|Newly|Revised)"
+    r"(?:\s+[a-z]+){0,2}\s+(?:edition\b|ed\.))"
 )
 # What kind of edition it is, read where the block numbers none.
-_EDITION_KIND_RE = re.compile(r"\b((?:Licensed|Special)\s+edition)\b")
+_EDITION_KIND_RE = re.compile(r"\b((?:Licensed|Special|Braille)\s+edition)\b")
 # "Sereis" is the source's misspelling of the label on page 3772.
 _SERIES_LABEL_RE = re.compile(r"\[\s*(?:Series|Sereis)\s*:")
 _SERIES_LABEL_PREFIX_RE = re.compile(r"^(?:Series|Sereis)\s*:\s*")
@@ -832,7 +838,7 @@ def _container(
 ) -> tuple[dict, dict] | None:
     """Journal, place, issue and pages of an article-shaped publication, and
     the spans they were read from."""
-    block_body = publication_statement(block_body)
+    block_body = _own_block(publication_statement(block_body))
     reviews = _REVIEWS_HEADING_RE.search(block_body)
     if reviews:
         block_body = block_body[: reviews.start()]
@@ -1030,6 +1036,9 @@ _SECOND_CREDIT_RE = re.compile(r"\s+(?:with|and)\s+(an?\s[^.,;\[\]\n]{3,40}?\bby
 # Pinheiro.", page 4395; "… Yuan Lin et al.", page 405).
 _NAME_SEPARATOR_RE = re.compile(r",[ \t]+(?:and[ \t]+)?|[ \t]+(?:and|&)[ \t]+")
 _LISTED_NAME_RE = re.compile(r"[^\W\d_a-zß-ÿ]\S*(?:[ \t]+\S+){1,8}")
+# The numbers of the contents a person of the list translated ("[Nos. 1, 3]",
+# page 92).
+_NAME_SHARE_RE = re.compile(r"(?:[ \t]*\[Nos?\. [\d, –-]+\])?")
 _NAME_LIST_END_RE = re.compile(r"[ \t]*(?:,?[ \t]*et al\b|[.;\[(\])]|$)", re.MULTILINE)
 
 
@@ -1043,6 +1052,7 @@ def _further_names(text: str, start: int) -> list[tuple[str, tuple[int, int]]]:
     """
     names = []
     listed = False
+    start = _NAME_SHARE_RE.match(text, start).end()
     while separator := _NAME_SEPARATOR_RE.match(text, start):
         name = _TRANSLATOR_NAME_RE.match(text, separator.end())
         if not name:
@@ -1063,7 +1073,7 @@ def _further_names(text: str, start: int) -> list[tuple[str, tuple[int, int]]]:
         for person in pair:
             names.append((_flat(person), (at, at + len(person))))
             at += len(person) + len(" and ")
-        start = name.end(1)
+        start = _NAME_SHARE_RE.match(text, name.end(1)).end()
     if len(names) < 2 and not listed:
         return []
     return names if _NAME_LIST_END_RE.match(text, start) else []
@@ -1278,13 +1288,18 @@ def _name_variants(text: str, credited: list[str]) -> list[dict]:
     return variants
 
 
+def is_author_page(categories: list[str]) -> bool:
+    """Whether the page is filed under the authors of secondary literature."""
+    return any("Authors" in category.split("(")[0] for category in categories)
+
+
 def _page_kind(categories: list[str], publication_count: int) -> str:
     """The page type the card labels by, read from the source category path.
 
     A 'Secondary Literature / Authors' page is indexed under an author name, so
     its page title is a person and its publications are independent works.
     """
-    if any("Authors" in category.split("(")[0] for category in categories):
+    if is_author_page(categories):
         return "author-page"
     return "edition-page" if publication_count > 1 else "single-publication"
 
@@ -1338,6 +1353,13 @@ def _header_regions(line: str) -> list[dict]:
             }
         )
     return regions
+
+
+# An extent whose "p" the source left out, directly after the translator
+# ("Translated by Jean-Paul Zimmermman. 503. Reprinted 1987", page 915).
+_BARE_EXTENT_RE = re.compile(
+    r"\b[Tt]ranslated by [^.\n\d]{3,60}\.\s+((\d{2,4})\.)(?=\s|$)"
+)
 
 
 def _extent_region(block: str) -> tuple[int, int] | None:
@@ -1597,6 +1619,10 @@ def _attach_contributions(
             publication["_flags"].append(flag)
 
 
+_PLACE_YEAR_RE = re.compile(r"(?:^|\s+)\d{4}(?:-\d{4})?$")
+_EVENT_RUN_RE = re.compile(r"Programm: \d")
+
+
 def _build_publication(
     edition: dict,
     fields: HeaderFields,
@@ -1645,6 +1671,10 @@ def _build_publication(
         publisher, places = _body_imprint(
             masked_body, edition.get("schema:datePublished"), tail
         )
+    # The header of page 33 repeats the year after the place, that of page 5058
+    # gives the run of the set in its position.
+    places = [_PLACE_YEAR_RE.sub("", place) for place in places]
+    places = [place for place in places if place]
     for key in ("imprint", "publisher", "places", "imprints"):
         regions[(key,)] = imprint_span
     if len(pairs) > 1 and imprint:
@@ -1671,6 +1701,9 @@ def _build_publication(
     _put(publication, "year", edition.get("schema:datePublished"), int)
     _put(publication, "yearRaw", edition.get("klawiter:yearRaw"))
     title = _title(masked_body)
+    # The run of an event stands before its publication's description (page 2070).
+    if title and _EVENT_RUN_RE.match(title[0]):
+        title = _flat(page_title), None
     # '"Maria Stuart" in Stefan Zweig. ''Maria Stuart * Marie Antoinette. Zwei
     # Romane'' (page 4098) opens with a part; the page describes the volume.
     host = _VOLUME_HOST_RE.search(masked_body)
@@ -1678,7 +1711,7 @@ def _build_publication(
         title = _flat(host.group(1)), host.span(1)
     if title:
         _put(publication, "title", title[0])
-        regions[("title",)] = at_body(title[1])
+        regions[("title",)] = at_body(title[1]) if title[1] else "page-title"
     elif (
         block.startswith(header_line)
         and "compound-header" not in fields.flags
@@ -1700,7 +1733,7 @@ def _build_publication(
     own_text = masked_body
     if listed := _listed_statement(body):
         own_text = own_text[: listed[0]] + body[slice(*listed)] + own_text[listed[1] :]
-    own_text = publication_statement(own_text)
+    own_text = _own_block(publication_statement(own_text))
     statement = _edition_statement(own_text, edition.get("schema:datePublished"))
     if statement:
         _put(publication, "editionStatement", statement[0])
@@ -1713,6 +1746,9 @@ def _build_publication(
         ),
     )
     extent_span = _extent_region(block)
+    if not extent_span and (bare := _BARE_EXTENT_RE.search(own_text)):
+        _put(publication, "extent", _extent(bare[1], int(bare[2])))
+        extent_span = (body_at - start + bare.start(1), body_at - start + bare.end(1))
     if extent_span:
         regions[("extent",)] = (start + extent_span[0], start + extent_span[1])
     set_reference = None if series else _set_reference(masked_body)
@@ -1786,6 +1822,29 @@ _EDITION_DATE_RE = re.compile(
 )
 
 
+# Where a block turns from its publication to another one: the later editions
+# after a double slash ("161p. // 2nd edition. 168p. 1960", page 474), the
+# original of a translation ("Englsih original:", page 6423) and the book a
+# review discusses (page 3547). The sections on reprints and translations follow
+# under their own headings (page 317).
+_TURN_RE = re.compile(
+    r"(?<=[.\]])\s*//\s|\bThis is an? review of\b"
+    r"|^[ \t':]*[A-Z][a-z]+ original\b[^\n:']{0,30}:"
+    r"|^[ \t:]*'''[ \t]*(?:Translations?|Reprint(?:s|ed)?)\b",
+    re.MULTILINE,
+)
+# A note on the work names editions of its own ("NB: … 1st edition. 248p.
+# Paris", page 6369).
+_WORK_NOTE_RE = re.compile(r"\bNB:[^\n]*")
+
+
+def _own_block(text: str) -> str:
+    """The part of a block that describes its own publication, at its offsets."""
+    turn = _TURN_RE.search(text)
+    text = text[: turn.start()] if turn else text
+    return _WORK_NOTE_RE.sub(lambda note: " " * len(note.group(0)), text)
+
+
 def _edition_statement(
     block_body: str, year: int | str | None = None
 ) -> tuple[str, tuple[int, int]] | None:
@@ -1796,6 +1855,11 @@ def _edition_statement(
     header of page 675; "2nd edition of 1936 published online" under 1933 on
     page 4124), not the edition this block describes.
     """
+    block_body = _own_block(block_body)
+    # The volumes of a set have editions of their own ("Vol. 1. … 2nd edition
+    # entitled …", page 92).
+    if volume := _SUB_VOLUME_HEAD_RE.search(block_body):
+        block_body = block_body[: volume.start()]
     # Blank bracket contents in place, so offsets still address block_body.
     without_brackets = _BRACKET_RE.sub(lambda m: " " * len(m.group(0)), block_body)
     for match in _EDITION_STATEMENT_RE.finditer(without_brackets):
@@ -2009,6 +2073,129 @@ def first_statement_span(text: str) -> tuple[int, int] | None:
     return (lines[0][0], lines[-1][1]) if lines else None
 
 
+# The compiler's note above the statement ("Note: VIST = Volumes / Individual
+# Stories / Translations", page 272).
+_PAGE_NOTE_RE = re.compile(r"\A\s*'''Notes?:?'''[^\n]*")
+_LINE_LEAD_RE = re.compile(
+    r"[\s:*#]*(?:(?:''')?\[(?:\d+|[IVX]+)\](?:''')?\s*\.?(?:''')?\s*\.?\s*)?"
+)
+
+
+_REMARK_RE = re.compile(r"\bThis (?:is|was)\b")
+# A title that closes before its gloss and the volume part it belongs to
+# ('"Dickens" [Dickens] / Tri majstora', page 6025) or before a remark in
+# parentheses that quotes a name itself (page 6938).
+_TITLE_HEAD_RE = re.compile(r"([^\"\n]+?)\\?\" (?:\[[^\]\n]*\] / |\()")
+_HOST_LEAD_RE = re.compile(r"(?:[^()\n]*\) )?in (?=''|\[\[|[A-Z])")
+
+
+def page_citation(text: str, attested: set[str]) -> Citation | None:
+    """The citation a page without a publication header opens with.
+
+    '"Title" in:' continues with the first item of the list below it, so the
+    line break and the list tag between them are read as blanks.
+    """
+
+    def blank(match: re.Match[str]) -> str:
+        return " " * len(match.group(0))
+
+    lines = _statement_lines(_PAGE_NOTE_RE.sub(blank, text))
+    while lines and _STATEMENT_LABEL_RE.match(lines[0][2]):
+        lines = lines[1:]
+    if not lines or _ANY_HEADER_RE.match(lines[0][2]):
+        return None
+    start = lines[0][0]
+    line = re.sub(r"\n|<lst\b[^>\n]*>", blank, text[start : lines[-1][1]])
+    lead = _LINE_LEAD_RE.match(line).end()
+    cite = read_citation(line[lead:], attested)
+    # A remark between title and host leads to another text (page 3324).
+    if not cite or (cite.host and _REMARK_RE.search(line[lead:][: cite.host[0]])):
+        return None
+    cite = cite.shifted(start + lead)
+    if head := _TITLE_HEAD_RE.match(text, *cite.title):
+        cite.title = head.span(1)
+    if cite.host and (lead_in := _HOST_LEAD_RE.match(text, *cite.host)):
+        cite.host = (lead_in.end(), cite.host[1])
+    return cite
+
+
+_PAGES_WORD_RE = re.compile(r"\bpp?\.")
+# Two places in one bracket ("[Barcelona/Madrid, 2012]", page 5664).
+_PLACE_PAIR_RE = re.compile(r"\s*/\s*")
+
+
+def _after_pages(text: str, cite: Citation, span: tuple[int, int]) -> bool:
+    """Whether a value stands after the page numbers, in a remark (page 7007)."""
+    return bool(_PAGES_WORD_RE.search(text, cite.title[1], span[0]))
+
+
+def cited_year(text: str, cite: Citation | None) -> tuple[int, tuple[int, int]] | None:
+    """The year of the volume or issue the first citation of a page names.
+
+    The set runs from 1952 to 1978, its first volume is of 1955 (page 5538).
+    """
+    if not cite or not cite.year:
+        return None
+    if _after_pages(text, cite, cite.year):
+        return None
+    return int(text[slice(*cite.year)]), cite.year
+
+
+def cited_place(
+    text: str, cite: Citation | None, found: str
+) -> tuple[str, tuple[int, int]] | None:
+    """The place the first citation of a page names, where it says more than the
+    place the body patterns found."""
+    if not cite or not cite.places or _after_pages(text, cite, cite.places[0]):
+        return None
+    start, end = cite.places[0]
+    for left, right in cite.places[1:]:
+        if not _PLACE_PAIR_RE.fullmatch(text, end, left):
+            break
+        end = right
+    place = _flat(text[start:end])
+    # "Calcutta (Kolkata)" is the known place with its other name (page 5392),
+    # and a province set with a stray slash is cut short (page 988).
+    if found and (place.startswith(f"{found} (") or place in found):
+        return None
+    return place, (start, end)
+
+
+# A page title that labels the page and is not the title of the text: a person
+# in index order ("Tolstoi, Lev Nikolaevich / Spanish", page 5816), or a title
+# with an addition that tells pages apart ("Amok / Individual Story", page 7082,
+# "La paura (IS)", page 7614).
+_LABEL_SUFFIX_RE = re.compile(r"\s+(?:/\s.*|\((?!VIST)[A-Z]{2,4}\))$")
+_PRINTED_IN_RE = re.compile(r"\A\s*'''Printed in\b")
+_OPENING_QUOTE_RE = re.compile(r"[\s']*\\?\"([^\"\n]+?)\\?(?:\"|'')")
+
+
+def labelled_title(
+    text: str, page_title: str, cite: Citation | None
+) -> tuple[str, tuple[int, int] | None] | None:
+    """The title the text gives where the page title is a label."""
+    label = page_title.replace('\\"', '"')
+    base = _LABEL_SUFFIX_RE.sub("", label)
+    if base == label and not INVERTED_NAME_RE.match(label):
+        return None
+    if _PRINTED_IN_RE.match(text):
+        # "Verhaeren / Das neue Pathos" lists the printings only (page 2352).
+        return (label.split(" / ", 1)[1], None) if " / " in label else None
+    span = cite.title if cite else None
+    if not span:
+        opening = _OPENING_QUOTE_RE.match(text)
+        if not opening or _folded(opening[1]) != _folded(base):
+            return None
+        span = opening.span(1)
+    left, right = span
+    while tail := _TITLE_TAIL_RE.search(text, left, right):
+        right = tail.start()
+    if text[left] == "(" and text.find(")", left) == right - 1:
+        left, right = left + 1, right - 1
+    title = _flat(text[left:right])
+    return None if _folded(title) == _folded(label) else (title, (left, right))
+
+
 # A bracket or a colon at the end of a stated title is not part of it
 # ("Sytë e vëllait të përjetshëm. [Prozë]", page 5483).
 _TITLE_TAIL_RE = re.compile(r"\s*(?:\[[^\[\]]*\]|:)\s*$")
@@ -2211,6 +2398,10 @@ def _whole_word(value: str, text: str) -> bool:
     return re.search(rf"(?<!\w){re.escape(value)}(?!\w)", text) is not None
 
 
+# A remark in brackets behind the title is closed before the credit (page 5768).
+_REVIEW_OF_RE = re.compile(r"(?<!\[)\bThis is an? review of\b")
+
+
 def statement_bindings(text: str) -> dict:
     """The places, publishers and translator a rule reads from the first
     statement of a page without a publication header.
@@ -2248,7 +2439,8 @@ def statement_bindings(text: str) -> dict:
             match.group(1) for match in _CONTAINER_BRACKET_RE.finditer(statement)
         ],
         "publishers": _unique(publishers),
-        "translator": extract_translator(statement),
+        # The translator of the book under review is not the reviewer's (page 6732).
+        "translator": extract_translator(_REVIEW_OF_RE.split(statement)[0]),
     }
 
 
@@ -2366,6 +2558,9 @@ def _thesis_citation(
     return start, end, publication
 
 
+_HOUSE_RE = re.compile(r" & |[Vv]erein\b")
+
+
 def _cited_publication(
     page_id: int,
     text: str,
@@ -2397,11 +2592,13 @@ def _cited_publication(
     if cite.year:
         regions[("year",)] = regions[("yearRaw",)] = cite.year
     houses = [span for span in (cite.publisher, cite.publisher2) if span]
+    # A house in the place position ("Paris: A. Durand & Fils", page 3278).
+    places_at = [span for span in cite.places if not _HOUSE_RE.search(read(span))]
     if houses:
         _put(publication, "publisher", " / ".join(map(read, houses)))
         regions[("publisher",)] = (houses[0][0], houses[-1][1])
     places: list[str] = []
-    for span in cite.places:
+    for span in places_at:
         if (place := read(span)) not in places:
             regions[("places", len(places))] = span
             places.append(place)
@@ -2541,7 +2738,25 @@ def build_page_publications(
             )
         )
     cited = not built and _page_kind(categories, 1) == "author-page"
-    if cited:
+    first_only = False
+    if not built and not cited:
+        kind = classify_wiki_page(page_title, text, categories)
+        # Under the name of an author Zweig translated stand publications of
+        # their own (page 794). A hub or a page no rule files names its work
+        # first and then further printings of it (page 93).
+        cited = kind["wikiPageKindRule"] == "translated-author"
+        first_only = kind["wikiPageKind"] in ("work-hub", "undetermined")
+    if first_only and (cite := page_citation(text, attested_places)):
+        language, language_region = _language_at(scopes, cite.start)
+        if language is None and category_language is not None:
+            language, language_region = category_language, category_region
+        built.append(
+            _cited_publication(
+                page_id, text, cite, 1, language, language_region, display
+            )
+        )
+        cited = True
+    elif cited:
         thesis = _thesis_citation(
             page_id, text, display, category_language, category_region
         )

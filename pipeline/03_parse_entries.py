@@ -39,10 +39,15 @@ from lib.patterns import (
     year_occurrences,
 )
 from lib.publications import (
+    cited_place,
+    cited_year,
     first_publication_fields,
     first_statement_span,
+    is_author_page,
+    labelled_title,
     load_attested_places,
     own_imprint,
+    page_citation,
     stated_title,
     unbound_flat_fields,
 )
@@ -461,10 +466,18 @@ def process_entry(row, attested_places=None):
                 if field in ("year", "publisher", "page_count") and result[field]
             }
         )
+        if not is_header_scoped and not is_author_page(categories):
+            if stated := stated_title(content, result["title"]):
+                result["title"] = remove_wiki_markup(stated[0])
+                contribution_title_span = stated[1]
     else:
         # The page holds one publication and its title is this publication's,
         # so the wording of the text goes before a shortened page title.
-        if stated := stated_title(content, result["title"]):
+        cite = page_citation(content, attested_places or set())
+        if label := labelled_title(content, page_title, cite):
+            result["title"] = remove_wiki_markup(label[0])
+            contribution_title_span = label[1]
+        elif stated := stated_title(content, result["title"]):
             result["title"] = remove_wiki_markup(stated[0])
             contribution_title_span = stated[1]
         stmt_span = first_statement_span(content)
@@ -478,7 +491,7 @@ def process_entry(row, attested_places=None):
                     (stmt_start + local_pc[1][0], stmt_start + local_pc[1][1]),
                 )
         found = {
-            "year": find_year(content),
+            "year": cited_year(content, cite) or find_year(content),
             "publisher": find_publisher(content),
             "page_count": page_count_found,
         }
@@ -579,6 +592,11 @@ def process_entry(row, attested_places=None):
                 for field in ("year", "location", "page_count")
                 if result[field] and field not in unbound
             )
+        if scoped is None and not own:
+            found = "" if "location" in unbound else result["location"]
+            if place := cited_place(content, cite, found):
+                result["location"], spans["location"] = place[0], list(place[1])
+                unbound = [field for field in unbound if field != "location"]
         for field in unbound:
             result[field] = ""
             spans.pop(field, None)

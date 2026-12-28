@@ -81,6 +81,7 @@
   },
   "272": {
    "detectable": {
+    "publisher": "Fischer Taschenbuch Verlag",
     "translator": "Mien Labberton"
    }
   },
@@ -106,6 +107,7 @@
   },
   "297": {
    "detectable": {
+    "publisher": "Company",
     "translator": "Afrim Koçi"
    }
   },
@@ -126,16 +128,19 @@
   },
   "307": {
    "detectable": {
+    "location": "Frankfurt am Main",
     "translator": "Dimitūr Stoevski"
    }
   },
   "308": {
    "detectable": {
+    "publisher": "Piper Verlag",
     "translator": "Rongchang Zhang"
    }
   },
   "310": {
    "detectable": {
+    "publisher": "Willi Weismann Verlag",
     "translator": "Mahmut Bobrati"
    }
   },
@@ -156,11 +161,13 @@
   },
   "317": {
    "detectable": {
-    "location": "Stuttgart"
+    "location": "Stuttgart",
+    "translator": "Laure Bernardi"
    }
   },
   "319": {
    "detectable": {
+    "publisher": "Allert de Lange",
     "translator": "Alzir Hella"
    }
   },
@@ -179,10 +186,25 @@
     "translator": "Liliana Scalero"
    }
   },
+  "326": {
+   "detectable": {
+    "publisher": "Heyne Verlag"
+   }
+  },
+  "327": {
+   "detectable": {
+    "publisher": "Fischer E-Books"
+   }
+  },
   "329": {
    "detectable": {
     "publisher": "Verlag des Gesamtverbandes schaffender Künstler Österreichs",
     "translator": "Ramon Monton"
+   }
+  },
+  "438": {
+   "detectable": {
+    "location": "Rijeka"
    }
   },
   "679": {
@@ -304,16 +326,6 @@
   "1734": {
    "detectable": {
     "translator": "Liuben Ivanov"
-   }
-  },
-  "1762": {
-   "detectable": {
-    "translator": "Margarita Dilova"
-   }
-  },
-  "1796": {
-   "detectable": {
-    "translator": "Pavel Spasov"
    }
   },
   "1818": {
@@ -624,6 +636,21 @@
     "translator": "Gregory Warren"
    }
   },
+  "2228": {
+   "detectable": {
+    "publisher": "Fischer Taschenbuch Verlag"
+   }
+  },
+  "2231": {
+   "detectable": {
+    "publisher": "Plon"
+   }
+  },
+  "2237": {
+   "notInSource": [
+    "title"
+   ]
+  },
   "2241": {
    "detectable": {
     "location": "Wien"
@@ -710,6 +737,36 @@
     "publisher": "Paul Zsolnay Verlag"
    }
   },
+  "2345": {
+   "notInSource": [
+    "title"
+   ]
+  },
+  "2346": {
+   "notInSource": [
+    "title"
+   ]
+  },
+  "2351": {
+   "notInSource": [
+    "title"
+   ]
+  },
+  "2354": {
+   "notInSource": [
+    "title"
+   ]
+  },
+  "2355": {
+   "notInSource": [
+    "title"
+   ]
+  },
+  "2356": {
+   "notInSource": [
+    "title"
+   ]
+  },
   "2360": {
    "detectable": {
     "publisher": "Publications de la Sorbonne"
@@ -743,6 +800,7 @@
   },
   "2418": {
    "detectable": {
+    "publisher": "Poeschel & Trpte Verlag",
     "translator": "M. Pres"
    }
   },
@@ -790,7 +848,13 @@
   },
   "2476": {
    "detectable": {
+    "publisher": "Allert de Lange Verlag",
     "translator": "Heli Mägar"
+   }
+  },
+  "2491": {
+   "detectable": {
+    "publisher": "Warehouse"
    }
   },
   "2518": {
@@ -869,6 +933,11 @@
     "publisher": "Office"
    }
   },
+  "2639": {
+   "detectable": {
+    "translator": "Eden and Cedar Paul"
+   }
+  },
   "2684": {
    "detectable": {
     "location": "Innsbruck"
@@ -889,6 +958,11 @@
     "translator": "Andrew St. James"
    }
   },
+  "2721": {
+   "detectable": {
+    "translator": "Hannah Szass"
+   }
+  },
   "2722": {
    "notInSource": [
     "location"
@@ -905,6 +979,17 @@
   "2826": {
    "detectable": {
     "translator": "Marion Sonnenfeld"
+   }
+  },
+  "2835": {
+   "detectable": {
+    "publisher": "Pushlin Press",
+    "location": "London"
+   }
+  },
+  "2848": {
+   "detectable": {
+    "publisher": "Bermann-Fischer Verlag"
    }
   },
   "2863": {
@@ -942,6 +1027,12 @@
     "location": "Wien"
    }
   },
+  "2973": {
+   "detectable": {
+    "publisher": "Tor",
+    "translator": "Hugo Moss"
+   }
+  },
   "2984": {
    "detectable": {
     "translator": "Oscar A. Riveira"
@@ -967,6 +1058,11 @@
     "publisher": "Bergstedter Schachklub"
    }
   },
+  "3131": {
+   "detectable": {
+    "translator": "Alzir Hella and Olivier Bournac"
+   }
+  },
   "3167": {
    "detectable": {
     "publisher": "Pushkin Press"
@@ -979,7 +1075,8 @@
   },
   "3181": {
    "detectable": {
-    "publisher": "Bonnier"
+    "publisher": "Bonnier",
+    "translator": "Elemer Diamant"
    }
   },
   "3184": {
@@ -1019,6 +1116,11 @@
     "translator": "Wu Mei"
    }
   },
+  "3228": {
+   "detectable": {
+    "translator": "Wu Mei"
+   }
+  },
   "3240": {
    "detectable": {
     "publisher": "Edition Büchergilde"
@@ -1029,14 +1131,34 @@
     "publisher": "Alphonse Lemerre"
    }
   },
+  "3259": {
+   "detectable": {
+    "publisher": "Gallimard"
+   }
+  },
+  "3261": {
+   "detectable": {
+    "publisher": "Littéraires et Artistiques"
+   }
+  },
   "3265": {
    "detectable": {
     "publisher": "Calmann Lévy"
    }
   },
+  "3270": {
+   "detectable": {
+    "publisher": "Gallimard"
+   }
+  },
   "3272": {
    "detectable": {
     "translator": "Ré Soupault"
+   }
+  },
+  "3278": {
+   "detectable": {
+    "translator": "Philip Hale and the German translation by Stefan Zweig"
    }
   },
   "3279": {
@@ -1047,6 +1169,11 @@
   "3284": {
    "detectable": {
     "publisher": "Bibliothèque-Charpentier"
+   }
+  },
+  "3295": {
+   "detectable": {
+    "publisher": "A. Hartlebens Verlag"
    }
   },
   "3323": {
@@ -1068,6 +1195,7 @@
   },
   "3529": {
    "detectable": {
+    "publisher": "Grove Press",
     "translator": "William G. Phelps"
    }
   },
@@ -1182,11 +1310,6 @@
     "location"
    ]
   },
-  "4022": {
-   "notInSource": [
-    "location"
-   ]
-  },
   "4037": {
    "detectable": {
     "publisher": "Offices"
@@ -1199,7 +1322,8 @@
   },
   "4101": {
    "detectable": {
-    "publisher": "Cassell and Company"
+    "publisher": "Cassell and Company",
+    "translator": "Benjamin W. Huebsch and Helmut Rippergar"
    }
   },
   "4113": {
@@ -1520,11 +1644,6 @@
     "translator": "Fāris Yūwākīm"
    }
   },
-  "4897": {
-   "notInSource": [
-    "location"
-   ]
-  },
   "4899": {
    "detectable": {
     "location": "Cairo",
@@ -1625,6 +1744,11 @@
   "5114": {
    "detectable": {
     "publisher": "Arab United Press"
+   }
+  },
+  "5118": {
+   "detectable": {
+    "publisher": "Philipp Reclam"
    }
   },
   "5123": {
@@ -1808,14 +1932,35 @@
     "translator": "Abū Bakr al-ʿAyyādī"
    }
   },
+  "6071": {
+   "detectable": {
+    "translator": "Vladislav Šarić"
+   }
+  },
   "6149": {
    "detectable": {
     "publisher": "Sonderzahl Verlagsgesellschaft"
    }
   },
+  "6238": {
+   "detectable": {
+    "publisher": "C. H. Beck Verlag"
+   }
+  },
+  "6242": {
+   "detectable": {
+    "publisher": "Rotapfel-Verlag",
+    "translator": "Erna Grautoff"
+   }
+  },
   "6254": {
    "detectable": {
     "publisher": "Im Verlag der Internationalen Stefan-Zweig-Gesellschaft"
+   }
+  },
+  "6255": {
+   "detectable": {
+    "publisher": "Insel Verlag"
    }
   },
   "6319": {
@@ -1826,6 +1971,16 @@
   "6334": {
    "detectable": {
     "publisher": "Bibliothek zeitgenössicher Werke"
+   }
+  },
+  "6363": {
+   "detectable": {
+    "translator": "Karl Wolfskehl"
+   }
+  },
+  "6448": {
+   "detectable": {
+    "publisher": "Insel-Verlag"
    }
   },
   "6460": {
@@ -1914,6 +2069,11 @@
     "translator": "Jacques Le Rider"
    }
   },
+  "6780": {
+   "detectable": {
+    "translator": "Alzir Hella"
+   }
+  },
   "6782": {
    "detectable": {
     "publisher": "Fredonia\n\nCategory"
@@ -1969,11 +2129,6 @@
     "publisher": "Fredonia\n\nReprinted in"
    }
   },
-  "6900": {
-   "notInSource": [
-    "location"
-   ]
-  },
   "6911": {
    "detectable": {
     "publisher": "Fredonia NY and in the Deutsches Literaturarchiv Marbach"
@@ -1999,6 +2154,11 @@
     "publisher": "P. S. King & Son"
    }
   },
+  "6938": {
+   "detectable": {
+    "publisher": "Brandstätter Verlag"
+   }
+  },
   "6953": {
    "detectable": {
     "publisher": "Geistige Strömungen um 1900"
@@ -2019,13 +2179,46 @@
     "publisher": "Sammlungen (1978-2005)"
    }
   },
+  "7054": {
+   "detectable": {
+    "publisher": "Colloquium Verlag"
+   }
+  },
   "7055": {
    "detectable": {
+    "publisher": "Fink Verlag",
     "translator": "Brigitte Vergne-Cain and Gérard Rudent"
+   }
+  },
+  "7132": {
+   "detectable": {
+    "publisher": "Fischer Taschenbuch Verlag"
+   }
+  },
+  "7174": {
+   "detectable": {
+    "publisher": "Insel-Verlag"
+   }
+  },
+  "7192": {
+   "detectable": {
+    "publisher": "Schmiede Verlag",
+    "translator": "Rudolf Schottlaender"
+   }
+  },
+  "7196": {
+   "detectable": {
+    "publisher": "Victor Attinger"
+   }
+  },
+  "7198": {
+   "detectable": {
+    "publisher": "Kösel Verlag"
    }
   },
   "7207": {
    "detectable": {
+    "publisher": "Richard Friedenthal. \\\"Stefan Zweigs Montaigne\\\"",
     "translator": "Joan Fontcuberta i Gel"
    }
   },
@@ -2034,13 +2227,32 @@
     "translator": "Stefan Zweig"
    }
   },
+  "7216": {
+   "detectable": {
+    "publisher": "Insel-Verlag"
+   }
+  },
   "7218": {
    "detectable": {
+    "publisher": "Fischer Verlag",
     "translator": "Ẕabīḥ Allāh Manṣūrī"
+   }
+  },
+  "7219": {
+   "detectable": {
+    "publisher": "Kultur und Fortschritt",
+    "translator": "Klara Brauner"
+   }
+  },
+  "7220": {
+   "detectable": {
+    "publisher": "Insel-Verlag",
+    "translator": "K. L. Ammer"
    }
   },
   "7224": {
    "detectable": {
+    "publisher": "Insel-Verlag",
     "translator": "Alzir Hella and Olivier Bouranc"
    }
   },
@@ -2054,6 +2266,16 @@
     "location"
    ]
   },
+  "7340": {
+   "detectable": {
+    "publisher": "Knauer Nachfolger Verlag"
+   }
+  },
+  "7350": {
+   "detectable": {
+    "publisher": "Bong Verlag"
+   }
+  },
   "7369": {
    "detectable": {
     "publisher": "November 1904"
@@ -2062,6 +2284,12 @@
   "7383": {
    "detectable": {
     "translator": "Oriana Tamburi"
+   }
+  },
+  "7387": {
+   "detectable": {
+    "publisher": "Wolff Verlag",
+    "location": "Leipzig"
    }
   },
   "7393": {
@@ -2085,11 +2313,6 @@
   "7406": {
    "detectable": {
     "translator": "Brigitte Vergne-Cain and Gérard Rudent"
-   }
-  },
-  "7442": {
-   "detectable": {
-    "location": "Riverside, CA"
    }
   },
   "7525": {

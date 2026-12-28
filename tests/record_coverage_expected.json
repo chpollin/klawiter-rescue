@@ -1,9 +1,9 @@
 {
- "note": "Known gaps of the rendered card against docs/data/klawiter.json, measured by tests/record_coverage.test.js. absent: records whose non-empty field stands nowhere in the card outside the quoted source; tooltipOnly: it stands in a title or link attribute alone. chains: values found in the source text (a publication value in its own passage) and how many of them carry no visible provenance disclosure. The card is read as a reader sees it: elements with the hidden attribute are removed first, and a data-provenance-for row counts only where it holds a provenance badge (rule-extracted and missing values show none). Lower a figure in the change that closes the gap. renderedGarbage: cards whose visible text outside the quoted source holds [object Object], undefined or NaN, by record count, token count and the data-key row; a known defect of detail.js (wikiPageKindEvidence, an array of objects, goes through esc()), lowered when it is fixed. The 2026-11-28 source review adds film language codes. Before-and-after measurement with the same card renderer identifies languageCode as the sole additional missing disclosure on the newly counted cards. Entry 4133 moves from a flat record to a scoped dissertation. Independently located title and year passages each have a disclosure on qualifying publication headings. The publications on author pages of 2026-12-28 add cards that show publication values with their disclosures; the flat values of such a page have none of their own, as on every page with publications. The readings added later that day fill more publisher and place values; the few more undisclosed ones are flat values of pages with publications again.",
+ "note": "Known gaps of the rendered card against docs/data/klawiter.json, measured by tests/record_coverage.test.js. absent: records whose non-empty field stands nowhere in the card outside the quoted source; tooltipOnly: it stands in a title or link attribute alone. chains: values found in the source text (a publication value in its own passage) and how many of them carry no visible provenance disclosure. The card is read as a reader sees it: elements with the hidden attribute are removed first, and a data-provenance-for row counts only where it holds a provenance badge (rule-extracted and missing values show none). Lower a figure in the change that closes the gap. renderedGarbage: cards whose visible text outside the quoted source holds [object Object], undefined or NaN, by record count, token count and the data-key row; a known defect of detail.js (wikiPageKindEvidence, an array of objects, goes through esc()), lowered when it is fixed. The 2026-11-28 source review adds film language codes. Before-and-after measurement with the same card renderer identifies languageCode as the sole additional missing disclosure on the newly counted cards. Entry 4133 moves from a flat record to a scoped dissertation. Independently located title and year passages each have a disclosure on qualifying publication headings. The publications on author pages of 2026-12-28 add cards that show publication values with their disclosures; the flat values of such a page have none of their own, as on every page with publications. The readings added later that day fill more publisher and place values; the few more undisclosed ones are flat values of pages with publications again. The first citations read on 2026-12-28 give more pages publications of their own, so more flat values of such pages stand without a disclosure again.",
  "gaps": {
   "recordFieldGaps": {
    "_provenance": {
-    "absent": 4609,
+    "absent": 4612,
     "tooltipOnly": 0
    },
    "@type": {
@@ -11,7 +11,7 @@
     "tooltipOnly": 0
    },
    "fieldEvidence": {
-    "absent": 4752,
+    "absent": 4753,
     "tooltipOnly": 0
    },
    "review": {
@@ -25,18 +25,18 @@
   },
   "publicationFieldGaps": {
    "provenance": {
-    "absent": 4671,
+    "absent": 4819,
     "tooltipOnly": 0
    },
    "valueSpans": {
-    "absent": 4671,
+    "absent": 4819,
     "tooltipOnly": 0
    }
   },
   "chains": {
-   "recordValues": 17758,
-   "recordWithoutChain": 4584,
-   "publicationValues": 22340,
+   "recordValues": 18055,
+   "recordWithoutChain": 4679,
+   "publicationValues": 22809,
    "publicationWithoutChain": 286
   }
  },

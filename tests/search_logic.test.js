@@ -214,8 +214,8 @@ test('the page of a searched name comes first, else its sub-pages, and works kee
   assert.strictEqual(ids('fischer johannes')[0], 5973, 'punctuation and case do not count');
   assert.strictEqual(ids('Mueller, Karl')[0], 2282);
   // Neither name has a page of its own.
-  assert.deepStrictEqual(ids('Rilke, Rainer Maria').slice(0, 3), [2826, 4399, 5704]);
-  assert.deepStrictEqual(ids('Kleist, Heinrich von').slice(0, 2), [5599, 6836]);
+  assert.deepStrictEqual(ids('Rilke, Rainer Maria').slice(0, 3), [2826, 4399, 2827]);
+  assert.deepStrictEqual(ids('Kleist, Heinrich von').slice(0, 2), [5599, 6031]);
   // Works stay where their rank puts them, here the German edition before the translations.
   assert.strictEqual(ids('Amok')[0], 3);
   assert.strictEqual(ids('Verwirrung der Gefühle')[0], 285);

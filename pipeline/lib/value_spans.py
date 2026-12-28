@@ -417,7 +417,9 @@ def record_evidence(
         if (
             region is None
             and key == "title"
-            and str(value) == source_value(remove_wiki_markup(page_title))
+            # "Verhaeren / Die neue Zeit" names the piece after its author (page 2353).
+            and source_value(remove_wiki_markup(page_title))
+            in (str(value), f"{page_title.split(' / ', 1)[0]} / {value}")
         ):
             evidence[key] = [gap(str(value), "page-title")]
             continue

@@ -280,17 +280,32 @@ def _expected_authority_refs() -> dict[str, dict]:
         "publishers": publishers,
         "persons": persons,
         "works": works,
+        "operator": _operator_links(),
     }
 
 
+def _operator_links() -> dict[tuple[int, str], str]:
+    path = ROOT / "data" / "provenance" / "szd-pilot-edition-ids.json"
+    link = json.loads(path.read_text(encoding="utf-8")).get("translatorAuthority", {})
+    if link.get("decision") != "confirmed-by-operator":
+        return {}
+    return {(int(link["record"].rsplit("/", 1)[1]), link["literal"]): link["ref"]}
+
+
 def _expected_auth_ref(
-    tag: str, text: str, state: str, auth: dict[str, dict]
+    tag: str,
+    text: str,
+    state: str,
+    auth: dict[str, dict],
+    page: int | None = None,
 ) -> str | None:
     if tag == "pubPlace":
         return auth["locations"].get(text) if state != "contested" else None
     if tag == "publisher":
         return auth["publishers"].get(text)
     if tag == "persName":
+        if assigned := auth["operator"].get((page, text)):
+            return assigned
         return auth["persons"].get(text)
     return None
 
@@ -327,7 +342,7 @@ def _expected_structs(
         def flat(tag: str, field: str, text: str, **attrs: str) -> dict:
             state = states.get(field, "not-reviewed")
             if tag in ("pubPlace", "publisher", "persName") and "ref" not in attrs:
-                if ref := _expected_auth_ref(tag, text, state, auth):
+                if ref := _expected_auth_ref(tag, text, state, auth, page):
                     attrs["ref"] = ref
             return _value(
                 tag,
@@ -485,7 +500,7 @@ def _expected_structs(
             else:
                 state = "not-reviewed"
             if tag in ("pubPlace", "publisher", "persName") and "ref" not in attrs:
-                if ref := _expected_auth_ref(tag, text, state, auth):
+                if ref := _expected_auth_ref(tag, text, state, auth, page):
                     attrs["ref"] = ref
             return _value(
                 tag,
@@ -1532,6 +1547,37 @@ def check_export(
                         f"sameWorkAs mismatch: {(rel.get('passive'), rel.get('resp'), rel.get('ana'))}",
                     )
     checks.append(c_work.d)
+
+    c_link = Check(
+        "authority-link-producer",
+        "D2",
+        "Every authority link of a value states who made it",
+        "Each distinct authority URI in @ref is covered by exactly one standOff/respons: Wikidata by #app-agents as #proposed, the operator's assignment by #app-editor as #confirmed; no respons covers nothing.",
+    )
+    producers: dict[str, list[tuple]] = {}
+    for node in doc.iterfind(f"{T}standOff/{T}respons"):
+        match = (node.get("match") or "").replace("//persName/", "//t:persName/")
+        hits = {str(r) for r in doc.xpath(match, namespaces={"t": T[1:-1]})}
+        if not hits:
+            c_link.fail(None, f"respons without links: {node.get('match')}")
+        for uri in hits:
+            producers.setdefault(uri, []).append((node.get("resp"), node.get("ana")))
+    assigned = set(auth_refs["operator"].values())
+    linked = {
+        el.get("ref")
+        for el in doc.iterfind(f"{T}text//*[@ref]")
+        if not el.get("ref").startswith("#")
+    }
+    for uri in sorted(linked):
+        want_link = (
+            ("#app-editor", "#confirmed")
+            if uri in assigned
+            else ("#app-agents", "#proposed")
+        )
+        c_link.ok() if producers.get(uri) == [want_link] else c_link.fail(
+            None, f"{uri}: {producers.get(uri)}, expected {want_link}"
+        )
+    checks.append(c_link.d)
 
     if edition_ids is not None:
         c_reg = Check(

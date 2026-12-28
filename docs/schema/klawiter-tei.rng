@@ -53,6 +53,16 @@
             <oneOrMore><choice><ref name="describes"/><ref name="seeAlsoRelation"/><ref name="sameWorkAs"/><ref name="samePublicationAs"/></choice></oneOrMore>
           </element>
         </optional>
+        <!-- Who proposed or assigned the authority links; @resp of a value names its reader. -->
+        <zeroOrMore>
+          <element name="respons">
+            <attribute name="match"><ref name="nonEmpty"/></attribute>
+            <attribute name="locus"><value>value</value></attribute>
+            <attribute name="resp"><choice><value>#app-agents</value><value>#app-editor</value></choice></attribute>
+            <attribute name="ana"><choice><value>#proposed</value><value>#confirmed</value></choice></attribute>
+            <empty/>
+          </element>
+        </zeroOrMore>
       </element>
     </element>
   </start>

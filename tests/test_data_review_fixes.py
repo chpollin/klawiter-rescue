@@ -38,11 +38,11 @@ def test_flat_jsonld_marks_llm_producers_and_historical_study_author() -> None:
     assert prov212.get("publisher") == "regex"
     assert prov212.get("location") == "regex"
     assert prov212.get("year") == "regex"
-    prov1167 = {
+    prov1168 = {
         item["provenanceField"]: item["provenanceClass"]
-        for item in by_id[1167].get("fieldProvenance", [])
+        for item in by_id[1168].get("fieldProvenance", [])
     }
-    assert prov1167.get("location") == "llm"
+    assert prov1168.get("location") == "llm"
 
     # Batch A2: all 535 historical-study pages carry schema:Book and Stefan Zweig as author.
     hist = [e for e in dataset["entries"] if e.get("entryType") == "historical-study"]

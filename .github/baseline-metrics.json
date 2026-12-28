@@ -1,6 +1,6 @@
 {
   "description": "Baseline metrics for regression testing. Generated from data/output/quality-report.json and the frontend dataset. Field coverage is two-sided: tests fail when a percentage moves more than 0.3 pp either way; a reviewed change is frozen here with a reason per value under reviewedUpdates.",
-  "date": "2026-12-28-reading-gaps",
+  "date": "2026-12-28-first-citation",
   "summary": {
     "total_entries": 6725,
     "redirects": 1538,
@@ -19,16 +19,16 @@
       "percentage": 100.0
     },
     "datePublished": {
-      "count": 4412,
+      "count": 4411,
       "percentage": 92.7
     },
     "publisher": {
-      "count": 2045,
+      "count": 2048,
       "percentage": 43.0
     },
     "locationCreated": {
-      "count": 3902,
-      "percentage": 82.0
+      "count": 4035,
+      "percentage": 84.8
     },
     "inLanguage": {
       "count": 4560,
@@ -43,8 +43,8 @@
       "percentage": 34.3
     },
     "translator": {
-      "count": 1645,
-      "percentage": 34.6
+      "count": 1641,
+      "percentage": 34.5
     },
     "categories": {
       "count": 4749,
@@ -116,7 +116,7 @@
     "broken_see_also_refs": 2,
     "wiki_markup_in_fields": 0,
     "section_header_titles": 0,
-    "long_titles": 1,
+    "long_titles": 2,
     "encoding_artifact_titles": 0,
     "publisher_wiki_markup": 0,
     "publisher_metadata": 0,
@@ -283,6 +283,17 @@
         "locationCreated": "81.8% -> 82.0% (3893 -> 3902): the same imprints",
         "numberOfPages": "33.8% -> 34.3% (1606 -> 1632): extents without the letter p or with a point after the figure, and unnumbered pages in brackets",
         "translator": "33.7% -> 34.6% (1603 -> 1645): misspelt credits, credits with a second person or an article before the function, and names with initials, brackets or an opening quote"
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "evidence": "tests/test_publication_readings.py; snapshots/closing-measurement-2026-12-28/report.md",
+      "reason": "The errors the closing measurement found are corrected. A page without a publication header takes year, place and title from the first citation it opens with, a page titled with a label takes the title its text gives, and the translator of a reviewed book no longer stands on the review. Every changed value was read against its entry. long_titles rises 1 -> 2, because page 5765 quotes a title that names the occasion of a speech (204 characters).",
+      "fieldCoverage": {
+        "datePublished": "92.7% -> 92.7% (4412 -> 4411): page 7387, a year that belonged to a reprint",
+        "publisher": "43.0% -> 43.0% (2045 -> 2048): pages 261, 3262 and 6225, imprints of first statements",
+        "locationCreated": "82.0% -> 84.8% (3902 -> 4035): the place of the first citation, also one no other page attests",
+        "translator": "34.6% -> 34.5% (1645 -> 1641): translators of reviewed books are left out"
       }
     }
   ]

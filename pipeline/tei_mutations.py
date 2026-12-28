@@ -372,6 +372,16 @@ def co_imprint_dropped(doc: etree._Element) -> etree._Element | None:
     return parent
 
 
+def link_producer_dropped(doc: etree._Element) -> etree._Element | None:
+    """The statement that agents proposed the Wikidata links is left out."""
+    node = _first(doc, "//t:standOff/t:respons[@resp='#app-agents']")
+    if node is None:
+        return None
+    parent = node.getparent()
+    parent.remove(node)
+    return parent
+
+
 # id, the fault in a phrase, the mutation.
 MUTATIONS: list[tuple[str, str, Callable[[etree._Element], etree._Element | None]]] = [
     ("source-char", "a letter of the source text altered", source_char),
@@ -589,6 +599,11 @@ MUTATIONS: list[tuple[str, str, Callable[[etree._Element], etree._Element | None
         "co-imprint-dropped",
         "the second imprint of a co-published work dropped",
         co_imprint_dropped,
+    ),
+    (
+        "link-producer",
+        "the producer of the Wikidata links left out",
+        link_producer_dropped,
     ),
     (
         "series-gloss",

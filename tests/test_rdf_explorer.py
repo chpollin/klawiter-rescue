@@ -32,7 +32,7 @@ def test_local_explorer_snapshot():
     assert flat_credit["method"] == "regex" and flat_credit["source"] == "passage"
     publisher = page["profiles"]["Verlag"]
     assert publisher["method"] == "regex" and publisher["source"] == "passage"
-    filled = next(p for p in pages if p["id"] == 1167)["profiles"]["Ort"]
+    filled = next(p for p in pages if p["id"] == 1168)["profiles"]["Ort"]
     assert filled["method"] == "llm" and filled["source"] == "passage"
     assert page["profiles"]["Sprache"]["source"] == "category-markup"
     indexed_pairs = [

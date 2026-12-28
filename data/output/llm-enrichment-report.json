@@ -17,25 +17,20 @@
   "cacheMissCount": 315,
   "networkCallsAllowed": false,
   "networkCallsMade": false,
-  "rejectedCachedValues": 2155,
+  "rejectedCachedValues": 2178,
   "rejectedNotInSource": {
     "publisher": 1,
     "location": 5,
     "translator": 2,
-    "page_count": 19
+    "page_count": 18
   },
   "rejectedPublicationScoped": {
-    "publisher": 812,
-    "location": 660,
-    "translator": 224,
-    "page_count": 148
+    "publisher": 832,
+    "location": 682,
+    "translator": 227,
+    "page_count": 149
   },
   "encodingRepairs": [
-    {
-      "pageId": 428,
-      "field": "translator",
-      "value": "Katja Špurova"
-    },
     {
       "pageId": 564,
       "field": "location",
@@ -488,7 +483,7 @@
   ],
   "fieldsFilled": {
     "publisher": 0,
-    "location": 29,
+    "location": 12,
     "translator": 0,
     "page_count": 1
   }

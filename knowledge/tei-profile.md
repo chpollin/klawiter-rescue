@@ -41,7 +41,7 @@ Stefan Zweig Digital has no schema; its encoding patterns are described from its
 - one `listBibl` in the body;
 - identifiers after the pattern `{COLLECTION_CODE}.{NUMBER}`, here `SZDKLA`, never reassigned once given;
 - machine-readable dates in attributes beside the text of the source;
-- `@ref` for authority identifiers, confirmed links and, since the decision of 2026-12-18, links two LLM agents agreed on. The link stands on the element of the value, whose `@resp` and `@ana` describe the reading of the value. The TEI therefore does not say who proposed the link, and about half of the linked values are marked `#not-reviewed` instead of `#proposed` ([Open](#open)).
+- `@ref` for authority identifiers, confirmed links and, since the decision of 2026-12-18, links two LLM agents agreed on. The link stands on the element of the value, whose `@resp` and `@ana` describe the reading of the value. Who made the link is stated once for all links of one origin in `standOff/respons`. Its `@match` selects the attributes, `@resp` names `#app-agents` with `#proposed` for the links to Wikidata, and `#app-editor` with `#confirmed` for the one person the operator assigned on page 212. The check `authority-link-producer` in `pipeline/acceptance.py` fails when a link has no producer or a producer has no link.
 
 ## Where it departs, and why
 
@@ -76,7 +76,7 @@ The output separates `ingest/SZDKLA.xml` from the local HTML, RDF and checksum r
 
 ## Registered editions and selected values
 
-The identifiers of all publications are frozen in `data/provenance/szd-edition-ids.json`. The assignments for the Wiki pages 212, 54 and 5746 were made earlier, in a [register of their own](../data/provenance/szd-pilot-edition-ids.json) keyed by the source publication. That register also records the operator's assignment of the translator in Wiki revision 4392 to SZD person `SZDPER.1153`. The delivered TEI does not use this assignment. It links the name to Wikidata, which two LLM agents proposed ([Open](#open)). In general `persName/@ref` identifies the person, `@source` the Wiki wording that supplies the role, and `@ana` the review state of the field.
+The identifiers of all publications are frozen in `data/provenance/szd-edition-ids.json`. The assignments for the Wiki pages 212, 54 and 5746 were made earlier, in a [register of their own](../data/provenance/szd-pilot-edition-ids.json) keyed by the source publication. That register also records the operator's assignment of the translator in Wiki revision 4392 to SZD person `SZDPER.1153`. `pipeline/export_tei.py` reads it, and the assignment goes before the Wikidata entry that two LLM agents proposed for the same name. In general `persName/@ref` identifies the person, `@source` the Wiki wording that supplies the role, and `@ana` the review state of the field.
 
 The search RDF takes its values from the same TEI, with the registered ID as the fragment of the manifestation IRI.
 
@@ -157,8 +157,6 @@ A pilot, removed on 2026-12-28, wrote proposed corrections of an LLM agent as st
 ## Open
 
 - Registry maintenance through future source-key changes, joins and splits remains open ([Plan](plan.md), M2 Identifiers); the register of `SZDKLA.<page>.<n>` identifiers in `data/provenance/szd-edition-ids.json` was frozen on 2026-12-18 and extended on 2026-12-28.
-- Producer and state of the authority links (doubted, agent review of 2026-12-28). Proposal: the link gets a statement of its own that names `#app-agents` and `#proposed`. Accepted when no value with a link from an agent decision presents a rule as producer of the link, and a mutation that removes the statement fails a check. The header text of the state `proposed`, "publishes nothing until a person or an exact rule decides", contradicts the published links and changes with it.
-- The translator of page 212, whom the operator assigned to `SZDPER.1153` in `data/provenance/szd-pilot-edition-ids.json`. No code writes this assignment into the TEI since the pilot is gone, and the delivery links the Wikidata entry two agents proposed. Proposal: a link the operator confirmed goes before one that agents proposed.
 - The mark `uncertain` of credited names, which the export does not carry (proposal, agent, 2026-12-28).
 - Normalised forms beside the source spelling (`choice` with `orig` and `reg`).
 - Ingest of the current delivery file into production, RDF regeneration, the search query and their read-back ([Plan](plan.md), D4).
