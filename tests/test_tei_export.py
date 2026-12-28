@@ -89,6 +89,31 @@ def test_a_value_from_the_language_model_names_it_beside_values_read_by_rule() -
     assert seg.text == "Nanjing"
 
 
+def test_a_link_confirmed_by_the_rule_never_names_a_person() -> None:
+    """Only the spelling the rule confirmed is confirmed, and by the rule alone."""
+    auth = export_tei.load_authority_refs()
+    paris = ("pubPlace", "Paris", "http://www.wikidata.org/entity/Q90")
+
+    def producers(confirmed: set) -> dict:
+        tei = export_tei.ET.fromstring(
+            f'<TEI xmlns="{TEI[1:-1]}"><text><pubPlace ref="{paris[2]}">Paris</pubPlace>'
+            f'<pubPlace ref="{paris[2]}">Lutetia</pubPlace></text><standOff/></TEI>'
+        )
+        stand_off = tei.find(f"{TEI}standOff")
+        export_tei._link_responsibility(stand_off, tei, auth | {"confirmed": confirmed})
+        return {
+            r.get("match").split("'")[1]: (r.get("resp"), r.get("ana"))
+            for r in stand_off
+        }
+
+    proposal = ("#app-agents", "#proposed")
+    assert producers(set()) == {"Paris": proposal, "Lutetia": proposal}
+    assert producers({paris}) == {
+        "Paris": ("#app-link-rule", "#confirmed"),
+        "Lutetia": proposal,
+    }
+
+
 def test_a_link_to_the_work_index_names_the_agents_that_proposed_it() -> None:
     page = lxml_etree.fromstring(export_tei.serialize(export_tei.build([9])))
     link = page.find(f".//{TEI}relation[@name='sameWorkAs']")
@@ -463,23 +488,19 @@ def test_authority_refs_and_honest_provenance(doc, kinds) -> None:
     assert relgis.get("ref") == "https://gams.uni-graz.at/o:szd.personen#SZDPER.1153"
     assert relgis.get("ana") != "#confirmed"
 
-    # Who made the links is stated once for each origin.
-    assert {
+    # Who made the links is stated once for each linked spelling.
+    stated = {
         (r.get("match"), r.get("resp"), r.get("ana")) for r in doc.iter(f"{TEI}respons")
-    } == {
-        (
-            "//persName/@ref[. = 'https://gams.uni-graz.at/o:szd.personen#SZDPER.1153']",
-            "#app-editor",
-            "#confirmed",
-        ),
-        *(
-            (
-                "//@ref[starts-with(., 'http://www.wikidata.org/entity/')]",
-                "#app-agents",
-                "#proposed",
-            )
-            for _ in doc.xpath("(//@ref[contains(., 'wikidata')])[1]")
-        ),
+    }
+    assert (
+        "//persName[. = 'Eugen Relgis']/@ref[. = 'https://gams.uni-graz.at/o:szd.personen#SZDPER.1153']",
+        "#app-editor",
+        "#confirmed",
+    ) in stated
+    assert {pair[1:] for pair in stated} <= {
+        ("#app-editor", "#confirmed"),
+        ("#app-link-rule", "#confirmed"),
+        ("#app-agents", "#proposed"),
     }
 
     # Page 1818 has Beograd (verified location in location-decisions.json).

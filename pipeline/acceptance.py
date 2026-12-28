@@ -1552,30 +1552,43 @@ def check_export(
         "authority-link-producer",
         "D2",
         "Every authority link of a value states who made it",
-        "Each distinct authority URI in @ref is covered by exactly one standOff/respons: Wikidata by #app-agents as #proposed, the operator's assignment by #app-editor as #confirmed; no respons covers nothing.",
+        "Each spelling linked to an authority URI is covered by exactly one standOff/respons: #app-link-rule as #confirmed where data/reconciliation/link-rule-decisions.json confirms it, #app-editor as #confirmed for the operator's assignment, else #app-agents as #proposed; no respons covers nothing.",
     )
-    producers: dict[str, list[tuple]] = {}
+    link_path = ROOT / "data" / "reconciliation" / "link-rule-decisions.json"
+    by_rule = {
+        (d["element"], d["value"], f"http://www.wikidata.org/entity/{d['qid']}")
+        for d in json.loads(link_path.read_text(encoding="utf-8"))["decisions"]
+        if d["decision"] == "confirmed-by-rule"
+    }
+    producers: dict[tuple, list[tuple]] = {}
     for node in doc.iterfind(f"{T}standOff/{T}respons"):
-        match = (node.get("match") or "").replace("//persName/", "//t:persName/")
-        hits = {str(r) for r in doc.xpath(match, namespaces={"t": T[1:-1]})}
-        if not hits:
-            c_link.fail(None, f"respons without links: {node.get('match')}")
-        for uri in hits:
-            producers.setdefault(uri, []).append((node.get("resp"), node.get("ana")))
+        found = re.fullmatch(
+            r"//(\w+)\[\. = (['\"])(.*)\2\]/@ref\[\. = '([^']+)'\]",
+            node.get("match") or "",
+            re.DOTALL,
+        )
+        if not found:
+            c_link.fail(None, f"respons names no link: {node.get('match')}")
+            continue
+        producers.setdefault((found[1], found[3], found[4]), []).append(
+            (node.get("resp"), node.get("ana"))
+        )
     assigned = set(auth_refs["operator"].values())
     linked = {
-        el.get("ref")
+        (etree.QName(el).localname, "".join(el.itertext()), el.get("ref"))
         for el in doc.iterfind(f"{T}text//*[@ref]")
         if not el.get("ref").startswith("#")
     }
-    for uri in sorted(linked):
-        want_link = (
-            ("#app-editor", "#confirmed")
-            if uri in assigned
-            else ("#app-agents", "#proposed")
-        )
-        c_link.ok() if producers.get(uri) == [want_link] else c_link.fail(
-            None, f"{uri}: {producers.get(uri)}, expected {want_link}"
+    for link in sorted(producers.keys() - linked):
+        c_link.fail(None, f"respons without links: {link}")
+    for link in sorted(linked):
+        want_link = ("#app-agents", "#proposed")
+        if link[2] in assigned:
+            want_link = ("#app-editor", "#confirmed")
+        elif link in by_rule:
+            want_link = ("#app-link-rule", "#confirmed")
+        c_link.ok() if producers.get(link) == [want_link] else c_link.fail(
+            None, f"{link}: {producers.get(link)}, expected {want_link}"
         )
     checks.append(c_link.d)
 

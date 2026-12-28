@@ -61,7 +61,16 @@ EVIDENCE = ROOT / "data" / "provenance" / "wikidata-link-evidence.json"
 DECISIONS = ROOT / "data" / "reconciliation" / "link-rule-decisions.json"
 TEI = "{http://www.tei-c.org/ns/1.0}"
 API = "https://www.wikidata.org/w/api.php"
-SPARQL = "https://query.wikidata.org/sparql"
+# A public mirror of Wikidata at the University of Freiburg. The query service of
+# Wikidata itself was out of order when the evidence was fetched.
+SPARQL = "https://qlever.dev/api/wikidata"
+PREFIXES = (
+    "PREFIX wd: <http://www.wikidata.org/entity/> "
+    "PREFIX wdt: <http://www.wikidata.org/prop/direct/> "
+    "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> "
+    "PREFIX skos: <http://www.w3.org/2004/02/skos/core#> "
+    "PREFIX wikibase: <http://wikiba.se/ontology#> "
+)
 # Wikimedia asks for a descriptive client name; it carries no contact on purpose.
 AGENT = "bibliography-link-check/1.0 (python-urllib)"
 LABEL_LANGUAGES = ("en", "de", "fr", "es", "it", "pl", "mul")
@@ -252,7 +261,10 @@ def decide(evidence: dict) -> list[dict]:
 def _get(url: str, **params: str) -> dict:
     request = urllib.request.Request(
         f"{url}?{urllib.parse.urlencode(params)}",
-        headers={"User-Agent": AGENT, "Accept": "application/json"},
+        headers={
+            "User-Agent": AGENT,
+            "Accept": "application/sparql-results+json, application/json",
+        },
     )
     with urllib.request.urlopen(request, timeout=90) as response:
         result = json.load(response)
@@ -261,7 +273,7 @@ def _get(url: str, **params: str) -> dict:
 
 
 def _rows(query: str) -> list[dict[str, str]]:
-    found = _get(SPARQL, query=query, format="json")["results"]["bindings"]
+    found = _get(SPARQL, query=PREFIXES + query)["results"]["bindings"]
     return [
         {
             k: v["value"].removeprefix("http://www.wikidata.org/entity/")
@@ -506,7 +518,7 @@ def fetch(tei: Path, persons: Path) -> dict:
             {c for place in use["places"] for c in items[place]["countries"]}
         )
     return {
-        "source": "Wikidata, wbgetentities and query.wikidata.org",
+        "source": f"Wikidata through {API} and {SPARQL}",
         "retrieved": time.strftime("%Y-%m-%d"),
         "uses": uses,
         "namesakes": namesakes,

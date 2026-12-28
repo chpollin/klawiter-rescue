@@ -5,6 +5,7 @@ the held-out pages of `snapshots/author-page-rule-2026-12-28/`.
 """
 
 import pytest
+from lib import citations
 from lib.publications import build_page_publications
 
 PLACES = {"Paris", "Würzburg", "Berlin", "Boston", "Kuwait", "Wien", "München"}
@@ -40,6 +41,13 @@ def test_a_journal_article_gives_its_journal_issue_and_pages() -> None:
         "issue": "13:3",
         "pages": "141-148",
     }
+
+
+def test_a_point_in_an_issue_number_groups_its_thousands() -> None:
+    """Page 4899, and "No. 10.2" as it numbers texts, which ends at the point."""
+    issue = citations.ISSUE_RE.search(", Vol. 137, No. 46.164 [28 April 2013]")
+    assert issue["issue"] == "Vol. 137, No. 46.164"
+    assert citations.ISSUE_RE.search(", No. 10.2,")["issue"] == "No. 10"
 
 
 def test_every_citation_of_a_list_is_a_publication() -> None:

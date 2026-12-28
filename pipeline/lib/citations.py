@@ -118,7 +118,7 @@ PAGES_RE = re.compile(
 )
 ISSUE_RE = re.compile(
     r"[\s,\[](?P<issue>(?:(?P<volume>Vol\.?\s*\d+)(?!\d| of)[,:]?\s*)?"
-    r"Nos?\.\s*\d[\d/\-–]*|Vol\.?\s*\d+(?!\d| of)|\d+:(?:(?<!\d{4}:)\s)?\d[\d/\-–]*)"
+    r"Nos?\.\s*(?:\d{1,3}\.\d{3}(?!\d)|\d[\d/\-–]*)|Vol\.?\s*\d+(?!\d| of)|\d+:(?:(?<!\d{4}:)\s)?\d[\d/\-–]*)"
 )
 # "No. 531 [May 2013]" numbers an issue, "No. 4, pp. 1-9" a text in a volume.
 _DATED = re.compile(r"\s*\[[^\[\]\n]*\d{4}\]")

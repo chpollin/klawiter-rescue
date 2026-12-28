@@ -373,13 +373,23 @@ def co_imprint_dropped(doc: etree._Element) -> etree._Element | None:
 
 
 def link_producer_dropped(doc: etree._Element) -> etree._Element | None:
-    """The statement that agents proposed the Wikidata links is left out."""
+    """The statement who made one of the links is left out."""
     node = _first(doc, "//t:standOff/t:respons[@resp='#app-agents']")
     if node is None:
         return None
     parent = node.getparent()
     parent.remove(node)
     return parent
+
+
+def link_overstated(doc: etree._Element) -> etree._Element | None:
+    """A link the rule left a proposal is passed off as confirmed by it."""
+    node = _first(doc, "//t:standOff/t:respons[@resp='#app-agents']")
+    if node is None:
+        return None
+    node.set("resp", "#app-link-rule")
+    node.set("ana", "#confirmed")
+    return node
 
 
 # id, the fault in a phrase, the mutation.
@@ -604,6 +614,11 @@ MUTATIONS: list[tuple[str, str, Callable[[etree._Element], etree._Element | None
         "link-producer",
         "the producer of the Wikidata links left out",
         link_producer_dropped,
+    ),
+    (
+        "link-overstated",
+        "a proposed link passed off as confirmed by the rule",
+        link_overstated,
     ),
     (
         "series-gloss",

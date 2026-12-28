@@ -24,7 +24,7 @@ concordance under `data/print/` go into one TEI document:
   its text unaltered and one `seg` per passage a value points to. The entries
   stand outside the header, so that the header's first title stays the title
   of the object (the Dublin Core mapping of GAMS reads it).
-- `standOff/respons`: who proposed or assigned the authority links in `@ref`.
+- `standOff/respons`: who proposed, confirmed or assigned each authority link in `@ref`.
 - `standOff/listRelation`: which source describes which publication or person, and the
   proposed identities of print records with wiki pages.
 
@@ -67,6 +67,7 @@ EDITION_IDS = ROOT / "data" / "provenance" / "szd-edition-ids.json"
 LOCATION_DECISIONS = ROOT / "data" / "reconciliation" / "location-decisions.json"
 AGENT_DECISIONS = ROOT / "data" / "reconciliation" / "agent-decisions.json"
 WORK_DECISIONS = ROOT / "data" / "reconciliation" / "work-decisions.json"
+LINK_RULE_DECISIONS = ROOT / "data" / "reconciliation" / "link-rule-decisions.json"
 # The person the operator assigned to the translator of page 212.
 OPERATOR_AUTHORITY = ROOT / "data" / "provenance" / "szd-pilot-edition-ids.json"
 CONCORDANCE = ROOT / "data" / "print" / "derived" / "claims" / "concordance.jsonl"
@@ -368,8 +369,9 @@ def load_authority_refs(
     agent_path: Path = AGENT_DECISIONS,
     work_path: Path = WORK_DECISIONS,
     operator_path: Path = OPERATOR_AUTHORITY,
+    rule_path: Path = LINK_RULE_DECISIONS,
 ) -> dict[str, dict]:
-    """Verified authority URIs from reconciliation decisions (proposals, never #confirmed)."""
+    """Authority URIs from reconciliation decisions, and which of them the rule confirms."""
     locations: dict[str, str] = {}
     if location_path.is_file():
         doc = json.loads(location_path.read_text(encoding="utf-8"))
@@ -419,7 +421,17 @@ def load_authority_refs(
             page = int(link["record"].removeprefix("klawiter:entry/"))
             operator[page, link["literal"]] = link["ref"]
 
+    confirmed: set[tuple[str, str, str]] = set()
+    if rule_path.is_file():
+        doc = json.loads(rule_path.read_text(encoding="utf-8"))
+        confirmed = {
+            (dec["element"], dec["value"], f"{WIKIDATA_URI}{dec['qid']}")
+            for dec in doc["decisions"]
+            if dec["decision"] == "confirmed-by-rule"
+        }
+
     return {
+        "confirmed": confirmed,
         "locations": locations,
         "publishers": publishers,
         "persons": persons,
@@ -596,6 +608,16 @@ def _header(tei: ET.Element, meta: dict) -> None:
         "LLM agents proposing links to Wikidata and to the work index of Stefan Zweig "
         "Digital, recorded in data/reconciliation",
     )
+    if meta.get("linkRule"):
+        _application(
+            app_info,
+            "klawiter-link-rule",
+            version,
+            "app-link-rule",
+            "Rule confirming a proposed link to Wikidata by its name, its kind and the "
+            "absence of a plausible namesake (pipeline/link_rule.py). It decides every "
+            "link alike, and no person has checked the single links",
+        )
     if meta.get("reviewedCase"):
         _application(
             app_info,
@@ -1617,42 +1639,49 @@ def render_records(
         stand_off.append(persons)
     if len(relations):
         stand_off.append(relations)
-    needs_editor |= _link_responsibility(stand_off, tei, auth)
-    _header(tei, meta | {"reviewedCase": needs_editor})
+    by_operator, by_rule = _link_responsibility(stand_off, tei, auth)
+    needs_editor |= by_operator
+    _header(tei, meta | {"reviewedCase": needs_editor, "linkRule": by_rule})
     _indent(tei)
     return tei
 
 
 def _link_responsibility(
     stand_off: ET.Element, tei: ET.Element, auth: Mapping[str, Mapping]
-) -> bool:
-    """State who proposed or assigned the authority links of the values.
+) -> tuple[bool, bool]:
+    """State who proposed, confirmed or assigned the authority links of the values.
 
     @resp of a value names who read its wording, a rule in most cases. Who
     linked the wording to an authority is a statement of its own, made once for
-    all links of one origin. Returns whether a link rests on the operator.
+    each spelling and target. Returns whether a link rests on the operator and
+    whether one rests on the rule of `link_rule.py`.
     """
-    refs = {el.get("ref") for el in tei.iter() if el.get("ref")}
-    if any(ref.startswith(WIKIDATA_URI) for ref in refs):
+    links = {
+        (el.tag.rsplit("}", 1)[-1], "".join(el.itertext()), el.get("ref"))
+        for el in tei.iter()
+        if not (el.get("ref") or "#").startswith("#")
+    }
+    assigned = set(auth.get("operator", {}).values())
+    producers = set()
+    for tag, text, ref in sorted(links):
+        if ref in assigned:
+            producer = ("#app-editor", "#confirmed")
+        elif (tag, text, ref) in auth.get("confirmed", ()):
+            producer = ("#app-link-rule", "#confirmed")
+        else:
+            producer = ("#app-agents", "#proposed")
+        producers.add(producer[0])
+        # XPath 1.0 has no escape for a quotation mark inside a literal.
+        mark = '"' if "'" in text else "'"
         _el(
             stand_off,
             "respons",
-            match=f"//@ref[starts-with(., '{WIKIDATA_URI}')]",
+            match=f"//{tag}[. = {mark}{text}{mark}]/@ref[. = '{ref}']",
             locus="value",
-            resp="#app-agents",
-            ana="#proposed",
+            resp=producer[0],
+            ana=producer[1],
         )
-    assigned = refs & set(auth.get("operator", {}).values())
-    for ref in sorted(assigned):
-        _el(
-            stand_off,
-            "respons",
-            match=f"//persName/@ref[. = '{ref}']",
-            locus="value",
-            resp="#app-editor",
-            ana="#confirmed",
-        )
-    return bool(assigned)
+    return "#app-editor" in producers, "#app-link-rule" in producers
 
 
 def _indent(elem: ET.Element, level: int = 0) -> None:

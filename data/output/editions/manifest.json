@@ -1,11 +1,11 @@
 {
   "algorithmVersion": "1.6",
   "artifacts": {
-    "earl.jsonld": "484966712df14b25f766a3c2a2ec4498d5e7ab32a0f24e3c5da8ccd26a4cab93",
+    "earl.jsonld": "fe648cc8f46777d244687ac37bc07478bdcae91a67aaa97a74ddcd865f29f0f4",
     "id-mapping.json": "2dfb2e315b05e249df7059530856d04c85a81bfb14ec26b6ec8527f939925bfa",
-    "provenance.jsonld": "f98a20a687c64f095222a01a51cd29226d268fc7748b1ea403f8a0ad42f09b09",
+    "provenance.jsonld": "a8bd64d4953513f7e83c65163f6f97adfdee3718d4547753a0d5056225b17d7e",
     "review-queue.json": "0f8b3cb47a89fc64c77e553a898485d30912c2c48ec47ad3968c809d0f5bbe56",
-    "validation-report.json": "5579def900adc579ab85f7f1121901d5adb09a5e8cc9735cc3f6a586c0f0279a",
+    "validation-report.json": "ac2f7d7554ca6b597099630aca629a4a3ae2f4b411dc117ba028ec2ad9f52f52",
     "work-editions.jsonld": "da28b5051c69db76ca8b99c1b125a0a239dbef729c91de5a8e9cf4d928506160"
   },
   "authorityEvidence": {
@@ -32,7 +32,7 @@
     "reviewCases": 372,
     "works": 463
   },
-  "generatedAt": "2026-12-28T22:12:54.019079+00:00",
+  "generatedAt": "2026-12-28T22:59:37.664033+00:00",
   "placeEvidence": {
     "attestedPlaces": {
       "path": "docs/data/locations.json",
