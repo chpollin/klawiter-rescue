@@ -11,11 +11,13 @@ it confirms nothing (`knowledge/governance.md`).
 
 Usage:
     python pipeline/gold_standard.py draw TEI OUT
-    python pipeline/gold_standard.py packets TEI SAMPLE PACKET_DIR [--sealed]
+    python pipeline/gold_standard.py packets TEI SAMPLE PACKET_DIR
+        [--sealed] [--later-export]
     python pipeline/gold_standard.py compare TEI SAMPLE READING_A READING_B REPORT
         [--sealed] [--later-export]
     python pipeline/gold_standard.py rates SAMPLE REPORT ADJUDICATION OUT [--sealed]
     python pipeline/gold_standard.py probe TEI SAMPLE READING_A READING_B OUT
+        [--later-export]
     python pipeline/gold_standard.py layer PAGES READING_A READING_B OUT
 
 `--sealed` takes the second random sample instead of the first two samples. It
@@ -49,6 +51,7 @@ RANDOM_SIZE = 150
 MIN_PER_STRATUM = 12
 HARD_PER_SIGNAL = 10
 PACKET_SIZE = 20
+VERDICTS = {"correct", "wrong", "label", "incomplete", "debatable", "missing", "empty"}
 MULTI = ("place", "publisher", "translator", "editor")
 SINGLE = ("title", "year", "edition", "pages", "language")
 FIELDS = SINGLE[:2] + MULTI + SINGLE[2:]
@@ -152,7 +155,7 @@ def used_pages(root: Path) -> set[str]:
     used = set(SEEN.split())
     for folder in ("tests", "snapshots", "pipeline"):
         for path in sorted((root / folder).rglob("*")):
-            if "gold-standard" in path.as_posix() or "__pycache__" in path.parts:
+            if "__pycache__" in path.parts:
                 continue
             if path.suffix in {".py", ".json", ".md", ".js", ".cjs"}:
                 for match in PAGE_REFERENCE.finditer(path.read_text("utf-8")):
@@ -451,6 +454,8 @@ def _estimate(rows: list, pages: dict, frame: dict, top: set, base: set) -> floa
 
 
 def rates(sample: dict, result: dict, judged: dict, parts: tuple = OPEN_PARTS) -> dict:
+    if unknown := set(judged.values()) - VERDICTS:
+        raise SystemExit(f"unknown verdicts: {sorted(unknown)}")
     # The first part is the random one, which stands for the whole bibliography.
     drawn = parts[0]
     rows = statuses(result, judged)

@@ -27,24 +27,24 @@ Results that arrived from agents, sessions or research and still wait to be chec
 
 Next steps of the delivery to Stefan Zweig Digital ([Plan](plan.md#program-from-2026-10-30), D4):
 
-- The operator ingests the next file and copies the search query. A session then reads both back.
+- The website release comes first (push of `gams-www` with VPN, then the GAMS update), then the operator ingests the next file and copies the search query. A session reads both back. The order and its reason stand in the plan.
 - The search of Stefan Zweig Digital answers HTTP 500. Only the operators of GAMS can repair it, and until then no Klawiter hit can be seen.
 
-Code and tests (proposals, agents, 2026-12-24 and 2026-12-28; requirements `R19` and `R20`):
+Code and tests (proposals, agents, 2026-12-24 and 2026-12-28; requirements `R19`, `R20` and `R22`):
 
 - `tests/test_audit_2026_12_24_fixes.py` and `tests/test_uncaptured_fixes.py` skip through their own `stage02_rows` instead of `source_rows` of `conftest.py`, so `--require-test-inputs` does not reach them.
 - `pipeline/szd_pilot.py` reads fields and credits by XPath (`_verify_fields`, `_rdf_ids(..., probe_credit=True)`) instead of the graph. `szd_preflight.py` compares no contributors, authors or languages over all publications.
-- `szd_preflight.py` and the mutation suite do not read the identifier register. No check compares what an identifier denotes in two deliveries. Accepted when a check compares title, year and place per identifier with the delivered file and fails on an exchanged pair.
+- The mutation suite does not read the identifier register, and no check compares what an identifier denotes in two deliveries (`R22`).
 - The authority links in the TEI name no producer, and the mark `uncertain` of a name is lost ([TEI profile](tei-profile.md#open)).
 - `.github/baseline-metrics.json` still has `publisher_equals_location: 2` and small differences in the entry types.
-- Values the [closing measurement](../snapshots/closing-measurement-2026-12-28/report.md) found wrong or missing, listed there by kind. They stand in the delivered file. `915.2` and `915.3` give their extent as a bare number (`503.`), which no rule reads.
+- Values the [closing measurement](../snapshots/closing-measurement-2026-12-28/report.md) found wrong or missing, listed there by kind. They stand in the delivered file. Edition statements come first, because 3 of 13 were wrong and 5 were missing ([Status](status.md#what-is-known-about-the-correctness)). `915.2` and `915.3` give their extent as a bare number (`503.`), which no rule reads.
 - `AUTHORITY_DECISION_NOTE` in `docs/js/pages.js` is fixed text, which `tests/static_pages.test.js` pins.
 - `acceptance.py` still names Staging in the texts of its milestones, `export_tei.py` and `acceptance.py` call agent links "verified" in comments, `06_validate.py` reports a `languageCode` that is always 0.
 
 Decisions of the operator:
 
 - How producer and state of the agent links appear in the public TEI, or whether the links stay out.
-- Adoption of `R18` to `R20` in [Specification](specification.md#szd-delivery-and-verification-requirements-proposals-agent-2026-12-24). R18 is built.
+- Adoption of `R18` to `R22` in [Specification](specification.md#szd-delivery-and-verification-requirements-proposals-agent-2026-12-24). R18 and R21 are built.
 - The publications without a title ([title review](../data/corrections/README.md#missing-publication-titles)).
 - The four pages that only refer to another page and still have a record, and the language of publications on pages with several language categories ([report](../snapshots/publication-readings-2026-12-28/report.md)).
 - A human reading of the 10 publications in the [blind audit](../snapshots/data-review-2026-12-24/agent-audit.md) and of part of the gold sample.
@@ -68,6 +68,15 @@ Deferred (outside the 2026-12-18 Wiki-only SZD delivery):
 ## Entries
 
 The full wording of the condensed older entries stands in [Journal archive](journal-archive.md), which is read only when the ground of a decision is needed.
+
+### 2026-12-28 Knowledge curated and distilled after the closing measurement
+
+- Trigger: operator instruction `/promptotyping curate and distill`. Purpose of the distillation: deliver the measured file, and repeat the measurement later without this session. Curated against the project, with a review by an LLM agent without the reasoning of the author. Nothing was grounded in outside sources.
+- Found: the plan let the operator ingest before the website release, although GAMS builds the search data with the stylesheet it serves at that moment. How the measurement works stood only in the snapshots. The overall error rate hid that edition statements are far less reliable than the other fields.
+- Found by the review and confirmed in the code: a new draw would have used pages of the first sample again, the preflight numbered identifiers by position and would have rejected the correction of page `3123`, `rates` dropped an unknown verdict without a word, and the documented order of the delivery commands could not be completed.
+- Corrected in code: `used_pages` and `rates` in `pipeline/gold_standard.py` with a test each, `pipeline/szd_preflight.py` reads the identifier register.
+- Changed: the order of D4 in [Plan](plan.md#program-from-2026-10-30), counts per field in [Status](status.md#what-is-known-about-the-correctness), the method in [Testing](testing.md#measurement-against-independent-readings), a lesson in [Project](project.md#a-missing-record-is-found-only-from-the-source), requirements `R21` and `R22` as proposals, and a section on the delivery in [CLAUDE.md](../CLAUDE.md).
+- Evidence: counts recomputed from `rates.json`. The preflight passed against fresh clones of `SZD` and `gams-www`. `SZD/local-test-build/test/tordf-klawiter.smoke.mjs` passes on the built RDF and fails when one entry is removed.
 
 ### 2026-12-28 Closing measurement on the sealed pages
 

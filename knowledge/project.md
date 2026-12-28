@@ -12,7 +12,7 @@ language: en
 version: 1.0
 tags: [project, context, provenance]
 created: 2026-03-29
-updated: 2026-11-16
+updated: 2026-12-28
 authors: [Christopher Pollin]
 template:
   name: Vorlage Projekt-Wissensdokument
@@ -64,6 +64,10 @@ A decision of a Large Language Model (LLM) agent is a proposal and confirms noth
 ### A check has to be able to fail
 
 A check supports a result only if it fails on a wrong one, and several checks here could not. A skeptical review of the print probes found two checks that could not fail, a later review showed that the first validator of the print objects could not fail on a verbatim value from the wrong passage, and the audit of the first TEI export found that the profile schema rejected none of the deliberately broken documents ([Journal](journal.md), 2026-10-23 Print probes reviewed and benchmarked, 2026-10-24 Print objects structured, validated, exported as JSON-LD and viewable, 2026-10-30 Review and audit of the first TEI export). LLM agents found all three, and the export checks now include a mutation suite whose wrong documents must each fail a check ([TEI profile](tei-profile.md), State of the export).
+
+### A missing record is found only from the source
+
+Checks of the export see what it contains. The measurement of 2026-12-28 started from pages drawn from the source and found that 36 of 39 pages of secondary literature by author described a publication the export did not have, although every test had passed ([report](../snapshots/gold-standard-2026-12-28/report.md)). One rule for plain citations closed most of the gap. The question whether something is missing therefore needs a sample drawn from the source ([Testing](testing.md#measurement-against-independent-readings)).
 
 ### Shared with sibling projects
 

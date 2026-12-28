@@ -14,7 +14,7 @@ updated: 2026-12-28
 
 # Current project status
 
-The Wiki bibliography is public on Stefan Zweig Digital as `o:szd.klawiter`, with a German and an English page, searchable data (RDF) and the TEI. The file in production is the delivery of 24 December 2026. A newer file with more publications and corrected values is checked and waits for its ingest by the operator. No person has checked the data yet, and every value is marked as not reviewed or as a proposal. The print strand, the merge of wiki and print and the human verification round are deferred under the operator decision of 2026-12-18 ([Governance](governance.md#operator-principles)).
+The Wiki bibliography is public on Stefan Zweig Digital as `o:szd.klawiter`, with a German and an English page, searchable data (RDF) and the TEI. The file in production is the delivery of 24 December 2026. A newer file with more publications and corrected values is checked and waits for its ingest by the operator. No person has checked the data yet, and every value is marked as not reviewed, as a proposal or as contested. The print strand, the merge of wiki and print and the human verification round are deferred under the operator decision of 2026-12-18 ([Governance](governance.md#operator-principles)).
 
 This snapshot records the current verified evidence and its limits. [Plan](plan.md) owns milestones, [Governance](governance.md) owns acceptance, and [Journal](journal.md) records the chronological work and open findings.
 
@@ -41,9 +41,9 @@ The RDF in production comes from the `szd-TORDF.xsl` released on 28 December and
 | Regular and semantic test suite, Ruff lint and format, `verify_committed_evidence.py` | passed |
 | Leak check of `p14_gate.py` (`check_leaks`), with the print data present | passed |
 | `pipeline/szd_preflight.py` against clean checkouts of `SZD` `6677cd10` and `gams-www` `1c99105` | passed: 18 TEI checks including the full TEI P5 schema, the data check of `SZD`, a German and an English page, RDF with 6,919 manifestations that conforms to its shapes |
-| Unit and page tests and `check_data.py` in `SZD` with the file in place | passed |
+| Unit, page and RDF tests and `check_data.py` in `SZD` with the file in place | passed |
 | Title, year, place, publisher and extent of the 5,054 earlier identifiers, compared with the file in production | none missing, no year changed, larger changes of a title only complete a shortened one |
-| `pipeline/acceptance.py` | 22 checks passed, `harness-render` skipped, because no saved rendering of the pages lies in the `SZD` checkout. The page tests above cover it |
+| `pipeline/acceptance.py` | 22 checks passed, `harness-render` open, because no saved rendering of the pages lies in the `SZD` checkout. The page tests above cover it |
 
 ### Links and review states in the next file
 
@@ -56,8 +56,22 @@ The RDF in production comes from the `szd-TORDF.xsl` released on 28 December and
 
 ## What is known about the correctness
 
-- The [first measurement](../snapshots/gold-standard-2026-12-28/report.md) compared the file in production with two readings of 200 pages by LLM agents. About 0.8 % of the recorded values are wrong or belong to another publication (interval 0.2 to 1.6 %), and about 8 % of the values the source gives for a recorded publication are missing or incomplete (5 to 11 %).
-- The [closing measurement](../snapshots/closing-measurement-2026-12-28/report.md) compared the next file with two readings of 150 pages that were kept unread until then. About 0.9 % of the recorded values are wrong (0.4 to 1.5 %), about 1.0 % are a page label in place of the title, and about 4 % of the values the source gives are missing or incomplete (2.4 to 5.4 %). The errors found stay in the file and are listed there.
+- The [first measurement](../snapshots/gold-standard-2026-12-28/report.md) compared the file in production with two readings by LLM agents. The rates come from 150 pages drawn at random, 50 difficult pages were read beside them. About 0.8 % of the recorded values are wrong or belong to another publication (interval 0.2 to 1.6 %), and about 8 % of the values the source gives for a recorded publication are missing or incomplete (5 to 11 %).
+- The [closing measurement](../snapshots/closing-measurement-2026-12-28/report.md) compared the next file with two readings of 150 pages that were kept unread until then. About 0.9 % of the recorded values are wrong (0.4 to 1.5 %), about 1.0 % are a page label in place of the title, and about 4 % of the values the source gives for a recorded publication are missing or incomplete (2.4 to 5.4 %). Of the 137 pages that describe a publication, 7 have no record at all. In the first measurement it was 41 of 138. The errors found stay in the file and are listed there.
+- The overall share hides differences between the fields. Edition statements are the weakest field, and titles often carry a page label. The table gives the plain counts of the closing measurement, not weighted to the bibliography (`fields.sealed` in [rates.json](../snapshots/closing-measurement-2026-12-28/rates.json)).
+
+| Field | Recorded | Wrong | Page label or open to interpretation | Missing or incomplete |
+|---|---:|---:|---:|---:|
+| Title | 150 | 1 | 9 | 0 |
+| Year | 150 | 0 | 1 | 0 |
+| Place | 133 | 3 | 0 | 12 |
+| Publisher | 77 | 0 | 3 | 2 |
+| Translator | 61 | 2 | 0 | 4 |
+| Editor | 26 | 0 | 0 | 4 |
+| Edition | 13 | 3 | 0 | 5 |
+| Extent | 60 | 0 | 1 | 0 |
+| Language | 141 | 0 | 0 | 5 |
+
 - The [blind audit of 24 December](../snapshots/data-review-2026-12-24/agent-audit.md) on 50 publications is an agent review as well.
 - All readers were LLM agents, so a misreading they share stays invisible. No figure here is a scholarly validation.
 

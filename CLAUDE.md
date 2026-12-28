@@ -65,6 +65,10 @@ node pipeline/print_volumes/viewer/check_review.mjs
 
 Gate 1 must pass SHACL, exact selectors and hashes, stable IDs, complete queue, claim contract and deterministic rebuild. Gate 2 must pass decision separation, contested claims, input hashes, JSON-LD and frontend projection as well as deterministic rebuild. Known semantic failures are documented and stay visible through fixed expectations. `data/schema/README.md` registers the three active production SHACL contracts (`work-edition-shapes.ttl`, `flat-shapes.ttl`, `szd-pilot-shapes.ttl` for `pipeline/szd_preflight.py`) separately from the four frozen local research pilots.
 
+## Delivery to Stefan Zweig Digital
+
+`SZDKLA.xml` is built by `pipeline/export_tei.py` and never edited by hand. A correction goes into a rule or a decision file here, and the new export then replaces `data/Klawiter/SZDKLA.xml` in the repository `SZD`. The commands and their order are in `knowledge/testing.md`, Check Commands, and the operator's steps in `knowledge/plan.md` under D4. An assigned identifier in `data/provenance/szd-edition-ids.json` is never given to another key. How the errors of a file are measured, and which pages stay unread for that, is in `knowledge/testing.md`, Measurement against independent readings.
+
 ## Print Strand
 
 The print strand reads the three print volumes into records and relates them to the wiki through proposed claims. It runs outside the production run under these rules:

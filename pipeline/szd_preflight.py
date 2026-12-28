@@ -228,6 +228,7 @@ def prepare(out: Path, szd: Path, www: Path) -> Path:
         records,
         profile=_profile(),
         meta=data["_meta"],
+        edition_ids=export_tei.load_edition_ids(),
     )
     failures = [c["id"] for c in checked.checks if c["status"] != "pass"]
     if failures or checked.doc is None:

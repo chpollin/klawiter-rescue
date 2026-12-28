@@ -182,3 +182,20 @@ def test_an_error_put_in_on_purpose_comes_up(tmp_path):
     assert gs._surfaced(page, reading["1"], reading["1"]) == {("SZDKLA.1.1", "year")}
     empty = {**pages["1"], "records": []}
     assert gs._surfaced(empty, reading["1"], reading["1"])
+
+
+def test_a_new_draw_leaves_out_every_page_of_an_earlier_sample():
+    used = gs.used_pages(gs.ROOT)
+    samples = sorted((gs.ROOT / "snapshots").glob("*/sample.json"))
+    assert samples
+    for path in samples:
+        sample = json.loads(path.read_text("utf-8"))
+        drawn = {
+            row["page"] for part in ("random", "hard", "sealed") for row in sample[part]
+        }
+        assert drawn and drawn <= used
+
+
+def test_an_unknown_verdict_stops_the_rates():
+    with pytest.raises(SystemExit, match="unknown verdicts"):
+        gs.rates({}, {}, {("SZDKLA.1.1", "title"): "right"})
