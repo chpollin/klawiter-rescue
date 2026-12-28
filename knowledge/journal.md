@@ -37,6 +37,7 @@ Code and tests (proposals, agents, 2026-12-24 and 2026-12-28; requirements `R19`
 - The mark `uncertain` of a credited name is lost in the TEI ([TEI profile](tei-profile.md#open)).
 - `.github/baseline-metrics.json` differs by one or two from the quality report on some entry types.
 - Values the [second measurement](../snapshots/second-measurement-2026-12-28/report.md) found wrong or missing, listed there by kind. They stand in the next file.
+- `SZDKLA.2159.1` has the issue 14, the Wiki has "No. 14.635". The rule stops at the point in the number. It is the only such case, and the measurements do not cover the issue. It is to be corrected together with what the operator finds in the ten entries.
 - `AUTHORITY_DECISION_NOTE` in `docs/js/pages.js` is fixed text, which `tests/static_pages.test.js` pins.
 - `export_tei.py` and `acceptance.py` call agent links "verified" in comments, `06_validate.py` reports a `languageCode` that is always 0.
 
