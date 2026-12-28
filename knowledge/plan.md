@@ -6,7 +6,7 @@ project:
 status: active
 language: en
 created: 2026-10-24
-updated: 2026-12-28
+updated: 2026-12-29
 generated-with: Claude Code (Claude Opus 5.5)
 method:
   name: Promptotyping
@@ -21,6 +21,42 @@ related: [print-wiki-merge, governance, specification, status, journal, INDEX]
 # Plan
 
 This plan orders the work still to be done on the Klawiter bibliography into two milestones with their entry and exit conditions. It is the forward counterpart of the [Journal](journal.md): finished work leaves it, and the transition that finished it goes into the journal. What is built and why stands in the declarative documents, the merge model and its steps in [Merged bibliography](print-wiki-merge.md), the measurement rules there under Measurement, the interface in [Specification](specification.md), [Design](design.md), [Frontend architecture](frontend-architecture.md) and [Card workbench](design.md#card-workbench), and what the operator accepts in [Governance](governance.md). The exit conditions below point to those documents instead of restating them.
+
+## Resume after the pause of 2026-12-29
+
+The operator had all work paused in the night to 2026-12-29. The decisions below reached this session through the session that coordinates the others, which quoted the operator. They are resumed in this order.
+
+1. Wikidata links and the issue numbers (branch `wikidata-link-rule`, commit `02489da`).
+2. The branches of `SZD`, `gams-www` and this repository ([SZD plan](https://github.com/chpollin/SZD/blob/master/knowledge/plan.md#branches)).
+3. The rebuilt TEI file with registers and prefixes, below.
+4. The ontology under `o:szd.ontology`, after the file is delivered ([SZD plan](https://github.com/chpollin/SZD/blob/master/knowledge/plan.md#ontology)).
+
+Until the rebuilt file exists, the operator does not ingest the folder `10-klawiter-neu`. Only one new file is meant to go into production. `main` holds the state all checks passed on, with the measured export of LF SHA-256 `d6e8e8fc67845cdaa791d96c0b011ff24489775ee39ae19d612ba9d4c84afe4f`. It is the baseline for the comparison in step 3.
+
+### Wikidata links
+
+Decided by the operator on 2026-12-28. Links that are certain are kept as confirmed, the others stay in the data as proposals, and the website carries no note about it. A link confirmed by a rule must not read as checked by a person.
+
+- Done on the branch, each checked with its own tests only: the export states the producer for every linked spelling in `standOff/respons`, `acceptance.py` and a mutation check it, and issue numbers with a point are read whole. That changes exactly two values, `SZDKLA.2159.1` (`No. 14.635`) and page 4899 (`Vol. 137, No. 46.164`).
+- Open: the evidence. `pipeline/link_rule.py fetch` had not finished, so `data/provenance/wikidata-link-evidence.json` and `data/reconciliation/link-rule-decisions.json` do not exist, and `acceptance.py` and `tests/test_link_rule.py` fail on the branch. The answers fetched so far lie on the desktop computer under `C:\Users\Chrisi\Backups\wikidata\2026-12-29\`, with the command that continues. The mirror of Wikidata allows 600 seconds of query time an hour.
+- Then: run `link_rule.py decide`, run `tests/test_link_rule.py` with its links the reviews rejected and its links moved to namesakes, read a sample of the confirmed links, places with namesakes above all, and correct or remove wrong links. The rule was committed before its results were seen and is not bent to them. The operator is told every wrong link.
+- Then: all checks of [Testing](testing.md), and the branch goes into `main`.
+
+### Rebuilt TEI file
+
+The operator agreed on the condition that the result is very good („wenn das alels sehr gu ist, dann amchenw ri das alles“). A part that fails its checks or does more harm than good is left out, and the operator is told.
+
+1. Smaller file. No indentation, and `ana="#not-reviewed"` and `resp="#app-rules"` stated once in the header as defaults, so that the text carries only departures. White space in `quote` and other mixed content stays. Identifiers are not shortened, and the file is not split.
+2. Prefixes. A `prefixDef` for Wikidata and for the registers of Stefan Zweig Digital, as `klawiter:` has one. No XML namespaces of our own.
+3. Registers. GND and Wikidata stand only at the register entry. The bibliography keeps Klawiter's spelling with a pointer. Persons, organisations, places and works that `SZDPER`, `SZDORG`, `SZDSTA` or `SZDWRK` hold are pointed to there. The others go into a list of the Klawiter file and not into those registers.
+4. Matching by fixed rules. An equal name is not enough where several persons are possible. A work also needs evidence that the text is by Zweig, since "Balzac" is not always his book. What the rule cannot settle stays a proposal.
+5. Contributions. The records on the pages `1195`, `5390`, `1182` and `4623` stand with `title[@level='m']` and no `analytic`, although the Wiki text describes a contribution to a collection or a newspaper. On page `3160` the note "[Can Yayinlari, 1494; Yasam, 98]" became one series with volume 98, presumably it names two. Both are readings of an agent. The operator's own judgement on the ten entries is still awaited.
+
+To be shown before delivery:
+
+- An automatic comparison of the old and the new file after defaults and prefixes are resolved. No value and no published identifier is missing, every difference is intended and listed, and the comparison fails on a file damaged on purpose.
+- tei_all, the project profile, the preflight, SHACL and the local GAMS view run with the new file. The stylesheets of `gams-www` have to resolve defaults and prefixes before the file is ingested, so the website release comes before the ingest here too.
+- A sample of the new links to persons and works, read at the Wiki text, with the number of errors.
 
 ## Goal
 
@@ -211,7 +247,7 @@ The operator set on 2026-10-30 that the bibliography reaches Stefan Zweig Digita
 The operator's steps of D4. The website release with the new `szd-TORDF.xsl`, the ingest of the delivery of 24 December and the renewal of its RDF were done on 2026-12-28 (`SZD/knowledge/plan.md`, Production ingest).
 
 1. Release the website first. A session pushes `develop` of `gams-www`, merges it into `main` and pushes that, under the operator's go-ahead of 2026-12-28 for this release and with the VPN of the university. Without such a go-ahead the merge stays with the operator (`SZD/knowledge/governance.md`). The operator then runs the GAMS update. GAMS builds the search data during the ingest with the `szd-TORDF.xsl` it serves at that moment, and only the version of `1c99105` writes the entries without a publication. Afterwards `https://gams.uni-graz.at/szd/szd-TORDF.xsl` contains `KlawiterDescribes`.
-2. Ingest the next file into `o:szd.klawiter`. It lies as `10-klawiter-neu/SZDKLA.xml` in the ingest package `SZD-Ingest-2026-12-28` on the operator's desktop computer and as `data/Klawiter/SZDKLA.xml` in `SZD`. The log names 0 new objects and 1 refreshed object and must not contain `Error ingesting datastream`, because Cirilo counts an object as refreshed even when its RDF failed. That happened in the first ingest of 28 December. Afterwards `TEI_SOURCE` holds 7,106 publications and its hash is the one in [Status](status.md#delivery-to-stefan-zweig-digital).
+2. Ingest the next file into `o:szd.klawiter`, but not before the rebuilt file replaces it ([Resume](#resume-after-the-pause-of-2026-12-29)). The present one lies as `10-klawiter-neu/SZDKLA.xml` in the ingest package `SZD-Ingest-2026-12-28` on the operator's desktop computer and as `data/Klawiter/SZDKLA.xml` in `SZD`. The log names 0 new objects and 1 refreshed object and must not contain `Error ingesting datastream`, because Cirilo counts an object as refreshed even when its RDF failed. That happened in the first ingest of 28 December. Afterwards `TEI_SOURCE` holds 7,106 publications and its hash is the one in [Status](status.md#delivery-to-stefan-zweig-digital).
 3. Copy `SZD/gams/query/fulltext_search.sparql` into the datastream `QUERY` of `query:szd.fulltext`. Afterwards it contains `FROM <o:szd.klawiter>`.
 4. A session then runs the [read-back](testing.md#szd-read-back), counts the entries without a publication in the RDF and looks at both language pages.
 5. The search answers HTTP 500 because of a fault in GAMS, which only its operators can repair. Once it works, a search for "Amok" lists a group "Klawiter-Bibliographie". Publications without a title stay out of the hits, because the final filter of the query requires a title or a name.

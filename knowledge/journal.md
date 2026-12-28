@@ -35,6 +35,7 @@ Code and tests (proposals, agents, 2026-12-24 and 2026-12-28; requirements `R19`
 - `szd_preflight.py` compares no contributors, authors or languages over all publications.
 - The mutation suite does not read the identifier register, and no check compares what an identifier denotes in two deliveries (`R22`).
 - The mark `uncertain` of a credited name is lost in the TEI ([TEI profile](tei-profile.md#open)).
+- `SZDKLA.2159.1` has the issue 14 for "No. 14.635" in the Wiki, and page 4899 has No. 46 for "No. 46.164". The correction stands on the branch `wikidata-link-rule`.
 - `.github/baseline-metrics.json` differs by one or two from the quality report on some entry types.
 - Values the [second measurement](../snapshots/second-measurement-2026-12-28/report.md) found wrong or missing, listed there by kind. They stand in the next file.
 - `AUTHORITY_DECISION_NOTE` in `docs/js/pages.js` is fixed text, which `tests/static_pages.test.js` pins.
@@ -66,6 +67,15 @@ Deferred (outside the 2026-12-18 Wiki-only SZD delivery):
 ## Entries
 
 The full wording of the condensed older entries stands in [Journal archive](journal-archive.md), which is read only when the ground of a decision is needed.
+
+### 2026-12-29 Knowledge documents curated against the project, work paused
+
+- Trigger: The operator asked for a curation, and then had all work paused.
+- Found: An independent LLM agent compared the documents with code and data. Its findings were checked in the files. The search data test of `SZD` would have failed on the next file, because it demanded a fixed number of entries. `gold_standard.py probe` returned an empty result for sealed pages. The limits of the measured shares, four gaps of the second measurement and the delivery after its measurement were not stated.
+- Corrected: The named places in the knowledge documents and the report, the probe, and the test in `SZD` (`83e9f3e2`), which now counts from the file and fails when an entry is missing. The version of the ontology is 2.2.0, and the domain of its roles is described as it stands there.
+- Not done: No check against sources outside the project. The comments of `pipeline/lib/editions.py` and `pipeline/lib/producers.py` still name a document that is gone, for the reason in the [plan](plan.md#m1-ready-for-review). The long journals are not yet condensed, which the operator also asked for.
+- Open: the order of the next work stands under [Resume](plan.md#resume-after-the-pause-of-2026-12-29).
+- Evidence: commits `7684b96` and `b31e98b`, branch `wikidata-link-rule`.
 
 ### 2026-12-28 Errors of the closing measurement corrected and measured again
 
