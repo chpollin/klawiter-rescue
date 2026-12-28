@@ -6,8 +6,8 @@ Runs `pipeline/tei_mutations.py` with the checks of `pipeline/acceptance.py`
 citations), page 3 (several publications from the publication layer), page
 1010 (series and credits), page 4939 (edition statement and series volume),
 page 54 (a work hub with publications, decision E8), page 1605 (an author page
-whose person has no contribution in the layer), page 1818 (an author page
-with contributions in containers with issue and pages, decision E3) and page
+that cites one foreword without a header), page 1818 (an author page with
+contributions in containers with issue and pages, decision E3) and page
 4145 (a contribution whose own place and container place are the same word,
 matched in document order). Each sample alone and all together, so that every
 mutation finds a target.

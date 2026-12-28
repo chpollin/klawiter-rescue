@@ -55,6 +55,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 from collections.abc import Callable, Mapping
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -1365,6 +1366,44 @@ def _publications_from_layer(
     return ids
 
 
+def extended_register(frozen: Mapping[str, str], published: list[str]) -> dict:
+    """The register with an identifier for every publication that has none.
+
+    An assigned identifier is never changed, freed or used twice, because
+    Stefan Zweig Digital links to it. A new one takes the next number of its page.
+    """
+    register = dict(frozen)
+    last: dict[str, int] = {}
+    for eid in register.values():
+        _, page, number = eid.split(".")
+        last[page] = max(last.get(page, 0), int(number))
+    for key in published:
+        if key not in register:
+            page = key.split("/", 1)[1].split("-", 1)[0]
+            last[page] = last.get(page, 0) + 1
+            register[key] = f"SZDKLA.{page}.{last[page]}"
+    return register
+
+
+def register_new_ids(path: Path = EDITION_IDS) -> int:
+    """Append the identifiers new publications need and return their number."""
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    published = [
+        pub["id"]
+        for rec in exported_pages(load_dataset())
+        for pub in load_layer(rec["sourcePageId"])
+    ]
+    register = extended_register(load_edition_ids(path), published)
+    added = len(register) - len(doc["editions"])
+    if added:
+        doc |= {"count": len(register), "editions": dict(sorted(register.items()))}
+        doc["extendedAt"] = date.today().isoformat()
+        text = json.dumps(doc, ensure_ascii=False, indent=2) + "\n"
+        path.write_text(text, encoding="utf-8", newline="\n")
+        load_edition_ids.cache_clear()
+    return added
+
+
 def build(
     pages: list[int] | None = None,
     with_print: bool = False,
@@ -1553,7 +1592,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     parser.add_argument("--pages", type=int, nargs="+")
     parser.add_argument("--with-print", action="store_true")
+    parser.add_argument(
+        "--register-new-ids",
+        action="store_true",
+        help="give publications without an identifier the next one of their page",
+    )
     args = parser.parse_args()
+    if args.register_new_ids:
+        print(f"registered {register_new_ids()} new identifiers")
     out_dir = OUT_LOCAL if args.with_print else OUT_PUBLIC
     out_dir.mkdir(parents=True, exist_ok=True)
     name = "-".join(map(str, args.pages)) if args.pages else "all"

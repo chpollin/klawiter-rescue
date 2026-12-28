@@ -14,6 +14,10 @@ Usage:
     python pipeline/gold_standard.py packets TEI SAMPLE PACKET_DIR
     python pipeline/gold_standard.py compare TEI SAMPLE READING_A READING_B REPORT
     python pipeline/gold_standard.py rates SAMPLE REPORT ADJUDICATION OUT
+    python pipeline/gold_standard.py layer PAGES READING_A READING_B OUT
+
+`layer` measures a new rule on held-out pages. It reads the publication layer
+instead of the export and also the fields of the volume a text stands in.
 """
 
 import argparse
@@ -40,6 +44,9 @@ PACKET_SIZE = 20
 MULTI = ("place", "publisher", "translator", "editor")
 SINGLE = ("title", "year", "edition", "pages", "language")
 FIELDS = SINGLE[:2] + MULTI + SINGLE[2:]
+# Journal or volume of a text, named as in the reading guide of the author pages.
+CONTAINER = {"in": "title", "issue": "issue", "range": "pages"}
+LAYER = ROOT / "docs" / "data" / "publications"
 # Pages whose defects were found by reading on the day of the draw.
 SEEN = "56 33 793 844 882 884 895 915 1814 1836 1914 2791 2989 3178 3932 4135 4486"
 SEEN += " 5058 6416 7454 811 843 922 1196 1530 1737 1846 1854 1918 3165 3230 3430"
@@ -485,6 +492,112 @@ def rates(sample: dict, result: dict, judged: dict) -> dict:
     return out
 
 
+def _layer_record(publication: dict) -> dict[str, list[str]]:
+    container = publication.get("container") or {}
+    imprints = publication.get("imprints") or []
+    credits = publication.get("credits") or []
+
+    def some(*values: object) -> list[str]:
+        return list(dict.fromkeys(str(v) for v in values if v))
+
+    record = {
+        "id": publication["id"],
+        "title": some(publication.get("title")),
+        "year": some(publication.get("yearRaw")),
+        "place": some(*publication.get("places", []), container.get("place")),
+        "publisher": some(
+            *[i.get("publisher") for i in imprints] or [publication.get("publisher")]
+        ),
+        "edition": some(publication.get("editionStatement")),
+        "pages": some((publication.get("extent") or {}).get("raw")),
+        "language": some(publication.get("language")),
+    }
+    for role in ("translator", "editor"):
+        record[role] = some(*[c.get("name") for c in credits if c.get("role") == role])
+    return record | {k: some(container.get(v)) for k, v in CONTAINER.items()}
+
+
+def _share(pages: list[Counter], top: str, base: str) -> list[float]:
+    """A share with its 95 % interval from resampling whole pages."""
+
+    def ratio(rows: list[Counter]) -> float:
+        return sum(r[top] for r in rows) / max(1, sum(r[base] for r in rows))
+
+    rng = random.Random(SEED)
+    draws = sorted(ratio(rng.choices(pages, k=len(pages))) for _ in range(2000))
+    return [round(v, 4) for v in (ratio(pages), draws[50], draws[1949])]
+
+
+def compare_layer(keys: list[str], a: dict, b: dict, layer: Path = LAYER) -> dict:
+    """Compare the publication layer of held-out pages with two readings.
+
+    A value counts as settled where both readers judge it alike. Every other
+    value and every publication only one side has goes to `cases`.
+    """
+    fields = (*FIELDS, *CONTAINER)
+    table: dict[str, Counter] = {field: Counter() for field in fields}
+    counts: Counter = Counter()
+    cases, pages = [], []
+    for key in keys:
+        tally: Counter = Counter()
+        pages.append(tally)
+        path = layer / f"{key}.json"
+        data = json.loads(path.read_text("utf-8")) if path.exists() else {}
+        ours = [_layer_record(p) for p in data.get("publications", [])]
+        verdicts: dict = defaultdict(dict)
+        seen: dict = defaultdict(set)
+        for name, reading in (("A", a[key]), ("B", b[key])):
+            items = [i for i in reading["items"] if i.get("kind") == "record"]
+            read = [{f: _values(i, f) for f in fields} for i in items]
+            pairs, absent, surplus = pair(read, ours)
+            counts[f"read{name}"] += len(read)
+            counts[f"paired{name}"] += len(pairs)
+            tally["read"] += len(read)
+            tally["absent"] += len(absent)
+            for record in absent:
+                cases.append({"page": key, "reader": name, "notInData": record})
+            for gold, mine in pairs:
+                seen[mine["id"]].add(name)
+                for field in fields:
+                    verdict = judge(field, gold[field], mine[field])
+                    verdicts[mine["id"], field][name] = (verdict, gold[field])
+        counts["data"] += len(ours)
+        for record in ours:
+            if len(seen[record["id"]]) < 2:
+                missing = sorted({"A", "B"} - seen[record["id"]])
+                cases.append({"page": key, "notReadBy": missing, "data": record})
+        for (record_id, field), found in verdicts.items():
+            if len(found) < 2:
+                continue
+            kinds = {v for v, _ in found.values()}
+            settled = kinds <= {"same", "wording"} or kinds == {"both-empty"}
+            verdict = min(kinds) if len(kinds) == 1 or settled else "readers-disagree"
+            table[field][verdict] += 1
+            tally["empty" if verdict == "both-empty" else "stated"] += 1
+            tally["filled"] += verdict not in ("both-empty", "missing")
+            tally["wrong"] += verdict in ("different", "extra")
+            tally["gap"] += verdict in ("missing", "incomplete")
+            if not settled:
+                mine = next(r for r in ours if r["id"] == record_id)
+                cases.append(
+                    {
+                        "page": key,
+                        "id": record_id,
+                        "field": field,
+                        "verdict": verdict,
+                        "data": mine[field],
+                        "A": found["A"][1],
+                        "B": found["B"][1],
+                    }
+                )
+    shares = {
+        "wrongValues": _share(pages, "wrong", "filled"),
+        "missingValues": _share(pages, "gap", "stated"),
+        "missingPublications": _share(pages, "absent", "read"),
+    }
+    return {"shares": shares, "counts": counts, "fields": table, "cases": cases}
+
+
 def _digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
@@ -502,6 +615,7 @@ def main() -> None:
         ("packets", ("tei", "sample", "out")),
         ("compare", ("tei", "sample", "reading_a", "reading_b", "out")),
         ("rates", ("sample", "result", "adjudication", "out")),
+        ("layer", ("held_out", "reading_a", "reading_b", "out")),
     ):
         command = commands.add_parser(name)
         for argument in arguments:
@@ -514,6 +628,14 @@ def main() -> None:
         )
         judged = {(c["id"], c["field"]): c["verdict"] for c in cases}
         _write(args.out, rates(sample, result, judged))
+        return
+    if args.command == "layer":
+        keys = json.loads(args.held_out.read_text("utf-8"))["heldOut"]
+        result = compare_layer(
+            keys, read_reading(args.reading_a), read_reading(args.reading_b)
+        )
+        _write(args.out, result)
+        print(result["shares"], dict(result["counts"]))
         return
     pages = load(args.tei)
     if args.command == "draw":

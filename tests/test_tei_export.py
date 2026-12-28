@@ -91,9 +91,10 @@ def test_a_wiki_only_export_carries_no_print_record(doc) -> None:
 
 
 # Decisions E8 and E3 of 2026-10-30: page 54 is a work hub whose layer reads 31
-# editions, page 1605 an author page whose layer reads nothing, page 1818 an
-# author page with eight contributions, four of them in a container.
-KINDS = [54, 1605, 1818]
+# editions, page 1605 an author page that cites one foreword, page 1818 an
+# author page with eight contributions, four of them in a container. Page 3555
+# is the author page of an unpublished lecture and has no contribution.
+KINDS = [54, 1605, 1818, 3555]
 
 
 @pytest.fixture(scope="module")
@@ -151,21 +152,30 @@ def test_a_work_hub_gives_the_publications_its_entry_yields(kinds) -> None:
 
 def test_an_author_page_is_a_person_and_no_publication_of_its_own(kinds) -> None:
     person = kinds.find(
-        f".//{TEI}listPerson/{TEI}person[@{XML_ID}='SZDKLA.1605.person']"
+        f".//{TEI}listPerson/{TEI}person[@{XML_ID}='SZDKLA.3555.person']"
     )
     name = person.find(f"{TEI}persName")
-    assert name.text == "Cai, Yuanhuang"
-    assert name.get("source") == "#src-wiki-1605-title"
-    assert person.get("corresp") == "klawiter:entry/1605"
-    # The layer reads no contribution from page 1605, so none is invented from
+    assert name.text == "Winternitz, Friederike von"
+    assert name.get("source") == "#src-wiki-3555-title"
+    assert person.get("corresp") == "klawiter:entry/3555"
+    # The layer reads no contribution from page 3555, so none is invented from
     # its flat record, whose title is the person's name.
-    assert export_tei.load_layer(1605) == []
-    assert _structs(kinds, 1605) == []
+    assert export_tei.load_layer(3555) == []
+    assert _structs(kinds, 3555) == []
     passive = [
         r.get("passive")
-        for r in kinds.iterfind(f".//{TEI}relation[@active='#src-wiki-1605']")
+        for r in kinds.iterfind(f".//{TEI}relation[@active='#src-wiki-3555']")
     ]
-    assert passive == ["#SZDKLA.1605.person"]
+    assert passive == ["#SZDKLA.3555.person"]
+
+
+def test_a_plain_citation_is_a_contribution_in_its_volume(kinds) -> None:
+    (foreword,) = _structs(kinds, 1605)
+    assert foreword.find(f"{TEI}analytic/{TEI}author").get("ref") == (
+        "#SZDKLA.1605.person"
+    )
+    assert foreword.find(f"{TEI}monogr/{TEI}imprint/{TEI}date").get("when") == "1998"
+    assert foreword.find(f"{TEI}monogr/{TEI}title").text
 
 
 def test_contributions_point_to_their_person_and_their_container(kinds) -> None:
@@ -397,8 +407,9 @@ def test_edition_id_register_is_valid_and_fail_fast() -> None:
     import json
 
     editions = export_tei.load_edition_ids()
-    assert len(editions) == 5054
-    assert len(set(editions.values())) == 5054
+    # 5054 identifiers were delivered on 2026-12-18; the register only grows.
+    assert len(editions) >= 5054
+    assert len(set(editions.values())) == len(editions)
     pilot = json.loads(
         (ROOT / "data" / "provenance" / "szd-pilot-edition-ids.json").read_text(
             encoding="utf-8"
@@ -470,3 +481,19 @@ def test_pages_with_more_than_31_publications_export_every_publication() -> None
                 f"[@active='#src-wiki-{page}'][@passive='#{pub_id}']"
             )
             assert rel is not None, f"missing describes relation for {pub_id}"
+
+
+def test_new_publications_take_the_next_number_and_keep_the_old_ones() -> None:
+    frozen = {"klawiter:publication/7-1990-a": "SZDKLA.7.2"}
+    register = export_tei.extended_register(
+        frozen,
+        [
+            "klawiter:publication/7-1948-a",
+            "klawiter:publication/7-1990-a",
+            "klawiter:publication/8-undated-a",
+        ],
+    )
+    assert register == frozen | {
+        "klawiter:publication/7-1948-a": "SZDKLA.7.3",
+        "klawiter:publication/8-undated-a": "SZDKLA.8.1",
+    }

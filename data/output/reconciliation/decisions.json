@@ -3317,13 +3317,13 @@
       "decisionId": "agent/person/Anthea-Bell/Q4771483",
       "decisionState": "proposed",
       "producer": "llm-agent",
-      "sourceOccurrences": 22
+      "sourceOccurrences": 21
     },
     "person/Aristidh Ristani": {
       "decisionId": "agent/person/Aristidh-Ristani/Q95312683",
       "decisionState": "proposed",
       "producer": "llm-agent",
-      "sourceOccurrences": 13
+      "sourceOccurrences": 15
     },
     "person/Carme Gala": {
       "decisionId": "agent/person/Carme-Gala/Q85955783",
@@ -3359,7 +3359,7 @@
       "decisionId": "agent/person/Jacques-Le-Rider/Q820139",
       "decisionState": "proposed",
       "producer": "llm-agent",
-      "sourceOccurrences": 6
+      "sourceOccurrences": 8
     },
     "person/Joan Fontcuberta": {
       "decisionId": "agent/person/Joan-Fontcuberta/Q16976740",
@@ -3407,7 +3407,7 @@
       "decisionId": "agent/person/Mattia-Mantovani/Q130764939",
       "decisionState": "proposed",
       "producer": "llm-agent",
-      "sourceOccurrences": 14
+      "sourceOccurrences": 13
     },
     "person/Nicolás Gelormini": {
       "decisionId": "agent/person/Nicolas-Gelormini/Q132701773",
@@ -3455,7 +3455,7 @@
       "decisionId": "agent/publisher/Armando-Dado-Editore/Q678274",
       "decisionState": "proposed",
       "producer": "llm-agent",
-      "sourceOccurrences": 15
+      "sourceOccurrences": 13
     },
     "publisher/Aufbau-Verlag": {
       "decisionId": "agent/publisher/Aufbau-Verlag/Q316922",
@@ -3479,7 +3479,7 @@
       "decisionId": "agent/publisher/Bernard-Grasset/Q621534",
       "decisionState": "proposed",
       "producer": "llm-agent",
-      "sourceOccurrences": 1
+      "sourceOccurrences": 0
     },
     "publisher/Claridad": {
       "decisionId": "agent/publisher/Claridad/Q19434164",
@@ -3545,25 +3545,25 @@
       "decisionId": "agent/publisher/Insel-Verlag/Q316015",
       "decisionState": "proposed",
       "producer": "llm-agent",
-      "sourceOccurrences": 20
+      "sourceOccurrences": 19
     },
     "publisher/Insel-Verlag": {
       "decisionId": "agent/publisher/Insel-Verlag-ab33e77c/Q316015",
       "decisionState": "proposed",
       "producer": "llm-agent",
-      "sourceOccurrences": 58
+      "sourceOccurrences": 56
     },
     "publisher/Kindler Verlag": {
       "decisionId": "agent/publisher/Kindler-Verlag/Q1741966",
       "decisionState": "proposed",
       "producer": "llm-agent",
-      "sourceOccurrences": 10
+      "sourceOccurrences": 9
     },
     "publisher/Königshausen & Neumann Verlag": {
       "decisionId": "agent/publisher/Konigshausen-Neumann-Verlag/Q830655",
       "decisionState": "proposed",
       "producer": "llm-agent",
-      "sourceOccurrences": 4
+      "sourceOccurrences": 5
     },
     "publisher/Le Livre de Poche": {
       "decisionId": "agent/publisher/Le-Livre-de-Poche/Q141016224",
@@ -3581,7 +3581,7 @@
       "decisionId": "agent/publisher/Paul-Zsolnay-Verlag/Q176169",
       "decisionState": "proposed",
       "producer": "llm-agent",
-      "sourceOccurrences": 6
+      "sourceOccurrences": 5
     },
     "publisher/Payot & Rivages": {
       "decisionId": "agent/publisher/Payot-Rivages/Q3373262",
@@ -3593,13 +3593,13 @@
       "decisionId": "agent/publisher/Peter-Lang-Verlag/Q669937",
       "decisionState": "proposed",
       "producer": "llm-agent",
-      "sourceOccurrences": 8
+      "sourceOccurrences": 10
     },
     "publisher/Philipp Reclam jun. Verlag": {
       "decisionId": "agent/publisher/Philipp-Reclam-jun-Verlag/Q558781",
       "decisionState": "proposed",
       "producer": "llm-agent",
-      "sourceOccurrences": 3
+      "sourceOccurrences": 6
     },
     "publisher/Pushkin Press": {
       "decisionId": "agent/publisher/Pushkin-Press/Q18161302",
@@ -3611,7 +3611,7 @@
       "decisionId": "agent/publisher/S-Fischer-Verlag/Q481576",
       "decisionState": "proposed",
       "producer": "llm-agent",
-      "sourceOccurrences": 95
+      "sourceOccurrences": 89
     },
     "publisher/Schuster & Loeffler Verlag": {
       "decisionId": "agent/publisher/Schuster-Loeffler-Verlag/Q109497803",

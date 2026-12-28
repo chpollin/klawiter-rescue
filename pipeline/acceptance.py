@@ -58,7 +58,7 @@ SAMPLES = {
     212: "A single publication whose place and publisher came from the language model and whose place a review agent proposed",
     54: "The merged bibliography's first sample; classified as a work hub, its entry describes 31 editions, which the export gives since decision E8",
     3: "An edition page with several publications, each its own biblStruct",
-    1605: "An author page, which lists a person's contributions and gives no publication of its own",
+    1605: "An author page, a person with the foreword it cites as contribution",
 }
 # Representative multi-page sample covering every D1, D2 and authority feature
 # so the mutation suite applies and catches all 61 faults in seconds.

@@ -1,0 +1,3640 @@
+[
+ {
+  "page": "6755",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Un appel international. Une heure avec Stefan Zweig - Le rôle de l'intellectuel dans la crise actuelle",
+     1
+    ],
+    "year": [
+     "2018",
+     1
+    ],
+    "place": [
+     [
+      "Toulouse",
+      1
+     ],
+     [
+      "Paris",
+      1
+     ]
+    ],
+    "language": [
+     "French",
+     "C"
+    ],
+    "in": [
+     "Paroles d'un Européen",
+     1
+    ],
+    "range": [
+     "63-(71)",
+     1
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Ein internationaler Appell: Eine Stunde mit Stefan Zweig - Die Rolle des Intellektuellen in der aktuellen Krise",
+     8
+    ],
+    "year": [
+     "2019",
+     8
+    ],
+    "place": [
+     [
+      "Wien",
+      8
+     ]
+    ],
+    "language": [
+     "German",
+     6
+    ],
+    "in": [
+     "Worte haben keine Macht mehr",
+     8
+    ],
+    "range": [
+     "206-214",
+     8
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Une heure avec Stefan Zweig\", Critique, conteur et romancier",
+     10
+    ],
+    "year": [
+     "2018",
+     10
+    ],
+    "place": [
+     [
+      "Toulouse",
+      10
+     ],
+     [
+      "Paris",
+      10
+     ]
+    ],
+    "language": [
+     "French",
+     "C"
+    ],
+    "in": [
+     "Paroles d'un Européen",
+     10
+    ],
+    "range": [
+     "37-(540",
+     10
+    ],
+    "unsure": [
+     "title"
+    ]
+   }
+  ],
+  "note": "The German translation has its own title and is read as a record; the reprint in line 4 only names a collection. Quotation marks and page range of line 10 are damaged in the source."
+ },
+ {
+  "page": "4987",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Invité am Moies-Magazin - Dr. Klemens Renoldner iwwert de Stefan Zweig",
+     1
+    ],
+    "year": [
+     "2018",
+     1
+    ],
+    "place": [
+     [
+      "Luxembourg City, Luxembourg",
+      1
+     ]
+    ],
+    "language": [
+     "Luxembourgish",
+     "C"
+    ],
+    "in": [
+     "Radio 100,7",
+     1
+    ],
+    "unsure": [
+     "in"
+    ]
+   }
+  ],
+  "note": "A radio broadcast published as online audio; could also count as no publication."
+ },
+ {
+  "page": "2208",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "The Burning Secret of Stephen Branch, or A Cautionary Tale About a Physician Who could Not Heal Himself",
+     3
+    ],
+    "year": [
+     "1981",
+     3
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "Stefan Zweig. The World of Yesterday's Humanist Today",
+     3
+    ],
+    "range": [
+     "(302)-313",
+     3
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "later",
+    "year": [
+     "1995",
+     3
+    ],
+    "place": [
+     [
+      "Bern",
+      3
+     ],
+     [
+      "Frankfurt am Main",
+      3
+     ],
+     [
+      "New York",
+      3
+     ],
+     [
+      "Paris",
+      3
+     ]
+    ],
+    "publisher": [
+     [
+      "Verlag Peter Lang",
+      3
+     ]
+    ],
+    "pages": [
+     "276/(1)p.",
+     3
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Escape",
+     5
+    ],
+    "year": [
+     "1954",
+     5
+    ],
+    "place": [
+     [
+      "London",
+      5
+     ]
+    ],
+    "translator": [
+     [
+      "Harry Zohn",
+      5
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "The Jewish Quarterly",
+     5
+    ],
+    "issue": [
+     "2:1",
+     5
+    ],
+    "range": [
+     "23-32",
+     5
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Friderike Maria Zweig: An Introduction",
+     7
+    ],
+    "year": [
+     "1971",
+     7
+    ],
+    "place": [
+     [
+      "Boston",
+      7
+     ]
+    ],
+    "publisher": [
+     [
+      "Branden Press",
+      7
+     ]
+    ],
+    "editor": [
+     [
+      "Harry Zohn",
+      7
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "Greatness Revisited",
+     7
+    ],
+    "range": [
+     "(5)-(8)",
+     7
+    ],
+    "unsure": [
+     "in",
+     "range"
+    ]
+   },
+   {
+    "kind": "later",
+    "year": [
+     "1982",
+     7
+    ],
+    "place": [
+     [
+      "Boston",
+      7
+     ]
+    ],
+    "publisher": [
+     [
+      "Branden Press",
+      7
+     ]
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Introduction",
+     9
+    ],
+    "year": [
+     "1960",
+     9
+    ],
+    "place": [
+     [
+      "New York",
+      9
+     ]
+    ],
+    "publisher": [
+     [
+      "W. W. Norton & Company",
+      9
+     ]
+    ],
+    "editor": [
+     [
+      "Harry Zohn",
+      9
+     ]
+    ],
+    "edition": [
+     "Paperback edition",
+     9
+    ],
+    "pages": [
+     "viii/82p.",
+     9
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "Schachnovelle",
+     9
+    ],
+    "range": [
+     "iii-viii",
+     9
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "later",
+    "year": [
+     "1962",
+     9
+    ],
+    "place": [
+     [
+      "London",
+      9
+     ]
+    ],
+    "publisher": [
+     [
+      "Methuen Publishing Ltd",
+      9
+     ]
+    ],
+    "pages": [
+     "viii/82",
+     9
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Introduction",
+     11
+    ],
+    "year": [
+     "1964",
+     11
+    ],
+    "place": [
+     [
+      "Lincoln, NE",
+      11
+     ]
+    ],
+    "publisher": [
+     [
+      "University of Nebraska Press",
+      11
+     ]
+    ],
+    "translator": [
+     [
+      "Benjamin W. Huebsch",
+      11
+     ],
+     [
+      "Helmut Ripperger",
+      11
+     ]
+    ],
+    "pages": [
+     "xxiii/445p.",
+     11
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "The World of Yesterday. An Autobiography",
+     11
+    ],
+    "range": [
+     "v-xii",
+     11
+    ],
+    "unsure": [
+     "translator"
+    ]
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Jewish Legends",
+     13
+    ],
+    "year": [
+     "1989",
+     13
+    ],
+    "place": [
+     [
+      "Riverside, CA",
+      13
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "Modern Austrian Literature. Journal of the International Arthur Schnitzler Research Association",
+     13
+    ],
+    "issue": [
+     "22:1",
+     13
+    ],
+    "range": [
+     "144-145",
+     13
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Jewish Themes in Stefan Zweig",
+     15
+    ],
+    "year": [
+     "1967",
+     15
+    ],
+    "place": [
+     [
+      "Riverside, CA",
+      15
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "Modern Austrian Literature. Journal of the International Arthur Schnitzler Research Association",
+     15
+    ],
+    "issue": [
+     "6:2",
+     15
+    ],
+    "range": [
+     "32-38",
+     15
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "later",
+    "year": [
+     "1968",
+     15
+    ],
+    "place": [
+     [
+      "Wien",
+      15
+     ]
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "The Legend of the Third Dove",
+     17
+    ],
+    "year": [
+     "1954",
+     17
+    ],
+    "place": [
+     [
+      "Boston, MA",
+      17
+     ]
+    ],
+    "translator": [
+     [
+      "Harry Zohn",
+      17
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "The Jewish Advocate",
+     17
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "later",
+    "year": [
+     "1954",
+     17
+    ],
+    "place": [
+     [
+      "New York, NY",
+      17
+     ]
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "later",
+    "year": [
+     "1974",
+     17
+    ],
+    "place": [
+     [
+      "South Brunswick, NJ",
+      17
+     ],
+     [
+      "London",
+      17
+     ]
+    ],
+    "publisher": [
+     [
+      "Barnes and Noble Booksellers",
+      17
+     ],
+     [
+      "Thomas Yoseloff LTD",
+      17
+     ]
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Liber Amicorum Friderike Maria Zweig. In Honor of her Seventieth Birthday, December Fourth, Nineteen Hundred and Fifty-two",
+     19
+    ],
+    "year": [
+     "1952",
+     19
+    ],
+    "place": [
+     [
+      "Stamford, CT",
+      19
+     ]
+    ],
+    "publisher": [
+     [
+      "Dahl Publishing Company",
+      19
+     ]
+    ],
+    "editor": [
+     [
+      "Harry Zohn",
+      19
+     ]
+    ],
+    "pages": [
+     "112p.",
+     19
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "The Meaning and Symbolism of Zweig’s ‘The Buried Candelabrum’",
+     21
+    ],
+    "year": [
+     "1959",
+     21
+    ],
+    "place": [
+     [
+      "Johannesburg, South Africa",
+      21
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "Jewish Affairs",
+     21
+    ],
+    "issue": [
+     "13:2",
+     21
+    ],
+    "range": [
+     "33-35",
+     21
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Music in Stefan Zweig’s Last Years: Some Unpublished Letters",
+     23
+    ],
+    "year": [
+     "1956",
+     23
+    ],
+    "place": [
+     [
+      "New York",
+      23
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "The Julliard Review",
+     23
+    ],
+    "issue": [
+     "3:2",
+     23
+    ],
+    "range": [
+     "3-11",
+     23
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Remembrance of Stefan Zweig",
+     25
+    ],
+    "year": [
+     "1976",
+     25
+    ],
+    "place": [
+     [
+      "Waltham, MA",
+      25
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "The Justice Magazine",
+     25
+    ],
+    "issue": [
+     "2:1",
+     25
+    ],
+    "range": [
+     "20",
+     25
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "The Significance of Zweigian Humanism Today: On the One-Hundredth Anniversary of Stefan Zweig’s Birth, November 28, 1981",
+     27
+    ],
+    "year": [
+     "1981",
+     27
+    ],
+    "place": [
+     [
+      "New York, NY",
+      27
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "Austrian Information",
+     27
+    ],
+    "issue": [
+     "34:7/8",
+     27
+    ],
+    "range": [
+     "3-5",
+     27
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "The Stature of Stefan Zweig: A Reassessment on the Centenary of His Birth",
+     29
+    ],
+    "year": [
+     "1981",
+     29
+    ],
+    "place": [
+     [
+      "London",
+      29
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "The Jewish Quarterly",
+     29
+    ],
+    "issue": [
+     "29:2/3",
+     29
+    ],
+    "range": [
+     "13-15",
+     29
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "(Stefan) Zweig",
+     31
+    ],
+    "year": [
+     "1989",
+     31
+    ],
+    "place": [
+     [
+      "Oxford,UK",
+      31
+     ],
+     [
+      "Cambridge,MA",
+      31
+     ],
+     [
+      "New York,NY",
+      31
+     ]
+    ],
+    "publisher": [
+     [
+      "Blackwell Reference",
+      31
+     ]
+    ],
+    "editor": [
+     [
+      "Glenda Abramson",
+      31
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "The Blackwell Companion to Jewish Culture: From the Eighteenth Century to the Present",
+     31
+    ],
+    "range": [
+     "831-832",
+     31
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig",
+     33
+    ],
+    "year": [
+     "1984",
+     33
+    ],
+    "place": [
+     [
+      "Englewood Cliffs, NJ",
+      33
+     ]
+    ],
+    "publisher": [
+     [
+      "Salem Press",
+      33
+     ]
+    ],
+    "editor": [
+     [
+      "Frank N. MaGill",
+      33
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "Critical Survey of Poetry. Foreign Language Series",
+     33
+    ],
+    "issue": [
+     "Vol. 5",
+     33
+    ],
+    "range": [
+     "1720-1727",
+     33
+    ],
+    "unsure": [
+     "issue"
+    ]
+   },
+   {
+    "kind": "later",
+    "year": [
+     "2003",
+     33
+    ],
+    "place": [
+     [
+      "Pasadena, CA",
+      33
+     ]
+    ],
+    "publisher": [
+     [
+      "Salem Press",
+      33
+     ]
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "(Stefan) Zweig",
+     35
+    ],
+    "year": [
+     "1971",
+     35
+    ],
+    "place": [
+     [
+      "Jerusalem",
+      35
+     ],
+     [
+      "New York, NY",
+      35
+     ]
+    ],
+    "publisher": [
+     [
+      "Encyclopedia Judaica",
+      35
+     ],
+     [
+      "Macmillan Publishers",
+      35
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "Encyclopedia Judaica",
+     35
+    ],
+    "issue": [
+     "Vol. 16",
+     35
+    ],
+    "range": [
+     "1248-1249",
+     35
+    ],
+    "unsure": [
+     "issue"
+    ]
+   },
+   {
+    "kind": "later",
+    "year": [
+     "1976",
+     35
+    ],
+    "place": [
+     [
+      "Tel-Aviv",
+      35
+     ],
+     [
+      "Jerusalem",
+      35
+     ]
+    ],
+    "publisher": [
+     [
+      "Encyclopedia Hebraica",
+      35
+     ]
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "(Stefan) Zweig",
+     37
+    ],
+    "year": [
+     "1942",
+     37
+    ],
+    "place": [
+     [
+      "New York",
+      37
+     ]
+    ],
+    "publisher": [
+     [
+      "H. W. Wilson Company",
+      37
+     ]
+    ],
+    "editor": [
+     [
+      "Stanley J. Kunitz",
+      37
+     ],
+     [
+      "Howard Haycroft",
+      37
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "Twentieth Century Authors. A Biographical Dictionary of Modern Literature",
+     37
+    ],
+    "range": [
+     "1576-1577",
+     37
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "(Stefan) Zweig",
+     39
+    ],
+    "year": [
+     "1984",
+     39
+    ],
+    "place": [
+     [
+      "New York",
+      39
+     ]
+    ],
+    "publisher": [
+     [
+      "Frederick Ungar Publishing Company",
+      39
+     ]
+    ],
+    "editor": [
+     [
+      "Leonard S. Klein",
+      39
+     ]
+    ],
+    "edition": [
+     "Revised edition",
+     39
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "Ungar's Encyclopedia of World Literature in the 20th Century",
+     39
+    ],
+    "issue": [
+     "Vol. 4",
+     39
+    ],
+    "range": [
+     "723-725",
+     39
+    ],
+    "unsure": [
+     "year",
+     "issue"
+    ]
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig: A Bibliography",
+     41
+    ],
+    "year": [
+     "1967",
+     41
+    ],
+    "place": [
+     [
+      "Madison, WI",
+      41
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "Monatshefte. A Journal Devoted to the Study of German Language and Literature / Monatshefte für deutschen Unterricht, deutsche Sprache und Literatur",
+     41
+    ],
+    "issue": [
+     "59:1",
+     41
+    ],
+    "range": [
+     "80-81",
+     41
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig and Contemporary Literature: In memoriam Stefan Zweig",
+     43
+    ],
+    "year": [
+     "1952",
+     43
+    ],
+    "place": [
+     [
+      "Oxford. England",
+      43
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "German Life and Letters",
+     43
+    ],
+    "issue": [
+     "New Series, 5:3",
+     43
+    ],
+    "range": [
+     "202-212",
+     43
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig and Emile Verhaeren: In memoriam Stefan Zweig, 1881-1942",
+     45
+    ],
+    "year": [
+     "1951",
+     45
+    ],
+    "place": [
+     [
+      "Madison, WI",
+      45
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "Monatshefete",
+     45
+    ],
+    "issue": [
+     "43:4/5",
+     45
+    ],
+    "range": [
+     "(199)-205",
+     45
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig and Romain Rolland: The Literary and Personal Relationship",
+     47
+    ],
+    "year": [
+     "1974",
+     47
+    ],
+    "place": [
+     [
+      "Stuttgart",
+      47
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "Universitas",
+     47
+    ],
+    "issue": [
+     "16:2",
+     47
+    ],
+    "range": [
+     "169-174",
+     47
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig as a Collector of Manuscripts",
+     49
+    ],
+    "year": [
+     "1952",
+     49
+    ],
+    "place": [
+     [
+      "Appleton, WI",
+      49
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "The German Quarterly",
+     49
+    ],
+    "issue": [
+     "25:3",
+     49
+    ],
+    "range": [
+     "182-191",
+     49
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig as a Mediator in Modern European Literature",
+     51
+    ],
+    "year": [
+     "1952",
+     51
+    ],
+    "publisher": [
+     [
+      "Harvard University",
+      51
+     ]
+    ],
+    "pages": [
+     "349p.",
+     51
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "unsure": [
+     "publisher"
+    ]
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig, Friderike Zweig. Briefwechsel",
+     53
+    ],
+    "year": [
+     "1952",
+     53
+    ],
+    "place": [
+     [
+      "Norman, OK",
+      53
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "Books Abroad. An International Literary Quarterly",
+     53
+    ],
+    "issue": [
+     "26:2",
+     53
+    ],
+    "range": [
+     "166",
+     53
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig. Jewish Legends [1987]",
+     55
+    ],
+    "year": [
+     "1989",
+     55
+    ],
+    "place": [
+     [
+      "Riverside, CA",
+      55
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "Modern Austrian Literature",
+     55
+    ],
+    "issue": [
+     "22:1",
+     55
+    ],
+    "range": [
+     "144-145",
+     55
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig, Literary Mediator",
+     57
+    ],
+    "year": [
+     "1952",
+     57
+    ],
+    "place": [
+     [
+      "Norman, OK",
+      57
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "Books Abroad",
+     57
+    ],
+    "issue": [
+     "26:2",
+     57
+    ],
+    "range": [
+     "136-140",
+     57
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig - Schriftsteller und literarischer Agent",
+     59
+    ],
+    "year": [
+     "2000",
+     59
+    ],
+    "place": [
+     [
+      "Cherry Hill, NJ",
+      59
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "German Quarterly",
+     59
+    ],
+    "issue": [
+     "73:3",
+     59
+    ],
+    "range": [
+     "335-336",
+     59
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig. Tagebücher",
+     61
+    ],
+    "year": [
+     "1985",
+     61
+    ],
+    "place": [
+     [
+      "Norman, OK",
+      61
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "World Literature Today",
+     61
+    ],
+    "issue": [
+     "59:3",
+     61
+    ],
+    "range": [
+     "424",
+     61
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig, The European and the Jew",
+     63
+    ],
+    "year": [
+     "1982",
+     63
+    ],
+    "place": [
+     [
+      "London",
+      63
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "Year Book",
+     63
+    ],
+    "issue": [
+     "XXVII",
+     63
+    ],
+    "range": [
+     "323-336",
+     63
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig (28 November 1881 - 22 February 1942)",
+     65
+    ],
+    "year": [
+     "1992",
+     65
+    ],
+    "place": [
+     [
+      "Detroit MI",
+      65
+     ],
+     [
+      "London",
+      65
+     ]
+    ],
+    "publisher": [
+     [
+      "Gale Research Incorporated",
+      65
+     ]
+    ],
+    "editor": [
+     [
+      "Wolfgang D. Elfe",
+      65
+     ],
+     [
+      "James Hardin",
+      65
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "Twentieth-Century German Dramatists, 1889-1918",
+     65
+    ],
+    "range": [
+     "270-281",
+     65
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig’s Cultural Mediatorship: A Jewish Trait?",
+     67
+    ],
+    "year": [
+     "1982",
+     67
+    ],
+    "place": [
+     [
+      "Boston, MA",
+      67
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "The Jewsih Advocate",
+     67
+    ],
+    "range": [
+     "12, 15-16",
+     67
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "later",
+    "year": [
+     "1982",
+     67
+    ],
+    "place": [
+     [
+      "Jerusalem",
+      67
+     ]
+    ],
+    "publisher": [
+     [
+      "Leo Baeck Institut",
+      67
+     ]
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "later",
+    "year": [
+     "1986",
+     67
+    ],
+    "place": [
+     [
+      "Wien",
+      67
+     ],
+     [
+      "München",
+      67
+     ]
+    ],
+    "publisher": [
+     [
+      "Amalthea Verlag",
+      67
+     ]
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig’s Last Years: Some Unpublished Letters",
+     69
+    ],
+    "year": [
+     "1956",
+     69
+    ],
+    "place": [
+     [
+      "Madison, WI",
+      69
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "Monatshefte",
+     69
+    ],
+    "issue": [
+     "48:2",
+     69
+    ],
+    "range": [
+     "(73)-77",
+     69
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "later",
+    "year": [
+     "1956",
+     69
+    ],
+    "place": [
+     [
+      "London",
+      69
+     ]
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "later",
+    "year": [
+     "1962",
+     69
+    ],
+    "place": [
+     [
+      "New York",
+      69
+     ],
+     [
+      "London",
+      69
+     ]
+    ],
+    "publisher": [
+     [
+      "Yoseloff",
+      69
+     ]
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Three Austrian Jews in German Literature: Schnitzler, Zweig, Herzl",
+     71
+    ],
+    "year": [
+     "1967",
+     71
+    ],
+    "place": [
+     [
+      "London",
+      71
+     ]
+    ],
+    "publisher": [
+     [
+      "Vallentine Mitchell Publishers",
+      71
+     ]
+    ],
+    "editor": [
+     [
+      "Josef Fraenkel",
+      71
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "The Jews of Austria: Essays on Their Life, History and Destruction",
+     71
+    ],
+    "range": [
+     "67-82",
+     71
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "The Tragic End of a Great European: Stefan Zweig's Letters from Exile",
+     73
+    ],
+    "year": [
+     "1993",
+     73
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "Turn-of-the-Century Vienna and its Legacy",
+     73
+    ],
+    "range": [
+     "(351)-360",
+     73
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Zweig, Stefan (1881-1942)",
+     75
+    ],
+    "year": [
+     "2005",
+     75
+    ],
+    "place": [
+     [
+      "London",
+      75
+     ],
+     [
+      "New York",
+      75
+     ]
+    ],
+    "publisher": [
+     [
+      "Routledge [Taylor & Francis Group]",
+      75
+     ]
+    ],
+    "editor": [
+     [
+      "Glenda Abramson",
+      75
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "Encyclopedia of Modern Jewish Culture",
+     75
+    ],
+    "issue": [
+     "Vol. 2",
+     75
+    ],
+    "range": [
+     "995-996",
+     75
+    ],
+    "unsure": [
+     "issue"
+    ]
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Aus unbekannten Briefen von und an Stefan Zweig",
+     79
+    ],
+    "year": [
+     "1981",
+     79
+    ],
+    "place": [
+     [
+      "Riverside, CA",
+      79
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Modern Austrian Literature. Journal of the International Arthur Schnitzler Research Association",
+     79
+    ],
+    "issue": [
+     "14:3/4",
+     79
+    ],
+    "range": [
+     "137-145",
+     79
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Das brennende Geheimnis des Stephen Branch oder eine Geschichte mit Moral von einem Arzt, der sich nicht selber helfen konnte",
+     81
+    ],
+    "year": [
+     "1986",
+     81
+    ],
+    "place": [
+     [
+      "Wien",
+      81
+     ],
+     [
+      "München",
+      81
+     ]
+    ],
+    "publisher": [
+     [
+      "Amalthea Verlag",
+      81
+     ]
+    ],
+    "translator": [
+     [
+      "Harry Zohn",
+      81
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "\"... ich bin ein Sohn der deutschen Sprache nur...\" Jüdisches Erbe in der österreichischen Literatur. Darstellungen und Dokumentation",
+     81
+    ],
+    "range": [
+     "(98)-114",
+     81
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "later",
+    "year": [
+     "1996",
+     81
+    ],
+    "place": [
+     [
+      "Wien",
+      81
+     ]
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Der farbenvolle Untergang. Österreichisches Lesebuch",
+     83
+    ],
+    "year": [
+     "1971",
+     83
+    ],
+    "place": [
+     [
+      "Englewood Cliffs, NJ",
+      83
+     ]
+    ],
+    "publisher": [
+     [
+      "Prentice-Hall, Inc.",
+      83
+     ]
+    ],
+    "pages": [
+     "xii/308p.",
+     83
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Friderike Maria Zweig",
+     85
+    ],
+    "year": [
+     "1989",
+     85
+    ],
+    "place": [
+     [
+      "Bern",
+      85
+     ]
+    ],
+    "publisher": [
+     [
+      "Francke Verlag",
+      85
+     ]
+    ],
+    "editor": [
+     [
+      "John M. Spalik",
+      85
+     ],
+     [
+      "Joseph Strelka",
+      85
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Deutschsprachige Exilliteratur seit 1933. Band 2. New York",
+     85
+    ],
+    "range": [
+     "(1677)-1693",
+     85
+    ],
+    "unsure": [
+     "in"
+    ]
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Friderike Zweig (1882-1971)",
+     87
+    ],
+    "year": [
+     "1994",
+     87
+    ],
+    "place": [
+     [
+      "Bern",
+      87
+     ],
+     [
+      "München",
+      87
+     ]
+    ],
+    "publisher": [
+     [
+      "K. G. Saur Verlag",
+      87
+     ]
+    ],
+    "editor": [
+     [
+      "John M Spalek",
+      87
+     ],
+     [
+      "Konrad Feilchenfeldt",
+      87
+     ],
+     [
+      "Sandra Hawrylchak",
+      87
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Deutschsprachige Exilliteratur seit 1933. Band 4: Bibliographien - Schriftsteller, Publizisten und Literaturwissenschaftler in den USA. Teil 3: N -Z",
+     87
+    ],
+    "range": [
+     "(2084)-2087",
+     87
+    ],
+    "unsure": [
+     "in"
+    ]
+   },
+   {
+    "kind": "record",
+    "title": [
+     ". . . ich bin ein Sohn der deutschen Sprache nur . . .",
+     89
+    ],
+    "year": [
+     "1986",
+     89
+    ],
+    "place": [
+     [
+      "Wien",
+      89
+     ],
+     [
+      "München",
+      89
+     ]
+    ],
+    "publisher": [
+     [
+      "Amalthea Verlag",
+      89
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Jüdisches Erbe in der österreichischen Literatur. Darstellungen und Dokumentation",
+     89
+    ],
+    "range": [
+     "(89)-128",
+     89
+    ],
+    "unsure": [
+     "title",
+     "in"
+    ]
+   },
+   {
+    "kind": "record",
+    "title": [
+     "In memoriam Friderike Zweig",
+     91
+    ],
+    "year": [
+     "1971",
+     91
+    ],
+    "place": [
+     [
+      "New York",
+      91
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Aufbau. Reconstruction",
+     91
+    ],
+    "range": [
+     "25",
+     91
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "In Memoriam Robert Rie, 1904-1981",
+     93
+    ],
+    "year": [
+     "1981",
+     93
+    ],
+    "place": [
+     [
+      "Riverside, CA",
+      93
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Modern Austrian Literature. Journal of the International Arthur Schnitzler Research Association",
+     93
+    ],
+    "issue": [
+     "14: 3/4",
+     93
+    ],
+    "range": [
+     "357-360",
+     93
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig als Mittler in der europäischen Literatur. Zenta Maurina zum Gedächtnis",
+     95
+    ],
+    "year": [
+     "1978",
+     95
+    ],
+    "place": [
+     [
+      "Wien",
+      95
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Das Jüdische Echo. Zeitschrift für Kultur und Politik",
+     95
+    ],
+    "issue": [
+     "27:1",
+     95
+    ],
+    "range": [
+     "47-51",
+     95
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig: Bericht und Bekenntnis",
+     97
+    ],
+    "year": [
+     "1964",
+     97
+    ],
+    "place": [
+     [
+      "Tel-Aviv",
+      97
+     ]
+    ],
+    "publisher": [
+     [
+      "Edition “Olamenu”",
+      97
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Wiener Juden in der deutschen Literatur. Essays",
+     97
+    ],
+    "range": [
+     "19-30",
+     97
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig in Fredonia. Sozusagen ein (nachträgliches) Tagebuch einer Tagung",
+     99
+    ],
+    "year": [
+     "1981",
+     99
+    ],
+    "place": [
+     [
+      "Wien",
+      99
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Das jüdische Echo. Zeitschrift für Kultur und Politik",
+     99
+    ],
+    "issue": [
+     "30:1",
+     99
+    ],
+    "range": [
+     "98-100",
+     99
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "later",
+    "year": [
+     "2001",
+     99
+    ],
+    "place": [
+     [
+      "Wien",
+      99
+     ]
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig. Legenden [1979]",
+     101
+    ],
+    "year": [
+     "1979",
+     101
+    ],
+    "place": [
+     [
+      "Frankfurt am main",
+      101
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Frankfurter Allgemeine Zeitung",
+     101
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig. Literatur zur Zentenarfeier 1981",
+     103
+    ],
+    "year": [
+     "1982",
+     103
+    ],
+    "place": [
+     [
+      "Berlin",
+      103
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Zeitschrift für Deutsche Philologie",
+     103
+    ],
+    "issue": [
+     "101:4",
+     103
+    ],
+    "range": [
+     "583-592",
+     103
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig und Amerika",
+     105
+    ],
+    "year": [
+     "1956",
+     105
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Der große Europäer Stefan Zweig",
+     105
+    ],
+    "range": [
+     "190-196",
+     105
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig und Emile Verhaeren",
+     107
+    ],
+    "year": [
+     "1959",
+     107
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Stefan Zweig. Spiegelungen einer schöpferischen Persönlichkeit",
+     107
+    ],
+    "range": [
+     "24-(31)",
+     107
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweigs kulturelles Mittlertum: Ein jüdischer Charakterzug?",
+     109
+    ],
+    "year": [
+     "1982",
+     109
+    ],
+    "place": [
+     [
+      "Jerusalem",
+      109
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Bulletin des Leo Baeck Instituts",
+     109
+    ],
+    "issue": [
+     "63",
+     109
+    ],
+    "range": [
+     "(19)-31",
+     109
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweigs Lebensabend. Zum 75. Geburtstag des Dichters am 28. November",
+     111
+    ],
+    "year": [
+     "1956",
+     111
+    ],
+    "place": [
+     [
+      "Berlin",
+      111
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Deutsche Rundschau",
+     111
+    ],
+    "issue": [
+     "82:11",
+     111
+    ],
+    "range": [
+     "1195-1197",
+     111
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweigs Mittlerrolle",
+     113
+    ],
+    "year": [
+     "1991",
+     113
+    ],
+    "place": [
+     [
+      "Wien",
+      113
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Das jüdische Echo. Zeitschrift für Kultur und Politik",
+     113
+    ],
+    "issue": [
+     "40:2",
+     113
+    ],
+    "range": [
+     "206-212",
+     113
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Der tragische Lebensabend eines großen Europäers. Zu Stefan Zweigs Briefen aus dem Exil",
+     117
+    ],
+    "year": [
+     "1995",
+     117
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Stefan Zweig. Exil und Suche nach dem Weltfrieden",
+     117
+    ],
+    "range": [
+     "124-136",
+     117
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Worte zum Gedächtnis Stefan Zweigs",
+     119
+    ],
+    "year": [
+     "1961",
+     119
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Blätter der Internationalen Stefan-Zweig-Gesellschaft",
+     119
+    ],
+    "issue": [
+     "No. 11/12",
+     119
+    ],
+    "range": [
+     "10-12",
+     119
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Zweig, Stefan",
+     121
+    ],
+    "year": [
+     "1969",
+     121
+    ],
+    "place": [
+     [
+      "Tel Aviv",
+      121
+     ]
+    ],
+    "publisher": [
+     [
+      "Olamenu",
+      121
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Österreichische Juden in der Literatur. Ein bio-bibliographisches Lexikon",
+     121
+    ],
+    "range": [
+     "60-61",
+     121
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Le Médiateur",
+     125
+    ],
+    "language": [
+     "French",
+     "C"
+    ],
+    "in": [
+     "Europe. Revue littéraire mensuelle",
+     125
+    ],
+    "range": [
+     "(22)-30",
+     125
+    ],
+    "unsure": [
+     "issue"
+    ]
+   }
+  ],
+  "note": "Line 115 is an unpublished paper, left out. The 1953 article with McClain (line 47) stands only behind See, left out. Line 51 is an unpublished dissertation, kept. Volume translators (line 11) are not those of the introduction. Vol. numbers of multi-volume works taken as issue. No. 5 in line 125 read as number of the text."
+ },
+ {
+  "page": "4067",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Reading Stefan Zweig Again. The Austrian writer chronicled Europe's descent into madness. In a new age of nationalism, his work is more apt than ever",
+     1
+    ],
+    "year": [
+     "2017",
+     1
+    ],
+    "place": [
+     [
+      "Düsseldorf",
+      1
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Handelsblatt. Gobal",
+     1
+    ],
+    "unsure": [
+     "language"
+    ]
+   }
+  ],
+  "note": "The category says German, the title is English. '5 pages' is the length of the article, not entered as pages."
+ },
+ {
+  "page": "4729",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Shtīfān Sfāyk wa-«ʿĀlam al-ams»: baḥth ʿan ʿālam dhāba ka-mukaʿʿabāt thalj hashshah",
+     1
+    ],
+    "year": [
+     "2012",
+     1
+    ],
+    "place": [
+     [
+      "London",
+      1
+     ]
+    ],
+    "language": [
+     "Arabic",
+     "C"
+    ],
+    "in": [
+     "Al-Quds al-ʿarabī",
+     1
+    ],
+    "issue": [
+     "Vol. 24, No. 7230",
+     1
+    ],
+    "range": [
+     "10",
+     1
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Shtīfān Sfāyk : al-shiʿr waʾl-mawt",
+     11
+    ],
+    "year": [
+     "2013",
+     11
+    ],
+    "place": [
+     [
+      "London",
+      11
+     ]
+    ],
+    "language": [
+     "Arabic",
+     "C"
+    ],
+    "in": [
+     "Al-ʿArab",
+     11
+    ],
+    "issue": [
+     "No. 9277",
+     11
+    ],
+    "range": [
+     "15",
+     11
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "2548",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Adorables et nauséeuses viennoiseries",
+     3
+    ],
+    "year": [
+     "2013",
+     3
+    ],
+    "place": [
+     [
+      "Paris",
+      3
+     ]
+    ],
+    "language": [
+     "French",
+     "C"
+    ],
+    "in": [
+     "Le Magazine Littéraire",
+     3
+    ],
+    "issue": [
+     "No. 531",
+     3
+    ],
+    "range": [
+     "(69)-71",
+     3
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig en France: état des lieux d'un succès",
+     5
+    ],
+    "year": [
+     "2011",
+     5
+    ],
+    "language": [
+     "French",
+     "C"
+    ],
+    "in": [
+     "\"Ich liebte Frankreich wie eine zweite Heimat\". Neue Studien zu Stefan Zweig",
+     5
+    ],
+    "range": [
+     "21-26",
+     5
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig et Vienne",
+     7
+    ],
+    "year": [
+     "2000",
+     7
+    ],
+    "place": [
+     [
+      "Paris",
+      7
+     ]
+    ],
+    "publisher": [
+     [
+      "Éditions du Chêne - Hachette Livre",
+      7
+     ]
+    ],
+    "editor": [
+     [
+      "Laurence Basset",
+      7
+     ]
+    ],
+    "pages": [
+     "166/(2)p.",
+     7
+    ],
+    "language": [
+     "French",
+     "C"
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig und Wien",
+     28
+    ],
+    "year": [
+     "2000",
+     28
+    ],
+    "place": [
+     [
+      "Hildesheim",
+      28
+     ]
+    ],
+    "publisher": [
+     [
+      "Gerstenberg Verlag",
+      28
+     ]
+    ],
+    "translator": [
+     [
+      "Sylvia Strasser",
+      28
+     ]
+    ],
+    "pages": [
+     "166/(1)p.",
+     28
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "3743",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Can a Dope Become a Denker?",
+     1
+    ],
+    "year": [
+     "1944",
+     1
+    ],
+    "place": [
+     [
+      "New York",
+      1
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "Chess Review",
+     1
+    ],
+    "issue": [
+     "12:11",
+     1
+    ],
+    "range": [
+     "3-4",
+     1
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "later",
+    "year": [
+     "1963",
+     5
+    ],
+    "place": [
+     [
+      "New York",
+      5
+     ],
+     [
+      "London",
+      5
+     ]
+    ],
+    "publisher": [
+     [
+      "The Macmillan Company",
+      5
+     ],
+     [
+      "Collier-Macmillan Limited",
+      5
+     ]
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "later",
+    "year": [
+     "1969",
+     5
+    ],
+    "place": [
+     [
+      "New York",
+      5
+     ],
+     [
+      "London",
+      5
+     ]
+    ],
+    "publisher": [
+     [
+      "The Macmillan Company",
+      5
+     ],
+     [
+      "Collier Books",
+      5
+     ]
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "2458",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Cartas de Londres. X. Stefan Zweig",
+     1
+    ],
+    "year": [
+     "1942",
+     1
+    ],
+    "place": [
+     [
+      "Lisboa",
+      1
+     ]
+    ],
+    "language": [
+     "Portuguese",
+     "C"
+    ],
+    "in": [
+     "Seara Nova",
+     1
+    ],
+    "issue": [
+     "21:773",
+     1
+    ],
+    "range": [
+     "263-267",
+     1
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Cartas de Londres. XII. Apontamentos",
+     3
+    ],
+    "year": [
+     "1942",
+     3
+    ],
+    "place": [
+     [
+      "Lisboa",
+      3
+     ]
+    ],
+    "language": [
+     "Portuguese",
+     "C"
+    ],
+    "in": [
+     "Seara Nova",
+     3
+    ],
+    "issue": [
+     "21:788",
+     3
+    ],
+    "range": [
+     "179-181",
+     3
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "2606",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "'London' statt 'Salzburg'. Friederikes langer Schatten - eine Edition von Stefan Zweigs Briefen an seine zweite Frau Lotte",
+     1
+    ],
+    "year": [
+     "2013",
+     1
+    ],
+    "place": [
+     [
+      "Zürich",
+      1
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Neue Zürcher Zeitung",
+     1
+    ],
+    "issue": [
+     "No. 183",
+     1
+    ],
+    "range": [
+     "26",
+     1
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "6974",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Herausgeberschaften",
+     1
+    ],
+    "year": [
+     "2018",
+     1
+    ],
+    "place": [
+     [
+      "Berlin",
+      1
+     ],
+     [
+      "Boston",
+      1
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Stefan-Zweig-Handbuch",
+     1
+    ],
+    "range": [
+     "598-613",
+     1
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "6972",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Die Heilung durch den Geist. Mesmer, Mary Baker-Eddy, Freud (1931)",
+     1
+    ],
+    "year": [
+     "2018",
+     1
+    ],
+    "place": [
+     [
+      "Berlin",
+      1
+     ],
+     [
+      "Boston",
+      1
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Stefan-Zweig-Handbuch",
+     1
+    ],
+    "range": [
+     "497-505",
+     1
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Mythos",
+     3
+    ],
+    "year": [
+     "2018",
+     3
+    ],
+    "place": [
+     [
+      "Berlin",
+      3
+     ],
+     [
+      "Boston",
+      3
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Stefan-Zweig-Handbuch",
+     3
+    ],
+    "range": [
+     "641-649",
+     3
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Rezeption in der Belletristik",
+     5
+    ],
+    "year": [
+     "2018",
+     5
+    ],
+    "place": [
+     [
+      "Berlin",
+      5
+     ],
+     [
+      "Boston",
+      5
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Stefan-Zweig-Handbuch",
+     5
+    ],
+    "range": [
+     "846-858",
+     5
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "4606",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Qirāʾah fī kitāb: Stīfān Zfāyj.. ʿUnf al-diktātūriyyah",
+     1
+    ],
+    "year": [
+     "2013",
+     1
+    ],
+    "place": [
+     [
+      "Algeria",
+      1
+     ]
+    ],
+    "language": [
+     "Arabic",
+     "C"
+    ],
+    "in": [
+     "Al-Waṭan",
+     1
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "2501",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig",
+     1
+    ],
+    "year": [
+     "2007",
+     1
+    ],
+    "place": [
+     [
+      "New York",
+      1
+     ],
+     [
+      "London",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "W. W. Norton & Company",
+      1
+     ]
+    ],
+    "pages": [
+     "xxxii/876p.",
+     1
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "in": [
+     "Cultural Amnesia. Necessary Memories from History and the Arts",
+     1
+    ],
+    "range": [
+     "833-843",
+     1
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "2753",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Ecrivains dans la Grande Guerre. De Guillaume Apollinaire à Stefan Zweig",
+     1
+    ],
+    "year": [
+     "2012",
+     1
+    ],
+    "place": [
+     [
+      "Paris",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "L'Express Éditions",
+      1
+     ]
+    ],
+    "pages": [
+     "375/(2)p.",
+     1
+    ],
+    "language": [
+     "French",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "1657",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "La cittadella assediata",
+     1
+    ],
+    "year": [
+     "2009",
+     1
+    ],
+    "place": [
+     [
+      "Locarno",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "Armando Dadò Editore",
+      1
+     ]
+    ],
+    "translator": [
+     [
+      "Mattia Mantovani",
+      1
+     ]
+    ],
+    "editor": [
+     [
+      "Mattia Mantovani",
+      1
+     ]
+    ],
+    "language": [
+     "Italian",
+     "C"
+    ],
+    "in": [
+     "Sull'orlo dell'abisso. Diario di guerra in Svizzera",
+     1
+    ],
+    "range": [
+     "5-26",
+     1
+    ],
+    "unsure": [
+     "translator"
+    ]
+   }
+  ],
+  "note": "The translator is that of the volume, not of the foreword."
+ },
+ {
+  "page": "2202",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Histoire d'amours. A propos de 'La Confusion des sentiments' de Stefan Zweig",
+     1
+    ],
+    "language": [
+     "French",
+     "C"
+    ],
+    "in": [
+     "Austriaca. Cahiers universitaires d'information sur l'Autriche",
+     1
+    ],
+    "range": [
+     "(97)-102",
+     1
+    ],
+    "unsure": [
+     "issue"
+    ]
+   }
+  ],
+  "note": "No. 11 read as number of the text in the issue, could be the issue."
+ },
+ {
+  "page": "3718",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Schachnovelle",
+     1
+    ],
+    "year": [
+     "1974",
+     1
+    ],
+    "place": [
+     [
+      "München",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "Kindler Verlag",
+      1
+     ]
+    ],
+    "editor": [
+     [
+      "Manfred Kluge",
+      1
+     ],
+     [
+      "Rudolf Radler",
+      1
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Hauptwerke der deutschen Literatur. Darstellungen und Interpretationen",
+     1
+    ],
+    "range": [
+     "615-616",
+     1
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Schachnovelle",
+     3
+    ],
+    "year": [
+     "1972",
+     3
+    ],
+    "place": [
+     [
+      "Zürich",
+      3
+     ]
+    ],
+    "publisher": [
+     [
+      "Kindler Verlag",
+      3
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Kindlers Literatur-Lexikon",
+     3
+    ],
+    "issue": [
+     "Vol. 6",
+     3
+    ],
+    "range": [
+     "879-880",
+     3
+    ],
+    "unsure": [
+     "year",
+     "issue"
+    ]
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Schachnovelle",
+     5
+    ],
+    "year": [
+     "1984",
+     5
+    ],
+    "place": [
+     [
+      "Darmstadt",
+      5
+     ]
+    ],
+    "publisher": [
+     [
+      "Wissenschaftliche Buchgesellschaft",
+      5
+     ]
+    ],
+    "edition": [
+     "Special edition",
+     5
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Kindlers Literatur-Lexikon",
+     5
+    ],
+    "issue": [
+     "Vol. 11",
+     5
+    ],
+    "range": [
+     "8477",
+     5
+    ],
+    "unsure": [
+     "issue"
+    ]
+   }
+  ],
+  "note": "Year of the volume taken instead of the span 1965-1972. Vol. numbers belong to a multi-volume work."
+ },
+ {
+  "page": "2667",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Michael Sheffel und Stefan Zweig: Eine gute Verbindung",
+     1
+    ],
+    "year": [
+     "2013",
+     1
+    ],
+    "place": [
+     [
+      "Wuppertal",
+      1
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Westdeutsche Zeitung",
+     1
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "3237",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Die tschechische Rezeption deutscher Belletristik 1900-1945",
+     1
+    ],
+    "year": [
+     "2011",
+     1
+    ],
+    "place": [
+     [
+      "München",
+      1
+     ],
+     [
+      "Berlin",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "Otto Sagner Verlag",
+      1
+     ]
+    ],
+    "pages": [
+     "249/(1)p.",
+     1
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "2619",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig et l'Histoire: retour sur l'affaire Marie-Antoinette, de la narration à l'enquête",
+     1
+    ],
+    "year": [
+     "2011",
+     1
+    ],
+    "language": [
+     "French",
+     "C"
+    ],
+    "in": [
+     "\"Ich liebte Frankreich wie eine zweite Heimat\". Neue Studien zu Stefan Zweig",
+     1
+    ],
+    "range": [
+     "171-184",
+     1
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ }
+]

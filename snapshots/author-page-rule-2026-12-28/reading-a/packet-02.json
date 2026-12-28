@@ -1,0 +1,1051 @@
+[
+ {
+  "page": "2026",
+  "items": [],
+  "note": "Typescript leaves in an archive collection, read as unpublished, so no record"
+ },
+ {
+  "page": "2234",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Expressionismus: Manifeste und Dokumente zur deutschen Literatur 1910-1920",
+     1
+    ],
+    "year": [
+     "1982",
+     1
+    ],
+    "place": [
+     [
+      "Stuttgart",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "Metzler Verlag",
+      1
+     ]
+    ],
+    "editor": [
+     [
+      "Thomas Anz",
+      1
+     ],
+     [
+      "Michael Stark",
+      1
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "6706",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Verwirrung der Gefühle",
+     1
+    ],
+    "year": [
+     "1927",
+     1
+    ],
+    "place": [
+     [
+      "Berlin",
+      1
+     ],
+     [
+      "Stockholm",
+      1
+     ],
+     [
+      "Frankfurt am Main",
+      1
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Die neue Rundschau",
+     1
+    ],
+    "issue": [
+     "38:4",
+     1
+    ],
+    "range": [
+     "447-448",
+     1
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "later",
+    "year": [
+     "1981",
+     5
+    ],
+    "place": [
+     [
+      "Frankfurt am Main",
+      5
+     ]
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "later",
+    "year": [
+     "1968",
+     7
+    ],
+    "place": [
+     [
+      "München",
+      7
+     ],
+     [
+      "Wien",
+      7
+     ]
+    ],
+    "unsure": []
+   }
+  ],
+  "note": "[2] and [3] are numbered but stand under 'Reprinted in', so listed as later; [4] is the reviewed work"
+ },
+ {
+  "page": "3785",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "'Shakhmatnaia novella' Stefana Tsveiga",
+     1
+    ],
+    "year": [
+     "1968",
+     1
+    ],
+    "place": [
+     [
+      "Moskva",
+      1
+     ]
+    ],
+    "language": [
+     "Russian",
+     "C"
+    ],
+    "in": [
+     "Uchenye Zapiski",
+     1
+    ],
+    "issue": [
+     "220:11",
+     1
+    ],
+    "range": [
+     "61-69",
+     1
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "2407",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Les Pendus de Victor Hugo. Scènes de la vie d'un éditeur",
+     1
+    ],
+    "year": [
+     "1994",
+     1
+    ],
+    "place": [
+     [
+      "Paris",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "Librairie Arthème Fayard",
+      1
+     ]
+    ],
+    "language": [
+     "French",
+     "C"
+    ],
+    "unsure": [
+     "range"
+    ]
+   },
+   {
+    "kind": "later",
+    "year": [
+     "1994",
+     3
+    ],
+    "place": [
+     [
+      "Paris",
+      3
+     ]
+    ],
+    "publisher": [
+     [
+      "Librairie Arthème Fayard",
+      3
+     ]
+    ],
+    "unsure": []
+   }
+  ],
+  "note": "Book described with one chapter and its pages; the chapter pages are not taken as range"
+ },
+ {
+  "page": "2136",
+  "items": [],
+  "note": "Theatre performance, no publication"
+ },
+ {
+  "page": "2414",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig. Le dernier des cachalots",
+     1
+    ],
+    "year": [
+     "1998",
+     1
+    ],
+    "place": [
+     [
+      "Paris",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "le cherche midi éditeur",
+      1
+     ]
+    ],
+    "language": [
+     "French",
+     "C"
+    ],
+    "in": [
+     "Sur la planète des sentiments. Portraits littéraires (d' Emmanuel Berl à Stefan Zweig)",
+     1
+    ],
+    "range": [
+     "214-(217)",
+     1
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Les tourments d'un joueur d'échecs",
+     3
+    ],
+    "year": [
+     "1981",
+     3
+    ],
+    "place": [
+     [
+      "Paris",
+      3
+     ]
+    ],
+    "language": [
+     "French",
+     "C"
+    ],
+    "in": [
+     "Le Monde",
+     3
+    ],
+    "range": [
+     "18",
+     3
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "2634",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Das Ende der Missachtung. Karl Müller stellt 'neue Forschung' über Stefan Zweig vor",
+     1
+    ],
+    "year": [
+     "2013",
+     1
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "issue": [
+     "No. 8",
+     1
+    ],
+    "unsure": [
+     "in"
+    ]
+   }
+  ],
+  "note": "The journal is named only through its web address"
+ },
+ {
+  "page": "2405",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig, l'écartelé",
+     1
+    ],
+    "year": [
+     "2005",
+     1
+    ],
+    "place": [
+     [
+      "Paris",
+      1
+     ]
+    ],
+    "language": [
+     "French",
+     "C"
+    ],
+    "in": [
+     "L'Avant-scène théâtre",
+     1
+    ],
+    "issue": [
+     "No. 1190",
+     1
+    ],
+    "range": [
+     "65-66",
+     1
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "7018",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Dernières nouvelles de Vienne",
+     1
+    ],
+    "year": [
+     "2012",
+     1
+    ],
+    "place": [
+     [
+      "Paris",
+      1
+     ]
+    ],
+    "language": [
+     "French",
+     "C"
+    ],
+    "in": [
+     "Stefan Zweig / Magazine Littéraire",
+     1
+    ],
+    "range": [
+     "51-58",
+     1
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "1647",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig in Slowenien",
+     1
+    ],
+    "year": [
+     "1993",
+     1
+    ],
+    "place": [
+     [
+      "Maribor",
+      1
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Znanstvena revija",
+     1
+    ],
+    "issue": [
+     "5:1",
+     1
+    ],
+    "range": [
+     "125-128",
+     1
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "1626",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Yiben xu",
+     1
+    ],
+    "year": [
+     "1983",
+     1
+    ],
+    "place": [
+     [
+      "Fuzhou",
+      1
+     ]
+    ],
+    "language": [
+     "Chinese",
+     "C"
+    ],
+    "in": [
+     "Ba'erzhake zhuan",
+     1
+    ],
+    "range": [
+     "1-6",
+     1
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "5912",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Nada Khaled's Reviews: Arbaʿ wa-ʿishrūn sāʿah min ḥayāt imraʾah",
+     1
+    ],
+    "year": [
+     "2018",
+     1
+    ],
+    "place": [
+     [
+      "San Francisco",
+      1
+     ]
+    ],
+    "language": [
+     "Arabic",
+     "C"
+    ],
+    "in": [
+     "Goodreads",
+     1
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "2947",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig's Concept of Brazil in the Context of German-Jewish Emigration",
+     3
+    ],
+    "year": [
+     "2014",
+     3
+    ],
+    "place": [
+     [
+      "Rochester, NY",
+      3
+     ]
+    ],
+    "language": [
+     "English",
+     1
+    ],
+    "in": [
+     "Stefan Zweig and World Literature",
+     3
+    ],
+    "range": [
+     "(191)-212",
+     3
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "'Die Entscheidung, ob der Schriftsteller sein Judentum zum Ausdruck brachte oder nicht, müssen wir dem obersten Richter überlassen' - Stefan Zweig und die jüdische Gemeinschaft Brasiliens",
+     7
+    ],
+    "year": [
+     "2017",
+     7
+    ],
+    "place": [
+     [
+      "Würzburg",
+      7
+     ]
+    ],
+    "language": [
+     "German",
+     5
+    ],
+    "in": [
+     "Stefan Zweig - Jüdische Relationen. Studien zu Werk und Biographie",
+     7
+    ],
+    "range": [
+     "189-219",
+     7
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "'Erwarten Sie nichts mehr von Österreich\". Stefan Zweig und die österreichischen Schriftsteller im Exil",
+     9
+    ],
+    "year": [
+     "2014",
+     9
+    ],
+    "place": [
+     [
+      "Wien",
+      9
+     ]
+    ],
+    "language": [
+     "German",
+     5
+    ],
+    "in": [
+     "Stefan Zweig - Abschied von Europa",
+     9
+    ],
+    "range": [
+     "79-89",
+     9
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Literatur des Exils",
+     11
+    ],
+    "year": [
+     "2018",
+     11
+    ],
+    "place": [
+     [
+      "Berlin",
+      11
+     ],
+     [
+      "Boston",
+      11
+     ]
+    ],
+    "language": [
+     "German",
+     5
+    ],
+    "in": [
+     "Stefan-Zweig-Handbuch",
+     11
+    ],
+    "range": [
+     "86-102",
+     11
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "4727",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Ḥaythu hunālika dāʾiman ayādin khafiyyah tuḥarrikunā .. al-ḥayāt tushbih ruqʿat al-shaṭranj",
+     1
+    ],
+    "year": [
+     "2017",
+     1
+    ],
+    "place": [
+     [
+      "Baghdad",
+      1
+     ]
+    ],
+    "language": [
+     "Arabic",
+     "C"
+    ],
+    "in": [
+     "Awrāq",
+     1
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "5963",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Ghaida Elsawy's Reviews: Al-Khawf",
+     1
+    ],
+    "year": [
+     "2018",
+     1
+    ],
+    "place": [
+     [
+      "San Francisco",
+      1
+     ]
+    ],
+    "language": [
+     "Arabic",
+     "C"
+    ],
+    "in": [
+     "Goodreads",
+     1
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "6579",
+  "items": [],
+  "note": "Reference to another page only"
+ },
+ {
+  "page": "2201",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Amok à Goa",
+     1
+    ],
+    "year": [
+     "1992",
+     1
+    ],
+    "language": [
+     "French",
+     "C"
+    ],
+    "in": [
+     "Austriaca. Cahiers universitaires d'information sur l'Autriche",
+     1
+    ],
+    "issue": [
+     "17:34",
+     1
+    ],
+    "range": [
+     "(91)-95",
+     1
+    ],
+    "unsure": [
+     "place",
+     "publisher"
+    ]
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Du bon usage de l'exotisme",
+     3
+    ],
+    "year": [
+     "1993",
+     3
+    ],
+    "place": [
+     [
+      "Paris",
+      3
+     ]
+    ],
+    "language": [
+     "French",
+     "C"
+    ],
+    "in": [
+     "Der Amokläufer . Amok",
+     3
+    ],
+    "range": [
+     "(5)-11",
+     3
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "La dernière suite brésilienne",
+     5
+    ],
+    "year": [
+     "2013",
+     5
+    ],
+    "place": [
+     [
+      "Paris",
+      5
+     ]
+    ],
+    "language": [
+     "French",
+     "C"
+    ],
+    "in": [
+     "Le Magazine Littéraire",
+     5
+    ],
+    "issue": [
+     "No. 531",
+     5
+    ],
+    "range": [
+     "78-79",
+     5
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Lettres dans la mêlée",
+     7
+    ],
+    "year": [
+     "1995",
+     7
+    ],
+    "place": [
+     [
+      "Paris",
+      7
+     ]
+    ],
+    "language": [
+     "French",
+     "C"
+    ],
+    "in": [
+     "Europe. Revue littéraire mensuelle",
+     7
+    ],
+    "issue": [
+     "73:794/795",
+     7
+    ],
+    "range": [
+     "(112)-121",
+     7
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Préface",
+     9
+    ],
+    "year": [
+     "1995",
+     9
+    ],
+    "place": [
+     [
+      "Paris",
+      9
+     ]
+    ],
+    "language": [
+     "French",
+     "C"
+    ],
+    "in": [
+     "Romans, nouvelles, théâtre",
+     9
+    ],
+    "range": [
+     "(1029)-1032",
+     9
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Préface",
+     11
+    ],
+    "year": [
+     "1991",
+     11
+    ],
+    "place": [
+     [
+      "Paris",
+      11
+     ]
+    ],
+    "publisher": [
+     [
+      "Librairie Générale Francaise",
+      11
+     ]
+    ],
+    "translator": [
+     [
+      "Jacqueline Des Gouttes",
+      11
+     ]
+    ],
+    "language": [
+     "French",
+     "C"
+    ],
+    "in": [
+     "Le Joueur d'échecs",
+     11
+    ],
+    "range": [
+     "5-(9)",
+     11
+    ],
+    "unsure": [
+     "translator"
+    ]
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Préface: Le conteur de charme est un Viennois",
+     13
+    ],
+    "year": [
+     "1991",
+     13
+    ],
+    "place": [
+     [
+      "Paris",
+      13
+     ]
+    ],
+    "language": [
+     "French",
+     "C"
+    ],
+    "in": [
+     "Romans et nouvelles",
+     13
+    ],
+    "range": [
+     "(5)-38",
+     13
+    ],
+    "unsure": []
+   }
+  ],
+  "note": "Line 1: the bracket after the journal names a university instead of a place. Line 11: the translator belongs to the volume, not to the preface"
+ },
+ {
+  "page": "2122",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Neun Baumeister unserer Welt. Zur Neuausgabe Zweigscher Biographien",
+     1
+    ],
+    "year": [
+     "1952",
+     1
+    ],
+    "place": [
+     [
+      "Köln",
+      1
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "in": [
+     "Kölner Stadt-Anzeiger",
+     1
+    ],
+    "issue": [
+     "No. 197",
+     1
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "2343",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Tsvayg",
+     1
+    ],
+    "year": [
+     "1929",
+     1
+    ],
+    "place": [
+     [
+      "Kiïv/Kiev",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "Vidavnitstvo \"Siaivo\"",
+      1
+     ]
+    ],
+    "translator": [
+     [
+      "Osval'd Burgardt",
+      1
+     ]
+    ],
+    "editor": [
+     [
+      "Galini Iag",
+      1
+     ]
+    ],
+    "pages": [
+     "249p.",
+     1
+    ],
+    "language": [
+     "Ukrainian",
+     "C"
+    ],
+    "in": [
+     "Noveli",
+     1
+    ],
+    "range": [
+     "5-14",
+     1
+    ],
+    "unsure": [
+     "translator",
+     "place"
+    ]
+   }
+  ],
+  "note": "Translator belongs to the volume, not to the introduction; the place is one city in two spellings"
+ }
+]

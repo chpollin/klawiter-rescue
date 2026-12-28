@@ -1,5 +1,6 @@
 """The comparison must find the defects known from reading, and only those."""
 
+import json
 import sys
 from pathlib import Path
 
@@ -61,3 +62,25 @@ def test_a_value_must_stand_in_the_cited_line():
 def test_wilson_interval_stays_open_at_zero_errors():
     low, high = gs.wilson(0, 150)
     assert low == 0.0 and 0.02 < high < 0.03
+
+
+def test_the_layer_comparison_reports_what_only_one_side_has(tmp_path):
+    publication = {
+        "id": "klawiter:publication/7-1960-a",
+        "title": "Souvenirs",
+        "yearRaw": "1960",
+        "places": ["Paris"],
+        "container": {"title": "Revue", "issue": "13:3", "pages": "141-148"},
+    }
+    (tmp_path / "7.json").write_text(json.dumps({"publications": [publication]}))
+    item = {"kind": "record", "title": ["Souvenirs", 1], "year": ["1960", 1]}
+    item |= {"in": ["Revue", 1], "issue": ["13:3", 1], "range": ["141-149", 1]}
+    other = {"kind": "record", "title": ["Freud", 2], "year": ["1961", 2]}
+    a, b = ({"7": {"items": items}} for items in ([item, other], [item, other]))
+    found = gs.compare_layer(["7"], a, b, tmp_path)
+    assert found["counts"] == {"readA": 2, "readB": 2, "pairedA": 1, "pairedB": 1} | {
+        "data": 1
+    }
+    assert found["fields"]["issue"] == {"same": 1}
+    assert found["fields"]["range"] == {"different": 1}
+    assert [c["reader"] for c in found["cases"] if "notInData" in c] == ["A", "B"]

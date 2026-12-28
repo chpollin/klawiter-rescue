@@ -195,6 +195,8 @@ Enrichment values reach the record through a repair. A value that arrived as a L
 
 ### What the layer does not assert
 
+An author page without publication headings lists what one person wrote as plain citations. `lib/citations.py` reads each of them as a publication of its own, with the title, the journal or volume it stands in, issue, pages, year and place. A citation of a volume that has its own wiki page often names no year or place there. Such a value stays a gap in the citation and is not copied from the page of the volume. Works that a review discusses, reprints introduced by a note and pages that only refer to another page give no publication. Undated citations are counted under `undated` in the publication identifier. The rule and its measurement on pages it was not written with are recorded in the [snapshot of 28 December 2026](../snapshots/author-page-rule-2026-12-28/report.md).
+
 An author page can carry an explicitly delimited thesis citation even when the source has no publication heading. The bounded rule reads the quoted first title, university, explicit PhD year and printed extent as one publication. Page 4133 keeps the author's page title and carries an independent dissertation with exact value spans. The university is recorded in the existing source note. It supplies neither a publication place nor a publisher.
 
 The publications listed on one page share that source page, and on an author page they share the author. No translation, edition or work relation between them is asserted here, because the source establishes none. A relation of that kind needs review evidence and belongs in the reconciliation layer.

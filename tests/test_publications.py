@@ -737,3 +737,27 @@ def test_translation_credit_can_name_the_intermediary_edition() -> None:
         span = spans[part]
         assert displayed[span["textStart"] : span["textEnd"]] == span["value"]
         assert span["value"] == publication["credits"][0][part]
+
+
+def test_a_contents_list_on_an_author_page_belongs_to_the_citation_before_it() -> None:
+    listing = (
+        "'''Contents:'''\n<lst type=bracket start=1>\n{}, pp. 7-10\n</lst>\n</div>\n"
+    )
+    text = (
+        "<lst type=bracket start=1>\n"
+        "''Licht aus Ost und West''. 12p. Salzburg: Selbstverlag, 1931\n</lst>\n"
+        '<div class="indent1">\n'
+        + listing.format("Vorwort")
+        + "<lst type=bracket start=2>\n"
+        "''Inventory Zweig Addendum''. 56 typed pages. Reed Library, 2010\n</lst>\n"
+        '<div class="indent1">\n' + listing.format("Essays")
+    )
+    layer = build_page_publications(
+        page_id=1,
+        text=text,
+        page_title="Zweig, Friderike Maria",
+        categories=["Secondary Literature / Authors (German)"],
+        attested_places={"Salzburg"},
+    )
+    (book,) = layer["publications"]
+    assert [item["title"] for item in book["contributions"]] == ["Vorwort"]

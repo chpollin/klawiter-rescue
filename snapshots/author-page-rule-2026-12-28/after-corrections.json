@@ -1,0 +1,2027 @@
+{
+ "shares": {
+  "wrongValues": [
+   0.0043,
+   0.0009,
+   0.007
+  ],
+  "missingValues": [
+   0.0375,
+   0.0163,
+   0.0599
+  ],
+  "missingPublications": [
+   0.0686,
+   0.0296,
+   0.1064
+  ]
+ },
+ "counts": {
+  "readA": 240,
+  "pairedA": 224,
+  "readB": 241,
+  "pairedB": 224,
+  "data": 227
+ },
+ "fields": {
+  "title": {
+   "same": 223,
+   "wording": 1
+  },
+  "year": {
+   "same": 222,
+   "both-empty": 2
+  },
+  "place": {
+   "same": 192,
+   "missing": 11,
+   "both-empty": 21
+  },
+  "publisher": {
+   "both-empty": 158,
+   "same": 60,
+   "missing": 5,
+   "wording": 1
+  },
+  "translator": {
+   "both-empty": 212,
+   "same": 9,
+   "missing": 2,
+   "extra": 1
+  },
+  "editor": {
+   "both-empty": 191,
+   "missing": 2,
+   "wording": 2,
+   "same": 26,
+   "different": 1,
+   "incomplete": 1,
+   "readers-disagree": 1
+  },
+  "edition": {
+   "both-empty": 220,
+   "missing": 4
+  },
+  "pages": {
+   "both-empty": 208,
+   "same": 15,
+   "readers-disagree": 1
+  },
+  "language": {
+   "same": 205,
+   "missing": 19
+  },
+  "in": {
+   "same": 192,
+   "both-empty": 27,
+   "wording": 2,
+   "missing": 3
+  },
+  "issue": {
+   "both-empty": 148,
+   "same": 68,
+   "extra": 2,
+   "missing": 2,
+   "readers-disagree": 3,
+   "different": 1
+  },
+  "range": {
+   "same": 155,
+   "both-empty": 62,
+   "missing": 5,
+   "wording": 1,
+   "different": 1
+  }
+ },
+ "cases": [
+  {
+   "page": "1636",
+   "id": "klawiter:publication/1636-1965-a",
+   "field": "language",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "Croatian"
+   ],
+   "B": [
+    "Croatian"
+   ]
+  },
+  {
+   "page": "1636",
+   "id": "klawiter:publication/1636-1955-a",
+   "field": "language",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "Croatian"
+   ],
+   "B": [
+    "Croatian"
+   ]
+  },
+  {
+   "page": "1637",
+   "id": "klawiter:publication/1637-1996-a",
+   "field": "place",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "Zagreb",
+    "Šibenik"
+   ],
+   "B": [
+    "Zagreb",
+    "Šibenik"
+   ]
+  },
+  {
+   "page": "1637",
+   "id": "klawiter:publication/1637-1996-a",
+   "field": "publisher",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "Austrijski kulturni institut / Österreichisches Kulturinstitut",
+    "Gradska knijžnica “Juraj Šižgorić” / Stadtbibliothek “Juraj Šižgorić”"
+   ],
+   "B": [
+    "Austrijski kulturni institut / Österreichisches Kulturinstitut",
+    "Gradska knijžnica “Juraj Šižgorić” / Stadtbibliothek “Juraj Šižgorić”"
+   ]
+  },
+  {
+   "page": "1637",
+   "id": "klawiter:publication/1637-1996-a",
+   "field": "translator",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "Marijana Cvitanovič"
+   ],
+   "B": [
+    "Marijana Cvitanovič"
+   ]
+  },
+  {
+   "page": "1637",
+   "id": "klawiter:publication/1637-1996-a",
+   "field": "issue",
+   "verdict": "extra",
+   "data": [
+    "No. 2"
+   ],
+   "A": [],
+   "B": []
+  },
+  {
+   "page": "1647",
+   "id": "klawiter:publication/1647-1993-a",
+   "field": "place",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "Maribor"
+   ],
+   "B": [
+    "Maribor"
+   ]
+  },
+  {
+   "page": "1653",
+   "id": "klawiter:publication/1653-1995-a",
+   "field": "issue",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "16"
+   ],
+   "B": [
+    "16"
+   ]
+  },
+  {
+   "page": "1657",
+   "id": "klawiter:publication/1657-2009-a",
+   "field": "editor",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "Mattia Mantovani"
+   ],
+   "B": [
+    "Mattia Mantovani"
+   ]
+  },
+  {
+   "page": "2172",
+   "id": "klawiter:publication/2172-1981-a",
+   "field": "publisher",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "University of California Los Angeles"
+   ],
+   "B": [
+    "University of California Los Angeles"
+   ]
+  },
+  {
+   "page": "2208",
+   "reader": "A",
+   "notInData": {
+    "title": [
+     "Stefan Zweig as a Mediator in Modern European Literature"
+    ],
+    "year": [
+     "1952"
+    ],
+    "place": [],
+    "publisher": [
+     "Harvard University"
+    ],
+    "translator": [],
+    "editor": [],
+    "edition": [],
+    "pages": [
+     "349p."
+    ],
+    "language": [
+     "English"
+    ],
+    "in": [],
+    "issue": [],
+    "range": []
+   }
+  },
+  {
+   "page": "2208",
+   "reader": "A",
+   "notInData": {
+    "title": [
+     "Stefan Zweig, The European and the Jew"
+    ],
+    "year": [
+     "1982"
+    ],
+    "place": [
+     "London"
+    ],
+    "publisher": [],
+    "translator": [],
+    "editor": [],
+    "edition": [],
+    "pages": [],
+    "language": [
+     "English"
+    ],
+    "in": [
+     "Year Book"
+    ],
+    "issue": [
+     "XXVII"
+    ],
+    "range": [
+     "323-336"
+    ]
+   }
+  },
+  {
+   "page": "2208",
+   "reader": "A",
+   "notInData": {
+    "title": [
+     "Stefan Zweig (28 November 1881 - 22 February 1942)"
+    ],
+    "year": [
+     "1992"
+    ],
+    "place": [
+     "Detroit MI",
+     "London"
+    ],
+    "publisher": [
+     "Gale Research Incorporated"
+    ],
+    "translator": [],
+    "editor": [
+     "Wolfgang D. Elfe",
+     "James Hardin"
+    ],
+    "edition": [],
+    "pages": [],
+    "language": [
+     "English"
+    ],
+    "in": [
+     "Twentieth-Century German Dramatists, 1889-1918"
+    ],
+    "issue": [],
+    "range": [
+     "270-281"
+    ]
+   }
+  },
+  {
+   "page": "2208",
+   "reader": "A",
+   "notInData": {
+    "title": [
+     "Der farbenvolle Untergang. Österreichisches Lesebuch"
+    ],
+    "year": [
+     "1971"
+    ],
+    "place": [
+     "Englewood Cliffs, NJ"
+    ],
+    "publisher": [
+     "Prentice-Hall, Inc."
+    ],
+    "translator": [],
+    "editor": [],
+    "edition": [],
+    "pages": [
+     "xii/308p."
+    ],
+    "language": [
+     "German"
+    ],
+    "in": [],
+    "issue": [],
+    "range": []
+   }
+  },
+  {
+   "page": "2208",
+   "reader": "A",
+   "notInData": {
+    "title": [
+     "Le Médiateur"
+    ],
+    "year": [],
+    "place": [],
+    "publisher": [],
+    "translator": [],
+    "editor": [],
+    "edition": [],
+    "pages": [],
+    "language": [
+     "French"
+    ],
+    "in": [
+     "Europe. Revue littéraire mensuelle"
+    ],
+    "issue": [],
+    "range": [
+     "(22)-30"
+    ]
+   }
+  },
+  {
+   "page": "2208",
+   "reader": "B",
+   "notInData": {
+    "title": [
+     "Stefan Zweig as a Mediator in Modern European Literature"
+    ],
+    "year": [
+     "1952"
+    ],
+    "place": [],
+    "publisher": [
+     "Harvard University"
+    ],
+    "translator": [],
+    "editor": [],
+    "edition": [],
+    "pages": [
+     "349p."
+    ],
+    "language": [
+     "English"
+    ],
+    "in": [],
+    "issue": [],
+    "range": []
+   }
+  },
+  {
+   "page": "2208",
+   "reader": "B",
+   "notInData": {
+    "title": [
+     "Stefan Zweig, The European and the Jew"
+    ],
+    "year": [
+     "1982"
+    ],
+    "place": [
+     "London"
+    ],
+    "publisher": [],
+    "translator": [],
+    "editor": [],
+    "edition": [],
+    "pages": [],
+    "language": [
+     "English"
+    ],
+    "in": [
+     "Year Book"
+    ],
+    "issue": [
+     "XXVII"
+    ],
+    "range": [
+     "323-336"
+    ]
+   }
+  },
+  {
+   "page": "2208",
+   "reader": "B",
+   "notInData": {
+    "title": [
+     "Stefan Zweig (28 November 1881 - 22 February 1942)"
+    ],
+    "year": [
+     "1992"
+    ],
+    "place": [
+     "Detroit MI",
+     "London"
+    ],
+    "publisher": [
+     "Gale Research Incorporated"
+    ],
+    "translator": [],
+    "editor": [
+     "Wolfgang D. Elfe",
+     "James Hardin"
+    ],
+    "edition": [],
+    "pages": [],
+    "language": [
+     "English"
+    ],
+    "in": [
+     "Twentieth-Century German Dramatists, 1889-1918"
+    ],
+    "issue": [],
+    "range": [
+     "270-281"
+    ]
+   }
+  },
+  {
+   "page": "2208",
+   "reader": "B",
+   "notInData": {
+    "title": [
+     "Der farbenvolle Untergang. Österreichisches Lesebuch"
+    ],
+    "year": [
+     "1971"
+    ],
+    "place": [
+     "Englewood Cliffs, NJ"
+    ],
+    "publisher": [
+     "Prentice-Hall, Inc."
+    ],
+    "translator": [],
+    "editor": [],
+    "edition": [],
+    "pages": [
+     "xii/308p."
+    ],
+    "language": [
+     "German"
+    ],
+    "in": [],
+    "issue": [],
+    "range": []
+   }
+  },
+  {
+   "page": "2208",
+   "reader": "B",
+   "notInData": {
+    "title": [
+     "Le Médiateur"
+    ],
+    "year": [],
+    "place": [],
+    "publisher": [],
+    "translator": [],
+    "editor": [],
+    "edition": [],
+    "pages": [],
+    "language": [
+     "French"
+    ],
+    "in": [
+     "Europe. Revue littéraire mensuelle"
+    ],
+    "issue": [],
+    "range": [
+     "(22)-30"
+    ]
+   }
+  },
+  {
+   "page": "2208",
+   "notReadBy": [
+    "A",
+    "B"
+   ],
+   "data": {
+    "id": "klawiter:publication/2208-undated-a",
+    "title": [
+     "Le Médiateur"
+    ],
+    "year": [],
+    "place": [],
+    "publisher": [],
+    "edition": [],
+    "pages": [],
+    "language": [
+     "German"
+    ],
+    "translator": [],
+    "editor": [],
+    "in": [
+     "Europe. Revue littéraire mensuelle"
+    ],
+    "issue": [],
+    "range": [
+     "(22)-30"
+    ]
+   }
+  },
+  {
+   "page": "2208",
+   "id": "klawiter:publication/2208-1960-a",
+   "field": "edition",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "Paperback edition"
+   ],
+   "B": [
+    "Paperback edition"
+   ]
+  },
+  {
+   "page": "2208",
+   "id": "klawiter:publication/2208-1954-b",
+   "field": "translator",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "Harry Zohn"
+   ],
+   "B": [
+    "Harry Zohn"
+   ]
+  },
+  {
+   "page": "2208",
+   "id": "klawiter:publication/2208-1952-a",
+   "field": "translator",
+   "verdict": "extra",
+   "data": [
+    "Friderike Maria Zweig"
+   ],
+   "A": [],
+   "B": []
+  },
+  {
+   "page": "2208",
+   "id": "klawiter:publication/2208-1959-a",
+   "field": "place",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "Johannesburg, South Africa"
+   ],
+   "B": [
+    "Johannesburg, South Africa"
+   ]
+  },
+  {
+   "page": "2208",
+   "id": "klawiter:publication/2208-1989-b",
+   "field": "place",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "Oxford,UK",
+    "Cambridge,MA",
+    "New York,NY"
+   ],
+   "B": [
+    "Oxford,UK",
+    "Cambridge,MA",
+    "New York,NY"
+   ]
+  },
+  {
+   "page": "2208",
+   "id": "klawiter:publication/2208-1989-b",
+   "field": "publisher",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "Blackwell Reference"
+   ],
+   "B": [
+    "Blackwell Reference"
+   ]
+  },
+  {
+   "page": "2208",
+   "id": "klawiter:publication/2208-1984-a",
+   "field": "editor",
+   "verdict": "different",
+   "data": [
+    "Frank N. MaGill",
+    "Philip K. Jason"
+   ],
+   "A": [
+    "Frank N. MaGill"
+   ],
+   "B": [
+    "Frank N. MaGill"
+   ]
+  },
+  {
+   "page": "2208",
+   "id": "klawiter:publication/2208-1971-b",
+   "field": "place",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "Jerusalem",
+    "New York, NY"
+   ],
+   "B": [
+    "Jerusalem",
+    "New York, NY"
+   ]
+  },
+  {
+   "page": "2208",
+   "id": "klawiter:publication/2208-1971-b",
+   "field": "publisher",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "Encyclopedia Judaica",
+    "Macmillan Publishers"
+   ],
+   "B": [
+    "Encyclopedia Judaica",
+    "Macmillan Publishers"
+   ]
+  },
+  {
+   "page": "2208",
+   "id": "klawiter:publication/2208-1971-b",
+   "field": "range",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "1248-1249"
+   ],
+   "B": [
+    "1248-1249"
+   ]
+  },
+  {
+   "page": "2208",
+   "id": "klawiter:publication/2208-1984-b",
+   "field": "editor",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "Leonard S. Klein"
+   ],
+   "B": [
+    "Leonard S. Klein"
+   ]
+  },
+  {
+   "page": "2208",
+   "id": "klawiter:publication/2208-1984-b",
+   "field": "edition",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "Revised edition"
+   ],
+   "B": [
+    "Revised edition"
+   ]
+  },
+  {
+   "page": "2208",
+   "id": "klawiter:publication/2208-1952-b",
+   "field": "place",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "Oxford. England"
+   ],
+   "B": [
+    "Oxford. England"
+   ]
+  },
+  {
+   "page": "2208",
+   "id": "klawiter:publication/2208-1952-c",
+   "field": "place",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "Appleton, WI"
+   ],
+   "B": [
+    "Appleton, WI"
+   ]
+  },
+  {
+   "page": "2208",
+   "id": "klawiter:publication/2208-1989-d",
+   "field": "issue",
+   "verdict": "readers-disagree",
+   "data": [],
+   "A": [
+    "Band 2"
+   ],
+   "B": []
+  },
+  {
+   "page": "2208",
+   "id": "klawiter:publication/2208-1994-a",
+   "field": "editor",
+   "verdict": "incomplete",
+   "data": [
+    "John M Spalek"
+   ],
+   "A": [
+    "John M Spalek",
+    "Konrad Feilchenfeldt",
+    "Sandra Hawrylchak"
+   ],
+   "B": [
+    "John M Spalek",
+    "Konrad Feilchenfeldt",
+    "Sandra Hawrylchak"
+   ]
+  },
+  {
+   "page": "2208",
+   "id": "klawiter:publication/2208-1994-a",
+   "field": "issue",
+   "verdict": "readers-disagree",
+   "data": [],
+   "A": [
+    "Band 4"
+   ],
+   "B": []
+  },
+  {
+   "page": "2208",
+   "id": "klawiter:publication/2208-1981-e",
+   "field": "place",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "Riverside, CA"
+   ],
+   "B": [
+    "Riverside, CA"
+   ]
+  },
+  {
+   "page": "2208",
+   "id": "klawiter:publication/2208-1981-f",
+   "field": "place",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "Wien"
+   ],
+   "B": [
+    "Wien"
+   ]
+  },
+  {
+   "page": "2208",
+   "id": "klawiter:publication/2208-1982-c",
+   "field": "issue",
+   "verdict": "different",
+   "data": [
+    "No. 3"
+   ],
+   "A": [
+    "63"
+   ],
+   "B": [
+    "63"
+   ]
+  },
+  {
+   "page": "2286",
+   "reader": "A",
+   "notInData": {
+    "title": [
+     "Brief an den toten Freund, Wien, im Januar 1951"
+    ],
+    "year": [
+     "1952"
+    ],
+    "place": [
+     "Salzburg"
+    ],
+    "publisher": [
+     "Otto Müller Verlag"
+    ],
+    "translator": [],
+    "editor": [],
+    "edition": [],
+    "pages": [],
+    "language": [
+     "German"
+    ],
+    "in": [
+     "Briefe in das Jenseits. Erzählung"
+    ],
+    "issue": [],
+    "range": [
+     "60-63"
+    ]
+   }
+  },
+  {
+   "page": "2286",
+   "reader": "A",
+   "notInData": {
+    "title": [
+     "Persönliches über Stefan Zweig"
+    ],
+    "year": [
+     "1962"
+    ],
+    "place": [
+     "Wien"
+    ],
+    "publisher": [
+     "Verlag des Bundesgymnasiums Wien IX"
+    ],
+    "translator": [],
+    "editor": [
+     "Hans Zwölfer"
+    ],
+    "edition": [],
+    "pages": [],
+    "language": [
+     "German"
+    ],
+    "in": [
+     "Jahresbericht des Bundesgymnasiums Wien IX (Wasagymnasium) über das Schuljahr 1961/62"
+    ],
+    "issue": [],
+    "range": [
+     "5-7"
+    ]
+   }
+  },
+  {
+   "page": "2286",
+   "reader": "A",
+   "notInData": {
+    "title": [
+     "Stefan Zweig [Fragment aus einem größeren Werk über Stefan Zweig]"
+    ],
+    "year": [
+     "1943"
+    ],
+    "place": [
+     "London"
+    ],
+    "publisher": [],
+    "translator": [],
+    "editor": [],
+    "edition": [],
+    "pages": [],
+    "language": [
+     "German"
+    ],
+    "in": [
+     "Stefan Zweig. Sonderpublikation der Funktionärblätter des Free Austrian Movement aus Anlaß des 62. Geburtstages des Dichters"
+    ],
+    "issue": [],
+    "range": [
+     "2-6"
+    ]
+   }
+  },
+  {
+   "page": "2286",
+   "reader": "A",
+   "notInData": {
+    "title": [
+     "Über Stefan Zweig"
+    ],
+    "year": [
+     "1959"
+    ],
+    "place": [
+     "Wien"
+    ],
+    "publisher": [
+     "Waldheim-Eberle"
+    ],
+    "translator": [],
+    "editor": [
+     "Friedrich Schreyvogl",
+     "Christl Schönfeldt"
+    ],
+    "edition": [],
+    "pages": [],
+    "language": [
+     "German"
+    ],
+    "in": [
+     "Blätter des Burgtheaters"
+    ],
+    "issue": [],
+    "range": [
+     "1-4"
+    ]
+   }
+  },
+  {
+   "page": "2286",
+   "reader": "B",
+   "notInData": {
+    "title": [
+     "Brief an den toten Freund, Wien, im Januar 1951"
+    ],
+    "year": [
+     "1952"
+    ],
+    "place": [
+     "Salzburg"
+    ],
+    "publisher": [
+     "Otto Müller Verlag"
+    ],
+    "translator": [],
+    "editor": [],
+    "edition": [],
+    "pages": [],
+    "language": [
+     "German"
+    ],
+    "in": [
+     "Briefe in das Jenseits. Erzählung"
+    ],
+    "issue": [],
+    "range": [
+     "60-63"
+    ]
+   }
+  },
+  {
+   "page": "2286",
+   "reader": "B",
+   "notInData": {
+    "title": [
+     "Persönliches über Stefan Zweig"
+    ],
+    "year": [
+     "1962"
+    ],
+    "place": [
+     "Wien"
+    ],
+    "publisher": [
+     "Verlag des Bundesgymnasiums Wien IX"
+    ],
+    "translator": [],
+    "editor": [
+     "Hans Zwölfer"
+    ],
+    "edition": [],
+    "pages": [],
+    "language": [
+     "German"
+    ],
+    "in": [
+     "Jahresbericht des Bundesgymnasiums Wien IX (Wasagymnasium) über das Schuljahr 1961/62"
+    ],
+    "issue": [],
+    "range": [
+     "5-7"
+    ]
+   }
+  },
+  {
+   "page": "2286",
+   "reader": "B",
+   "notInData": {
+    "title": [
+     "Stefan Zweig [Fragment aus einem größeren Werk über Stefan Zweig]"
+    ],
+    "year": [
+     "1943"
+    ],
+    "place": [
+     "London"
+    ],
+    "publisher": [],
+    "translator": [],
+    "editor": [],
+    "edition": [],
+    "pages": [],
+    "language": [
+     "German"
+    ],
+    "in": [
+     "Stefan Zweig. Sonderpublikation der Funktionärblätter des Free Austrian Movement aus Anlaß des 62. Geburtstages des Dichters"
+    ],
+    "issue": [],
+    "range": [
+     "2-6"
+    ]
+   }
+  },
+  {
+   "page": "2286",
+   "reader": "B",
+   "notInData": {
+    "title": [
+     "Über Stefan Zweig"
+    ],
+    "year": [
+     "1959"
+    ],
+    "place": [
+     "Wien"
+    ],
+    "publisher": [
+     "Waldheim-Eberle"
+    ],
+    "translator": [],
+    "editor": [
+     "Friedrich Schreyvogl",
+     "Christl Schönfeldt"
+    ],
+    "edition": [],
+    "pages": [],
+    "language": [
+     "German"
+    ],
+    "in": [
+     "Blätter des Burgtheaters"
+    ],
+    "issue": [],
+    "range": [
+     "1-4"
+    ]
+   }
+  },
+  {
+   "page": "2286",
+   "notReadBy": [
+    "A",
+    "B"
+   ],
+   "data": {
+    "id": "klawiter:publication/2286-1965-a",
+    "title": [
+     "Über Stefan Zweig"
+    ],
+    "year": [
+     "1965"
+    ],
+    "place": [
+     "Marbach am Neckar"
+    ],
+    "publisher": [
+     "Deutsches Literaturarchiv im Schiller-Nationalmuseum"
+    ],
+    "edition": [],
+    "pages": [],
+    "language": [
+     "German"
+    ],
+    "translator": [],
+    "editor": [
+     "Friedrich Schreyvogl and Christl Schönfeldt",
+     "Bernhard Zeller et  al"
+    ],
+    "in": [],
+    "issue": [],
+    "range": []
+   }
+  },
+  {
+   "page": "2286",
+   "id": "klawiter:publication/2286-1959-a",
+   "field": "issue",
+   "verdict": "extra",
+   "data": [
+    "No. 8"
+   ],
+   "A": [],
+   "B": []
+  },
+  {
+   "page": "2286",
+   "id": "klawiter:publication/2286-1949-a",
+   "field": "in",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "Das Licht der Welt. Geschichte eines Versuches als Dichter zu leben"
+   ],
+   "B": [
+    "Das Licht der Welt. Geschichte eines Versuches als Dichter zu leben"
+   ]
+  },
+  {
+   "page": "2286",
+   "id": "klawiter:publication/2286-1949-a",
+   "field": "range",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "(448)-(482)"
+   ],
+   "B": [
+    "(448)-(482)"
+   ]
+  },
+  {
+   "page": "2286",
+   "id": "klawiter:publication/2286-1912-a",
+   "field": "in",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "Das neue Leben. Neue Gedichte"
+   ],
+   "B": [
+    "Das neue Leben. Neue Gedichte"
+   ]
+  },
+  {
+   "page": "2286",
+   "id": "klawiter:publication/2286-1912-a",
+   "field": "range",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "74"
+   ],
+   "B": [
+    "74"
+   ]
+  },
+  {
+   "page": "2286",
+   "id": "klawiter:publication/2286-1952-a",
+   "field": "in",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "Das musische Land. Versuche über Österreichs Landschaft und Dichtung"
+   ],
+   "B": [
+    "Das musische Land. Versuche über Österreichs Landschaft und Dichtung"
+   ]
+  },
+  {
+   "page": "2286",
+   "id": "klawiter:publication/2286-1952-a",
+   "field": "range",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "191-206"
+   ],
+   "B": [
+    "191-206"
+   ]
+  },
+  {
+   "page": "2308",
+   "notReadBy": [
+    "A",
+    "B"
+   ],
+   "data": {
+    "id": "klawiter:publication/2308-2004-a",
+    "title": [
+     "Thomas Mann Chronik"
+    ],
+    "year": [
+     "2004"
+    ],
+    "place": [
+     "Frankfurt am Main"
+    ],
+    "publisher": [
+     "Vittorio Klostermann Verlag"
+    ],
+    "edition": [],
+    "pages": [],
+    "language": [],
+    "translator": [],
+    "editor": [],
+    "in": [],
+    "issue": [],
+    "range": []
+   }
+  },
+  {
+   "page": "2308",
+   "id": "klawiter:publication/2308-1988-a",
+   "field": "language",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "German"
+   ],
+   "B": [
+    "German"
+   ]
+  },
+  {
+   "page": "2308",
+   "id": "klawiter:publication/2308-1973-a",
+   "field": "language",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "German"
+   ],
+   "B": [
+    "German"
+   ]
+  },
+  {
+   "page": "2308",
+   "id": "klawiter:publication/2308-1942-a",
+   "field": "language",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "German"
+   ],
+   "B": [
+    "German"
+   ]
+  },
+  {
+   "page": "2308",
+   "id": "klawiter:publication/2308-1992-a",
+   "field": "language",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "German"
+   ],
+   "B": [
+    "German"
+   ]
+  },
+  {
+   "page": "2308",
+   "id": "klawiter:publication/2308-1953-a",
+   "field": "language",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "German"
+   ],
+   "B": [
+    "German"
+   ]
+  },
+  {
+   "page": "2308",
+   "id": "klawiter:publication/2308-1979-a",
+   "field": "language",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "German"
+   ],
+   "B": [
+    "German"
+   ]
+  },
+  {
+   "page": "2308",
+   "id": "klawiter:publication/2308-1977-a",
+   "field": "language",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "German"
+   ],
+   "B": [
+    "German"
+   ]
+  },
+  {
+   "page": "2308",
+   "id": "klawiter:publication/2308-1978-a",
+   "field": "language",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "German"
+   ],
+   "B": [
+    "German"
+   ]
+  },
+  {
+   "page": "2308",
+   "id": "klawiter:publication/2308-1980-a",
+   "field": "language",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "German"
+   ],
+   "B": [
+    "German"
+   ]
+  },
+  {
+   "page": "2308",
+   "id": "klawiter:publication/2308-1982-a",
+   "field": "language",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "German"
+   ],
+   "B": [
+    "German"
+   ]
+  },
+  {
+   "page": "2308",
+   "id": "klawiter:publication/2308-1986-a",
+   "field": "language",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "German"
+   ],
+   "B": [
+    "German"
+   ]
+  },
+  {
+   "page": "2308",
+   "id": "klawiter:publication/2308-1989-a",
+   "field": "language",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "German"
+   ],
+   "B": [
+    "German"
+   ]
+  },
+  {
+   "page": "2308",
+   "id": "klawiter:publication/2308-1991-a",
+   "field": "language",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "German"
+   ],
+   "B": [
+    "German"
+   ]
+  },
+  {
+   "page": "2308",
+   "id": "klawiter:publication/2308-1993-a",
+   "field": "language",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "German"
+   ],
+   "B": [
+    "German"
+   ]
+  },
+  {
+   "page": "2308",
+   "id": "klawiter:publication/2308-1995-a",
+   "field": "language",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "German"
+   ],
+   "B": [
+    "German"
+   ]
+  },
+  {
+   "page": "2308",
+   "id": "klawiter:publication/2308-1968-a",
+   "field": "edition",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "1.-5. Tsd."
+   ],
+   "B": [
+    "1.-5. Tsd"
+   ]
+  },
+  {
+   "page": "2308",
+   "id": "klawiter:publication/2308-1968-a",
+   "field": "language",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "German"
+   ],
+   "B": [
+    "German"
+   ]
+  },
+  {
+   "page": "2308",
+   "id": "klawiter:publication/2308-1982-b",
+   "field": "language",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "English"
+   ],
+   "B": [
+    "English"
+   ]
+  },
+  {
+   "page": "2309",
+   "reader": "B",
+   "notInData": {
+    "title": [
+     "Stefan Zweig’s Death"
+    ],
+    "year": [
+     "1951"
+    ],
+    "place": [],
+    "publisher": [],
+    "translator": [],
+    "editor": [],
+    "edition": [],
+    "pages": [],
+    "language": [
+     "English"
+    ],
+    "in": [
+     "Stefan Zweig. A Tribute to His Life and Work"
+    ],
+    "issue": [],
+    "range": [
+     "138-146"
+    ]
+   }
+  },
+  {
+   "page": "2471",
+   "reader": "A",
+   "notInData": {
+    "title": [
+     "Stefan Zweig and Chess"
+    ],
+    "year": [],
+    "place": [],
+    "publisher": [],
+    "translator": [],
+    "editor": [],
+    "edition": [],
+    "pages": [],
+    "language": [
+     "English"
+    ],
+    "in": [],
+    "issue": [],
+    "range": []
+   }
+  },
+  {
+   "page": "2471",
+   "reader": "B",
+   "notInData": {
+    "title": [
+     "Stefan Zweig and Chess"
+    ],
+    "year": [],
+    "place": [],
+    "publisher": [],
+    "translator": [],
+    "editor": [],
+    "edition": [],
+    "pages": [],
+    "language": [
+     "English"
+    ],
+    "in": [],
+    "issue": [],
+    "range": []
+   }
+  },
+  {
+   "page": "2634",
+   "reader": "A",
+   "notInData": {
+    "title": [
+     "Das Ende der Missachtung. Karl Müller stellt 'neue Forschung' über Stefan Zweig vor"
+    ],
+    "year": [
+     "2013"
+    ],
+    "place": [],
+    "publisher": [],
+    "translator": [],
+    "editor": [],
+    "edition": [],
+    "pages": [],
+    "language": [
+     "German"
+    ],
+    "in": [],
+    "issue": [
+     "No. 8"
+    ],
+    "range": []
+   }
+  },
+  {
+   "page": "2634",
+   "reader": "B",
+   "notInData": {
+    "title": [
+     "Das Ende der Missachtung. Karl Müller stellt 'neue Forschung' über Stefan Zweig vor"
+    ],
+    "year": [
+     "2013"
+    ],
+    "place": [],
+    "publisher": [],
+    "translator": [],
+    "editor": [],
+    "edition": [],
+    "pages": [],
+    "language": [
+     "German"
+    ],
+    "in": [],
+    "issue": [
+     "No. 8"
+    ],
+    "range": []
+   }
+  },
+  {
+   "page": "2966",
+   "id": "klawiter:publication/2966-2011-a",
+   "field": "editor",
+   "verdict": "readers-disagree",
+   "data": [],
+   "A": [],
+   "B": [
+    "M. Besrodnyi"
+   ]
+  },
+  {
+   "page": "3718",
+   "id": "klawiter:publication/3718-1972-a",
+   "field": "range",
+   "verdict": "different",
+   "data": [
+    "1131-1132"
+   ],
+   "A": [
+    "879-880"
+   ],
+   "B": [
+    "879-880"
+   ]
+  },
+  {
+   "page": "3718",
+   "id": "klawiter:publication/3718-1984-a",
+   "field": "edition",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "Special edition"
+   ],
+   "B": [
+    "Special edition"
+   ]
+  },
+  {
+   "page": "3724",
+   "reader": "A",
+   "notInData": {
+    "title": [
+     "Die letzte Welt des Stefan Zweig: 'Vor der Morgenröte'"
+    ],
+    "year": [],
+    "place": [],
+    "publisher": [],
+    "translator": [],
+    "editor": [],
+    "edition": [],
+    "pages": [],
+    "language": [
+     "German"
+    ],
+    "in": [],
+    "issue": [],
+    "range": []
+   }
+  },
+  {
+   "page": "3812",
+   "id": "klawiter:publication/3812-1996-a",
+   "field": "issue",
+   "verdict": "readers-disagree",
+   "data": [],
+   "A": [
+    "Band I"
+   ],
+   "B": []
+  },
+  {
+   "page": "4067",
+   "id": "klawiter:publication/4067-2017-a",
+   "field": "pages",
+   "verdict": "readers-disagree",
+   "data": [],
+   "A": [
+    "5 pages"
+   ],
+   "B": []
+  },
+  {
+   "page": "4955",
+   "id": "klawiter:publication/4955-2013-a",
+   "field": "place",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "Oleiros, A Coruña"
+   ],
+   "B": [
+    "Oleiros, A Coruña"
+   ]
+  },
+  {
+   "page": "5899",
+   "reader": "A",
+   "notInData": {
+    "title": [
+     "A-Ile Self-hallucination's Reviews: Arbaʿ wa-ʿishrūn sāʿah min ḥayāt imraʾah"
+    ],
+    "year": [
+     "2018"
+    ],
+    "place": [
+     "San Francisco"
+    ],
+    "publisher": [],
+    "translator": [],
+    "editor": [],
+    "edition": [],
+    "pages": [],
+    "language": [
+     "Arabic"
+    ],
+    "in": [
+     "Goodreads"
+    ],
+    "issue": [],
+    "range": []
+   }
+  },
+  {
+   "page": "5899",
+   "reader": "B",
+   "notInData": {
+    "title": [
+     "A-Ile Self-hallucination's Reviews: Arbaʿ wa-ʿishrūn sāʿah min ḥayāt imraʾah"
+    ],
+    "year": [
+     "2018"
+    ],
+    "place": [
+     "San Francisco"
+    ],
+    "publisher": [],
+    "translator": [],
+    "editor": [],
+    "edition": [],
+    "pages": [],
+    "language": [
+     "Arabic"
+    ],
+    "in": [
+     "Goodreads"
+    ],
+    "issue": [],
+    "range": []
+   }
+  },
+  {
+   "page": "5989",
+   "id": "klawiter:publication/5989-2017-a",
+   "field": "publisher",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "Muʾassasat al-Yamāmah al-Ṣuḥufiyyah"
+   ],
+   "B": [
+    "Muʾassasat al-Yamāmah al-Ṣuḥufiyyah [Al Yamamah Press Esst.]"
+   ]
+  },
+  {
+   "page": "6290",
+   "id": "klawiter:publication/6290-2018-a",
+   "field": "place",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "Washington, D. C."
+   ],
+   "B": [
+    "Washington, D. C."
+   ]
+  },
+  {
+   "page": "6503",
+   "reader": "A",
+   "notInData": {
+    "title": [
+     "Sameeksha: Paakistaan se tanaav aur yuddh jaise maahaul mein...Padhana chaahie 'Vo gujara jamaana'"
+    ],
+    "year": [
+     "2019"
+    ],
+    "place": [
+     "Mumbai"
+    ],
+    "publisher": [
+     "Zee Entertainment Enterprises ltd"
+    ],
+    "translator": [],
+    "editor": [],
+    "edition": [],
+    "pages": [],
+    "language": [
+     "Hindi"
+    ],
+    "in": [
+     "India.Com"
+    ],
+    "issue": [],
+    "range": []
+   }
+  },
+  {
+   "page": "6503",
+   "reader": "B",
+   "notInData": {
+    "title": [
+     "Sameeksha: Paakistaan se tanaav aur yuddh jaise maahaul mein...Padhana chaahie 'Vo gujara jamaana'"
+    ],
+    "year": [
+     "2019"
+    ],
+    "place": [
+     "Mumbai"
+    ],
+    "publisher": [
+     "Zee Entertainment Enterprises ltd"
+    ],
+    "translator": [],
+    "editor": [],
+    "edition": [],
+    "pages": [],
+    "language": [
+     "Hindi"
+    ],
+    "in": [
+     "India.Com"
+    ],
+    "issue": [],
+    "range": []
+   }
+  },
+  {
+   "page": "6755",
+   "reader": "A",
+   "notInData": {
+    "title": [
+     "Un appel international. Une heure avec Stefan Zweig - Le rôle de l'intellectuel dans la crise actuelle"
+    ],
+    "year": [
+     "2018"
+    ],
+    "place": [
+     "Toulouse",
+     "Paris"
+    ],
+    "publisher": [],
+    "translator": [],
+    "editor": [],
+    "edition": [],
+    "pages": [],
+    "language": [
+     "French"
+    ],
+    "in": [
+     "Paroles d'un Européen"
+    ],
+    "issue": [],
+    "range": [
+     "63-(71)"
+    ]
+   }
+  },
+  {
+   "page": "6755",
+   "reader": "B",
+   "notInData": {
+    "title": [
+     "Un appel international. Une heure avec Stefan Zweig - Le rôle de l'intellectuel dans la crise actuelle"
+    ],
+    "year": [
+     "2018"
+    ],
+    "place": [
+     "Toulouse",
+     "Paris"
+    ],
+    "publisher": [],
+    "translator": [],
+    "editor": [],
+    "edition": [],
+    "pages": [],
+    "language": [
+     "French"
+    ],
+    "in": [
+     "Paroles d'un Européen"
+    ],
+    "issue": [],
+    "range": [
+     "63-(71)"
+    ]
+   }
+  },
+  {
+   "page": "6755",
+   "reader": "B",
+   "notInData": {
+    "title": [
+     "Ein internationaler Appell: Eine Stunde mit Stefan Zweig - Die Rolle des Intellektuellen in der aktuellen Krise"
+    ],
+    "year": [
+     "2019"
+    ],
+    "place": [
+     "Wien"
+    ],
+    "publisher": [],
+    "translator": [],
+    "editor": [],
+    "edition": [],
+    "pages": [],
+    "language": [
+     "German"
+    ],
+    "in": [
+     "Worte haben keine Macht mehr"
+    ],
+    "issue": [],
+    "range": [
+     "206-214"
+    ]
+   }
+  },
+  {
+   "page": "6958",
+   "id": "klawiter:publication/6958-2018-b",
+   "field": "issue",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "zweigheft 18"
+   ],
+   "B": [
+    "zweigheft 18"
+   ]
+  },
+  {
+   "page": "7443",
+   "reader": "A",
+   "notInData": {
+    "title": [
+     "Ungeduld des Herzens"
+    ],
+    "year": [
+     "1988"
+    ],
+    "place": [
+     "München"
+    ],
+    "publisher": [],
+    "translator": [],
+    "editor": [],
+    "edition": [],
+    "pages": [],
+    "language": [
+     "German"
+    ],
+    "in": [
+     "Kindlers Literatur-Lexikon / Kindlers Neues Literatur-Lexikon"
+    ],
+    "issue": [],
+    "range": [
+     "1133-1134"
+    ]
+   }
+  },
+  {
+   "page": "7443",
+   "reader": "B",
+   "notInData": {
+    "title": [
+     "Ungeduld des Herzens"
+    ],
+    "year": [
+     "1988"
+    ],
+    "place": [
+     "München"
+    ],
+    "publisher": [],
+    "translator": [],
+    "editor": [],
+    "edition": [],
+    "pages": [],
+    "language": [
+     "German"
+    ],
+    "in": [
+     "Kindlers Literatur-Lexikon / Kindlers Neues Literatur-Lexikon"
+    ],
+    "issue": [],
+    "range": [
+     "1133-1134"
+    ]
+   }
+  },
+  {
+   "page": "7466",
+   "id": "klawiter:publication/7466-2006-a",
+   "field": "range",
+   "verdict": "missing",
+   "data": [],
+   "A": [
+    "(18)-(25)"
+   ],
+   "B": [
+    "(18)-(25)"
+   ]
+  }
+ ]
+}

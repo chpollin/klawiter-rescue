@@ -119,6 +119,9 @@ _MAX_PLAUSIBLE_PAGE_COUNT = 2000
 _YEAR_LIKE = range(1800, 2031)
 
 FLAT_PUBLICATION_ALLOWLIST: dict[int, str] = {}
+# The citation gives each of two houses its own place; the flat record keeps
+# the first place and its house.
+TWO_HOUSES = frozenset({2457, 2944, 3850, 5029})
 
 
 def _expected_flat(first: dict) -> dict:
@@ -140,6 +143,8 @@ def test_flat_fields_belong_to_the_first_publication(ns0_entries, publication_la
             continue
         expected = _expected_flat(layer["publications"][0])
         for field, value in expected.items():
+            if field == "publisher" and value and entry["sourcePageId"] in TWO_HOUSES:
+                value = value.split(" / ")[0]
             if entry.get(field) != value:
                 violations[entry["sourcePageId"]] = (
                     f"{field}: flat {entry.get(field)!r}, first publication {value!r}"
@@ -155,6 +160,8 @@ PUBLISHER_SHAPE_ALLOWLIST: dict[int, str] = {
     153: "header imprint 'Im Verlag der Internationalen Stefan-Zweig-Gesellschaft'",
     257: "header imprint 'Im Verlag der Internationalen Stefan-Zweig-Gesellschaft'",
     268: "header imprint 'Im Bertelsmann Lesering', the book club's own wording",
+    2118: "imprint 'edition text + kritik', the publisher's lowercase name",
+    2414: "imprint 'le cherche midi éditeur', the publisher's lowercase name",
     3317: "header imprint 'zweigheft 06', the periodical's lowercase name",
     3568: "header imprint 'marixverlag', the publisher's lowercase name",
     6830: "header imprint 'ibidem-Verlag', the publisher's lowercase name",
@@ -671,6 +678,8 @@ CONTENTS_BEYOND_EXTENT_ALLOWLIST: dict[int, str] = {
     2989: "source typo 'pp. (263)-2778' (for 278) in 458p. volume",
     3178: "source states '20p. ... 54 leaves' with index on pp. (76)-(77)",
     3312: "source typo 'p. (477)' (for 377) in 374/(3)p. volume",
+    1645: "source typo 'p. (495)-404' (for 395) in 404p. volume",
+    1967: "appendix names the pages of the journal it reprints, 'pp. 263-267'",
 }
 
 

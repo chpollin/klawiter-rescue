@@ -20,6 +20,8 @@ This snapshot records the current verified evidence and its limits. [Plan](plan.
 
 ## Wiki-only SZD delivery on 24 December 2026
 
+The delivery file is older than the data of this repository, which since 2026-12-28 also hold the publications on the pages of secondary literature by author ([report](../snapshots/author-page-rule-2026-12-28/report.md)). The figures below describe the delivery.
+
 The delivery file is `SZD/data/Klawiter/SZDKLA.xml` on `master` (`65befa5f`, pushed to `origin/master`), exported in a fresh clone from `949eea4` with `sha256: 8f8b95f63ed933576ccaad0b837af5fba417fa524066a06638b2470e78540d0e` in its LF form. It keeps all 5,054 `SZDKLA.<page>.<n>` identifiers unchanged against the 23 December delivery (`d99771d3...`), incorporating both the contradiction/coverage fixes (350 changed publications in `4854c75`) and five blind-audit parser fixes (41 further changed publications in `949eea4`: 29 places, 20 credits, 3 extents, 2 analytic/monogr titles, 2 languages, 2 notes and 1 publisher). The 29 publications that remain without a title wait for a person's decision in the local [title review](../data/corrections/README.md#missing-publication-titles).
 
 | Check on 24 December | Result |

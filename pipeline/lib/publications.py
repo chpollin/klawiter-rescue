@@ -30,6 +30,7 @@ import re
 from difflib import SequenceMatcher
 from pathlib import Path
 
+from lib.citations import Citation, read_citations
 from lib.config import LOCATIONS_JSON
 from lib.editions import (
     BODY_IMPRINT_RE as _BODY_IMPRINT_RE,
@@ -56,6 +57,8 @@ from lib.editions import (
     segment_page,
     split_imprint,
 )
+from lib.editions import _letter_suffix as letter_suffix
+from lib.editions import _page_count as page_count
 from lib.editions import (
     body_imprint as _body_imprint,
 )
@@ -1287,12 +1290,42 @@ def _governing_extent(text: str, block_end: int, section_start: int) -> dict | N
     return extent
 
 
+# What may stand between a citation and its contents list: tags, blank lines and
+# a subheading of the volume ("'''Band I: 1914-1916'''. 897/(1)p.", page 1674).
+_BEFORE_CONTENTS_RE = re.compile(
+    r"\s*(?:(?:<[^<>\n]*>|'''[^'\n]+'''[^'\n]{0,20}$)\s*)*", re.MULTILINE
+)
+
+
+# A contents list on an author page ends with its indented block or before the
+# next numbered citation ("'''[2]'''. ''...", page 2051).
+_CITED_CONTENTS_END_RE = re.compile(
+    r"</div\b|(?<=</lst>)\s*<div\b|^'''\[\d+\]\.?'''\.?\s*(?:''|\\?[\"“])", re.MULTILINE
+)
+
+
+def _follows_directly(text: str, end: int, start: int) -> bool:
+    """Whether nothing but subheadings parts the line of a citation from start."""
+    line_end = text.find("\n", end)
+    if line_end < 0 or line_end > start:
+        return False
+    return bool(_BEFORE_CONTENTS_RE.fullmatch(text, line_end, start))
+
+
 def _attach_contributions(
-    publications: list[tuple[int, int, dict]], sections: list[dict], text: str
+    publications: list[tuple[int, int, dict]],
+    sections: list[dict],
+    text: str,
+    *,
+    cited: bool = False,
 ) -> None:
     """Attach a contents section to the publication block it follows, and
-    record the pagination flag of each contents list against its extent."""
+    record the pagination flag of each contents list against its extent.
+
+    Between two cited publications can stand a third the rule does not read,
+    so there a contents list belongs only to the citation right before it."""
     last_contents_start: dict[int, int] = {}
+    last_contents_end: dict[int, int] = {}
     for section in sections:
         if not _CONTENTS_HEADING_RE.match(section["heading"].strip()):
             continue
@@ -1303,6 +1336,9 @@ def _attach_contributions(
         if owner is None:
             continue
         block_start, block_end, publication = owner
+        listed_to = last_contents_end.get(id(publication), block_end)
+        if cited and not _follows_directly(text, listed_to, section["start"]):
+            continue
         if _LANGUAGE_EDITION_RE.search(text, block_start, section["start"]):
             continue
         prev_start = last_contents_start.get(id(publication))
@@ -1310,11 +1346,20 @@ def _attach_contributions(
             text, prev_start, section["start"]
         ):
             continue
-        contents_slice = _contents_text(text[section["start"] : section["end"]])
+        section_end = section["end"]
+        if cited:
+            ends = [start for start, _, _ in publications if start > section["start"]]
+            if closing := _CITED_CONTENTS_END_RE.search(text, section["start"]):
+                ends.append(closing.start())
+            section_end = min([section_end, *ends])
+        contents_slice = _contents_text(text[section["start"] : section_end])
         readings = _contributions(contents_slice)
         if not readings:
             continue
         last_contents_start[id(publication)] = section["start"]
+        last_contents_end[id(publication)] = section["start"] + max(
+            part_end for _, spans in readings for _, part_end in spans.values()
+        )
         listed = publication.setdefault("contributions", [])
         for contribution, spans in readings:
             for part, (part_start, part_end) in spans.items():
@@ -1620,10 +1665,23 @@ def first_publication_fields(
         if not publisher:
             mark = _flat((first.get("imprint") or "").split(",")[0])
             publisher = mark if mark in ABSENCE_MARKS else None
+    publisher_span = regions[0].get(("publisher",))
+    # "London: Opus Publishers / Beirut: Dār al-Rāfidayn" (page 5029) pairs each
+    # house with its place; the flat record keeps the first of both.
+    if publisher_span and ("places", 1) in regions[0] and " / " in (publisher or ""):
+        stated = text[slice(*publisher_span)]
+        if publisher not in _flat(stated.replace("''", "")):
+            publisher = publisher.split(" / ")[0]
+            at = stated.find(publisher)
+            publisher_span = (
+                (publisher_span[0] + at, publisher_span[0] + at + len(publisher))
+                if at >= 0
+                else None
+            )
     places = _places_of(first)
     location = places[0] if places else None
     location_span = (
-        regions[0].get(("places",))
+        regions[0].get(("places",)) or regions[0].get(("places", 0))
         if first.get("places")
         else regions[0].get(("container", "place"))
     )
@@ -1638,7 +1696,7 @@ def first_publication_fields(
     # field evidence (stage 03 field_spans).
     spans = {
         "year": regions[0].get(("year",)),
-        "publisher": regions[0].get(("publisher",)),
+        "publisher": publisher_span,
         "page_count": regions[0].get(("extent",)),
         "location": location_span,
         "translator": translator_span,
@@ -1651,7 +1709,11 @@ def first_publication_fields(
         "translator": translator,
         "spans": {field: span for field, span in spans.items() if span},
     }
-    if not EDITION_HEADER_RE.match(text, first["sourceSlice"]["start"]):
+    # A thesis cites itself without an imprint, so the body patterns still read
+    # its place; every other citation states or lacks its own.
+    if _THESIS_CITATION_RE.match(text) and not EDITION_HEADER_RE.match(
+        text, first["sourceSlice"]["start"]
+    ):
         result["headerless"] = True
     return result
 
@@ -1930,6 +1992,94 @@ def _thesis_citation(
     return start, end, publication
 
 
+def _cited_publication(
+    page_id: int,
+    text: str,
+    cite: Citation,
+    occurrence: int,
+    language: str | None,
+    language_region,
+    display,
+) -> tuple[int, int, dict]:
+    """One publication an author page cites without a header.
+
+    The statement ends with the citation, so a review's subject or a reprint
+    below it gives no value. A year the source does not state stays a gap, and
+    the identifier then counts the undated citations of the page.
+    """
+
+    def read(span: tuple[int, int]) -> str:
+        return _flat(text[span[0] : span[1]].replace("''", ""))
+
+    year = read(cite.year) if cite.year else None
+    publication: dict = {
+        "id": f"klawiter:publication/{page_id}-{year or 'undated'}-"
+        f"{letter_suffix(occurrence)}"
+    }
+    regions: dict = {("title",): cite.title}
+    _put(publication, "year", year, int)
+    _put(publication, "yearRaw", year)
+    _put(publication, "title", read(cite.title))
+    if cite.year:
+        regions[("year",)] = regions[("yearRaw",)] = cite.year
+    houses = [span for span in (cite.publisher, cite.publisher2) if span]
+    if houses:
+        _put(publication, "publisher", " / ".join(map(read, houses)))
+        regions[("publisher",)] = (houses[0][0], houses[-1][1])
+    places: list[str] = []
+    for span in cite.places:
+        if (place := read(span)) not in places:
+            regions[("places", len(places))] = span
+            places.append(place)
+    _put(publication, "places", places)
+    if language:
+        _put(publication, "language", language)
+        _put(publication, "languageCode", language_to_iso(language))
+        regions[("language",)] = regions[("languageCode",)] = language_region
+
+    # What stands after the title describes the text or the volume it is in.
+    rest = _mask(text[cite.title[1] : cite.end])
+    base = cite.title[1]
+    if not cite.host and (statement := _edition_statement(rest, year)):
+        _put(publication, "editionStatement", statement[0])
+        regions[("editionStatement",)] = tuple(base + at for at in statement[1])
+    numbered, _, raw, _ = page_count(rest)
+    if raw and (span := _extent_region(rest)):
+        _put(publication, "extent", _extent(raw, numbered))
+        regions[("extent",)] = (base + span[0], base + span[1])
+    readings = _credit_readings(rest)
+    _put(publication, "credits", [credit for credit, _ in readings])
+    for index, (_, spans) in enumerate(readings):
+        for key, span in spans.items():
+            regions[("credits", index, key)] = (base + span[0], base + span[1])
+    if cite.host:
+        container = {"title": read(cite.host)}
+        regions[("container", "title")] = cite.host
+        for key in ("issue", "pages"):
+            if span := getattr(cite, key):
+                container[key] = read(span)
+                regions[("container", key)] = span
+        publication["container"] = container
+    if cite.online:
+        publication["online"] = {"url": read(cite.online).rstrip(".,;")}
+        regions[("online", "url")] = cite.online
+    publication["_flags"] = (
+        []
+        if places
+        else [
+            {
+                "code": "missing-location",
+                "detail": "The citation names no place of publication.",
+            }
+        ]
+    )
+    publication["sourceSlice"] = _source_slice(
+        text[cite.start : cite.end], cite.start, cite.end, display
+    )
+    publication["_regions"] = regions
+    return cite.start, cite.end, publication
+
+
 def build_page_publications(
     page_id: int,
     text: str,
@@ -1941,8 +2091,8 @@ def build_page_publications(
 ) -> dict:
     """Structure one source page by publication and contribution.
 
-    Reads publication headers and self-contained doctorate citations on
-    author pages. An unscoped source returns an empty dict. Every
+    Reads publication headers and, on author pages without them, doctorate
+    citations and plain citations (lib/citations.py). An unscoped source returns an empty dict. Every
     publication carries the displayed position of each of its values
     (valueSpans, lib/value_spans.py); ``delivered_text``, where given, must be
     the displayed text those positions address. ``regions_out`` receives the
@@ -2015,16 +2165,36 @@ def build_page_publications(
                 ),
             )
         )
-    if not built and _page_kind(categories, 1) == "author-page":
+    cited = not built and _page_kind(categories, 1) == "author-page"
+    if cited:
         thesis = _thesis_citation(
             page_id, text, display, category_language, category_region
         )
         if thesis:
             built.append(thesis)
+        else:
+            counts: dict[str | None, int] = {}
+            for cite in read_citations(text, page_title, attested_places):
+                year = text[slice(*cite.year)] if cite.year else None
+                counts[year] = counts.get(year, 0) + 1
+                language, language_region = _language_at(scopes, cite.start)
+                if language is None and category_language is not None:
+                    language, language_region = category_language, category_region
+                built.append(
+                    _cited_publication(
+                        page_id,
+                        text,
+                        cite,
+                        counts[year],
+                        language,
+                        language_region,
+                        display,
+                    )
+                )
     if not built:
         return {}
 
-    _attach_contributions(built, segmented["unsegmentedSections"], text)
+    _attach_contributions(built, segmented["unsegmentedSections"], text, cited=cited)
 
     publications = []
     for _, _, publication in built:

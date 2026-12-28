@@ -14,21 +14,21 @@
   },
   "frozenResultCount": 3905,
   "workingResultCount": 0,
-  "cacheMissCount": 354,
+  "cacheMissCount": 342,
   "networkCallsAllowed": false,
   "networkCallsMade": false,
-  "rejectedCachedValues": 2021,
+  "rejectedCachedValues": 2184,
   "rejectedNotInSource": {
-    "publisher": 2,
-    "location": 8,
-    "translator": 4,
-    "page_count": 23
+    "publisher": 1,
+    "location": 5,
+    "translator": 2,
+    "page_count": 19
   },
   "rejectedPublicationScoped": {
-    "publisher": 726,
-    "location": 497,
-    "translator": 183,
-    "page_count": 141
+    "publisher": 812,
+    "location": 660,
+    "translator": 224,
+    "page_count": 148
   },
   "encodingRepairs": [
     {
@@ -37,24 +37,9 @@
       "value": "Bucureşti"
     },
     {
-      "pageId": 1651,
-      "field": "publisher",
-      "value": "Državna Založba Slovenije"
-    },
-    {
-      "pageId": 1654,
-      "field": "publisher",
-      "value": "Prešernova družba"
-    },
-    {
       "pageId": 1754,
       "field": "publisher",
       "value": "Pechat S. M. Staĭkov"
-    },
-    {
-      "pageId": 6934,
-      "field": "location",
-      "value": "Wũrzburg"
     }
   ],
   "rejectedEncodingDamaged": [
@@ -492,8 +477,8 @@
     }
   ],
   "fieldsFilled": {
-    "publisher": 91,
-    "location": 79,
+    "publisher": 55,
+    "location": 32,
     "translator": 0,
     "page_count": 2
   }

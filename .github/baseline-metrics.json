@@ -1,6 +1,6 @@
 {
   "description": "Baseline metrics for regression testing. Generated from data/output/quality-report.json and the frontend dataset. Field coverage is two-sided: tests fail when a percentage moves more than 0.3 pp either way; a reviewed change is frozen here with a reason per value under reviewedUpdates.",
-  "date": "2026-12-24-blind-audit-remediation",
+  "date": "2026-12-28-author-page-publications",
   "summary": {
     "total_entries": 6725,
     "redirects": 1538,
@@ -19,39 +19,39 @@
       "percentage": 100.0
     },
     "datePublished": {
-      "count": 4413,
+      "count": 4412,
       "percentage": 92.7
     },
     "publisher": {
-      "count": 1947,
-      "percentage": 40.9
+      "count": 2007,
+      "percentage": 42.2
     },
     "locationCreated": {
-      "count": 3691,
-      "percentage": 77.6
+      "count": 3844,
+      "percentage": 80.8
     },
     "inLanguage": {
-      "count": 4548,
-      "percentage": 95.6
+      "count": 4560,
+      "percentage": 95.8
     },
     "languageCode": {
       "count": 0,
       "percentage": 0.0
     },
     "numberOfPages": {
-      "count": 1613,
-      "percentage": 33.9
+      "count": 1606,
+      "percentage": 33.8
     },
     "translator": {
-      "count": 1577,
-      "percentage": 33.1
+      "count": 1599,
+      "percentage": 33.6
     },
     "categories": {
-      "count": 4747,
+      "count": 4749,
       "percentage": 99.8
     },
     "mainCategory": {
-      "count": 4747,
+      "count": 4749,
       "percentage": 99.8
     },
     "bibliographicCitation": {
@@ -112,7 +112,7 @@
   "known_issues": {
     "description": "Frozen counts of known data-quality issues. Tests bound the current count against these. Lower is better; when extraction improves, update the value in an evidence-freeze commit.",
     "redirect_map_size": 1517,
-    "german_translator_fp": 30,
+    "german_translator_fp": 31,
     "film_pagecount": 9,
     "publisher_equals_location": 2,
     "broken_see_also_refs": 2,
@@ -253,6 +253,18 @@
         "locationCreated": "76.5% -> 77.6% (3641 -> 3691): flat 'Place: Publisher, YEAR' imprints (e.g. Locarno on pages 1660 and 1666) are read directly before '. Source:' citations, replacing 50 LLM fills and closing 31 rule gaps",
         "translator": "32.9% -> 33.1% (1565 -> 1577): 'Translated and edited [with ...] by' credits are extracted deterministically",
         "numberOfPages": "33.8% -> 33.9% (1609 -> 1613): no-dot 'p' extents recovered while reviewed-book extents under 'This is a review of' are removed"
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "evidence": "snapshots/author-page-rule-2026-12-28/report.md; tests/test_citations.py",
+      "reason": "Author pages without publication headings give a publication per plain citation (pipeline/lib/citations.py). Their flat record follows the first publication, as on every page with a publication layer. No record of another page kind changed. The small differences in inLanguage, categories and mainCategory stood in the previous quality report already and are taken over here. german_translator_fp rises 30 -> 31, because pages 1674 and 1969 begin with a translated publication; both credits are right, and the flat language is the category of the page.",
+      "fieldCoverage": {
+        "datePublished": "92.7% -> 92.7% (4413 -> 4412): a first citation without a year stays a gap",
+        "publisher": "40.9% -> 42.2% (1947 -> 2007): the first cited publication gives publisher and place where the page had none or the publisher of a reviewed book",
+        "locationCreated": "77.6% -> 80.8% (3691 -> 3844): the first cited publication gives the place, which closes gaps of the binding rule",
+        "numberOfPages": "33.9% -> 33.8% (1613 -> 1606): the extent of a reviewed book no longer stands on the page of its reviewer",
+        "translator": "33.1% -> 33.6% (1577 -> 1599): the first cited publication names its translator"
       }
     }
   ]

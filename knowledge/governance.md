@@ -130,7 +130,7 @@ Decided by the operator on 2026-12-18 for the Wiki-only Stefan Zweig Digital del
 
 - Prepare a Wiki-only Stefan Zweig Digital delivery without a human verification round; the print strand and the Wiki/print merge are deferred.
 - Use parallel multi-agent audits and two-agent consensus for authority links (`two-agent-consensus` registered as `llm-agent` in `pipeline/lib/producers.py`), emitting `@ref` and `sameWorkAs` in the TEI export while keeping provenance honest (`0` `#confirmed` statements; Gate 2 `publishable-links.json` remains `0`).
-- Freeze the `SZDKLA.<page>.<n>` edition register in `data/provenance/szd-edition-ids.json` (5,054 entries) as the Wiki-only Stefan Zweig Digital delivery register.
+- Freeze the `SZDKLA.<page>.<n>` edition register in `data/provenance/szd-edition-ids.json` as the Wiki-only Stefan Zweig Digital delivery register. An assigned identifier never changes. Publications found later take the next number of their page (`pipeline/export_tei.py --register-new-ids`), first on 2026-12-28 under the consent of that day to extend the secondary literature.
 
 ## What the operator accepts
 

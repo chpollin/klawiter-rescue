@@ -41,7 +41,7 @@ Operator decisions (non-blocking for D4):
 - Adoption of proposed requirements `R18`–`R20` in [Specification](specification.md#szd-delivery-and-verification-stories-proposals-agent-2026-12-24).
 - Missing publication titles: human decision on the 29 untitled publications in `#titles` ([title review](../data/corrections/README.md#missing-publication-titles)).
 - Blind-audit human cross-check: 10-publication selection in [agent-audit.md](../snapshots/data-review-2026-12-24/agent-audit.md) (foreword host-book extents/credits on `SZDKLA.3224.1`/`SZDKLA.5293.1`, South Slavic language coding on `SZDKLA.1854.1`, flat multi-printing splitting on `SZDKLA.5528.1`).
-- Deferred TEI coverage data-model extensions (`4854c75`): headerless `author-page` entries (would alter frozen `szd-edition-ids.json`), impression bullets, multi-volume sub-entities, `relatedItem` for reviews/secondary literature, per-publication `originalTitle`, multiple online URLs and `@source` on `<resp>`.
+- Deferred TEI coverage data-model extensions (`4854c75`): impression bullets, multi-volume sub-entities, `relatedItem` for reviews/secondary literature, per-publication `originalTitle`, multiple online URLs and `@source` on `<resp>`.
 - Architecture questions (`Klawiter Curate Reviewer`, 2026-12-24): inline `@ref` on unconfirmed `#proposed` links in public `SZDKLA.xml`, lifecycle of the four frozen local research pilots in `data/schema/README.md`, and machine-readable `klawiter:` -> `szdo:`/`nachlass:` alignments plus linking `docs/vocab/curation.ttl`.
 
 Deferred (outside the 2026-12-18 Wiki-only SZD delivery):
@@ -56,6 +56,14 @@ Deferred (outside the 2026-12-18 Wiki-only SZD delivery):
 ## Entries
 
 The full wording of the condensed older entries stands in [Journal archive](journal-archive.md), which is read only when the ground of a decision is needed.
+
+### 2026-12-28 Publications on the pages of secondary literature
+
+- Trigger: the operator's consent of 2026-12-28 to correct one kind of error at a time, to measure each correction and to begin with the secondary literature by author. It covers the extension of the frozen identifier register that was deferred on 2026-12-24.
+- Changed: `pipeline/lib/citations.py` reads plain citations on author pages, and `lib/publications.py` makes a publication of each. `pipeline/export_tei.py --register-new-ids` appends identifiers for new publications and never changes an assigned one. `pipeline/gold_standard.py layer` compares the publication layer with two readings.
+- Result: the [report](../snapshots/author-page-rule-2026-12-28/report.md) gives the shares on 100 pages the rule was not written with. Nothing outside the author pages changed.
+- Evidence: the regular and the semantic test suite, ruff and the format check pass. `pipeline/acceptance.py` passes every check on the export itself. Its two checks against the SZD work tree (`szd-check-data`, `harness-render`) fail, because that tree still holds the delivered older export. The new export has not been rendered with the SZD stylesheets yet.
+- Open: the export delivered to Stefan Zweig Digital is older than this state. A new delivery waits until further corrections are measured.
 
 ### 2026-12-28 First measurement against independent readings
 

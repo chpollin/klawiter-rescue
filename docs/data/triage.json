@@ -246,9 +246,54 @@
     "publisher": "NY. No date indicated. Willey Hance"
    }
   },
+  "1586": {
+   "detectable": {
+    "publisher": "Stock",
+    "location": "Stuttgart"
+   }
+  },
+  "1637": {
+   "detectable": {
+    "location": "Wien",
+    "translator": "Marijana Cvitanovič"
+   }
+  },
+  "1639": {
+   "detectable": {
+    "location": "Zagreb"
+   }
+  },
+  "1643": {
+   "detectable": {
+    "publisher": "Stock",
+    "location": "Paris"
+   }
+  },
+  "1645": {
+   "detectable": {
+    "publisher": "Lacombe"
+   }
+  },
   "1646": {
    "detectable": {
     "location": "Wien"
+   }
+  },
+  "1661": {
+   "detectable": {
+    "publisher": "Armando Dadò Editore",
+    "translator": "Stefan Zweig"
+   }
+  },
+  "1664": {
+   "detectable": {
+    "translator": "Mattia Mantovani"
+   }
+  },
+  "1682": {
+   "detectable": {
+    "publisher": "Kiepenheuer & Witsch Verlag",
+    "location": "Köln"
    }
   },
   "1684": {
@@ -334,6 +379,12 @@
     "translator": "R. Gal’perina"
    }
   },
+  "1905": {
+   "detectable": {
+    "location": "Moskva",
+    "translator": "R. Gal'perina"
+   }
+  },
   "1917": {
    "detectable": {
     "translator": "P. S. Bernshteĭn"
@@ -354,14 +405,42 @@
     "translator": "R. Gal'perina"
    }
   },
+  "1969": {
+   "detectable": {
+    "publisher": "Pushkin Press",
+    "location": "London"
+   }
+  },
   "1987": {
    "detectable": {
     "publisher": "Verlag der Stefan-Zweig-Gesellschaft"
    }
   },
+  "1993": {
+   "detectable": {
+    "publisher": "University of California Press",
+    "translator": "Max Knight"
+   }
+  },
+  "1994": {
+   "detectable": {
+    "location": "Marburg"
+   }
+  },
   "1998": {
    "detectable": {
-    "publisher": "Internationale Richard Strauss-Gesellschaft"
+    "publisher": "Internationale Richard Strauss-Gesellschaft",
+    "location": "Wien"
+   }
+  },
+  "2000": {
+   "detectable": {
+    "publisher": "Insel-Verlag"
+   }
+  },
+  "2001": {
+   "detectable": {
+    "publisher": "Kindler Verlag"
    }
   },
   "2003": {
@@ -369,9 +448,49 @@
     "publisher": "Edition Büchergilde"
    }
   },
+  "2004": {
+   "detectable": {
+    "location": "Bonn"
+   }
+  },
+  "2011": {
+   "detectable": {
+    "publisher": "Bouvier Verlag"
+   }
+  },
+  "2021": {
+   "detectable": {
+    "publisher": "S. Fischer Verlag"
+   }
+  },
+  "2025": {
+   "detectable": {
+    "publisher": "Böhlau Verlag"
+   }
+  },
   "2026": {
    "detectable": {
     "publisher": "NY 10021. The collection also contains Amann"
+   }
+  },
+  "2049": {
+   "detectable": {
+    "translator": "Benjamin Huebsch and Helmut Ripperger"
+   }
+  },
+  "2050": {
+   "detectable": {
+    "translator": "Christobel Fowler"
+   }
+  },
+  "2059": {
+   "detectable": {
+    "publisher": "Insel-Verlag"
+   }
+  },
+  "2060": {
+   "detectable": {
+    "publisher": "Wremja"
    }
   },
   "2071": {
@@ -384,9 +503,55 @@
     "publisher": "Kindler Verlag"
    }
   },
+  "2100": {
+   "detectable": {
+    "publisher": "Königshausen & Neumann Verlag"
+   }
+  },
+  "2108": {
+   "detectable": {
+    "publisher": "Insel-Verlag"
+   }
+  },
   "2112": {
    "detectable": {
     "publisher": "Fischer Bücherei"
+   }
+  },
+  "2115": {
+   "detectable": {
+    "publisher": "Jahre Insel Verlag",
+    "location": "Wiesbaden"
+   }
+  },
+  "2122": {
+   "detectable": {
+    "publisher": "S. Fischer Verlag"
+   }
+  },
+  "2124": {
+   "detectable": {
+    "publisher": "S. Fischer Verlag"
+   }
+  },
+  "2128": {
+   "detectable": {
+    "location": "Wien"
+   }
+  },
+  "2131": {
+   "detectable": {
+    "location": "Wien"
+   }
+  },
+  "2133": {
+   "detectable": {
+    "publisher": "Andreas Meyer"
+   }
+  },
+  "2137": {
+   "detectable": {
+    "publisher": "Jahre S. Fischer Verlag"
    }
   },
   "2149": {
@@ -404,9 +569,39 @@
     "publisher": "Fredonia"
    }
   },
+  "2172": {
+   "detectable": {
+    "publisher": "Peter Lang Verlag",
+    "location": "Chair"
+   }
+  },
+  "2175": {
+   "detectable": {
+    "publisher": "Inc"
+   }
+  },
+  "2188": {
+   "detectable": {
+    "publisher": "Peter Lang Verlag"
+   }
+  },
+  "2193": {
+   "detectable": {
+    "translator": "Pierre-Emmanuel Dauzat"
+   }
+  },
   "2201": {
    "detectable": {
-    "publisher": "Librairie Générale Francaise"
+    "publisher": "Librairie Générale Francaise",
+    "location": "Paris",
+    "translator": "Jacqueline Des Gouttes"
+   }
+  },
+  "2208": {
+   "detectable": {
+    "publisher": "Peter Lang",
+    "location": "London",
+    "translator": "Benjamin W. Huebsch and Helmut Ripperger"
    }
   },
   "2216": {
@@ -419,19 +614,67 @@
     "translator": "Rose Freeman-Ishill"
    }
   },
+  "2221": {
+   "detectable": {
+    "location": "Salzburg"
+   }
+  },
+  "2225": {
+   "detectable": {
+    "publisher": "J. M. Spaeth Verlag"
+   }
+  },
+  "2227": {
+   "detectable": {
+    "publisher": "Rosario",
+    "translator": "Gregory Warren"
+   }
+  },
+  "2241": {
+   "detectable": {
+    "location": "Wien"
+   }
+  },
   "2271": {
    "detectable": {
     "translator": "Erling Nielsen"
    }
   },
-  "2281": {
+  "2282": {
    "detectable": {
-    "publisher": "Verlag der Stefan-Zweig-Gesellschaft"
+    "publisher": "Residenz Verlag"
    }
   },
-  "2289": {
+  "2286": {
    "detectable": {
-    "publisher": "Sportverlag"
+    "publisher": "Otto Müller Verlag",
+    "location": "Berlin",
+    "translator": "Christobel Fowler"
+   }
+  },
+  "2287": {
+   "detectable": {
+    "publisher": "Amalthea Verlag"
+   }
+  },
+  "2290": {
+   "detectable": {
+    "publisher": "Atlantis Verlag"
+   }
+  },
+  "2295": {
+   "detectable": {
+    "publisher": "Styria"
+   }
+  },
+  "2297": {
+   "detectable": {
+    "publisher": "Lynkeus Verlag"
+   }
+  },
+  "2303": {
+   "detectable": {
+    "translator": "Alfredo Foelkel"
    }
   },
   "2304": {
@@ -439,9 +682,49 @@
     "translator": "Nobuo Iizuka"
    }
   },
+  "2305": {
+   "detectable": {
+    "publisher": "Viking Press",
+    "translator": "Gottfried Ippisch"
+   }
+  },
+  "2306": {
+   "detectable": {
+    "publisher": "Company",
+    "location": "Zürich"
+   }
+  },
+  "2309": {
+   "detectable": {
+    "publisher": "Winkler Verlag",
+    "location": "Lecture, Los Angeles"
+   }
+  },
+  "2310": {
+   "detectable": {
+    "publisher": "Esslingen Verlag",
+    "translator": "Christobel Fowler"
+   }
+  },
+  "2311": {
+   "detectable": {
+    "publisher": "Paul Zsolnay Verlag"
+   }
+  },
   "2360": {
    "detectable": {
     "publisher": "Publications de la Sorbonne"
+   }
+  },
+  "2377": {
+   "detectable": {
+    "publisher": "Paul Zsolnay Verlag"
+   }
+  },
+  "2386": {
+   "detectable": {
+    "publisher": "Bernard Grasset",
+    "translator": "Alzir Hella and Olivier Bournac"
    }
   },
   "2394": {
@@ -449,19 +732,44 @@
     "translator": "Alzir Hella and Juliette Parry"
    }
   },
-  "2407": {
+  "2396": {
    "detectable": {
-    "publisher": "Librairie Arthème Fayard"
+    "publisher": "Fayard"
    }
   },
-  "2408": {
+  "2417": {
    "detectable": {
-    "publisher": "Librairie Gallimard"
+    "location": "Melbourne"
    }
   },
   "2418": {
    "detectable": {
     "translator": "M. Pres"
+   }
+  },
+  "2419": {
+   "detectable": {
+    "location": "Salzburg"
+   }
+  },
+  "2420": {
+   "detectable": {
+    "location": "Berlin"
+   }
+  },
+  "2421": {
+   "detectable": {
+    "location": "Salzburg"
+   }
+  },
+  "2422": {
+   "detectable": {
+    "location": "Salzburg"
+   }
+  },
+  "2428": {
+   "detectable": {
+    "publisher": "Artemis & Winkler Verlag"
    }
   },
   "2450": {
@@ -471,14 +779,59 @@
     "translator": "Anthea Bell"
    }
   },
+  "2459": {
+   "detectable": {
+    "location": "Bonn"
+   }
+  },
+  "2462": {
+   "detectable": {
+    "publisher": "Bermann-Fischer Verlag"
+   }
+  },
   "2518": {
    "detectable": {
     "translator": "Erwin Rieger"
    }
   },
+  "2541": {
+   "detectable": {
+    "location": "Paris"
+   }
+  },
+  "2548": {
+   "detectable": {
+    "publisher": "Gerstenberg Verlag"
+   }
+  },
+  "2550": {
+   "detectable": {
+    "publisher": "Flammarion"
+   }
+  },
+  "2553": {
+   "detectable": {
+    "publisher": "Reclam Verlag"
+   }
+  },
   "2589": {
    "detectable": {
     "translator": "Mītrā Maʿṣūmī"
+   }
+  },
+  "2606": {
+   "detectable": {
+    "publisher": "S. Fischer Verlag"
+   }
+  },
+  "2610": {
+   "detectable": {
+    "publisher": "Sonderzahl Verlagsgesellschaft"
+   }
+  },
+  "2612": {
+   "detectable": {
+    "publisher": "S. Fischer Verlag"
    }
   },
   "2613": {
@@ -504,6 +857,26 @@
     "location": "Wien"
    }
   },
+  "2629": {
+   "detectable": {
+    "location": "Berlin"
+   }
+  },
+  "2637": {
+   "detectable": {
+    "publisher": "Office"
+   }
+  },
+  "2684": {
+   "detectable": {
+    "location": "Innsbruck"
+   }
+  },
+  "2685": {
+   "detectable": {
+    "publisher": "Unit"
+   }
+  },
   "2686": {
    "detectable": {
     "publisher": "D. C. Heath & Co"
@@ -520,6 +893,11 @@
    ],
    "detectable": {
     "translator": "N. N. Zhegalov"
+   }
+  },
+  "2787": {
+   "detectable": {
+    "location": "Vienna"
    }
   },
   "2791": {
@@ -547,9 +925,34 @@
     "publisher": "Revue Littéraire des Primaires"
    }
   },
+  "2866": {
+   "detectable": {
+    "location": "Chalfont St Giles"
+   }
+  },
+  "2879": {
+   "detectable": {
+    "publisher": "Königshausen & Neumann Verlag"
+   }
+  },
+  "2882": {
+   "detectable": {
+    "publisher": "Residenz Verlag"
+   }
+  },
   "2887": {
    "detectable": {
     "location": "Stuttgart"
+   }
+  },
+  "2942": {
+   "detectable": {
+    "publisher": "The New York Review of Books"
+   }
+  },
+  "2948": {
+   "detectable": {
+    "location": "Wien"
    }
   },
   "2984": {
@@ -562,9 +965,9 @@
     "publisher": "Verlag des Vereins"
    }
   },
-  "3015": {
+  "2994": {
    "detectable": {
-    "publisher": "Buchverlag Der Morgen"
+    "translator": "Najāḥ al-Jubaylī"
    }
   },
   "3062": {
@@ -577,6 +980,11 @@
     "publisher": "Bergstedter Schachklub"
    }
   },
+  "3167": {
+   "detectable": {
+    "publisher": "Pushkin Press"
+   }
+  },
   "3180": {
    "detectable": {
     "publisher": "Bonnier"
@@ -587,6 +995,23 @@
     "publisher": "Bonnier"
    }
   },
+  "3184": {
+   "detectable": {
+    "publisher": "Other Press",
+    "translator": "Anthea Bell"
+   }
+  },
+  "3186": {
+   "detectable": {
+    "publisher": "London Review of Books",
+    "translator": "Anthea Bell"
+   }
+  },
+  "3187": {
+   "detectable": {
+    "publisher": "Insel Verlag"
+   }
+  },
   "3195": {
    "detectable": {
     "publisher": "Argentina and Brazil"
@@ -595,6 +1020,11 @@
   "3197": {
    "detectable": {
     "publisher": "Auction 460"
+   }
+  },
+  "3223": {
+   "detectable": {
+    "location": "Salzburg"
    }
   },
   "3224": {
@@ -674,14 +1104,44 @@
     "translator": "Péter János"
    }
   },
-  "3719": {
+  "3691": {
    "detectable": {
-    "publisher": "Sportverlag"
+    "publisher": "Refordis Verlag",
+    "location": "Wien"
+   }
+  },
+  "3741": {
+   "detectable": {
+    "publisher": "Plume Publisher",
+    "location": "Amsterdam",
+    "translator": "Max Pam"
+   }
+  },
+  "3743": {
+   "detectable": {
+    "publisher": "Collier Books"
+   }
+  },
+  "3747": {
+   "detectable": {
+    "publisher": "Payot",
+    "location": "Paris"
    }
   },
   "3751": {
    "detectable": {
-    "publisher": "Zürcher Institut für Interreligiösen Dialog"
+    "publisher": "Zürcher Institut für Interreligiösen Dialog",
+    "location": "Zürich"
+   }
+  },
+  "3759": {
+   "detectable": {
+    "location": "New York"
+   }
+  },
+  "3806": {
+   "detectable": {
+    "location": "Wien"
    }
   },
   "3815": {
@@ -689,24 +1149,29 @@
     "publisher": "Verlag des Allgemeinen Österreichischen Frauenvereins"
    }
   },
+  "3816": {
+   "detectable": {
+    "location": "Amsterdam"
+   }
+  },
   "3817": {
    "detectable": {
     "publisher": "Reading traces in Zweig's Library"
    }
   },
-  "3842": {
+  "3818": {
    "detectable": {
-    "publisher": "Methuen & Co. Ltd"
+    "location": "Marburg"
    }
   },
-  "3850": {
+  "3827": {
    "detectable": {
-    "publisher": "Hutchinson & Co. Publishers"
+    "location": "Stuttgart"
    }
   },
-  "3856": {
+  "3828": {
    "detectable": {
-    "publisher": "Au Sans Pareil"
+    "publisher": "Rita G. Fischer Verlag"
    }
   },
   "3927": {
@@ -740,6 +1205,16 @@
     "location"
    ]
   },
+  "4037": {
+   "detectable": {
+    "publisher": "Offices"
+   }
+  },
+  "4089": {
+   "detectable": {
+    "publisher": "First Morning Edition"
+   }
+  },
   "4101": {
    "detectable": {
     "publisher": "Cassell and Company"
@@ -753,6 +1228,21 @@
   "4247": {
    "detectable": {
     "translator": "Ḥ. Braḳazsh"
+   }
+  },
+  "4290": {
+   "detectable": {
+    "translator": "Fāris Yūwākīm"
+   }
+  },
+  "4336": {
+   "detectable": {
+    "translator": "Saḥar Sattālah"
+   }
+  },
+  "4340": {
+   "detectable": {
+    "translator": "Mīshīl Wākīm and Quṣayy Atāsī"
    }
   },
   "4344": {
@@ -780,6 +1270,11 @@
     "location": "London"
    }
   },
+  "4470": {
+   "detectable": {
+    "publisher": "Other Press"
+   }
+  },
   "4472": {
    "notInSource": [
     "location"
@@ -805,9 +1300,72 @@
     "translator": "Saḥar Sattālah"
    }
   },
+  "4501": {
+   "detectable": {
+    "location": "Beirut"
+   }
+  },
+  "4503": {
+   "detectable": {
+    "translator": "Saḥar Sattālah"
+   }
+  },
+  "4504": {
+   "detectable": {
+    "translator": "Saḥar Sattālah"
+   }
+  },
+  "4514": {
+   "detectable": {
+    "translator": "Muḥammad Quṭb"
+   }
+  },
+  "4537": {
+   "detectable": {
+    "location": "Budapest"
+   }
+  },
+  "4591": {
+   "detectable": {
+    "publisher": "Pushkin Press"
+   }
+  },
+  "4600": {
+   "detectable": {
+    "translator": "Muḥammad Jadīd"
+   }
+  },
+  "4601": {
+   "detectable": {
+    "translator": "Muḥammad Jadīd"
+   }
+  },
+  "4602": {
+   "detectable": {
+    "publisher": "Company F.K.A"
+   }
+  },
+  "4606": {
+   "detectable": {
+    "translator": "Fāris Yūwākīm"
+   }
+  },
+  "4611": {
+   "detectable": {
+    "location": "Beirut"
+   }
+  },
+  "4613": {
+   "detectable": {
+    "publisher": "Company",
+    "location": "Beirut",
+    "translator": "Muḥammad Jadīd"
+   }
+  },
   "4618": {
    "detectable": {
-    "publisher": "Granta"
+    "publisher": "Granta",
+    "translator": "Michael Hofmann"
    }
   },
   "4620": {
@@ -815,7 +1373,72 @@
     "location": "Berlin"
    }
   },
+  "4650": {
+   "detectable": {
+    "translator": "Saḥar Sattālah"
+   }
+  },
   "4651": {
+   "notInSource": [
+    "location"
+   ]
+  },
+  "4698": {
+   "detectable": {
+    "location": "Baku",
+    "translator": "Ağalar Məmmədov"
+   }
+  },
+  "4704": {
+   "detectable": {
+    "translator": "Nāṣir Muḥammad al-Kindī"
+   }
+  },
+  "4706": {
+   "detectable": {
+    "publisher": "WordPress",
+    "translator": "Anthea Bell and B. W. Huebsch"
+   }
+  },
+  "4707": {
+   "detectable": {
+    "location": "London"
+   }
+  },
+  "4718": {
+   "detectable": {
+    "publisher": "New York Review of Books",
+    "translator": "Joel Rotenberg"
+   }
+  },
+  "4727": {
+   "detectable": {
+    "translator": "Yaḥyā Ḥaqqī"
+   }
+  },
+  "4728": {
+   "detectable": {
+    "translator": "Yaḥyā Ḥaqqī"
+   }
+  },
+  "4729": {
+   "detectable": {
+    "publisher": "Fischer Taschenbuch Verlag"
+   }
+  },
+  "4730": {
+   "detectable": {
+    "location": "Beirut",
+    "translator": "Fāris Yūwākīm"
+   }
+  },
+  "4732": {
+   "detectable": {
+    "publisher": "Gallimard",
+    "translator": "Dominique Tassel"
+   }
+  },
+  "4748": {
    "notInSource": [
     "location"
    ]
@@ -825,10 +1448,91 @@
     "location"
    ]
   },
+  "4765": {
+   "detectable": {
+    "location": "Jakarta",
+    "translator": "Ali Audah"
+   }
+  },
+  "4767": {
+   "detectable": {
+    "publisher": "Company F.K.A"
+   }
+  },
+  "4774": {
+   "detectable": {
+    "publisher": "Arab United Press"
+   }
+  },
+  "4821": {
+   "detectable": {
+    "translator": "Knút Olsen"
+   }
+  },
+  "4823": {
+   "detectable": {
+    "publisher": "Albin Michel"
+   }
+  },
+  "4826": {
+   "detectable": {
+    "translator": "Muḥammad Jadīd"
+   }
+  },
+  "4841": {
+   "detectable": {
+    "publisher": "Company F.K.A"
+   }
+  },
+  "4852": {
+   "detectable": {
+    "translator": "Fāris Yūwākīm"
+   }
+  },
+  "4859": {
+   "detectable": {
+    "publisher": "Iraqyoon Press",
+    "location": "Cairo"
+   }
+  },
   "4860": {
    "detectable": {
     "publisher": "S. Fischer Verlag",
     "location": "Mainz"
+   }
+  },
+  "4864": {
+   "detectable": {
+    "location": "Beirut",
+    "translator": "Fāris Yūwākīm"
+   }
+  },
+  "4865": {
+   "detectable": {
+    "publisher": "Widād Farḥān",
+    "location": "Beirut",
+    "translator": "Fāris Yūwākīm"
+   }
+  },
+  "4880": {
+   "detectable": {
+    "location": "Jakarta",
+    "translator": "Ali Audah"
+   }
+  },
+  "4886": {
+   "detectable": {
+    "location": "Budapest"
+   }
+  },
+  "4887": {
+   "detectable": {
+    "location": "Budapest"
+   }
+  },
+  "4888": {
+   "detectable": {
+    "translator": "Fāris Yūwākīm"
    }
   },
   "4897": {
@@ -836,14 +1540,91 @@
     "location"
    ]
   },
+  "4899": {
+   "detectable": {
+    "location": "Cairo",
+    "translator": "Fāris Yūwākīm"
+   }
+  },
+  "4900": {
+   "detectable": {
+    "location": "Budapest"
+   }
+  },
   "4903": {
    "notInSource": [
     "publisher"
    ]
   },
+  "4907": {
+   "detectable": {
+    "location": "Beirut",
+    "translator": "Abū Bakr al-ʿAyyādī"
+   }
+  },
+  "4913": {
+   "detectable": {
+    "publisher": "The Talk of Books",
+    "translator": "Saḥar Sattālah"
+   }
+  },
   "4916": {
    "detectable": {
     "translator": "Iván Fónagy"
+   }
+  },
+  "4920": {
+   "detectable": {
+    "publisher": "National Publication & Printing House"
+   }
+  },
+  "4924": {
+   "detectable": {
+    "location": "Damascus",
+    "translator": "Ḥabīb Jāmātī"
+   }
+  },
+  "4925": {
+   "detectable": {
+    "location": "Damascus",
+    "translator": "Ḥabīb Jāmātī"
+   }
+  },
+  "4947": {
+   "detectable": {
+    "translator": "Joan Fontcuberta"
+   }
+  },
+  "4955": {
+   "detectable": {
+    "location": "Barcelona",
+    "translator": "J. Fontcuberta and A. Orzeszek"
+   }
+  },
+  "4956": {
+   "detectable": {
+    "publisher": "National Publication & Printing House"
+   }
+  },
+  "4964": {
+   "detectable": {
+    "publisher": "The Syrian General Organization of Books",
+    "translator": "Farīd Anṭūniyūs"
+   }
+  },
+  "4980": {
+   "detectable": {
+    "publisher": "Herbert Reichner Verlag"
+   }
+  },
+  "4984": {
+   "detectable": {
+    "publisher": "Gottfried Bermann-Fischer Verlag"
+   }
+  },
+  "4985": {
+   "detectable": {
+    "publisher": "Stefan Zweig und der Insel-Verlag"
    }
   },
   "4989": {
@@ -851,9 +1632,40 @@
     "publisher"
    ]
   },
+  "5112": {
+   "detectable": {
+    "translator": "Vĕra Macháčková-Riegerová"
+   }
+  },
+  "5114": {
+   "detectable": {
+    "publisher": "Arab United Press"
+   }
+  },
+  "5123": {
+   "detectable": {
+    "publisher": "Pushkin Press"
+   }
+  },
+  "5129": {
+   "detectable": {
+    "publisher": "Zytglogge Verlag"
+   }
+  },
   "5167": {
    "detectable": {
     "translator": "Trịnh Xuân Hoành"
+   }
+  },
+  "5214": {
+   "detectable": {
+    "publisher": "Other Press"
+   }
+  },
+  "5252": {
+   "detectable": {
+    "location": "Kuwait",
+    "translator": "Amānī Lāzār"
    }
   },
   "5305": {
@@ -861,14 +1673,45 @@
     "translator": "Ahmet Arpad"
    }
   },
+  "5353": {
+   "detectable": {
+    "location": "Tirana"
+   }
+  },
+  "5416": {
+   "detectable": {
+    "translator": "Abū Bakr al-ʿAyyādī"
+   }
+  },
   "5504": {
    "notInSource": [
     "location"
    ]
   },
+  "5508": {
+   "detectable": {
+    "location": "Praha"
+   }
+  },
   "5624": {
    "detectable": {
     "publisher": "April 1940"
+   }
+  },
+  "5694": {
+   "detectable": {
+    "translator": "Baḷkṛṣṇa Bhagvant Borkar"
+   }
+  },
+  "5825": {
+   "detectable": {
+    "publisher": "About Books"
+   }
+  },
+  "5834": {
+   "detectable": {
+    "publisher": "Niyatham Books",
+    "translator": "A. K. Abdul Majeed"
    }
   },
   "5891": {
@@ -876,9 +1719,90 @@
     "publisher": "Germany"
    }
   },
+  "5914": {
+   "detectable": {
+    "translator": "Maisāʾ al-ʿArfāwī"
+   }
+  },
+  "5929": {
+   "detectable": {
+    "publisher": "Shādī Faqīh"
+   }
+  },
+  "5955": {
+   "detectable": {
+    "translator": "Fuʾād Ayyūb"
+   }
+  },
+  "5960": {
+   "detectable": {
+    "translator": "Abū Bakr al-ʿAyyādī"
+   }
+  },
+  "5961": {
+   "detectable": {
+    "translator": "Abū Bakr al-ʿAyyādī"
+   }
+  },
+  "5962": {
+   "detectable": {
+    "translator": "Abū Bakr al-ʿAyyādī"
+   }
+  },
+  "5963": {
+   "detectable": {
+    "translator": "Abū Bakr al-ʿAyyādī"
+   }
+  },
+  "5964": {
+   "detectable": {
+    "translator": "Abū Bakr al-ʿAyyādī"
+   }
+  },
+  "5965": {
+   "detectable": {
+    "translator": "Abū Bakr al-ʿAyyādī"
+   }
+  },
+  "5966": {
+   "detectable": {
+    "translator": "Abū Bakr al-ʿAyyādī"
+   }
+  },
+  "5968": {
+   "detectable": {
+    "translator": "Abū Bakr al-ʿAyyādī"
+   }
+  },
+  "5969": {
+   "detectable": {
+    "translator": "Abū Bakr al-ʿAyyādī"
+   }
+  },
+  "5971": {
+   "detectable": {
+    "translator": "Muḥammad Binʿabbūd"
+   }
+  },
   "5973": {
    "detectable": {
     "publisher": "German"
+   }
+  },
+  "5974": {
+   "detectable": {
+    "publisher": "Company F.K.A"
+   }
+  },
+  "5989": {
+   "detectable": {
+    "publisher": "Esst",
+    "translator": "Saḥar Sattālah"
+   }
+  },
+  "6044": {
+   "detectable": {
+    "translator": "Abū Bakr al-ʿAyyādī"
    }
   },
   "6149": {
@@ -916,6 +1840,11 @@
     "translator": "Alzir Hella"
    }
   },
+  "6488": {
+   "detectable": {
+    "publisher": "Insel-Verlag"
+   }
+  },
   "6527": {
    "detectable": {
     "translator": "Stefan Zweig"
@@ -931,9 +1860,30 @@
     "translator": "Ren Sang"
    }
   },
+  "6606": {
+   "detectable": {
+    "location": "Paris"
+   }
+  },
   "6676": {
    "detectable": {
     "translator": "Felix Warren Crosse"
+   }
+  },
+  "6694": {
+   "detectable": {
+    "publisher": "Shaker Verlag"
+   }
+  },
+  "6701": {
+   "detectable": {
+    "publisher": "John Hopkins University Press",
+    "location": "Spring"
+   }
+  },
+  "6706": {
+   "detectable": {
+    "publisher": "Insel-Verlag"
    }
   },
   "6718": {
@@ -991,6 +1941,11 @@
     "translator": "Klio Evangjeli"
    }
   },
+  "6829": {
+   "detectable": {
+    "location": "Berlin"
+   }
+  },
   "6846": {
    "detectable": {
     "translator": "Alzir Hella and Olivier Bournac"
@@ -1000,6 +1955,11 @@
    "notInSource": [
     "location"
    ]
+  },
+  "6883": {
+   "detectable": {
+    "location": "Paris"
+   }
   },
   "6887": {
    "detectable": {
@@ -1049,6 +2009,11 @@
   "6995": {
    "detectable": {
     "publisher": "Fredonia\n\nFrench translation"
+   }
+  },
+  "7014": {
+   "detectable": {
+    "publisher": "Sammlungen (1978-2005)"
    }
   },
   "7055": {
@@ -1117,6 +2082,11 @@
   "7406": {
    "detectable": {
     "translator": "Brigitte Vergne-Cain and Gérard Rudent"
+   }
+  },
+  "7442": {
+   "detectable": {
+    "location": "Riverside, CA"
    }
   },
   "7525": {

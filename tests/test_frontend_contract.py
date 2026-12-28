@@ -665,7 +665,10 @@ def test_publication_spans_point_into_the_delivered_text(all_entries) -> None:
             start, end = source_slice["textStart"], source_slice["textEnd"]
             assert 0 <= start < end <= len(delivered)
             excerpt = delivered[start:end]
-            assert publication["yearRaw"] in excerpt
+            # A cited publication of an author page can lack a year; its first
+            # title word then stands for the statement.
+            stated = publication.get("yearRaw") or publication["title"].split()[0]
+            assert stated in excerpt
             # A compound header states two publications in one source block, so
             # those two share one span; blocks that differ must not overlap.
             if source_slice["start"] != previous_start:
