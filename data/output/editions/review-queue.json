@@ -1,5 +1,5 @@
 {
-  "caseCount": 373,
+  "caseCount": 372,
   "cases": [
     {
       "editionId": "klawiter:edition/4916-2016-b",
@@ -3187,38 +3187,6 @@
       "sourceSliceSha256": "6a3b24c76b0dcc53e87b44f82e91992cd9c2f5a7546c4ebbe15dc8a795087d4b"
     },
     {
-      "editionId": "klawiter:edition/279-1996-b",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 13603,
-          "oa:start": 13415
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/279"
-        }
-      },
-      "flags": [
-        "unnumbered-page-count"
-      ],
-      "headerLine": "'''[1996]: Noran Könyvkiadó, Budapest'''",
-      "priority": "P2",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": null,
-        "location": "Budapest",
-        "pageCount": null,
-        "pageCountCandidate": null,
-        "publisher": "Noran Könyvkiadó",
-        "series": null,
-        "year": "1996"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 279,
-      "sourceSliceSha256": "fff200cc459e07771e0bc366a6fb2a79ed60125d1264d63d83f0f350c725fb7f"
-    },
-    {
       "editionId": "klawiter:edition/279-2000-b",
       "evidence": {
         "@type": "oa:SpecificResource",
@@ -4074,7 +4042,7 @@
         "contestedClaim": null,
         "description": null,
         "location": "Praha",
-        "pageCount": null,
+        "pageCount": 234,
         "pageCountCandidate": null,
         "publisher": "Odeon",
         "series": "[Prague]",
@@ -8051,7 +8019,7 @@
           "Amman",
           "ʿAmmān"
         ],
-        "pageCount": null,
+        "pageCount": 57,
         "pageCountCandidate": null,
         "publisher": [
           "Deutsches Kulturinstitut (Goethe-Institut)",
@@ -8086,7 +8054,7 @@
         "contestedClaim": null,
         "description": null,
         "location": "al-Qāhirah",
-        "pageCount": null,
+        "pageCount": 162,
         "pageCountCandidate": null,
         "publisher": "Dār al-Hilāl",
         "series": "[Cairo]",
@@ -8246,7 +8214,7 @@
         "contestedClaim": null,
         "description": null,
         "location": "Dimashq/Bayrūt/Baghdād",
-        "pageCount": null,
+        "pageCount": 343,
         "pageCountCandidate": null,
         "publisher": "Dār al-Madā li-l-Thaqāfah waʾl-Nashr [Al Mada Publishing Company F.K.A.]",
         "series": "[Damascus/Beirut/Baghdad]",
@@ -8599,7 +8567,7 @@
         "contestedClaim": null,
         "description": null,
         "location": "Dimashq",
-        "pageCount": null,
+        "pageCount": 181,
         "pageCountCandidate": null,
         "publisher": "Dār Ṭalās li-l-Dirāsāt waʾl-Tarjamah waʾl-Nashr [Tlassdar]",
         "series": "[Damascus]",

@@ -311,7 +311,11 @@ function tally(map, key, place) {
 const sorted = obj => JSON.parse(JSON.stringify(obj, (k, v) => (v && typeof v === 'object' && !Array.isArray(v)
   ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a.localeCompare(b))) : v)));
 
-function measure() {
+// Both tests read the same report, and reading every record takes most of a minute.
+let measured;
+const measure = () => (measured ??= measureCards());
+
+function measureCards() {
   const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'data', 'klawiter.json'), 'utf8'));
   const card = cardContext(data);
   const { App, Detail } = card;

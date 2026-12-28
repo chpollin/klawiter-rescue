@@ -82,6 +82,7 @@ The print documents carry no print text and paraphrase with PDF pages instead.
 | [Wiki semantic source review](../snapshots/semantic-source-review-2026-11-28.md) | exact scope of the corrected cases, the remaining dissertation fields and the PDF text-layer counterexample |
 | [Blind agent audit of TEI publications](../snapshots/data-review-2026-12-24/agent-audit.md) | two-agent blind audit on 50 fresh publications, corrigendum, per-field 95% Wilson CIs and 10-publication human cross-check list |
 | [Protocol of the gold standard](../snapshots/gold-standard-2026-12-28/protocol.md) | samples, reading guide and comparison rules fixed before reading, [first measurement](../snapshots/gold-standard-2026-12-28/report.md) with `pipeline/gold_standard.py` |
+| [Closing measurement](../snapshots/closing-measurement-2026-12-28/report.md) | 150 sealed pages against the export of 2026-12-28, errors put in on purpose, remaining errors by kind |
 | [Readings corrected after the first measurement](../snapshots/publication-readings-2026-12-28/report.md) | corrected kinds of errors and the comparison with the same two readings, development pages only |
 | [Publications on the pages of secondary literature](../snapshots/author-page-rule-2026-12-28/report.md) | effect of the citation rule, measured on 100 pages it was not written with |
 

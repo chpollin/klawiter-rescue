@@ -3311,7 +3311,7 @@
       "decisionId": "agent/person/Alzir-Hella/Q2840696",
       "decisionState": "proposed",
       "producer": "llm-agent",
-      "sourceOccurrences": 108
+      "sourceOccurrences": 109
     },
     "person/Anthea Bell": {
       "decisionId": "agent/person/Anthea-Bell/Q4771483",
@@ -3323,7 +3323,7 @@
       "decisionId": "agent/person/Aristidh-Ristani/Q95312683",
       "decisionState": "proposed",
       "producer": "llm-agent",
-      "sourceOccurrences": 15
+      "sourceOccurrences": 19
     },
     "person/Carme Gala": {
       "decisionId": "agent/person/Carme-Gala/Q85955783",
@@ -3359,7 +3359,7 @@
       "decisionId": "agent/person/Jacques-Le-Rider/Q820139",
       "decisionState": "proposed",
       "producer": "llm-agent",
-      "sourceOccurrences": 8
+      "sourceOccurrences": 14
     },
     "person/Joan Fontcuberta": {
       "decisionId": "agent/person/Joan-Fontcuberta/Q16976740",

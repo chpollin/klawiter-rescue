@@ -236,24 +236,22 @@ class TestExtractPageCount:
     ):
         # Page 23: the flat record used to join the 1936 imprint to the 274
         # pages of the 1954 edition. All three flat fields now describe the
-        # first publication; its extent "333/(2)." lacks the page mark the
-        # extent grammar reads, so the field stays empty rather than borrow
-        # the 1954 extent.
+        # first publication, whose extent "333/(2)." the source writes without
+        # its "p".
         entry = record_sources[23]
         fields = first_publication_fields(
             23, entry["text"], entry["page_title"], [], load_attested_places()
         )
-        # The raw regions the values were read from; the first publication
-        # states no extent the grammar reads, so it has none for the extent.
+        # The raw regions the values were read from.
         spans = fields.pop("spans")
         assert fields == {
             "year": 1936,
-            "page_count": None,
+            "page_count": 333,
             "publisher": "Herbert Reichner Verlag",
             "location": "Wien/Leipzig/Zürich",
             "translator": None,
         }
-        assert set(spans) == {"year", "publisher", "location"}
+        assert set(spans) == {"year", "publisher", "location", "page_count"}
         start, end = spans["year"]
         assert entry["text"][start:end] == "1936"
         start, end = spans["publisher"]

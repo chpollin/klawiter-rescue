@@ -1,0 +1,74 @@
+[
+ {"page": "5715", "items": [
+  {"kind": "record", "title": ["Evocación de Teodoro Herzl", 1], "year": ["1963", 3], "place": [["Barcelona", 3]], "translator": [["Editorial Juventud", 3]], "language": ["Spanish", "C"], "unsure": ["year", "place", "translator"]}
+ ], "note": "Page only lists collections holding the text; the first one is taken, an empty list is also possible. The translator is a publishing house, not a person"},
+ {"page": "6184", "items": [
+  {"kind": "record", "title": ["Bianzhe du hua", 1], "year": ["1982", 1], "place": [["Nanjing", 1]], "language": ["Chinese", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "6380", "items": [
+  {"kind": "record", "title": ["Hymnen an das Leben", 3], "year": ["1912", 1], "place": [["Leipzig", 1]], "publisher": [["Insel-Verlag", 1]], "translator": [["Stefan Zweig", 3]], "pages": ["61/(1)p.", 3], "language": ["Deutsche", 3], "unsure": ["language"]}
+ ], "note": "Language is said only by the words Deutsche Nachdichtung"},
+ {"page": "5704", "items": [
+  {"kind": "record", "title": ["Despedida de Rilke (Conferencia pronunciada en el \"Staat(s)theater\" de Munich el 20 de febrero de 1927", 1], "year": ["1963", 3], "place": [["Barcelona", 3]], "translator": [["Editorial Juventud", 3]], "language": ["Spanish", "C"], "unsure": ["title", "year", "place", "translator"]}
+ ], "note": "Page only lists collections holding the text; the first one is taken, an empty list is also possible. There the text is entitled Despedida de Rilke. The translator is a publishing house"},
+ {"page": "6369", "items": [
+  {"kind": "record", "title": ["Charles Baudelaire. Gedichte in Vers und Prosa", 3], "year": ["1902", 1], "place": [["Leipzig", 1]], "publisher": [["Verlag Hermann Seemann Nachfolger", 1]], "translator": [["Camill Hoffmann", 3], ["Stefan Zweig", 3]], "pages": ["152p.", 3], "unsure": []}
+ ], "note": "Editions of Les Fleurs du mal in line 3 and the reprints of single poems do not belong to this publication"},
+ {"page": "6415", "items": [], "note": "Start page of the bibliography"},
+ {"page": "3567", "items": [
+  {"kind": "record", "title": ["Novella degli scacchi", 3], "year": ["1982", 1], "place": [["Milano", 1]], "publisher": [["Garzanti Editore", 1]], "translator": [["Simona Martini Vigezzi", 3]], "pages": ["94/(1)p.", 3], "language": ["Italian", "C"], "unsure": []},
+  {"kind": "record", "title": ["Novella degli scacchi", 7], "year": ["1991", 5], "place": [["Milano", 5]], "publisher": [["Garzanti Editore", 5]], "translator": [["Simona Martini Vigezzi", 7]], "pages": ["107/(1)p.", 7], "language": ["Italian", "C"], "unsure": ["edition"]},
+  {"kind": "record", "title": ["Novella degli scacchi", 16], "year": ["2013", 14], "place": [["Torino", 14]], "publisher": [["Giulio Einaudi Editore", 14]], "translator": [["Enrico Ganni", 16]], "pages": ["79/(1)p.", 16], "language": ["Italian", "C"], "unsure": []},
+  {"kind": "record", "title": ["La novella degli scacchi", 20], "year": ["2013", 18], "place": [["Milano", 18]], "publisher": [["Rizzoli Editore", 18]], "editor": [["Maria Anna Massimello", 20]], "pages": ["172p.", 20], "language": ["Italian", "C"], "unsure": []},
+  {"kind": "record", "title": ["La Novella degli scacchi", 24], "year": ["2013", 22], "place": [["Milano", 22]], "publisher": [["SE", 22]], "editor": [["Rossella Rizzo", 24]], "pages": ["91/(1)p.", 24], "language": ["Italian", "C"], "unsure": []},
+  {"kind": "record", "title": ["Novella degli scacchi", 28], "year": ["2014", 26], "place": [["Roma", 26]], "publisher": [["Newton Compton Editori", 26]], "editor": [["Silvia Montis", 28]], "pages": ["126/(1)p.", 28], "language": ["Italian", "C"], "unsure": []}
+ ], "note": "The 1991 record lists only its 2nd to 4th editions, which are statements of other editions, so its edition stays out"},
+ {"page": "3547", "items": [
+  {"kind": "record", "title": ["Flauberts Nachlaß", 1], "year": ["1911", 1], "place": [["Berlin", 1]], "language": ["German", "C"], "unsure": []},
+  {"kind": "later", "year": ["1911", 6], "place": [["Berlin", 6]], "unsure": []}
+ ], "note": "Two further reviews follow without header or number (lines 8 and 10); by the guide only the first is a record. The later item is the reprint in a journal"},
+ {"page": "969", "items": [], "note": "Conference, no publication"},
+ {"page": "1949", "items": [
+  {"kind": "record", "title": ["Stefan and Lotte Zweig's South American Letters. New York, Argentina and Brazil, 1940-42", 3], "year": ["2010", 1], "place": [["New York", 1]], "publisher": [["The Continuum International Publishing Group", 1]], "editor": [["Darién J. Davis", 3], ["Oliver Marshall", 3]], "pages": ["ix/210p.", 3], "language": ["English", 3], "unsure": []},
+  {"kind": "record", "title": ["Stefan et Lotte Zweig. Lettres d' Amérique. New York, Argentine, Brésil 1940-1942", 42], "year": ["2012", 40], "place": [["Paris", 40]], "publisher": [["Éditions Bernard Grasset", 40]], "translator": [["Adrienne Boutang", 42], ["Baptiste Touverey", 42]], "editor": [["Darién J. Davis", 42], ["Oliver Marshall", 42]], "pages": ["299/(4)p.", 42], "language": ["French", 38], "unsure": []},
+  {"kind": "record", "title": ["Stefan und Lotte Zweigs südamerikanische Briefe", 74], "year": ["2017", 72], "place": [["Berlin", 72]], "publisher": [["Hentrich & Hentrich Verlag", 72]], "translator": [["Karin Hanta", 74]], "editor": [["Darién J. Davis", 74], ["Oliver Marshall", 74]], "pages": ["336p.", 74], "language": ["German", 70], "unsure": []},
+  {"kind": "record", "title": ["Stefan & Lotte Zweig. Cartas da América. Rio, Buenos Aires e Nova York, 1940-42", 80], "year": ["2012", 78], "place": [["Rio de Janeiro", 78]], "publisher": [["Versal Editores", 78]], "translator": [["Eduardo Silva", 80], ["Maria das Graças de S. Salgado", 80]], "editor": [["Darién Davis", 80], ["Oliver Marshall", 80]], "pages": ["282/(2)p.", 80], "language": ["Portuguese", 76], "unsure": []}
+ ], "note": "Karin Hanta translated one appended letter in the English and Portuguese editions (lines 32, 112), not listed there as translator"},
+ {"page": "5363", "items": [
+  {"kind": "record", "title": ["Arajin khosk‘ě ōvkianosi myus koghmits‘ (Sayrus Fild, 1858 t‘vakani hulisi 28)", 1], "year": ["1974", 3], "place": [["Yerevan", 3]], "language": ["Armenian", "C"], "unsure": ["year", "place"]}
+ ], "note": "Page only lists collections holding the text; the first one is taken, an empty list is also possible"},
+ {"page": "92", "items": [
+  {"kind": "record", "title": ["Z díla Stefana Zweiga", 3], "year": ["1968", 1], "place": [["Praha [Prague]", 1]], "publisher": [["Vydal Odeon", 1]], "translator": [["Ljuba", 7], ["Rudolf Pellarovi", 7], ["Rudolf Vápeník", 7], ["Jaroslava Vobrubová-Koutecká", 7], ["Věra Macháčková-Riegerová", 23], ["Valter Feldstein", 23], ["Božena Koselová", 70]], "editor": [["Valter Feldstein", 3]], "language": ["Czech", "C"], "unsure": ["translator", "pages"]},
+  {"kind": "later", "year": ["1979", 7], "pages": ["341/(3)p.", 7], "unsure": []},
+  {"kind": "later", "year": ["1988", 7], "pages": ["351p.", 7], "unsure": []},
+  {"kind": "later", "year": ["1976", 70], "pages": ["348/(1)p.", 70], "unsure": []},
+  {"kind": "later", "year": ["1984", 70], "pages": ["333/(2)p.", 70], "unsure": []},
+  {"kind": "later", "year": ["1989", 70], "pages": ["333/(2)p.", 70], "unsure": []}
+ ], "note": "One header for a multi-volume set, read as one record. Translators and page counts are given per volume only; the whole is given as 6 vols. to date. Later items are further editions of Vol. 1 and Vol. 11"},
+ {"page": "7088", "items": [
+  {"kind": "record", "title": ["Les Noces de Lyon", 1], "year": ["2013", 3], "place": [["Paris", 3]], "translator": [["Claire De Oliveira", 3]], "language": ["French", "C"], "unsure": ["year", "place"]}
+ ], "note": "Page only names the collection holding the text; an empty list is also possible"},
+ {"page": "264", "items": [
+  {"kind": "record", "title": ["Kleine Chronik. Vier Erzählungen", 3], "year": ["1929", 1], "place": [["Leipzig", 1]], "publisher": [["Insel-Verlag", 1]], "edition": ["1st edition", 5], "pages": ["92/(4)p.", 3], "language": ["German", "C"], "unsure": []},
+  {"kind": "record", "title": ["Kleine Chronik. Vier Erzählungen", 18], "year": ["1945", 16], "place": [["Marburg", 16]], "publisher": [["Deutsche Blindenstudienanstalt", 16]], "edition": ["Braille edition", 18], "pages": ["120p.", 18], "language": ["German", "C"], "unsure": ["edition"]}
+ ], "note": "Braille edition names the script and may not count as an edition statement"},
+ {"page": "6182", "items": [
+  {"kind": "record", "title": ["Sidifen Ciweige he 'Weixian de lianmin'", 1], "year": ["1984", 1], "place": [["Taiyuan", 1]], "language": ["Chinese", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "3428", "items": [
+  {"kind": "record", "title": ["To mystērio tēs kallitechnikēs dēmiourgias", 3], "year": ["2002", 1], "place": [["Athēna", 1]], "publisher": [["Ekdoseis Roes", 1]], "translator": [["Alexandros Karatzas", 3]], "editor": [["T. Stathopoulou", 3]], "pages": ["91p.", 3], "language": ["Greek", "C"], "unsure": []},
+  {"kind": "record", "title": ["To mystērio tēs kallitechnikēs dēmiourgias", 13], "year": ["2004", 11], "place": [["Athēna", 11]], "publisher": [["Ekdoseis Printa", 11]], "translator": [["Alexandros Karatzas", 13]], "editor": [["Angelikē Stathopoulou", 13]], "pages": ["440p.", 13], "language": ["Greek", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "2014", "items": [
+  {"kind": "record", "title": ["The world of morgen", 1], "year": ["2008", 1], "place": [["Frankfurt am Main", 1]], "language": ["German", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "3525", "items": [
+  {"kind": "record", "title": ["Twenty-four Hours in the Life of a Woman * The Royal Game", 3], "year": ["2006", 1], "place": [["London", 1]], "publisher": [["Pushkin Press", 1]], "translator": [["Anthea Bell", 3], ["B. W. Huebsch", 3]], "pages": ["133p.", 3], "language": ["English", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "2104", "items": [
+  {"kind": "record", "title": ["Das Lamm des Armen", 1], "year": ["1930", 1], "place": [["Wien", 1]], "language": ["German", "C"], "unsure": []}
+ ], "note": "A second article (line 3) follows without header or number; by the guide only the first is a record"},
+ {"page": "6330", "items": [
+  {"kind": "record", "title": ["Der Kampf mit dem Dämon. Hölderlin, Kleist, Nietzsche (1925)", 1], "year": ["2018", 1], "place": [["Berlin", 1], ["Boston", 1]], "language": ["German", "C"], "unsure": []}
+ ], "note": "A second essay (line 3) follows without header or number; by the guide only the first is a record"}
+]

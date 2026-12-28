@@ -39340,6 +39340,7 @@
       "@id": "klawiter:edition/23-1936-a",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1936]: Herbert Reichner Verlag, Wien/Leipzig/Zürich'''",
+      "klawiter:pageCountRaw": "333/(2).",
       "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 23,
@@ -39350,6 +39351,7 @@
         "@id": "klawiter:work/23"
       },
       "schema:locationCreated": "Wien/Leipzig/Zürich",
+      "schema:numberOfPages": 333,
       "schema:publisher": "Herbert Reichner Verlag"
     },
     {
@@ -40093,7 +40095,7 @@
       "@id": "klawiter:edition/29-1952-a",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1952]: S. Fischer Verlag, Frankfurt am Main/Hamburg'''",
-      "klawiter:pageCountRaw": "191p.",
+      "klawiter:pageCountRaw": "227/(1).",
       "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 29,
@@ -40104,7 +40106,7 @@
         "@id": "klawiter:work/29"
       },
       "schema:locationCreated": "Frankfurt am Main/Hamburg",
-      "schema:numberOfPages": 191,
+      "schema:numberOfPages": 227,
       "schema:publisher": "S. Fischer Verlag"
     },
     {
@@ -40522,6 +40524,7 @@
       "@id": "klawiter:edition/30-1981-b",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1981]: Fischer Taschenbuch Verlag, Frankfurt am Main'''",
+      "klawiter:pageCountRaw": "284/(1).",
       "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 30,
@@ -40532,6 +40535,7 @@
         "@id": "klawiter:work/30"
       },
       "schema:locationCreated": "Frankfurt am Main",
+      "schema:numberOfPages": 284,
       "schema:publisher": "Fischer Taschenbuch Verlag"
     },
     {
@@ -45530,10 +45534,8 @@
       "@id": "klawiter:edition/279-1996-b",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1996]: Noran Könyvkiadó, Budapest'''",
-      "klawiter:pageCountRaw": "(2)p.",
-      "klawiter:reviewFlags": [
-        "unnumbered-page-count"
-      ],
+      "klawiter:pageCountRaw": "157/(1).",
+      "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 279,
       "klawiter:sourceSliceSha256": "fff200cc459e07771e0bc366a6fb2a79ed60125d1264d63d83f0f350c725fb7f",
@@ -45543,6 +45545,7 @@
         "@id": "klawiter:work/279"
       },
       "schema:locationCreated": "Budapest",
+      "schema:numberOfPages": 157,
       "schema:publisher": "Noran Könyvkiadó"
     },
     {
@@ -49909,6 +49912,7 @@
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1986]: Odeon, Praha [Prague]'''",
       "klawiter:headerSeries": "[Prague]",
+      "klawiter:pageCountRaw": "234/(3).",
       "klawiter:reviewFlags": [
         "header-series"
       ],
@@ -49921,6 +49925,7 @@
         "@id": "klawiter:work/450"
       },
       "schema:locationCreated": "Praha",
+      "schema:numberOfPages": 234,
       "schema:publisher": "Odeon"
     },
     {
@@ -50764,6 +50769,7 @@
       "@id": "klawiter:edition/565-1993-a",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1993]: Crisadi,  Bucureşti'''",
+      "klawiter:pageCountRaw": "260 p.",
       "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 565,
@@ -50774,6 +50780,7 @@
         "@id": "klawiter:work/565"
       },
       "schema:locationCreated": "Bucureşti",
+      "schema:numberOfPages": 260,
       "schema:publisher": "Crisadi"
     },
     {
@@ -51713,6 +51720,7 @@
       "@id": "klawiter:edition/680-1999-a",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1999]: Le Grand Livre du Mois, Paris'''",
+      "klawiter:pageCountRaw": "182/(7).",
       "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 680,
@@ -51723,6 +51731,7 @@
         "@id": "klawiter:work/680"
       },
       "schema:locationCreated": "Paris",
+      "schema:numberOfPages": 182,
       "schema:publisher": "Le Grand Livre du Mois"
     },
     {
@@ -54129,6 +54138,7 @@
       "@id": "klawiter:edition/884-2016-a",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[2016]: Uitgeverij Rainbow bv, Amsterdam'''",
+      "klawiter:pageCountRaw": "431 p.",
       "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 884,
@@ -54139,6 +54149,7 @@
         "@id": "klawiter:work/884"
       },
       "schema:locationCreated": "Amsterdam",
+      "schema:numberOfPages": 431,
       "schema:publisher": "Uitgeverij Rainbow bv"
     },
     {
@@ -58682,6 +58693,7 @@
       "@id": "klawiter:edition/1899-1991-a",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1991]: Mastatskaia literatura, Minsk''' ",
+      "klawiter:pageCountRaw": "604/(2).",
       "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 1899,
@@ -58692,6 +58704,7 @@
         "@id": "klawiter:work/1899"
       },
       "schema:locationCreated": "Minsk",
+      "schema:numberOfPages": 604,
       "schema:publisher": "Mastatskaia literatura"
     },
     {
@@ -64078,6 +64091,7 @@
       "@id": "klawiter:edition/2817-2009-a",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[2009]: Archinto Edizioni, Milano'''",
+      "klawiter:pageCountRaw": "195/(2).",
       "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 2817,
@@ -64088,6 +64102,7 @@
         "@id": "klawiter:work/2817"
       },
       "schema:locationCreated": "Milano",
+      "schema:numberOfPages": 195,
       "schema:publisher": "Archinto Edizioni"
     },
     {
@@ -64715,6 +64730,7 @@
       "@id": "klawiter:edition/2985-1988-a",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1988]: Éditions du Club France Loisirs, Paris'''",
+      "klawiter:pageCountRaw": "517/(3).",
       "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 2985,
@@ -64725,12 +64741,14 @@
         "@id": "klawiter:work/2985"
       },
       "schema:locationCreated": "Paris",
+      "schema:numberOfPages": 517,
       "schema:publisher": "Éditions du Club France Loisirs"
     },
     {
       "@id": "klawiter:edition/2985-1994-a",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1994]: Éditions de l'Aube, Paris'''",
+      "klawiter:pageCountRaw": "388/(2).",
       "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 2985,
@@ -64741,6 +64759,7 @@
         "@id": "klawiter:work/2985"
       },
       "schema:locationCreated": "Paris",
+      "schema:numberOfPages": 388,
       "schema:publisher": "Éditions de l'Aube"
     },
     {
@@ -67107,7 +67126,6 @@
       "@id": "klawiter:edition/3115-1943-b",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1943]: Editora Guanabara, Rio de Janeiro'''",
-      "klawiter:pageCountRaw": "341p.",
       "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 3115,
@@ -67118,7 +67136,6 @@
         "@id": "klawiter:work/3115"
       },
       "schema:locationCreated": "Rio de Janeiro",
-      "schema:numberOfPages": 341,
       "schema:publisher": "Editora Guanabara"
     },
     {
@@ -68518,6 +68535,7 @@
       "@id": "klawiter:edition/3503-1950-a",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1950]: Ekdotes Govostis, Athēna'''",
+      "klawiter:pageCountRaw": "468/(1).",
       "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 3503,
@@ -68528,6 +68546,7 @@
         "@id": "klawiter:work/3503"
       },
       "schema:locationCreated": "Athēna",
+      "schema:numberOfPages": 468,
       "schema:publisher": "Ekdotes Govostis"
     },
     {
@@ -68893,6 +68912,7 @@
       "@id": "klawiter:edition/3570-1996-a",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1996]: Noran Könyvkiadó, Budapest'''",
+      "klawiter:pageCountRaw": "157/(1).",
       "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 3570,
@@ -68903,6 +68923,7 @@
         "@id": "klawiter:work/3570"
       },
       "schema:locationCreated": "Budapest",
+      "schema:numberOfPages": 157,
       "schema:publisher": "Noran Könyvkiadó"
     },
     {
@@ -70244,6 +70265,7 @@
       "@id": "klawiter:edition/4108-1979-a",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1979]: K. G. Saur Verlag KG, München/New York/London/Paris'''",
+      "klawiter:pageCountRaw": "224 p.",
       "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 4108,
@@ -70254,12 +70276,14 @@
         "@id": "klawiter:work/4108"
       },
       "schema:locationCreated": "München/New York/London/Paris",
+      "schema:numberOfPages": 224,
       "schema:publisher": "K. G. Saur Verlag KG"
     },
     {
       "@id": "klawiter:edition/4108-1979-b",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1979]: K. G. Saur Verlag KG, München/New York/London/Paris'''",
+      "klawiter:pageCountRaw": "224 p.",
       "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 4108,
@@ -70270,6 +70294,7 @@
         "@id": "klawiter:work/4108"
       },
       "schema:locationCreated": "München/New York/London/Paris",
+      "schema:numberOfPages": 224,
       "schema:publisher": "K. G. Saur Verlag KG"
     },
     {
@@ -70310,6 +70335,7 @@
       "@id": "klawiter:edition/4118-1974-a",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1974]: Deutsches Kulturinstitut (Goethe-Institut), Amman / al-Maʿhad al-Thaqāfī al-Almānī (Maʿhad Ġūtah), ʿAmmān''''",
+      "klawiter:pageCountRaw": "57 p.",
       "klawiter:reviewFlags": [
         "header-suffix"
       ],
@@ -70326,6 +70352,7 @@
         "Amman",
         "ʿAmmān"
       ],
+      "schema:numberOfPages": 57,
       "schema:publisher": [
         "Deutsches Kulturinstitut (Goethe-Institut)",
         "al-Maʿhad al-Thaqāfī al-Almānī (Maʿhad Ġūtah)"
@@ -70467,6 +70494,7 @@
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1952]: Dār al-Hilāl, al-Qāhirah [Cairo]'''",
       "klawiter:headerSeries": "[Cairo]",
+      "klawiter:pageCountRaw": "162 p.",
       "klawiter:reviewFlags": [
         "header-series"
       ],
@@ -70479,6 +70507,7 @@
         "@id": "klawiter:work/4129"
       },
       "schema:locationCreated": "al-Qāhirah",
+      "schema:numberOfPages": 162,
       "schema:publisher": "Dār al-Hilāl"
     },
     {
@@ -70570,6 +70599,7 @@
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[2007]: Dār al-Madā li-l-Thaqāfah waʾl-Nashr [Al Mada Publishing Company F.K.A.], Dimashq/Bayrūt/Baghdād [Damascus/Beirut/Baghdad]'''",
       "klawiter:headerSeries": "[Damascus/Beirut/Baghdad]",
+      "klawiter:pageCountRaw": "343 p.",
       "klawiter:reviewFlags": [
         "header-series"
       ],
@@ -70582,6 +70612,7 @@
         "@id": "klawiter:work/4135"
       },
       "schema:locationCreated": "Dimashq/Bayrūt/Baghdād",
+      "schema:numberOfPages": 343,
       "schema:publisher": "Dār al-Madā li-l-Thaqāfah waʾl-Nashr [Al Mada Publishing Company F.K.A.]"
     },
     {
@@ -70957,6 +70988,7 @@
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1984]: Dār Ṭalās li-l-Dirāsāt waʾl-Tarjamah waʾl-Nashr [Tlassdar], Dimashq [Damascus]'''",
       "klawiter:headerSeries": "[Damascus]",
+      "klawiter:pageCountRaw": "181 p.",
       "klawiter:reviewFlags": [
         "header-series"
       ],
@@ -70969,6 +71001,7 @@
         "@id": "klawiter:work/4197"
       },
       "schema:locationCreated": "Dimashq",
+      "schema:numberOfPages": 181,
       "schema:publisher": "Dār Ṭalās li-l-Dirāsāt waʾl-Tarjamah waʾl-Nashr [Tlassdar]"
     },
     {
@@ -76416,6 +76449,7 @@
       "@id": "klawiter:edition/6300-1986-a",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1986]: S. Fischer Verlag, Frankfurt am Main'''",
+      "klawiter:pageCountRaw": "255/(1).",
       "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 6300,
@@ -76426,6 +76460,7 @@
         "@id": "klawiter:work/6300"
       },
       "schema:locationCreated": "Frankfurt am Main",
+      "schema:numberOfPages": 255,
       "schema:publisher": "S. Fischer Verlag"
     },
     {
@@ -76852,6 +76887,7 @@
       "@id": "klawiter:edition/6460-1920-b",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1920]: Édition du Sablier, Genève'''",
+      "klawiter:pageCountRaw": "115/(1).",
       "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 6460,
@@ -76862,6 +76898,7 @@
         "@id": "klawiter:work/6460"
       },
       "schema:locationCreated": "Genève",
+      "schema:numberOfPages": 115,
       "schema:publisher": "Édition du Sablier"
     },
     {
@@ -77949,7 +77986,7 @@
     {
       "editionCount": 145,
       "headerCount": 145,
-      "reviewFlagCount": 26,
+      "reviewFlagCount": 25,
       "sourcePageId": 279,
       "sourceTextId": 33565
     },

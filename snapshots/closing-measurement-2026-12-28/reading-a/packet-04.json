@@ -1,0 +1,60 @@
+[
+ {"page": "4465", "items": [
+  {"kind": "record", "title": ["Bir çöküşün öyküsü", 3], "year": ["2017", 1], "place": [["İstanbul", 1]], "publisher": [["Türkiye İş Bankası Kültür Yayınları", 1]], "translator": [["Regaip Minareci", 3]], "pages": ["48p.", 3], "language": ["Turkish", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "512", "items": [
+  {"kind": "record", "title": ["Changhuan jiuzhai", 1], "year": ["2000", 3], "place": [["Yanji", 3]], "language": ["Chinese", "C"], "unsure": ["year", "place"]}
+ ], "note": "Page only lists collections holding the text; the first one is taken, an empty list is also possible"},
+ {"page": "621", "items": [
+  {"kind": "record", "title": ["Qi yü", 1], "year": ["1991", 3], "place": [["Lanzhou", 3]], "language": ["Chinese", "C"], "unsure": ["year", "place"]}
+ ], "note": "Page only lists collections holding the text; the first one is taken, an empty list is also possible"},
+ {"page": "2491", "items": [
+  {"kind": "record", "title": ["Blasse Liebe", 1], "year": ["1901", 1], "place": [["Berlin", 1]], "translator": [["Zweig", "C"]], "unsure": ["translator"]}
+ ], "note": "Translator is named only by the category Translations by Zweig"},
+ {"page": "4902", "items": [
+  {"kind": "record", "title": ["Āmūk: suʿār al-ḥubb", 3], "year": ["2017", 1], "place": [["Tūnis/Tunis", 1]], "publisher": [["Maskīliyānā li-l-Nashr waʾl-Tawzī", 1]], "translator": [["Nāẓim Bin Ibrāhīm [Nadhem Ben Brahim]", 3]], "edition": ["First edition", 3], "pages": ["89p.", 3], "language": ["Arabic", "C"], "unsure": ["place"]}
+ ], "note": "The place is one city in two spellings; the publisher's other name Masciliana Editions stands in brackets after the place"},
+ {"page": "22", "items": [
+  {"kind": "record", "title": ["Buchmendel. Erzählungen", 5], "year": ["1990", 3], "place": [["Frankfurt am Main", 3]], "publisher": [["S. Fischer Verlag", 3]], "editor": [["Knut Beck", 5]], "edition": ["1st edition", 7], "pages": ["329/(1)p.", 5], "language": ["German", "C"], "unsure": []},
+  {"kind": "later", "year": ["1993", 16], "publisher": [["Fischer Taschenbuch Verlag", 14]], "unsure": []}
+ ], "note": "The boxed issue of 1990 (line 10) has no publisher, place or page count of its own and is not listed"},
+ {"page": "5490", "items": [
+  {"kind": "record", "title": ["La llegenda del tercer colom", 1], "year": ["1984", 1], "place": [["Barcelona", 1]], "translator": [["Carme Gala Fernández", 1]], "language": ["Catalan", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "2401", "items": [
+  {"kind": "record", "title": ["Erasme et Stefan Zweig ou l’éloge de l’irrationnel", 1], "year": ["2000", 1], "place": [["Villeneuve d’Ascq", 1]], "publisher": [["l’Université Charles-de-Gaulle - Lille 3", 1]], "editor": [["Fabrice Malkani", 1]], "language": ["French", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "7170", "items": [
+  {"kind": "record", "title": ["Gwalior, die indische Residenz", 1], "year": ["1909", 1], "place": [["Berlin", 1]], "language": ["German", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "6332", "items": [
+  {"kind": "record", "title": ["Vom neuen Italien", 1], "year": ["1908", 1], "place": [["Wien", 1]], "language": ["German", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "3073", "items": [
+  {"kind": "record", "title": ["Zvezdnye chasy pisatelia Tsveiga", 1], "year": ["1983", 1], "language": ["Russian", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "5981", "items": [
+  {"kind": "record", "title": ["Iliy's Reviews: Arbaʿ wa-ʿishrūn sāʿah fī ḥayāt imraʾah", 1], "year": ["2017", 1], "place": [["San Francisco", 1]], "language": ["Arabic", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "3243", "items": [
+  {"kind": "record", "title": ["Stefan Zweig", 1], "year": ["1962", 1], "place": [["Rudolstadt", 1]], "publisher": [["Der Greifenverlag", 1]], "editor": [["Karl Dietz", 1]], "language": ["German", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "6833", "items": [
+  {"kind": "record", "title": ["Le Combat avec le démon", 3], "year": ["1983", 1], "place": [["Paris", 1]], "publisher": [["Éditions Pierre Belfond", 1]], "translator": [["Alzir Hella", 3]], "pages": ["286/(1)p.", 3], "language": ["French", "C"], "unsure": []},
+  {"kind": "record", "title": ["Le Combat avec le démon", 15], "year": ["2004", 13], "place": [["Paris", 13]], "publisher": [["Le Livre de Poche", 13]], "translator": [["Alzir Hella", 15]], "pages": ["338/(4)p.", 15], "language": ["French", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "4274", "items": [
+  {"kind": "record", "title": ["Junūn al-ḥubb", 3], "year": ["2010", 1], "place": [["al-Qāhira [Cairo]", 1]], "publisher": [["Dār al-Hilāl", 1]], "editor": [["Maḥmūd Qāsim", 3]], "pages": ["214p.", 3], "language": ["Arabic", "C"], "unsure": ["title"]}
+ ], "note": "Line 3 opens with the title of one story in the volume; page title, contents and page count describe the volume, so its title is taken"},
+ {"page": "5664", "items": [
+  {"kind": "record", "title": ["La disputa de Raquel", 1], "year": ["1958", 1], "place": [["Barcelona", 1], ["Madrid", 1]], "translator": [["Alfredo Cahn", 1]], "language": ["Spanish", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "4580", "items": [
+  {"kind": "record", "title": ["Sabʿūna ʿāman ʿalā ghiyāb Stīfān Zfāygh .. intaḥara baʿdamā dammarat Ūrūbā nafsahā", 1], "year": ["2012", 1], "place": [["Kuwait", 1]], "language": ["Arabic", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "7577", "items": [], "note": "Cross-reference only"},
+ {"page": "2579", "items": [
+  {"kind": "record", "title": ["Scottlandi Yowang", 3], "year": ["1997", 1], "place": [["Seoul", 1]], "publisher": [["Chachaknamu", 1]], "translator": [["Hee An", 3]], "edition": ["1st edition", 3], "language": ["Korean", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "4824", "items": [], "note": "Opera and stage productions, no publication"}
+]

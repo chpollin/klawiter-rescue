@@ -4,6 +4,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
 
 import gold_standard as gs
@@ -84,3 +86,99 @@ def test_the_layer_comparison_reports_what_only_one_side_has(tmp_path):
     assert found["fields"]["issue"] == {"same": 1}
     assert found["fields"]["range"] == {"different": 1}
     assert [c["reader"] for c in found["cases"] if "notInData" in c] == ["A", "B"]
+
+
+def _invented(tmp_path):
+    """A TEI with two pages, a sample that seals the second, and its readings."""
+    names = {"1": ("Offen", "1950"), "2": ("Versiegelt", "1960")}
+    records = "".join(
+        f'<biblStruct xml:id="SZDKLA.{k}.1"><monogr><title>{t}</title><imprint>'
+        f"<date>{y}</date></imprint></monogr></biblStruct>"
+        for k, (t, y) in names.items()
+    )
+    sources = "".join(
+        f'<bibl xml:id="src-wiki-{k}"><title>{t}</title><quote>{t}, {y}</quote></bibl>'
+        for k, (t, y) in names.items()
+    )
+    links = "".join(
+        f'<relation name="describes" active="#src-wiki-{k}" passive="#SZDKLA.{k}.1"/>'
+        for k in names
+    )
+    tei = tmp_path / "later.xml"
+    tei.write_text(
+        '<TEI xmlns="http://www.tei-c.org/ns/1.0"><standOff>'
+        f'<listBibl type="sources">{sources}</listBibl>'
+        f"<listBibl>{records}</listBibl><listRelation>{links}</listRelation>"
+        "</standOff></TEI>",
+        encoding="utf-8",
+    )
+    sample = {
+        "teiSha256": "an earlier export",
+        "frame": {"secondary-titles-and-events": 2},
+        "random": [{"page": "1", "stratum": "secondary-titles-and-events"}],
+        "hard": [],
+        "sealed": [{"page": "2", "stratum": "secondary-titles-and-events"}],
+    }
+    (tmp_path / "sample.json").write_text(json.dumps(sample), encoding="utf-8")
+    items = [
+        {"page": k, "items": [{"kind": "record", "title": [t, 1], "year": [y, 1]}]}
+        for k, (t, y) in names.items()
+    ]
+    (tmp_path / "reading.json").write_text(json.dumps(items), encoding="utf-8")
+    return tei
+
+
+def _run(monkeypatch, *arguments):
+    monkeypatch.setattr(sys, "argv", ["gold_standard.py", *map(str, arguments)])
+    gs.main()
+
+
+def test_the_sealed_part_is_measured_on_a_later_export(tmp_path, monkeypatch):
+    tei, sample = _invented(tmp_path), tmp_path / "sample.json"
+    reading, report = tmp_path / "reading.json", tmp_path / "report.json"
+    with pytest.raises(SystemExit, match="not the export"):
+        _run(monkeypatch, "packets", tei, sample, tmp_path / "p", "--sealed")
+    _run(
+        monkeypatch,
+        *("packets", tei, sample, tmp_path / "p", "--sealed", "--later-export"),
+    )
+    packet = (tmp_path / "p" / "packet-01.txt").read_text("utf-8")
+    assert "PAGE 2" in packet and "PAGE 1" not in packet
+    _run(
+        monkeypatch,
+        *("compare", tei, sample, reading, reading, report),
+        *("--sealed", "--later-export"),
+    )
+    found = json.loads(report.read_text("utf-8"))
+    assert [p["page"] for p in found["pages"]] == ["2"]
+    assert found["teiSha256"] == gs._digest(tei)
+    assert found["summary"]["sealed/year"] == {"same": 1}
+    (tmp_path / "none.json").write_text("[]")
+    _run(
+        monkeypatch,
+        *("rates", sample, report, tmp_path / "none.json", tmp_path / "r.json"),
+        "--sealed",
+    )
+    rated = json.loads((tmp_path / "r.json").read_text("utf-8"))
+    assert rated["fields"]["sealed/title"]["correct"] == 1
+    assert "random/title" not in rated["fields"]
+
+
+def test_the_open_parts_never_print_a_sealed_page(tmp_path, monkeypatch):
+    tei = _invented(tmp_path)
+    _run(
+        monkeypatch,
+        *("packets", tei, tmp_path / "sample.json", tmp_path / "p", "--later-export"),
+    )
+    assert "PAGE 2" not in (tmp_path / "p" / "packet-01.txt").read_text("utf-8")
+
+
+def test_an_error_put_in_on_purpose_comes_up(tmp_path):
+    pages = gs.load(_invented(tmp_path))
+    reading = gs.read_reading(tmp_path / "reading.json")
+    assert gs._surfaced(pages["1"], reading["1"], reading["1"]) == set()
+    wrong = {**pages["1"]["records"][0], "year": ["1960"]}
+    page = {**pages["1"], "records": [wrong]}
+    assert gs._surfaced(page, reading["1"], reading["1"]) == {("SZDKLA.1.1", "year")}
+    empty = {**pages["1"], "records": []}
+    assert gs._surfaced(empty, reading["1"], reading["1"])

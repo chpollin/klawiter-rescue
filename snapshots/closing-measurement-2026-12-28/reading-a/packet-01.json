@@ -1,0 +1,55 @@
+[
+ {"page": "3638", "items": [
+  {"kind": "record", "title": ["Nokkur orđ um höfundinn", 1], "year": ["1951", 1], "language": ["Icelandic", "C"], "unsure": []}
+ ], "note": "Line 3 names the same text in a second volume (1981), taken as a collection in which it also stands"},
+ {"page": "2893", "items": [
+  {"kind": "record", "title": ["Sueños olvidados y otros relatos", 3], "year": ["2011", 1], "place": [["Barcelona", 1]], "publisher": [["Alba Editorial, s.l.u.", 1]], "translator": [["Genoveva Dietrich", 3]], "edition": ["1st edition", 5], "pages": ["324p.", 3], "language": ["Spanish", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "5187", "items": [
+  {"kind": "record", "title": ["Ciweige jingxuan ji", 3], "year": ["2003", 1], "place": [["Jinan", 1]], "publisher": [["Shandong Wenji Chubanshe", 1]], "editor": [["Han Yaocheng", 3]], "pages": ["815p.", 3], "language": ["Chinese", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "5923", "items": [], "note": ""},
+ {"page": "82", "items": [
+  {"kind": "record", "title": ["Stefan Zweig. Eine Auslese", 3], "year": ["1968", 1], "place": [["Wien", 1], ["Heidelberg", 1]], "publisher": [["Carl Ueberreuter Verlag", 1]], "editor": [["J. Hellmut Freund", 3]], "pages": ["317/(3)p.", 3], "unsure": []}
+ ], "note": ""},
+ {"page": "5894", "items": [], "note": ""},
+ {"page": "4575", "items": [
+  {"kind": "record", "title": ["Kālvin va qīyām-i Kāstilīyūn", 3], "year": ["1997", 1], "place": [["Tihrān [Tehran]", 1]], "publisher": [["Nashr-i Markaz", 1]], "translator": [["ʿAbdallāh Tawakkul", 3]], "edition": ["1st edition", 3], "pages": ["277p.", 3], "language": ["Persian", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "4956", "items": [
+  {"kind": "record", "title": ["Al-Umm... aw al-tārikh al-ḥayy", 1], "year": ["1939", 1], "place": [["Cairo", 1]], "publisher": [["al-Dār al-Qawmiyyah li-l-Ṭibāʿah waʾl-Nashr [National Publication & Printing House]", 3]], "language": ["Arabic", "C"], "unsure": ["place"]}
+ ], "note": "Place stands twice, as Cairo in line 1 and as al-Qāhirah [Cairo] with the publishing house in line 3"},
+ {"page": "2552", "items": [
+  {"kind": "record", "title": ["Les cases entre la vie et l'oeuvre", 1], "year": ["2013", 1], "place": [["Paris", 1]], "language": ["French", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "5854", "items": [
+  {"kind": "record", "title": ["Antarjvala", 3], "year": ["1955", 1], "place": [["Kolkata (Calcutta)", 1]], "publisher": [["Sankar Sahitya Samsad", 1]], "translator": [["Shantiranjan Banerji", 3]], "language": ["Bengali", "C"], "unsure": ["pages"]}
+ ], "note": "Extent given only as ?p., read as not stated"},
+ {"page": "4585", "items": [], "note": "Opera performance, no publication"},
+ {"page": "338", "items": [
+  {"kind": "record", "title": ["Entir novelner", 3], "year": ["1942", 1], "place": [["Yerevan", 1]], "publisher": [["Haypethrat", 1]], "translator": [["E. Ter-Minasian", 7], ["V. Mik’ayelian", 8], ["A. Chondkarian", 9], ["St. Zorian", 10], ["H. Mazmanian", 12]], "editor": [["Stepanos Zorian", 3]], "pages": ["411p.", 3], "language": ["Armenian", "C"], "unsure": ["translator"]}
+ ], "note": "Translators are named only with the single stories in the contents; together they translated the volume"},
+ {"page": "2055", "items": [
+  {"kind": "record", "title": ["Stefan Zweig. Sein Leben - Sein Werk", 3], "year": ["1949", 1], "place": [["Esslingen", 1]], "publisher": [["Bechtle Verlag", 1]], "editor": [["Hanns Arens", 3]], "pages": ["239p.", 3], "language": ["German", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "3992", "items": [
+  {"kind": "record", "title": ["Gegen den Jusquauboutismus", 1], "year": ["1918", 1], "place": [["Berlin", 1]], "language": ["German", "C"], "unsure": []},
+  {"kind": "later", "year": ["1918", 5], "place": [["Wien", 5]], "unsure": ["place"]}
+ ], "note": "Observer is listed under Reprinted in, but its bracket describes a press clipping bureau in Wien, so it may be no reprint of its own"},
+ {"page": "7442", "items": [
+  {"kind": "record", "title": ["Stefan Zweig's 'Ungeduld des Herzens'. A Nietzschean Interpretation", 1], "year": ["1981", 1], "place": [["Riverside, CA", 1]], "language": ["English", "C"], "unsure": []}
+ ], "note": "Line 3 names an excerpt in a collection (Detroit, 1982), not listed"},
+ {"page": "2403", "items": [
+  {"kind": "record", "title": ["Stefan Zweig", 1], "year": ["1981", 1], "place": [["Paris", 1]], "language": ["French", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "819", "items": [], "note": "Cross-reference only"},
+ {"page": "2652", "items": [
+  {"kind": "record", "title": ["Das erste Wort über den Ozean, Cyrus W. Field, 28. Juli 1858", 1], "year": ["2017", 3], "place": [["Wien", 3]], "language": ["German", "C"], "unsure": ["year", "place"]}
+ ], "note": "Page only lists collections holding the text; the first one is taken as the publication described first, an empty list is also possible"},
+ {"page": "7151", "items": [
+  {"kind": "record", "title": ["Le Secret de la création artistique", 1], "year": ["1949", 1], "place": [["Paris", 1], ["Neuchâtel", 1]], "language": ["French", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "479", "items": [
+  {"kind": "record", "title": ["Måneskinsgaden", 1], "year": ["1949", 3], "place": [["Aalborg", 3]], "language": ["Danish", "C"], "unsure": ["year", "place"]}
+ ], "note": "Page only lists collections holding the text; the first one is taken, an empty list is also possible. The bracket also names København 1954"}
+]

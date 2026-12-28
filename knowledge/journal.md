@@ -29,7 +29,6 @@ Next steps of the delivery to Stefan Zweig Digital ([Plan](plan.md#program-from-
 
 - The operator ingests the next file and copies the search query. A session then reads both back.
 - The search of Stefan Zweig Digital answers HTTP 500. Only the operators of GAMS can repair it, and until then no Klawiter hit can be seen.
-- Closing measurement on the sealed sample. `gold_standard.py` needs the part `sealed` and a comparison with a later export first ([Plan](plan.md#m1-ready-for-review)).
 
 Code and tests (proposals, agents, 2026-12-24 and 2026-12-28; requirements `R19` and `R20`):
 
@@ -38,7 +37,7 @@ Code and tests (proposals, agents, 2026-12-24 and 2026-12-28; requirements `R19`
 - `szd_preflight.py` and the mutation suite do not read the identifier register. No check compares what an identifier denotes in two deliveries. Accepted when a check compares title, year and place per identifier with the delivered file and fails on an exchanged pair.
 - The authority links in the TEI name no producer, and the mark `uncertain` of a name is lost ([TEI profile](tei-profile.md#open)).
 - `.github/baseline-metrics.json` still has `publisher_equals_location: 2` and small differences in the entry types.
-- Known cases from the pages on *Die Welt von Gestern*, still wrong in the next file: `SZDKLA.4486.1` carries "3rd edition" and the introduction by Harry Zohn, which Klawiter gives for later editions. Klawiter names a translator for `844.6`, `884.1`, `1836.1`, `1914.1`, `2791.1` and `4135.1`, a publisher for `811.1` and an extent for `884.3`, `915.2`, `915.3`, `4135.1` and `4135.2`, none of which is recorded.
+- Values the [closing measurement](../snapshots/closing-measurement-2026-12-28/report.md) found wrong or missing, listed there by kind. They stand in the delivered file. `915.2` and `915.3` give their extent as a bare number (`503.`), which no rule reads.
 - `AUTHORITY_DECISION_NOTE` in `docs/js/pages.js` is fixed text, which `tests/static_pages.test.js` pins.
 - `acceptance.py` still names Staging in the texts of its milestones, `export_tei.py` and `acceptance.py` call agent links "verified" in comments, `06_validate.py` reports a `languageCode` that is always 0.
 
@@ -69,6 +68,14 @@ Deferred (outside the 2026-12-18 Wiki-only SZD delivery):
 ## Entries
 
 The full wording of the condensed older entries stands in [Journal archive](journal-archive.md), which is read only when the ground of a decision is needed.
+
+### 2026-12-28 Closing measurement on the sealed pages
+
+- Trigger: the last kinds of gaps were known, and the sealed sample could be used once.
+- Changed: the remaining readings of credits, extents, imprints and later editions (`pipeline/lib/patterns.py`, `editions.py`, `publications.py`). `gold_standard.py` takes the sealed part and a later export, and `probe` puts errors in on purpose.
+- Found: about 4 % of the values the source gives are missing, against 8 % before, and about 1 % of the recorded values are wrong, as before. The comparison showed 780 of 786 errors put in on purpose ([report](../snapshots/closing-measurement-2026-12-28/report.md)).
+- Decided: the measured export is delivered unchanged, so that the figures describe the published file. The errors found stay in it and are listed.
+- Evidence: 150 pages read twice without sight of the export, `adjudication.json`, `rates.json`. Two raised counts of German entries with a translator lay on sealed pages and were frozen without looking at them.
 
 ### 2026-12-28 Knowledge curated against the project and by a fresh review
 

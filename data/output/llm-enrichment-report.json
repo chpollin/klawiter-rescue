@@ -14,10 +14,10 @@
   },
   "frozenResultCount": 3905,
   "workingResultCount": 0,
-  "cacheMissCount": 324,
+  "cacheMissCount": 315,
   "networkCallsAllowed": false,
   "networkCallsMade": false,
-  "rejectedCachedValues": 2183,
+  "rejectedCachedValues": 2155,
   "rejectedNotInSource": {
     "publisher": 1,
     "location": 5,
@@ -32,6 +32,11 @@
   },
   "encodingRepairs": [
     {
+      "pageId": 428,
+      "field": "translator",
+      "value": "Katja Špurova"
+    },
+    {
       "pageId": 564,
       "field": "location",
       "value": "Bucureşti"
@@ -40,6 +45,11 @@
       "pageId": 1754,
       "field": "publisher",
       "value": "Pechat S. M. Staĭkov"
+    },
+    {
+      "pageId": 1843,
+      "field": "translator",
+      "value": "Nika Milićević"
     }
   ],
   "rejectedEncodingDamaged": [
@@ -480,6 +490,6 @@
     "publisher": 0,
     "location": 29,
     "translator": 0,
-    "page_count": 2
+    "page_count": 1
   }
 }

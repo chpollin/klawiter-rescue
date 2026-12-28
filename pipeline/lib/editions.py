@@ -77,7 +77,13 @@ SLASH_PAGE_COUNT_RE = re.compile(
 # lib/patterns.PARENS_PAGE_RE. Same notation, different question — kept as
 # separate grammars with this pointer instead of a false unification.
 STANDARD_PAGE_COUNT_RE = re.compile(
-    r"(?<!\()\b(\d+)(?:p?/\(\d+\))*p(?:\.|(?=[,;/\s]|$))"
+    r"(?<!\()\b(\d+)(?:p?/\(\d+\))*(?:p(?:\.|(?=[,;/\s]|$))"
+    # A blank before the "p." ("343 p.", page 4135), which before a number would
+    # name a page of an issue ("No. 81 p. 102").
+    r"| p\.(?! ?[\d(?]))"
+    # Numbered and unnumbered pages whose "p" the source left out ("192/(3).",
+    # page 924).
+    r"|(?<![\w/(.-])(\d{2,4})/\(\d+\)\.(?!\S)"
 )
 # Prefatory pages counted apart before the numbered pages, in roman numerals or
 # unnumbered ("xi/237/(1)p.", page 892; "(4)/382p.", page 6416; "(xii)/266p.",
@@ -673,7 +679,9 @@ def _boundaries(
 
 
 _RELATED_SECTION = re.compile(
-    r"^[ \t]*(?:'''[ \t]*(?:Excerpts?|Reviews?)[ \t]*:?[ \t]*'''|This is a review of\b)",
+    r"^[ \t]*(?:'''[ \t]*(?:Excerpts?|Reviews?)[ \t]*:?[ \t]*'''|This is a review of\b"
+    # The later editions a page lists under one header (page 4486).
+    r"|(?:''')?Subsequent editions(?:/reprints)?:)",
     re.I | re.M,
 )
 # A sub-volume heading inside a multi-volume set opens an individual volume's
@@ -686,7 +694,8 @@ _SUB_VOLUME_HEAD_RE = re.compile(
 
 
 def publication_statement(text: str) -> str:
-    """Keep a review or excerpt's host and extent out of the parent record."""
+    """Keep the host and extent of a review, an excerpt or a later edition out
+    of the parent record."""
     end = _RELATED_SECTION.search(text)
     return text[: end.start()] if end else text
 
@@ -729,7 +738,7 @@ def _page_count(
     if standard:
         prefix = PREFATORY_PAGES_RE.search(block, 0, standard.start())
         raw = (prefix.group(1) if prefix else "") + standard.group(0)
-        return int(standard.group(1)), None, raw, ()
+        return int(standard.group(1) or standard.group(2)), None, raw, ()
     parenthesized = PAREN_PAGE_COUNT_RE.search(block)
     if parenthesized:
         # '(40)p.' denotes unnumbered pages only; keep numbered empty rather

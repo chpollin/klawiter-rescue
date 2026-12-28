@@ -11,10 +11,18 @@ it confirms nothing (`knowledge/governance.md`).
 
 Usage:
     python pipeline/gold_standard.py draw TEI OUT
-    python pipeline/gold_standard.py packets TEI SAMPLE PACKET_DIR
+    python pipeline/gold_standard.py packets TEI SAMPLE PACKET_DIR [--sealed]
     python pipeline/gold_standard.py compare TEI SAMPLE READING_A READING_B REPORT
-    python pipeline/gold_standard.py rates SAMPLE REPORT ADJUDICATION OUT
+        [--sealed] [--later-export]
+    python pipeline/gold_standard.py rates SAMPLE REPORT ADJUDICATION OUT [--sealed]
+    python pipeline/gold_standard.py probe TEI SAMPLE READING_A READING_B OUT
     python pipeline/gold_standard.py layer PAGES READING_A READING_B OUT
+
+`--sealed` takes the second random sample instead of the first two samples. It
+serves one closing measurement, and its pages are printed for no other purpose.
+`--later-export` accepts another export than the one the sample was drawn from
+and records its hash. `probe` puts errors into the export on purpose and counts
+how many of them the comparison with the readings brings up.
 
 `layer` measures a new rule on held-out pages. It reads the publication layer
 instead of the export and also the fields of the volume a text stands in.
@@ -44,6 +52,7 @@ PACKET_SIZE = 20
 MULTI = ("place", "publisher", "translator", "editor")
 SINGLE = ("title", "year", "edition", "pages", "language")
 FIELDS = SINGLE[:2] + MULTI + SINGLE[2:]
+OPEN_PARTS, SEALED_PARTS = ("random", "hard"), ("sealed",)
 # Journal or volume of a text, named as in the reading guide of the author pages.
 CONTAINER = {"in": "title", "issue": "issue", "range": "pages"}
 LAYER = ROOT / "docs" / "data" / "publications"
@@ -196,9 +205,11 @@ def draw(pages: dict[str, dict], used: set[str]) -> dict:
     }
 
 
-def write_packets(pages: dict[str, dict], sample: dict, folder: Path) -> list[Path]:
+def write_packets(
+    pages: dict[str, dict], sample: dict, folder: Path, parts: tuple = OPEN_PARTS
+) -> list[Path]:
     """Write numbered source lines in random order, without extracted values."""
-    keys = [row["page"] for row in sample["random"] + sample["hard"]]
+    keys = [row["page"] for part in parts for row in sample[part]]
     random.Random(SEED + 1).shuffle(keys)
     folder.mkdir(parents=True, exist_ok=True)
     written = []
@@ -333,10 +344,12 @@ def _records(reading: dict) -> list[dict]:
     return [{f: _values(i, f) for f in FIELDS} for i in items]
 
 
-def compare(pages: dict, sample: dict, a: dict, b: dict) -> dict:
+def compare(
+    pages: dict, sample: dict, a: dict, b: dict, parts: tuple = OPEN_PARTS
+) -> dict:
     """Compare the readings with each other and the export with both."""
     out = {"pages": [], "unsupported": {}, "unread": []}
-    for part in ("random", "hard"):
+    for part in parts:
         for row in sample[part]:
             key = row["page"]
             if key not in a or key not in b:
@@ -412,9 +425,10 @@ def statuses(result: dict, judged: dict) -> list[dict]:
         for (key, field), verdicts in found.items():
             if len(verdicts) < 2:
                 continue
-            status = judged.get((key, field)) or known.get(verdicts["A"])
-            if (key, field) not in judged and len(set(verdicts.values())) > 1:
-                status = None
+            read = {known.get(verdict) for verdict in verdicts.values()}
+            status = judged.get((key, field)) or (
+                read.pop() if len(read) == 1 else None
+            )
             if status is None:
                 open_cases.append(f"{key}/{field}: {verdicts}")
                 continue
@@ -436,7 +450,9 @@ def _estimate(rows: list, pages: dict, frame: dict, top: set, base: set) -> floa
     return upper / lower if lower else 0.0
 
 
-def rates(sample: dict, result: dict, judged: dict) -> dict:
+def rates(sample: dict, result: dict, judged: dict, parts: tuple = OPEN_PARTS) -> dict:
+    # The first part is the random one, which stands for the whole bibliography.
+    drawn = parts[0]
     rows = statuses(result, judged)
     filled = {"correct", "wrong", "label", "incomplete", "debatable"}
     questions = {
@@ -447,9 +463,9 @@ def rates(sample: dict, result: dict, judged: dict) -> dict:
     }
     by_page, pages = defaultdict(list), defaultdict(list)
     for row in rows:
-        if row["part"] == "random":
+        if row["part"] == drawn:
             by_page[row["page"]].append(row)
-    for row in sample["random"]:
+    for row in sample[drawn]:
         pages[row["stratum"]].append(row["page"])
     rng = random.Random(SEED)
     out = {"weighted": {}, "fields": {}, "unrecordedPages": {}}
@@ -466,7 +482,7 @@ def rates(sample: dict, result: dict, judged: dict) -> dict:
         )
         share = _estimate(by_page, pages, sample["frame"], top, base)
         out["weighted"][name] = [round(v, 4) for v in (share, draws[50], draws[1949])]
-    for part in ("random", "hard"):
+    for part in parts:
         for field in FIELDS:
             count = Counter(
                 r["status"] for r in rows if r["part"] == part and r["field"] == field
@@ -480,7 +496,7 @@ def rates(sample: dict, result: dict, judged: dict) -> dict:
             }
     for name in sorted(pages):
         some = [
-            p for p in result["pages"] if p["part"] == "random" and p["stratum"] == name
+            p for p in result["pages"] if p["part"] == drawn and p["stratum"] == name
         ]
         read = [p for p in some if p["counts"]["A"] and p["counts"]["B"]]
         lost = sum(not p["counts"]["data"] for p in read)
@@ -489,6 +505,87 @@ def rates(sample: dict, result: dict, judged: dict) -> dict:
             "withoutRecord": lost,
             "interval": [round(v, 3) for v in wilson(lost, len(read))],
         }
+    return out
+
+
+def _surfaced(page: dict, a: dict, b: dict) -> set[tuple]:
+    """What the comparison of one page puts before a person."""
+    found: dict = defaultdict(dict)
+    shown = set()
+    for name, reading in (("A", a), ("B", b)):
+        matched, absent, surplus = pair(_records(reading), page["records"])
+        shown |= {("absent", name, n) for n in range(len(absent))}
+        shown |= {("surplus", name, r["id"]) for r in surplus}
+        for gold, ours in matched:
+            for field in FIELDS:
+                found[ours["id"], field][name] = judge(field, gold[field], ours[field])
+    settled = ({"same"}, {"wording"}, {"same", "wording"}, {"both-empty"})
+    return shown | {
+        key for key, v in found.items() if set(v.values()) not in settled or len(v) < 2
+    }
+
+
+def probe(pages: dict, sample: dict, a: dict, b: dict, size: int = 200) -> dict:
+    """Put single errors into the export and count those the comparison shows.
+
+    A foreign value comes from another record of the same page where one differs,
+    which is the error a wrong rule makes, and else from another page. Errors go
+    only where the comparison held the value or record as settled, because the
+    rest is put before a person anyway.
+    """
+    rng = random.Random(SEED + 2)
+    keys = [r["page"] for r in sample["random"] if r["page"] in a and r["page"] in b]
+    everything = [r for k in keys for r in pages[k]["records"]]
+    cases: dict[str, list[tuple]] = defaultdict(list)
+    for key in keys:
+        shown = _surfaced(pages[key], a[key], b[key])
+        for at, record in enumerate(pages[key]["records"]):
+            if {("surplus", name, record["id"]) for name in "AB"} & shown:
+                continue
+            cases["record removed"].append((key, at, None, None))
+            for field in FIELDS:
+                if (record["id"], field) in shown:
+                    continue
+                pools = (pages[key]["records"], everything)
+                foreign = next(
+                    (
+                        rng.choice(other)
+                        for pool in pools
+                        if (
+                            other := [
+                                r[field]
+                                for r in pool
+                                if r[field]
+                                and not _parts(field, r[field])
+                                & _parts(field, record[field])
+                            ]
+                        )
+                    ),
+                    None,
+                )
+                if foreign and record[field]:
+                    cases["value replaced"].append((key, at, field, foreign))
+                    cases["value removed"].append((key, at, field, []))
+                elif foreign:
+                    cases["value added"].append((key, at, field, foreign))
+    out = {}
+    for kind, everything_of_kind in sorted(cases.items()):
+        drawn = rng.sample(everything_of_kind, min(size, len(everything_of_kind)))
+        missed = []
+        for key, at, field, value in drawn:
+            records = list(pages[key]["records"])
+            before = _surfaced(pages[key], a[key], b[key])
+            if field is None:
+                del records[at]
+            else:
+                records[at] = {**records[at], field: value}
+            after = _surfaced({**pages[key], "records": records}, a[key], b[key])
+            if not after - before:
+                missed.append([pages[key]["records"][at]["id"], field, value])
+        hits = len(drawn) - len(missed)
+        interval = [round(v, 3) for v in wilson(hits, len(drawn))]
+        out[kind] = {"put in": len(drawn), "shown": hits, "interval": interval}
+        out[kind]["missed"] = missed
     return out
 
 
@@ -615,19 +712,25 @@ def main() -> None:
         ("packets", ("tei", "sample", "out")),
         ("compare", ("tei", "sample", "reading_a", "reading_b", "out")),
         ("rates", ("sample", "result", "adjudication", "out")),
+        ("probe", ("tei", "sample", "reading_a", "reading_b", "out")),
         ("layer", ("held_out", "reading_a", "reading_b", "out")),
     ):
         command = commands.add_parser(name)
         for argument in arguments:
             command.add_argument(argument, type=Path)
+        if name in ("packets", "compare", "rates"):
+            command.add_argument("--sealed", action="store_true")
+        if name in ("packets", "compare", "probe"):
+            command.add_argument("--later-export", action="store_true")
     args = parser.parse_args()
+    parts = SEALED_PARTS if getattr(args, "sealed", False) else OPEN_PARTS
     if args.command == "rates":
         sample, result, cases = (
             json.loads(path.read_text("utf-8"))
             for path in (args.sample, args.result, args.adjudication)
         )
         judged = {(c["id"], c["field"]): c["verdict"] for c in cases}
-        _write(args.out, rates(sample, result, judged))
+        _write(args.out, rates(sample, result, judged, parts))
         return
     if args.command == "layer":
         keys = json.loads(args.held_out.read_text("utf-8"))["heldOut"]
@@ -646,14 +749,20 @@ def main() -> None:
         )
         return
     sample = json.loads(args.sample.read_text("utf-8"))
-    if sample["teiSha256"] != _digest(args.tei):
+    export = _digest(args.tei)
+    if sample["teiSha256"] != export and not args.later_export:
         raise SystemExit("the TEI is not the export the sample was drawn from")
     if args.command == "packets":
-        print(f"{len(write_packets(pages, sample, args.out))} packets")
+        print(f"{len(write_packets(pages, sample, args.out, parts))} packets")
         return
     a, b = read_reading(args.reading_a), read_reading(args.reading_b)
-    result = compare(pages, sample, a, b)
-    _write(args.out, {"summary": summarise(result), **result})
+    if args.command == "probe":
+        found = probe(pages, sample, a, b)
+        _write(args.out, {"teiSha256": export, **found})
+        print({k: (v["shown"], v["put in"]) for k, v in found.items()})
+        return
+    result = compare(pages, sample, a, b, parts)
+    _write(args.out, {"teiSha256": export, "summary": summarise(result), **result})
     print(f"compared {len(result['pages'])}, unread {len(result['unread'])}")
 
 

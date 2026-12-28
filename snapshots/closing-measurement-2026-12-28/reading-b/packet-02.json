@@ -1,0 +1,132 @@
+[
+ {"page": "5550",
+  "items": [
+   {"kind": "record", "title": ["Fouche mbi revolucionin popullor!", 1], "year": ["2017", 1],
+    "place": [["Los Angeles, CA", 1]], "editor": [["Shkumbin Nebihi", 1]],
+    "language": ["Albanian", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "447",
+  "items": [
+   {"kind": "record", "title": ["Jaro v Prátru. Povídky", 3], "year": ["1997", 1],
+    "place": [["Praha [Prague]", 1]], "publisher": [["Nakladatelství Brána", 1]],
+    "translator": [["Věra Houbová", 3], ["Karel Houba", 3]],
+    "editor": [["Marie Bělíková", 3]],
+    "pages": ["211/(5)p.", 3], "language": ["Czech", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "1361",
+  "items": [
+   {"kind": "record", "title": ["Xunzhaozhe", "T"], "year": ["2000", 1],
+    "place": [["Beijing", 1]], "translator": [["Yan Zhu", 1]],
+    "language": ["Chinese", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "4438",
+  "items": [
+   {"kind": "record", "title": ["Al-Ḥakīm Fīrātā", 3], "year": ["post 2000", 1],
+    "place": [["Bairūt [Beirut]", 1]],
+    "publisher": [["Dār Nūbilīs li-l-Tawzīʿ waʾl-Nashr [Nobilis International]", 1], ["Shādī Faqīh", 3]],
+    "pages": ["28p.", 3], "language": ["Arabic", "C"], "unsure": ["year", "publisher", "translator"]}
+  ],
+  "note": "Year only as post 2000; a person stands after Published by; translator not indicated, a name only guessed with a question mark"},
+ {"page": "2391",
+  "items": [
+   {"kind": "record", "title": ["Tolstoi", "T"], "year": ["1928", 1],
+    "place": [["Paris", 1], ["Neuchâtel", 1]], "publisher": [["Éditions Attinger", 1]],
+    "translator": [["Alzier Hella", 1], ["Olivier Bournac", 1]],
+    "pages": ["239p.", 1], "language": ["French", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "4420",
+  "items": [
+   {"kind": "record", "title": ["Glasuri in Surdina. Roman. Urmat de Prieteniile lui Miron", 3], "year": ["1946", 1],
+    "place": [["Bucuresţi", 1]], "publisher": [["Editură Contemporană", 1]],
+    "edition": ["definitive edition", 3],
+    "pages": ["292/(1)p.", 3], "language": ["Rumanian", "T"], "unsure": ["edition"]}
+  ],
+  "note": "definitive edition stands in a remark of the bibliographer"},
+ {"page": "4675", "items": [], "note": "Only a See reference to a film"},
+ {"page": "2447",
+  "items": [
+   {"kind": "record", "title": ["Der Dämon der Sexualität in Stefan Zweigs und Felix Saltens romanesken Welten", 1], "year": ["2008", 1],
+    "place": [["Würzburg", 1]], "language": ["German", "C"], "unsure": []}
+  ],
+  "note": "Page lists nine articles without numbers; by the guide only the first is a record"},
+ {"page": "3975",
+  "items": [
+   {"kind": "record", "title": ["Über Autographenkataloge", 1], "year": ["1923", 1],
+    "place": [["Berlin", 1]], "language": ["German", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "5260",
+  "items": [
+   {"kind": "record", "title": ["Gửi những người tôn thờ tình yêu", 1], "year": ["2011", 1],
+    "place": [["San Francisco", 1]], "language": ["Vietnamese", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "611",
+  "items": [
+   {"kind": "record", "title": ["Lajie yu shen zhenglun", 1], "year": ["2000", 3],
+    "place": [["Beijing", 3]], "language": ["Chinese", "C"], "unsure": ["year", "place"]}
+  ],
+  "note": "Text is named only as part of a collection; year and place taken from it"},
+ {"page": "1282",
+  "items": [
+   {"kind": "record", "title": ["Hui chang'ge de penquan", "T"], "year": ["2000", 1],
+    "place": [["Beijing", 1]], "translator": [["Yan Zhu", 1]],
+    "language": ["Chinese", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "1067",
+  "items": [
+   {"kind": "record", "title": ["Festliches Florenz", 1], "year": ["1932", 1],
+    "place": [["Wien", 1]], "language": ["German", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "4744",
+  "items": [
+   {"kind": "record", "title": ["Taʾammulāt fī sanah munqaḍiyah!", 1], "year": ["2017", 1],
+    "place": [["Tunis", 1]], "language": ["Arabic", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "5832",
+  "items": [
+   {"kind": "record", "title": ["Ajñātakāmukiyuṭe avasānatte katt / Ajnathakamukiyude Avasanathe Kathu", 3], "year": ["2009", 1],
+    "place": [["Kottayam", 1]], "publisher": [["DC Books", 1]],
+    "translator": [["Viva Suḷphi [V. Sulfi]", 3]],
+    "pages": ["74p.", 3], "language": ["Malayalam", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "474",
+  "items": [
+   {"kind": "record", "title": ["En fantastic nat", 3], "year": ["1958", 1],
+    "place": [["København [Copenhagen]", 1]], "publisher": [["Jespersen og Pios Forlag", 1]],
+    "translator": [["Helge Kjaergaard", 3]],
+    "pages": ["161p.", 3], "language": ["Danish", "C"], "unsure": []},
+   {"kind": "later", "year": ["1960", 3], "pages": ["168p.", 3], "unsure": []},
+   {"kind": "later", "publisher": [["Vinten Forlag", 3]], "pages": ["168p.", 3], "unsure": []},
+   {"kind": "later", "year": ["1970", 3], "pages": ["170p.", 3], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "7043",
+  "items": [
+   {"kind": "record", "title": ["Die Welt von Gestern: Übersetzungen ins Spanische und Portugiesische", 1], "year": ["1999", 1],
+    "place": [["Stuttgart", 1]], "language": ["German", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "471",
+  "items": [
+   {"kind": "record", "title": ["Bog-Mendel", 1], "year": ["1958", 3],
+    "place": [["København/Copenhagen", 3]], "translator": [["Helge Kjaergaard", 3]],
+    "language": ["Danish", "C"], "unsure": ["year", "place"]}
+  ],
+  "note": "Only a list of collections in which the text stands; year and place taken from the first one"},
+ {"page": "6560",
+  "items": [
+   {"kind": "record", "title": ["\"Architektur ohne Substanz\". Räumlichkeiten der Schachnovelle", 1], "year": ["2019", 1],
+    "place": [["Würzburg", 1]], "language": ["German", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "4510", "items": [], "note": "Describes a TV film, no publication"}
+]

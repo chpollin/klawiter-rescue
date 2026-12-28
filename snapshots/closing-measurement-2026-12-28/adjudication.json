@@ -1,0 +1,170 @@
+[
+ {
+  "id": "SZDKLA.92.1",
+  "field": "edition",
+  "verdict": "wrong",
+  "reason": "Second edition of volume 1, not of the set"
+ },
+ {
+  "id": "SZDKLA.6369.1",
+  "field": "edition",
+  "verdict": "wrong",
+  "reason": "First edition of the French original"
+ },
+ {
+  "id": "SZDKLA.6423.1",
+  "field": "place",
+  "verdict": "wrong",
+  "reason": "London belongs to the journal of the English original"
+ },
+ {
+  "id": "SZDKLA.6423.1",
+  "field": "translator",
+  "verdict": "empty",
+  "reason": "Zweig is named only by the category, the text names no translator"
+ },
+ {
+  "id": "SZDKLA.4420.1",
+  "field": "place",
+  "verdict": "wrong",
+  "reason": "Wien belongs to the journal of the German original"
+ },
+ {
+  "id": "SZDKLA.5861.1",
+  "field": "title",
+  "verdict": "label",
+  "reason": "Page label instead of the title the source gives"
+ },
+ {
+  "id": "SZDKLA.6732.1",
+  "field": "title",
+  "verdict": "label",
+  "reason": "Page label instead of the title the source gives"
+ },
+ {
+  "id": "SZDKLA.2236.1",
+  "field": "title",
+  "verdict": "label",
+  "reason": "Page label instead of the title the source gives"
+ },
+ {
+  "id": "SZDKLA.5715.1",
+  "field": "title",
+  "verdict": "label",
+  "reason": "Page label instead of the title the source gives"
+ },
+ {
+  "id": "SZDKLA.3547.1",
+  "field": "title",
+  "verdict": "label",
+  "reason": "Page label instead of the title the source gives"
+ },
+ {
+  "id": "SZDKLA.5704.1",
+  "field": "title",
+  "verdict": "label",
+  "reason": "Page label instead of the title the source gives"
+ },
+ {
+  "id": "SZDKLA.5748.1",
+  "field": "title",
+  "verdict": "label",
+  "reason": "Page label instead of the title the source gives"
+ },
+ {
+  "id": "SZDKLA.5765.1",
+  "field": "title",
+  "verdict": "label",
+  "reason": "Page label instead of the title the source gives"
+ },
+ {
+  "id": "SZDKLA.5549.1",
+  "field": "year",
+  "verdict": "debatable",
+  "reason": "First year of the set, the readers took the year of the volume"
+ },
+ {
+  "id": "SZDKLA.6732.1",
+  "field": "translator",
+  "verdict": "wrong",
+  "reason": "Translator of the reviewed book"
+ },
+ {
+  "id": "SZDKLA.3547.1",
+  "field": "translator",
+  "verdict": "wrong",
+  "reason": "Translator of the reviewed book"
+ },
+ {
+  "id": "SZDKLA.479.1",
+  "field": "place",
+  "verdict": "wrong",
+  "reason": "Place of the printing of 1954 beside the year of the printing of 1949"
+ },
+ {
+  "id": "SZDKLA.471.1",
+  "field": "place",
+  "verdict": "correct",
+  "reason": "Copenhagen is the same city in English"
+ },
+ {
+  "id": "SZDKLA.4344.1",
+  "field": "publisher",
+  "verdict": "debatable",
+  "reason": "A website in the position of the publisher"
+ },
+ {
+  "id": "SZDKLA.4344.2",
+  "field": "publisher",
+  "verdict": "debatable",
+  "reason": "A website in the position of the publisher"
+ },
+ {
+  "id": "SZDKLA.2549.4",
+  "field": "publisher",
+  "verdict": "debatable",
+  "reason": "A journal in the position of the publisher"
+ },
+ {
+  "id": "SZDKLA.4956.1",
+  "field": "place",
+  "verdict": "correct",
+  "reason": "The source names the city twice, in English and in Arabic"
+ },
+ {
+  "id": "SZDKLA.4472.1",
+  "field": "place",
+  "verdict": "correct",
+  "reason": "Praha is the vocabulary form of Prague"
+ },
+ {
+  "id": "SZDKLA.2070.1",
+  "field": "title",
+  "verdict": "wrong",
+  "reason": "A line about the programme instead of the title, which only the page name gives"
+ },
+ {
+  "id": "SZDKLA.2932.1",
+  "field": "pages",
+  "verdict": "debatable",
+  "reason": "Extent of volume 1, the set of two volumes has none"
+ },
+ {
+  "id": "SZDKLA.4274.1",
+  "field": "title",
+  "verdict": "debatable",
+  "reason": "The readers disagree whether the story or the volume is described"
+ },
+ {
+  "id": "SZDKLA.474.1",
+  "field": "edition",
+  "verdict": "wrong",
+  "reason": "Statement of the printing of 1960 on the edition of 1958"
+ },
+ {
+  "id": "SZDKLA.4438.1",
+  "field": "publisher",
+  "verdict": "correct",
+  "reason": "The second reader also took a person named after \"Published by\""
+ }
+]

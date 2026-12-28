@@ -388,15 +388,19 @@ PAGE_COUNT_PATTERNS = [
         r"(?<!\()\b(\d{1,5})(?:/\(\d+\))+\s*p(?:\.|(?=[,;/\s]|$))", re.IGNORECASE
     ),  # 253/(2)p.
     re.compile(r"(?<!\()\b(\d{1,5})\s*p\b"),  # 38p
+    re.compile(r"\b(\d{1,5})/\d+\)p\."),  # 531/2)p., page 811
+    re.compile(r"(?<![\w/(.-])(\d{2,4})/\(\d+\)\.(?!\S)"),  # 192/(3)., page 924
 ]
 
 # Translator patterns — only match explicit "Translated by Name" patterns.
 # Unicode letters preserve names; initials and abbreviated name parts keep periods.
 _NAME_LETTER = r"[^\W\d_]"
-_NAME_WORD_BASE = rf"[’']?{_NAME_LETTER}(?:{_NAME_LETTER}|[\u0300-\u036f’-]|'(?!'))*"
+_NAME_WORD_BASE = rf"[’‘']?{_NAME_LETTER}(?:{_NAME_LETTER}|[\u0300-\u036f’-]|'(?!'))*"
 # Mid-word bracketed expansions ("Reinier P[ieter] Sterkenburg", page 5054;
 # "Halbo C[hristiaan] Kool", page 5073) stay part of the name token.
-_NAME_WORD = rf"{_NAME_WORD_BASE}(?:\[{_NAME_LETTER}+\]{_NAME_LETTER}*)?"
+_NAME_WORD = (
+    rf"{_NAME_WORD_BASE}(?:(?:\[{_NAME_LETTER}+\]|\({_NAME_LETTER}+\)){_NAME_LETTER}*)?"
+)
 _NAME_INITIALS = (
     rf"(?:(?:{_NAME_LETTER}[’']?\.)+|"
     rf"(?:St|Ep|An|Ch|Th|Ce)\.(?=[ \t]+{_NAME_LETTER}))"
@@ -408,7 +412,9 @@ _NAME_TOKEN = rf"(?:{_NAME_INITIALS}|{_NAME_WORD})"
 # bibliographic brackets like "[1980]" or "[Wien] in ..." still end the name.
 _NAME_BRACKET_EXPANSION = (
     rf"(?:\[sic\]|\[{_UPPER_LETTER}{_NAME_LETTER}*"
-    rf"(?:[ \t]+{_UPPER_LETTER}{_NAME_LETTER}*)*\])"
+    rf"(?:[ \t]+{_UPPER_LETTER}{_NAME_LETTER}*)*\]"
+    # A short form inside the name ("Vladislav (Vlatko) Šarić", page 1815).
+    rf"|\({_UPPER_LETTER}{_NAME_LETTER}+\))"
 )
 _TRANSLATOR_NAME = (
     rf"({_NAME_TOKEN}(?:[ \t]+(?:{_NAME_BRACKET_EXPANSION}[ \t]+"
@@ -417,13 +423,23 @@ _TRANSLATOR_NAME = (
 _TRANSLATOR_NAME_RE = re.compile(_TRANSLATOR_NAME)
 # The permissive form the credit selection has always used; it overruns into
 # the following sentence, so credited_name repairs it with the name grammar.
-_LOOSE_CREDIT_NAME = rf"({_UPPER_LETTER}(?:{_NAME_LETTER}|[ \t.'-]){{2,60}})"
+# A name can open with the letter ayn or hamza ("ʿĀrif Ḥudhayfah", page 4135) or
+# with an initial the source completes ("F[rederik] W[ilhelm] van
+# Heerikhuizen", page 884).
+_LOOSE_CREDIT_NAME = (
+    rf"([ʿʾ‘’']?{_UPPER_LETTER}(?:\[{_NAME_LETTER}+\])?"
+    rf"(?:{_NAME_LETTER}|[ \t.'-]){{2,60}})"
+)
 _LOOSE_CREDIT_NAME_RE = re.compile(_LOOSE_CREDIT_NAME)
 # Keep the existing credit selection; repair only the name at that same anchor.
 TRANSLATOR_PATTERNS = [
     re.compile(prefix + _LOOSE_CREDIT_NAME)
     for prefix in (
         r"[Tt]ranslated\s+by\s+",
+        # The target language or what the translator added stands before the
+        # name (pages 1836 and 1914).
+        r"[Tt]ranslated\s+(?:into\s+[\w-]+|with\s+(?:an?\s+)?[^.\[\]\n;:]{3,60}?)"
+        r"\s+by\s+",
         r"[Tt]ranslated with a foreword and preface by\s+",
         r"[Tt]ranslated and edited(?:\s+with\s+(?:a|an)\s+[a-z]+)?\s+by\s+",
         r"[Tt]ranslation\s+by\s+",
@@ -916,6 +932,17 @@ def _credited_wording(text, start):
     return legacy_name
 
 
+# The source's misspellings of the credit word (pages 844, 3462, 4406, 5186).
+_MISSPELT_TRANSLATED_RE = re.compile(
+    r"\bTra(?:nslaetd|nsalted|mslated|nlsated)(?= (?:into \S+ )?by )"
+)
+
+
+def read_credit_words(text):
+    """The text with a misspelt "Translated" spelt out, at the same length."""
+    return _MISSPELT_TRANSLATED_RE.sub("Translated", text)
+
+
 def extract_translator(text):
     """Extract a credit's name; this compatibility scalar does not resolve scope."""
     found = find_translator(text)
@@ -928,6 +955,7 @@ def find_translator(text):
     rest of its line."""
     if not text:
         return None
+    text = read_credit_words(text)
     contents = _CONTENTS_CREDITS_RE.search(text)
     if contents:
         text = text[: contents.start()]

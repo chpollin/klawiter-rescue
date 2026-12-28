@@ -88,6 +88,7 @@ from lib.patterns import (
     find_explicit_language,
     location_from_header,
     publisher_shape_ok,
+    read_credit_words,
 )
 from lib.value_spans import (
     category_gap,
@@ -167,7 +168,8 @@ _CATEGORY_LINK_RE = re.compile(r"\[{1,2}Category:[^\]]+\]\]")
 _EXTENT_RE = re.compile(r"(?<!\()\b(\d+)(?:p?/\((\d+)\))?p(?:\.|(?=[,;/\s]|$))")
 # The unnumbered component of "444/(3)p.", "(40)p.", or malformed "463/1)p."
 # that Gate 1 reads as 463 numbered pages (page 56).
-_UNNUMBERED_RE = re.compile(r"(?:/|^)\(?(\d+)\)p(?:\.|(?=[,;/\s]|$))")
+# The "p" can follow a blank or be left out ("142/(2) p.", "192/(3).").
+_UNNUMBERED_RE = re.compile(r"(?:/|^)\(?(\d+)\)(?: ?p(?:\.|(?=[,;/\s]|$))|\.$)")
 _VOLUME_UNNUMBERED_RE = re.compile(r"/\((\d+)\)")
 _EDITION_STATEMENT_RE = re.compile(
     r"\b((?:\d{1,2}(?:st|nd|rd|th)|lst|New|Newly|Revised)"
@@ -549,6 +551,16 @@ def _opening_title(body: str) -> tuple[str, tuple[int, int]] | None:
     return None
 
 
+def _listed_statement(body: str) -> tuple[int, int] | None:
+    """The first item of a list that opens with the publication itself, whose
+    other items name sets that reprint it (page 2791)."""
+    listing = _LIST_START.match(body, len(body) - len(body.lstrip()))
+    if listing and any(p.match(body, listing.end()) for p in _LIST_TITLES):
+        end = body.find("\n", listing.end())
+        return listing.end(), len(body) if end < 0 else end
+    return None
+
+
 def _inline_header_title(header_line: str) -> tuple[str, tuple[int, int]] | None:
     """A title placed after the closing bold marker on the header line itself
     (\"'''[2000]: Publisher, Paris'''. ''Hommes et destins''.\", page 190)."""
@@ -902,6 +914,7 @@ def _credits(text: str) -> list[dict]:
 def _credit_readings(text: str) -> list[tuple[dict, dict]]:
     """The credits of a passage, each with the spans of its name and label."""
     readings: list[tuple[dict, dict]] = []
+    source, text = text, read_credit_words(text)
 
     def add(credit: dict, spans: dict) -> None:
         if all(credit != known for known, _ in readings):
@@ -910,6 +923,7 @@ def _credit_readings(text: str) -> list[tuple[dict, dict]]:
     for match in _CREDIT_RE.finditer(text):
         label = _flat(match.group(1))
         tokens = label.split()
+        stated = _flat(source[slice(*match.span(1))])
         if match.group("via"):
             role = "translator"
         elif label in _AUTHOR_LABELS:
@@ -934,7 +948,7 @@ def _credit_readings(text: str) -> list[tuple[dict, dict]]:
         chained = _CHAINED_CREDIT_RE.match(text, match.end())
         if chained:
             add(
-                {"role": role, "name": chained.group(1), "creditLabel": label},
+                {"role": role, "name": chained.group(1), "creditLabel": stated},
                 {"name": chained.span(1), "creditLabel": match.span(1)},
             )
             second = credited_name(text, chained.end())
@@ -954,7 +968,7 @@ def _credit_readings(text: str) -> list[tuple[dict, dict]]:
         name = credited_name(text, match.end())
         if not name:
             continue
-        credit = {"role": role, "name": name, "creditLabel": label}
+        credit = {"role": role, "name": name, "creditLabel": stated}
         if _uncertain_after(text, match.end(), name):
             credit["uncertain"] = True
         add(
@@ -985,7 +999,7 @@ def _credit_readings(text: str) -> list[tuple[dict, dict]]:
                     )
             for further, span in _further_names(text, match.end() + len(name)):
                 add(
-                    {"role": role, "name": further, "creditLabel": label},
+                    {"role": role, "name": further, "creditLabel": stated},
                     {"name": span, "creditLabel": match.span(1)},
                 )
     return readings
@@ -1014,7 +1028,7 @@ _SECOND_CREDIT_RE = re.compile(r"\s+(?:with|and)\s+(an?\s[^.,;\[\]\n]{3,40}?\bby
 # A credit that lists its people sets commas between them and closes the clause
 # after the last ("Translated by Heitor Moniz, Faustino Nascimento, Aurelia
 # Pinheiro.", page 4395; "… Yuan Lin et al.", page 405).
-_NAME_SEPARATOR_RE = re.compile(r",[ \t]+(?:and[ \t]+)?|[ \t]+and[ \t]+")
+_NAME_SEPARATOR_RE = re.compile(r",[ \t]+(?:and[ \t]+)?|[ \t]+(?:and|&)[ \t]+")
 _LISTED_NAME_RE = re.compile(r"[^\W\d_a-zß-ÿ]\S*(?:[ \t]+\S+){1,8}")
 _NAME_LIST_END_RE = re.compile(r"[ \t]*(?:,?[ \t]*et al\b|[.;\[(\])]|$)", re.MULTILINE)
 
@@ -1034,10 +1048,21 @@ def _further_names(text: str, start: int) -> list[tuple[str, tuple[int, int]]]:
         if not name:
             return []
         value = name.group(1)
-        if not _LISTED_NAME_RE.fullmatch(value) or " by " in value:
+        # The name grammar runs over the "and" before the last two of a list
+        # ("…, Konrad Feilchenfeldt and Sandra H. Hawrylchak", page 1645).
+        pair = value.split(" and ")
+        if " by " in value or not all(map(_LISTED_NAME_RE.fullmatch, pair)):
             return []
-        listed = listed or "and" in separator.group(0) or value.endswith(" et al")
-        names.append((_flat(value), name.span(1)))
+        listed = (
+            listed
+            or separator.group(0).strip(", \t") in ("and", "&")
+            or value.endswith(" et al")
+            or len(pair) > 1
+        )
+        at = name.start(1)
+        for person in pair:
+            names.append((_flat(person), (at, at + len(person))))
+            at += len(person) + len(" and ")
         start = name.end(1)
     if len(names) < 2 and not listed:
         return []
@@ -1672,7 +1697,11 @@ def _build_publication(
     _put(publication, "languageCode", language_to_iso(language) if language else None)
     if language_region is not None:
         regions[("language",)] = regions[("languageCode",)] = language_region
-    statement = _edition_statement(masked_body, edition.get("schema:datePublished"))
+    own_text = masked_body
+    if listed := _listed_statement(body):
+        own_text = own_text[: listed[0]] + body[slice(*listed)] + own_text[listed[1] :]
+    own_text = publication_statement(own_text)
+    statement = _edition_statement(own_text, edition.get("schema:datePublished"))
     if statement:
         _put(publication, "editionStatement", statement[0])
         regions[("editionStatement",)] = at_body(statement[1])
@@ -1703,7 +1732,7 @@ def _build_publication(
         if note and (not statement or note[0] != statement[0]):
             _put(publication, "note", note[0])
             regions[("note",)] = at_body(note[1])
-    readings = _credit_readings(publication_statement(masked_body))
+    readings = _credit_readings(own_text)
     _put(publication, "credits", [credit for credit, _ in readings])
     for index, (_, spans) in enumerate(readings):
         for key, span in spans.items():
@@ -1936,7 +1965,7 @@ _CONTAINER_BRACKET_RE = re.compile(
 # with a parenthesized place ("[München: Heller Verlag 1936]", "(Tallinn):
 # Monokkel, 1999", "(La Tour d'Aigues): Éditions de l'Aube, (1998)").
 _LOOSE_IMPRINT_RE = re.compile(
-    r"(?:^|(?<=[.;\]]\s)|(?<=[\[(]))\(?([^\W\d_][^:;.\n\[\]()]{0,40})\)?:\s+"
+    r"(?:^|(?<=[.;\]]\s)|(?<=[.;\]]\s\s)|(?<=[\[(]))\(?([^\W\d_][^:;.\n\[\]()]{0,40})\)?:\s+"
     r"([^:\n\[\]]{2,80}?),?\s+\(?(?:1[789]|20)\d{2}\b",
     re.MULTILINE,
 )

@@ -1,0 +1,104 @@
+[
+ {"page": "6423",
+  "items": [
+   {"kind": "record", "title": ["Die visionäre Kunstphilosophie des William Blake", 3], "year": ["1906", 1], "place": [["Leipzig", 1]], "publisher": [["Julius Zeitler Verlag", 1]], "pages": ["30p.", 3], "unsure": ["translator", "language"]}
+  ],
+  "note": "Zweig as translator follows only from the category; the language is not stated, only that there is an English original"},
+ {"page": "1796",
+  "items": [
+   {"kind": "record", "title": ["Portreti na evropeĭski pisateli", 3], "year": ["1984", 1], "place": [["Sofija", 1]], "publisher": [["Nauka i izkustvo", 1]], "translator": [["Pavel Spasov", 3], ["Elena Tomalevska", 3], ["Borislav Filipov", 3]], "editor": [["Ivan Tsvetkov", 3]], "pages": ["545/(3)p.", 3], "language": ["Bulgarian", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "3123",
+  "items": [
+   {"kind": "record", "title": ["Auf den Spuren von Stefan Zweig in Zell am See-Thumersbach", 1], "year": ["2014", 1], "place": [["Salzburg", 1]], "publisher": [["Freunde der Salzburger Geschichte", 1]], "language": ["German", "C"], "unsure": []},
+   {"kind": "record", "title": ["Stefan Zweig zu Gast in Zell am See und Thumersbach", 7], "year": ["2016", 5], "place": [["Zell am See", 5]], "publisher": [["\"Eigenverlag\", Dr. Peter Wittner", 5]], "pages": ["(i)/13p.", 7], "language": ["German", "C"], "unsure": ["publisher"]}
+  ],
+  "note": "The reprint has its own header and is therefore a record, not a later; self-published, publisher kept as one value with the name of the author"},
+ {"page": "27",
+  "items": [
+   {"kind": "record", "title": ["Europäisches Erbe", 3], "year": ["1960", 1], "place": [["Frankfurt am Main", 1]], "publisher": [["S. Fischer Verlag", 1]], "editor": [["Richard Friedenthal", 3]], "edition": ["1st edition", 5], "pages": ["285/(2)p.", 3], "language": ["German", "C"], "unsure": []},
+   {"kind": "record", "title": ["Europäisches Erbe", 40], "year": ["1981", 38], "place": [["Frankfurt am Main", 38]], "publisher": [["Fischer Taschenbuch Verlag", 38]], "editor": [["Richard Friedenthal", 40]], "edition": ["1st edition", 42], "pages": ["222/(1)p.", 40], "language": ["German", "C"], "unsure": []},
+   {"kind": "later", "year": ["1987", 44], "pages": ["298/(1)p.", 44], "unsure": ["year", "pages"]}
+  ],
+  "note": "The list of printings gives page counts; only the 3rd edition, where the count changes, is taken as a later, the 4th to 7th repeat its count"},
+ {"page": "1365",
+  "items": [
+   {"kind": "record", "title": ["Yewan de ge", "T"], "year": ["2000", 1], "place": [["Beijing", 1]], "translator": [["Yan Zhu", 1]], "language": ["Chinese", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "4344",
+  "items": [
+   {"kind": "record", "title": ["Amāma ʾl-kawārith al-siyāsiyyah waʾl-ʿaskariyyah waʾl-ijtimāʿiyyah [...]", 3], "year": ["2015", 1], "language": ["Arabic", "C"], "unsure": ["publisher"]},
+   {"kind": "record", "title": ["Riwāyat 'Lāʿib al-shaṭranj' iḥdā riwāyāt al-kātib al-nimsāwī Stīfān Zfāygh [...]", 15], "year": ["2017", 13], "language": ["Arabic", "C"], "unsure": ["publisher"]}
+  ],
+  "note": "The headers give the website Raffī in the publisher position; left out as the name of the periodical. Place is given as [s.l.]"},
+ {"page": "5765",
+  "items": [
+   {"kind": "record", "title": ["Berta von Suttner (Discurso pronunciado en 1917, o sea en plena guerra mundial, con motivo de la inauguración del Congreso Femenino Internacional para la Comprensión entre los Pueblos, celebrado en Berna)", 1], "year": ["1963", 3], "place": [["Barcelona", 3]], "translator": [["Editorial Juventud", 3]], "language": ["Spanish", "C"], "unsure": ["year", "place", "translator"]}
+  ],
+  "note": "One text in a list of two collections with different translators; values from the first one listed, whose translator is a publishing house"},
+ {"page": "2835",
+  "items": [
+   {"kind": "record", "title": ["Fuse Book Review: The 'Three Lives' of Stefan Zweig", 1], "year": ["2012", 1], "unsure": ["place", "language"]}
+  ],
+  "note": "Boston occurs only in the description of the online magazine; the page has no category and does not state the language"},
+ {"page": "3747",
+  "items": [
+   {"kind": "record", "title": ["Le Joueur d'échecs de Stefan Zweig", 1], "year": ["1978", 1], "place": [["Besançon", 1]], "language": ["French", "C"], "unsure": ["publisher"]},
+   {"kind": "later", "year": ["1981", 5], "place": [["Paris", 5]], "publisher": [["Éditions Payot", 5]], "unsure": []}
+  ],
+  "note": "Unpublished dissertation, the university is not taken as publisher"},
+ {"page": "4677",
+  "items": [
+   {"kind": "record", "title": ["Öz nəğməsini oxuyanlar: Kazanova", 3], "year": ["2017", 1], "place": [["Bakı [Baku]", 1]], "publisher": [["Alatoran yayınları", 1]], "language": ["Azerbaijani", "C"], "unsure": ["pages"]}
+  ],
+  "note": "Extent given as '??p.', read as unknown and left out"},
+ {"page": "5521",
+  "items": [
+   {"kind": "record", "title": ["Guvernanten", 3], "year": ["1968", 3], "place": [["Oslo", 3]], "publisher": [["Gyldendal Norsk Forlag", 3]], "language": ["Norwegian", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "3729",
+  "items": [],
+  "note": "Only a title with a See reference, no publication data"},
+ {"page": "4472",
+  "items": [
+   {"kind": "record", "title": ["Exhibition about Stefan Zweig opens in Prague", 1], "year": ["2017", 1], "place": [["Prague", 1]], "language": ["English", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "5266",
+  "items": [
+   {"kind": "record", "title": ["Soʻzboshi oʻrnida", 1], "year": ["2012", 1], "place": [["Tashkent", 1]], "publisher": [["«Oʻzbekiston»", 1]], "translator": [["Botir Raxmanov", 1]], "pages": ["344p.", 1], "language": ["Uzbek", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "2665",
+  "items": [
+   {"kind": "record", "title": ["Die gefangenen Dinge. Gedanken über die Brüsseler Weltausstellung", 1], "year": ["1910", 1], "place": [["Wien", 1]], "language": ["German", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "1506",
+  "items": [
+   {"kind": "record", "title": ["Zvezdni trenutki človeštva. Štirinajst zgodovinskih miniatur", 3], "year": ["2004", 1], "place": [["Celovec", 1]], "publisher": [["Mohorjeva", 1]], "translator": [["Stanko Jarc", 3]], "editor": [["Stanislav M. Maršič", 3]], "pages": ["240p.", 3], "language": ["Slovenian", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "3865",
+  "items": [
+   {"kind": "record", "title": ["Clarissa. Les personnages et leurs modèles", 1], "year": ["1998", 1], "place": [["Nanterre", 1]], "language": ["French", "C"], "unsure": []},
+   {"kind": "record", "title": ["Théâtre: Le Joueur d'échecs. Dernière partie avant l'abandon", 3], "year": ["1996", 3], "place": [["Nanterre", 3]], "language": ["French", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "2662",
+  "items": [],
+  "note": "Only a title with a See reference, no publication data"},
+ {"page": "1358",
+  "items": [
+   {"kind": "record", "title": ["Xuedong", "T"], "year": ["2000", 1], "place": [["Beijing", 1]], "translator": [["Yan Zhu", 1]], "language": ["Chinese", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "5748",
+  "items": [
+   {"kind": "record", "title": ["Despedida de John Drinkwater", 1], "year": ["1963", 3], "place": [["Barcelona", 3]], "translator": [["Editorial Juventud", 3]], "language": ["Spanish", "C"], "unsure": ["year", "place", "translator"]}
+  ],
+  "note": "One text in a list of two collections with different translators; values from the first one listed, whose translator is a publishing house"}
+]

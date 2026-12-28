@@ -1,0 +1,101 @@
+[
+ {"page": "6467",
+  "items": [
+   {"kind": "record", "title": ["Legenden om den tredje due", 3], "year": ["1969", 3], "place": [["Oslo", 3]], "language": ["Norwegian", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "6569",
+  "items": [
+   {"kind": "record", "title": ["El canto del cisne del coleccionador de uotpías", 1], "year": ["2017", 1], "place": [["Rio de Janiero", 1]], "translator": [["Ana María Pomí", 1]], "language": ["Spanish", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "2393",
+  "items": [
+   {"kind": "record", "title": ["Romain Rolland", 1], "year": ["1951", 1], "place": [["Paris", 1]], "publisher": [["Mercure de France", 1]], "pages": ["218/(1)p.", 1], "language": ["French", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "4783",
+  "items": [
+   {"kind": "record", "title": ["Ry'mdy jay'lap aly': hi'kai'a", 1], "year": ["2013", 1], "translator": [["A'. Jumabai'", 1]], "language": ["Kazakh", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "63",
+  "items": [
+   {"kind": "record", "title": ["Essays. Auswahl 1929-1942", 3], "year": ["1990", 1], "place": [["Leipzig", 1]], "publisher": [["Insel-Verlag Anton Kippenberg", 1]], "editor": [["Dietrich Simon", 3]], "edition": ["1st edition", 3], "pages": ["803/(1)p.", 3], "language": ["German", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "5549",
+  "items": [
+   {"kind": "record", "title": ["Sendas equívocas", 1], "year": ["1955", 1], "place": [["Barcelona", 1]], "translator": [["J. Ferrán y Mayoral", 1]], "language": ["Spanish", "C"], "unsure": ["year"]}
+  ],
+  "note": "1952-1978 is the span of the set, 1955 the year of the volume with the text"},
+ {"page": "1615",
+  "items": [
+   {"kind": "record", "title": ["Congshu zongxu", 1], "year": ["1993", 1], "place": [["Changsha", 1]], "language": ["Chinese", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "169",
+  "items": [
+   {"kind": "record", "title": ["Salzburg. Die Stadt als Rahmen. Festschrift zur Enthüllung des Stefan Zweig-Denkmals", "T"], "year": ["1983", 1], "place": [["Wien", 1]], "publisher": [["remaprint", 1]], "editor": [["Leo Gabriel", 1]], "pages": ["36/(4)p.", 1], "language": ["German", "C"], "unsure": ["edition"]}
+  ],
+  "note": "'Special edition of Wissenschaft und Weltbild' read as special issue of a journal, not as an edition statement"},
+ {"page": "4293",
+  "items": [
+   {"kind": "record", "title": ["Stīfān Zfāygh: Lāʿib al-shaṭranj", 3], "year": ["2017", 1], "place": [["Tūnis [Tunis]", 1]], "publisher": [["Maskīliyānā li-l-Nashr waʾl-Tawzīʿ [Masciliana Editions]", 1]], "translator": [["Saḥar Sattālah", 3]], "edition": ["First edition", 3], "pages": ["78p.", 3], "language": ["Arabic", "C"], "unsure": ["title", "translator"]},
+   {"kind": "record", "title": ["Stīfān Zfāygh: Lāʿib al-shaṭranj", 11], "year": ["2018", 9], "place": [["Tūnis [Tunis]", 9]], "publisher": [["Maskīliyānā li-l-Nashr waʾl-Tawzīʿ [Masciliana Editions]", 9]], "translator": [["Saḥar Sattālah", 11]], "edition": ["2nd ed.", 11], "pages": ["78p.", 11], "language": ["Arabic", "C"], "unsure": ["title", "translator"]}
+  ],
+  "note": "title of the back cover text taken, the volume is Lāʿib al-shaṭranj. Riwāyah; the translator is that of the volume"},
+ {"page": "6480",
+  "items": [
+   {"kind": "record", "title": ["Guvernanta", 3], "year": ["1931", 3], "place": [["Oslo", 3]], "language": ["Norwegian", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "1357",
+  "items": [
+   {"kind": "record", "title": ["Xu shi", "T"], "year": ["2000", 1], "place": [["Beijing", 1]], "translator": [["Yan Zhu", 1]], "language": ["Chinese", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "2222",
+  "items": [
+   {"kind": "record", "title": ["Das Dämonische bei Arthur Schnitzler und Stefan Zweig", 1], "year": ["2008", 1], "place": [["Würzburg", 1]], "language": ["German", "C"], "unsure": []}
+  ],
+  "note": "seven articles without headers or numbers; only the first is recorded, as the guide says"},
+ {"page": "2648",
+  "items": [
+   {"kind": "record", "title": ["Die Weltminute von Waterloo. Napoleon (und Grouchy), 18. Juni 1815", 1], "year": ["1950", 3], "place": [["Amsterdam", 3]], "language": ["German", "C"], "unsure": ["year", "place"]}
+  ],
+  "note": "list of volumes containing the essay; year and place from the volume named first"},
+ {"page": "7113",
+  "items": [
+   {"kind": "record", "title": ["La Pitié dangereuse", 1], "year": ["2001", 3], "place": [["Paris", 3]], "translator": [["Alzir Hella", 3]], "language": ["French", "C"], "unsure": ["year", "place", "translator"]}
+  ],
+  "note": "list of volumes containing the text; values from the volume named first"},
+ {"page": "2236",
+  "items": [
+   {"kind": "record", "title": ["Emile Verhaeren. La multiple Slendeur. Poèmes", 1], "year": ["1907", 1], "place": [["Berlin", 1]], "language": ["German", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "7335",
+  "items": [
+   {"kind": "record", "title": ["Wunder des Abends", 1], "year": ["1901", 1], "place": [["Berlin", 1], ["Leipzig", 1]], "language": ["German", "C"], "unsure": []}
+  ],
+  "note": "a different poem with the same title (line 11, 1904) has no header or number and is not recorded"},
+ {"page": "1779",
+  "items": [
+   {"kind": "record", "title": ["Razrukha na edno sŭrtse * Guvernantkata * Opasna igra. Razkazi", 3], "year": ["1933", 1], "place": [["Sofija", 1]], "publisher": [["Mozaĭka ot Znameniti Sŭvremenni Romani", 1]], "translator": [["Ana G. Deianova", 3]], "pages": ["83/(1)p.", 3], "language": ["Bulgarian", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "6732",
+  "items": [
+   {"kind": "record", "title": ["Die Nacht auf dem alten Markt", 1], "year": ["1916", 1], "editor": [["Hans Feigl", 1]], "language": ["German", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "6651",
+  "items": [
+   {"kind": "record", "title": ["Terrible secreto", 1], "year": ["1984", 1], "place": [["Madrid", 1]], "language": ["Spanish", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "3290",
+  "items": [],
+  "note": "conference programme, no publication"}
+]

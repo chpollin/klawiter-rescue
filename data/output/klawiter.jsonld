@@ -2415,6 +2415,7 @@
       ],
       "inLanguage": "de",
       "languageName": "German",
+      "numberOfPages": 333,
       "categories": [
         "Collected and Selected Works",
         "Historical Studies / Volumes (German)"
@@ -2458,6 +2459,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -9652,9 +9657,9 @@
       "inLanguage": "hr",
       "languageName": "Croatian",
       "translator": {
-        "@id": "klawiter:person/Vladislav",
+        "@id": "klawiter:person/Vladislav%20%28Vlatko%29%20%C5%A0ari%C4%87",
         "@type": "schema:Person",
-        "name": "Vladislav"
+        "name": "Vladislav (Vlatko) Šarić"
       },
       "categories": [
         "Collected and Selected Works in Translation (Croatian)",
@@ -12419,6 +12424,7 @@
       ],
       "inLanguage": "de",
       "languageName": "German",
+      "numberOfPages": 89,
       "categories": [
         "Essays / Individual Essays (German)",
         "Essays / Volumes (German)",
@@ -12521,6 +12527,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -15238,6 +15248,16 @@
       },
       "datePublished": "1995",
       "timePeriod": "late-20c",
+      "publisher": {
+        "@id": "klawiter:publisher/Lion%20Heart%20Autographs%2C%20Inc.",
+        "@type": "schema:Organization",
+        "name": "Lion Heart Autographs, Inc."
+      },
+      "locationCreated": {
+        "@id": "klawiter:place/New%20York",
+        "@type": "schema:Place",
+        "name": "New York"
+      },
       "inLanguage": "en",
       "languageName": "English",
       "numberOfPages": 22,
@@ -15260,13 +15280,15 @@
       ],
       "bibliographicCitation": "Translated by David H. Lowenherz. Introduction by the translator. Four Kurt Severin photographs of Zweig. 22/(2)p. New York: Lion Heart Autographs, Inc., 1995. David H. Lowenherz. “Introduction”, pp. 5-7",
       "sourceBlobId": 0,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
+        {
+          "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "translator",
           "provenanceClass": "regex"
@@ -37461,6 +37483,11 @@
       },
       "inLanguage": "hr",
       "languageName": "Croatian",
+      "translator": {
+        "@id": "klawiter:person/Katja%20%C5%A0purova",
+        "@type": "schema:Person",
+        "name": "Katja Špurova"
+      },
       "categories": [
         "Fiction / Individual Stories (Bosnian)",
         "Fiction / Individual Stories (Croatian)",
@@ -37498,6 +37525,10 @@
       "fieldProvenance": [
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -38376,9 +38407,9 @@
       "languageName": "Bosnian",
       "numberOfPages": 275,
       "translator": {
-        "@id": "klawiter:person/Vlatko",
+        "@id": "klawiter:person/Vlatko%20%28Vladislav%29%20%C5%A0ari%C4%87",
         "@type": "schema:Person",
-        "name": "Vlatko"
+        "name": "Vlatko (Vladislav) Šarić"
       },
       "categories": [
         "Fiction / Volumes (Bosnian)"
@@ -39476,6 +39507,7 @@
       },
       "inLanguage": "cs",
       "languageName": "Czech",
+      "numberOfPages": 234,
       "translator": {
         "@id": "klawiter:person/V%C4%9Bra%20Saudkov%C3%A1",
         "@type": "schema:Person",
@@ -39512,6 +39544,10 @@
         },
         {
           "provenanceField": "translator",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -48924,6 +48960,7 @@
       },
       "inLanguage": "ro",
       "languageName": "Rumanian",
+      "numberOfPages": 142,
       "translator": {
         "@id": "klawiter:person/Eugen%20Relgis",
         "@type": "schema:Person",
@@ -48964,6 +49001,10 @@
         },
         {
           "provenanceField": "translator",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -52214,6 +52255,11 @@
       "inLanguage": "es",
       "languageName": "Spanish",
       "numberOfPages": 113,
+      "translator": {
+        "@id": "klawiter:person/M.%20L.%20M",
+        "@type": "schema:Person",
+        "name": "M. L. M"
+      },
       "categories": [
         "Fiction / Volumes (Spanish)"
       ],
@@ -52239,6 +52285,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -69420,6 +69470,16 @@
         2004
       ],
       "timePeriod": "contemporary",
+      "publisher": {
+        "@id": "klawiter:publisher/Quaderns%20Crema",
+        "@type": "schema:Organization",
+        "name": "Quaderns Crema"
+      },
+      "locationCreated": {
+        "@id": "klawiter:place/Barcelona",
+        "@type": "schema:Place",
+        "name": "Barcelona"
+      },
       "inLanguage": "ca",
       "languageName": "Catalan",
       "numberOfPages": 531,
@@ -69442,20 +69502,22 @@
       ],
       "bibliographicCitation": "[Die Welt von Gestern. Erinnerungen eines Europäers]. Translated by Joan Fontcuberta. Cover design by Marta Serrano. 531/2)p. Barcelona: Quaderns Crema 2001 [D’un dia a l’altre, 9]. Reprinted: 2001, 2003, 2004\n\nAn e-book edition was also published",
       "sourceBlobId": 3,
-      "ruleGaps": [
-        {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
+        {
+          "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
           "provenanceField": "pageCount",
-          "provenanceClass": "llm"
+          "provenanceClass": "regex"
         },
         {
           "provenanceField": "title",
@@ -70176,6 +70238,11 @@
       "inLanguage": "zh",
       "languageName": "Chinese",
       "numberOfPages": 262,
+      "translator": {
+        "@id": "klawiter:person/Xinlong%20Fan",
+        "@type": "schema:Person",
+        "name": "Xinlong Fan"
+      },
       "categories": [
         "Historical Studies / Volumes (Chinese)"
       ],
@@ -70205,6 +70272,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -70575,6 +70646,11 @@
       "inLanguage": "zh",
       "languageName": "Chinese",
       "numberOfPages": 207,
+      "translator": {
+        "@id": "klawiter:person/Cangduo%20Chen",
+        "@type": "schema:Person",
+        "name": "Cangduo Chen"
+      },
       "categories": [
         "Historical Studies / Volumes (Chinese)"
       ],
@@ -70600,6 +70676,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -71595,6 +71675,11 @@
       "inLanguage": "zh",
       "languageName": "Chinese",
       "numberOfPages": 244,
+      "translator": {
+        "@id": "klawiter:person/Qihuang%20Jiang",
+        "@type": "schema:Person",
+        "name": "Qihuang Jiang"
+      },
       "categories": [
         "Historical Studies / Volumes (Chinese)"
       ],
@@ -71621,6 +71706,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -73401,6 +73490,7 @@
       ],
       "inLanguage": "it",
       "languageName": "Italian",
+      "numberOfPages": 195,
       "translator": {
         "@id": "klawiter:person/Roberto%20Di%20Vanni",
         "@type": "schema:Person",
@@ -73441,6 +73531,10 @@
         },
         {
           "provenanceField": "translator",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -75112,6 +75206,11 @@
       "inLanguage": "nl",
       "languageName": "Dutch",
       "numberOfPages": 532,
+      "translator": {
+        "@id": "klawiter:person/F%5Brederik%5D%20W%5Bilhelm%5D%20van%20Heerikhuizen",
+        "@type": "schema:Person",
+        "name": "F[rederik] W[ilhelm] van Heerikhuizen"
+      },
       "categories": [
         "Historical Studies / Volumes (Dutch)"
       ],
@@ -75134,6 +75233,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -77365,6 +77468,16 @@
         2004
       ],
       "timePeriod": "late-20c",
+      "publisher": {
+        "@id": "klawiter:publisher/Le%20Castor%20Astrai",
+        "@type": "schema:Organization",
+        "name": "Le Castor Astrai"
+      },
+      "locationCreated": {
+        "@id": "klawiter:place/Bordeaux",
+        "@type": "schema:Place",
+        "name": "Bordeaux"
+      },
       "inLanguage": "fr",
       "languageName": "French",
       "numberOfPages": 204,
@@ -77393,6 +77506,14 @@
       "bibliographicCitation": "[Castellio gegen Calvin, oder Ein Gewissen gegen die Gewalt]. Translated by Alzir Hella. Foreword by Hervé Le Tellier. Afterword by Silvain Reiner.204p. Illustrated. Bordeaux: Le Castor Astrai, (1997) [Reprinted 2004]\n\nContents\n\nPréface [Hervé Le Tellier], pp, (7)-9\nConscience contre violence ou Castellion contre Calvin, pp. (13)-198\nPostface [Silvain Reiner], pp. (199)-204",
       "sourceBlobId": 0,
       "fieldProvenance": [
+        {
+          "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "translator",
           "provenanceClass": "regex"
@@ -79317,6 +79438,7 @@
       },
       "inLanguage": "hy",
       "languageName": "Armenian",
+      "numberOfPages": 192,
       "translator": {
         "@id": "klawiter:person/M.%20V.%20Aristakesian",
         "@type": "schema:Person",
@@ -79347,6 +79469,10 @@
         },
         {
           "provenanceField": "translator",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -90212,6 +90338,11 @@
       },
       "inLanguage": "zh",
       "languageName": "Chinese",
+      "translator": {
+        "@id": "klawiter:person/Tianhong%20Xu",
+        "@type": "schema:Person",
+        "name": "Tianhong Xu"
+      },
       "categories": [
         "Essays / Individual Essays (Chinese)"
       ],
@@ -90233,6 +90364,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -93411,6 +93546,12 @@
       ],
       "bibliographicCitation": "\"Zuowei zongjiao sixiangjia he shehui sixiangjia de Tuo'ersitai\" [Tolstoi als religiöser und sozialer Denker] in:\n\nCiweige wenji [Taiyuan/Xi'an, 1998], Vol. 6, No. 21, pp. 142-160\nTuo'ersitai de sixiang [The Living Thoughts of Tolstoy]. Translated with a foreword by Tianhong Xu. Shanghai: Shanghai Wenhua Gongzuoshe, 1951, pp. 1-24",
       "sourceBlobId": 4,
+      "ruleGaps": [
+        {
+          "gapField": "translator",
+          "gapRule": "statement-bindings"
+        }
+      ],
       "fieldProvenance": [
         {
           "provenanceField": "location",
@@ -108137,6 +108278,11 @@
       },
       "inLanguage": "zh",
       "languageName": "Chinese",
+      "translator": {
+        "@id": "klawiter:person/Yan%20Zhu",
+        "@type": "schema:Person",
+        "name": "Yan Zhu"
+      },
       "categories": [
         "Poetry / Individual Poems (Chinese)"
       ],
@@ -108154,6 +108300,10 @@
       "fieldProvenance": [
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -115140,6 +115290,16 @@
       },
       "datePublished": "1971",
       "timePeriod": "post-wwii",
+      "publisher": {
+        "@id": "klawiter:publisher/Obzorja",
+        "@type": "schema:Organization",
+        "name": "Obzorja"
+      },
+      "locationCreated": {
+        "@id": "klawiter:place/Maribor",
+        "@type": "schema:Place",
+        "name": "Maribor"
+      },
       "inLanguage": "sl",
       "languageName": "Slovenian",
       "numberOfPages": 168,
@@ -115163,6 +115323,14 @@
       "bibliographicCitation": "[Triumph und Tragödie des Erasmus von Rotterdam]. Translated by Jože Košar. 168/(4)p. Illustrated. Maribor: Obzorja, 1971 [Veliki možje, 23]. The translator has three pseudonyms: Peter Kolar, Jože Kolar, and Tone Ločnikar",
       "sourceBlobId": 0,
       "fieldProvenance": [
+        {
+          "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "translator",
           "provenanceClass": "regex"
@@ -118136,6 +118304,16 @@
         2010
       ],
       "timePeriod": "contemporary",
+      "publisher": {
+        "@id": "klawiter:publisher/Ediciones%20sequitur",
+        "@type": "schema:Organization",
+        "name": "Ediciones sequitur"
+      },
+      "locationCreated": {
+        "@id": "klawiter:place/Madrid",
+        "@type": "schema:Place",
+        "name": "Madrid"
+      },
       "allLocations": [
         "Madrid",
         "Barcelona",
@@ -118168,15 +118346,19 @@
       "sourceBlobId": 4,
       "ruleGaps": [
         {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
-        },
-        {
           "gapField": "translator",
           "gapRule": "statement-bindings"
         }
       ],
       "fieldProvenance": [
+        {
+          "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -131947,6 +132129,11 @@
       "inLanguage": "lt",
       "languageName": "Lithuanian",
       "numberOfPages": 299,
+      "translator": {
+        "@id": "klawiter:person/Aust%C4%97ja%20Merkevi%C4%8Di%C5%ABt%C4%97",
+        "@type": "schema:Person",
+        "name": "Austėja Merkevičiūtė"
+      },
       "categories": [
         "Historical Studies / Volumes (Lithuanian)"
       ],
@@ -131974,6 +132161,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -134752,9 +134943,9 @@
       "languageName": "Serbian",
       "numberOfPages": 109,
       "translator": {
-        "@id": "klawiter:person/Vlatko",
+        "@id": "klawiter:person/Vlatko%20%28Vladislav%29%20%C5%A0ari%C4%87",
         "@type": "schema:Person",
-        "name": "Vlatko"
+        "name": "Vlatko (Vladislav) Šarić"
       },
       "categories": [
         "Fiction / Volumes (Serbian)"
@@ -136116,6 +136307,7 @@
       },
       "inLanguage": "hr",
       "languageName": "Croatian",
+      "numberOfPages": 314,
       "categories": [
         "Fiction / Volumes (Bosnian)",
         "Fiction / Volumes (Croatian)",
@@ -136158,6 +136350,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -136459,9 +136655,9 @@
       "languageName": "Bosnian",
       "numberOfPages": 318,
       "translator": {
-        "@id": "klawiter:person/Vladislav",
+        "@id": "klawiter:person/Vladislav%20%28Vlatko%29%20%C5%A0ari%C4%87",
         "@type": "schema:Person",
-        "name": "Vladislav"
+        "name": "Vladislav (Vlatko) Šarić"
       },
       "categories": [
         "Fiction / Volumes (Bosnian)"
@@ -136721,6 +136917,11 @@
       "inLanguage": "sh",
       "languageName": "Serbo-Croatian",
       "numberOfPages": 430,
+      "translator": {
+        "@id": "klawiter:person/Aleksandar%20Ti%C5%A1ma",
+        "@type": "schema:Person",
+        "name": "Aleksandar Tišma"
+      },
       "categories": [
         "Historical Studies / Volumes (Serbo-Croatian)"
       ],
@@ -136742,6 +136943,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -136935,6 +137140,11 @@
       "inLanguage": "sh",
       "languageName": "Serbo-Croatian",
       "numberOfPages": 247,
+      "translator": {
+        "@id": "klawiter:person/Nikola%20Polovina",
+        "@type": "schema:Person",
+        "name": "Nikola Polovina"
+      },
       "categories": [
         "Historical Studies / Volumes (Serbo-Croatian)"
       ],
@@ -136956,6 +137166,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -137367,6 +137581,11 @@
       "inLanguage": "sh",
       "languageName": "Serbo-Croatian",
       "numberOfPages": 177,
+      "translator": {
+        "@id": "klawiter:person/Nika%20Mili%C4%87evi%C4%87",
+        "@type": "schema:Person",
+        "name": "Nika Milićević"
+      },
       "categories": [
         "Historical Studies / Volumes (Serbo-Croatian)"
       ],
@@ -137392,6 +137611,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -137464,6 +137687,11 @@
       "inLanguage": "sh",
       "languageName": "Serbo-Croatian",
       "numberOfPages": 257,
+      "translator": {
+        "@id": "klawiter:person/Josip%20Bogner",
+        "@type": "schema:Person",
+        "name": "Josip Bogner"
+      },
       "categories": [
         "Historical Studies / Volumes (Serbo-Croatian)"
       ],
@@ -137485,6 +137713,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -138192,9 +138424,9 @@
       "languageName": "Serbo-Croatian",
       "numberOfPages": 707,
       "translator": {
-        "@id": "klawiter:person/Vladislav",
+        "@id": "klawiter:person/Vladislav%20%28Vlatko%29%20%C5%A0ari%C4%87",
         "@type": "schema:Person",
-        "name": "Vladislav"
+        "name": "Vladislav (Vlatko) Šarić"
       },
       "categories": [
         "Historical Studies / Volumes (Serbo-Croatian)"
@@ -138303,6 +138535,11 @@
       "inLanguage": "sh",
       "languageName": "Serbo-Croatian",
       "numberOfPages": 707,
+      "translator": {
+        "@id": "klawiter:person/Vladislav%20%28Vlatko%29%20%C5%A0ari%C4%87",
+        "@type": "schema:Person",
+        "name": "Vladislav (Vlatko) Šarić"
+      },
       "categories": [
         "Historical Studies / Volumes (Serbo-Croatian)"
       ],
@@ -138330,6 +138567,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -142022,6 +142263,7 @@
       },
       "inLanguage": "ru",
       "languageName": "Russian",
+      "numberOfPages": 798,
       "categories": [
         "Fiction / Volumes (Russian)",
         "Historical Studies / Volumes (Russian)"
@@ -142054,6 +142296,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -142489,6 +142735,11 @@
       "inLanguage": "is",
       "languageName": "Icelandic",
       "numberOfPages": 400,
+      "translator": {
+        "@id": "klawiter:person/Halld%C3%B3r%20J.%20J%C3%B3nsson%20and%20Ing%C3%B3lfur%20P%C3%A1lmason",
+        "@type": "schema:Person",
+        "name": "Halldór J. Jónsson and Ingólfur Pálmason"
+      },
       "categories": [
         "Historical Studies / Volumes (Icelandic)"
       ],
@@ -142510,6 +142761,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -145567,6 +145822,7 @@
       },
       "inLanguage": "ru",
       "languageName": "Russian",
+      "numberOfPages": 409,
       "categories": [
         "Fiction / Volumes (Russian)"
       ],
@@ -145593,6 +145849,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -156359,6 +156619,12 @@
       ],
       "bibliographicCitation": "Europe. Revue littéraire mensuelle [Paris], 73:794/795 [June/July 1995]. Special issue dedicated primarily to Zweig, with a facsimile of the 1926 woodcut of Zweig by Frans Masereel. Editor-in-Chief Charles Dobzynski\n\nContents [with reference to Zweig]\n\nRencontres avec Stefan Zweig [Erika Tunner], pp. (3)-6\nStefan Zweig et la Vienne d'hier [Donald A. Prater], pp. (7)-13\nLittérature interdite [Max von der Grün], pp. (14)-16\nLe Jouer d'échecs [Monique Baccelli], pp. (17)-21\nLe Médiateur [Harry Zohn], pp. (22)-30\nLe Démon de la curiosité [Lionel Richard], pp. (31)-36\nReprésentations de la condition juive [Jacques Le Rider], pp. (37)-54\nÉthique et esthétique [Hélène Mortreuil], pp. (55)-60\nStefan Zweig et la poésie \"activiste\" [Ovid S. Crohmalniceanu], pp. (61)-66\nHabent sua fata libelli, pp. (67)-70 [Stefan Zweig. Translated into French by Jean-Baptiste Para]. \"Habent sua fata libelli. Die Geschichte eines bibliophilen Wettersturzes\" in Vossische Zeitung [Berlin], 22 April 1914 [No. 202], pp. 2-3. Concerning a copy of Rimbaud's Saison en enfer in Zweig's possession which French antiquarians wished to purchase from him and his reasons for keeping the volume. Reprinted in: Marginalien. Zeitschrift für Buchkunst und Bibliophilie [Berlin], 126 [1992], a seven-page insert after page 64. Also available as a seven-page reprint with extra cover, edited by Rainer-Joachim Siegel \nLe Guetteur d'ombres [Jean-Paul Corsetti], pp. (71)-79\nLettre à Stefan Zweig [Hermann Broch. Translated from the German by Jean Guégan], pp. (80)-82\nSigmund Freud et Stefan Zweig [Alain Faure], pp. (83)-87\nIntroduction au théâtre de Stefan Zweig [Robert Dumont], pp. (88)-95\nAu Déclin de la tragédie [= Zweig dramas] [Yves Iehl], pp. (96)-103\nQuelle Europe? Stefan Zweig et Romain Rolland face à la montée des nationalismes [Monika Natter], pp. (104)-111\nLettres dans la mêlée [=Zweig/Rolland correspondence] [Brigitte Vergne-Cain and Gérard Rudent], pp. (112)-121\nExil et quête de la paix universelle [Mark H. Gelber], pp. (122)-126\nRepères chronologiques [Isabelle Milkoff and Karine Seban], pp. (127)-132",
       "sourceBlobId": 3,
+      "ruleGaps": [
+        {
+          "gapField": "translator",
+          "gapRule": "statement-bindings"
+        }
+      ],
       "fieldProvenance": [
         {
           "provenanceField": "location",
@@ -163855,6 +164121,11 @@
       "inLanguage": "en",
       "languageName": "English",
       "numberOfPages": 132,
+      "translator": {
+        "@id": "klawiter:person/William%20Ruleman",
+        "@type": "schema:Person",
+        "name": "William Ruleman"
+      },
       "categories": [
         "Fiction / Volumes (English)"
       ],
@@ -163885,6 +164156,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -172476,6 +172751,16 @@
       },
       "datePublished": "1952",
       "timePeriod": "post-wwii",
+      "publisher": {
+        "@id": "klawiter:publisher/Dahl%20Publishing%20Company",
+        "@type": "schema:Organization",
+        "name": "Dahl Publishing Company"
+      },
+      "locationCreated": {
+        "@id": "klawiter:place/Stamford%2C%20CT",
+        "@type": "schema:Place",
+        "name": "Stamford, CT"
+      },
       "inLanguage": "de",
       "languageName": "German",
       "numberOfPages": 112,
@@ -172502,13 +172787,15 @@
       ],
       "bibliographicCitation": "In Honor of her Seventieth Birrthday, December Fourth, Nineteen Hundred and Fifty-two. Edited by Harry Zohn. Foreword by George N. Shuster. 112p. Frontispiece: Photograph of Friderike Maria Zweig. Stamford, CT: Dahl Publishing Company, 1952\n\nContents\n\nPreface [Harry Zohn, Brandeis University], p. 5\nIntroduction [George N. Shuster, President of Hunter College], p. 6\nNames of the 101 individuals who wrote words in praise of Friderike Maria Zweig, pp. 7-9\nThe 101 Tributes to Friderike Maria Zweig, pp. 11-108\nBibliography of the Works of Friderike Maria Zweig, p. 109\nWorks Translated by Friderike Maria Zweig, pp. 110-111\nNames of 29 Well-wishers, p. 112",
       "sourceBlobId": 0,
-      "ruleGaps": [
-        {
-          "gapField": "publisher",
-          "gapRule": "statement-bindings"
-        }
-      ],
       "fieldProvenance": [
+        {
+          "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "pageCount",
           "provenanceClass": "regex"
@@ -182588,6 +182875,16 @@
       },
       "datePublished": "1987",
       "timePeriod": "late-20c",
+      "publisher": {
+        "@id": "klawiter:publisher/Biblioth%C3%A8que%20Municipale",
+        "@type": "schema:Organization",
+        "name": "Bibliothèque Municipale"
+      },
+      "locationCreated": {
+        "@id": "klawiter:place/Longpont-sur-Orge",
+        "@type": "schema:Place",
+        "name": "Longpont-sur-Orge"
+      },
       "inLanguage": "fr",
       "languageName": "French",
       "categories": [
@@ -182605,6 +182902,14 @@
       "bibliographicCitation": "Boidenot, Nicole, Michelle Aveneau, Liliane Segard, Annie Kergourlay, and Jacqueline Guillemin. \"Stefan Zweig: La Pitié dangereuse\" in Littérature viennoise. Longpont-sur-Orge: Bibliothèque Municipale, 1987, pp. 33-55",
       "sourceBlobId": 1,
       "fieldProvenance": [
+        {
+          "provenanceField": "publisher",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -190264,6 +190569,7 @@
       },
       "inLanguage": "de",
       "languageName": "German",
+      "numberOfPages": 531,
       "categories": [
         "Collected and Selected Works",
         "Fiction / Volumes (German)"
@@ -190290,6 +190596,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -208665,6 +208975,11 @@
       "inLanguage": "es",
       "languageName": "Spanish",
       "numberOfPages": 545,
+      "translator": {
+        "@id": "klawiter:person/J.%20Fontcuberta%20and%20A.%20Orzeszek",
+        "@type": "schema:Person",
+        "name": "J. Fontcuberta and A. Orzeszek"
+      },
       "categories": [
         "Historical Studies / Volumes (Spanish)"
       ],
@@ -208686,6 +209001,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -216639,6 +216958,7 @@
       ],
       "inLanguage": "de",
       "languageName": "German",
+      "numberOfPages": 303,
       "categories": [
         "Secondary Literature / Titles (German)"
       ],
@@ -216663,6 +216983,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -232320,6 +232644,10 @@
       "ruleGaps": [
         {
           "gapField": "location",
+          "gapRule": "statement-bindings"
+        },
+        {
+          "gapField": "translator",
           "gapRule": "statement-bindings"
         }
       ],
@@ -248622,6 +248950,11 @@
       "inLanguage": "el",
       "languageName": "Greek",
       "numberOfPages": 202,
+      "translator": {
+        "@id": "klawiter:person/D.%20D%C4%93m%C4%93trios",
+        "@type": "schema:Person",
+        "name": "D. Dēmētrios"
+      },
       "categories": [
         "Fiction / Volumes (Greek)"
       ],
@@ -248648,6 +248981,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -253738,6 +254075,11 @@
       ],
       "inLanguage": "de",
       "languageName": "German",
+      "translator": {
+        "@id": "klawiter:person/Paul%20Zifferer",
+        "@type": "schema:Person",
+        "name": "Paul Zifferer"
+      },
       "categories": [
         "Essays / Individual Essays (German)"
       ],
@@ -253769,6 +254111,10 @@
       "fieldProvenance": [
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -256224,6 +256570,10 @@
         {
           "gapField": "publisher",
           "gapRule": "statement-bindings"
+        },
+        {
+          "gapField": "translator",
+          "gapRule": "statement-bindings"
         }
       ],
       "fieldProvenance": [
@@ -256330,6 +256680,10 @@
       "ruleGaps": [
         {
           "gapField": "publisher",
+          "gapRule": "statement-bindings"
+        },
+        {
+          "gapField": "translator",
           "gapRule": "statement-bindings"
         }
       ],
@@ -258404,6 +258758,7 @@
       },
       "inLanguage": "fr",
       "languageName": "French",
+      "numberOfPages": 126,
       "translator": {
         "@id": "klawiter:person/Pierre%20Malherbet",
         "@type": "schema:Person",
@@ -258439,6 +258794,10 @@
         },
         {
           "provenanceField": "translator",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -262781,6 +263140,7 @@
       },
       "inLanguage": "de",
       "languageName": "German",
+      "numberOfPages": 351,
       "categories": [
         "Secondary Literature / Authors (German)"
       ],
@@ -262802,6 +263162,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -267717,6 +268081,7 @@
       ],
       "inLanguage": "de",
       "languageName": "German",
+      "numberOfPages": 208,
       "categories": [
         "Secondary Literature / Authors (German)"
       ],
@@ -267738,6 +268103,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -285903,6 +286272,7 @@
       ],
       "inLanguage": "ar",
       "languageName": "Arabic",
+      "numberOfPages": 224,
       "categories": [
         "Secondary Literature / Authors (Arabic)",
         "Secondary Literature / Authors (German)"
@@ -285930,6 +286300,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -286433,6 +286807,7 @@
       },
       "inLanguage": "de",
       "languageName": "German",
+      "numberOfPages": 57,
       "categories": [
         "Secondary Literature / Authors (German)",
         "Secondary Literature / Authors (Arabic)"
@@ -286460,6 +286835,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -287022,6 +287401,7 @@
       ],
       "inLanguage": "ar",
       "languageName": "Arabic",
+      "numberOfPages": 162,
       "translator": {
         "@id": "klawiter:person/Mu%E1%B8%A5ammad%20Ab%C5%AB%20%E1%B9%AC%C4%81%CA%BEilah",
         "@type": "schema:Person",
@@ -287053,6 +287433,10 @@
         },
         {
           "provenanceField": "translator",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -287114,6 +287498,7 @@
       },
       "inLanguage": "de",
       "languageName": "German",
+      "numberOfPages": 879,
       "categories": [
         "Secondary Literature / Authors (German)"
       ],
@@ -287135,6 +287520,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -287350,6 +287739,12 @@
       },
       "inLanguage": "ar",
       "languageName": "Arabic",
+      "numberOfPages": 343,
+      "translator": {
+        "@id": "klawiter:person/%CA%BF%C4%80rif%20%E1%B8%A4udhayfah",
+        "@type": "schema:Person",
+        "name": "ʿĀrif Ḥudhayfah"
+      },
       "categories": [
         "Historical Studies / Volumes (Arabic)"
       ],
@@ -287372,6 +287767,14 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -287462,6 +287865,7 @@
       },
       "inLanguage": "ar",
       "languageName": "Arabic",
+      "numberOfPages": 223,
       "translator": {
         "@id": "klawiter:person/F%C4%81ris%20Y%C5%ABw%C4%81k%C4%ABm",
         "@type": "schema:Person",
@@ -287492,6 +287896,10 @@
         },
         {
           "provenanceField": "translator",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -287936,6 +288344,7 @@
         "@type": "schema:Place",
         "name": "Lavin"
       },
+      "numberOfPages": 47,
       "translator": {
         "@id": "klawiter:person/Clementina%20Gilli",
         "@type": "schema:Person",
@@ -287966,6 +288375,10 @@
         },
         {
           "provenanceField": "translator",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -289813,6 +290226,11 @@
       "inLanguage": "ar",
       "languageName": "Arabic",
       "numberOfPages": 110,
+      "translator": {
+        "@id": "klawiter:person/%CA%BFUmar%20%CA%BFAbd%20al-Az%C4%ABz%20Am%C4%ABn",
+        "@type": "schema:Person",
+        "name": "ʿUmar ʿAbd al-Azīz Amīn"
+      },
       "categories": [
         "Fiction / Volumes (Arabic)",
         "Fiction / Individual Stories (Arabic)"
@@ -289839,6 +290257,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -289957,6 +290379,11 @@
       "inLanguage": "ar",
       "languageName": "Arabic",
       "numberOfPages": 71,
+      "translator": {
+        "@id": "klawiter:person/%27Umar%20%27Abd%20al-Az%C4%ABz%20Am%C4%ABn",
+        "@type": "schema:Person",
+        "name": "'Umar 'Abd al-Azīz Amīn"
+      },
       "categories": [
         "Fiction / Volumes (Arabic)",
         "Fiction / Individual Stories (Arabic)"
@@ -289983,6 +290410,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -291194,9 +291625,9 @@
       "languageName": "Arabic",
       "numberOfPages": 181,
       "translator": {
-        "@id": "klawiter:person/Shukr%C4%AB%20Mu%E1%B8%A5ammed",
+        "@id": "klawiter:person/Shukr%C4%AB%20Mu%E1%B8%A5ammed%20%E2%80%98Ayy%C4%81d",
         "@type": "schema:Person",
-        "name": "Shukrī Muḥammed"
+        "name": "Shukrī Muḥammed ‘Ayyād"
       },
       "categories": [
         "Essays / Volumes (Arabic)"
@@ -296172,6 +296603,11 @@
       "inLanguage": "ar",
       "languageName": "Arabic",
       "numberOfPages": 54,
+      "translator": {
+        "@id": "klawiter:person/%CA%BFUmar%20%CA%BFAbd%20al-%CA%BFAz%C4%ABz%20Am%C4%ABn",
+        "@type": "schema:Person",
+        "name": "ʿUmar ʿAbd al-ʿAzīz Amīn"
+      },
       "categories": [
         "Fiction / Volumes (Arabic)",
         "Fiction / Individual Stories (Arabic)"
@@ -296207,6 +296643,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -301762,6 +302202,11 @@
       "inLanguage": "fr",
       "languageName": "French",
       "numberOfPages": 79,
+      "translator": {
+        "@id": "klawiter:person/Alzir%20Hella%20and%20Olivier%20Bouranc",
+        "@type": "schema:Person",
+        "name": "Alzir Hella and Olivier Bouranc"
+      },
       "categories": [
         "Essays / Volumes (French)"
       ],
@@ -301783,6 +302228,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -302646,6 +303095,7 @@
       ],
       "inLanguage": "es",
       "languageName": "Spanish",
+      "numberOfPages": 62,
       "categories": [
         "Secondary Literature / Titles (Spanish)"
       ],
@@ -302674,6 +303124,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -303888,6 +304342,11 @@
       "inLanguage": "ar",
       "languageName": "Arabic",
       "numberOfPages": 221,
+      "translator": {
+        "@id": "klawiter:person/%CA%BFAl%C4%AB%20Adham",
+        "@type": "schema:Person",
+        "name": "ʿAlī Adham"
+      },
       "categories": [
         "Fiction / Volumes (Arabic)",
         "Fiction / Individual Stories (Arabic)"
@@ -303914,6 +304373,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -303990,6 +304453,11 @@
       "inLanguage": "ar",
       "languageName": "Arabic",
       "numberOfPages": 199,
+      "translator": {
+        "@id": "klawiter:person/%CA%BFAl%C4%AB%20Adham",
+        "@type": "schema:Person",
+        "name": "ʿAlī Adham"
+      },
       "categories": [
         "Fiction / Volumes (Arabic)",
         "Fiction / Individual Stories (Arabic)"
@@ -304017,6 +304485,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -307658,6 +308130,7 @@
       ],
       "inLanguage": "sv",
       "languageName": "Swedish",
+      "numberOfPages": 305,
       "translator": {
         "@id": "klawiter:person/Karin%20Boye%20and%20Hugo%20Hultenberg",
         "@type": "schema:Person",
@@ -307703,6 +308176,10 @@
         },
         {
           "provenanceField": "translator",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -312523,6 +313000,11 @@
       "inLanguage": "fa",
       "languageName": "Persian",
       "numberOfPages": 277,
+      "translator": {
+        "@id": "klawiter:person/%CA%BFAbdall%C4%81h%20Tawakkul",
+        "@type": "schema:Person",
+        "name": "ʿAbdallāh Tawakkul"
+      },
       "categories": [
         "Historical Studies / Volumes (Persian)"
       ],
@@ -312544,6 +313026,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -320677,6 +321163,11 @@
       "inLanguage": "ar",
       "languageName": "Arabic",
       "numberOfPages": 340,
+      "translator": {
+        "@id": "klawiter:person/%CA%BFUmar%20%CA%BFAbd%20al-Az%C4%ABz",
+        "@type": "schema:Person",
+        "name": "ʿUmar ʿAbd al-Azīz"
+      },
       "categories": [
         "Fiction / Volumes (Arabic)",
         "Fiction / Individual Stories (Arabic)"
@@ -320703,6 +321194,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -322731,6 +323226,10 @@
         },
         {
           "gapField": "publisher",
+          "gapRule": "statement-bindings"
+        },
+        {
+          "gapField": "translator",
           "gapRule": "statement-bindings"
         }
       ],
@@ -327601,6 +328100,10 @@
         {
           "gapField": "publisher",
           "gapRule": "statement-bindings"
+        },
+        {
+          "gapField": "translator",
+          "gapRule": "statement-bindings"
         }
       ],
       "fieldProvenance": [
@@ -332164,6 +332667,11 @@
       "inLanguage": "ar",
       "languageName": "Arabic",
       "numberOfPages": 109,
+      "translator": {
+        "@id": "klawiter:person/%CA%BFAbd%20al-Kar%C4%ABm%20Badr%20Kh%C4%81n",
+        "@type": "schema:Person",
+        "name": "ʿAbd al-Karīm Badr Khān"
+      },
       "categories": [
         "Fiction / Volumes (Arabic)",
         "Fiction / Individual Stories (Arabic)"
@@ -332190,6 +332698,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -334249,6 +334761,7 @@
       },
       "inLanguage": "ca",
       "languageName": "Catalan",
+      "numberOfPages": 263,
       "translator": {
         "@id": "klawiter:person/Alfred%20Gallard",
         "@type": "schema:Person",
@@ -334279,6 +334792,10 @@
         },
         {
           "provenanceField": "translator",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -339631,6 +340148,7 @@
       },
       "inLanguage": "de",
       "languageName": "German",
+      "numberOfPages": 255,
       "categories": [
         "Secondary Literature / Authors (German)",
         "Secondary Literature / Authors (French)"
@@ -339657,6 +340175,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -341506,6 +342028,12 @@
       ],
       "bibliographicCitation": "Ausstellung Gustinus Ambrosi im Kunstmuseum [Kunstverein St. Gallen. August-September 1923]. Catalogue. Forewords by Romain Rolland and Stefan Zweig. 18p. Illustrated. St. Gallen: Tschudy Verlag, 1923 [2nd impression 1923]. Romain Rolland's foreword, p. 7. Stefan Zweig's foreword, pp. 7-9\n\nAn excerpt [translated into French by L. Halberstem]:\n\n\"Gustinus Ambrosi\" in Pages d'Art [Genève], 10:1 [January 1924], pp. 1-2\n\nReprinted as the preface to Gustinus Ambrosi's autobiographical essay \"Trente ans de surdité\" in La Revue des Vivants [Paris], 9:9 [September 1935], pp. 1425-1430. Stefan Zweig's \"(Ambrosi Gustinus)\", pp. 1425-1426",
       "sourceBlobId": 5,
+      "ruleGaps": [
+        {
+          "gapField": "translator",
+          "gapRule": "statement-bindings"
+        }
+      ],
       "fieldProvenance": [
         {
           "provenanceField": "publisher",
@@ -342648,9 +343176,9 @@
       "languageName": "Dutch",
       "numberOfPages": 220,
       "translator": {
-        "@id": "klawiter:person/Reinier%20P",
+        "@id": "klawiter:person/Reinier%20P%28ieter%29%20Sterkenburg",
         "@type": "schema:Person",
-        "name": "Reinier P"
+        "name": "Reinier P(ieter) Sterkenburg"
       },
       "categories": [
         "Fiction / Volumes (Dutch)"
@@ -348169,6 +348697,11 @@
       },
       "inLanguage": "hi",
       "languageName": "Hindi",
+      "translator": {
+        "@id": "klawiter:person/N%5Barahara%5D%20K%5B%C4%81%C5%9B%C4%ABn%C4%81tha%5D%20Gh%C4%81rapure",
+        "@type": "schema:Person",
+        "name": "N[arahara] K[āśīnātha] Ghārapure"
+      },
       "categories": [
         "Fiction / Volumes (Hindi)"
       ],
@@ -348190,6 +348723,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -350929,6 +351466,11 @@
       "inLanguage": "zh",
       "languageName": "Chinese",
       "numberOfPages": 189,
+      "translator": {
+        "@id": "klawiter:person/Yaogan%20Zhu",
+        "@type": "schema:Person",
+        "name": "Yaogan Zhu"
+      },
       "categories": [
         "Historical Studies / Volumes (Chinese)"
       ],
@@ -350950,6 +351492,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -362722,6 +363268,12 @@
       ],
       "bibliographicCitation": "\"Die Frage 'Whither Jewry' ist schwer zu beantworten...\". The original manuscript contains 4 leaves and is obviously a fragment. It used to be in the Stefan Zweig Archives in London; now it is located in the archives of the Stefan Zweig Zentrum Salzburg. The German original is printed in \"Worte haben keine Macht mehr\" [Wien, 2019], No. 26, pp. 152-154. Commentaries, p. 262. \n\nEnglish translation:\n\n\"Whither Jewry?\" is an address prepared for a symposium sponsored by the Yiddish periodical Dos Yiddishe Vort in London in 1935. This address was translated into English by Joseph Leftwish, who also read it for Stefan Zweig at the symposium\n\nA fragment of the Joseph Leftwich translation is included on pp. 93-94 in his article \"Stefan Zweig and the World of Yesterday\" in Year Book [Leo Baeck Institute, London], III [1958], pp. 81-100\n\nSee also: \"What will happen to the Jews? [A letter by Stefan Zweig to Joseph Leftwich, 23 April 1936] in \"Worte haben keine Macht mehr\" [Wien, 2019], No. 28, pp. 161-163. German version: \"Was wird mit Juden geschehen?\", No. 47, pp. 239-241\n\nFrench translation: \"Où va le judaïsme?\" in Stefan Zweig. L'Esprit européen en exil [Paris, 2020], No. 12, pp. (121)-125. Translated into French by Jacques Le Rider",
       "sourceBlobId": 6,
+      "ruleGaps": [
+        {
+          "gapField": "translator",
+          "gapRule": "statement-bindings"
+        }
+      ],
       "fieldProvenance": [
         {
           "provenanceField": "location",
@@ -373267,6 +373819,11 @@
       "timePeriod": "contemporary",
       "inLanguage": "sq",
       "languageName": "Albanian",
+      "translator": {
+        "@id": "klawiter:person/Aristidh%20Ristani",
+        "@type": "schema:Person",
+        "name": "Aristidh Ristani"
+      },
       "categories": [
         "Historical Studies / Extracts (Albanian)"
       ],
@@ -373282,6 +373839,10 @@
       "bibliographicCitation": "[1]. \"\"Bota e djeshme – Kujtime të një evropiani\" (Vepër autobiografike) – Stefan Cvajg\" [\"The World of Yesterday - Memories of a European\": an Autobiographical Work - Stefan Zweig. Translated into Albanian by Aristidh Ristani] in Galaktika Poetike “Atunis” [Poetic Galaxy “Atunis”] [Albania?], 06 November 2017\n\nGalaktika Poetike “Atunis” [Poetic Galaxy “Atunis”] is an international web forum of a predominantly Albanian constituency, administered by the Albanian writer Agron Shele. \"Atunis\" is the Etruscan version of Adonis\n\nPublished online:\n\nhttps://atunispoetry.com/2017/11/06/bota-e-djeshme-kujtime-te-nje-evropiani-veper-autobiografike-stefan-cvajg-perktheu-nga-orgjinali-aristidh-ristani/\n\nThis is an extract from Aristidh Ristani's Albanian translation \"Bota e djeshme. Kujtime të një evropiani\" [Stefan Zweig's autobiography Die Welt von Gestern. Erinnerungen eines Europäers]. The extract corresponds to Stefan Zweig's \"Vorwort\"\n\n[2]. \"\"Bota e djeshme – Kujtime të një evropiani\" (Vepër autobiografike) – Stefan Cvajg\" [\"The World of Yesterday - Memories of a European\": an Autobiographical Work - Stefan Zweig. Translated into Albanian by Aristidh Ristani], in Agjencioni Floripress [The Floripress Agency] [Mountain View, CA], 19 November 2017\n\nAgjencioni Floripress [The Floripress Agency] is a blog by the Kosovan defectologist Flori Bruqi, hosted on the web platform , which is headquartered in Mountain View, CA\n\nPublished online:\n\nhttp://floripress.blogspot.de/2017/11/bota-e-djeshme-kujtime-te-nje-evropiani.html\n\nThis is an extract from Aristidh Ristani's Albanian translation \"Bota e djeshme. Kujtime të një evropiani\" [Stefan Zweig's autobiography Die Welt von Gestern. Erinnerungen eines Europäers]. The extract corresponds to Stefan Zweig's \"Vorwort\"",
       "sourceBlobId": 4,
       "fieldProvenance": [
+        {
+          "provenanceField": "translator",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -430599,6 +431160,10 @@
         {
           "gapField": "publisher",
           "gapRule": "statement-bindings"
+        },
+        {
+          "gapField": "translator",
+          "gapRule": "statement-bindings"
         }
       ],
       "fieldProvenance": [
@@ -450367,6 +450932,11 @@
       "timePeriod": "lifetime",
       "inLanguage": "de",
       "languageName": "German",
+      "translator": {
+        "@id": "klawiter:person/Hugo%20Zuckermann",
+        "@type": "schema:Person",
+        "name": "Hugo Zuckermann"
+      },
       "categories": [
         "Essays / Individual Essays (German)"
       ],
@@ -450392,6 +450962,10 @@
         }
       ],
       "fieldProvenance": [
+        {
+          "provenanceField": "translator",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -454425,6 +454999,12 @@
       ],
       "bibliographicCitation": "\"Vorwort - The Jewish Contribution to Civilization\" (1940) in Worte haben keine Macht mehr [Wien, 2019], No. 33, pp. 174-176. Commentaries, p. 263. The German manuscript is located in the Beinecke Library, Yale University, New Haven CT\n\nEnglish Translation:\n\n\"Preface\" in Charles Archibald Stonehill, Jr. The Jewish Contribution to Civilization. Cheltenham (Gloucester)/New Haven (Connecticut): C. A. Stonehill Ltd. [Printed by the Press of F. Juckes Ltd. in Birmingham], 1940, pp. 5-7. Stefan Zweig's \"Vorwort\" was translated into English by C. A. Stonehill, Jr.\n\nFrench translation:\n\n\"La contribution juive à la civilisation\" in Stefan Zweig. L'Esprit européen en exil [Paris, 2020], No. 44, pp. (313)-316. Translated into French by Jacques Le Rider",
       "sourceBlobId": 6,
+      "ruleGaps": [
+        {
+          "gapField": "translator",
+          "gapRule": "statement-bindings"
+        }
+      ],
       "fieldProvenance": [
         {
           "provenanceField": "location",
@@ -456784,6 +457364,7 @@
       },
       "inLanguage": "de",
       "languageName": "German",
+      "numberOfPages": 339,
       "categories": [
         "Secondary Literature / Authors (German)"
       ],
@@ -456809,6 +457390,10 @@
         },
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -460978,6 +461563,11 @@
       ],
       "inLanguage": "fr",
       "languageName": "French",
+      "translator": {
+        "@id": "klawiter:person/Broc-Dubard",
+        "@type": "schema:Person",
+        "name": "Broc-Dubard"
+      },
       "categories": [
         "Essays / Individual Essays (French)"
       ],
@@ -461002,6 +461592,10 @@
       "fieldProvenance": [
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -461217,6 +461811,11 @@
       },
       "inLanguage": "fr",
       "languageName": "French",
+      "translator": {
+        "@id": "klawiter:person/Jacques%20Le%20Rider",
+        "@type": "schema:Person",
+        "name": "Jacques Le Rider"
+      },
       "categories": [
         "Essays / Individual Essays (French)"
       ],
@@ -461234,6 +461833,10 @@
       "fieldProvenance": [
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -462034,6 +462637,12 @@
       ],
       "bibliographicCitation": "\"Einige Grundlagen zu einem kollektiv auszuarbeitenden Manifest\" (1933) in \"Erst wenn die Nacht fällt\" [Krems an der Donau, 2016], No. 4, pp. 25-35\n\nManuscript versions are located in the Stefan Zweig Collection, State University of New York, Fredonia NY and in the Deutsches Literaturarchiv Marbach, DLA, Fonds Max Brod\n\nFrench translation:\n\n\"Quelques éléments de base pour un manifeste à mettre au point collectivement\" in Stefan Zweig. L'Esprit européen en exil [Paris, 2020], No. 17, pp. (153)-162. Translated into French by Jacques Le Rider",
       "sourceBlobId": 6,
+      "ruleGaps": [
+        {
+          "gapField": "translator",
+          "gapRule": "statement-bindings"
+        }
+      ],
       "fieldProvenance": [
         {
           "provenanceField": "location",
@@ -462104,6 +462713,11 @@
       },
       "inLanguage": "fr",
       "languageName": "French",
+      "translator": {
+        "@id": "klawiter:person/Alzir%20Hella",
+        "@type": "schema:Person",
+        "name": "Alzir Hella"
+      },
       "categories": [
         "Essays / Individual Essays (French)"
       ],
@@ -462131,6 +462745,10 @@
       "fieldProvenance": [
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -463000,6 +463618,11 @@
       ],
       "inLanguage": "fr",
       "languageName": "French",
+      "translator": {
+        "@id": "klawiter:person/Jacques%20Le%20Rider",
+        "@type": "schema:Person",
+        "name": "Jacques Le Rider"
+      },
       "categories": [
         "Essays / Individual Essays (French)"
       ],
@@ -463022,6 +463645,10 @@
       "fieldProvenance": [
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -464732,6 +465359,12 @@
       ],
       "bibliographicCitation": "\"Für das Inter-Aid Committee for Children from Germany\" (1938) in Die schlaflose Welt. Aufsätze und Vorträge aus den Jahren 1909-1941 [Frankfurt am Main, 1983 and 1990], No. 31, pp. 271-272\n\nFrench translation:\n\n\"Pour le Comité d'entraide en faveur des enfants d'Allemagne\" in Stefan Zweig. L'Esprit européen en exil [Paris, 2020], No. 35, pp. (271)-273. Translated into French by Jacques Le Rider",
       "sourceBlobId": 6,
+      "ruleGaps": [
+        {
+          "gapField": "translator",
+          "gapRule": "statement-bindings"
+        }
+      ],
       "fieldProvenance": [
         {
           "provenanceField": "location",
@@ -465026,6 +465659,12 @@
       ],
       "bibliographicCitation": "\"Für die Freie Tribüne, Paris\" in Die schlaflose Welt. Aufsätze und Vorträge aus den Jahren 1909-1941 [Frankfurt am Main, 1983 and 1990], No. 32, pp. 273-(275)\n\nFrench translation:\n\n\"Pour la \"Tribune libre\", Paris\" in Stefan Zweig. L'Esprit européen en exil [Paris, 2020], No. 37, pp. (279)-282. Translated into French by Jacques Le Rider\n\nYiddish translation:\n\n\"Yidn item algemeynem politishn lebn\" in Oyfn shaydveg [Paris], No. 1 [April 1939]",
       "sourceBlobId": 6,
+      "ruleGaps": [
+        {
+          "gapField": "translator",
+          "gapRule": "statement-bindings"
+        }
+      ],
       "fieldProvenance": [
         {
           "provenanceField": "location",
@@ -467407,6 +468046,11 @@
       ],
       "inLanguage": "fr",
       "languageName": "French",
+      "translator": {
+        "@id": "klawiter:person/Jacques%20Le%20Rider",
+        "@type": "schema:Person",
+        "name": "Jacques Le Rider"
+      },
       "categories": [
         "Essays / Individual Essays (French)"
       ],
@@ -467424,6 +468068,10 @@
       "fieldProvenance": [
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -467493,6 +468141,11 @@
       ],
       "inLanguage": "fr",
       "languageName": "French",
+      "translator": {
+        "@id": "klawiter:person/Jacques%20Le%20Rider",
+        "@type": "schema:Person",
+        "name": "Jacques Le Rider"
+      },
       "categories": [
         "Essays / Individual Essays (French)"
       ],
@@ -467510,6 +468163,10 @@
       "fieldProvenance": [
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -467571,6 +468228,11 @@
       },
       "inLanguage": "fr",
       "languageName": "French",
+      "translator": {
+        "@id": "klawiter:person/Jacques%20Le%20Rider",
+        "@type": "schema:Person",
+        "name": "Jacques Le Rider"
+      },
       "categories": [
         "Essays / Individual Essays (French)"
       ],
@@ -467593,6 +468255,10 @@
       "fieldProvenance": [
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -467823,6 +468489,11 @@
       },
       "inLanguage": "fr",
       "languageName": "French",
+      "translator": {
+        "@id": "klawiter:person/Jacques%20Le%20Rider",
+        "@type": "schema:Person",
+        "name": "Jacques Le Rider"
+      },
       "categories": [
         "Essays / Individual Essays (French)"
       ],
@@ -467845,6 +468516,10 @@
       "fieldProvenance": [
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -470888,6 +471563,12 @@
       ],
       "bibliographicCitation": "\"Deux lettres inédites de Stefan Zweig\" in Stefan Zweig / Magazine Littéraire [Paris, 2012], 4. Documents, No. 22, pp. 177-181\n\n[1]. À Albert Mockel [1907], pp. 177-179\n\n[2] À Henry Van de Velde [27 February 1932], pp. 180-181. This letter was written in German and translated into French by Fabrice Van de Kerckhove\n\nSee: Van de Velde, Henry",
       "sourceBlobId": 6,
+      "ruleGaps": [
+        {
+          "gapField": "translator",
+          "gapRule": "statement-bindings"
+        }
+      ],
       "fieldProvenance": [
         {
           "provenanceField": "location",
@@ -486113,6 +486794,10 @@
         {
           "gapField": "publisher",
           "gapRule": "statement-bindings"
+        },
+        {
+          "gapField": "translator",
+          "gapRule": "statement-bindings"
         }
       ],
       "fieldProvenance": [
@@ -492916,6 +493601,16 @@
         2019
       ],
       "timePeriod": "lifetime",
+      "publisher": {
+        "@id": "klawiter:publisher/J%C3%BCdischer%20Verlag",
+        "@type": "schema:Organization",
+        "name": "Jüdischer Verlag"
+      },
+      "locationCreated": {
+        "@id": "klawiter:place/Berlin",
+        "@type": "schema:Place",
+        "name": "Berlin"
+      },
       "allLocations": [
         "Berlin",
         "Wien",
@@ -492942,17 +493637,15 @@
       ],
       "bibliographicCitation": "\"Trugland\" [Zu einer Zeichnung von E.M. Lilien] in Juedischer Almanach 5663 (auf das Jahr 1903). Edited by Berthold Feiwel. Berlin: Jüdischer Verlag, 1902, p. 242. P. 243 contains a photograph of E. M. Lilien's drawing. This poem had first been written by Stefan Zweig in E. M. Lilien's guest book\n\nReprinted in:\n\nE. M. Lilien. Briefe an seine Frau 1905-1925. Edited by Otto M. Lilien and Eve Strauss. Königstein: Jüdischer Verlag Athenäum, 1985, p. 276\n\nE. M. Lilien. Eine künstlerische Entwicklung um die Jahrhundertwende. By Lothar Brieger. Berlin/Wien: Harz Verlag, 1922, p. 109. A photograph of Lilien's drawing, p. 110\n\n\"Was wir wollen!\" Gedichte und Nachdichtungen [Krems an der Donau, 2019], No. 47, p. 58",
       "sourceBlobId": 6,
-      "ruleGaps": [
+      "fieldProvenance": [
         {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
+          "provenanceField": "publisher",
+          "provenanceClass": "regex"
         },
         {
-          "gapField": "publisher",
-          "gapRule": "statement-bindings"
-        }
-      ],
-      "fieldProvenance": [
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -494878,6 +495571,16 @@
         2019
       ],
       "timePeriod": "lifetime",
+      "publisher": {
+        "@id": "klawiter:publisher/Stollberg%20Verlag",
+        "@type": "schema:Organization",
+        "name": "Stollberg Verlag"
+      },
+      "locationCreated": {
+        "@id": "klawiter:place/Genf",
+        "@type": "schema:Place",
+        "name": "Genf"
+      },
       "allLocations": [
         "Krems an der Donau",
         "Salzburg",
@@ -494904,17 +495607,15 @@
       ],
       "bibliographicCitation": "\"Aufschrei des Schweigens\" in Für unsere kleinen russischen Brüder! [Gaben westeuropäischer Schriftsteller und Künstler für die Notleidenden Kinder in den Hungersnotdistrikten Rußlanfs]. Compiled by Marguerite E. Bienz. Edited by Fridtjof Nansen. Genf: Stollberg Verlag, 1922, p. 191\n\nReprinted in:\n\nPour nos petits frères russes! [Dons d'écrivains et d'artistes de l'Europe occidentale pour les enfants mourant de faim dans les districts russes ravagés par la famine]. Compiled by Marguerite E. Bienz. Edited by Fridtjof Nansen. Genève: Haut Commissariat du Professeur Dr. Fridtjof Nansen, 1922, p. 185\n\"Was wir wollen!\" Gedichte und Nachdichtungen [Krems an der Donau, 2019], No. 67, p. 87. P. (86) contains a photograph of the original handwritten version (Salzburg, 1922)\n\nReprinted as: \"Wie nahmst du ...\" in:\n\nDie gesammelten Gedichte [Leipzig, 1924], No. 52, p. 75\nSilberne Saiten. Gedichte [Frankfurt am Main, 1982/2008], No. 126, p. 171\nSilberne Saiten. Gedichte und Nachdichtungen [Frankfurt am Main, 1966], No. 126, pp. 111-112",
       "sourceBlobId": 6,
-      "ruleGaps": [
+      "fieldProvenance": [
         {
-          "gapField": "location",
-          "gapRule": "statement-bindings"
+          "provenanceField": "publisher",
+          "provenanceClass": "regex"
         },
         {
-          "gapField": "publisher",
-          "gapRule": "statement-bindings"
-        }
-      ],
-      "fieldProvenance": [
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -499771,6 +500472,11 @@
       },
       "inLanguage": "ar",
       "languageName": "Arabic",
+      "translator": {
+        "@id": "klawiter:person/%27Al%C4%AB%20%E1%B8%A4asan",
+        "@type": "schema:Person",
+        "name": "'Alī Ḥasan"
+      },
       "categories": [
         "Fiction / Volumes (Arabic)"
       ],
@@ -499788,6 +500494,10 @@
       "fieldProvenance": [
         {
           "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
+        {
+          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {

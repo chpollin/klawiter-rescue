@@ -1,0 +1,54 @@
+[
+ {"page": "946",
+  "items": [
+   {"kind": "record", "title": ["Tres mestres: Balzac, Dickens, Dostoievski", 3], "year": ["1989", 1], "place": [["Barcelona", 1]], "publisher": [["La Llar del Libre", 1]], "translator": [["Carme Gala", 3]], "pages": ["201p.", 3], "language": ["Catalan", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "6529",
+  "items": [
+   {"kind": "record", "title": ["Der Brunnen. Ein Buch Lyrik", 3], "year": ["1950", 1], "place": [["Braunschweig", 1], ["Berlin", 1], ["Hamburg", 1]], "publisher": [["Georg Westermann Verlag", 1]], "editor": [["Walther Vontin", 3]], "language": ["German", "C"], "unsure": ["editor"]}
+  ],
+  "note": "Alfred Gramsch is named only as assisting the editor and is left out"},
+ {"page": "81",
+  "items": [
+   {"kind": "record", "title": ["Stefan Zweig. Das große Lesebuch", 3], "year": ["2005", 1], "place": [["Frankfurt am Main", 1]], "publisher": [["Fischer Taschenbuch Verlag", 1]], "edition": ["1st edition", 5], "pages": ["250/(1)p.", 3], "unsure": ["editor", "language"]}
+  ],
+  "note": "'Selected by Wolfgang Kloft' is not 'Edited by'; neither category nor text states the language"},
+ {"page": "7310",
+  "items": [
+   {"kind": "record", "title": ["Eine blaue Flamme ...", 1], "year": ["1902", 1], "place": [["Berlin", 1]], "language": ["German", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "736",
+  "items": [
+   {"kind": "record", "title": ["Vradino eidyllio * Mia magemenē nychta", 3], "year": ["1949", 1], "place": [["Athēna", 1]], "publisher": [["Ekdoseis Kerameōs", 1]], "translator": [["Alexandros Karrer", 3]], "pages": ["115p.", 3], "language": ["Greek", "C"], "unsure": []},
+   {"kind": "record", "title": ["Vradino eidyllio * Mia magemenē nychta", 12], "year": ["1983", 10], "place": [["Athena", 10]], "publisher": [["Ekdoseis Theōria", 10]], "translator": [["Alexandros Karrer", 12]], "pages": ["120p.", 12], "language": ["Greek", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "5751",
+  "items": [
+   {"kind": "record", "title": ["Visita a la casa de los millares de millones", 1], "year": ["1963", 3], "place": [["Barcelona", 3]], "translator": [["Editorial Juventud", 3]], "language": ["Spanish", "C"], "unsure": ["year", "place", "translator"]}
+  ],
+  "note": "One text in a list of two collections with different translators; values from the first one listed, whose translator is a publishing house"},
+ {"page": "2932",
+  "items": [
+   {"kind": "record", "title": ["Romain Rolland - Stefan Zweig. Briefwechsel 1910-1940", 3], "year": ["1987", 1], "place": [["Berlin", 1]], "publisher": [["Rütten & Loening", 1]], "translator": [["Eva", 3], ["Gerhard Schewe", 3], ["Christel Gersch", 3]], "editor": [["Waltraud Schwarze", 3]], "language": ["German", "C"], "unsure": ["pages", "translator"]}
+  ],
+  "note": "Extent only per volume (802/(2)p. in line 5, 767/(2)p. in line 97), none for the whole; 'Eva and Gerhard Schewe' shares one surname"},
+ {"page": "3998",
+  "items": [
+   {"kind": "record", "title": ["Vier Könige von Frankreich auf einem Blatt", 1], "year": ["1933", 1], "place": [["Wien", 1]], "language": ["German", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "3794",
+  "items": [
+   {"kind": "record", "title": ["Die deutsche Exilliteratur 1933-1945", 3], "year": ["1973", 1], "place": [["Stuttgart", 1]], "publisher": [["Philipp Reclam jun. Verlag", 1]], "editor": [["Manfred Durzak", 3]], "pages": ["624p.", 3], "language": ["German", "C"], "unsure": []},
+   {"kind": "record", "title": ["Die deutsche Kurzgeschichte der Gegenwart. Autorenporträts - Werkstattgespräche - Interpretationen", 7], "year": ["1980", 5], "place": [["Stuttgart", 5]], "publisher": [["Philipp Reclam jun. Verlag", 5]], "language": ["German", "C"], "unsure": []}
+  ],
+  "note": ""},
+ {"page": "2680",
+  "items": [
+   {"kind": "record", "title": ["Die moraische Entgiftung Europas. Ein Vortrag für die Europatagung der Accademia di Roma, 1932", 1], "year": ["1937", 3], "place": [["Wien", 3], ["Leipzig", 3], ["Zürich", 3]], "language": ["German", "C"], "unsure": ["year", "place"]}
+  ],
+  "note": "One text in a list of three collections; year and place from the first one listed. The excerpt in line 9 is not listed"}
+]

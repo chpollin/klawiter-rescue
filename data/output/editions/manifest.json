@@ -1,12 +1,12 @@
 {
   "algorithmVersion": "1.6",
   "artifacts": {
-    "earl.jsonld": "fa081d7bd83c5817c182553ce14d8bfd5c4c9a1c7f4865af616822b679c4f888",
+    "earl.jsonld": "d670fed22ff85f6f2a3b200610e07ab8fc0d2d45d918bbd7ac83c871b12dcde4",
     "id-mapping.json": "2dfb2e315b05e249df7059530856d04c85a81bfb14ec26b6ec8527f939925bfa",
-    "provenance.jsonld": "b4cf67d3682f074bf15cfbc2842e0911c575a92510ac2492498129b11bed9aa1",
-    "review-queue.json": "4a5e40d8b06d97e26597b345352d4b93b50c405d160e35d86a5a26991477907a",
-    "validation-report.json": "b63b9a26240fd8369075d91cac993d72dcd3518920b9e7454389c5a5267514ff",
-    "work-editions.jsonld": "57ff67ac617175d91f5dd4361c17d686690f6c90565a19399e84ea3dfcd3013e"
+    "provenance.jsonld": "c0c355cce18ebcf52c46ef502625d90d521af369a3f313b4a7159cabb2368a12",
+    "review-queue.json": "0f8b3cb47a89fc64c77e553a898485d30912c2c48ec47ad3968c809d0f5bbe56",
+    "validation-report.json": "46768f64377d6a2fd18536b9e643ff0cf90f749fbe8de113e387251e612a75f6",
+    "work-editions.jsonld": "da28b5051c69db76ca8b99c1b125a0a239dbef729c91de5a8e9cf4d928506160"
   },
   "authorityEvidence": {
     "szdWorkIndex": {
@@ -18,7 +18,7 @@
       "sha256": "6b1bae3b0a72f889668bccbdbec247e5720b25f3ec919e9da2700eb972267e0b"
     }
   },
-  "codeSha256": "4faa731a736ae3cd07cb07f0b4289028f3ae623c550a3773c39fe4fe533eb8f0",
+  "codeSha256": "2e336012ec56d968d3d9e6fdbb1662d6e0beb7cf8d899d3e2dd1289aa358eb62",
   "counts": {
     "annotations": 2130,
     "candidateWorks": 1,
@@ -29,10 +29,10 @@
     "decidedEditionClaims": 0,
     "editions": 2130,
     "movedEditionIds": 3,
-    "reviewCases": 373,
+    "reviewCases": 372,
     "works": 463
   },
-  "generatedAt": "2026-12-28T17:33:40.484425+00:00",
+  "generatedAt": "2026-12-28T18:51:02.448189+00:00",
   "placeEvidence": {
     "attestedPlaces": {
       "path": "docs/data/locations.json",

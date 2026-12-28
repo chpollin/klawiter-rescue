@@ -1,6 +1,6 @@
 {
   "description": "Baseline metrics for regression testing. Generated from data/output/quality-report.json and the frontend dataset. Field coverage is two-sided: tests fail when a percentage moves more than 0.3 pp either way; a reviewed change is frozen here with a reason per value under reviewedUpdates.",
-  "date": "2026-12-28-publication-readings",
+  "date": "2026-12-28-reading-gaps",
   "summary": {
     "total_entries": 6725,
     "redirects": 1538,
@@ -23,12 +23,12 @@
       "percentage": 92.7
     },
     "publisher": {
-      "count": 2036,
-      "percentage": 42.8
+      "count": 2045,
+      "percentage": 43.0
     },
     "locationCreated": {
-      "count": 3893,
-      "percentage": 81.8
+      "count": 3902,
+      "percentage": 82.0
     },
     "inLanguage": {
       "count": 4560,
@@ -39,12 +39,12 @@
       "percentage": 0.0
     },
     "numberOfPages": {
-      "count": 1606,
-      "percentage": 33.8
+      "count": 1632,
+      "percentage": 34.3
     },
     "translator": {
-      "count": 1603,
-      "percentage": 33.7
+      "count": 1645,
+      "percentage": 34.6
     },
     "categories": {
       "count": 4749,
@@ -112,7 +112,7 @@
   "known_issues": {
     "description": "Frozen counts of known data-quality issues. Tests bound the current count against these. Lower is better; when extraction improves, update the value in an evidence-freeze commit.",
     "redirect_map_size": 1517,
-    "german_translator_fp": 31,
+    "german_translator_fp": 33,
     "film_pagecount": 9,
     "publisher_equals_location": 2,
     "broken_see_also_refs": 2,
@@ -275,6 +275,17 @@
         "publisher": "42.2% -> 42.8% (2007 -> 2036): new publishers from the entry itself, fewer from reviewed books",
         "locationCreated": "80.8% -> 81.8% (3844 -> 3893): places of the first imprint and of the periodical",
         "translator": "33.6% -> 33.7% (1599 -> 1603): credits such as 'Translated with a foreword and notes by'"
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "evidence": "snapshots/closing-measurement-2026-12-28/report.md; tests/test_publication_readings.py",
+      "reason": "The gaps the first report on the corrections had left open are read. No value of another field changed. german_translator_fp rises 31 -> 33. Both new cases lie in the sealed sample, so they were not looked at before the closing measurement.",
+      "fieldCoverage": {
+        "publisher": "42.8% -> 43.0% (2036 -> 2045): imprints with two spaces before the place",
+        "locationCreated": "81.8% -> 82.0% (3893 -> 3902): the same imprints",
+        "numberOfPages": "33.8% -> 34.3% (1606 -> 1632): extents without the letter p or with a point after the figure, and unnumbered pages in brackets",
+        "translator": "33.7% -> 34.6% (1603 -> 1645): misspelt credits, credits with a second person or an article before the function, and names with initials, brackets or an opening quote"
       }
     }
   ]

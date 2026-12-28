@@ -219,3 +219,91 @@ def test_roman_prefatory_pages_in_brackets_belong_to_the_extent() -> None:
     # Page 3171.
     count, _, raw, _ = _page_count("Edited by Mark H. Gelber. (xii)/266p. Illustrated.")
     assert (count, raw) == (266, "(xii)/266p.")
+
+
+def flat(page: int) -> dict:
+    row = PAGES[str(page)]
+    return parse.process_entry(
+        {
+            "page_id": str(page),
+            "page_namespace": "0",
+            "page_title": row["pageTitle"],
+            "categories": json.dumps(row["categories"]),
+            "content": row["text"],
+        },
+        attested(),
+    )
+
+
+@pytest.mark.parametrize(
+    ("page", "identifier", "expected"),
+    [
+        (844, "844-2005-a", ["Lan Ding"]),  # "Translaetd by"
+        (884, "884-1948-a", ["F[rederik] W[ilhelm] van Heerikhuizen"]),
+        (1815, "1815-1965-a", ["Vladislav (Vlatko) Šarić"]),
+        # The list opens with the publication itself; its other items are sets
+        # that hold another translation.
+        (2791, "2791-2001-a", ["J. Fontcuberta and A. Orzeszek"]),
+        (4135, "4135-2007-a", ["ʿĀrif Ḥudhayfah"]),
+        (5063, "5063-1937-a", ["Reinier P(ieter) Sterkenburg"]),
+    ],
+)
+def test_translator_as_the_source_writes_the_name(page, identifier, expected) -> None:
+    assert names(publication(page, identifier), "translator") == expected
+
+
+@pytest.mark.parametrize(
+    ("page", "expected"),
+    [
+        (1836, "Aleksandar Tišma"),  # "Translated into Serbo-Croatian by"
+        (1914, "Halldór J. Jónsson and Ingólfur Pálmason"),  # "… with an afterword by"
+    ],
+)
+def test_translator_of_a_headerless_page(page, expected) -> None:
+    assert flat(page)["translator"] == expected
+
+
+def test_every_person_of_a_list_is_credited() -> None:
+    assert names(publication(3810, "3810-1984-a"), "editor") == [
+        "Helmut Pfleger",
+        "Horst Metzing",
+    ]
+    assert names(publication(6931, "6931-2019-a"), "editor") == [
+        "Elisabeth Erdem",
+        "Juliana P. Perez",
+        "Pedro H. Tavares",
+    ]
+
+
+def test_later_editions_give_the_first_one_nothing() -> None:
+    # The page lists them under "Subsequent editions:" with their own
+    # introduction, edition statement and extents.
+    pub = publication(4486, "4486-1943-a")
+    assert "editionStatement" not in pub
+    assert names(pub, "contributor") == []
+    assert pub["extent"] == {"raw": "339p.", "numbered": 339}
+
+
+@pytest.mark.parametrize(
+    ("page", "identifier", "expected"),
+    [
+        (884, "884-2016-a", {"raw": "431 p.", "numbered": 431}),
+        (924, "924-1962-a", {"raw": "192/(3).", "numbered": 192, "unnumbered": 3}),
+    ],
+)
+def test_extent_with_a_blank_or_without_its_p(page, identifier, expected) -> None:
+    assert publication(page, identifier)["extent"] == expected
+
+
+def test_a_page_locator_with_a_blank_is_no_extent() -> None:
+    assert _page_count("Editorial Tor, 1942 p. (170)")[0] is None
+    assert _page_count("[1993], No. 81 p. 102")[0] is None
+
+
+def test_imprint_after_two_blanks() -> None:
+    parsed = flat(811)
+    assert (parsed["location"], parsed["publisher"], parsed["page_count"]) == (
+        "Barcelona",
+        "Quaderns Crema",
+        531,
+    )
