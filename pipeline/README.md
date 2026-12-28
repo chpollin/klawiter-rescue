@@ -93,20 +93,9 @@ After all answers are saved, the comparison reads the key, checks the frozen sou
 
 The first command builds the local packet and a blank form with one row per review task. It checks the frozen inputs and retains each original claim. The response command validates the run ID, case, evidence, scope and direction, and writes a separate local handoff for the named reviewer. For a newly found Wiki counterpart, enter `klawiter:entry/<ID>` and copy at least eight words identifying the edition. The validator checks the excerpt in the frozen Wiki page, and the response retains that page as the evidence scope.
 
-## Role pilot
-
-Run `uv run --locked python pipeline/role_pilot.py` to build the TEI and Turtle for Wiki entries 212, 11 and 2035 in a fresh directory under `data/cache/role-pilot/`. Keep `roles.xml` and `roles.ttl` together so their relative fragment IRIs resolve. The command validates TEI P5, exact Wiki selectors and SHACL. See the [role pilot profile](../knowledge/tei-profile.md#role-pilot).
-
 ## Local RDF case 529
 
 Run `uv run --locked python pipeline/curation_case_529.py` after generating the Wiki entry JSON-LD, the full Wiki-only TEI and the local structured print exports. The command reads the two witnesses and the existing concordance result. It writes checked Turtle, graph-equivalent JSON-LD and an IRI migration map under `data/print/derived/curation/entry-529/`. The local case instantiates the [source-bound RDF model](../knowledge/data.md#source-bound-rdf-pilot) and records no review decision. The output remains in the ignored print tree.
-
-## Three-page SZD pilot
-
-    uv run --locked python pipeline/szd_pilot.py
-    uv run --locked python pipeline/szd_pilot.py --review212 data/print/derived/curation/entry-212/review.sqlite3
-
-The pilot produces `selection.json`, `SZDKLA.xml`, a standards RDF graph at `SZDKLA.rdf.xml` and a checksum report. The separate SZD search RDF remains at `rdf/pilot/SZDKLA.rdf.xml`. Both graphs are kept under a new directory in `data/cache/szd-pilot`. It uses the stable edition register and the existing offline SZD harness. The optional journal is read-only. It must match the Wiki projection used for the pilot. The TEI contains only Wiki-sourced material. See the [profile](../knowledge/tei-profile.md#registered-editions-and-selected-values) for the review boundary.
 
 ## Publication title review
 
@@ -117,12 +106,11 @@ The full run refreshes `docs/local/title-review.json`. To regenerate only the qu
 
 Serve `docs/` on loopback and open `#titles`. Follow the [release contract](../data/corrections/README.md#missing-publication-titles). After a reviewed batch enters the store, run the full pipeline and export the Wiki TEI again. Compare the changed publication IDs, field evidence and remaining gaps. The SZD transfer and Cirilo ingest remain separate actions.
 
-## Source review and proposed corrections
+## Source review
 
     uv run --locked python pipeline/publication_audit.py --out PATH_TO_REPORT.json
-    uv run --locked python pipeline/ai_correction_pilot.py --out NEW_LOCAL_FILE.xml
 
-Run both commands after the pipeline finishes, including the field patch step. The audit checks the registered publications, including flat records. A finding asks a question about the source. It can describe a correctly recorded value. The local queue selects missing titles and a subset of structural findings from the publication layers. The pilot requires the pinned P5 cache populated by acceptance. It writes a separate [annotated TEI](../knowledge/tei-profile.md#ai-correction-pilot) outside the delivery.
+Run it after the pipeline finishes, including the field patch step. The audit checks the registered publications, including flat records. A finding asks a question about the source. It can describe a correctly recorded value. The local queue selects missing titles and a subset of structural findings from the publication layers.
 
 ## Local SZD preflight
 

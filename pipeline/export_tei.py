@@ -132,7 +132,6 @@ FIELDS: dict[str, dict[str, tuple[str, ...]]] = {
         "languageCode": ("exported", "monogr/textLang/@mainLang"),
         "pageCount": ("exported", "monogr/extent/measure"),
         "translator": ("exported", "monogr/respStmt"),
-        "translatorRef": ("exported", "monogr/respStmt/persName/@ref"),
         "categories": ("exported", "source bibl, note of categories"),
         "fullBibliographicEntry": ("exported", "source bibl/quote"),
         "revisionDates": ("exported", "source bibl, idno of the revision"),
@@ -990,8 +989,6 @@ def _publication_from_record(
         name = rec["translator"]
         tag = "orgName" if name.startswith("the Editorial ") else "persName"
         attrs = {"role": "translator"}
-        if tag == "persName" and (ref := rec.get("translatorRef")):
-            attrs["ref"] = ref
         put(resp_stmt, tag, "translator", name, **attrs)
     if rec.get("languageCode"):
         put(

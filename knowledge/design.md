@@ -149,9 +149,7 @@ Index entries and other apparatus records show with their resolved and unresolve
 
 ## Local review for entry 212
 
-The one-page arrangement was authorized for the local trial on 28 November. The selected entry shows the wiki and both numbered PDF pages together, with one field or identity decision below. On a narrow display, the wiki and the two PDF witnesses follow in source order. The editor reads the printed passage next to each page, compares one field across the three witnesses and records a decision. The resulting status and value appear at the selected action. The JSON-LD and TEI downloads expose the same saved revision. Exact sources and current selections stay visible, with identifiers and code hashes available in the JSON-LD.
-
-The case runs under the work density profile with the existing no-build stack. It stores decisions locally in a case journal separate from the print benchmark log. The browser trial checked the three source views, exact evidence highlighting, field corrections, claim decisions, keyboard submission, reload and exports against a separate journal. The operator subsequently judged the comparison page unsuitable as an editorial workspace. The screen demonstration establishes the local data flow and the current controls.
+A local trial page of 28 November showed the wiki and both numbered PDF pages together, with one field or identity decision below. The operator judged it unsuitable as an editorial workspace, and it was removed on 2026-12-28 ([what the case established](data.md#joint-provenance-case-for-entry-212)).
 
 ### Proposed field-centred review
 

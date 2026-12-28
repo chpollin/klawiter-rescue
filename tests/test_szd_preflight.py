@@ -104,6 +104,22 @@ def test_stale_index_with_correct_ids_and_valid_shape(tmp_path: Path) -> None:
             SEARCH.replace("</szd:Manifestation>", "<szd:title/></szd:Manifestation>"),
             "MinLengthConstraintComponent",
         ),
+        (
+            SEARCH.replace(
+                "</szd:Manifestation>",
+                '<szd:translator rdf:parseType="Resource"><szd:name>Eugen Relgis'
+                "</szd:name></szd:translator></szd:Manifestation>",
+            ),
+            "OrConstraintComponent",
+        ),
+        (
+            SEARCH.replace(
+                "</szd:Manifestation>",
+                '<rdf:type rdf:resource="http://iflastandards.info/ns/lrm/lrmer/E4"/>'
+                "</szd:Manifestation>",
+            ),
+            "NotConstraintComponent",
+        ),
     ],
 )
 def test_search_rejects_bad_readback(tmp_path: Path, raw: str, reason: str) -> None:

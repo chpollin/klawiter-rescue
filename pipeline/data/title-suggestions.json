@@ -91,12 +91,12 @@
   "klawiter:publication/2521-2013-a": {
     "sourceSha256": "38540b34a1d9b72348b4de0debeabff8fcc8cafc47c495538c989bdc3ac09126",
     "title": "",
-    "reason": "The Wiki heading and the entry differ in the umlaut and the repeated word Ihnen. See the separate TEI pilot."
+    "reason": "The Wiki heading and the entry differ in the umlaut and the repeated word Ihnen. The proposed title is in knowledge/tei-profile.md, AI correction pilot."
   },
   "klawiter:publication/4058-1981-a": {
     "sourceSha256": "af107bc9d5fd6b0c943942fb972cd4eb4c9d56151ad91765b7011bc8364ccf78",
     "title": "",
-    "reason": "The heading reads Einzelbänden, the entry reads Einzelbäden. See the separate TEI pilot."
+    "reason": "The heading reads Einzelbänden, the entry reads Einzelbäden. The proposed title is in knowledge/tei-profile.md, AI correction pilot."
   },
   "klawiter:publication/4851-2008-a": {
     "sourceSha256": "ee8a85e204e50e06b10936cf7de13cf17b6ba1fe67cd4b4b3ad38768f7a04ff3",

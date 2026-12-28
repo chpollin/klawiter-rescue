@@ -1,9 +1,8 @@
 """Check the TEI export against the canonical data and write the acceptance report.
 
-Regime: script pipeline. The report feeds the local acceptance view
-(`docs/acceptance/`), which shows per milestone of the program
-(`knowledge/plan.md`, Program from 2026-10-30) which checks pass, which fields
-reach the TEI and how sample records look in source, values and TEI.
+Regime: script pipeline. The report says which checks pass and which fields
+reach the TEI. The milestone of a check is that of `knowledge/plan.md`,
+Program from 2026-10-30.
 
 Data flow: `export_tei.build()` over every content page, serialised to
 `data/output/tei/klawiter-all.xml` (regenerable, not versioned), parsed again
@@ -55,12 +54,6 @@ PROFILE = ROOT / "docs" / "schema" / "klawiter-tei.rng"
 T = "{http://www.tei-c.org/ns/1.0}"
 XML_ID = export_tei.XML_ID
 MAX_EXAMPLES = 20
-SAMPLES = {
-    212: "A single publication whose place and publisher came from the language model and whose place a review agent proposed",
-    54: "The merged bibliography's first sample; classified as a work hub, its entry describes 31 editions, which the export gives since decision E8",
-    3: "An edition page with several publications, each its own biblStruct",
-    1605: "An author page, a person with the foreword it cites as contribution",
-}
 # Representative multi-page sample covering every D1, D2 and authority feature
 # so the mutation suite applies and catches all 61 faults in seconds.
 MUTATION_PAGES = (
@@ -88,121 +81,6 @@ SNAPSHOTS = SZD_TREE / "local-test-build" / "build-snap"
 HARNESS_PAGE = "szd-klawiter"
 RANGE = re.compile(r"#string-range\(//\*\[@xml:id='([^']+)'\],(\d+),(\d+)\)")
 
-# The milestones of knowledge/plan.md, Program from 2026-10-30; the plan holds their prose.
-PROGRAM = [
-    {
-        "id": "D1",
-        "title": "Faithful export",
-    },
-    {
-        "id": "D2",
-        "title": "Complete model",
-    },
-    {
-        "id": "D3",
-        "title": "SZD page local",
-    },
-    {
-        "id": "D4",
-        "title": "Ingest into GAMS",
-    },
-    {
-        "id": "C1",
-        "title": "Curation surface",
-    },
-    {
-        "id": "P",
-        "title": "Production",
-    },
-]
-# The operator's open decisions, content first. Answers given in the chat are
-# recorded in DECISIONS by the session and change the state shown in the view.
-DECISIONS = ROOT / "pipeline" / "data" / "acceptance-decisions.json"
-ACCEPTANCE = [
-    {
-        "id": "E6",
-        "milestone": "D2",
-        "question": "Do the sample pages show the publications as Klawiter's entries describe them?",
-        "why": "This is the content check no test can make: whether each marked passage is the value beside it.",
-        "recommendation": "Look at pages 212 and 3 before answering.",
-        "evidence": [
-            {
-                "page": 212,
-                "look": "Each value and its marked passage, and the two values the language model supplied.",
-            },
-            {
-                "page": 3,
-                "look": "Whether the page splits into the publications Klawiter lists.",
-            },
-        ],
-    },
-    {
-        "id": "E8",
-        "milestone": "D2",
-        "question": "Should pages classified otherwise, whose entry still describes publications, get them in the export?",
-        "why": "__N__ pages are not classified as edition pages, yet the publication layer reads publications from them.",
-        "recommendation": "Yes: the publication layer reads the entry itself, the page class only sorts pages.",
-        "evidence": [
-            {
-                "page": 54,
-                "look": "Classified as a work hub; the publication layer reads 31 editions from its entry, from 1939 to 2020.",
-            }
-        ],
-    },
-    {
-        "id": "E3",
-        "milestone": "D2",
-        "question": "Should an author page become a person with linked contributions, not a publication?",
-        "why": "Author pages list what a person wrote about Zweig, such as forewords in others' volumes.",
-        "recommendation": "Yes: each listed item is a contribution to a publication, and the page is about its author.",
-        "evidence": [
-            {
-                "page": 1605,
-                "look": "An editorial foreword in a 1998 volume, listed under its author.",
-            }
-        ],
-    },
-    {
-        "id": "E2",
-        "milestone": "D3",
-        "question": "Should Klawiter get its own menu entry 'Bibliographie' in Stefan Zweig Digital?",
-        "why": "The menu links to the external site klawiter.stefanzweig.digital today.",
-        "recommendation": "Yes: the bibliography becomes one of the holdings of Stefan Zweig Digital.",
-        "evidence": [],
-    },
-    {
-        "id": "E4",
-        "milestone": "D3",
-        "question": "Should the bibliography enter the search of Stefan Zweig Digital?",
-        "why": "The search reads RDF, which needs a branch for the object in the RDF stylesheet.",
-        "recommendation": "Yes, built in D3 with the page.",
-        "evidence": [],
-    },
-    {
-        "id": "E1",
-        "milestone": "D3",
-        "question": "Should the local page build on the branch gams-www-split?",
-        "why": "The local harness of Stefan Zweig Digital lives there; the local master has diverged from origin.",
-        "recommendation": "Yes.",
-        "evidence": [],
-    },
-    {
-        "id": "E5",
-        "milestone": "D4",
-        "question": "Is tei_all the gate until Staging shows how strictly GAMS validates?",
-        "why": "Two productive files of Stefan Zweig Digital are invalid against tei_all, so GAMS may validate less strictly.",
-        "recommendation": "Yes.",
-        "evidence": [],
-    },
-    {
-        "id": "E7",
-        "milestone": "P",
-        "question": "Does the identifier SZDKLA.<page>.<n> stay provisional until a publication is identified independently of its page?",
-        "why": "Identifiers of Stefan Zweig Digital are never reused, so the scheme is fixed before production.",
-        "recommendation": "Yes.",
-        "evidence": [],
-    },
-]
 # Checks beyond D2, each measured by its function in run().
 OPEN_CHECKS = [
     (
@@ -465,8 +343,6 @@ def _expected_structs(
             name = str(rec["translator"])
             tag = "orgName" if name.startswith("the Editorial ") else "persName"
             attrs = {"role": "translator", "label": "Translated by"}
-            if ref := rec.get("translatorRef"):
-                attrs["ref"] = ref
             vals.append(flat(tag, "translator", name, **attrs))
         if rec.get("languageCode"):
             vals.append(
@@ -876,7 +752,6 @@ class Checked:
     coverage: list[dict] = dataclasses.field(default_factory=list)
     values: Counter = dataclasses.field(default_factory=Counter)
     structs: dict = dataclasses.field(default_factory=dict)
-    seg_pos: dict = dataclasses.field(default_factory=dict)
 
 
 def _profile() -> etree.RelaxNG:
@@ -1840,7 +1715,6 @@ def check_export(
         coverage=coverage,
         values=values,
         structs=structs,
-        seg_pos=seg_pos,
     )
 
 
@@ -2015,12 +1889,7 @@ def run(full_mutations: bool = False) -> dict:
         d3[cid](k, export_sha)
         checks.append(k.d)
 
-    doc, values, structs, seg_pos = (
-        checked.doc,
-        checked.values,
-        checked.structs,
-        checked.seg_pos,
-    )
+    values = checked.values
     without = {
         k: v
         for k, v in values.items()
@@ -2033,9 +1902,8 @@ def run(full_mutations: bool = False) -> dict:
         "dataset": {
             "version": str(data["_meta"].get("version")),
             "pages": len(records),
-            "publications": len(structs),
+            "publications": len(checked.structs),
         },
-        "program": _program(checks),
         "checks": checks,
         "coverage": checked.coverage,
         "values": {
@@ -2046,43 +1914,7 @@ def run(full_mutations: bool = False) -> dict:
             "withoutSource": without,
             "textDiffers": values["textDiffers"],
         },
-        "samples": [
-            _sample(doc, records[p], why, seg_pos)
-            for p, why in SAMPLES.items()
-            if p in records
-        ],
-        "acceptance": _acceptance(records),
     }
-
-
-def _acceptance(records: dict) -> list[dict]:
-    answers = (
-        json.loads(DECISIONS.read_text(encoding="utf-8")) if DECISIONS.is_file() else {}
-    )
-    n = str(_unclassified(records))
-    out = []
-    for item in ACCEPTANCE:
-        answer = answers.get(item["id"])
-        out.append(
-            {
-                **item,
-                "why": item["why"].replace("__N__", n),
-                "state": "open"
-                if answer is None
-                else ("accepted" if answer["answer"] == "yes" else "rejected"),
-                "answer": answer,
-            }
-        )
-    return out
-
-
-def _unclassified(records: dict) -> int:
-    """Pages of another kind than edition page for which the publication layer holds publications."""
-    return sum(
-        1
-        for p, r in records.items()
-        if r["wikiPageKind"] != export_tei.PUBLICATION_KIND and export_tei.load_layer(p)
-    )
 
 
 def _layer_field_counts(records: dict, author: bool) -> Counter:
@@ -2093,165 +1925,6 @@ def _layer_field_counts(records: dict, author: bool) -> Counter:
             for pub in export_tei.load_layer(page):
                 n.update(pub.keys())
     return n
-
-
-def _program(checks: list[dict]) -> list[dict]:
-    out = []
-    for m in PROGRAM:
-        own = [c for c in checks if c["milestone"] == m["id"]]
-        ran = [c for c in own if c["status"] in ("pass", "fail")]
-        if own and all(c["status"] == "pass" for c in own):
-            state = "done"
-        elif ran:
-            state = "in-progress"
-        else:
-            state = "open"
-        out.append({**m, "state": state})
-    return out
-
-
-def _sample(doc, rec: dict, why: str, seg_pos: dict) -> dict:
-    """A sample page as the TEI states it: values read back from the export, not from the data."""
-    page = rec["sourcePageId"]
-    rels = doc.iterfind(
-        f".//{T}relation[@name='describes'][@active='#src-wiki-{page}']"
-    )
-    producer = {"#app-rules": "regex", "#app-llm": "llm", "#app-derivation": "derived"}
-    field_of = {
-        "title": "title",
-        "persName": "person",
-        "orgName": "organization",
-        "pubPlace": "place",
-        "publisher": "publisher",
-        "date": "date",
-        "textLang": "language",
-        "measure": "extent",
-        "edition": "edition",
-        "author": "author link",
-        "note": "note",
-        "ref": "online",
-        "bibl": "constituent",
-    }
-    text = rec.get("fullBibliographicEntry") or ""
-    pubs, frags = [], []
-    source = doc.find(f".//{T}bibl[@{XML_ID}='src-wiki-{page}']")
-    for rel in rels:
-        # A biblStruct, or the person of an author page.
-        struct = doc.find(f".//*[@{XML_ID}='{rel.get('passive')[1:]}']")
-        vals = []
-        for el in struct.iter():
-            if el.get("resp") is None:
-                continue
-            tag = etree.QName(el).localname
-            if tag == "title":
-                field = {"s": "series", "a": "title", "m": "title"}.get(
-                    el.get("level"), "container"
-                )
-            elif tag == "biblScope":
-                field = {"volume": "series volume"}.get(el.get("unit"), el.get("unit"))
-            else:
-                field = field_of.get(tag, tag)
-            src, span, gap = el.get("source"), None, None
-            m = RANGE.fullmatch(src or "")
-            if m:
-                span = [int(m.group(2)), int(m.group(2)) + int(m.group(3))]
-            elif src and src[1:] in seg_pos:
-                span = list(seg_pos[src[1:]][:2])
-            elif src and src.endswith("-title"):
-                gap = "page-title"
-            elif src and "-cat" in src:
-                gap = "category-markup"
-            else:
-                gap = "not-located"
-            vals.append(
-                {
-                    "field": field,
-                    "value": el.text or "",
-                    "producer": producer.get(el.get("resp"), "regex"),
-                    "state": el.get("ana", "#not-reviewed")[1:],
-                    "span": span,
-                    "gap": gap,
-                    "textDiffers": bool(span)
-                    and text[span[0] : span[1]] != (el.text or ""),
-                }
-            )
-        pubs.append(
-            {
-                "id": struct.get(XML_ID),
-                "state": struct.get("ana", "#not-reviewed")[1:],
-                "values": vals,
-            }
-        )
-        frags.append(struct)
-    if not pubs:
-        pubs = _layer_preview(page)
-    frags.append(source)
-    tei = "\n".join(
-        _dedent(etree.tostring(f, encoding="unicode", with_tail=False)) for f in frags
-    )
-    return {
-        "page": page,
-        "title": rec.get("title", ""),
-        "kind": rec["wikiPageKind"],
-        "why": why,
-        "entry": text,
-        "publications": pubs,
-        "tei": tei,
-    }
-
-
-def _layer_preview(page: int) -> list[dict]:
-    """What the publication layer reads from a page the export leaves out (decision E8)."""
-    out = []
-    for pub in export_tei.load_layer(page):
-        prov, spans = pub.get("provenance") or {}, pub.get("valueSpans") or {}
-        vals = []
-        for field, label in (
-            ("title", "title"),
-            ("credits", "person"),
-            ("places", "place"),
-            ("publisher", "publisher"),
-            ("yearRaw", "date"),
-            ("extent", "extent"),
-        ):
-            for ev in spans.get(field, []):
-                if field in ("credits", "extent") and ev.get("part") not in (
-                    "name",
-                    "raw",
-                ):
-                    continue
-                located = isinstance(ev.get("textStart"), int)
-                vals.append(
-                    {
-                        "field": label,
-                        "value": ev.get("value", ""),
-                        "producer": prov.get(field, "regex"),
-                        "state": "not-reviewed",
-                        "span": [ev["textStart"], ev["textEnd"]] if located else None,
-                        "gap": None if located else ev.get("gap", "not-located"),
-                        "textDiffers": False,
-                    }
-                )
-        out.append(
-            {
-                "id": pub["id"],
-                "state": pub.get("reviewStatus", "proposed"),
-                "exported": False,
-                "values": vals,
-            }
-        )
-    return out
-
-
-def _dedent(xml: str) -> str:
-    """Strip the namespace declaration and the export's indentation level of a fragment."""
-    xml = xml.replace(' xmlns="http://www.tei-c.org/ns/1.0"', "")
-    lines = xml.split("\n")
-    pads = [len(ln) - len(ln.lstrip(" ")) for ln in lines[1:] if ln.strip()]
-    cut = max(min(pads) - 2, 0) if pads else 0
-    return "\n".join(
-        [lines[0]] + [ln[cut:] if ln[:cut].strip() == "" else ln for ln in lines[1:]]
-    )
 
 
 def _commit() -> str:

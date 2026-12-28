@@ -70,7 +70,7 @@ def _ingest_ids(doc: etree._Element) -> set[str]:
     return set(ids)
 
 
-def _rdf_ids(path: Path, *, probe_credit: bool = False) -> set[str]:
+def _rdf_ids(path: Path) -> set[str]:
     root = etree.parse(str(path), parser=etree.XMLParser(no_network=True))
     resources = root.xpath("//*[local-name()='Manifestation']")
     ids = []
@@ -83,15 +83,6 @@ def _rdf_ids(path: Path, *, probe_credit: bool = False) -> set[str]:
         raise ValueError("RDF contains no Klawiter manifestations")
     if len(ids) != len(resources) or len(ids) != len(set(ids)):
         raise ValueError("RDF manifestations have missing or duplicate Klawiter IDs")
-    if probe_credit:
-        credits = root.xpath(
-            "//*[local-name()='Manifestation' and "
-            "substring-after(@rdf:about, '#')='SZDKLA.5746.1']"
-            "/*[local-name()='translator']/*[local-name()='name']/text()",
-            namespaces={"rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#"},
-        )
-        if credits != ["the Editorial Juventud"]:
-            raise ValueError("RDF omits the organizational translator in entry 5746")
     return set(ids)
 
 
@@ -183,17 +174,13 @@ def _render_probe(path: Path, locale: str) -> dict:
     return {"sha256": _digest(path.read_bytes()), "publication": PAGE_ID}
 
 
-def _check_szd(szd: Path, raw: bytes, *, include_person_index: bool = False) -> dict:
+def _check_szd(szd: Path, raw: bytes) -> dict:
     source = szd / "scripts/check_data.py"
     spec = importlib.util.spec_from_file_location("szd_preflight_check_data", source)
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
     spec.loader.exec_module(module)
-    files = {HOLDING: raw}
-    if include_person_index:
-        index = "data/Index/Person/SZDPER.xml"
-        files[index] = (szd / index).read_bytes()
-    report = module.check(files)
+    report = module.check({HOLDING: raw})
     if findings := report.unexpected():
         summary = Counter(item.check for item in findings)
         raise ValueError(f"SZD data gate rejected the candidate: {dict(summary)}")

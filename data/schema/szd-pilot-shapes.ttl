@@ -7,9 +7,9 @@
 
 # Status: Active production SHACL contract (see data/schema/README.md).
 # Validates the GAMS search RDF emitted by szd-TORDF.xsl for o:szd.klawiter
-# (used by pipeline/szd_preflight.py and pipeline/szd_pilot.py).
+# (used by pipeline/szd_preflight.py).
 # Runs without RDFS inference so `sh:not [ sh:class lrm:E4 ]` verifies that
-# the raw XSLT search graph stays separate from the compact LRM-ER pilot graph,
+# the raw XSLT search graph stays separate from an LRM-ER graph,
 # even though szdo:Manifestation rdfs:subClassOf lrm:E4 in SZDO v2.1.0.
 
 pilot:AgentNodeShape a sh:NodeShape ;

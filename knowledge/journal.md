@@ -32,7 +32,7 @@ Next steps of the delivery to Stefan Zweig Digital ([Plan](plan.md#program-from-
 
 Code and tests (proposals, agents, 2026-12-24 and 2026-12-28; requirements `R19`, `R20` and `R22`):
 
-- `pipeline/szd_pilot.py` reads fields and credits by XPath (`_verify_fields`, `_rdf_ids(..., probe_credit=True)`) instead of the graph. `szd_preflight.py` compares no contributors, authors or languages over all publications.
+- `szd_preflight.py` compares no contributors, authors or languages over all publications.
 - The mutation suite does not read the identifier register, and no check compares what an identifier denotes in two deliveries (`R22`).
 - The authority links in the TEI name no producer, and the mark `uncertain` of a name is lost ([TEI profile](tei-profile.md#open)).
 - `.github/baseline-metrics.json` differs by one or two from the quality report on some entry types.
@@ -48,7 +48,7 @@ Decisions of the operator:
 - The four pages that only refer to another page and still have a record, and the language of publications on pages with several language categories ([report](../snapshots/publication-readings-2026-12-28/report.md)).
 - A human reading of the 10 publications in the [blind audit](../snapshots/data-review-2026-12-24/agent-audit.md) and of part of the gold sample.
 - Deferred extensions of the TEI model: impression bullets, multi-volume sub-entities, `relatedItem` for reviews and secondary literature, `originalTitle` per publication, several online addresses and `@source` on `<resp>`.
-- The four frozen local pilots in `data/schema/README.md`, and alignments of `klawiter:` with `szdo:` and `nachlass:`.
+- The frozen pilot of case 529 in `data/schema/README.md`, and alignments of `klawiter:` with `szdo:` and `nachlass:`.
 
 Doubts about reports of 2026-12-28 (agent review), to be settled in the reports:
 
@@ -57,7 +57,7 @@ Doubts about reports of 2026-12-28 (agent review), to be settled in the reports:
 
 Deferred (outside the 2026-12-18 Wiki-only SZD delivery):
 
-- Decision `E6` of the acceptance view (`pipeline/acceptance.py`, human content check on sample pages 212 and 3) has no recorded human reading; under the 2026-12-18 operator decision, the Wiki-only delivery proceeds via parallel multi-agent audits without a human verification round.
+- Decision `E6` (human content check on sample pages 212 and 3, [Plan](plan.md#decisions-that-stay-with-the-operator)) has no recorded human reading; under the 2026-12-18 operator decision, the Wiki-only delivery proceeds via parallel multi-agent audits without a human verification round.
 - Print-strand concordance and identifiers: the edition-versus-printing cases of the concordance review need a domain decision ([Merged bibliography](print-wiki-merge.md#agent-review-of-the-concordance-29-november); local review under `data/print/derived/reviews/2026-11-29/`). The 2026-10-24 identifier-scheme recommendation remains deferred for the merged bibliography ([Plan](plan.md#m2-merged-and-accepted), Identifiers), while Wiki-only delivery uses the frozen `SZDKLA.<page>.<n>` register (`data/provenance/szd-edition-ids.json`).
 - Print-strand leftover from a parallel session of 2026-11-29: `pipeline/print_volumes/curation_amok.py`, `pipeline/print_volumes/test_curation_amok.py` and one added line in `pipeline/print_volumes/conftest.py` (secured unchanged in `e6cb3f4`). `.claude/launch.json` stays unversioned.
 - Local RDF explorer acceptance: the four explorer destinations ([Design](design.md#local-rdf-explorer)) and unchecked accessibility checks remain open outside Wiki-only delivery.
@@ -67,6 +67,13 @@ Deferred (outside the 2026-12-18 Wiki-only SZD delivery):
 ## Entries
 
 The full wording of the condensed older entries stands in [Journal archive](journal-archive.md), which is read only when the ground of a decision is needed.
+
+### 2026-12-28 Acceptance view and finished pilots removed
+
+- Trigger: The operator asked what is overbuilt and agreed to the removal.
+- Changed: The acceptance view (`docs/acceptance/`) is gone, because the operator decides in the chat. `pipeline/acceptance.py` keeps every check and no longer writes what only the view read. The pilots for the editions of three pages, for roles, for AI corrections and for entry 212 are gone with their tests and shapes. The review journal of entry 212 in the local print data holds no decision. Commit `926ee95` is the last with all of them. An independent review of the removal found outdated statements and unused branches in `szd_preflight.py`, `export_tei.py` and `acceptance.py`, which are corrected, and two shape checks that only a deleted test made, which now stand in `tests/test_szd_preflight.py`.
+- Kept: What the pilots established and their three open corrections ([Data](data.md#joint-provenance-case-for-entry-212), [TEI profile](tei-profile.md#role-pilot)), the two registers under `data/provenance/`, and case 529, which the RDF explorer reads.
+- Decided earlier, recorded here because the file of the view is gone. On 2026-10-30 the operator answered yes to E8 (pages classified otherwise export the publications their entry describes), E3 (an author page becomes a person with linked contributions), E1 (the local page builds on the branch `gams-www-split`) and E4 (the bibliography enters the search of Stefan Zweig Digital), and no to E2 (no menu entry of its own at the top level). On 2026-12-18 the operator answered yes to E5 (tei_all is the gate, although two productive files of Stefan Zweig Digital are invalid against it and GAMS may therefore check less strictly) and E7 (`SZDKLA.<page>.<n>` is frozen for the Wiki-only delivery, identifiers independent of the page wait for the print merge). E6 is open in the [plan](plan.md#decisions-that-stay-with-the-operator).
 
 ### 2026-12-28 Doubled tests, texts and one workflow removed
 

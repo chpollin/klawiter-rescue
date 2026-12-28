@@ -10,10 +10,6 @@
       "353890813bd33ba33068acc775bcc4348b909bf2ac4bdad0c6d38ac3169a5f03",
       "7ffee9d99b107a93fbddcf0d80b4ccd0ced050f07755f6ffdf510e6a674bff99"
     ],
-    "tests/fixtures/acceptance-report.json": [
-      "7b57580b757aec3d5382ae42a82c6568dd7e7f5c1bd1e3d37f7418eba7dd0d58",
-      "dcb02b59effc7502465871de6a85749d1605768fd0bbcaf6b1be562cfd713025"
-    ],
     "tests/publication_cases.json": [
       "253e481dbed12ca35309867a63ca93e30b51bb1fe98dcef47a03846e1f0085c0"
     ],
@@ -1352,9 +1348,6 @@
   "_wiki_pages_by_path": {
     "tests/conftest.py": [
       162
-    ],
-    "tests/fixtures/acceptance-report.json": [
-      212
     ],
     "tests/publication_cases.json": [
       1875,

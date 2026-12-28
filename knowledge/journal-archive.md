@@ -359,7 +359,7 @@ Full wording of the entries condensed in [Journal](journal.md), oldest first. Ne
 
 - Trigger: The operator commissioned a local comparison and decision form for the three readings.
 - Changed: The field selector compares individual statements and the two proposed identities. Exact source marks resolve against the wiki or a print record, including an inherited heading. A fingerprinted SQLite journal records the local decisions. Each save validates both exports before committing, and stale decisions cannot replace the current revision.
-- Evidence: Browser trials use a separate journal. They exercise wiki and print corrections, rendering of both witnesses, identity acceptance and rejection, persisted revisions and the JSON-LD and TEI projections. [Local review journal](data.md#local-review-journal) documents how to start the application and what the exports contain.
+- Evidence: Browser trials use a separate journal. They exercise wiki and print corrections, rendering of both witnesses, identity acceptance and rejection, persisted revisions and the JSON-LD and TEI projections. [Local review journal](data.md#joint-provenance-case-for-entry-212) documents how to start the application and what the exports contain.
 
 ### 2026-11-28 — Reproducible statistical exploration
 

@@ -60,7 +60,7 @@ Version 1.0 is one canonical dataset with three outputs. The dataset holds the r
 
 ### Out of scope for 1.0
 
-Increments 4 and 5 of the record desk, whose purpose the explorer and the Rescue Tool now serve, the separate comparison page for entry 212, the concordance to the bibliography of 1965, authority links beyond the existing proposals and the titles the wiki recorded as deleted.
+Increments 4 and 5 of the record desk, whose purpose the explorer and the Rescue Tool now serve, the concordance to the bibliography of 1965, authority links beyond the existing proposals and the titles the wiki recorded as deleted.
 
 ### Decisions that stay with the operator
 
@@ -69,7 +69,7 @@ Increments 4 and 5 of the record desk, whose purpose the explorer and the Rescue
 - The rights in the print volumes, with the rights holder.
 - The second reviewer.
 - The acceptance of each explorer page and of the Rescue Tool, and the review decisions themselves.
-- Decision E6 of the acceptance view, which needs a look at pages 212 and 3.
+- Whether the publications read from an entry are the ones Klawiter describes there (E6). Page 212 shows it for a single publication, page 3 for a page that splits into several publications. No test can make this check.
 
 ## Milestones
 
@@ -156,7 +156,7 @@ Interface acceptance
 - Done when keyboard operation, a screen reader, 200 percent zoom and narrow widths are checked, an independent review given the research tasks of [Specification](specification.md) has its findings closed, and the operator has accepted reading, review and citation on real tasks.
 
 Delivery
-- The route is decided: TEI, projected from the canonical data, in the profile of [TEI profile](tei-profile.md) (operator for Stefan Zweig Digital, 2026-10-30). The current local Wiki export and the decision-bearing pilot have separate verification evidence. [State of the export](tei-profile.md#state-of-the-export)
+- The route is decided: TEI, projected from the canonical data, in the profile of [TEI profile](tei-profile.md) (operator for Stefan Zweig Digital, 2026-10-30). The current local Wiki export has its own verification evidence. [State of the export](tei-profile.md#state-of-the-export)
 - The first local export's recorded faults are closed in the current Wiki projection. The ordered checks below remain the delivery criteria. See D4 for the remaining checks after the direct production ingest.
   1. The source text reproduced character for character, with every passage a `seg` that some exported value points to.
   2. Invariants over all records instead of page 212: every field of the record exported or listed as a documented exclusion, producer, passage and state of each value equal to the canonical record, internal consistency (date, extent, language), unique identifiers, sorted and deduplicated input, and no text that is not the record's own in the public export.
@@ -189,7 +189,7 @@ These points stood only in the journal until its compaction on 2026-10-28. The d
 
 The operator confirmed the end-to-end scope on 2026-11-28. One local workspace must cover the MediaWiki dump and all three print volumes used by this project. The editor must be able to inspect source passages, verify and correct statements, and decide identity across sources. The delivery is a TEI projection of the curated research data, with the source and decision provenance preserved, for the existing Stefan Zweig Digital interface.
 
-The entry-212 trial in the separate local comparison page exercised a saved decision, a reload, a version conflict and paired JSON-LD and TEI outputs. The trial journal is separate from the human round and from production patch replay. The operator's feedback leaves the editorial interface open. The [field-centred design proposal](design.md#proposed-field-centred-review) records an acceptance case with conflicting values. Review that case before extending the surface to every review class.
+The trial page for entry 212 was removed after the operator's feedback, which leaves the editorial interface open. The [field-centred design proposal](design.md#proposed-field-centred-review) records an acceptance case with conflicting values. Review that case before extending the surface to every review class.
 
 The 1965 bibliography is an additional comparison witness. Its scan can be consulted locally, and its old-style numerals require a verified OCR or transcription pass before their use as citation aliases.
 
@@ -218,7 +218,7 @@ The operator's steps of D4. The website release with the new `szd-TORDF.xsl`, th
 
 Each milestone closes with a statement list for the Promptotyping case study and the DIA-XAI proposal, which the operator accepts or rejects; nothing enters the paper or the proposal text without that acceptance.
 
-The instrument of verification and acceptance is the local acceptance view (`docs/acceptance/`, served by the review server at `/acceptance/`). `pipeline/acceptance.py` builds the export of every content page, checks it against the canonical data by recomputing what it expects, and writes the report the view reads (`docs/local/acceptance.json`, local). The view leads with the operator's open decisions, each with its reason, a recommendation and the sample page that makes it decidable; the checks and the field ledger stand below it for reviewers. The operator answers in the chat; the session records the answer in `pipeline/data/acceptance-decisions.json`, from which the view shows it. The table above holds the states of the milestones.
+`pipeline/acceptance.py` verifies the delivery. It builds the export of every content page, checks it against the canonical data by recomputing what it expects, and writes its report to `docs/local/acceptance.json`. The operator decides in the chat, and the [journal](journal.md) records the answer. The table above holds the states of the milestones.
 
 ### Working mode
 
@@ -249,7 +249,7 @@ The coordinator reports to the operator as a short presentation per milestone re
 - The operator's acceptances and decisions are listed in [Governance](governance.md), What the operator accepts. Before M2 the operator decides the unit of a group and the provenance model of claims (who asserts and by what means, apart from who decides), and the identifier scheme.
 - Every change of a reading rule or a proposal comes before the first review decision of the human round.
 - The shared claim schema follows the wiki data batch, because both touch the reconciliation layer.
-- The edition and role pilots supply local evidence for delivery. Determine remaining manifestation boundaries from the [data model](data.md#manifestation-and-impression) and the actual source descriptions. Use the [SZD discovery trials](specification.md#szd-discovery-trials) to compare concrete user routes before proposing a navigation decision. Broader role export, catalogue granularity for impressions, changes to SZDO and GAMS delivery acceptance each need their own evidence. The current variants are described in the [TEI profile](tei-profile.md#role-properties-and-their-evidence).
+- Determine remaining manifestation boundaries from the [data model](data.md#manifestation-and-impression) and the actual source descriptions. Use the [SZD discovery trials](specification.md#szd-discovery-trials) to compare concrete user routes before proposing a navigation decision. Broader role export, catalogue granularity for impressions, changes to SZDO and GAMS delivery acceptance each need their own evidence. The current variants are described in the [TEI profile](tei-profile.md#role-properties-and-their-evidence).
 
 ## Deviations
 
