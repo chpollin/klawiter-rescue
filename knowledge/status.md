@@ -24,10 +24,10 @@ This snapshot records the current verified evidence and its limits. [Plan](plan.
 |---|---|---|
 | Source state of this repository | `949eea4` | `567ecd2` |
 | SHA-256 of `SZDKLA.xml` (LF) | `8f8b95f63ed933576ccaad0b837af5fba417fa524066a06638b2470e78540d0e` | `5d21d138e5580bfaa268dbfc6b23d55d448916ece7f7b7b6bc3120a60fc7d84e` |
-| Commit in `SZD` (`data/Klawiter/SZDKLA.xml`) | `65befa5f` | `cd6d950f` |
+| Commit in `SZD` (`data/Klawiter/SZDKLA.xml`) | `65befa5f` | `835efd3d` |
 | Publications | 5,054 | 6,919, all 5,054 earlier identifiers kept |
 | Publications without a title | 29 | 29 |
-| RDF triples built by `szd-TORDF.xsl` | 48,851 on 24 December, before the stylesheet was corrected | 70,335 |
+| RDF triples built by `szd-TORDF.xsl` | 48,851 on 24 December, before the stylesheet was corrected | 71,656, including 351 entries without a publication |
 | Source text a value points to | 39.4 % | 44.7 % |
 
 The new publications are the plain citations on the pages of secondary literature by author ([report](../snapshots/author-page-rule-2026-12-28/report.md)). The corrected values follow the kinds of errors that the first measurement named ([report](../snapshots/publication-readings-2026-12-28/report.md)), and the gaps that were left open there ([report](../snapshots/closing-measurement-2026-12-28/report.md#corrected-before-the-measurement)).
@@ -40,7 +40,7 @@ The RDF in production comes from the `szd-TORDF.xsl` released on 28 December and
 |---|---|
 | Regular and semantic test suite, Ruff lint and format, `verify_committed_evidence.py` | passed |
 | Leak check of `p14_gate.py` (`check_leaks`), with the print data present | passed |
-| `pipeline/szd_preflight.py` against clean checkouts of `SZD` `1b4534e2` and `gams-www` `4045671` | passed: 18 TEI checks including the full TEI P5 schema, the data check of `SZD`, a German and an English page, RDF with 6,919 manifestations that conforms to its shapes |
+| `pipeline/szd_preflight.py` against clean checkouts of `SZD` `6677cd10` and `gams-www` `1c99105` | passed: 18 TEI checks including the full TEI P5 schema, the data check of `SZD`, a German and an English page, RDF with 6,919 manifestations that conforms to its shapes |
 | Unit and page tests and `check_data.py` in `SZD` with the file in place | passed |
 | Title, year, place, publisher and extent of the 5,054 earlier identifiers, compared with the file in production | none missing, no year changed, larger changes of a title only complete a shortened one |
 | `pipeline/acceptance.py` | 22 checks passed, `harness-render` skipped, because no saved rendering of the pages lies in the `SZD` checkout. The page tests above cover it |
