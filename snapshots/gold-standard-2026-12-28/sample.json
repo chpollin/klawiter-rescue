@@ -1,0 +1,1425 @@
+{
+ "teiSha256": "8f8b95f63ed933576ccaad0b837af5fba417fa524066a06638b2470e78540d0e",
+ "seed": 20261228,
+ "frame": {
+  "collected-and-other": 200,
+  "individual-works": 1678,
+  "secondary-authors": 1175,
+  "secondary-titles-and-events": 372,
+  "volumes": 1283
+ },
+ "fresh": {
+  "collected-and-other": 128,
+  "individual-works": 1474,
+  "secondary-authors": 1032,
+  "secondary-titles-and-events": 332,
+  "volumes": 812
+ },
+ "outsideFrame": 50,
+ "random": [
+  {
+   "page": "6427",
+   "stratum": "collected-and-other"
+  },
+  {
+   "page": "1875",
+   "stratum": "collected-and-other"
+  },
+  {
+   "page": "3259",
+   "stratum": "collected-and-other"
+  },
+  {
+   "page": "4068",
+   "stratum": "collected-and-other"
+  },
+  {
+   "page": "49",
+   "stratum": "collected-and-other"
+  },
+  {
+   "page": "4483",
+   "stratum": "collected-and-other"
+  },
+  {
+   "page": "2986",
+   "stratum": "collected-and-other"
+  },
+  {
+   "page": "3228",
+   "stratum": "collected-and-other"
+  },
+  {
+   "page": "2795",
+   "stratum": "collected-and-other"
+  },
+  {
+   "page": "2357",
+   "stratum": "collected-and-other"
+  },
+  {
+   "page": "6658",
+   "stratum": "collected-and-other"
+  },
+  {
+   "page": "62",
+   "stratum": "collected-and-other"
+  },
+  {
+   "page": "2887",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "7347",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "5496",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "2478",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "6741",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "1126",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "548",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "1124",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "7007",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "1509",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "2352",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "1294",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "5335",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "518",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "5791",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "7312",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "7255",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "1272",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "740",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "1270",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "591",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "7128",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "1130",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "6795",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "1236",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "1016",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "1504",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "6866",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "1314",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "2993",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "6979",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "603",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "2997",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "5859",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "7336",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "3197",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "1273",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "521",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "2790",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "3168",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "5925",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "7585",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "1372",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "1554",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "7400",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "1197",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "3318",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "5352",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "1334",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "6983",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "2830",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "5726",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "6057",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "4511",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "6968",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "5537",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "5348",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "2815",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "4864",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "1674",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "5258",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "4034",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "4571",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "4294",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "5416",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "3885",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "2618",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "2383",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "3532",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "2004",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "2225",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "4253",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "4986",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "3806",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "4887",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "3225",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "7039",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "2421",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "7230",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "3709",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "4742",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "1957",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "2113",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "2057",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "2416",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "3726",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "6870",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "3004",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "3714",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "7505",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "6580",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "4041",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "3090",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "5185",
+   "stratum": "secondary-titles-and-events"
+  },
+  {
+   "page": "4801",
+   "stratum": "secondary-titles-and-events"
+  },
+  {
+   "page": "3299",
+   "stratum": "secondary-titles-and-events"
+  },
+  {
+   "page": "4959",
+   "stratum": "secondary-titles-and-events"
+  },
+  {
+   "page": "2141",
+   "stratum": "secondary-titles-and-events"
+  },
+  {
+   "page": "2625",
+   "stratum": "secondary-titles-and-events"
+  },
+  {
+   "page": "4626",
+   "stratum": "secondary-titles-and-events"
+  },
+  {
+   "page": "3171",
+   "stratum": "secondary-titles-and-events"
+  },
+  {
+   "page": "2189",
+   "stratum": "secondary-titles-and-events"
+  },
+  {
+   "page": "4901",
+   "stratum": "secondary-titles-and-events"
+  },
+  {
+   "page": "4816",
+   "stratum": "secondary-titles-and-events"
+  },
+  {
+   "page": "5091",
+   "stratum": "secondary-titles-and-events"
+  },
+  {
+   "page": "4743",
+   "stratum": "secondary-titles-and-events"
+  },
+  {
+   "page": "5308",
+   "stratum": "volumes"
+  },
+  {
+   "page": "759",
+   "stratum": "volumes"
+  },
+  {
+   "page": "4098",
+   "stratum": "volumes"
+  },
+  {
+   "page": "920",
+   "stratum": "volumes"
+  },
+  {
+   "page": "6854",
+   "stratum": "volumes"
+  },
+  {
+   "page": "4186",
+   "stratum": "volumes"
+  },
+  {
+   "page": "2969",
+   "stratum": "volumes"
+  },
+  {
+   "page": "4831",
+   "stratum": "volumes"
+  },
+  {
+   "page": "6366",
+   "stratum": "volumes"
+  },
+  {
+   "page": "5121",
+   "stratum": "volumes"
+  },
+  {
+   "page": "5613",
+   "stratum": "volumes"
+  },
+  {
+   "page": "5855",
+   "stratum": "volumes"
+  },
+  {
+   "page": "6162",
+   "stratum": "volumes"
+  },
+  {
+   "page": "4853",
+   "stratum": "volumes"
+  },
+  {
+   "page": "2755",
+   "stratum": "volumes"
+  },
+  {
+   "page": "3042",
+   "stratum": "volumes"
+  },
+  {
+   "page": "281",
+   "stratum": "volumes"
+  },
+  {
+   "page": "3183",
+   "stratum": "volumes"
+  },
+  {
+   "page": "2568",
+   "stratum": "volumes"
+  },
+  {
+   "page": "5297",
+   "stratum": "volumes"
+  },
+  {
+   "page": "275",
+   "stratum": "volumes"
+  },
+  {
+   "page": "6545",
+   "stratum": "volumes"
+  },
+  {
+   "page": "197",
+   "stratum": "volumes"
+  },
+  {
+   "page": "322",
+   "stratum": "volumes"
+  },
+  {
+   "page": "733",
+   "stratum": "volumes"
+  },
+  {
+   "page": "5733",
+   "stratum": "volumes"
+  },
+  {
+   "page": "5032",
+   "stratum": "volumes"
+  },
+  {
+   "page": "405",
+   "stratum": "volumes"
+  },
+  {
+   "page": "3009",
+   "stratum": "volumes"
+  },
+  {
+   "page": "4112",
+   "stratum": "volumes"
+  },
+  {
+   "page": "5108",
+   "stratum": "volumes"
+  },
+  {
+   "page": "5231",
+   "stratum": "volumes"
+  }
+ ],
+ "hard": [
+  {
+   "page": "2860",
+   "signal": "joint-imprint"
+  },
+  {
+   "page": "4761",
+   "signal": "joint-imprint"
+  },
+  {
+   "page": "6341",
+   "signal": "joint-imprint"
+  },
+  {
+   "page": "4460",
+   "signal": "joint-imprint"
+  },
+  {
+   "page": "1880",
+   "signal": "joint-imprint"
+  },
+  {
+   "page": "6568",
+   "signal": "joint-imprint"
+  },
+  {
+   "page": "2140",
+   "signal": "joint-imprint"
+  },
+  {
+   "page": "5179",
+   "signal": "joint-imprint"
+  },
+  {
+   "page": "5049",
+   "signal": "joint-imprint"
+  },
+  {
+   "page": "3263",
+   "signal": "joint-imprint"
+  },
+  {
+   "page": "2670",
+   "signal": "later-editions-in-one-record"
+  },
+  {
+   "page": "7368",
+   "signal": "later-editions-in-one-record"
+  },
+  {
+   "page": "7321",
+   "signal": "later-editions-in-one-record"
+  },
+  {
+   "page": "2654",
+   "signal": "later-editions-in-one-record"
+  },
+  {
+   "page": "6855",
+   "signal": "later-editions-in-one-record"
+  },
+  {
+   "page": "3360",
+   "signal": "later-editions-in-one-record"
+  },
+  {
+   "page": "7278",
+   "signal": "later-editions-in-one-record"
+  },
+  {
+   "page": "6249",
+   "signal": "later-editions-in-one-record"
+  },
+  {
+   "page": "226",
+   "signal": "later-editions-in-one-record"
+  },
+  {
+   "page": "4013",
+   "signal": "later-editions-in-one-record"
+  },
+  {
+   "page": "268",
+   "signal": "many-records"
+  },
+  {
+   "page": "6360",
+   "signal": "many-records"
+  },
+  {
+   "page": "4321",
+   "signal": "many-records"
+  },
+  {
+   "page": "4092",
+   "signal": "many-records"
+  },
+  {
+   "page": "824",
+   "signal": "many-records"
+  },
+  {
+   "page": "2573",
+   "signal": "many-records"
+  },
+  {
+   "page": "1799",
+   "signal": "many-records"
+  },
+  {
+   "page": "4395",
+   "signal": "many-records"
+  },
+  {
+   "page": "1642",
+   "signal": "many-records"
+  },
+  {
+   "page": "827",
+   "signal": "many-records"
+  },
+  {
+   "page": "3694",
+   "signal": "no-record"
+  },
+  {
+   "page": "5556",
+   "signal": "no-record"
+  },
+  {
+   "page": "6489",
+   "signal": "no-record"
+  },
+  {
+   "page": "4730",
+   "signal": "no-record"
+  },
+  {
+   "page": "4471",
+   "signal": "no-record"
+  },
+  {
+   "page": "3555",
+   "signal": "no-record"
+  },
+  {
+   "page": "1830",
+   "signal": "no-record"
+  },
+  {
+   "page": "7204",
+   "signal": "no-record"
+  },
+  {
+   "page": "2459",
+   "signal": "no-record"
+  },
+  {
+   "page": "4045",
+   "signal": "no-record"
+  },
+  {
+   "page": "3593",
+   "signal": "reference-to-other-book"
+  },
+  {
+   "page": "4708",
+   "signal": "reference-to-other-book"
+  },
+  {
+   "page": "2971",
+   "signal": "reference-to-other-book"
+  },
+  {
+   "page": "1684",
+   "signal": "reference-to-other-book"
+  },
+  {
+   "page": "3217",
+   "signal": "reference-to-other-book"
+  },
+  {
+   "page": "6779",
+   "signal": "reference-to-other-book"
+  },
+  {
+   "page": "2669",
+   "signal": "reference-to-other-book"
+  },
+  {
+   "page": "6950",
+   "signal": "reference-to-other-book"
+  },
+  {
+   "page": "7144",
+   "signal": "reference-to-other-book"
+  },
+  {
+   "page": "6748",
+   "signal": "reference-to-other-book"
+  }
+ ],
+ "sealed": [
+  {
+   "page": "63",
+   "stratum": "collected-and-other"
+  },
+  {
+   "page": "92",
+   "stratum": "collected-and-other"
+  },
+  {
+   "page": "6369",
+   "stratum": "collected-and-other"
+  },
+  {
+   "page": "5187",
+   "stratum": "collected-and-other"
+  },
+  {
+   "page": "82",
+   "stratum": "collected-and-other"
+  },
+  {
+   "page": "6380",
+   "stratum": "collected-and-other"
+  },
+  {
+   "page": "2491",
+   "stratum": "collected-and-other"
+  },
+  {
+   "page": "81",
+   "stratum": "collected-and-other"
+  },
+  {
+   "page": "27",
+   "stratum": "collected-and-other"
+  },
+  {
+   "page": "6423",
+   "stratum": "collected-and-other"
+  },
+  {
+   "page": "4420",
+   "stratum": "collected-and-other"
+  },
+  {
+   "page": "22",
+   "stratum": "collected-and-other"
+  },
+  {
+   "page": "2648",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "1358",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "5861",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "5549",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "5664",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "6480",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "6732",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "2662",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "1282",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "4783",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "5521",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "1361",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "479",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "3528",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "5550",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "2236",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "611",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "5715",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "5363",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "7310",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "1357",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "7113",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "3992",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "1310",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "5894",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "2652",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "6651",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "512",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "3547",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "7088",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "5704",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "7577",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "4327",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "5748",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "2665",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "3998",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "5751",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "5490",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "5765",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "7335",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "621",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "1067",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "7170",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "5923",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "1365",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "2680",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "6467",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "471",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "3975",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "7151",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "6332",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "1155",
+   "stratum": "individual-works"
+  },
+  {
+   "page": "2393",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "6330",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "4344",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "6569",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "2549",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "2447",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "2012",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "3123",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "3729",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "2104",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "6599",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "1615",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "4834",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "3638",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "7442",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "2403",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "6560",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "2552",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "1978",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "3531",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "2174",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "6594",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "5981",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "4293",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "4744",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "3747",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "3073",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "3794",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "6190",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "2014",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "3865",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "6182",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "5266",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "5260",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "3243",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "2401",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "2222",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "3879",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "2807",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "4956",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "7043",
+   "stratum": "secondary-authors"
+  },
+  {
+   "page": "6184",
+   "stratum": "secondary-titles-and-events"
+  },
+  {
+   "page": "4510",
+   "stratum": "secondary-titles-and-events"
+  },
+  {
+   "page": "4580",
+   "stratum": "secondary-titles-and-events"
+  },
+  {
+   "page": "4472",
+   "stratum": "secondary-titles-and-events"
+  },
+  {
+   "page": "2055",
+   "stratum": "secondary-titles-and-events"
+  },
+  {
+   "page": "4824",
+   "stratum": "secondary-titles-and-events"
+  },
+  {
+   "page": "4585",
+   "stratum": "secondary-titles-and-events"
+  },
+  {
+   "page": "969",
+   "stratum": "secondary-titles-and-events"
+  },
+  {
+   "page": "4675",
+   "stratum": "secondary-titles-and-events"
+  },
+  {
+   "page": "2070",
+   "stratum": "secondary-titles-and-events"
+  },
+  {
+   "page": "2835",
+   "stratum": "secondary-titles-and-events"
+  },
+  {
+   "page": "6415",
+   "stratum": "secondary-titles-and-events"
+  },
+  {
+   "page": "3290",
+   "stratum": "secondary-titles-and-events"
+  },
+  {
+   "page": "1506",
+   "stratum": "volumes"
+  },
+  {
+   "page": "4902",
+   "stratum": "volumes"
+  },
+  {
+   "page": "338",
+   "stratum": "volumes"
+  },
+  {
+   "page": "2932",
+   "stratum": "volumes"
+  },
+  {
+   "page": "4274",
+   "stratum": "volumes"
+  },
+  {
+   "page": "264",
+   "stratum": "volumes"
+  },
+  {
+   "page": "4575",
+   "stratum": "volumes"
+  },
+  {
+   "page": "946",
+   "stratum": "volumes"
+  },
+  {
+   "page": "3428",
+   "stratum": "volumes"
+  },
+  {
+   "page": "207",
+   "stratum": "volumes"
+  },
+  {
+   "page": "2579",
+   "stratum": "volumes"
+  },
+  {
+   "page": "3567",
+   "stratum": "volumes"
+  },
+  {
+   "page": "447",
+   "stratum": "volumes"
+  },
+  {
+   "page": "474",
+   "stratum": "volumes"
+  },
+  {
+   "page": "1779",
+   "stratum": "volumes"
+  },
+  {
+   "page": "4438",
+   "stratum": "volumes"
+  },
+  {
+   "page": "6529",
+   "stratum": "volumes"
+  },
+  {
+   "page": "3059",
+   "stratum": "volumes"
+  },
+  {
+   "page": "169",
+   "stratum": "volumes"
+  },
+  {
+   "page": "4677",
+   "stratum": "volumes"
+  },
+  {
+   "page": "1949",
+   "stratum": "volumes"
+  },
+  {
+   "page": "819",
+   "stratum": "volumes"
+  },
+  {
+   "page": "4465",
+   "stratum": "volumes"
+  },
+  {
+   "page": "3525",
+   "stratum": "volumes"
+  },
+  {
+   "page": "6833",
+   "stratum": "volumes"
+  },
+  {
+   "page": "2391",
+   "stratum": "volumes"
+  },
+  {
+   "page": "736",
+   "stratum": "volumes"
+  },
+  {
+   "page": "3441",
+   "stratum": "volumes"
+  },
+  {
+   "page": "2893",
+   "stratum": "volumes"
+  },
+  {
+   "page": "5854",
+   "stratum": "volumes"
+  },
+  {
+   "page": "5832",
+   "stratum": "volumes"
+  },
+  {
+   "page": "1796",
+   "stratum": "volumes"
+  }
+ ]
+}
