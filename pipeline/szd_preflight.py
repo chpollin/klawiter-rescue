@@ -18,7 +18,7 @@ from xml.sax import SAXParseException
 
 import export_tei
 from acceptance import (
-    SZD_SPLIT,
+    SZD_TREE,
     XML_ID,
     T,
     _profile,
@@ -317,7 +317,7 @@ def prepare(out: Path, szd: Path, www: Path) -> Path:
 def main() -> int:
     cli = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     cli.add_argument("--out", type=Path, default=DEFAULT_OUT)
-    cli.add_argument("--szd", type=Path, default=SZD_SPLIT)
+    cli.add_argument("--szd", type=Path, default=SZD_TREE)
     cli.add_argument("--www", type=Path, default=DEFAULT_WWW)
     cli.add_argument(
         "--readback",

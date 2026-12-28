@@ -17,7 +17,7 @@ from pathlib import Path
 from tempfile import mkdtemp
 
 import export_tei
-from acceptance import SZD_SPLIT, XML_ID, T, _profile, _tei_all, check_export
+from acceptance import SZD_TREE, XML_ID, T, _profile, _tei_all, check_export
 from curation_case_212 import selected_wiki_record, validate_graph
 from lxml import etree
 from rdflib import DCTERMS, RDF, Graph, Namespace, URIRef
@@ -405,7 +405,7 @@ def prepare(out: Path, szd: Path, www: Path, review_file: Path | None = None) ->
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
-    parser.add_argument("--szd", type=Path, default=SZD_SPLIT)
+    parser.add_argument("--szd", type=Path, default=SZD_TREE)
     parser.add_argument("--www", type=Path, default=DEFAULT_WWW)
     parser.add_argument(
         "--review212", type=Path, help="Existing local entry-212 review journal"

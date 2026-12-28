@@ -9,7 +9,7 @@ method:
 status: maintained
 language: en
 created: 2026-03-29
-updated: 2026-12-24
+updated: 2026-12-28
 template:
   name: Vorlage Datengrundlage
   version: 0.3
@@ -127,7 +127,7 @@ The separate title matcher in Stefan Zweig Digital initially classified the link
 
 A source page can describe several publications. The flat record answers with one value per field, so it can join one publication's imprint to another publication's language and describe a publication the source never documents. Page 4445 showed this in the interface, where the year, place, publisher and extent of a German book from 2000 appeared beside the language of an Arabic article from 2015. The frontend record therefore carries a second layer in which every fact belongs to the publication it was written under. The flat fields keep their meaning and their values, so search, facets and exports continue to work on them.
 
-Stage 05 builds the layer from the page's source text through `lib/publications.py`, which segments with `lib.editions.segment_page`, the same function Gate 1 uses. Publication identifiers, source slices and extents therefore agree with the edition graph wherever both cover a page; `klawiter:publication/{page}-{year}-{suffix}` corresponds to `klawiter:edition/{page}-{year}-{suffix}`. A page whose source carries no publication header receives no layer, because absence of a header is the honest statement about such a page.
+Stage 05 builds the layer from the page's source text through `lib/publications.py`, which segments with `lib.editions.segment_page`, the same function Gate 1 uses. Publication identifiers, source slices and extents therefore agree with the edition graph wherever both cover a page; `klawiter:publication/{page}-{year}-{suffix}` corresponds to `klawiter:edition/{page}-{year}-{suffix}`. A page without a publication header receives no layer. Author pages are the exception, whose thesis or plain citations are read as publications (`lib/citations.py`).
 
 The records live in one file per source page under `docs/data/publications/`, named by page id and reached through the template in `_meta.publicationCoverage.pathTemplate`. The main dataset keeps the page-level summary, so search and facets work without loading any of them, and the interface fetches a page's file when it shows that page. The canonical Work/Edition graph stays the reference structure for multi-edition pages, and the flat `klawiter.jsonld` does not carry the layer. Carrying the layer into the canonical RDF needs a vocabulary extension and remains open work.
 
@@ -175,7 +175,7 @@ The side file of a page carries `sourcePageId`, its `publications` in source ord
 | `extent` | `raw` holds the source notation such as `444/(3)p.`, `numbered`, `unnumbered` and optional `volumes` hold its components |
 | `series`, `seriesVolume`, `seriesGloss` | series statement, its volume number as a separate value, and an English gloss the source gives in brackets, as on page 5039 with "Tvorba národov" and the gloss "The Formation of Nations"; a "See" cross-reference is no series statement, except where it names a multi-volume set followed by a volume number |
 | `note` | source prose that follows the series statement, such as a thesis origin |
-| `credits` | `role`, `name` and the literal `creditLabel` of the source. A translation credit can state an intermediary edition before naming the translator, as on page 4426. The edition named in that wording is the translation's source, while the credited person belongs to the publication of the enclosing block. |
+| `credits` | `role`, `name` and the literal `creditLabel` of the source. A translation credit can state an intermediary edition before naming the translator, as on page 4426. The edition named in that wording is the translation's source, while the credited person belongs to the publication of the enclosing block. `uncertain` marks a name the source gives with "(?)". The TEI export does not carry this mark yet. |
 | `contributions` | contents entries with `title`, `note`, `pages`, `pageStart`, `pageEnd` and their own `credits` |
 | `container` | `title`, `place`, `issue` and `pages` of a journal an article appeared in |
 | `online` | `url` and the qualification the source gives it, such as a shortened preview version |
@@ -209,7 +209,7 @@ An author page can carry an explicitly delimited thesis citation even when the s
 
 The publications listed on one page share that source page, and on an author page they share the author. No translation, edition or work relation between them is asserted here, because the source establishes none. A relation of that kind needs review evidence and belongs in the reconciliation layer.
 
-Every value of the layer is rule-extracted from the source slice it is reported with, so `provenance` currently reports `regex` for each field. Model values and editor values do not enter it. A released field patch can later set `editor` on a single field, and the per-field map is shaped for that.
+Every value of the layer is rule-extracted from the source slice it is reported with, so `provenance` reports `regex` for each field. A released title patch sets `editor` on the title ([Pipeline](pipeline-architecture.md)). Model values do not enter the layer.
 
 Three review flags mark what the rules leave open. The rules behind them were revised on 2026-09-23 after an audit found most flags to be parser artifacts rather than conflicts in the source.
 
@@ -274,7 +274,7 @@ The Wiki publication layer stores the literal `creditLabel` beside the broad rol
 - `confirmed`: a source-bound statement decided by a person or confirmed by an exact deterministic rule.
 - `contested`: an open statement with competing interpretations and review history.
 
-Who decided is kept apart from what was stated. `pipeline/lib/producers.py` is a closed register of deciders by producer class (`llm-agent`, `person`, `rule`), and an unregistered decider fails the build. Only a `confirm` or `correct` by a person or a rule publishes a link, closes a claim or confirms an edition. A decision of an LLM agent, delegated ones included, stays in its decision file and in the review history as a proposal, attached to the subject as `proposedDecision`; `decisions.json` names each subject's producer class and state under `decisionStates` (operator principles of 2026-10-24).
+Who decided is kept apart from what was stated. `pipeline/lib/producers.py` is a closed register of deciders by producer class (`llm-agent`, `person`, `rule`), and an unregistered decider fails the build. Only a `confirm` or `correct` by a person or a rule publishes a link, closes a claim or confirms an edition. A decision of an LLM agent, delegated ones included, stays in its decision file and in the review history as a proposal, attached to the subject as `proposedDecision`; `decisions.json` names each subject's producer class and state under `decisionStates` (operator principles of 2026-10-24). Since the operator decision of 2026-12-18 the TEI for Stefan Zweig Digital is an exception. It carries links that two LLM agents agreed on, as proposals. They confirm nothing, and Gate 2 publishes none of them.
 
 A `klawiter:ContestedClaim` has a stable ID, subject/predicate, source evidence, interpretations, review actions, `claimStatus = contested` and `decisionStatus = open`. It remains in the final graph while the disputed relation is withheld. A recorded decision closes it without removing it. The claim then carries `claimStatus = resolved`, `decisionStatus = decided`, one `accepted` and the other interpretations `rejected`, the decision as a further review action with its date, and `klawiter:reviewNote` for what the decision leaves open. Only the accepted reading becomes a relation. The decision lives in `data/reconciliation/edition-modeling-decisions.json` as the `resolution` of the claim, so removing it restores the open claim.
 
@@ -286,7 +286,7 @@ The graphic novel `klawiter:edition/4916-2016-b` is the one open work binding. C
 
 Gate 2 separates candidates, decisions, claims and `publishable-links.json`. Location candidates, the SZD work index, and translator/publisher candidates are frozen inputs. The agent candidate stock uses a minimum occurrence threshold; absence from that stock is not evidence of absence from the bibliography.
 
-Only `confirm` and `correct` publish authority links. `reject` retains the negative decision. `unresolved` retains alternatives as an open claim. Superseding decisions preserve their predecessor. Stage 05 consumes the publishable layer, never promotes a candidate itself.
+Only `confirm` and `correct` publish authority links in the canonical data. `reject` retains the negative decision. `unresolved` retains alternatives as an open claim. Superseding decisions preserve their predecessor. Stage 05 consumes the publishable layer, never promotes a candidate itself.
 
 Place decisions follow four rules. A place that Wikidata models both as town and as municipality takes the principal item, the one carrying the English Wikipedia sitelink (Amsterdam, Tyresö). A place the source marks with a question mark receives no identity. A subject without a source occurrence and without a current record receives no decision. A string naming two distinct places (St. Petersburg, Hyderabad) is a homonym choice the compound-place rule does not reach, and deciding it needs source-external evidence the operator would have to admit, so these subjects stay open.
 
@@ -376,7 +376,7 @@ The dashboard counts the same units as the holdings map, Wiki content pages and 
 
 The time panel divides the units that meet all criteria except source and period by source and by the period of the recorded year. Units without a year form their own group, and each bar is a share of its source on one scale shared by all sources. The field route panel joins the field route to the units by Wiki page and registers one dimension per field with the TEI states as categories. It reads the origin of a pair from the field dimension of the holdings map. A pair counts as a lost value when a producer gave it a value and its TEI state is another value, no value or a page without a publication, and a gap that reaches no TEI value is no loss. The proposal panel registers the form of a unit's component, pair, fan, fork, tangle or the one large component. A print object takes the class of its component. A Wiki page whose targets lie in several components takes the most tangled class among them. That panel counts components, and no figure adds components, print objects and targets.
 
-A field-route pair counts as a lost value only where the TEI export could carry the value: a producer gave the value, and the TEI holds another value, no value on a page with publications, or no publication on an edition page. The export gives a publication only to a page with a publication layer, and an author page becomes a person there, so no publication on any other page function is an expected outcome with a state of its own. A literally equal TEI value reaches the export in one of two ways. The `biblStruct` built from the flat record carries the value with its producer in `@resp`, so an LLM value keeps `#app-llm`, or a publication of the layer gives the same value by rule. `fields.json` lists the first case per field as `teiLlm`. The proposal panel registers a second dimension with one category per component, in which a Wiki page belongs to every component of its targets. A component figure counts as active when it holds a unit of its own class that meets all other criteria, and the panel counts print objects and Wiki pages in the network, each in its own unit, with components given on demand.
+A field-route pair counts as a lost value only where the TEI export could carry the value: a producer gave the value, and the TEI holds another value, no value on a page with publications, or no publication on an edition page. The export gives publications to a page with a publication layer and one publication from the flat record to an edition page without a layer. An author page becomes a person there, with the publications its layer reads. No publication on any other page is an expected outcome with a state of its own. A literally equal TEI value reaches the export in one of two ways. The `biblStruct` built from the flat record carries the value with its producer in `@resp`, so an LLM value keeps `#app-llm`, or a publication of the layer gives the same value by rule. `fields.json` lists the first case per field as `teiLlm`. The proposal panel registers a second dimension with one category per component, in which a Wiki page belongs to every component of its targets. A component figure counts as active when it holds a unit of its own class that meets all other criteria, and the panel counts print objects and Wiki pages in the network, each in its own unit, with components given on demand.
 
 ### Groups of proposals and the explorer's views
 
@@ -391,13 +391,14 @@ The data hold one exact field mask and one period per observation, including an 
 
 ## Extraction quality, text coverage and schema contracts
 
-Three empirical measurement layers govern Wiki extraction quality and must stay distinct in reporting and decisions (distilled from the 2026-12-24 audits):
+Four measurements describe the quality of the Wiki extraction and stay distinct in reporting and decisions:
 
 | Layer | Executable / empirical artefact | What it measures | What it does not prove |
 |---|---|---|---|
 | Structural invariants | `pipeline/publication_audit.py`, `tests/test_record_invariants.py`, `tests/test_contradiction_fixes.py` | Internal contradictions across all publications (extent overruns, multi-volume bounds, source-conditioned empty imprints, place distinct from publisher) | Factual accuracy where no internal contradiction exists |
-| Source-text coverage | `pipeline/tei_coverage.py`, `tests/test_tei_coverage.py`, `.github/tei-coverage-baseline.json` | Share of source word characters mapped into structured TEI values vs intentionally unparsed full text partitioned across 14 deterministic domain categories (reprint lists, holdings, contents, notes, cross-references, headerless author-page entries, etc.) | Extraction error rate (intentionally unparsed prose is not a defect) |
+| Source-text coverage | `pipeline/lib/tei_coverage.py`, `tests/test_tei_coverage.py`, `.github/tei-coverage-baseline.json` | Share of source word characters mapped into structured TEI values vs intentionally unparsed full text partitioned across 14 deterministic domain categories (reprint lists, holdings, contents, notes, cross-references, author pages without a citation the rule reads, etc.). The largest category is `missed_contents_or_citations`, lines that look like contents or citations and were not read | Extraction error rate (intentionally unparsed prose is not a defect). The baseline is raised in the same change that moves the figure, so it guards against later loss and does not judge that change |
 | Double-blind agent sampling | [agent-audit.md](../snapshots/data-review-2026-12-24/agent-audit.md) (`snapshots/data-review-2026-12-24/agent-audit.json`) | Per-field wrong and missing rates with 95% Wilson confidence intervals on fresh, non-development pages, judged independently by two agents | Scholarly confirmation (agent verdicts remain proposals until human cross-check) |
+| Sample against two readings | `pipeline/gold_standard.py`, [report](../snapshots/gold-standard-2026-12-28/report.md) | Share of wrong and of missing values, weighted to the whole bibliography, from two LLM agent readings made without sight of the export | Scholarly correctness. Both readers are the same LLM, so an error they share stays hidden |
 
 RDF and SHACL validation likewise separates two distinct contract tiers registered in [data/schema/README.md](../data/schema/README.md):
 

@@ -20,7 +20,7 @@ For a second check, find the newspaper page in the [interview entry](https://chp
 
 ## Data and rights
 
-[Data and model](knowledge/data.md) owns the entity definitions, source scope and uncertainty contract. Only reviewed `confirm` or `correct` reconciliation decisions publish authority links. Decisions of LLM agents, delegated ones included, are proposals that stay as evidence with their producer named and publish nothing, because only a person or an exact deterministic rule confirms. Proposed and contested statements remain distinguishable, with source evidence and review history.
+[Data and model](knowledge/data.md) owns the entity definitions, source scope and uncertainty contract. Only reviewed `confirm` or `correct` reconciliation decisions publish authority links. Decisions of LLM agents, delegated ones included, are proposals that stay as evidence with their producer named, because only a person or an exact deterministic rule confirms. The TEI for Stefan Zweig Digital carries links that two agents agreed on, as proposals. Proposed and contested statements remain distinguishable, with source evidence and review history.
 
 | Location | Responsibility |
 |---|---|

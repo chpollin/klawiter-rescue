@@ -9,7 +9,7 @@ method:
 status: maintained
 language: en
 created: 2026-04-12
-updated: 2026-12-25
+updated: 2026-12-28
 template:
   name: Vorlage Index
   version: 0.4
@@ -139,6 +139,6 @@ Used in [Data and model](data.md#statement-states), [Governance](governance.md#o
 
 ### Proposed
 
-An unreviewed statement, or one decided by a Large Language Model (LLM) agent, including a decision taken under the operator's delegation. It may come from a rule, an LLM or a person, it may be shown with its passage and producer, and it publishes nothing and never overwrites a rule value.
+An unreviewed statement, or one decided by a Large Language Model (LLM) agent, including a decision taken under the operator's delegation. It may come from a rule, an LLM or a person, it may be shown with its passage and producer, and it never overwrites a rule value. It publishes nothing, except that the TEI for Stefan Zweig Digital carries links two agents agreed on ([Governance](governance.md#operator-principles), 2026-12-18).
 
 Used in [Data and model](data.md#statement-states), [Governance](governance.md#operator-principles).

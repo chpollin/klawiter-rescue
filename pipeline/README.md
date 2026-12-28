@@ -63,7 +63,7 @@ The output contains page counts, metrics with numerators and denominators, discr
 
 Run `uv run --locked python pipeline/export_joint_tei.py` after generating the Wiki projection, structured print JSON-LD and print claims. It writes `data/print/derived/tei/joint/klawiter-wiki-print.xml` and its checksummed manifest. The TEI corpus includes the Wiki content-page bibliography, the structured print bibliography and apparatus, and stand-off identity proposals with their original endpoints and status. It embeds the structured Wiki projection, print JSON-LD chunks and local claim inputs in recoverable gzip/base64 archives. The command checks the pinned P5 RELAX NG schema, local proposal pointers and archived input fingerprints before writing.
 
-The joint research corpus stays under the ignored print tree. For a staging candidate use the [Wiki-only SZD preflight](#local-szd-staging-preflight). [Scope and verification](../knowledge/tei-profile.md#local-joint-research-corpus)
+The joint research corpus stays under the ignored print tree. For the delivery to Stefan Zweig Digital use the [Wiki-only SZD preflight](#local-szd-preflight). [Scope and verification](../knowledge/tei-profile.md#local-joint-research-corpus)
 
 ## Local merge experiment
 
@@ -130,8 +130,8 @@ Run both commands after the pipeline finishes, including the field patch step. T
 
 Use the TEI and RDF/XML files of the same version. The check compares publication identifiers, title, place, publisher and date for each record, alongside SHACL and search text checks. A successful comparison does not test the live search index.
 
-## Local SZD staging preflight
+## Local SZD preflight
 
     uv run --locked python pipeline/szd_preflight.py
 
-The preflight builds the current Wiki-only TEI, checks its two schemas, PID and source invariants, and runs the local Stefan Zweig Digital data checker, German and English page transforms and the RDF transform. The evidence directory contains a single ingest file, `ingest/SZDKLA.xml`, and separate HTML, RDF and checksum reports. The default sibling checkouts are `SZD-split` and `ZIMLAB/szd`. Override them with `--szd` and `--www`. The report records the exact data-checker and presentation revisions used for the local transfer.
+The preflight builds the current Wiki-only TEI, checks its two schemas, PID and source invariants, and runs the local Stefan Zweig Digital data checker, German and English page transforms and the RDF transform. The evidence directory contains a single ingest file, `ingest/SZDKLA.xml`, and separate HTML, RDF and checksum reports. The default sibling checkouts are `SZD` and `ZIMLAB/szd`. Override them with `--szd` and `--www`. The report records the exact data-checker and presentation revisions used for the local transfer.

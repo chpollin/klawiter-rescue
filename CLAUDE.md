@@ -19,14 +19,14 @@ The LLM stage works exclusively as a gap filler. It must not overwrite existing 
 
 Candidates, decisions and published relations are separate layers:
 
-- `proposed` denotes a deterministic, unreviewed statement or the decision of an LLM agent.
+- `proposed` denotes an unreviewed statement of a rule, an LLM or a person, or the decision of an LLM agent.
 - `confirmed` denotes an exactly source-bound, reviewed statement.
 - `contested` denotes an open statement with a stable claim ID, source reference, competing interpretations and review history.
 - Only `confirm` and `correct` by a person or an exact deterministic rule produce `schema:sameAs` or another confirmed relation. `unresolved` produces an open claim.
 
 Contested statements remain visible in the final data model and in the interface. They must neither be discarded nor emitted as a confirmed relation.
 
-Only a person or an exact deterministic rule confirms, and a test fixture confirms nothing. A decision of an LLM agent, including one taken under the operator's delegation, is a proposal. It stays in its decision file as evidence with its producer named, publishes nothing and closes no claim. `pipeline/lib/producers.py` is the closed register of deciders and their producer classes. A decider absent from it fails the build, and whether a class confirms changes only with the operator principle in `knowledge/governance.md`, never in a decision file.
+Only a person or an exact deterministic rule confirms, and a test fixture confirms nothing. A decision of an LLM agent, including one taken under the operator's delegation, is a proposal. It stays in its decision file as evidence with its producer named, closes no claim and publishes nothing outside the TEI for Stefan Zweig Digital, which carries two-agent links as proposals (`knowledge/governance.md`, decision of 2026-12-18). `pipeline/lib/producers.py` is the closed register of deciders and their producer classes. A decider absent from it fails the build, and whether a class confirms changes only with the operator principle in `knowledge/governance.md`, never in a decision file.
 
 ## Production Run
 

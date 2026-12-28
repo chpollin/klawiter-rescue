@@ -25,24 +25,37 @@ template:
 
 Results that arrived from agents, sessions or research and still wait to be checked, integrated or rejected. Before using a point, check its source and its current target, integrate durable content into the responsible document, record the transition in a new entry below and remove the point. Accepted future work goes into [Plan](plan.md).
 
-Active next steps (D4 Wiki-only SZD delivery, operator-blocked):
+Next steps of the delivery to Stefan Zweig Digital ([Plan](plan.md#program-from-2026-10-30), D4):
 
-- Operator GAMS D4 steps ([Plan](plan.md#program-from-2026-10-30)): push/release `ZIMLAB/gams-www` `develop` `041254c` over Uni-VPN (required before `--readback` because `data/schema/szd-pilot-shapes.ttl` enforces typed `szdo:Person`/`szdo:Organisation` contributor blank nodes), ingest `SZD/data/Klawiter/SZDKLA.xml` (`8f8b95f6...`) into `o:szd.klawiter`, regenerate RDF in Cirilo, copy `SZD/gams/query/fulltext_search.sparql` into `query:szd.fulltext`, then run `pipeline/szd_preflight.py --readback` once live datastreams are updated.
-- Author-page searchability before releasing `041254c` (operator decision + `gams-www` fix, proposed requirement `R18`): `szd-TORDF.xsl` currently ignores empty `<author ref="#SZDKLA.<page>.person"/>` links to `<standOff>/<listPerson>` and maps `@role="author"` to `szd:partyInvolved`, leaving author-page contributions unsearchable by author name in SZD full-text search; decide whether to resolve `#SZDKLA.<page>.person` into `szdo:author` and `gams:textualContent` before pushing `041254c`.
+- The operator ingests the next file and copies the search query. A session then reads both back.
+- The search of Stefan Zweig Digital answers HTTP 500. Only the operators of GAMS can repair it, and until then no Klawiter hit can be seen.
+- Closing measurement on the sealed sample. `gold_standard.py` needs the part `sealed` and a comparison with a later export first ([Plan](plan.md#m1-ready-for-review)).
 
-Ready-to-implement code and QA backlog (surfaced by `curate review`, 2026-12-24; proposed requirements `R19`–`R20`):
+Code and tests (proposals, agents, 2026-12-24 and 2026-12-28; requirements `R19` and `R20`):
 
-- Switch `tests/test_audit_2026_12_24_fixes.py` and `tests/test_uncaptured_fixes.py` from local `stage02_rows` `pytest.skip` to `conftest.py`'s `source_rows` so `--require-test-inputs` cannot be bypassed.
-- Switch `pipeline/szd_pilot.py:_verify_fields` and `_rdf_ids(..., probe_credit=True)` credit checks from raw XML XPath to RDFLib graph traversal, and extend `szd_preflight.py` to bulk-check contributors and `szdo:language` across all manifestations.
-- Raise `tests/test_frontend_logic.py`'s 60-second subprocess timeout for `record_coverage.test.js`, sync `.github/baseline-metrics.json` with `data/output/quality-report.json` (ratcheting `publisher_equals_location` to `0`), update stale `SZD-split`/`ZIMLAB/szd` defaults in `acceptance.py`, `szd_preflight.py` and `szd_pilot.py`, and fix `AUTHORITY_DECISION_NOTE` in `docs/js/pages.js` (D3).
+- `tests/test_audit_2026_12_24_fixes.py` and `tests/test_uncaptured_fixes.py` skip through their own `stage02_rows` instead of `source_rows` of `conftest.py`, so `--require-test-inputs` does not reach them.
+- `pipeline/szd_pilot.py` reads fields and credits by XPath (`_verify_fields`, `_rdf_ids(..., probe_credit=True)`) instead of the graph. `szd_preflight.py` compares no contributors, authors or languages over all publications.
+- `szd_preflight.py` and the mutation suite do not read the identifier register. No check compares what an identifier denotes in two deliveries. Accepted when a check compares title, year and place per identifier with the delivered file and fails on an exchanged pair.
+- The authority links in the TEI name no producer, and the mark `uncertain` of a name is lost ([TEI profile](tei-profile.md#open)).
+- `.github/baseline-metrics.json` still has `publisher_equals_location: 2` and small differences in the entry types.
+- Known cases from the pages on *Die Welt von Gestern*, still wrong in the next file: `SZDKLA.4486.1` carries "3rd edition" and the introduction by Harry Zohn, which Klawiter gives for later editions. Klawiter names a translator for `844.6`, `884.1`, `1836.1`, `1914.1`, `2791.1` and `4135.1`, a publisher for `811.1` and an extent for `884.3`, `915.2`, `915.3`, `4135.1` and `4135.2`, none of which is recorded.
+- `AUTHORITY_DECISION_NOTE` in `docs/js/pages.js` is fixed text, which `tests/static_pages.test.js` pins.
+- `acceptance.py` still names Staging in the texts of its milestones, `export_tei.py` and `acceptance.py` call agent links "verified" in comments, `06_validate.py` reports a `languageCode` that is always 0.
 
-Operator decisions (non-blocking for D4):
+Decisions of the operator:
 
-- Adoption of proposed requirements `R18`–`R20` in [Specification](specification.md#szd-delivery-and-verification-stories-proposals-agent-2026-12-24).
-- Missing publication titles: human decision on the 29 untitled publications in `#titles` ([title review](../data/corrections/README.md#missing-publication-titles)).
-- Blind-audit human cross-check: 10-publication selection in [agent-audit.md](../snapshots/data-review-2026-12-24/agent-audit.md) (foreword host-book extents/credits on `SZDKLA.3224.1`/`SZDKLA.5293.1`, South Slavic language coding on `SZDKLA.1854.1`, flat multi-printing splitting on `SZDKLA.5528.1`).
-- Deferred TEI coverage data-model extensions (`4854c75`): impression bullets, multi-volume sub-entities, `relatedItem` for reviews/secondary literature, per-publication `originalTitle`, multiple online URLs and `@source` on `<resp>`.
-- Architecture questions (`Klawiter Curate Reviewer`, 2026-12-24): inline `@ref` on unconfirmed `#proposed` links in public `SZDKLA.xml`, lifecycle of the four frozen local research pilots in `data/schema/README.md`, and machine-readable `klawiter:` -> `szdo:`/`nachlass:` alignments plus linking `docs/vocab/curation.ttl`.
+- How producer and state of the agent links appear in the public TEI, or whether the links stay out.
+- Adoption of `R18` to `R20` in [Specification](specification.md#szd-delivery-and-verification-requirements-proposals-agent-2026-12-24). R18 is built.
+- The publications without a title ([title review](../data/corrections/README.md#missing-publication-titles)).
+- The four pages that only refer to another page and still have a record, and the language of publications on pages with several language categories ([report](../snapshots/publication-readings-2026-12-28/report.md)).
+- A human reading of the 10 publications in the [blind audit](../snapshots/data-review-2026-12-24/agent-audit.md) and of part of the gold sample.
+- Deferred extensions of the TEI model: impression bullets, multi-volume sub-entities, `relatedItem` for reviews and secondary literature, `originalTitle` per publication, several online addresses and `@source` on `<resp>`.
+- The four frozen local pilots in `data/schema/README.md`, and alignments of `klawiter:` with `szdo:` and `nachlass:`.
+
+Doubts about reports of 2026-12-28 (agent review), to be settled in the reports:
+
+- The [author-page report](../snapshots/author-page-rule-2026-12-28/report.md) draws from 891 pages without a publication and counts 911 pages that gained one. It does not say which pages the 891 leave out.
+- The [first measurement](../snapshots/gold-standard-2026-12-28/report.md) departs from its protocol. The coordinating agent settled the disagreements instead of the operator, and the intervals come from resampling instead of Wilson.
 
 Deferred (outside the 2026-12-18 Wiki-only SZD delivery):
 
@@ -56,6 +69,14 @@ Deferred (outside the 2026-12-18 Wiki-only SZD delivery):
 ## Entries
 
 The full wording of the condensed older entries stands in [Journal archive](journal-archive.md), which is read only when the ground of a decision is needed.
+
+### 2026-12-28 Knowledge curated against the project and by a fresh review
+
+- Trigger: operator instruction `/promptotyping curate`. Two kinds were carried out, a comparison with data and code by the main agent and a review by an LLM agent without the reasoning of the authors. Nothing was grounded in outside sources.
+- Found: status, plan and open points described the delivery before the release and ingest of 2026-12-28. Staging was still the route. The authors of the author pages counted as missing in the RDF, although they are there. The rule that agent decisions publish nothing contradicted the decision of 2026-12-18. The closing measurement cannot run with the present program. The authority links in the TEI name rules as producer, although agents proposed them.
+- Corrected: these statements in every document that repeats them, the figures in [Status](status.md), and the default path of three scripts, which read the retired worktree `SZD-split`. The checks `szd-check-data` and `harness-render`, red in the entry below for this reason, now pass and are skipped respectively.
+- Evidence: title, year, place, publisher and extent of all 5,054 delivered identifiers were compared with the next file. No identifier is missing, no year changed, and every larger change of a title completes a shortened one, so no identifier moved to another publication. `acceptance.py` passes 22 checks. The review findings used here were checked in the files.
+- Open: the points above under Open, among them everything that needs the operator.
 
 ### 2026-12-28 Readings corrected and the export prepared for delivery
 
@@ -104,7 +125,7 @@ The full wording of the condensed older entries stands in [Journal archive](jour
 ### 2026-12-24 — Promptotyping `distill` (quality layers, schema contracts and SZD delivery requirements)
 
 - Trigger: operator invocation of `/promptotyping curate and distill` following the 2026-12-24 contradiction audit, TEI coverage partition, two-agent blind audit, schema consolidation (`30edab9`) and `curate review` (`f502438`).
-- Target: [Data and model](data.md#extraction-quality-text-coverage-and-schema-contracts), [Specification](specification.md#szd-delivery-and-verification-stories-proposals-agent-2026-12-24), [CLAUDE.md](../CLAUDE.md).
+- Target: [Data and model](data.md#extraction-quality-text-coverage-and-schema-contracts), [Specification](specification.md#szd-delivery-and-verification-requirements-proposals-agent-2026-12-24), [CLAUDE.md](../CLAUDE.md).
 - Result: distilled the three distinct extraction-quality measurement layers (corpus-wide structural invariants, 14-category source-text coverage partition, and double-blind two-agent sampling as proposals) and the two SHACL contract tiers (three active production contracts vs four frozen local research pilots) into `data.md`. Distilled three proposed scholar-/operator-centred requirements (`R18` author-page `<standOff>` discovery in SZD, `R19` unified RDFLib preflight/read-back contract for `041254c`+, and `R20` fail-closed regression suite without silent skips or timeouts) with observable acceptance criteria into `specification.md`. Routed `CLAUDE.md` to `data/schema/README.md` so future sessions separate active contracts from frozen pilots immediately.
 - Evidence: mechanical link and anchor check across `knowledge/` (`0` broken links in declarative docs and recent journal entries) and `git diff --check`. Open: operator adoption of proposed requirements `R18`–`R20`.
 
@@ -152,7 +173,7 @@ The full wording of the condensed older entries stands in [Journal archive](jour
   - 2026-12-19: The reader loads an overview before the full dataset and shows publication title evidence, a local review desk lists the missing titles, and the preflight detects stale values.
   - 2026-12-24: The parser defects of the audit, the contradictions and the uncaptured source text were fixed with real-record tests and a coverage ratchet, the ontology, the RDF stylesheet and the search query were aligned, and the final `SZDKLA.xml` was built in a fresh clone and pushed to the data repository.
 - Not carried out: `p14_gate.py` leak check (local print data absent on this machine), GitLab `gams-www` remote fetch (replaced per `testing.md` by live served `https://gams.uni-graz.at/szd/szd-*.xsl`, which matched local `e2b13a5` content), and live GAMS ingest/search read-back (awaits operator D4 steps). Grounding against external web URLs/DOIs (`curate ground`).
-- Evidence: `3db6252` and `5bd3885` (titles, hosts and extents), `97c65a0` and `0f6be53` (search merge and test gaps), `44d100b` (contradictions), `4854c75` (coverage), `714b0d8` (blind audit), `949eea4` (parser remediation). In the `SZD` data repository `ab451ca5`, `21da2dd`, `0c791927`, `2d36f52b`, `cdd600e2` and `65befa5f`, in `gams-www` `bb9c6ee`, `e2b13a5` and `041254c`, in `ZIMLAB/szd` `2d95106`. Delivered files by sha256: `0f1ea485a0b0998b686efe2873c115e7b824f99062d5257d1376ddd799f68954` (18 December), `bffc6b779d83f537e4e837c5813cbb08fe99436c5bfbddb350c069ac3223798a` (first build of 24 December), `8f8b95f63ed933576ccaad0b837af5fba417fa524066a06638b2470e78540d0e` (final). The check tables stand in [Status](status.md#earlier-wiki-only-szd-deliveries-18-and-23-december-2026).
+- Evidence: `3db6252` and `5bd3885` (titles, hosts and extents), `97c65a0` and `0f6be53` (search merge and test gaps), `44d100b` (contradictions), `4854c75` (coverage), `714b0d8` (blind audit), `949eea4` (parser remediation). In the `SZD` data repository `ab451ca5`, `21da2dd`, `0c791927`, `2d36f52b`, `cdd600e2` and `65befa5f`, in `gams-www` `bb9c6ee`, `e2b13a5` and `041254c`, in `ZIMLAB/szd` `2d95106`. Delivered files by sha256: `0f1ea485a0b0998b686efe2873c115e7b824f99062d5257d1376ddd799f68954` (18 December), `bffc6b779d83f537e4e837c5813cbb08fe99436c5bfbddb350c069ac3223798a` (first build of 24 December), `8f8b95f63ed933576ccaad0b837af5fba417fa524066a06638b2470e78540d0e` (final). The check tables stood in Status and are kept in Git (`status.md` before 2026-12-28).
 
 ### 2026-12-23 Search of the published reader
 

@@ -9,7 +9,7 @@ method:
 status: draft
 language: en
 created: 2026-10-24
-updated: 2026-12-25
+updated: 2026-12-28
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 template:
@@ -49,7 +49,7 @@ The project overview in the operator's vault (`Projects/szd/Project Overview Kla
 
 ### G3 Editors of Stefan Zweig Digital
 
-They take over Klawiter as an object of its own (`o:szd.klawiter`) and link it to their curated work index, which is linked and never extended ([Merged bibliography](print-wiki-merge.md#principles)). Under the operator decisions of 2026-10-30 and 2026-12-18, the delivery format is TEI XML in the profile of [TEI profile](tei-profile.md) with its `szd-TORDF.xsl` search RDF projection alongside canonical JSON-LD, carrying work links with evidence and state and a frozen edition identifier register (`SZDKLA.<page>.<n>`) for the Wiki-only delivery while the merged-bibliography group identifier waits for M2. The data architecture note in the operator's vault adds reconciliation at publication level through `#entry=<id>&pub=<n>`, explicit contribution roles and an Expression level for translations reprinted across editions. The Gate 1 ratification of 2026-07-19, recorded in the vault log of the research coordination (`Projects/Forschungsleitstelle/Forschungsleitstelle Log.md`), names that level as a third depth decision through `schema:translationOfWork`, which `pipeline/lib/editions.py` can emit once a work-binding resolution is confirmed by a person (0 emitted currently with `decidedEditionClaims: 0`). The repository knowledge does not record it yet.
+They take over Klawiter as an object of its own (`o:szd.klawiter`) and link it to their curated work index, which is linked and never extended ([Merged bibliography](print-wiki-merge.md#principles)). Under the operator decisions of 2026-10-30 and 2026-12-18, the delivery format is TEI XML in the profile of [TEI profile](tei-profile.md) with its `szd-TORDF.xsl` search RDF projection alongside canonical JSON-LD, carrying work links with evidence and state and a frozen edition identifier register (`SZDKLA.<page>.<n>`) for the Wiki-only delivery while the merged-bibliography group identifier waits for M2. The data architecture note in the operator's vault adds reconciliation at publication level through `#entry=<id>&pub=<n>`, explicit contribution roles and an Expression level for translations reprinted across editions. The Gate 1 ratification of 2026-07-19, recorded in the vault log of the research coordination (`Projects/Forschungsleitstelle/Forschungsleitstelle Log.md`), names that level as a third depth decision through `schema:translationOfWork`, which `pipeline/lib/editions.py` can emit once a work-binding resolution is confirmed by a person. None is confirmed so far.
 
 ### G4 The antiquarian trade and librarians
 
@@ -290,7 +290,7 @@ Source is [Frontend architecture](frontend-architecture.md#export). The batch ex
 
 - A work link shows its evidence, state and producer.
 - The single-entry JSON-LD carries contested claims and review actions as nodes of their own.
-- The agreed sample object (entry, three sources, claim, group) rebuilds deterministically and passes a staging ingest.
+- The agreed sample object (entry, three sources, claim, group) rebuilds deterministically and passes the local preflight.
 
 Sources are steps 8 and 10 and the section Merged bibliography and delivery of [Merged bibliography](print-wiki-merge.md#merged-bibliography-and-delivery), and [Frontend architecture](frontend-architecture.md#export). The existing title matches to the work index are untyped and are superseded there. The sample object is agreed with Stefan Zweig Digital, and its publication waits for the operator ([Plan](plan.md#m2-merged-and-accepted), Delivery).
 
@@ -350,7 +350,7 @@ Each requirement names an observable check and the sources that carry it. The ch
 | R15 | A message with consequences names its object and stays until its cause is resolved, and a load failure differs visibly from a clean holding. | `smoke.mjs` (status error, live region); load states of the data-quality page | [Card workbench](design.md#workbench-decisions); [Frontend architecture](frontend-architecture.md) | T6, T20 |
 | R16 | The local sitemap is Overview, Records and Documentation. Documentation joins the Data and About pages, help is a dialog, the imprint stands in the footer, and old addresses redirect. | redirect and view checks in `routing_guard.test.js` and `records_view.test.js` | operator decision of 2026-10-24 ([Governance](governance.md#operator-principles)); [Plan](plan.md#m1-ready-for-review), record desk, increment 1 | T9, T17 |
 | R17 | A person's decision on a wiki value reaches every canonical artifact as a patch with the producer person. | end-to-end replay of one released patch, not built | [Governance](governance.md#acceptance-matrix), Canonical curation; [Plan](plan.md#release-backlog-of-the-wiki-edition) | T18 |
-| R18 | Author-page contributions in `o:szd.klawiter` are findable by their author's name in Stefan Zweig Digital full-text and author search, for example those of page 1818. `szd-TORDF.xsl` resolves `#SZDKLA.<page>.person` into `szdo:author` and `gams:textualContent` (proposal, agent, 2026-12-24). | `szd_preflight.py` verifies author-page names across the corpus; not built (`szd-TORDF.xsl` currently ignores empty `<author ref="#SZDKLA.<page>.person"/>` links into `<standOff>/<listPerson>`) | [TEI profile](tei-profile.md#local-szd-preflight); `curate review` 2026-12-24 | SZD delivery |
+| R18 | Author-page contributions in `o:szd.klawiter` are findable by their author's name in Stefan Zweig Digital full-text and author search, for example those of page 1818. `szd-TORDF.xsl` resolves `#SZDKLA.<page>.person` into `szdo:author` and `gams:textualContent` (proposal, agent, 2026-12-24). | `szd_preflight.py` verifies author-page names across the corpus; built in `szd-TORDF.xsl` and in production since 2026-12-28. The check over all names in `szd_preflight.py` is not built, and the search itself answers HTTP 500, so no hit has been seen | [TEI profile](tei-profile.md#local-szd-preflight); `curate review` 2026-12-24 | SZD delivery |
 | R19 | `pipeline/szd_preflight.py` and `--readback` validate the same RDFLib contract (`szdo:Person`/`szdo:Organisation` blank nodes, contributors and `szdo:language` across all manifestations) that deployed `szd-TORDF.xsl` (`041254c` or later) emits, so that a green local preflight guarantees the read-back without XPath failures that depend on the serialization (proposal, agent, 2026-12-24). | `--readback` passes on the live GAMS `RDF` after ingest; `szd_preflight.py` checks `title`, `pubPlace`, `publisher`, `dateOfPublication` over all manifestations and SHACL; bulk contributor/language comparison and RDFLib refactor of `szd_pilot.py:_verify_fields` not built | [Testing](testing.md#szd-read-back); [data/schema/README.md](../data/schema/README.md) | SZD delivery |
 | R20 | Every extraction and TEI coverage regression test fails closed under `--require-test-inputs` / `CI=true` without silent skips or load-induced subprocess timeouts, also where intermediates or the full TEI are absent (proposal, agent, 2026-12-24). | all stage-02 regression tests consume `source_rows` of `conftest.py`, full-corpus TEI coverage runs as part of the delivery check, and `record_coverage.test.js` completes inside `pytest -q --require-test-inputs`; `tests/test_test_inputs.py`; open fixes on `test_audit_2026_12_24_fixes.py`, `test_uncaptured_fixes.py`, `test_tei_coverage.py` and `test_frontend_logic.py` | [Testing](testing.md#check-commands); `curate review` 2026-12-24 | Pipeline QA |
 
@@ -364,7 +364,7 @@ The draft trials compare work-level discovery, direct edition lookup and access 
 - A person query for the identified translator in entry 212 reaches the credited publication. The local curation view reaches the exact Wiki wording and shows the independent print candidates.
 - A query for the *Angst* production reaches the production credits and the performed adaptation. The cases of an adaptation text and a review exercise the target distinction.
 
-For each trial, record the route, the object actually reached, the scope of its displayed fields and any query that gives a misleading or incomplete result. Test the data and navigation before asking the operator to choose research-facing priorities. The trials are a proposal for acceptance, with the local output and GAMS Staging checked as separate environments. [Plan](plan.md#open-decisions-and-dependencies)
+For each trial, record the route, the object actually reached, the scope of its displayed fields and any query that gives a misleading or incomplete result. Test the data and navigation before asking the operator to choose research-facing priorities. The trials are a proposal for acceptance, with the local output and the production site checked as separate environments. [Plan](plan.md#open-decisions-and-dependencies)
 
 <a id="szd-delivery-and-verification-stories-proposals-agent-2026-12-24"></a>
 
@@ -372,7 +372,7 @@ For each trial, record the route, the object actually reached, the scope of its 
 
 Distilled from the 2026-12-24 SZD delivery preflight, schema consolidation and `curate review`; open for operator adoption:
 
-- R18, author-page discovery. The contributions listed on an author page appear in the full-text search and the author search of Stefan Zweig Digital under the name of their author.
+- R18, author-page discovery. The contributions listed on an author page appear in the full-text search and the author search of Stefan Zweig Digital under the name of their author. The RDF holds the names since 2026-12-28.
 - R19, one contract for preflight and read-back. The local preflight, the `--readback` check after the ingest and the deployed `szd-TORDF.xsl` enforce the same explicit RDFLib contract.
 - R20, fail-closed regression suite. Extraction and coverage regression tests fail when their inputs are absent and complete without a timeout under normal CPU load.
 

@@ -12,7 +12,7 @@ language: en
 version: 1.1
 tags: [pipeline, reproducibility, provenance]
 created: 2026-03-29
-updated: 2026-12-24
+updated: 2026-12-28
 authors: [Christopher Pollin]
 template:
   name: Vorlage Architecture
@@ -108,13 +108,16 @@ Stage 05 binds [released publication titles](../data/corrections/README.md#missi
 
 ## Downstream delivery and audit modules
 
-Outside the core stages `01`–`06` of `run_pipeline.py`, the active Wiki-only Stefan Zweig Digital delivery and quality-assurance chain consists of five standalone modules documented in [pipeline/README.md](../pipeline/README.md), [TEI profile](tei-profile.md) and [Testing](testing.md):
+Outside the core stages `01`–`06` of `run_pipeline.py`, the active Wiki-only Stefan Zweig Digital delivery and quality-assurance chain consists of six standalone modules documented in [pipeline/README.md](../pipeline/README.md), [TEI profile](tei-profile.md) and [Testing](testing.md):
 
 - `pipeline/export_tei.py`: projects the canonical Wiki data and frozen `SZDKLA.<page>.<n>` register (`data/provenance/szd-edition-ids.json`) into `data/output/tei/klawiter-all.xml`.
 - `pipeline/lib/tei_coverage.py`: measures exact word-character coverage of `<standOff>/<quote>` via `@source` segments and `string-range()` pointers, partitions uncovered lines into 14 deterministic domain categories and guards `.github/tei-coverage-baseline.json` (`tests/test_tei_coverage.py`).
 - `pipeline/publication_audit.py`: audits publication records corpus-wide for structural contradictions (contents pagination exceeding extent, duplicate edition/note strings, place-equals-publisher collisions, empty imprints and missing titles).
 - `pipeline/acceptance.py`: verifies the TEI export over all content pages against recomputed canonical expectations, `klawiter-tei.rng`, pinned `tei_all` and `pipeline/tei_mutations.py`.
-- `pipeline/szd_preflight.py`: builds a Wiki-only `SZDKLA.xml` delivery candidate, validates it against the SZD data gate, DE/EN HTML renders, `szd-TORDF.xsl` RDF projection and `data/schema/szd-pilot-shapes.ttl`, and runs public GAMS read-back checks.
+- `pipeline/szd_preflight.py`: builds a Wiki-only `SZDKLA.xml` delivery candidate, validates it against the SZD data gate, DE/EN HTML renders, `szd-TORDF.xsl` RDF projection and `data/schema/szd-pilot-shapes.ttl`, and compares saved GAMS datastreams with the TEI (`--readback`).
+- `pipeline/gold_standard.py`: draws samples, writes source packets without extracted values and compares two independent readings with the export or the publication layer.
+
+Inside stage 05, `pipeline/lib/citations.py` reads the plain citations on author pages, from which `lib/publications.py` makes publications.
 
 ## Repeatability
 

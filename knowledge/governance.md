@@ -9,7 +9,7 @@ method:
 status: maintained
 language: en
 created: 2026-07-18
-updated: 2026-12-24
+updated: 2026-12-28
 related: [status, plan, data, specification, testing, journal, INDEX]
 ---
 
@@ -108,7 +108,7 @@ Outward steps
 Decided under these principles by the main instance on 2026-10-24, revisable, each reported to the operator:
 
 - No rule class confirms automatically in this phase. The frozen samples cannot carry the per-class estimate the decision rule needs, so the thresholds stay unset and every confirmation is a person's.
-- Decisions of LLM agents, including those of the main instance under the operator's delegation, are proposals in both strands. Their records stay as evidence with the producer named, and they produce no `confirmed` state and no `schema:sameAs`.
+- Decisions of LLM agents, including those of the main instance under the operator's delegation, are proposals in both strands. Their records stay as evidence with the producer named, and they produce no `confirmed` state and no `schema:sameAs`. The decision of 2026-12-18 below lets the TEI for Stefan Zweig Digital carry two-agent links as proposals.
 - The Git history keeps the print quotations removed on 2026-10-24, because rewriting it would remove nothing from forks or caches and would break cited commits; they belong to the rights clarification.
 - Until a second person reviews, the field figure is reported as acceptance by one reviewer after inspection.
 - The blind supplement leaves the field route of the concordance below forty claims in every volume, and no third draw is made in this phase, because no class confirms automatically. A pre-sized third draw becomes necessary only when the operator sets a threshold.
@@ -129,8 +129,13 @@ Decided by the operator on 2026-11-29 („ja zu beiden Entscheidungen“), after
 Decided by the operator on 2026-12-18 for the Wiki-only Stefan Zweig Digital delivery:
 
 - Prepare a Wiki-only Stefan Zweig Digital delivery without a human verification round; the print strand and the Wiki/print merge are deferred.
-- Use parallel multi-agent audits and two-agent consensus for authority links (`two-agent-consensus` registered as `llm-agent` in `pipeline/lib/producers.py`), emitting `@ref` and `sameWorkAs` in the TEI export while keeping provenance honest (`0` `#confirmed` statements; Gate 2 `publishable-links.json` remains `0`).
-- Freeze the `SZDKLA.<page>.<n>` edition register in `data/provenance/szd-edition-ids.json` as the Wiki-only Stefan Zweig Digital delivery register. An assigned identifier never changes. Publications found later take the next number of their page (`pipeline/export_tei.py --register-new-ids`), first on 2026-12-28 under the consent of that day to extend the secondary literature.
+- Use parallel multi-agent audits and two-agent consensus for authority links (`two-agent-consensus` registered as `llm-agent` in `pipeline/lib/producers.py`), emitting `@ref` and `sameWorkAs` in the TEI export as proposals (no `#confirmed` statement, and Gate 2 `publishable-links.json` stays empty). In the TEI these links do not name their producer yet ([TEI profile](tei-profile.md#open)).
+- Freeze the `SZDKLA.<page>.<n>` edition register in `data/provenance/szd-edition-ids.json` as the Wiki-only Stefan Zweig Digital delivery register. An assigned identifier is never given to another key. A key consists of page, year and order within the year, so a changed reading could move a key to another publication, and no check in the pipeline compares the content behind an identifier. For the file of 28 December the comparison was made by hand ([Status](status.md#checks-of-the-next-file)). Publications found later take the next number of their page (`pipeline/export_tei.py --register-new-ids`), first on 2026-12-28 under the consent of that day to extend the secondary literature.
+
+Decided by the operator on 2026-12-28:
+
+- GAMS Staging is out of use. Everything is tested locally and ingested directly into production.
+- The scholarly acceptance by experts is not awaited. The data are published as not yet verified, and their quality is argued from deterministic checks, independent agent readings and a measured sample.
 
 ## What the operator accepts
 
@@ -145,7 +150,7 @@ The goal of [Merged bibliography](print-wiki-merge.md) is the criterion of done.
 | Research tasks for the trial | naming the research tasks the merged bibliography must support, with Stefan Zweig Digital; [Specification](specification.md) proposes them | any time |
 | Rights in the print volumes | settling with the rights holder whether print-derived structure and values, including the unpublished Addendum II, may be published | before delivery |
 | Print as a source of values | deciding whether print becomes an admitted source of values or the merged bibliography stays a concordance | after the rights decision |
-| Delivery shape | the format is decided, TEI in the profile of [TEI profile](tei-profile.md), with a RELAX NG schema (operator for Stefan Zweig Digital, 2026-10-30); still to agree is the profile on one sample object (entry, three sources, claim, group) | after the review of the profile |
+| Delivery shape | the format is decided, TEI in the profile of [TEI profile](tei-profile.md), with a RELAX NG schema (operator for Stefan Zweig Digital, 2026-10-30); in use for the Wiki-only delivery since 2026-12-18; still to agree is the profile on one sample object with print sources (entry, three sources, claim, group) | after the review of the profile |
 | Citation identifiers | deciding with a domain expert whether groups carry the print address and the 1965 number as citable aliases ([Project](project.md), How the bibliography is cited) | any time |
 | Decisions under the principles | reading the list under Operator principles and objecting where a decision should be taken otherwise | standing |
 

@@ -9,71 +9,94 @@ method:
 status: maintained
 language: en
 created: 2026-09-05
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Current project status
 
-The Wiki bibliography has been public on Stefan Zweig Digital since the operator's direct production ingest of 2026-12-19. A newer delivery file waits for its ingest, and three things on the server are open. The file, the read-back and the open points stand in the next section, the order of the operator's steps in [Plan](plan.md) under D4. The print strand, Wiki/print merge and human verification round are deferred under the operator decision of 2026-12-18 ([Governance](governance.md#operator-principles)).
+The Wiki bibliography is public on Stefan Zweig Digital as `o:szd.klawiter`, with a German and an English page, searchable data (RDF) and the TEI. The file in production is the delivery of 24 December 2026. A newer file with more publications and corrected values is checked and waits for its ingest by the operator. No person has checked the data yet, and every value is marked as not reviewed or as a proposal. The print strand, the merge of wiki and print and the human verification round are deferred under the operator decision of 2026-12-18 ([Governance](governance.md#operator-principles)).
 
 This snapshot records the current verified evidence and its limits. [Plan](plan.md) owns milestones, [Governance](governance.md) owns acceptance, and [Journal](journal.md) records the chronological work and open findings.
 
-## Wiki-only SZD delivery on 24 December 2026
+## Delivery to Stefan Zweig Digital
 
-The delivery file is older than the data of this repository, which since 2026-12-28 also hold the publications on the pages of secondary literature by author ([report](../snapshots/author-page-rule-2026-12-28/report.md)) and the corrections after the first measurement ([report](../snapshots/publication-readings-2026-12-28/report.md)). The figures below describe the delivery.
+| | In production since 28 December 2026 | Next file, waiting for ingest |
+|---|---|---|
+| Source state of this repository | `949eea4` | `f8421e8` |
+| SHA-256 of `SZDKLA.xml` (LF) | `8f8b95f63ed933576ccaad0b837af5fba417fa524066a06638b2470e78540d0e` | `b27417d6b9fce52117b9456aa7358071e10a00fc7591867f3d86307be0bcf36b` |
+| Commit in `SZD` (`data/Klawiter/SZDKLA.xml`) | `65befa5f` | `cd6d950f` |
+| Publications | 5,054 | 6,919, all 5,054 earlier identifiers kept |
+| Publications without a title | 29 | 29 |
+| RDF triples built by `szd-TORDF.xsl` | 48,851 on 24 December, before the stylesheet was corrected | 70,335 |
+| Source text a value points to | 39.4 % | 44.5 % |
 
-The delivery file is `SZD/data/Klawiter/SZDKLA.xml` on `master` (`65befa5f`, pushed to `origin/master`), exported in a fresh clone from `949eea4` with `sha256: 8f8b95f63ed933576ccaad0b837af5fba417fa524066a06638b2470e78540d0e` in its LF form. It keeps all 5,054 `SZDKLA.<page>.<n>` identifiers unchanged against the 23 December delivery (`d99771d3...`), incorporating both the contradiction/coverage fixes (350 changed publications in `4854c75`) and five blind-audit parser fixes (41 further changed publications in `949eea4`: 29 places, 20 credits, 3 extents, 2 analytic/monogr titles, 2 languages, 2 notes and 1 publisher). The 29 publications that remain without a title wait for a person's decision in the local [title review](../data/corrections/README.md#missing-publication-titles).
+The new publications are the plain citations on the pages of secondary literature by author ([report](../snapshots/author-page-rule-2026-12-28/report.md)). The corrected values follow the kinds of errors that the first measurement named ([report](../snapshots/publication-readings-2026-12-28/report.md)).
 
-| Check on 24 December | Result |
+The RDF in production comes from the `szd-TORDF.xsl` released on 28 December and has the same triples as the local build with that stylesheet (`SZD/knowledge/plan.md`, Production ingest). It names the authors of the author pages. The query `query:szd.fulltext` does not include the bibliography yet, and the search of Stefan Zweig Digital answers HTTP 500 because of a fault in GAMS. What the operator does next stands in [Plan](plan.md) under D4.
+
+### Checks of the next file
+
+| Check on 28 December | Result |
 |---|---|
-| Fresh-clone full pipeline and `CLAUDE.md` suite | passed: `test_source_inventory.py` green, `1,267` regular tests collected (`1,256` passed, `7` print-only skips, `3` xfail, and `1` `record_coverage.test.js` wrapper timing out at 60s under pytest load and passing `3/3` individually via `node --test`), `171` semantic tests, Ruff lint and format (`185` files), `verify_committed_evidence.py` |
-| `pipeline/szd_preflight.py` in a fresh clone (`949eea4`) | passed: 18 TEI checks including pinned `tei_all` 4.12.0, SZD data gate (`0` findings), DE and EN HTML renders (`SZDKLA.212.1`), RDF with 5,054 manifestations and 48,851 triples (`shacl: conforms` with typed `szdo:Person`/`szdo:Organisation` blank nodes, emitted under XSLT prefix `szd:`) |
-| Delivered TEI authority links and review states (`SZDKLA.xml`) | `7,403` external `@ref` links (`pubPlace`: 6,168; `persName`: 700; `publisher`: 534; `orgName`: 1), `58` `sameWorkAs`, `6,245` `describes`, `1,117` `seeAlso`; review states `#proposed`: 7,022, `#not-reviewed`: 97,690, `#contested`: 17, `#confirmed`: 0 (Gate 2 `publishable-links.json`: 0 confirmed links) |
-| `SZD/scripts/check_data.py` on the placed file | exit 0, 0 unexpected, 0 findings on `SZDKLA.xml` (checks `@ref`/`@target`; `<relation passive>` `sameWorkAs` links are outside `check_data.py`) |
-| `SZD/ontology/validate.py` and `local-test-build/test/tordf.strict.mjs` | passed: `SZDO` v2.1.0 / `nachlass:` v0.3.0 with 0 errors, strict OWL 2 DL profile + OWL 2 RL closure over RiC-O 1.0/LRM-ER/CRM axioms, 21/21 TBox+ABox Competency Questions; 6 non-Klawiter SZD RDF files byte-identical to `e2b13a5` |
-| TEI source-text coverage baseline (`.github/tei-coverage-baseline.json`) | `39.44%` covered (`1,548,549 / 3,926,202` word chars); `60.56%` uncovered partitioned across 14 deterministic domain categories (`tests/test_tei_coverage.py`) |
-| Independent two-agent blind audit (`snapshots/data-review-2026-12-24/agent-audit.md`) | agent review on 50 fresh publications (388 pages excluded): `98.29%` agreement (Cohen's kappa `0.958`); adjusted for six blind-packet lookup omissions (`<analytic>/<textLang>` and secondary `<imprint>` already present in TEI/RDF), pre-fix TEI rates across 6 core fields were `1.67%` wrong (`5/300`, 95% Wilson CI `0.71–3.84%`), `1.67%` missing (`5/300`), `3.33%` combined (`10/300`, 95% CI `1.82–6.03%`); five confirmed defects subsequently fixed in `949eea4`; proposals only, not human confirmed |
-| Public GAMS state (`o:szd.klawiter`, `query:szd.fulltext`, live search) | awaits operator D4 steps (`SZDKLA.xml` ingest, RDF regeneration, `QUERY` update); GAMS HTTP 500 is an existing platform issue left aside per operator |
+| Regular and semantic test suite, Ruff lint and format, `verify_committed_evidence.py` | passed |
+| Leak check of `p14_gate.py` (`check_leaks`), with the print data present | passed |
+| `pipeline/szd_preflight.py` against clean checkouts of `SZD` `1b4534e2` and `gams-www` `4045671` | passed: 18 TEI checks including the full TEI P5 schema, the data check of `SZD`, a German and an English page, RDF with 6,919 manifestations that conforms to its shapes |
+| Unit and page tests and `check_data.py` in `SZD` with the file in place | passed |
+| Title, year, place, publisher and extent of the 5,054 earlier identifiers, compared with the file in production | none missing, no year changed, larger changes of a title only complete a shortened one |
+| `pipeline/acceptance.py` | 22 checks passed, `harness-render` skipped, because no saved rendering of the pages lies in the `SZD` checkout. The page tests above cover it |
 
-The preflight ran against `SZD@cdd600e2` and `ZIMLAB/gams-www@041254c` (which adds typed `szd:Person`/`szd:Organisation` blank nodes and maps `cmn` to ISO 639-2 `chi` on top of the stylesheets matching live GAMS `e2b13a5`). The leak check of `p14_gate.py` was not performed because local print data are absent on this machine.
+### Links and review states in the next file
 
-## Earlier Wiki-only SZD deliveries (18 and 23 December 2026)
+| | Count |
+|---|---:|
+| External `@ref` on places / persons / publishers / organisations | 7,745 / 714 / 593 / 1 |
+| `sameWorkAs` / `describes` / `seeAlso` | 58 / 8,110 / 1,102 |
+| `#not-reviewed` / `#proposed` / `#contested` / `#confirmed` | 114,458 / 9,826 / 18 / 0 |
+| Values filled by the language model (`#app-llm`) | 28, of which 26 places and 2 extents |
 
-The initial Wiki-only delivery candidate of 18 December (`0f1ea485...`, ingested directly to production on 19 December) and the intermediate delivery of 23 December (`d99771d3...`, adding 15 titles and dropping 18 review/excerpt hosts and six extents) are superseded by the 24 December delivery above. Their detailed check tables, hashes and server diagnostics (the older `szd-TORDF.xsl` fallback RDF and missing `FROM <o:szd.klawiter>` in production `query:szd.fulltext`) are preserved in [Journal](journal.md).
+## What is known about the correctness
 
-## Current Wiki corpus metrics (24 December 2026)
+- The [first measurement](../snapshots/gold-standard-2026-12-28/report.md) compared the file in production with two readings of 200 pages by LLM agents. About 0.8 % of the recorded values are wrong or belong to another publication (interval 0.2 to 1.6 %), and about 8 % of the values the source gives for a recorded publication are missing or incomplete (5 to 11 %).
+- For the next file the only comparison is with readings that were in view while it was corrected ([report](../snapshots/publication-readings-2026-12-28/report.md)). It shows progress and is no measurement. The closing measurement on 150 pages that were kept unread is still to be made and runs once.
+- The [blind audit of 24 December](../snapshots/data-review-2026-12-24/agent-audit.md) on 50 publications is an agent review as well.
+- All readers were LLM agents, so a misreading they share stays invisible. No figure here is a scholarly validation.
 
-Figures below come from the regenerated production artifacts (`data/output/quality-report.json`, `data/output/editions/manifest.json`, `data/output/reconciliation/manifest.json` and `docs/data/klawiter.json`) after the 2026-12-16 through 2026-12-24 Wiki extraction, contradiction, coverage and blind-audit fixes.
+## Current Wiki corpus metrics
+
+Figures of the production run of 28 December (`f8421e8`), from the artifacts named in the table.
 
 | Population | Current count | Source artifact |
 |---|---:|---|
 | Current source pages / canonical records | 6,725 / 6,725 | [quality-report.json](../data/output/quality-report.json), [census-report.json](../data/output/census-report.json) |
-| Redirects / non-redirect frontend records | 1,538 / 5,187 | [quality-report.json](../data/output/quality-report.json) (`_meta.redirectCount` in `docs/data/klawiter.json`: 1,536 main-namespace targets) |
+| Redirects / non-redirect frontend records | 1,538 / 5,187 | [quality-report.json](../data/output/quality-report.json) |
+| Alternative titles that lead to an entry | 1,598 | `_meta.redirectCount` in [klawiter.json](../docs/data/klawiter.json), redirects and page labels that differ from the title read |
 | Content bibliography entries (namespace 0) | 4,758 | [quality-report.json](../data/output/quality-report.json), [klawiter.json](../docs/data/klawiter.json) |
-| Gate 1 works / editions / annotations | 463 / 2,130 / 2,130 (1 candidate work, 3 moved IDs) | [editions/manifest.json](../data/output/editions/manifest.json), `data/output/editions/id-mapping.json` |
+| Gate 1 works / editions / annotations | 463 / 2,130 / 2,130 (1 candidate work, 3 moved IDs) | [editions/manifest.json](../data/output/editions/manifest.json) |
 | Confirmed / contested editions (Gate 1) | 0 / 1 | [editions/manifest.json](../data/output/editions/manifest.json) |
 | Prioritized edition / reconciliation review cases | 373 / 946 | [editions/manifest.json](../data/output/editions/manifest.json), [reconciliation/manifest.json](../data/output/reconciliation/manifest.json) |
 | Publishable location / work / agent links (Gate 2) | 0 / 0 / 0 | [reconciliation/manifest.json](../data/output/reconciliation/manifest.json) |
 | Proposed / contested reconciliation decisions | 481 / 17 (0 confirmed) | [reconciliation/manifest.json](../data/output/reconciliation/manifest.json) |
 | Open authority / source-revision / edition claims | 17 / 10 / 1 | [reconciliation/manifest.json](../data/output/reconciliation/manifest.json) |
-| Pages / publications / contributions in publication layer | 1,714 / 3,381 / 15,302 (171 review flags) | `_meta.publicationCoverage` in [klawiter.json](../docs/data/klawiter.json) |
+| Pages / publications / contributions in the publication layer | 2,625 / 5,246 / 16,069 (502 review flags) | `_meta.publicationCoverage` in [klawiter.json](../docs/data/klawiter.json) |
 | Translation statements / print address citations | 3,007 (181 pages) / 177 (29 pages) | `_meta` in [klawiter.json](../docs/data/klawiter.json) |
+
+The TEI holds more publications than the layer, because an edition page without a layer gives one publication from its flat record ([TEI profile](tei-profile.md#state-of-the-export)).
 
 | Flat main-namespace field (4,758 content entries) | Populated | Coverage |
 |---|---:|---:|
 | Title (`name`) | 4,757 | 100.0% |
-| Year (`datePublished`) | 4,415 | 92.8% |
+| Year (`datePublished`) | 4,412 | 92.7% |
 | Language (`inLanguage`) | 4,560 | 95.8% |
-| Place (`locationCreated`) | 3,691 | 77.6% |
-| Publisher (`publisher`) | 1,950 | 41.0% |
-| Numbered extent (`numberOfPages`) | 1,613 | 33.9% |
-| Translator (`translator`) | 1,577 | 33.1% |
+| Place (`locationCreated`) | 3,893 | 81.8% |
+| Publisher (`publisher`) | 2,036 | 42.8% |
+| Numbered extent (`numberOfPages`) | 1,606 | 33.8% |
+| Translator (`translator`) | 1,603 | 33.7% |
 
 Known source limits remain unchanged:
 
 - Four current pages lack text in the delivered dump; only page 2979 is bibliographic. Eight current pages are published from the compiler's last revision before a Redirect-fixer overwrite (`data/reconciliation/source-revision-decisions.json`). Deleted wiki titles absent from the current page table are excluded from version 1.0 ([Governance](governance.md#release-scope)).
 - Two unresolved `See`-references (pages 679 and 7232) name titles no current page carries and stay open.
-- Flat field coverage is not extraction recall or scholarly accuracy; flat fields left empty where no rule binds them to the described publication are gaps by rule ([Data](data.md)). Note that `quality-report.json` counts ISO `inLanguage` (4,560) and still carries a stale `languageCode: 0` key in `06_validate.py`, while `docs/data/klawiter.json` `_meta.fieldCoverage.language` counts the human label (`4,561`).
+- Flat field coverage is not extraction recall or scholarly accuracy; flat fields left empty where no rule binds them to the described publication are gaps by rule ([Data](data.md)). `quality-report.json` counts ISO `inLanguage` (4,560) and still lists a key `languageCode` that is always 0, while `docs/data/klawiter.json` `_meta.fieldCoverage.language` counts the human label (`4,561`).
 
 ## Deferred strands (print, merge and local explorer)
 

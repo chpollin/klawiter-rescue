@@ -80,11 +80,11 @@ MUTATION_PAGES = (
     1818,
     4145,
 )
-# D3 reads the SZD work tree of the branch gams-www-split beside this repository.
-SZD_SPLIT = ROOT.parent / "SZD-split"
+# D3 reads the checkout of the SZD data repository beside this repository.
+SZD_TREE = ROOT.parent / "SZD"
 SZD_HOLDING = "data/Klawiter/"
-SZD_KLA = SZD_SPLIT / SZD_HOLDING / "SZDKLA.xml"
-SNAPSHOTS = SZD_SPLIT / "local-test-build" / "build-snap"
+SZD_KLA = SZD_TREE / SZD_HOLDING / "SZDKLA.xml"
+SNAPSHOTS = SZD_TREE / "local-test-build" / "build-snap"
 HARNESS_PAGE = "szd-klawiter"
 RANGE = re.compile(r"#string-range\(//\*\[@xml:id='([^']+)'\],(\d+),(\d+)\)")
 
@@ -1926,9 +1926,9 @@ def _szd_check_data(c: Check, export_sha: str) -> None:
     it runs over all of data/ and only findings in data/Klawiter/ count here. It
     is loaded by path because the SZD scripts run as plain files.
     """
-    if not (SZD_SPLIT / "scripts" / "check_data.py").is_file():
+    if not (SZD_TREE / "scripts" / "check_data.py").is_file():
         c.d["status"] = "skipped"
-        c.d["note"] = f"No SZD work tree at {SZD_SPLIT}."
+        c.d["note"] = f"No SZD work tree at {SZD_TREE}."
         return
     if not SZD_KLA.is_file():
         c.fail(None, "data/Klawiter/SZDKLA.xml is missing from the SZD work tree")
@@ -1937,13 +1937,13 @@ def _szd_check_data(c: Check, export_sha: str) -> None:
     else:
         c.ok()
     spec = importlib.util.spec_from_file_location(
-        "szd_check_data", SZD_SPLIT / "scripts" / "check_data.py"
+        "szd_check_data", SZD_TREE / "scripts" / "check_data.py"
     )
     cd = importlib.util.module_from_spec(spec)
     # its dataclasses resolve their string annotations through sys.modules
     sys.modules[spec.name] = cd
     spec.loader.exec_module(cd)
-    report = cd.check(cd.working_tree_files(SZD_SPLIT))
+    report = cd.check(cd.working_tree_files(SZD_TREE))
     unexpected = report.unexpected()
     own = [f for f in unexpected if f.file.startswith(SZD_HOLDING)]
     for f in own:
