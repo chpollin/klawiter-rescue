@@ -537,6 +537,16 @@ def test_new_publications_take_the_next_number_and_keep_the_old_ones() -> None:
     }
 
 
+def test_a_registered_identifier_without_a_publication_is_reported() -> None:
+    root = export_tei.build([212])
+    held = {el.get(XML_ID) for el in root.iter(f"{TEI}biblStruct")}
+    frozen = {name: name for name in held}
+    assert export_tei.lost_identifiers(root, frozen) == []
+    assert export_tei.lost_identifiers(root, frozen | {"x": "SZDKLA.586.1"}) == [
+        "SZDKLA.586.1"
+    ]
+
+
 def test_schema_parts_hold_every_item_and_show_a_late_fault(kinds, monkeypatch) -> None:
     monkeypatch.setattr(acceptance, "PART_ITEMS", 2)
     doc = copy.deepcopy(kinds)

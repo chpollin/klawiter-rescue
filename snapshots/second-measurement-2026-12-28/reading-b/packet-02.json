@@ -1,0 +1,69 @@
+[
+ {"page": "1340", "items": [
+  {"kind": "record", "title": ["Wanxia", "T"], "year": ["2000", 1], "place": [["Beijing", 1]], "translator": [["Yan Zhu", 1]], "language": ["Chinese", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "292", "items": [
+  {"kind": "record", "title": ["Vierundzwanzig Stunden aus dem Leben einer Frau und vier andere Erzählungen", 3], "year": ["1969", 1], "place": [["Zürich", 1]], "publisher": [["Diogenes Verlag", 1]], "edition": ["1st edition", 3], "pages": ["287/(1)p.", 3], "language": ["German", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "1448", "items": [
+  {"kind": "record", "title": ["Tragedija brez ljudi", "T"], "year": ["1999", 1], "place": [["Ljubljana", 1]], "translator": [["Evald Flisar", 1]], "language": ["Slovenian", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "6862", "items": [
+  {"kind": "record", "title": ["Nietzsche: essai", 3], "year": ["2004", 1], "place": [["Paris", 1]], "publisher": [["Éditions Stock", 1]], "translator": [["Alzir Hella", 3], ["Olivier Bournac", 3]], "pages": ["151/(2)p.", 3], "language": ["French", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "6056", "items": [
+  {"kind": "record", "title": ["Priyatamesu", 3], "year": ["1957", 1], "place": [["Barrackpur", 1]], "publisher": [["Sabita Dasgupta", 1]], "translator": [["Shantiranjan Bandy-Opadhyay", 3]], "edition": ["2nd ed.", 3], "language": ["Bengali", "C"], "unsure": []},
+  {"kind": "record", "title": ["Priyatameshu", 7], "year": ["1960", 5], "place": [["Calcutta", 5]], "publisher": [["Triveni Prakashan", 5]], "translator": [["Shantiranjan Banerji", 7]], "language": ["Bengali", "C"], "unsure": []}
+ ], "note": "Pages stand as '?p.' and are left out."},
+ {"page": "302", "items": [
+  {"kind": "record", "title": ["Amerigo. Die Geschichte eines historischen Irrtums", 3], "year": ["1944", 1], "place": [["Stockholm", 1]], "publisher": [["Bermann-Fischer Verlag", 1]], "pages": ["132p.", 3], "language": ["German", "C"], "unsure": []},
+  {"kind": "record", "title": ["Amerigo. Die Geschichte eines historischen Irrtums", 21], "year": ["1954", 19], "place": [["Frankfurt am Main", 19]], "publisher": [["S. Fischer Verlag", 19]], "edition": ["1st edition", 23], "pages": ["78/(1)p.", 21], "language": ["German", "C"], "unsure": []},
+  {"kind": "record", "title": ["Amerigo. Die Geschichte eines historischen Irrtums", 31], "year": ["1981", 29], "place": [["Frankfurt am Main", 29]], "publisher": [["Fischer Taschenbuch Verlag", 29]], "language": ["German", "C"], "unsure": []},
+  {"kind": "record", "title": ["Amerigo. Die Geschichte eines historischen Irrtums", 35], "year": ["1989", 33], "place": [["Frankfurt am Main", 33]], "publisher": [["Fischer Taschenbuch Verlag", 33]], "edition": ["1st edition", 37], "pages": ["109/(1)p.", 35], "language": ["German", "C"], "unsure": []},
+  {"kind": "record", "title": ["Amerigo. Die Geschichte eines historischen Irrtums", 66], "year": ["1990", 64], "place": [["Leipzig", 64]], "publisher": [["Insel Verlag", 64]], "language": ["German", "C"], "unsure": []},
+  {"kind": "record", "title": ["Amerigo. Die Geschichte eines historischen Irrtums", 70], "year": ["1990", 68], "place": [["Frankfurt am Main", 68]], "publisher": [["S. Fischer Verlag", 68]], "language": ["German", "C"], "unsure": []},
+  {"kind": "record", "title": ["Amerigo. Geschichte eines historischen Irrtums", 74], "year": ["1993", 72], "place": [["Frankfurt am Main", 72], ["Hameln", 72]], "publisher": [["Fischer Taschenbuch Verlag", 72], ["Verlag CW Niemeyer", 72]], "language": ["German", "C"], "unsure": []},
+  {"kind": "record", "title": ["Amerigo", 78], "year": ["1959", 78], "place": [["Groningen", 78]], "publisher": [["Wolters Verlg", 78]], "editor": [["J. Karsten", 78], ["J. H. Schouten", 78]], "edition": ["8th edition", 78], "language": ["German", "C"], "unsure": []},
+  {"kind": "record", "title": ["Der freie Blick in die Welt", 80], "year": ["2005", 80], "place": [["Frankfurt am Main", 80]], "publisher": [["Fischer Taschenbuch", 80]], "language": ["German", "C"], "unsure": ["editor"]},
+  {"kind": "record", "title": ["Der freie Blick in die Welt", 82], "year": ["2010", 82], "place": [["Frankfurt am Main", 82]], "publisher": [["Fischer Taschenbuch Verlag", 82]], "editor": [["Sascha Michel", 82]], "language": ["German", "C"], "unsure": []},
+  {"kind": "record", "title": ["Amerigo. Wie Amerika zu seinem Namen kam", 106], "year": ["2014", 104], "place": [["Berlin", 104]], "publisher": [["Aureon Verlag", 104]], "language": ["German", "C"], "unsure": []}
+ ], "note": "Numbered excerpts and the sound recording under its own header are taken as records. Line 80 says 'Selected by Wolfgang Kloft', not 'Edited by'."},
+ {"page": "2092", "items": [
+  {"kind": "record", "title": ["Marginalia. Randbemerkungen zur Geschichte und Kultur des Schachspieles. Band I: 65 Jahre Schachnovelle", 3], "year": ["2007", 1], "place": [["Berlin", 1]], "publisher": [["Emanuel Lasker Gesellschaft", 1]], "editor": [["Susanna Poldauf", 3], ["Andreas Saremba", 3]], "pages": ["67p.", 3], "language": ["German", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "2631", "items": [
+  {"kind": "record", "title": ["Arnold Zweig und Stefan Zweig in der Zwischenkriegszeit. Publizistisches Engagement, Beziehungsgeschichte und literaturwissenschaftliche Rezeption bis in das 21. Jahrhundert", 3], "year": ["2018", 1], "place": [["Berlin", 1]], "publisher": [["Peter Lang GmbH Internationaler Verlag der Wissenschaften", 1]], "pages": ["473/(2)p.", 3], "language": ["German", "C"], "unsure": ["editor"]},
+  {"kind": "record", "title": ["'Der Kaufmann und der Künstler' Walther Rathenau und Stefan Zweig", 67], "year": ["2014", 67], "place": [["Berlin", 67]], "publisher": [["De Gruyter Verlag", 67]], "editor": [["Sven Brömsel", 67], ["Patrick Kuppers", 67], ["Clemens Reichhold", 67]], "pages": ["330p.", 67], "language": ["German", "C"], "unsure": ["pages"]},
+  {"kind": "record", "title": ["'Er war kein Kerl ersten Ranges'. Zweig'sche Rathenau-Bilder und -Unfälle", 69], "year": ["2015", 69], "place": [["Leipzig", 69]], "publisher": [["AVA [Akademische Verlagsanstalt GmbH]", 69]], "language": ["German", "C"], "unsure": []},
+  {"kind": "record", "title": ["'Ein Wort von Ihnen, dessen Haltung so eindeutig bestimmt ist...' Der Internationalist Stefan Zweig und der Zionist Arnold Zweig", 71], "year": ["2017", 71], "place": [["Würzburg", 71]], "language": ["German", "C"], "unsure": []},
+  {"kind": "record", "title": ["Zwei Psychologen und ihre Freundschaft: Stefan Zweig und Sigmund Freud", 73], "year": ["2012", 73], "place": [["Würzburg", 73]], "language": ["German", "C"], "unsure": []}
+ ], "note": "[1] names editors of the series only (von der Lühe, Hart), left out. [2] 330p. is the extent of the volume the article stands in."},
+ {"page": "7002", "items": [], "note": "Mere reference."},
+ {"page": "3363", "items": [
+  {"kind": "record", "title": ["Nachwort", 1], "year": ["1957", 1], "language": ["German", "C"], "unsure": []}
+ ], "note": "Line 2 names a second afterword [1964] in another volume; without header or number only the first is a record."},
+ {"page": "2891", "items": [
+  {"kind": "record", "title": ["Die Geschichte der Pauline Fourès", 1], "year": ["2013", 1], "language": ["German", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "5889", "items": [], "note": "Mere reference."},
+ {"page": "5725", "items": [], "note": "Mere reference."},
+ {"page": "6557", "items": [
+  {"kind": "record", "title": ["Stefan Zweig und die Welt von gestern", 3], "year": ["1951", 1], "place": [["Jena", 1]], "publisher": [["Universität Jena, Philosophische Fakultät", 1]], "pages": ["124 leaves", 3], "language": ["German", "C"], "unsure": ["publisher"]}
+ ], "note": "Thesis; the header names university and faculty in the place of a publisher."},
+ {"page": "3137", "items": [
+  {"kind": "record", "title": ["İnsanlık tarihinde yıldızın parladıği anlar. On dört tarihsel minyatür", 3], "year": ["2014", 1], "place": [["İstanbul", 1]], "publisher": [["Everest Yayınları", 1]], "translator": [["Ahmet Arpad", 3]], "pages": ["304p.", 3], "language": ["Turkish", "C"], "unsure": ["edition"]}
+ ], "note": "'2nd edition, 2017' is a further edition without own publisher, place or pages; not taken as the edition of 2014."},
+ {"page": "3489", "items": [
+  {"kind": "record", "title": ["Brazilia. Ē chōpa tou mellontos", 3], "year": ["1955", 1], "place": [["Athēna", 1]], "publisher": [["Ekdoseis Nees", 1]], "translator": [["V. Rodopoulos", 3]], "pages": ["207p.", 3], "language": ["Greek", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "6630", "items": [
+  {"kind": "record", "title": ["Vier Jahre später", 1], "year": ["2017", 1], "place": [["Rio de Janeiro", 1]], "translator": [["Manuel von Rahden", 1]], "language": ["German", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "1288", "items": [
+  {"kind": "record", "title": ["Jimo", "T"], "year": ["2000", 1], "place": [["Beijing", 1]], "translator": [["Yan Zhu", 1]], "language": ["Chinese", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "2423", "items": [
+  {"kind": "record", "title": ["Mémoires: Quand Stefan Zweig fuyait une Europe tragique. La réédition du Monde d'hier montre les insouciances et les inquiétudes d'une génération bouleversée par la guerre", 1], "year": ["1993", 1], "place": [["Lausanne", 1]], "language": ["French", "C"], "unsure": []}
+ ], "note": ""},
+ {"page": "4702", "items": [], "note": "Film."}
+]

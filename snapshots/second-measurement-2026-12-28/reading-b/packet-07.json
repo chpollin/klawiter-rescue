@@ -1,0 +1,743 @@
+[
+ {
+  "page": "2536",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig. \"Ich habe das Bedürfnis nach Freunden\". Erzählungen, Essays und unbekannte Texte",
+     3
+    ],
+    "year": [
+     "2013",
+     1
+    ],
+    "place": [
+     [
+      "Wien",
+      1
+     ],
+     [
+      "Graz",
+      1
+     ],
+     [
+      "Klagenfurt",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "Styria Premium in der Verlagsgruppe Styria GmbH & Co.",
+      1
+     ]
+    ],
+    "editor": [
+     [
+      "Klemens Renoldner",
+      3
+     ],
+     [
+      "Elisabeth Fritz",
+      3
+     ]
+    ],
+    "pages": [
+     "520/(1)p.",
+     3
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "unsure": [
+     "editor"
+    ]
+   }
+  ],
+  "note": "Elisabeth Fritz is named as assisting the editor."
+ },
+ {
+  "page": "4637",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Iltibās al-aḥāsīs: riwāyah",
+     3
+    ],
+    "year": [
+     "2017",
+     1
+    ],
+    "place": [
+     [
+      "al-Dār al-Bayḍāʾ",
+      1
+     ],
+     [
+      "Bayrūt",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "al-Markaz al-Thaqāfī al-ʿArabī",
+      1
+     ]
+    ],
+    "translator": [
+     [
+      "Muḥammad Binʿabbūd",
+      3
+     ]
+    ],
+    "edition": [
+     "1st edition",
+     3
+    ],
+    "pages": [
+     "142p.",
+     3
+    ],
+    "language": [
+     "Arabic",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "4451",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Asʾilah khaṭīrah ḥawla \"Junūn al-ḥubb\": Hal shawwahat al-Hilāl Stīfān Zfāyj?",
+     1
+    ],
+    "year": [
+     "2010",
+     1
+    ],
+    "place": [
+     [
+      "Menlo Park, CA",
+      1
+     ]
+    ],
+    "language": [
+     "Arabic",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": "Lines 11 and 13 are the reviewed books, not listed."
+ },
+ {
+  "page": "1195",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Zuozhe de hua",
+     1
+    ],
+    "year": [
+     "1998",
+     3
+    ],
+    "place": [
+     [
+      "Taiyuan",
+      3
+     ],
+     [
+      "Xián",
+      3
+     ]
+    ],
+    "unsure": [
+     "language"
+    ]
+   }
+  ],
+  "note": "Three forewords under one title in one edition, read as one record. Language is not stated for this text."
+ },
+ {
+  "page": "5617",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Palabras junto al féretro de Sigmund Freud (Discurso pronunciado el 26 de septiembre de 1939 en el Crematorio de Londres)",
+     1
+    ],
+    "year": [
+     "1942",
+     3
+    ],
+    "place": [
+     [
+      "Buenos Aires",
+      3
+     ]
+    ],
+    "translator": [
+     [
+      "Alfredo Cahn",
+      3
+     ]
+    ],
+    "language": [
+     "Spanish",
+     "C"
+    ],
+    "unsure": [
+     "title"
+    ]
+   }
+  ],
+  "note": "In the first volume named the text is entitled 'Ante la tumba de Sigmund Freud'."
+ },
+ {
+  "page": "6681",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Freud: The Man and the Cause",
+     3
+    ],
+    "year": [
+     "1980",
+     1
+    ],
+    "place": [
+     [
+      "New York",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "Random House",
+      1
+     ]
+    ],
+    "pages": [
+     "652p.",
+     3
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "7361",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Alles Reine was wir spenden ...",
+     1
+    ],
+    "year": [
+     "1974",
+     1
+    ],
+    "place": [
+     [
+      "Stuttgart",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "Deutsche Verlags-Anstalt",
+      1
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "3925",
+  "items": [],
+  "note": "Exhibition. The prospectus is named only as a See reference."
+ },
+ {
+  "page": "2159",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Plauderei mit Stefan Zweig. Der meistübersetzte deutschsprachige Dichter über seine englische Eindrücke. Maria Stuart, der nächste Roman. Vortragsreise durch Amerika im Herbst",
+     1
+    ],
+    "year": [
+     "1934",
+     1
+    ],
+    "place": [
+     [
+      "Wien",
+      1
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "789",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Fantasticheskaia noch'. Novelly, legendy",
+     3
+    ],
+    "year": [
+     "2008",
+     1
+    ],
+    "place": [
+     [
+      "Moskva",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "Izdatel'stvo \"EKSMO\"",
+      1
+     ]
+    ],
+    "translator": [
+     [
+      "S. Fridliand",
+      7
+     ],
+     [
+      "P. BernshteĬn",
+      8
+     ],
+     [
+      "N. Kasatkina",
+      11
+     ],
+     [
+      "I. Mandel'shtam",
+      13
+     ],
+     [
+      "D. M. Gorfinkel'",
+      14
+     ],
+     [
+      "L. Volfson",
+      16
+     ],
+     [
+      "G. Eremenko",
+      18
+     ],
+     [
+      "V. Toper",
+      19
+     ],
+     [
+      "I. Tatarinova",
+      21
+     ],
+     [
+      "V. Efanova",
+      22
+     ]
+    ],
+    "pages": [
+     "638/(1)p.",
+     3
+    ],
+    "language": [
+     "Russian",
+     "C"
+    ],
+    "unsure": [
+     "translator"
+    ]
+   }
+  ],
+  "note": "Translators are named only with the single stories in the contents, none for the volume as a whole."
+ },
+ {
+  "page": "7615",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Mendel il bibliofilo",
+     1
+    ],
+    "year": [
+     "1938",
+     1
+    ],
+    "place": [
+     [
+      "Milano",
+      1
+     ]
+    ],
+    "translator": [
+     [
+      "Liliana Scalero",
+      1
+     ]
+    ],
+    "language": [
+     "Italian",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "6932",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Im Schnee (1901)",
+     1
+    ],
+    "year": [
+     "2018",
+     1
+    ],
+    "place": [
+     [
+      "Berlin",
+      1
+     ],
+     [
+      "Boston",
+      1
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": "No headers or numbers, so only the publication described first is recorded; the page names further ones. Further texts in lines 3 to 23."
+ },
+ {
+  "page": "6632",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Quatre ans après",
+     1
+    ],
+    "year": [
+     "2017",
+     1
+    ],
+    "place": [
+     [
+      "Rio de Janeiro",
+      1
+     ]
+    ],
+    "translator": [
+     [
+      "Pedro de Souza",
+      1
+     ]
+    ],
+    "language": [
+     "French",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "7014",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Forschungsliteratur",
+     1
+    ],
+    "year": [
+     "2018",
+     1
+    ],
+    "place": [
+     [
+      "Berlin",
+      1
+     ],
+     [
+      "Boston",
+      1
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": "No headers or numbers, so only the publication described first is recorded; the page names further ones. Further texts in lines 5 and 14; the bracketed numbers are sections of the texts."
+ },
+ {
+  "page": "3181",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Never Hesitate!",
+     1
+    ],
+    "year": [
+     "1941",
+     1
+    ],
+    "place": [
+     [
+      "Pleasantville, NY",
+      1
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "later",
+    "year": [
+     "1941",
+     3
+    ],
+    "place": [
+     [
+      "London",
+      3
+     ]
+    ],
+    "unsure": []
+   }
+  ],
+  "note": "London issue of the same journal read as later. Translations not listed."
+ },
+ {
+  "page": "7060",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Verwirrung der Gefühle. Die Erzählungen, Band II, 1913-1926",
+     3
+    ],
+    "year": [
+     "2019",
+     1
+    ],
+    "place": [
+     [
+      "Wien",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "Paul Zsolnay Verlag",
+      1
+     ]
+    ],
+    "editor": [
+     [
+      "Elisabeth Erdem",
+      3
+     ],
+     [
+      "Klemens Renoldner",
+      3
+     ]
+    ],
+    "pages": [
+     "832p.",
+     3
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "4031",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Musik- und Literatur-Autographen aus der Sammlung von Stefan Zweig in der British Library",
+     1
+    ],
+    "year": [
+     "1986",
+     1
+    ],
+    "place": [
+     [
+      "Frankfurt am Main",
+      1
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": "No headers or numbers, so only the publication described first is recorded; the page names further ones. Further texts in lines 3, 5, 7."
+ },
+ {
+  "page": "623",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Qimiao de yiye",
+     1
+    ],
+    "year": [
+     "2000",
+     3
+    ],
+    "place": [
+     [
+      "Yanji",
+      3
+     ]
+    ],
+    "language": [
+     "Chinese",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "5674",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Ocaso de un corazón",
+     1
+    ],
+    "year": [
+     "1958",
+     1
+    ],
+    "place": [
+     [
+      "Barcelona",
+      1
+     ],
+     [
+      "Madrid",
+      1
+     ]
+    ],
+    "translator": [
+     [
+      "J. Ferran Mayoral",
+      1
+     ]
+    ],
+    "language": [
+     "Spanish",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "1508",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Odkritje Eldorado. J. A. Suter, Kalifornija, Januarja 1848",
+     "T"
+    ],
+    "year": [
+     "2004",
+     1
+    ],
+    "place": [
+     [
+      "Celovec",
+      1
+     ]
+    ],
+    "translator": [
+     [
+      "Stanko Jarc",
+      1
+     ]
+    ],
+    "language": [
+     "Slovenian",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ }
+]

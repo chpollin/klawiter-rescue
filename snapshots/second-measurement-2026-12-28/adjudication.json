@@ -1,0 +1,248 @@
+[
+ {
+  "id": "SZDKLA.4019.1",
+  "field": "year",
+  "verdict": "wrong",
+  "reason": "1932 is the date of the manuscript, the text was printed in 2016"
+ },
+ {
+  "id": "SZDKLA.4920.1",
+  "field": "place",
+  "verdict": "wrong",
+  "reason": "Missionary Skills is the English name of the website, the place is Kuwait"
+ },
+ {
+  "id": "SZDKLA.5734.1",
+  "field": "translator",
+  "verdict": "wrong",
+  "reason": "He translated the novel the advertisement is about, not the advertisement"
+ },
+ {
+  "id": "SZDKLA.5734.1",
+  "field": "pages",
+  "verdict": "wrong",
+  "reason": "Extent of the advertised novel, the advertisement has 3 pages"
+ },
+ {
+  "id": "SZDKLA.5188.1",
+  "field": "editor",
+  "verdict": "wrong",
+  "reason": "Zweig edited the Emil named in the contents, not this volume"
+ },
+ {
+  "id": "SZDKLA.141.1",
+  "field": "translator",
+  "verdict": "debatable",
+  "reason": "Translators of single works in the volumes, the readers name none for the set"
+ },
+ {
+  "id": "SZDKLA.4433.1",
+  "field": "translator",
+  "verdict": "debatable",
+  "reason": "Two of the three translated other texts of the same volume"
+ },
+ {
+  "id": "SZDKLA.30.10",
+  "field": "edition",
+  "verdict": "debatable",
+  "reason": "The source has \"New edition\" and a list of printings that starts with the first"
+ },
+ {
+  "id": "SZDKLA.26.6",
+  "field": "edition",
+  "verdict": "debatable",
+  "reason": "The source has \"New edition\" and a list of printings that starts with the first"
+ },
+ {
+  "id": "SZDKLA.1195.1",
+  "field": "language",
+  "verdict": "debatable",
+  "reason": "Chinese is right, but the source says it of the related entries only"
+ },
+ {
+  "id": "SZDKLA.2215.2",
+  "field": "publisher",
+  "verdict": "debatable",
+  "reason": "A journal in the position of the publisher"
+ },
+ {
+  "id": "SZDKLA.472.1",
+  "field": "title",
+  "verdict": "debatable",
+  "reason": "The page title without the misprint of the text"
+ },
+ {
+  "id": "SZDKLA.7326.1",
+  "field": "place",
+  "verdict": "correct",
+  "reason": "Praha is the vocabulary form of Prague"
+ },
+ {
+  "id": "SZDKLA.2873.1",
+  "field": "edition",
+  "verdict": "correct",
+  "reason": "The source has \"lst\" with a letter for the digit"
+ },
+ {
+  "id": "SZDKLA.1705.25",
+  "field": "title",
+  "verdict": "correct",
+  "reason": "The program paired the first text of the page with another one, this title stands in line 53"
+ },
+ {
+  "id": "SZDKLA.1705.25",
+  "field": "editor",
+  "verdict": "empty",
+  "reason": "The editors belong to the volume in line 1, which has no record"
+ },
+ {
+  "id": "SZDKLA.7014.1",
+  "field": "title",
+  "verdict": "correct",
+  "reason": "The program paired the first text of the page with the second, this title stands in line 5"
+ },
+ {
+  "id": "SZDKLA.794.1",
+  "field": "translator",
+  "verdict": "empty",
+  "reason": "Zweig is named only by the category, the text names no translator"
+ },
+ {
+  "id": "SZDKLA.6413.1",
+  "field": "translator",
+  "verdict": "empty",
+  "reason": "Zweig is named only by the category, the text names no translator"
+ },
+ {
+  "id": "SZDKLA.3262.1",
+  "field": "translator",
+  "verdict": "missing",
+  "reason": "Named in the title of the reprint"
+ },
+ {
+  "id": "SZDKLA.3262.1",
+  "field": "language",
+  "verdict": "missing",
+  "reason": "Named in the title of the reprint, one reader took it"
+ },
+ {
+  "id": "SZDKLA.141.1",
+  "field": "pages",
+  "verdict": "missing",
+  "reason": "4 vols., one reader took it"
+ },
+ {
+  "id": "SZDKLA.5202.1",
+  "field": "translator",
+  "verdict": "incomplete",
+  "reason": "The translator of the foreword is missing"
+ },
+ {
+  "id": "SZDKLA.1501.1",
+  "field": "place",
+  "verdict": "missing",
+  "reason": "In the brackets after the collection"
+ },
+ {
+  "id": "SZDKLA.1508.1",
+  "field": "place",
+  "verdict": "missing",
+  "reason": "In the brackets after the collection"
+ },
+ {
+  "id": "SZDKLA.5535.1",
+  "field": "place",
+  "verdict": "missing",
+  "reason": "In the brackets after the collection"
+ },
+ {
+  "id": "SZDKLA.5535.1",
+  "field": "translator",
+  "verdict": "missing",
+  "reason": "In the brackets after the pages"
+ },
+ {
+  "id": "SZDKLA.472.1",
+  "field": "place",
+  "verdict": "missing",
+  "reason": "In the brackets after the collection"
+ },
+ {
+  "id": "SZDKLA.7326.1",
+  "field": "editor",
+  "verdict": "missing",
+  "reason": "Two editors named with the occasion"
+ },
+ {
+  "id": "SZDKLA.1967.1",
+  "field": "language",
+  "verdict": "missing",
+  "reason": "Heading of the group on a page with two languages"
+ },
+ {
+  "id": "SZDKLA.2131.1",
+  "field": "place",
+  "verdict": "missing",
+  "reason": "Only in the name of the university"
+ },
+ {
+  "id": "SZDKLA.2131.1",
+  "field": "pages",
+  "verdict": "missing",
+  "reason": "Extent in leaves"
+ },
+ {
+  "id": "SZDKLA.6557.1",
+  "field": "pages",
+  "verdict": "missing",
+  "reason": "Extent in leaves"
+ },
+ {
+  "id": "SZDKLA.4920.1",
+  "field": "publisher",
+  "verdict": "missing",
+  "reason": "Named in a sentence of its own"
+ },
+ {
+  "id": "SZDKLA.2213.1",
+  "field": "translator",
+  "verdict": "missing",
+  "reason": "Named in a sentence after the citation"
+ },
+ {
+  "id": "SZDKLA.2017.1",
+  "field": "editor",
+  "verdict": "missing",
+  "reason": "Texts assembled by, one reader took it"
+ },
+ {
+  "id": "SZDKLA.6630.1",
+  "field": "translator",
+  "verdict": "missing",
+  "reason": "The languages stand between Translated and by"
+ },
+ {
+  "id": "SZDKLA.6632.1",
+  "field": "translator",
+  "verdict": "missing",
+  "reason": "The languages stand between Translated and by"
+ },
+ {
+  "id": "SZDKLA.7453.1",
+  "field": "editor",
+  "verdict": "missing",
+  "reason": "Edited, translated, and with an introduction by"
+ },
+ {
+  "id": "SZDKLA.286.2",
+  "field": "edition",
+  "verdict": "missing",
+  "reason": "Braile edition, a misprint of the source"
+ },
+ {
+  "id": "SZDKLA.286.2",
+  "field": "pages",
+  "verdict": "missing",
+  "reason": "2 vols. with the pages of each"
+ }
+]

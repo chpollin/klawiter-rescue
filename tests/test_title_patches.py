@@ -81,14 +81,20 @@ def test_replay_and_export(
     assert (
         doc.find(f".//{{*}}application[@{export_tei.XML_ID}='app-editor']") is not None
     )
-    checked = acceptance.check_export(
-        export_tei.serialize(doc),
-        {PAGE: records[0]},
-        publication_layer=publications,
-        edition_ids=ids,
-        profile=acceptance._profile(),
-    )
-    assert not [c["examples"] for c in checked.checks if c["status"] == "fail"]
+
+    def failed(register: dict[str, str]) -> list[str]:
+        checked = acceptance.check_export(
+            export_tei.serialize(doc),
+            {PAGE: records[0]},
+            publication_layer=publications,
+            edition_ids=register,
+            profile=acceptance._profile(),
+        )
+        return [c["id"] for c in checked.checks if c["status"] == "fail"]
+
+    assert failed(ids) == []
+    # An identifier the page no longer delivers would be a dead link.
+    assert failed(ids | {"lost": f"SZDKLA.{PAGE}.99"}) == ["edition-id-register"]
     with pytest.raises(ValueError, match="already"):
         apply_title_patches(records, layers, tmp_path)
 

@@ -33632,14 +33632,12 @@
         "Fiction / Individual Stories (Yiddish)"
       ],
       "mainCategory": "Fiction",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[Derṿakhung / Volume]]",
-          "sourceStart": 51,
-          "sourceEnd": 86
+          "sourceField": "categories",
+          "sourceValue": "Fiction / Individual Stories (Yiddish)"
         }
       ],
       "relation": [
@@ -50514,14 +50512,12 @@
         "Fiction / Individual Stories (English)"
       ],
       "mainCategory": "Fiction",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "See: [[Book-Mendel]]",
-          "sourceStart": 16,
-          "sourceEnd": 36
+          "sourceField": "categories",
+          "sourceValue": "Fiction / Individual Stories (English)"
         }
       ],
       "bibliographicCitation": "\"Buchmendel\". See: Book-Mendel",
@@ -52875,14 +52871,12 @@
         "Fiction / Individual Stories (Chinese)"
       ],
       "mainCategory": "Fiction",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Geschichte in der Dämmerung (VIST)]]",
-          "sourceStart": 57,
-          "sourceEnd": 106
+          "sourceField": "categories",
+          "sourceValue": "Fiction / Individual Stories (Chinese)"
         }
       ],
       "relation": [
@@ -88569,14 +88563,16 @@
         "Historical Studies / Individual Essays (Chinese)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[Nicai]]",
-          "sourceStart": 71,
-          "sourceEnd": 92
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Chinese)"
+        },
+        {
+          "sourceField": "categories",
+          "sourceValue": "Historical Studies / Individual Essays (Chinese)"
         }
       ],
       "relation": [
@@ -117015,14 +117011,12 @@
         "Essays / Individual Essays (English)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "See: [[Tolstoi, Lev Nikolaevich: The Living Thoughts of Tolstoi]]",
-          "sourceStart": 24,
-          "sourceEnd": 89
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (English)"
         }
       ],
       "bibliographicCitation": "\"Presenting Tolstoi\". See: Tolstoi, Lev Nikolaevich: The Living Thoughts of Tolstoi",
@@ -201019,14 +201013,12 @@
         "Essays / Individual Essays (German)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "See: [[Weininger, Otto]]",
-          "sourceStart": 49,
-          "sourceEnd": 73
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (German)"
         }
       ],
       "bibliographicCitation": "\"Vorbeigehen an einem unauffälligen Menschen\". See: Weininger, Otto",
@@ -270244,13 +270236,11 @@
       ],
       "mainCategory": "Films",
       "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKindRule": "adaptation-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "See: [[Vor der Morgenröte]]",
-          "sourceStart": 24,
-          "sourceEnd": 51
+          "sourceField": "categories",
+          "sourceValue": "Films / Plays / Operas"
         }
       ],
       "bibliographicCitation": "Farewell to Europe. See: Vor der Morgenröte",
@@ -305463,14 +305453,12 @@
         "Historical Studies / Volumes (Arabic)"
       ],
       "mainCategory": "Historical Studies",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "See: [[Tūlstūy]]",
-          "sourceStart": 19,
-          "sourceEnd": 35
+          "sourceField": "categories",
+          "sourceValue": "Historical Studies / Volumes (Arabic)"
         }
       ],
       "bibliographicCitation": "Liyūn Tūlstūy. See: Tūlstūy",
@@ -323252,13 +323240,11 @@
       ],
       "mainCategory": "Films",
       "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKindRule": "adaptation-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "See: [[Vor der Morgenröte]]",
-          "sourceStart": 38,
-          "sourceEnd": 65
+          "sourceField": "categories",
+          "sourceValue": "Films / Plays / Operas"
         }
       ],
       "bibliographicCitation": "Stefan Zweig: Farewell to Europe. See: Vor der Morgenröte",
@@ -324751,13 +324737,11 @@
       ],
       "mainCategory": "Films",
       "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKindRule": "adaptation-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "See: [[Rausch der Verwandlung]]",
-          "sourceStart": 34,
-          "sourceEnd": 65
+          "sourceField": "categories",
+          "sourceValue": "Films / Plays / Operas"
         }
       ],
       "bibliographicCitation": "L'Ivresse de la métamorphose. See: Rausch der Verwandlung",
@@ -362028,14 +362012,12 @@
         "Fiction / Individual Stories (Arabic)"
       ],
       "mainCategory": "Fiction",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "See: [[Al-Umm al-ʿāshiqah]]",
-          "sourceStart": 24,
-          "sourceEnd": 51
+          "sourceField": "categories",
+          "sourceValue": "Fiction / Individual Stories (Arabic)"
         }
       ],
       "bibliographicCitation": "\"Al-Umm al-ʿāshiqah\". See: Al-Umm al-ʿāshiqah",
@@ -374570,14 +374552,12 @@
         "Fiction / Individual Stories (Spanish)"
       ],
       "mainCategory": "Fiction",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "See [[Novela de ajedrez]]",
-          "sourceStart": 44,
-          "sourceEnd": 69
+          "sourceField": "categories",
+          "sourceValue": "Fiction / Individual Stories (Spanish)"
         }
       ],
       "bibliographicCitation": "\"Una partida de ajedrez\" [Schachnovelle]. See Novela de ajedrez",
@@ -378314,14 +378294,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[Rilke, Rainer Maria / Spanish]]",
-          "sourceStart": 45,
-          "sourceEnd": 90
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -384061,14 +384039,12 @@
         "Fiction / Individual Stories (Spanish)"
       ],
       "mainCategory": "Fiction",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "See: [[Ardiente secreto]]",
-          "sourceStart": 22,
-          "sourceEnd": 47
+          "sourceField": "categories",
+          "sourceValue": "Fiction / Individual Stories (Spanish)"
         }
       ],
       "bibliographicCitation": "\"Secreto ardiente\". See: Ardiente secreto",
@@ -385626,14 +385602,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[El secreto de la creación artística]]",
-          "sourceStart": 40,
-          "sourceEnd": 91
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -386075,14 +386049,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[Palabras junto al féretro de Sigmund Freud]]",
-          "sourceStart": 36,
-          "sourceEnd": 94
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -386272,14 +386244,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Verhaeren, Emile / Spanish]]",
-          "sourceStart": 69,
-          "sourceEnd": 110
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -386365,14 +386335,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[Verhaeren, Emile / Spanish]]",
-          "sourceStart": 22,
-          "sourceEnd": 64
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -386821,14 +386789,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Retrato de Toscanini]]",
-          "sourceStart": 34,
-          "sourceEnd": 69
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -387014,14 +386980,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[Herzl, Theodor / Spanish]]",
-          "sourceStart": 32,
-          "sourceEnd": 72
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -387084,14 +387048,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''   [[Herzl, Theodor / Spanish]]",
-          "sourceStart": 32,
-          "sourceEnd": 73
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -387282,14 +387244,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Gorki, Máximo]]",
-          "sourceStart": 40,
-          "sourceEnd": 68
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -387352,14 +387312,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[Gorki, Máximo]]",
-          "sourceStart": 42,
-          "sourceEnd": 71
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -387527,14 +387485,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[Bahr, Hermann / Spanish]]",
-          "sourceStart": 42,
-          "sourceEnd": 81
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -387597,14 +387553,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[Bahr, Hermann / Spanish]]",
-          "sourceStart": 44,
-          "sourceEnd": 83
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -387876,14 +387830,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Schweitzer, Albert / Spanish]]",
-          "sourceStart": 68,
-          "sourceEnd": 111
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -387946,14 +387898,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[Schweitzer, Albert / Spanish]]",
-          "sourceStart": 46,
-          "sourceEnd": 90
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -389565,14 +389515,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[Visita a la casa de los millares de millones]]",
-          "sourceStart": 29,
-          "sourceEnd": 89
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -390254,14 +390202,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[El proceso de uniformación del mundo]]",
-          "sourceStart": 33,
-          "sourceEnd": 84
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -390447,14 +390393,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[Visita a los despreocupados]]",
-          "sourceStart": 30,
-          "sourceEnd": 73
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -390956,14 +390900,16 @@
         "Historical Studies / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "See: [[La casa de los mil de destinos]]",
-          "sourceStart": 41,
-          "sourceEnd": 80
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
+        },
+        {
+          "sourceField": "categories",
+          "sourceValue": "Historical Studies / Individual Essays (Spanish)"
         }
       ],
       "bibliographicCitation": "\"La casa de los millares de destinos\". See: La casa de los mil de destinos",
@@ -392233,14 +392179,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Pequeño viaje al Brasil]]",
-          "sourceStart": 27,
-          "sourceEnd": 65
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -394420,14 +394364,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Gratitud a los libros]]",
-          "sourceStart": 54,
-          "sourceEnd": 90
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -394491,14 +394433,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[Gratitud a los libros]]",
-          "sourceStart": 43,
-          "sourceEnd": 80
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -395187,14 +395127,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Goethe, Johann Wolfgang von / Spanish]]",
-          "sourceStart": 46,
-          "sourceEnd": 98
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -395257,14 +395195,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[Goethe, Johann Wolfgang von / Spanish]]",
-          "sourceStart": 25,
-          "sourceEnd": 78
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -396764,14 +396700,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[Ramuz, Charles F. / Spanish]]",
-          "sourceStart": 17,
-          "sourceEnd": 60
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -396834,14 +396768,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Jacobsen, Jens Peter / Spanish]]",
-          "sourceStart": 42,
-          "sourceEnd": 87
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -397206,14 +397138,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Mahler, Gustav / Spanish]]",
-          "sourceStart": 33,
-          "sourceEnd": 72
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -397377,14 +397307,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[Schnitzler, Arthur / Spanish]]",
-          "sourceStart": 44,
-          "sourceEnd": 88
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -397874,14 +397802,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "See: [[Weininger, Otto / Spanish]]",
-          "sourceStart": 47,
-          "sourceEnd": 81
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "bibliographicCitation": "\"Sin prestar atención a un hombre discreto\". See: Weininger, Otto / Spanish",
@@ -398086,14 +398012,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[Moissi, Alexander / Spanish]]",
-          "sourceStart": 35,
-          "sourceEnd": 78
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -399031,14 +398955,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[Gracias al Brasil]]",
-          "sourceStart": 30,
-          "sourceEnd": 63
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -399101,14 +399023,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Acuarela vespertina de Argel]]",
-          "sourceStart": 32,
-          "sourceEnd": 75
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -399258,14 +399178,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[El pensamiento europeo en su desarrollo histórico]]",
-          "sourceStart": 54,
-          "sourceEnd": 119
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -399328,14 +399246,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Thomas Mann: \"Carlotta en Weimar\"]]",
-          "sourceStart": 23,
-          "sourceEnd": 73
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -399404,14 +399320,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[La historia del mañana]]",
-          "sourceStart": 33,
-          "sourceEnd": 71
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -399855,14 +399769,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Lord Byron. La comedia de una vida]]",
-          "sourceStart": 54,
-          "sourceEnd": 103
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -399925,14 +399837,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Palabras junto al féretro de Sigmund Freud]]",
-          "sourceStart": 58,
-          "sourceEnd": 115
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -399995,14 +399905,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Tolstoi (Como pensador religioso y sociólogo)]]",
-          "sourceStart": 42,
-          "sourceEnd": 102
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -400065,14 +399973,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Gracias al Brasil]]",
-          "sourceStart": 38,
-          "sourceEnd": 70
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -400135,14 +400041,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[Thomas Mann: \"Carlotta en Weimar\"]]",
-          "sourceStart": 35,
-          "sourceEnd": 86
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -401052,14 +400956,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[Kainz, Josef / Spanish]]",
-          "sourceStart": 38,
-          "sourceEnd": 76
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -401122,14 +401024,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[Kippenberg, Anton / Spanish]]",
-          "sourceStart": 22,
-          "sourceEnd": 65
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -401192,14 +401092,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[Mahler, Gustav / Spanish]]",
-          "sourceStart": 29,
-          "sourceEnd": 69
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -401285,14 +401183,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Masereel, Frans / Spanish]]",
-          "sourceStart": 30,
-          "sourceEnd": 70
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -401451,14 +401347,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[Rathenau, Walther / Spanish]]",
-          "sourceStart": 22,
-          "sourceEnd": 65
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -401544,14 +401438,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Retrato de Toscanini]]",
-          "sourceStart": 22,
-          "sourceEnd": 57
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -401614,14 +401506,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[Rimbaud, Arthur / Spanish]]",
-          "sourceStart": 20,
-          "sourceEnd": 61
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -401684,14 +401574,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[Rodin, Auguste / Spanish]]",
-          "sourceStart": 19,
-          "sourceEnd": 59
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -401754,14 +401642,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[Rolland, Romain / Spanish]]",
-          "sourceStart": 20,
-          "sourceEnd": 61
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -401847,14 +401733,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[Rosegger, Peter / Spanish]]",
-          "sourceStart": 20,
-          "sourceEnd": 61
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -401917,14 +401801,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Roth, Joseph / Spanish]]",
-          "sourceStart": 17,
-          "sourceEnd": 54
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -402011,14 +401893,16 @@
         "Essays / Individual Essays (German)"
       ],
       "mainCategory": "Historical Studies",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "See:  [[Michailowsky, Ekaterina]]",
-          "sourceStart": 15,
-          "sourceEnd": 48
+          "sourceField": "categories",
+          "sourceValue": "Historical Studies / Individual Essays (German)"
+        },
+        {
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (German)"
         }
       ],
       "bibliographicCitation": "\"Casanova\". See: Michailowsky, Ekaterina",
@@ -402076,14 +401960,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Significación y belleza de los autógrafos]]",
-          "sourceStart": 45,
-          "sourceEnd": 101
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -402146,14 +402028,12 @@
         "Essays / Individual Essays (Spanish)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Tagore, Rabindranath / German]]",
-          "sourceStart": 38,
-          "sourceEnd": 82
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (Spanish)"
         }
       ],
       "relation": [
@@ -414048,14 +413928,12 @@
         "Fiction / Individual Stories (Chinese)"
       ],
       "mainCategory": "Fiction",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Yige mosheng nüzi de laixin / Volume]]",
-          "sourceStart": 64,
-          "sourceEnd": 115
+          "sourceField": "categories",
+          "sourceValue": "Fiction / Individual Stories (Chinese)"
         }
       ],
       "relation": [
@@ -416441,14 +416319,12 @@
         "Secondary Literature / Titles (Chinese)"
       ],
       "mainCategory": "Secondary Literature",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See also:''' [[Chuban shuoming]]",
-          "sourceStart": 158,
-          "sourceEnd": 193
+          "sourceField": "categories",
+          "sourceValue": "Secondary Literature / Titles (Chinese)"
         }
       ],
       "relation": [
@@ -419804,14 +419680,12 @@
         "Essays / Individual Essays (German)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Bernus, Alexander von]]",
-          "sourceStart": 24,
-          "sourceEnd": 60
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (German)"
         }
       ],
       "relation": [
@@ -419953,14 +419827,12 @@
         "Essays / Individual Essays (German)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Etwas über Macht und Moral]]",
-          "sourceStart": 32,
-          "sourceEnd": 73
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (German)"
         }
       ],
       "relation": [
@@ -425007,14 +424879,16 @@
         "Historical Studies / Individual Essays (English)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "See: [[Cicero / English]]",
-          "sourceStart": 68,
-          "sourceEnd": 93
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (English)"
+        },
+        {
+          "sourceField": "categories",
+          "sourceValue": "Historical Studies / Individual Essays (English)"
         }
       ],
       "bibliographicCitation": "\"The Head upon the Rostrum. Cicero's Death, December 7, 43 B.C.\". See: Cicero / English",
@@ -426418,14 +426292,16 @@
         "Historical Studies / Individual Essays (German)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "See: [[Die Eroberung von Byzanz]]",
-          "sourceStart": 25,
-          "sourceEnd": 58
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (German)"
+        },
+        {
+          "sourceField": "categories",
+          "sourceValue": "Historical Studies / Individual Essays (German)"
         }
       ],
       "bibliographicCitation": "\"Der Fall von Byzanz''. See: Die Eroberung von Byzanz",
@@ -455712,14 +455588,12 @@
         "Essays / Individual Essays (German)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "See: [[The Future of Writing in a World at War]]",
-          "sourceStart": 79,
-          "sourceEnd": 127
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (German)"
         }
       ],
       "bibliographicCitation": "\"Wie sich die Schriftstellerei in einer kriegerischen Welt entwickeln wird\". See: The Future of Writing in a World at War",
@@ -462203,14 +462077,12 @@
         "Essays / Individual Essays (French)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Whither Jewry?]]",
-          "sourceStart": 126,
-          "sourceEnd": 155
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (French)"
         }
       ],
       "relation": [
@@ -469120,14 +468992,12 @@
         "Essays / Individual Essays (English)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Vorwort  - The Jewish Contribution to Civilization]]",
-          "sourceStart": 61,
-          "sourceEnd": 126
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (English)"
         }
       ],
       "relation": [
@@ -469912,14 +469782,12 @@
         "Essays / Individual Essays (German)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Je n'ai pas besoin de vous dire...]]",
-          "sourceStart": 44,
-          "sourceEnd": 93
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (German)"
         }
       ],
       "relation": [
@@ -471932,14 +471800,12 @@
         "Essays / Individual Essays (French)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[La Pensée européenne dans son développement historique]]",
-          "sourceStart": 36,
-          "sourceEnd": 105
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (French)"
         }
       ],
       "relation": [
@@ -475881,14 +475747,12 @@
         "Fiction / Individual Stories (French)"
       ],
       "mainCategory": "Fiction",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Les deux Jumelles]]",
-          "sourceStart": 21,
-          "sourceEnd": 53
+          "sourceField": "categories",
+          "sourceValue": "Fiction / Individual Stories (French)"
         }
       ],
       "relation": [
@@ -484620,14 +484484,12 @@
         "Essays / Individual Essays (German)"
       ],
       "mainCategory": "Essays",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''   [[Die Stadt der tausend Tempel]]",
-          "sourceStart": 14,
-          "sourceEnd": 59
+          "sourceField": "categories",
+          "sourceValue": "Essays / Individual Essays (German)"
         }
       ],
       "relation": [
@@ -488880,14 +488742,12 @@
         "Fiction / Individual Stories (English)"
       ],
       "mainCategory": "Fiction",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''   [[Der Amokläufer]]",
-          "sourceStart": 27,
-          "sourceEnd": 58
+          "sourceField": "categories",
+          "sourceValue": "Fiction / Individual Stories (English)"
         }
       ],
       "relation": [
@@ -489035,14 +488895,12 @@
         "Fiction / Individual Stories (Portuguese)"
       ],
       "mainCategory": "Fiction",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[Der Amokläufer]]",
-          "sourceStart": 27,
-          "sourceEnd": 57
+          "sourceField": "categories",
+          "sourceValue": "Fiction / Individual Stories (Portuguese)"
         }
       ],
       "relation": [
@@ -489106,14 +488964,12 @@
         "Fiction / Individual Stories (Japanese)"
       ],
       "mainCategory": "Fiction",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Der Amokläufer]]",
-          "sourceStart": 28,
-          "sourceEnd": 57
+          "sourceField": "categories",
+          "sourceValue": "Fiction / Individual Stories (Japanese)"
         }
       ],
       "relation": [
@@ -496129,14 +495985,12 @@
         "Poetry / Individual Poems (German)"
       ],
       "mainCategory": "Poetry",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:'''  [[Aufschrei des Schweigens]]",
-          "sourceStart": 26,
-          "sourceEnd": 66
+          "sourceField": "categories",
+          "sourceValue": "Poetry / Individual Poems (German)"
         }
       ],
       "relation": [
@@ -499332,14 +499186,12 @@
         "Poetry / Individual Poems (German)"
       ],
       "mainCategory": "Poetry",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Alpenglühen am Zürichsee]]",
-          "sourceStart": 32,
-          "sourceEnd": 71
+          "sourceField": "categories",
+          "sourceValue": "Poetry / Individual Poems (German)"
         }
       ],
       "relation": [
@@ -499625,14 +499477,12 @@
         "Poetry / Individual Poems (German)"
       ],
       "mainCategory": "Poetry",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Spruch]]",
-          "sourceStart": 41,
-          "sourceEnd": 62
+          "sourceField": "categories",
+          "sourceValue": "Poetry / Individual Poems (German)"
         }
       ],
       "relation": [
@@ -499695,14 +499545,12 @@
         "Poetry / Individual Poems (German)"
       ],
       "mainCategory": "Poetry",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "'''See:''' [[Der Bildner]]",
-          "sourceStart": 19,
-          "sourceEnd": 45
+          "sourceField": "categories",
+          "sourceValue": "Poetry / Individual Poems (German)"
         }
       ],
       "relation": [
@@ -505637,14 +505485,12 @@
         "Fiction / Individual Stories (German)"
       ],
       "mainCategory": "Fiction",
-      "wikiPageKind": "other",
-      "wikiPageKindRule": "cross-reference-page",
+      "wikiPageKind": "edition-page",
+      "wikiPageKindRule": "item-category",
       "wikiPageKindEvidence": [
         {
-          "sourceField": "sourceText",
-          "sourceValue": "See:''' [[Die unsichtbare Sammlung (VIST)]]",
-          "sourceStart": 3,
-          "sourceEnd": 46
+          "sourceField": "categories",
+          "sourceValue": "Fiction / Individual Stories (German)"
         }
       ],
       "bibliographicCitation": "'\"See: Die unsichtbare Sammlung (VIST)",

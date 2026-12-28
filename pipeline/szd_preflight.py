@@ -39,6 +39,8 @@ COLLECTION = URIRef(f"https://gams.uni-graz.at/{PID}")
 MODE = "kla.essays.volumes.rumanian"
 PAGE_ID = "SZDKLA.212.1"
 HOLDING = "data/Klawiter/SZDKLA.xml"
+# A confirmed person link leads into this register, so its identifiers must be known.
+PERSONS = "data/Index/Person/SZDPER.xml"
 DEFAULT_OUT = export_tei.ROOT / "data/cache/szd-preflight"
 DEFAULT_WWW = export_tei.ROOT.parent / "ZIMLAB/szd"
 RDF_ABOUT = "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}about"
@@ -180,13 +182,15 @@ def _check_szd(szd: Path, raw: bytes) -> dict:
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
     spec.loader.exec_module(module)
-    report = module.check({HOLDING: raw})
-    if findings := report.unexpected():
+    report = module.check({HOLDING: raw, PERSONS: (szd / PERSONS).read_bytes()})
+    if findings := [item for item in report.unexpected() if item.file == HOLDING]:
         summary = Counter(item.check for item in findings)
         raise ValueError(f"SZD data gate rejected the candidate: {dict(summary)}")
     return {
         "checkerSha256": _digest(source.read_bytes()),
-        "findings": dict(Counter(item.check for item in report.findings)),
+        "findings": dict(
+            Counter(item.check for item in report.findings if item.file == HOLDING)
+        ),
     }
 
 

@@ -16,7 +16,6 @@ sys.path.insert(0, str(PROJECT_ROOT / "pipeline"))
 import acceptance  # noqa: E402
 import export_tei  # noqa: E402
 from lib.editions import _page_count  # noqa: E402
-from lib.page_kinds import classify_wiki_page  # noqa: E402
 from lib.publications import (  # noqa: E402
     _container,
     build_page_publications,
@@ -372,12 +371,3 @@ def test_translator_of_an_intermediate_translation() -> None:
         "Alzir Hella and Olivier Bournac"
     ]
     assert "Pavel Spasov" in names(publication(1796, "1796-1984-a"), "translator")
-
-
-def test_a_page_that_names_only_another_page_gives_no_publication() -> None:
-    row = PAGES["5894"]
-    kind = classify_wiki_page(row["pageTitle"], row["text"], row["categories"])
-    assert (kind["wikiPageKind"], kind["wikiPageKindRule"]) == (
-        "other",
-        "cross-reference-page",
-    )

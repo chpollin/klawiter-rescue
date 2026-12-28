@@ -52,12 +52,6 @@ _POINTER_BODY_RE = re.compile(
     r"(?:'''\s*)?See(?:\s+also)?\s*:?\s*(?:'''\s*)?"
     rf"{_PAGE_LINK}(?:[\s,;/&]*(?:and\s+)?{_PAGE_LINK})*"
 )
-# The same with the title of the text before it: '"Montaigne". See: [[...]]'
-# (page 5894). The text is described on the page it points to.
-_TITLED_POINTER_RE = re.compile(
-    rf"""\\?["'“][^\n]{{1,200}}?\\?["'”]+(?:\s*\[[^\]\n]*\])?[\s.:]*{_POINTER_BODY_RE.pattern}\s*"""
-    r"(?:\[Translations: [^\]\n]*\])?\.?"
-)
 # "Surname, Given" as the compiler indexes a person ("Barbusse, Henri",
 # "Djevdet (Cevdet), Abdullah"); a title with a sentence break before the
 # comma is a work title.
@@ -209,9 +203,6 @@ def classify_wiki_page(page_title: str, text: str, categories: list[str]) -> dic
             "translated-author",
             [_title_evidence(title), *_category_evidence(categories)],
         )
-
-    if statement and _TITLED_POINTER_RE.fullmatch(body):
-        return _result("other", "cross-reference-page", [_text_evidence(statement)])
 
     if roots <= _OTHER_ROOT_RULES.keys():
         rules = {_OTHER_ROOT_RULES[root] for root in roots}

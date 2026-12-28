@@ -1432,6 +1432,12 @@ def extended_register(frozen: Mapping[str, str], published: list[str]) -> dict:
     return register
 
 
+def lost_identifiers(root: ET.Element, frozen: Mapping[str, str]) -> list[str]:
+    """Registered identifiers the export no longer holds. Links to them would break."""
+    held = {el.get(XML_ID) for el in root.iter(_t("biblStruct"))}
+    return sorted(set(frozen.values()) - held)
+
+
 def register_new_ids(path: Path = EDITION_IDS) -> int:
     """Append the identifiers new publications need and return their number."""
     doc = json.loads(path.read_text(encoding="utf-8"))
@@ -1684,7 +1690,10 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     name = "-".join(map(str, args.pages)) if args.pages else "all"
     out = out_dir / f"klawiter-{name}.xml"
-    out.write_bytes(serialize(build(args.pages, args.with_print)))
+    root = build(args.pages, args.with_print)
+    if not args.pages and (lost := lost_identifiers(root, load_edition_ids())):
+        raise SystemExit(f"{len(lost)} registered identifiers are lost: {lost[:5]}")
+    out.write_bytes(serialize(root))
     print(f"wrote {out.relative_to(ROOT)}")
 
 

@@ -1,5 +1,5 @@
 {
-  "_about": "Print-shingle matches in tests verified against restored Wiki text and page titles. Two large Wiki fixtures are pinned by SHA-256 of UTF-8 content with normalized newlines. All other allowances apply only to existing matching shingles at the named path. In test_publications.py the shortened page-2083 regression joins two source phrases (commit 2284af8). The readings and comparisons under snapshots/ of 2026-12-24 and 2026-12-28, title-suggestions.json and test_citations.py quote the Wiki; each run was found on 2026-12-28 in the Wiki text of the published docs/data/klawiter.json at origin/main (3c1a5ec). In both packet-04.json readings one run joins the title of page 4483 and the line number after it. In the published publications of pages 367, 413 and 973 the credit label quotes the Wiki text of the same page. tests/publication_reading_pages.json holds whole Wiki pages as fixtures of the publication readings; each run was found on 2026-12-28 in the same published Wiki text. The readings under snapshots/closing-measurement-2026-12-28 quote the Wiki in the same way.",
+  "_about": "Print-shingle matches in tests verified against restored Wiki text and page titles. Two large Wiki fixtures are pinned by SHA-256 of UTF-8 content with normalized newlines. All other allowances apply only to existing matching shingles at the named path. In test_publications.py the shortened page-2083 regression joins two source phrases (commit 2284af8). The readings and comparisons under snapshots/ of 2026-12-24 and 2026-12-28, title-suggestions.json and test_citations.py quote the Wiki; each run was found on 2026-12-28 in the Wiki text of the published docs/data/klawiter.json at origin/main (3c1a5ec). In both packet-04.json readings one run joins the title of page 4483 and the line number after it. In the published publications of pages 367, 413 and 973 the credit label quotes the Wiki text of the same page. tests/publication_reading_pages.json holds whole Wiki pages as fixtures of the publication readings; each run was found on 2026-12-28 in the same published Wiki text. The readings under snapshots/closing-measurement-2026-12-28 and snapshots/second-measurement-2026-12-28 quote the Wiki in the same way.",
   "fixtures": {
     "tests/record_sources.json": "e08f60e7a4501c82399179253bb3bc1afab1d259a35c952a2d05b72efe7cf31e",
     "tests/test_sample_20.json": "dab5a4dc1c59915e88243ea112c8e859ff9ffd154c553da51726765354503fb6"
@@ -1626,6 +1626,110 @@
     ],
     "snapshots/closing-measurement-2026-12-28/reading-b/packet-08.json": [
       "294d0c7abfc05ab2f3412215519e991b82459ea386a3744025842a64ea97518e"
+    ],
+    "snapshots/second-measurement-2026-12-28/reading-a/packet-01.json": [
+      "7c9b3ddd713f07f513b0507b19767aba689174a2a63e1d23440bc82ee0aa62af",
+      "d8233a2fd3508444630afc7a37ed7857882fcc4d550a920bc9f5497276388099",
+      "d93074483ac2faadc5f883466e89827760cb267017ce9afad2002d1d72c715d1",
+      "e79efa3df97df5fd1abe0f289f8c2affa806a769262ea0556d59dbc3bf5a5f28",
+      "fa77d0188225d1db9dabdd1a01f7dcd32caa2bc88d95311710ac5e1a0ecc05ab"
+    ],
+    "snapshots/second-measurement-2026-12-28/reading-a/packet-02.json": [
+      "0818c54f673dc1a2e7a521a3b669e8949d54e76233d06f70814644d6d56a2f77",
+      "29af49633301ddcfc33dfaa3f0eddc8d8c6b89f07827c0127e10799eb9ff46d3",
+      "3c332da664a23c73fcc9b51de386d4e7c8da5d887cb287470921a38d0bcc9246",
+      "3c4e6aa572cfd51f876c70c49e8bc3ed5a02009b8905ddd038a4076aff35340b",
+      "6a0e844d50c5acfcddc3fe3c6ed6af4413eaf2dda2645e0de4c495bcbbb152ea",
+      "8b38257d0cffa32cac787c3024fdf26c406e25e698c348bd64ce7e6d29e0a67b",
+      "8b8f26b3149e26de90a6d630375cf561daabde3f609079074506b5116183b89e",
+      "905d6938603cc9174cfce5bf4cbdf38db1af21b8ad3ac709c30cc6e430e48371",
+      "9265d81a9dcb48ed3c93fecd969b7177174107c6e98b1a401494086f98bc318e",
+      "968dcc9a7e59738a521c8b21b96fb4e780a4faefa43f2d5428fc6d391b9ebf52",
+      "b0e7f4ca7e343c61c858cc56eb7bf23dbe6c546414606c24535750b7fb56a26a",
+      "b5ee249b21325d94148b7f7b10218c9776229c3aeccd9933023dd7c21bc657c7",
+      "c310d35d661f9ae343c8416024bbe00b2dce6f62d90bed4ab8d13cecd160ee93",
+      "c3c2dc0a80fb00ad1ebc40679735327d06933d342d7947b414800a3b216158d5",
+      "d077c33319125872060ef7b4b904ba4086786e40fb3e523ffdd2dbcc711047ea",
+      "ddef29c416acb49771cbc399e287cfd203e724f59dd56648c3fd7f23f477e34d",
+      "e1600cb181674b8cf859cd951b851a4e92674eb7a03240c0eb52272731c8516f",
+      "fca634060e982f773afeceb086255542268c5fb5bd1b4c23dbfe18ce72252cab"
+    ],
+    "snapshots/second-measurement-2026-12-28/reading-a/packet-07.json": [
+      "0b2afd951611098c0d141502d7a71132b03af612ecbd319cf8e1531567efb7ff",
+      "17695e2c05a921f153326093ba422920dd305abbf893e64cadd2666d0433c1d0",
+      "1bf8c8b51749811f56f3999eeed1903c453bb6a10f2e8af42174797134fd2caf",
+      "39c25679229224e60ed6c1ed42cef663ea924e2d31d39898d2fd31b41b3dbcc7",
+      "3c53f49d437728f2617cf7ea2174cc8eb84c8f48a6674f57a1bc2fc2ea3e9208",
+      "67fc896ee254388f726f9ef71b260d69bb31479d5e01958d26479a7ddad15914",
+      "6d24b1805f2112cb4e40a4361ede98e0d5405cbcbc29e3135729380010c7fe52",
+      "7ce33d5afb22822f6b45c51e113e7fa8ba4c7e8f0cf25fed0465ff2cbd2bd764",
+      "7d1d525ddaf31bb6bbe744b9fd4f9e6ecab11a4e58f9476790f809be3540b54a",
+      "8b2362a553d1652bbe1beb1a287cb1b0909fb5b733f1a31915c5f7ce9031f795",
+      "967e31f0e4a1d6b1aebc5edd12016df419d54c1b3eb0fdfbfe728c68c5208447",
+      "9741b5a7b556b178724b54df6a66a31e9f9f4c512c1b3ee260fe8fee8b70423c",
+      "984bf38d9b3be8ad910d3ee2a6d34906cc3a320a35ceaae6d07dfe3c57b97f44",
+      "99ab0d734f862d49de5158b441f3f65a0ea2a4ef46e12ae56e19bee4e1ce56d8",
+      "9a9ebab1c2c864c6f6d08eab9c37b294bab6f6b3a2c2dbc9d4c33d69810fdc2c",
+      "a641499e27c6447306269fb2f695999328aa79a78df2d196ec2c82fde73594e0",
+      "a647080479ffe020f02bfc4a39cd252d26efb203ccf7482e58777ed674fa5350",
+      "a7da7eaa80643b72bd042a0e679b666a13faf1494e7308879850709091e16437",
+      "ac79a42571ccc8cff9b4ac630b24cd71dd1160b21b5914bb3ac751e8fc8325c9",
+      "b9f7208815baa7f4e2e112e1053f78d2dcd26d813385489f90298a16d698f4ea",
+      "c2685a5dbd1cc940e7e92286f2b0fda410b1d3f64fc9e0e62d7acbabb0330350",
+      "c48ba6ca54e70b587fa92ce05e48c5fd4260ba727a48df04ac353c9dfeba2941",
+      "e8e28758cea3c24bd4231b89715ed3c8f8574bb8b552c13cdf9834cff2e56e3a"
+    ],
+    "snapshots/second-measurement-2026-12-28/reading-b/packet-01.json": [
+      "7c9b3ddd713f07f513b0507b19767aba689174a2a63e1d23440bc82ee0aa62af",
+      "d8233a2fd3508444630afc7a37ed7857882fcc4d550a920bc9f5497276388099",
+      "d93074483ac2faadc5f883466e89827760cb267017ce9afad2002d1d72c715d1",
+      "e79efa3df97df5fd1abe0f289f8c2affa806a769262ea0556d59dbc3bf5a5f28",
+      "fa77d0188225d1db9dabdd1a01f7dcd32caa2bc88d95311710ac5e1a0ecc05ab"
+    ],
+    "snapshots/second-measurement-2026-12-28/reading-b/packet-02.json": [
+      "0818c54f673dc1a2e7a521a3b669e8949d54e76233d06f70814644d6d56a2f77",
+      "29af49633301ddcfc33dfaa3f0eddc8d8c6b89f07827c0127e10799eb9ff46d3",
+      "3c332da664a23c73fcc9b51de386d4e7c8da5d887cb287470921a38d0bcc9246",
+      "3c4e6aa572cfd51f876c70c49e8bc3ed5a02009b8905ddd038a4076aff35340b",
+      "6a0e844d50c5acfcddc3fe3c6ed6af4413eaf2dda2645e0de4c495bcbbb152ea",
+      "8b38257d0cffa32cac787c3024fdf26c406e25e698c348bd64ce7e6d29e0a67b",
+      "8b8f26b3149e26de90a6d630375cf561daabde3f609079074506b5116183b89e",
+      "905d6938603cc9174cfce5bf4cbdf38db1af21b8ad3ac709c30cc6e430e48371",
+      "9265d81a9dcb48ed3c93fecd969b7177174107c6e98b1a401494086f98bc318e",
+      "968dcc9a7e59738a521c8b21b96fb4e780a4faefa43f2d5428fc6d391b9ebf52",
+      "b0e7f4ca7e343c61c858cc56eb7bf23dbe6c546414606c24535750b7fb56a26a",
+      "b5ee249b21325d94148b7f7b10218c9776229c3aeccd9933023dd7c21bc657c7",
+      "c310d35d661f9ae343c8416024bbe00b2dce6f62d90bed4ab8d13cecd160ee93",
+      "c3c2dc0a80fb00ad1ebc40679735327d06933d342d7947b414800a3b216158d5",
+      "d077c33319125872060ef7b4b904ba4086786e40fb3e523ffdd2dbcc711047ea",
+      "ddef29c416acb49771cbc399e287cfd203e724f59dd56648c3fd7f23f477e34d",
+      "e1600cb181674b8cf859cd951b851a4e92674eb7a03240c0eb52272731c8516f",
+      "fca634060e982f773afeceb086255542268c5fb5bd1b4c23dbfe18ce72252cab"
+    ],
+    "snapshots/second-measurement-2026-12-28/reading-b/packet-07.json": [
+      "0b2afd951611098c0d141502d7a71132b03af612ecbd319cf8e1531567efb7ff",
+      "17695e2c05a921f153326093ba422920dd305abbf893e64cadd2666d0433c1d0",
+      "1bf8c8b51749811f56f3999eeed1903c453bb6a10f2e8af42174797134fd2caf",
+      "39c25679229224e60ed6c1ed42cef663ea924e2d31d39898d2fd31b41b3dbcc7",
+      "3c53f49d437728f2617cf7ea2174cc8eb84c8f48a6674f57a1bc2fc2ea3e9208",
+      "67fc896ee254388f726f9ef71b260d69bb31479d5e01958d26479a7ddad15914",
+      "6d24b1805f2112cb4e40a4361ede98e0d5405cbcbc29e3135729380010c7fe52",
+      "7ce33d5afb22822f6b45c51e113e7fa8ba4c7e8f0cf25fed0465ff2cbd2bd764",
+      "7d1d525ddaf31bb6bbe744b9fd4f9e6ecab11a4e58f9476790f809be3540b54a",
+      "8b2362a553d1652bbe1beb1a287cb1b0909fb5b733f1a31915c5f7ce9031f795",
+      "967e31f0e4a1d6b1aebc5edd12016df419d54c1b3eb0fdfbfe728c68c5208447",
+      "9741b5a7b556b178724b54df6a66a31e9f9f4c512c1b3ee260fe8fee8b70423c",
+      "984bf38d9b3be8ad910d3ee2a6d34906cc3a320a35ceaae6d07dfe3c57b97f44",
+      "99ab0d734f862d49de5158b441f3f65a0ea2a4ef46e12ae56e19bee4e1ce56d8",
+      "9a9ebab1c2c864c6f6d08eab9c37b294bab6f6b3a2c2dbc9d4c33d69810fdc2c",
+      "a641499e27c6447306269fb2f695999328aa79a78df2d196ec2c82fde73594e0",
+      "a647080479ffe020f02bfc4a39cd252d26efb203ccf7482e58777ed674fa5350",
+      "a7da7eaa80643b72bd042a0e679b666a13faf1494e7308879850709091e16437",
+      "ac79a42571ccc8cff9b4ac630b24cd71dd1160b21b5914bb3ac751e8fc8325c9",
+      "b9f7208815baa7f4e2e112e1053f78d2dcd26d813385489f90298a16d698f4ea",
+      "c2685a5dbd1cc940e7e92286f2b0fda410b1d3f64fc9e0e62d7acbabb0330350",
+      "c48ba6ca54e70b587fa92ce05e48c5fd4260ba727a48df04ac353c9dfeba2941",
+      "e8e28758cea3c24bd4231b89715ed3c8f8574bb8b552c13cdf9834cff2e56e3a"
     ]
   },
   "_wiki_pages_by_path": {
@@ -2196,6 +2300,40 @@
       7113,
       7219,
       7460
+    ],
+    "snapshots/second-measurement-2026-12-28/reading-a/packet-01.json": [
+      2017,
+      2360
+    ],
+    "snapshots/second-measurement-2026-12-28/reading-a/packet-02.json": [
+      915,
+      2092,
+      2423
+    ],
+    "snapshots/second-measurement-2026-12-28/reading-a/packet-07.json": [
+      141,
+      2159,
+      2639,
+      2845,
+      4031,
+      5617
+    ],
+    "snapshots/second-measurement-2026-12-28/reading-b/packet-01.json": [
+      2017,
+      2360
+    ],
+    "snapshots/second-measurement-2026-12-28/reading-b/packet-02.json": [
+      915,
+      2092,
+      2423
+    ],
+    "snapshots/second-measurement-2026-12-28/reading-b/packet-07.json": [
+      141,
+      2159,
+      2639,
+      2845,
+      4031,
+      5617
     ]
   }
 }

@@ -1,0 +1,166 @@
+{
+ "weighted": {
+  "wrong": [
+   0.0059,
+   0.0011,
+   0.0124
+  ],
+  "pageLabelAsTitle": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "debatable": [
+   0.0064,
+   0.0021,
+   0.0119
+  ],
+  "missingOrIncomplete": [
+   0.0239,
+   0.0131,
+   0.0369
+  ]
+ },
+ "fields": {
+  "sealed/title": {
+   "correct": 165,
+   "debatable": 1,
+   "filled": 166,
+   "wrongInterval": [
+    0.0,
+    0.0226
+   ]
+  },
+  "sealed/year": {
+   "correct": 164,
+   "wrong": 1,
+   "empty": 1,
+   "filled": 165,
+   "wrongInterval": [
+    0.0011,
+    0.0335
+   ]
+  },
+  "sealed/place": {
+   "correct": 152,
+   "missing": 5,
+   "empty": 8,
+   "wrong": 1,
+   "filled": 153,
+   "wrongInterval": [
+    0.0012,
+    0.0361
+   ]
+  },
+  "sealed/publisher": {
+   "correct": 84,
+   "empty": 80,
+   "missing": 1,
+   "debatable": 1,
+   "filled": 85,
+   "wrongInterval": [
+    0.0,
+    0.0432
+   ]
+  },
+  "sealed/translator": {
+   "empty": 111,
+   "correct": 46,
+   "missing": 5,
+   "debatable": 2,
+   "incomplete": 1,
+   "wrong": 1,
+   "filled": 50,
+   "wrongInterval": [
+    0.0035,
+    0.105
+   ]
+  },
+  "sealed/editor": {
+   "correct": 16,
+   "empty": 146,
+   "missing": 3,
+   "wrong": 1,
+   "filled": 17,
+   "wrongInterval": [
+    0.0105,
+    0.2698
+   ]
+  },
+  "sealed/edition": {
+   "empty": 140,
+   "correct": 23,
+   "debatable": 2,
+   "missing": 1,
+   "filled": 25,
+   "wrongInterval": [
+    0.0,
+    0.1332
+   ]
+  },
+  "sealed/pages": {
+   "empty": 98,
+   "correct": 63,
+   "missing": 4,
+   "wrong": 1,
+   "filled": 64,
+   "wrongInterval": [
+    0.0028,
+    0.0833
+   ]
+  },
+  "sealed/language": {
+   "empty": 6,
+   "correct": 157,
+   "missing": 2,
+   "debatable": 1,
+   "filled": 158,
+   "wrongInterval": [
+    0.0,
+    0.0237
+   ]
+  }
+ },
+ "unrecordedPages": {
+  "collected-and-other": {
+   "pagesWithPublication": 12,
+   "withoutRecord": 0,
+   "interval": [
+    0.0,
+    0.243
+   ]
+  },
+  "individual-works": {
+   "pagesWithPublication": 45,
+   "withoutRecord": 0,
+   "interval": [
+    0.0,
+    0.079
+   ]
+  },
+  "secondary-authors": {
+   "pagesWithPublication": 37,
+   "withoutRecord": 2,
+   "interval": [
+    0.015,
+    0.177
+   ]
+  },
+  "secondary-titles-and-events": {
+   "pagesWithPublication": 10,
+   "withoutRecord": 0,
+   "interval": [
+    0.0,
+    0.278
+   ]
+  },
+  "volumes": {
+   "pagesWithPublication": 33,
+   "withoutRecord": 0,
+   "interval": [
+    0.0,
+    0.104
+   ]
+  }
+ }
+}

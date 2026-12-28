@@ -1,0 +1,748 @@
+[
+ {
+  "page": "5593",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "El momento heróico. Dostoiewski, Petersburgo, Plaza Semenowsk, 22 de diciembre 1849",
+     1
+    ],
+    "year": [
+     "1952",
+     3
+    ],
+    "place": [
+     [
+      "Barcelona",
+      3
+     ]
+    ],
+    "translator": [
+     [
+      "Mario Verdaguer",
+      3
+     ]
+    ],
+    "language": [
+     "Spanish",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "1967",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Gago Coutinho und Stefan Zweigs Magellan",
+     3
+    ],
+    "year": [
+     "2010",
+     3
+    ],
+    "place": [
+     [
+      "Frankfurt am Main",
+      3
+     ],
+     [
+      "Berlin",
+      3
+     ],
+     [
+      "Bern",
+      3
+     ],
+     [
+      "Bruxelles",
+      3
+     ],
+     [
+      "New York",
+      3
+     ],
+     [
+      "Oxford",
+      3
+     ],
+     [
+      "Wien",
+      3
+     ]
+    ],
+    "publisher": [
+     [
+      "Peter Lang Verlag",
+      3
+     ]
+    ],
+    "editor": [
+     [
+      "Peter Hanenberg",
+      3
+     ],
+     [
+      "Isabel Capeloa Gil",
+      3
+     ],
+     [
+      "Filomena Viana Guarda",
+      3
+     ],
+     [
+      "Fernando Clara",
+      3
+     ]
+    ],
+    "language": [
+     "German",
+     1
+    ],
+    "unsure": []
+   }
+  ],
+  "note": "page has no headers or numbers, so only the first publication is recorded; the page describes further ones"
+ },
+ {
+  "page": "7334",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Mädchenlied",
+     1
+    ],
+    "year": [
+     "1904",
+     1
+    ],
+    "place": [
+     [
+      "Berlin",
+      1
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "5535",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Clarissa",
+     3
+    ],
+    "year": [
+     "2012",
+     5
+    ],
+    "place": [
+     [
+      "Barcelona",
+      5
+     ]
+    ],
+    "translator": [
+     [
+      "Marina Bornas Montaña",
+      5
+     ]
+    ],
+    "language": [
+     "Spanish",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "794",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Des Dichters letztes Sonett",
+     1
+    ],
+    "year": [
+     "1907",
+     1
+    ],
+    "place": [
+     [
+      "Leipzig",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "M. Hesse Verlag",
+      1
+     ]
+    ],
+    "translator": [
+     [
+      "Zweig",
+      "C"
+     ]
+    ],
+    "editor": [
+     [
+      "Hans Bethge",
+      1
+     ]
+    ],
+    "unsure": [
+     "translator"
+    ]
+   },
+   {
+    "kind": "later",
+    "year": [
+     "1938",
+     6
+    ],
+    "place": [
+     [
+      "Amsterdam",
+      6
+     ]
+    ],
+    "publisher": [
+     [
+      "Querido Verlag",
+      6
+     ]
+    ],
+    "unsure": []
+   }
+  ],
+  "note": "translator named only by the category; the 1938 anthology is given as a reprint with its own publisher, but could count as a collection"
+ },
+ {
+  "page": "481",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Den usynlige samling",
+     1
+    ],
+    "year": [
+     "1958",
+     3
+    ],
+    "place": [
+     [
+      "København",
+      3
+     ]
+    ],
+    "language": [
+     "Danish",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "4807",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Stīfān Tsfāyj...",
+     1
+    ],
+    "year": [
+     "2010",
+     1
+    ],
+    "place": [
+     [
+      "Algiers",
+      1
+     ]
+    ],
+    "language": [
+     "Arabic",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "356",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Els ulls del germà etern",
+     1
+    ],
+    "year": [
+     "1984",
+     1
+    ],
+    "place": [
+     [
+      "Barcelona",
+      1
+     ]
+    ],
+    "translator": [
+     [
+      "Carme Gala Fernández",
+      1
+     ]
+    ],
+    "language": [
+     "Catalan",
+     "C"
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "later",
+    "year": [
+     "2002",
+     3
+    ],
+    "place": [
+     [
+      "Barcelona",
+      3
+     ]
+    ],
+    "publisher": [
+     [
+      "Acantilado",
+      3
+     ],
+     [
+      "Quaderns Crema",
+      3
+     ]
+    ],
+    "pages": [
+     "65/(7)p.",
+     3
+    ],
+    "unsure": []
+   }
+  ],
+  "note": "the 2002 volume, a new translation, could also be a record of its own"
+ },
+ {
+  "page": "2213",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Lettre à Stefan Zweig",
+     1
+    ],
+    "translator": [
+     [
+      "Jean Guégan",
+      1
+     ]
+    ],
+    "language": [
+     "French",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "5722",
+  "items": [],
+  "note": "only a See reference"
+ },
+ {
+  "page": "7306",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Die Mutter",
+     1
+    ],
+    "year": [
+     "1900",
+     1
+    ],
+    "place": [
+     [
+      "Berlin",
+      1
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "2109",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Deutsche Touristen im Ausland aus der Sicht von Stefan Zweig",
+     1
+    ],
+    "year": [
+     "1995",
+     1
+    ],
+    "place": [
+     [
+      "Hamburg",
+      1
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "5407",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Amok",
+     1
+    ],
+    "year": [
+     "1990",
+     3
+    ],
+    "place": [
+     [
+      "Sarajevo",
+      3
+     ]
+    ],
+    "language": [
+     "Bosnian",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "5881",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "¿Es justa la historia?",
+     1
+    ],
+    "year": [
+     "2003",
+     1
+    ],
+    "place": [
+     [
+      "Barcelona",
+      1
+     ]
+    ],
+    "translator": [
+     [
+      "Claudio Gancho",
+      1
+     ]
+    ],
+    "language": [
+     "Spanish",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "6241",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Luoman Luolan, chuangzuo de mimi",
+     1
+    ],
+    "year": [
+     "2008",
+     3
+    ],
+    "place": [
+     [
+      "Beijing",
+      3
+     ]
+    ],
+    "language": [
+     "Chinese",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "6910",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Quelques éléments de base pour un manifeste à mettre au point collectivement",
+     1
+    ],
+    "year": [
+     "2020",
+     1
+    ],
+    "place": [
+     [
+      "Paris",
+      1
+     ]
+    ],
+    "language": [
+     "French",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "2873",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "La curación por el espíritu: Mesmer - Mary Baker-Eddy - Freud",
+     1
+    ],
+    "year": [
+     "1952",
+     3
+    ],
+    "place": [
+     [
+      "Barcelona",
+      3
+     ]
+    ],
+    "translator": [
+     [
+      "Francisco Payarols",
+      1
+     ]
+    ],
+    "language": [
+     "Spanish",
+     "C"
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "La curación por el espíritu",
+     12
+    ],
+    "year": [
+     "1958",
+     14
+    ],
+    "place": [
+     [
+      "Barcelona",
+      14
+     ],
+     [
+      "Madrid",
+      14
+     ]
+    ],
+    "translator": [
+     [
+      "Francisco Payarols",
+      12
+     ]
+    ],
+    "language": [
+     "Spanish",
+     "C"
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "La curación por el espíritu: Mesmer - Mary Baker-Eddy - Freud",
+     25
+    ],
+    "year": [
+     "2006",
+     23
+    ],
+    "place": [
+     [
+      "Barcelona",
+      23
+     ]
+    ],
+    "publisher": [
+     [
+      "Acantilado",
+      23
+     ],
+     [
+      "Quaderns Crema, S. A. U.",
+      23
+     ]
+    ],
+    "translator": [
+     [
+      "Joan Fontcuberta",
+      25
+     ]
+    ],
+    "edition": [
+     "lst edition",
+     27
+    ],
+    "pages": [
+     "453p.",
+     25
+    ],
+    "language": [
+     "Spanish",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "2691",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Tusmørke",
+     1
+    ],
+    "year": [
+     "1953",
+     1
+    ],
+    "place": [
+     [
+      "København",
+      1
+     ]
+    ],
+    "language": [
+     "Danish",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "5941",
+  "items": [],
+  "note": "only a See reference"
+ },
+ {
+  "page": "1523",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Erazem Rotterdamski: Triumf in tragika",
+     "T"
+    ],
+    "year": [
+     "1971",
+     1
+    ],
+    "place": [
+     [
+      "Maribor",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "Obzorja",
+      1
+     ]
+    ],
+    "translator": [
+     [
+      "Jože Košar",
+      1
+     ]
+    ],
+    "pages": [
+     "168/(4)p.",
+     1
+    ],
+    "language": [
+     "Slovenian",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ }
+]

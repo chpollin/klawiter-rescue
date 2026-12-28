@@ -34,18 +34,18 @@ Code and tests (proposals, agents, 2026-12-24 and 2026-12-28; requirements `R19`
 
 - `szd_preflight.py` compares no contributors, authors or languages over all publications.
 - The mutation suite does not read the identifier register, and no check compares what an identifier denotes in two deliveries (`R22`).
-- The authority links in the TEI name no producer, and the mark `uncertain` of a name is lost ([TEI profile](tei-profile.md#open)).
+- The mark `uncertain` of a credited name is lost in the TEI ([TEI profile](tei-profile.md#open)).
 - `.github/baseline-metrics.json` differs by one or two from the quality report on some entry types.
-- Values the [closing measurement](../snapshots/closing-measurement-2026-12-28/report.md) found wrong or missing, listed there by kind. They stand in the delivered file. Edition statements come first, because 3 of 13 were wrong and 5 were missing ([Status](status.md#what-is-known-about-the-correctness)). `915.2` and `915.3` give their extent as a bare number (`503.`), which no rule reads.
+- Values the [second measurement](../snapshots/second-measurement-2026-12-28/report.md) found wrong or missing, listed there by kind. They stand in the next file.
 - `AUTHORITY_DECISION_NOTE` in `docs/js/pages.js` is fixed text, which `tests/static_pages.test.js` pins.
 - `export_tei.py` and `acceptance.py` call agent links "verified" in comments, `06_validate.py` reports a `languageCode` that is always 0.
 
 Decisions of the operator:
 
-- How producer and state of the agent links appear in the public TEI, or whether the links stay out.
+- Whether the page of Stefan Zweig Digital says that LLM agents proposed the Wikidata links. The TEI says it since 2026-12-28, the page does not.
 - Adoption of `R18` to `R22` in [Specification](specification.md#szd-delivery-and-verification-requirements-proposals-agent-2026-12-24). R18 and R21 are built.
 - The publications without a title ([title review](../data/corrections/README.md#missing-publication-titles)).
-- The four pages that only refer to another page and still have a record, and the language of publications on pages with several language categories ([report](../snapshots/publication-readings-2026-12-28/report.md)).
+- The pages that name a text and only refer to another page for it, among them the 84 a rule had removed for a few hours on 2026-12-28. They keep their record and identifier until the operator decides ([report](../snapshots/second-measurement-2026-12-28/report.md#a-change-after-the-readings)).
 - A human reading of the 10 publications in the [blind audit](../snapshots/data-review-2026-12-24/agent-audit.md) and of part of the gold sample.
 - Deferred extensions of the TEI model: impression bullets, multi-volume sub-entities, `relatedItem` for reviews and secondary literature, `originalTitle` per publication, several online addresses and `@source` on `<resp>`.
 - The frozen pilot of case 529 in `data/schema/README.md`, and alignments of `klawiter:` with `szdo:` and `nachlass:`.
@@ -67,6 +67,14 @@ Deferred (outside the 2026-12-18 Wiki-only SZD delivery):
 ## Entries
 
 The full wording of the condensed older entries stands in [Journal archive](journal-archive.md), which is read only when the ground of a decision is needed.
+
+### 2026-12-28 Errors of the closing measurement corrected and measured again
+
+- Trigger: The operator asked for the known errors to be corrected and for the origin of the Wikidata links to be stated.
+- Changed: Pages without a publication header take year, place and title from the first citation they open with, titles come from the text instead of a page label, and translators of reviewed books no longer stand on the review. The TEI names the producer of the authority links in `standOff/respons`, and the operator's assignment on page 212 goes before the proposal of the agents ([TEI profile](tei-profile.md)).
+- Found: 150 newly drawn pages, read by two LLM agents, show about 0.6 % wrong values and 2.4 % gaps ([report](../snapshots/second-measurement-2026-12-28/report.md)).
+- Corrected: A new rule had taken the record from 84 pages that refer to another one, and with it identifiers that are in production. The comparison with the file in production showed it. The rule is withdrawn, and the export stops when a registered identifier is missing.
+- Evidence: `tests/test_publication_readings.py`, `tests/test_tei_export.py`, checks `authority-link-producer` and `edition-id-register` in `pipeline/acceptance.py`.
 
 ### 2026-12-28 Acceptance view and finished pilots removed
 

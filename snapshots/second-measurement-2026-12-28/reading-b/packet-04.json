@@ -1,0 +1,787 @@
+[
+ {
+  "page": "446",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Amok. Novely",
+     3
+    ],
+    "year": [
+     "1979",
+     1
+    ],
+    "place": [
+     [
+      "Praha [Prague]",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "Odeon Tisk 3",
+      1
+     ]
+    ],
+    "translator": [
+     [
+      "Ljuba",
+      3
+     ],
+     [
+      "Rudolf Pellarovi",
+      3
+     ],
+     [
+      "Jaroslava Vobrubová-Koutecká",
+      3
+     ],
+     [
+      "Rudolf Vápeník",
+      3
+     ]
+    ],
+    "edition": [
+     "2nd edition",
+     3
+    ],
+    "pages": [
+     "341/(1)p.",
+     3
+    ],
+    "language": [
+     "Czech",
+     "C"
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "record",
+    "title": [
+     "Amok. Novely",
+     18
+    ],
+    "year": [
+     "1988",
+     16
+    ],
+    "place": [
+     [
+      "Praha [Prague]",
+      16
+     ]
+    ],
+    "publisher": [
+     [
+      "Odeon Tisk 3",
+      16
+     ]
+    ],
+    "translator": [
+     [
+      "Ljuba",
+      18
+     ],
+     [
+      "Rudolf Pellarovi",
+      18
+     ],
+     [
+      "Jaroslava Vobrubová-Koutecká",
+      18
+     ],
+     [
+      "Rudolf Vápeník",
+      18
+     ]
+    ],
+    "edition": [
+     "3rd edition",
+     18
+    ],
+    "pages": [
+     "351p.",
+     18
+    ],
+    "language": [
+     "Czech",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "5633",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "El secreto de la creación artística. (Conferencia en Estados Unidos, 1938)",
+     1
+    ],
+    "year": [
+     "1942",
+     3
+    ],
+    "place": [
+     [
+      "Buenos Aires",
+      3
+     ]
+    ],
+    "translator": [
+     [
+      "Alfredo Cahn",
+      3
+     ]
+    ],
+    "language": [
+     "Spanish",
+     "C"
+    ],
+    "unsure": [
+     "title",
+     "year",
+     "place",
+     "translator"
+    ]
+   }
+  ],
+  "note": "Single text in several collections; the first one listed is taken. There the text is entitled 'El arcano de la creación artística'; other collections have other translators."
+ },
+ {
+  "page": "1182",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Yiye zhijian de tiancai",
+     1
+    ],
+    "year": [
+     "1986",
+     3
+    ],
+    "place": [
+     [
+      "Beijing",
+      3
+     ]
+    ],
+    "language": [
+     "Chinese",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "6413",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Der Wiederkehrende",
+     1
+    ],
+    "year": [
+     "1901",
+     1
+    ],
+    "place": [
+     [
+      "Berlin",
+      1
+     ]
+    ],
+    "translator": [
+     [
+      "Zweig",
+      "C"
+     ]
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "later",
+    "year": [
+     "1902",
+     7
+    ],
+    "place": [
+     [
+      "Prag",
+      7
+     ]
+    ],
+    "publisher": [
+     [
+      "Verlag des Vereins deutscher bildender Künstler in Böhmen",
+      7
+     ]
+    ],
+    "unsure": []
+   }
+  ],
+  "note": "Translator only from the category. 'Die Kralle' is a reprint with its own publisher, but also a collection. No language stated."
+ },
+ {
+  "page": "816",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Beiqing wanghou: Mali Antuoneite zhuan",
+     3
+    ],
+    "year": [
+     "2003",
+     1
+    ],
+    "place": [
+     [
+      "Guangzhou",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "Huacheng Chubanshe",
+      1
+     ]
+    ],
+    "translator": [
+     [
+      "Jingfu Huang",
+      3
+     ]
+    ],
+    "pages": [
+     "463p.",
+     3
+    ],
+    "language": [
+     "Chinese",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "5202",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "De achterhoede",
+     3
+    ],
+    "year": [
+     "1946",
+     1
+    ],
+    "place": [
+     [
+      "Amsterdam",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "Wereldbibliotheek",
+      1
+     ]
+    ],
+    "translator": [
+     [
+      "A. M. de Jong",
+      3
+     ],
+     [
+      "Nico van Suchtelen",
+      3
+     ]
+    ],
+    "pages": [
+     "67p.",
+     3
+    ],
+    "language": [
+     "Dutch",
+     "T"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "5351",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Edukimi me lirinë: (Friedrich Nitsche)",
+     1
+    ],
+    "year": [
+     "2004",
+     1
+    ],
+    "place": [
+     [
+      "Tiranë/Tirana",
+      1
+     ]
+    ],
+    "language": [
+     "Albanian",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "4767",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Stīfān Tsfāygh yatadhakkar \"ʿĀlam al-ams\" wa-sāʿāt al-hubūṭ waʾl-ṣuʿūd",
+     1
+    ],
+    "year": [
+     "2013",
+     1
+    ],
+    "place": [
+     [
+      "Baghdad",
+      1
+     ]
+    ],
+    "language": [
+     "Arabic",
+     "C"
+    ],
+    "unsure": [
+     "year",
+     "place"
+    ]
+   }
+  ],
+  "note": "The 2013 printing is a republication; the text appeared before on a website (Amman, 27 November 2007)."
+ },
+ {
+  "page": "4019",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Für die Rundfrage der Revue Belge",
+     1
+    ],
+    "year": [
+     "2016",
+     5
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "unsure": [
+     "year"
+    ]
+   }
+  ],
+  "note": "Line 1 describes a manuscript of August 1932, not a publication; the first printing listed is taken."
+ },
+ {
+  "page": "5377",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Dvatstsats’ chatyry gazdiny z zhytstsia zhanchyny",
+     1
+    ],
+    "year": [
+     "1994",
+     1
+    ],
+    "place": [
+     [
+      "Minsk",
+      1
+     ]
+    ],
+    "language": [
+     "Belorussian",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "1705",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "\"Am liebsten wäre mir Rom!\" Stefan Zweig und Italien",
+     1
+    ],
+    "year": [
+     "2019",
+     1
+    ],
+    "place": [
+     [
+      "Würzburg",
+      1
+     ]
+    ],
+    "editor": [
+     [
+      "Arturo Larcati",
+      1
+     ],
+     [
+      "Klemens Renoldner",
+      1
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": "Author page with many unnumbered publications; only the first is taken."
+ },
+ {
+  "page": "3896",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Schwarzweißer Wahn. Violeta Dinescus 'Schachnovelle' in Schwetzingen",
+     1
+    ],
+    "year": [
+     "1994",
+     1
+    ],
+    "place": [
+     [
+      "Frankfurt am Main",
+      1
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "2547",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Sur scène, sur tous les tons",
+     1
+    ],
+    "year": [
+     "2013",
+     1
+    ],
+    "place": [
+     [
+      "Paris",
+      1
+     ]
+    ],
+    "language": [
+     "French",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "4388",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Balzac",
+     3
+    ],
+    "year": [
+     "1949",
+     1
+    ],
+    "place": [
+     [
+      "Bratislava",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "Redakcia Pravda",
+      1
+     ]
+    ],
+    "translator": [
+     [
+      "Maria Klimová",
+      3
+     ]
+    ],
+    "editor": [
+     [
+      "Richard Friedenthal",
+      3
+     ]
+    ],
+    "edition": [
+     "1st edition",
+     3
+    ],
+    "pages": [
+     "397/(3)p.",
+     3
+    ],
+    "language": [
+     "Slovak",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "4433",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Malay telwisi",
+     3
+    ],
+    "year": [
+     "1998",
+     1
+    ],
+    "place": [
+     [
+      "Ürümchi [Ürümqi]",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "Shinjang xelq neshriyati",
+      1
+     ]
+    ],
+    "translator": [
+     [
+      "Meryem Memtimin",
+      3
+     ]
+    ],
+    "editor": [
+     [
+      "Exmet Imin",
+      3
+     ]
+    ],
+    "edition": [
+     "First edition",
+     3
+    ],
+    "pages": [
+     "(2)/292p.",
+     3
+    ],
+    "language": [
+     "Uyghur",
+     "C"
+    ],
+    "unsure": [
+     "translator"
+    ]
+   }
+  ],
+  "note": "The volume of the same title also holds texts by other authors with their own translators."
+ },
+ {
+  "page": "4027",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "The Fishermen on the Seine",
+     1
+    ],
+    "year": [
+     "1941",
+     1
+    ],
+    "place": [
+     [
+      "New York",
+      1
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": "The German original printed in 2001 (Frankfurt am Main, S. Fischer Verlag) is no edition of the English text and is not listed."
+ },
+ {
+  "page": "6375",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Stefan Zweig. A unidade espiritual do mundo. Conferência proferida no Rio de Janeiro em agosto de 1936",
+     3
+    ],
+    "year": [
+     "2017",
+     1
+    ],
+    "place": [
+     [
+      "Rio de Janeiro",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "Casa Stefan Zweig",
+      1
+     ],
+     [
+      "Memória Brasil",
+      1
+     ]
+    ],
+    "pages": [
+     "181/(3)p.",
+     3
+    ],
+    "language": [
+     "Portuguese",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "7391",
+  "items": [],
+  "note": "Reference only."
+ },
+ {
+  "page": "3039",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Maghellanes. Historian rohkein purjehdus",
+     3
+    ],
+    "year": [
+     "1938",
+     1
+    ],
+    "place": [
+     [
+      "Helsinki",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "Oy Suomen Kirja",
+      1
+     ]
+    ],
+    "translator": [
+     [
+      "Eino Palola",
+      3
+     ]
+    ],
+    "pages": [
+     "320/(2)p.",
+     3
+    ],
+    "language": [
+     "Finnish",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "6515",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Good Going Oma Sharma",
+     1
+    ],
+    "year": [
+     "2019",
+     1
+    ],
+    "place": [
+     [
+      "New Delhi",
+      1
+     ]
+    ],
+    "language": [
+     "English",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ }
+]

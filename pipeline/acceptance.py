@@ -1584,7 +1584,7 @@ def check_export(
             "edition-id-register",
             "D2",
             "Frozen edition ID register matches export and pilot subset",
-            "data/provenance/szd-edition-ids.json holds valid unique SZDKLA.<page>.<n> IDs, contains all pilot IDs unchanged, and matches every exported biblStruct.",
+            "data/provenance/szd-edition-ids.json holds valid unique SZDKLA.<page>.<n> IDs, contains all pilot IDs unchanged, matches every exported biblStruct, and no exported page lacks one of its IDs.",
         )
         pilot_path = ROOT / "data" / "provenance" / "szd-pilot-edition-ids.json"
         if pilot_path.is_file():
@@ -1610,6 +1610,10 @@ def check_export(
                     _page_of(struct),
                     f"biblStruct {corresp} has xml:id={sid}, register has {edition_ids.get(corresp)!r}",
                 )
+        # A published identifier that no publication has any more is a dead link.
+        for sid in sorted(set(edition_ids.values()) - structs.keys()):
+            if (page := int(sid.split(".")[1])) in records:
+                c_reg.fail(page, f"{sid} is registered and not exported")
         checks.append(c_reg.d)
 
     c_rt = Check(

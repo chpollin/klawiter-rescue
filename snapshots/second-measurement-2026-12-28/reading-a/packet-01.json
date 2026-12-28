@@ -1,0 +1,735 @@
+[
+ {
+  "page": "3904",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Zwischen 'Schwarz und Weiß'",
+     1
+    ],
+    "year": [
+     "1995",
+     1
+    ],
+    "place": [
+     [
+      "Baden-Baden",
+      1
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "later",
+    "year": [
+     "1995",
+     1
+    ],
+    "place": [
+     [
+      "Berlin",
+      1
+     ]
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "5188",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Ciweige sanwen",
+     3
+    ],
+    "year": [
+     "2008",
+     1
+    ],
+    "place": [
+     [
+      "Beijing",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "Renmin Wenxue Chubanshe",
+      1
+     ]
+    ],
+    "translator": [
+     [
+      "Jiajue Zhang",
+      3
+     ]
+    ],
+    "editor": [
+     [
+      "Yushhu Zhang",
+      3
+     ]
+    ],
+    "pages": [
+     "261p.",
+     3
+    ],
+    "language": [
+     "Chinese",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "3262",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Ein Sonett des Jacopo da Lentino (13. Jahrhundert): Mein Herzwunsch wär': Gott solche Treu zu tragen ...",
+     3
+    ],
+    "year": [
+     "1923",
+     3
+    ],
+    "place": [
+     [
+      "Wien",
+      3
+     ]
+    ],
+    "publisher": [
+     [
+      "Rikola Verlag",
+      3
+     ]
+    ],
+    "translator": [
+     [
+      "Stefan Zweig",
+      7
+     ]
+    ],
+    "language": [
+     "Deutsch",
+     7
+    ],
+    "unsure": [
+     "translator",
+     "language"
+    ]
+   }
+  ],
+  "note": "Translator and language are stated outright only for the reprint in line 7; the category says Translations by Zweig. The Italian original is not listed."
+ },
+ {
+  "page": "6259",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Frühling in Sevilla",
+     1
+    ],
+    "year": [
+     "1908",
+     1
+    ],
+    "place": [
+     [
+      "Leipzig",
+      1
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "unsure": []
+   },
+   {
+    "kind": "later",
+    "year": [
+     "1922",
+     19
+    ],
+    "place": [
+     [
+      "Berlin",
+      19
+     ]
+    ],
+    "unsure": [
+     "kind"
+    ]
+   },
+   {
+    "kind": "later",
+    "year": [
+     "1956",
+     21
+    ],
+    "place": [
+     [
+      "Berlin",
+      21
+     ]
+    ],
+    "unsure": [
+     "kind"
+    ]
+   },
+   {
+    "kind": "later",
+    "year": [
+     "1953",
+     23
+    ],
+    "place": [
+     [
+      "Braunschweig",
+      23
+     ]
+    ],
+    "unsure": [
+     "kind"
+    ]
+   }
+  ],
+  "note": "The three later items are excerpts in newspapers and a journal, not full reprints."
+ },
+ {
+  "page": "141",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Obras completas de Stefan Zweig",
+     3
+    ],
+    "year": [
+     "1952",
+     1
+    ],
+    "place": [
+     [
+      "Barcelona",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "Editorial Juventud",
+      1
+     ]
+    ],
+    "pages": [
+     "4 vols.",
+     3
+    ],
+    "language": [
+     "Spanish",
+     "C"
+    ],
+    "unsure": [
+     "pages",
+     "translator",
+     "edition"
+    ]
+   }
+  ],
+  "note": "Page counts, years and impressions are given per volume only; translators are named only for single texts in the contents and are left out."
+ },
+ {
+  "page": "2998",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Aquarelas da tarde em Argel",
+     1
+    ],
+    "year": [
+     "1934",
+     3
+    ],
+    "translator": [
+     [
+      "Hugo Fortes",
+      1
+     ]
+    ],
+    "language": [
+     "Portuguese",
+     "C"
+    ],
+    "unsure": [
+     "year"
+    ]
+   }
+  ],
+  "note": "Only collections are named; the year is the first year of the span 1934-1950 of the first collection."
+ },
+ {
+  "page": "5178",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Cái đài nến bị chôn vùi. Truyền thuyết",
+     3
+    ],
+    "year": [
+     "2011",
+     1
+    ],
+    "place": [
+     [
+      "Hà Nội [Hanoi]",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "Nhà xuất bản Văn học",
+      1
+     ]
+    ],
+    "translator": [
+     [
+      "Phạm Đức Hùng",
+      3
+     ]
+    ],
+    "pages": [
+     "171p.",
+     3
+    ],
+    "language": [
+     "Vietnamese",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "2017",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Romain Rolland, une oeuvre de paix. Actes du colloque de Vézelay 4 et 5 octobre 2008",
+     "T"
+    ],
+    "year": [
+     "2010",
+     1
+    ],
+    "place": [
+     [
+      "Paris",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "Publications de la Sorbonne",
+      1
+     ]
+    ],
+    "editor": [
+     [
+      "Bernard Duchatelet",
+      1
+     ]
+    ],
+    "pages": [
+     "222p.",
+     1
+    ],
+    "language": [
+     "French",
+     "C"
+    ],
+    "unsure": [
+     "editor"
+    ]
+   }
+  ],
+  "note": "The source says 'Texts assembled with an introduction by', not 'Edited by'."
+ },
+ {
+  "page": "2106",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Seine geistige Heimat war Europa",
+     1
+    ],
+    "year": [
+     "1981",
+     1
+    ],
+    "place": [
+     [
+      "New York",
+      1
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "369",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Ciweige qingyu xiaoshuo",
+     3
+    ],
+    "year": [
+     "1997",
+     1
+    ],
+    "place": [
+     [
+      "Shanghai",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "Shanghai Wenyi Chubanshe",
+      1
+     ]
+    ],
+    "translator": [
+     [
+      "Zhongfu Gao",
+      3
+     ]
+    ],
+    "pages": [
+     "4/7/203p.",
+     3
+    ],
+    "language": [
+     "Chinese",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "4623",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Raʾy Stīfān Zfāyj biʾl-ākhar",
+     1
+    ],
+    "year": [
+     "2012",
+     1
+    ],
+    "place": [
+     [
+      "Baghdad",
+      1
+     ]
+    ],
+    "language": [
+     "Arabic",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "4383",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Balzakas",
+     3
+    ],
+    "year": [
+     "1963",
+     1
+    ],
+    "place": [
+     [
+      "Vilnius",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "Valstybinė Grožinės Literatūros Leidykla",
+      1
+     ]
+    ],
+    "translator": [
+     [
+      "V. Oetrauskas",
+      3
+     ]
+    ],
+    "pages": [
+     "432p.",
+     3
+    ],
+    "language": [
+     "Lithuanian",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "4624",
+  "items": [],
+  "note": ""
+ },
+ {
+  "page": "5390",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Shikar",
+     1
+    ],
+    "year": [
+     "1960",
+     1
+    ],
+    "place": [
+     [
+      "Calcutta (Kolkata)",
+      1
+     ]
+    ],
+    "language": [
+     "Bengali",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "3166",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Presentación: ¿Américo y América?",
+     1
+    ],
+    "year": [
+     "2010",
+     1
+    ],
+    "language": [
+     "Spanish",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "2953",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "'Etwas wunderbar Substanzloses...' Die Autographensammlung Stefan Zweigs im Wiener Theatermuseum",
+     1
+    ],
+    "year": [
+     "2014",
+     1
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "5285",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "O candelabro enterrado sequido de Raquel contra Deus",
+     3
+    ],
+    "year": [
+     "2008",
+     1
+    ],
+    "place": [
+     [
+      "Lisboa",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "Bico de Pena",
+      1
+     ]
+    ],
+    "translator": [
+     [
+      "Jorge Telles de Menezes",
+      3
+     ]
+    ],
+    "pages": [
+     "118p.",
+     3
+    ],
+    "language": [
+     "Portuguese",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ },
+ {
+  "page": "5361",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Marienbadyan ēlegian (Gjot‘en Karlobadits’ Vaymar galu tshanaparhin, 1823 t‘vakani Septemberi 5)",
+     1
+    ],
+    "year": [
+     "1974",
+     3
+    ],
+    "place": [
+     [
+      "Yerevan",
+      3
+     ]
+    ],
+    "language": [
+     "Armenian",
+     "C"
+    ],
+    "unsure": [
+     "year"
+    ]
+   },
+   {
+    "kind": "later",
+    "year": [
+     "1973",
+     5
+    ],
+    "place": [
+     [
+      "Yerevan",
+      5
+     ]
+    ],
+    "unsure": [
+     "kind"
+    ]
+   }
+  ],
+  "note": "The volume of 1974 is named first, but the journal printing of 1973 in line 5 is earlier."
+ },
+ {
+  "page": "7509",
+  "items": [],
+  "note": ""
+ },
+ {
+  "page": "7326",
+  "items": [
+   {
+    "kind": "record",
+    "title": [
+     "Im Rausch der Dämmerungen",
+     1
+    ],
+    "year": [
+     "1902",
+     1
+    ],
+    "place": [
+     [
+      "Prag",
+      1
+     ]
+    ],
+    "publisher": [
+     [
+      "Verein deutscher bildender Künstler in Böhmen",
+      1
+     ]
+    ],
+    "editor": [
+     [
+      "Paul Leppin",
+      1
+     ],
+     [
+      "Oskar Wiener",
+      1
+     ]
+    ],
+    "language": [
+     "German",
+     "C"
+    ],
+    "unsure": []
+   }
+  ],
+  "note": ""
+ }
+]
