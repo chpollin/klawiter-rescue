@@ -34,7 +34,7 @@ Open around the file:
 
 - The operator's judgement on the ten entries laid before them on 2026-12-28 (pages 212, 3, 1195, 5390, 1182, 2159, 3896, 4623, 3160, 4383). The records on 1195, 5390, 1182 and 4623 have since become contributions, and 3160 names two series.
 - Forms of a number the contribution rule does not read, such as `No. B 20` and `Nr. 289`, and a title of a container cut at a bracket (page 5604).
-- The links to the registers of Stefan Zweig Digital and the Wikidata links confirmed by a rule have been checked by no person.
+- The links to the registers of Stefan Zweig Digital and the Wikidata links confirmed by a rule have been checked by no person. The 88 spellings the rule left undecided stay proposals.
 
 ## Goal
 
@@ -224,7 +224,7 @@ The operator set on 2026-10-30 that the bibliography reaches Stefan Zweig Digita
 
 The operator's steps of D4. The website release with the new `szd-TORDF.xsl`, the ingest of the delivery of 24 December and the renewal of its RDF were done on 2026-12-28 (`SZD/knowledge/plan.md`, Production ingest).
 
-1. Release the website first. A session pushes `develop` of `gams-www`, merges it into `main` and pushes that, under the operator's go-ahead of 2026-12-28 for this release and with the VPN of the university. Without such a go-ahead the merge stays with the operator (`SZD/knowledge/governance.md`). The operator then runs the GAMS update. GAMS builds the search data during the ingest with the `szd-TORDF.xsl` it serves at that moment, and only a version since `1c99105` writes the entries without a publication. Afterwards `https://gams.uni-graz.at/szd/szd-TORDF.xsl` contains `KlawiterDescribes`.
+1. Release the website first. A session pushes `develop` of `gams-www`, merges it into `main` and pushes that, under the operator's go-ahead of 2026-12-28 for this release and with the VPN of the university. Without such a go-ahead the merge stays with the operator (`SZD/knowledge/governance.md`). The operator then runs the GAMS update. GAMS builds the search data during the ingest with the `szd-TORDF.xsl` it serves at that moment, and only a version since `1c99105` writes the entries without a publication. The links to the registers need `szd-klawiter.xsl` since `a5974d7`. Afterwards `https://gams.uni-graz.at/szd/szd-TORDF.xsl` contains `KlawiterDescribes` and `https://gams.uni-graz.at/szd/szd-klawiter.xsl` contains `kla-authority`.
 2. Ingest the next file into `o:szd.klawiter`. It lies as `10-klawiter-neu/SZDKLA.xml` in the ingest package `SZD-Ingest-2026-12-28` on the operator's desktop computer and as `data/Klawiter/SZDKLA.xml` in `SZD`. The log names 0 new objects and 1 refreshed object and must not contain `Error ingesting datastream`, because Cirilo counts an object as refreshed even when its RDF failed. That happened in the first ingest of 28 December. Afterwards `TEI_SOURCE` holds 7,106 publications and its hash is the one in [Status](status.md#delivery-to-stefan-zweig-digital).
 3. Copy `SZD/gams/query/fulltext_search.sparql` into the datastream `QUERY` of `query:szd.fulltext`. Afterwards it contains `FROM <o:szd.klawiter>`.
 4. A session then runs the [read-back](testing.md#szd-read-back), counts the entries without a publication in the RDF and looks at both language pages.

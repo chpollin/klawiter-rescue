@@ -5,6 +5,8 @@ confirms a link when the evidence below leaves no other reading, and leaves
 every other link a proposal. It was written down before Wikidata was queried.
 "Confirmed by the rule" does not mean that a person has checked the link.
 
+Two sentences were changed after the first results, and both are marked below.
+
 Every kind of value
   1. The spelling of the source equals a label or an alias of the linked item,
      compared without case, accents and punctuation. Greek and Cyrillic labels
@@ -14,17 +16,18 @@ Every kind of value
 Place
   2. The item is a settlement or a municipality.
   3. A publication recorded for the place is in an official language of the
-     place.
+     place. Standard Chinese counts as Chinese and Bokmål and Nynorsk as
+     Norwegian (changed after the first results, which had left every Chinese
+     city undecided because Wikidata names the standard form).
   4. No other settlement of the same name stays plausible. A namesake drops out
      when the addition does not fit it, when no publication is in one of its
      official languages, when at least three publications are in a language
      that is official in the linked place and not there, or when the linked
      place has ten times its population (ten times its Wikipedia articles where
      a population is missing). A namesake that is ten times as large as the
-     linked place in the same sense never drops out for the third reason. This
-     sentence was added after the first results, because three of the links a
-     test moved to a namesake on purpose had been confirmed. It only makes the
-     rule stricter and changed no decision.
+     linked place in the same sense never drops out for the third reason (added
+     after the first results, because three of the links a test moved to a
+     namesake on purpose had been confirmed; it changed no decision).
 
 Person
   2. The item is a human being. Its GND number stands in the person register of

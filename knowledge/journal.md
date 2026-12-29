@@ -12,7 +12,7 @@ language: en
 version: 0.6
 tags: [journal]
 created: 2026-03-29
-updated: 2026-12-28
+updated: 2026-12-29
 template:
   name: Vorlage Journal
   version: 0.6
@@ -35,7 +35,6 @@ Code and tests (proposals, agents, 2026-12-24 and 2026-12-28; requirements `R19`
 - `szd_preflight.py` compares no contributors, authors or languages over all publications.
 - The mutation suite does not read the identifier register, and no check compares what an identifier denotes in two deliveries (`R22`).
 - The mark `uncertain` of a credited name is lost in the TEI ([TEI profile](tei-profile.md#open)).
-- `SZDKLA.2159.1` has the issue 14 for "No. 14.635" in the Wiki, and page 4899 has No. 46 for "No. 46.164". The correction stands on the branch `wikidata-link-rule`.
 - `.github/baseline-metrics.json` differs by one or two from the quality report on some entry types.
 - Values the [second measurement](../snapshots/second-measurement-2026-12-28/report.md) found wrong or missing, listed there by kind. They stand in the next file.
 - `AUTHORITY_DECISION_NOTE` in `docs/js/pages.js` is fixed text, which `tests/static_pages.test.js` pins.
@@ -68,6 +67,17 @@ Deferred (outside the 2026-12-18 Wiki-only SZD delivery):
 
 The full wording of the condensed older entries stands in [Journal archive](journal-archive.md), which is read only when the ground of a decision is needed.
 
+### 2026-12-29 Delivery file rebuilt, with links to the registers and a rule for the Wikidata links
+
+- Trigger: The operator ended the pause. Earlier instructions, relayed by the coordinating session, asked for a leaner TEI file whose persons, organisations and works lead to the registers of Stefan Zweig Digital, and for a decision of every Wikidata link that is certain.
+- Decided: The export stays the full form that is checked, and the file for GAMS is derived from it ([TEI profile](tei-profile.md#export-and-delivery-file)). A text cited in a volume or journal is a contribution. A Wikidata link counts as confirmed by rule only when `pipeline/link_rule.py` finds no other reading, and every other link stays a proposal. Neither state claims a check by a person.
+- Found, contributions: An LLM agent read 100 contributions drawn at random from the 1,029 of the new rule against the Wiki text. Volume, pages and stated numbers were right. One title of a container was cut (page 5604). 17 lacked a number the text has, and a wider rule supplied it for 13 of them.
+- Found, Wikidata links: The rule confirms 269 of the 357 linked spellings, which cover 8,416 of 9,304 occurrences. An LLM agent read the list of all of them and saw no wrong link. The other 88 were undecided for a reason of form in most cases, such as a double spelling (`Kiïv/Kiev`), an American city for which Wikidata does not name English, or a publisher whose name has an addition.
+- Corrected during the work: Two sentences of the rule were changed after its first results, which its docstring marks. The larger namesake no longer drops out by the number of publications, and Standard Chinese counts as Chinese. The check of the passages reported three series titles because of an error in the check itself, and the check of the link producers did not read the links inside `standOff`.
+- Not read by a person: the links to the registers, the Wikidata links and the contributions.
+- Changed: `data/output/tei/SZDKLA.xml`, `pipeline/tei_delivery.py`, `pipeline/szd_register_links.py`, `pipeline/link_rule.py`, `pipeline/lib/publications.py`, the profile and `pipeline/acceptance.py`. The answers of Wikidata are saved as a local backup of 2026-12-29 outside the repository.
+- Evidence: [Status](status.md#checks-of-the-next-file), `tests/test_link_rule.py`, `tests/test_tei_delivery.py`, `tests/test_cited_container.py`, `data/provenance/wikidata-link-evidence.json`.
+
 ### 2026-12-29 Knowledge documents curated against the project, work paused
 
 - Trigger: The operator asked for a curation, and then had all work paused.
@@ -75,7 +85,7 @@ The full wording of the condensed older entries stands in [Journal archive](jour
 - Corrected: The named places in the knowledge documents and the report, the probe, and the test in `SZD` (`83e9f3e2`), which now counts from the file and fails when an entry is missing. The version of the ontology is 2.2.0, and the domain of its roles is described as it stands there.
 - Not done: No check against sources outside the project. The comments of `pipeline/lib/editions.py` and `pipeline/lib/producers.py` still name a document that is gone, for the reason in the [plan](plan.md#m1-ready-for-review). The long journals are not yet condensed, which the operator also asked for.
 - Open: the order of the next work stands in the [Plan](plan.md#next-steps-after-the-rebuilt-file).
-- Evidence: commits `7684b96` and `b31e98b`, branch `wikidata-link-rule`.
+- Evidence: commits `7684b96` and `b31e98b`.
 
 ### 2026-12-28 Errors of the closing measurement corrected and measured again
 
