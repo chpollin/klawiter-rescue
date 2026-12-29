@@ -9,7 +9,7 @@ method:
 status: maintained
 language: en
 created: 2026-03-29
-updated: 2026-12-28
+updated: 2026-12-29
 template:
   name: Vorlage Datengrundlage
   version: 0.3
@@ -274,7 +274,7 @@ The Wiki publication layer stores the literal `creditLabel` beside the broad rol
 - `confirmed`: a source-bound statement decided by a person or confirmed by an exact deterministic rule.
 - `contested`: an open statement with competing interpretations and review history.
 
-Who decided is kept apart from what was stated. `pipeline/lib/producers.py` is a closed register of deciders by producer class (`llm-agent`, `person`, `rule`), and an unregistered decider fails the build. Only a `confirm` or `correct` by a person or a rule publishes a link, closes a claim or confirms an edition. A decision of an LLM agent, delegated ones included, stays in its decision file and in the review history as a proposal, attached to the subject as `proposedDecision`; `decisions.json` names each subject's producer class and state under `decisionStates` (operator principles of 2026-10-24). Since the operator decision of 2026-12-18 the TEI for Stefan Zweig Digital is an exception. It carries links that two LLM agents agreed on, as proposals. They confirm nothing, and Gate 2 publishes none of them.
+Who decided is kept apart from what was stated. `pipeline/lib/producers.py` is a closed register of deciders by producer class (`llm-agent`, `person`, `rule`), and an unregistered decider fails the build. Only a `confirm` or `correct` by a person or a rule publishes a link, closes a claim or confirms an edition. A decision of an LLM agent, delegated ones included, stays in its decision file and in the review history as a proposal, attached to the subject as `proposedDecision`; `decisions.json` names each subject's producer class and state under `decisionStates` (operator principles of 2026-10-24). Since the operator decision of 2026-12-18 the TEI for Stefan Zweig Digital is an exception. It carries links that two LLM agents agreed on, as proposals, and since 2026-12-29 it marks those as confirmed that the rule of `pipeline/link_rule.py` decides ([TEI profile](tei-profile.md#links-to-wikidata)). Gate 2 publishes none of them.
 
 A `klawiter:ContestedClaim` has a stable ID, subject/predicate, source evidence, interpretations, review actions, `claimStatus = contested` and `decisionStatus = open`. It remains in the final graph while the disputed relation is withheld. A recorded decision closes it without removing it. The claim then carries `claimStatus = resolved`, `decisionStatus = decided`, one `accepted` and the other interpretations `rejected`, the decision as a further review action with its date, and `klawiter:reviewNote` for what the decision leaves open. Only the accepted reading becomes a relation. The decision lives in `data/reconciliation/edition-modeling-decisions.json` as the `resolution` of the claim, so removing it restores the open claim.
 

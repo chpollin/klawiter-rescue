@@ -9,7 +9,7 @@ method:
 status: maintained
 language: en
 created: 2026-04-12
-updated: 2026-12-28
+updated: 2026-12-29
 template:
   name: Vorlage Index
   version: 0.4
@@ -39,8 +39,8 @@ This index routes agents and people through the knowledge of the Stefan Zweig Bi
 | [Print pipeline](print-pipeline.md) | Architecture of the print strand | stages, probes, benchmark, structured objects, reading gaps and reproduction of the print strand, with its figures in the local reports | on a change of stages or measurement |
 | [Merged bibliography](print-wiki-merge.md) | Specification of the merge | record and claim model relating print and wiki, how results are checked, goal, measurement rules, steps and milestones | on a change of the merge model or its measurement |
 | [TEI profile](tei-profile.md) | Specification of the delivery | the TEI delivery format for Stefan Zweig Digital, what it takes from the encoding of Stefan Zweig Digital, where it departs, the schema and what is open | on a change of the profile, its schema or the delivery decision |
-| [Journal](journal.md) | Provenance | chronological decisions and completed sessions, newest first; old statements stay as history | after a substantively coherent transition |
-| [Journal archive](journal-archive.md) | Provenance | full wording of the condensed older journal entries, oldest first, read only when the ground of a decision is needed | appended to when the journal is condensed, never rewritten |
+| [Journal](journal.md) | Provenance | what is open, then the work diary with decisions, reasons, rejected alternatives, corrections and evidence, newest first; older entries are milestones with their period in the heading | after a substantively coherent transition |
+| [Journal archive](journal-archive.md) | Provenance | full wording of the entries of 2026-03-29 to 2026-12-24 that were condensed on 2026-12-25, oldest first, read only when the ground of a decision is needed | never rewritten; the wording condensed on 2026-12-29 is in Git alone, under the commit the journal names |
 
 The print documents carry no print text and paraphrase with PDF pages instead.
 
@@ -111,7 +111,7 @@ This knowledge base follows the [Promptotyping Document convention](https://dhcr
 
 ### Confirmed
 
-A source-bound statement decided by a person or confirmed by an exact deterministic rule. Only a `confirm` or `correct` by such a producer publishes a link, closes a claim or confirms an edition, and a test fixture confirms nothing.
+A source-bound statement decided by a person or confirmed by an exact deterministic rule. A confirmation by rule says nothing about a check by a person. Only a `confirm` or `correct` by such a producer publishes a link, closes a claim or confirms an edition, and a test fixture confirms nothing.
 
 Used in [Data and model](data.md#statement-states), [Governance](governance.md#operator-principles).
 
@@ -141,6 +141,6 @@ Used in [Data and model](data.md#statement-states), [Governance](governance.md#o
 
 ### Proposed
 
-An unreviewed statement, or one decided by a Large Language Model (LLM) agent, including a decision taken under the operator's delegation. It may come from a rule, an LLM or a person, it may be shown with its passage and producer, and it never overwrites a rule value. It publishes nothing, except that the TEI for Stefan Zweig Digital carries links two agents agreed on ([Governance](governance.md#operator-principles), 2026-12-18).
+An unreviewed statement, or one decided by a Large Language Model (LLM) agent, including a decision taken under the operator's delegation. It may come from a rule, an LLM or a person, it may be shown with its passage and producer, and it never overwrites a rule value. It publishes nothing, except that the TEI for Stefan Zweig Digital carries links two agents agreed on ([Governance](governance.md#operator-principles), 2026-12-18). Such a link stays a proposal until the link rule or a person confirms it ([TEI profile](tei-profile.md#links-to-wikidata)).
 
 Used in [Data and model](data.md#statement-states), [Governance](governance.md#operator-principles).

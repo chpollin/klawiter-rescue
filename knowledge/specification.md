@@ -9,7 +9,7 @@ method:
 status: draft
 language: en
 created: 2026-10-24
-updated: 2026-12-28
+updated: 2026-12-29
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 template:
@@ -38,6 +38,8 @@ The tasks rest on bases of different weight, and the Basis column of the task ta
 - What [Data and model](data.md), [Project](project.md#how-the-bibliography-is-cited) and the merge model say the product must do carries the remaining tasks, without a stated user task behind them.
 
 ## User groups
+
+No group has priority over another, and a genuine conflict between their aims goes to the operator. This was decided in August 2026 for the four user roles named then, and it is applied here to the groups below.
 
 ### G1 Zweig researchers
 
@@ -385,6 +387,9 @@ The operator set these requirements while the card workbench of the print strand
 - A slip has two lines, the title with the record's identifier, and below it a short overview quoted from the record's own passages that tells records of the same title apart (the `snippet` of `_viewer_data.py`).
 - The workbench is the viewer's only view. Browsing, comparison with the wiki and the review of values happen in it.
 - Every record leads to where it stands, a print record to its PDF page and a wiki page to its permalink.
+- The interface lets the data speak and asks the operator nothing. Questions for the operator come in the chat.
+
+The operator rejected the first viewer as unfit for the review. It had explanatory prose in the header and the review box, schema paths as field names, the values below the first screen, the reviewer's name on every object, a hidden correction in two steps and about one click per value.
 
 ## Card workbench acceptance
 

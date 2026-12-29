@@ -9,7 +9,7 @@ method:
 status: maintained
 language: en
 created: 2026-07-18
-updated: 2026-12-28
+updated: 2026-12-29
 related: [status, plan, data, specification, testing, journal, INDEX]
 ---
 
@@ -129,13 +129,18 @@ Decided by the operator on 2026-11-29 („ja zu beiden Entscheidungen“), after
 Decided by the operator on 2026-12-18 for the Wiki-only Stefan Zweig Digital delivery:
 
 - Prepare a Wiki-only Stefan Zweig Digital delivery without a human verification round; the print strand and the Wiki/print merge are deferred.
-- Use parallel multi-agent audits and two-agent consensus for authority links (`two-agent-consensus` registered as `llm-agent` in `pipeline/lib/producers.py`), emitting `@ref` and `sameWorkAs` in the TEI export as proposals (they are never marked `#confirmed`, and Gate 2 `publishable-links.json` stays empty). Since 2026-12-28 the TEI names the agents as producer of these links in `standOff/respons`. The one confirmed link is the person the operator assigned on page 212 ([TEI profile](tei-profile.md)).
+- Use parallel multi-agent audits and two-agent consensus for authority links (`two-agent-consensus` registered as `llm-agent` in `pipeline/lib/producers.py`), emitting `@ref` and `sameWorkAs` in the TEI export as proposals, while Gate 2 `publishable-links.json` stays empty. The agreement of two agents confirms no link. Since 2026-12-28 the TEI names the producer of each link in `standOff/respons`. One link is confirmed by a person, the operator's assignment on page 212, and since 2026-12-29 a rule confirms others (below).
 - Freeze the `SZDKLA.<page>.<n>` edition register in `data/provenance/szd-edition-ids.json` as the Wiki-only Stefan Zweig Digital delivery register. An assigned identifier is never given to another key. A key consists of page, year and order within the year, so a changed reading could move a key to another publication, and no check in the pipeline compares the content behind an identifier. For the file of 28 December the comparison was made by hand ([Status](status.md#checks-of-the-next-file)). Publications found later take the next number of their page (`pipeline/export_tei.py --register-new-ids`), first on 2026-12-28 under the consent of that day to extend the secondary literature.
 
 Decided by the operator on 2026-12-28:
 
 - GAMS Staging is out of use. Everything is tested locally and ingested directly into production.
 - The scholarly acceptance by experts is not awaited. The data are published as not yet verified, and their quality is argued from deterministic checks, independent agent readings and a measured sample.
+
+Decided on 2026-12-29 on the operator's instruction to decide every Wikidata link that is certain and to make the delivery file leaner:
+
+- A Wikidata link counts as confirmed by rule only when `pipeline/link_rule.py` finds no other reading. Every other link stays a proposal, and neither state claims a check by a person ([TEI profile](tei-profile.md#links-to-wikidata)). The precision of this rule has not been measured on a human sample, which the principle Who confirms asks of a rule class. Whether that condition applies to it has not been decided.
+- The export stays the full form that is checked, and the file for GAMS is derived from it ([TEI profile](tei-profile.md#export-and-delivery-file)).
 
 ## What the operator accepts
 

@@ -47,6 +47,10 @@ The delivery file differs from the export in these points.
 
 No person has checked these links. A reading of one passage for each linked work found one systematic error, books by others with the title "Balzac", which the rule now excludes.
 
+### Links to Wikidata
+
+LLM agents proposed the links from places, persons and publishers to Wikidata. `pipeline/link_rule.py` confirms a link where its conditions, which stand in the docstring, leave no other reading. An LLM agent read the list of all links the rule confirmed on 2026-12-29 and saw no wrong one. Most of the spellings it left undecided failed for a reason of form, such as a double spelling (`Kiïv/Kiev`), an American city for which Wikidata does not name English, or a publisher whose name has an addition. These links stay proposals, and no person has checked either group. The counts stand in [Status](status.md#links-and-review-states-in-the-next-file).
+
 ## Delivery decisions
 
 The operator decided on 2026-10-30, in the course of the day, after the first local page and in a question batch:
@@ -58,6 +62,8 @@ The operator decided on 2026-10-30, in the course of the day, after the first lo
 - A page whose entry yields publications gives them as publications whatever its page kind, because the publication layer reads the entry and the page kind only sorts pages (page 54, a work hub with 31 editions).
 - An author page becomes a person with the contributions it lists, each linked to the publication it stands in, not a publication of its own (page 1605, a foreword in a 1998 volume).
 - The bibliography enters the search of Stefan Zweig Digital through an RDF branch, and each of Klawiter's categories is its own view, provided GAMS passes view parameters to the stylesheet. The existing menu item Bibliography under Index points to the object instead of the external site.
+
+On 2026-12-18 the operator decided that `tei_all` is the gate for the export. Two productive files of Stefan Zweig Digital are invalid against it, so GAMS may check less strictly than this project does.
 
 ## What the profile takes from Stefan Zweig Digital
 

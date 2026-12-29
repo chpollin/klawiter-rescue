@@ -9,7 +9,7 @@ method:
 status: maintained
 language: en
 created: 2026-10-23
-updated: 2026-10-24
+updated: 2026-12-29
 template:
   name: Vorlage Domänenwissen
   version: 0.3
@@ -35,7 +35,7 @@ The files lie in `data/print/` and are kept out of version control. They were re
 
 None of the files is a clean copy of a printed book. The main volume starts directly with the divider of section A. The printed book has xvii pages of front matter and 934 pages of text according to the catalogue of the Deutsches Literaturarchiv Marbach, and the errata of Addendum I cite those front pages ("Page xvi Add: GM = …"), so contents, introduction and abbreviation list of 1991 are missing from the file. The publisher describes the book as "17 divisions covering all of the works by and about Zweig in 57 languages", which matches sections A to Q of the file. The file also carries insertions dated up to 2001, in C 3, C 6 (a 1993 edition and a 1996 auction note), C 12, C 21 and F 50. An erratum of Addendum I is pasted into F 110 word for word, several errata are applied and others are not, and the indexes were not revised (Index C ends with 1990). The insertions follow Addendum I and in a few cases go beyond it toward Addendum II. The file is therefore a revised working state after 2001, not the 1991 print. The project has no access to a printed copy. Addendum II has no title, contents or preface. Its last pages hold a list of informants and a letter of 17 August 2009 in which the compiler says that he is preparing a second addendum to the bibliography of 1991 and its first addendum of 1999. Addendum II was never published, so the working file is its only form.
 
-The files stay out of version control (`.gitignore`), because the volumes are presumably protected works of the compiler and the files together amount to about 155 MB, with Addendum II close to the 100 MB per-file limit of GitHub. A working copy is restored from the SZD repository and checked against the hashes above.
+The files stay out of version control (`.gitignore`), because the volumes are presumably protected works of the compiler and the files together amount to about 155 MB, with Addendum II close to the 100 MB per-file limit of GitHub. A working copy is restored from the operator's local backup and checked against the hashes above.
 
 ## Technical properties
 

@@ -28,7 +28,7 @@ The rebuilt TEI file is finished ([TEI profile](tei-profile.md#export-and-delive
 
 1. The operator releases the website with the waiting commits of `gams-www` and then ingests the folder `10-klawiter-neu`. The stylesheet in production shows the new file without its links and without volume numbers, so the release comes first. A session reads both back.
 2. The ontology under `o:szd.ontology`, as a named variant beside the present one, which the operator sees before anything is replaced ([SZD plan](https://github.com/chpollin/SZD/blob/master/knowledge/plan.md#ontology)).
-3. The journals of this repository and of `SZD` are condensed. Decisions and findings go into the documents responsible for them, and the evidence stays.
+3. The journal of `SZD` is condensed. Decisions and findings go into the documents responsible for them, and the evidence stays. The journal of this repository was condensed on 2026-12-29.
 
 Open around the file:
 
@@ -121,7 +121,7 @@ One record desk and the sitemap
   3. Align the gap words of `detail.js` with the data: the pipeline writes `category-markup` and `page-title`, which `_gapOf` does not yet name.
   4. The card head lost the colour and claim noun of the review state; check it against [Frontend architecture](frontend-architecture.md), Rendering of contested statements. The facet sidebar still shows the raw type "category", and the wiki count label still says "entries" because `search_logic.test.js` pins it.
   5. `p14_gate.py` scans `tests/` with hash-pinned Wiki fixture allowances. `page.js` still links the public wiki, and the workbench stacks at 60rem against the 64rem target and its slips do not yet draw through `RecordCard.slip`.
-  6. The value positions add substantially to the size of `docs/data/klawiter.json` and the per-page publication files, and since the push of 2026-10-25 the public site loads them; decide a compact form.
+  6. The value positions add substantially to the size of `docs/data/klawiter.json` and the per-page publication files, and since the push of 2026-10-25 the public site loads them; decide a compact form. The file is served compressed, so its size costs parsing at the start more than transfer.
   7. Bring Frontend architecture, the card workbench sections of Design and Specification, the departure rows of Design and the task states of Specification to the state of increments 1 and 2. Of the departure rows, D2, D5, D7, D8, D10, D11 (reflow), D12 to D17 and D26 are met by the code of 53b9397, 8a01287 and cb13e6c and close; D3 is still open although its row names increment 1.
   8. Close the items of the UI work package of 2026-10-24 that the code does not yet meet (checked against 28e9962):
      - derive the authority sentence of Documentation (`AUTHORITY_DECISION_NOTE`, `pages.js`) from the summary of `reconciliation.json`, which holds proposals and no published link (D3);
@@ -228,7 +228,7 @@ The operator's steps of D4. The website release with the new `szd-TORDF.xsl`, th
 2. Ingest the next file into `o:szd.klawiter`. It lies as `10-klawiter-neu/SZDKLA.xml` in the ingest package `SZD-Ingest-2026-12-28` on the operator's desktop computer and as `data/Klawiter/SZDKLA.xml` in `SZD`. The log names 0 new objects and 1 refreshed object and must not contain `Error ingesting datastream`, because Cirilo counts an object as refreshed even when its RDF failed. That happened in the first ingest of 28 December. Afterwards `TEI_SOURCE` holds 7,106 publications and its hash is the one in [Status](status.md#delivery-to-stefan-zweig-digital).
 3. Copy `SZD/gams/query/fulltext_search.sparql` into the datastream `QUERY` of `query:szd.fulltext`. Afterwards it contains `FROM <o:szd.klawiter>`.
 4. A session then runs the [read-back](testing.md#szd-read-back), counts the entries without a publication in the RDF and looks at both language pages.
-5. The search answers HTTP 500 because of a fault in GAMS, which only its operators can repair. Once it works, a search for "Amok" lists a group "Klawiter-Bibliographie". Publications without a title stay out of the hits, because the final filter of the query requires a title or a name.
+5. The search answers HTTP 500 because of a fault in GAMS, which only its operators can repair. On 2026-12-23 the full-text, person and repository queries failed for every tested term in the component `queryToXML`, which the Klawiter object does not touch. Once it works, a search for "Amok" lists a group "Klawiter-Bibliographie". Publications without a title stay out of the hits, because the final filter of the query requires a title or a name.
 
 Each milestone closes with a statement list for the Promptotyping case study and the DIA-XAI proposal, which the operator accepts or rejects; nothing enters the paper or the proposal text without that acceptance.
 

@@ -12,7 +12,7 @@ language: en
 version: 1.0
 tags: [project, context, provenance]
 created: 2026-03-29
-updated: 2026-12-28
+updated: 2026-12-29
 authors: [Christopher Pollin]
 template:
   name: Vorlage Projekt-Wissensdokument
@@ -41,7 +41,7 @@ From these the project reconstructs a static research interface, complete JSON-L
 
 ## Data Integrity
 
-Bibliographic statements must be documented in the MediaWiki source. Source-conditioned gaps stay empty. Rule-based and frozen LLM extraction may only structure existing values. The pipeline tracks per-field producer provenance across the tracked flat fields in `docs/data/klawiter.json` and emits `klawiter:fieldProvenance` in `data/output/klawiter.jsonld`, while publication-level and print-strand provenance remain bounded as documented in [Data and model](data.md) and [Current status](status.md). Authority-data relations of the canonical data arise exclusively from documented `confirm` or `correct` decisions. The TEI for Stefan Zweig Digital also carries links that LLM agents proposed, with their producer named ([TEI profile](tei-profile.md)).
+Bibliographic statements must be documented in the MediaWiki source. Source-conditioned gaps stay empty. Rule-based and frozen LLM extraction may only structure existing values. The pipeline tracks per-field producer provenance across the tracked flat fields in `docs/data/klawiter.json` and emits `klawiter:fieldProvenance` in `data/output/klawiter.jsonld`, while publication-level and print-strand provenance remain bounded as documented in [Data and model](data.md) and [Current status](status.md). Authority-data relations of the canonical data arise exclusively from documented `confirm` or `correct` decisions. The TEI for Stefan Zweig Digital also carries links that LLM agents proposed, of which a rule has confirmed a part. Each link names its producer ([TEI profile](tei-profile.md#links-to-wikidata)).
 
 Uncertainty is a data state of its own. Contested statements have a stable identity, a documented occurrence, competing interpretations, review history and an open decision status. They belong to the final holdings, yet produce no confirmed relation.
 
@@ -55,15 +55,15 @@ The deliverable subject comprises data, vocabulary, software, static interface, 
 
 ### A value can stand in its source and come from the wrong passage
 
-A check that asks only whether a value occurs in its source passes values read from the wrong passage, and per-page unit tests do not notice. The review round of 2026-10-23 found that published wiki values on pages without edition headers were often taken from prose, glosses or translation sections, and that the defects found there had passed every unit test ([Journal](journal.md), 2026-10-23 Review round on data, interface and tests). Fresh-context agent reviews found it, and the project answered with relation invariants over all records, which ask whether a value occurs where the publication it describes is written ([Merged bibliography](print-wiki-merge.md), How results are checked).
+A check that asks only whether a value occurs in its source passes values read from the wrong passage, and per-page unit tests do not notice. The review round of 2026-10-23 found that published wiki values on pages without edition headers were often taken from prose, glosses or translation sections, and that the defects found there had passed every unit test ([Journal](journal.md), 2026-10-23–2026-10-24 Wiki data true to their source passage). Fresh-context agent reviews found it, and the project answered with relation invariants over all records, which ask whether a value occurs where the publication it describes is written ([Merged bibliography](print-wiki-merge.md), How results are checked).
 
 ### Decisions of LLM agents are proposals
 
-A decision of a Large Language Model (LLM) agent is a proposal and confirms nothing, also when the agent decides under a person's delegation. The same review round found the label `confirmed` on decisions made only by LLM agents, and the confirmed editions turned out to rest on an agent reconciliation ([Journal](journal.md), 2026-10-23 Review round on data, interface and tests). Fresh-context agent reviews found the label, and on 2026-10-24 the main instance decided under the operator's principles that every agent decision is a proposal in both strands, so that only a person or an exact deterministic rule confirms ([Journal](journal.md), 2026-10-24 Agent decisions as proposals, one record desk, knowledge by function; [Governance](governance.md#operator-principles), Who confirms; [Data](data.md#statement-states)).
+A decision of a Large Language Model (LLM) agent is a proposal and confirms nothing, also when the agent decides under a person's delegation. The same review round found the label `confirmed` on decisions made only by LLM agents, and the confirmed editions turned out to rest on an agent reconciliation. Fresh-context agent reviews found the label, and on 2026-10-24 the main instance decided under the operator's principles that every agent decision is a proposal in both strands, so that only a person or an exact deterministic rule confirms ([Journal](journal.md), 2026-10-23–2026-10-24 Wiki data true to their source passage; [Governance](governance.md#operator-principles), Who confirms; [Data](data.md#statement-states)).
 
 ### A check has to be able to fail
 
-A check supports a result only if it fails on a wrong one, and several checks here could not. A skeptical review of the print probes found two checks that could not fail, a later review showed that the first validator of the print objects could not fail on a verbatim value from the wrong passage, and the audit of the first TEI export found that the profile schema rejected none of the deliberately broken documents ([Journal](journal.md), 2026-10-23 Print probes reviewed and benchmarked, 2026-10-24 Print objects structured, validated, exported as JSON-LD and viewable, 2026-10-30 Review and audit of the first TEI export). LLM agents found all three, and the export checks now include a mutation suite whose wrong documents must each fail a check ([TEI profile](tei-profile.md), State of the export).
+A check supports a result only if it fails on a wrong one, and several checks here could not. A skeptical review of the print probes found two checks that could not fail, a later review showed that the first validator of the print objects could not fail on a verbatim value from the wrong passage, and the audit of the first TEI export found that the profile schema rejected none of the deliberately broken documents ([Journal](journal.md), 2026-10-23–2026-10-24 Print strand and the plan of the merged bibliography, 2026-10-25–2026-10-30 Record desk and TEI delivery). LLM agents found all three, and the export checks now include a mutation suite whose wrong documents must each fail a check ([TEI profile](tei-profile.md), State of the export).
 
 ### A missing record is found only from the source
 
@@ -78,7 +78,7 @@ Two sibling projects drew the same core lesson independently. A result that look
 - Data model: JSON-LD with Schema.org as the base vocabulary and the project's own `klawiter:` vocabulary, published under `docs/vocab/` in Turtle and JSON-LD, which draws on SKOS, Dublin Core terms and PROV-O.
 - Validation: SHACL shapes for the Gate 1 and Gate 2 graphs, whose results are recorded as EARL reports, and for the print records of the local print strand.
 - Provenance: PROV activities with input and code hashes in the gate artifacts.
-- Authority data: Wikidata identifiers, published in the canonical data only from a person's or an exact rule's `confirm` or `correct` decision, and in the TEI for Stefan Zweig Digital also as named proposals.
+- Authority data: Wikidata identifiers, published in the canonical data only from a person's or an exact rule's `confirm` or `correct` decision, and in the TEI for Stefan Zweig Digital also as named proposals or as links confirmed by the link rule.
 - Citation export: BibTeX and RIS.
 
 These standards let the data be reused outside this interface. The reach of each graph is stated in [Data and model](data.md) and [Frontend architecture](frontend-architecture.md#export).

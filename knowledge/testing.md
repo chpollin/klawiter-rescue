@@ -12,7 +12,7 @@ language: en
 version: 1.2
 tags: [testing, validation, quality, evidence]
 created: 2026-04-01
-updated: 2026-12-28
+updated: 2026-12-29
 authors: [Christopher Pollin]
 template:
   name: Vorlage Testing
@@ -45,6 +45,8 @@ python -m uv run python pipeline/export_tei.py
 python -m uv run python pipeline/szd_preflight.py
 python -m uv run python pipeline/acceptance.py
 ```
+
+`acceptance.py` validates the four long lists of the export in parts that together hold every element once, because the full TEI schema took over ten minutes on the whole document.
 
 The preflight refuses an `SZD` checkout with uncommitted changes, and `acceptance.py` fails while `SZD` still holds the older file. The delivery therefore runs in this order.
 
@@ -107,7 +109,7 @@ Without access to the presentation repository, the preflight can run against the
 
 ### Schema and Value Ranges
 
-`tests/test_schema.py` checks all records for types, year ranges, language codes, empty values, wiki markup and known encoding artifacts. This layer detects structural errors, yet cannot judge plausible but factually wrong values on its own.
+`tests/test_schema.py` checks all records for types, year ranges, language codes, empty values, wiki markup and known encoding artifacts. This layer detects structural errors, yet cannot judge plausible but factually wrong values on its own. A check after a repair therefore covers more than the patterns the repair knows. An early encoding fix that claimed to have removed all mojibake had left some behind.
 
 ### Consistency and Regression
 
@@ -159,6 +161,8 @@ Gate 2 checks:
 ### RDF field preservation
 
 `tests/test_rdf_field_preservation.py` expands JSON-LD with RDFLib and asserts the exact nested source-summary and contested-evidence literals, links and registered vocabulary terms, including the `klawiter:hasContestedClaim` reference of a flat place node under an open claim. A valid top-level JSON document alone does not detect a child property silently dropped during RDF expansion.
+
+`06_validate.py` fails when one of the two published graphs expands to fewer triples than the floor in `RDF_TRIPLE_FLOORS`. In August 2026 six missing context terms had left SHACL an almost empty edition graph, which it reported as conforming.
 
 ### Source-bound RDF case 529
 
@@ -245,7 +249,7 @@ Compare fields before relying on the overall share, because a field with few val
 
 ## Semantic Sample
 
-The semantic suite has two distinct targets: seventy frontend field assertions from the ten records in `tests/wiki_ground_truth.json`, and one hundred rule-extraction assertions from the twenty complete texts in `tests/test_sample_20.json`. The respective baselines record retained deviations under `knownMismatches`. The [source review](../snapshots/semantic-source-review-2026-11-28.md) documents the earlier deviations and identifies page 4133 as a scope problem. The frontend fixture now checks the sourced dissertation separately from its author page, including the absence of a separately stated place. Both mismatch inventories are empty. Neither selected sample estimates a corpus-wide error rate.
+The semantic suite has two distinct targets: seventy frontend field assertions from the ten records in `tests/wiki_ground_truth.json`, and one hundred rule-extraction assertions from the twenty complete texts in `tests/test_sample_20.json`. The respective baselines record retained deviations under `knownMismatches`. The `wiki_url` values of the first file and the wording "live wiki page" in `.github/semantic-baseline.json` say where the expectations were taken. The hosted wiki went offline in October 2026, so these addresses no longer resolve, and the tests read only the local file. The [source review](../snapshots/semantic-source-review-2026-11-28.md) documents the earlier deviations and identifies page 4133 as a scope problem. The frontend fixture now checks the sourced dissertation separately from its author page, including the absence of a separately stated place. Both mismatch inventories are empty. Neither selected sample estimates a corpus-wide error rate.
 
 The per-field tests stay deliberately marked separately. `.github/semantic-baseline.json` names the exact known cases and records the input hash, ten page IDs, seven fields and the commit at which failures were observed. Collection rejects a changed fixture hash, a removed/replaced/duplicate page or a missing field; the default guard also checks its comparison inventory. Isolated mutation tests demonstrate that changing only the hash cannot conceal lost coverage. Its mismatch count must agree with `.github/baseline-metrics.json`. A replacement on another page/field or a changed mismatching value fails the default gate.
 
@@ -271,7 +275,7 @@ Gate 1 and Gate 2 rebuild their core documents inside the validators. CI then ru
 
 Freeze a reviewed semantic change by committing both current gate manifests with the matching code, inputs and generated outputs. Before that commit, comparison against HEAD correctly detects the pending change. For local review only, `--reference-dir <snapshot-root>` accepts the already reviewed manifests at their repository-relative paths. It does not update the reference or alter production artifacts. CI uses HEAD and no override.
 
-Before freezing evidence on an existing Windows checkout, inspect referenced tracked text inputs with `git ls-files --eol`. An older working copy can retain CRLF bytes after `.gitattributes` starts requiring LF, even when `git diff` is empty. Confirm that normalizing those bytes produces the exact committed blob before aligning the local copy and rebuilding the affected gate. Keep raw archival bytes unchanged. The journal entry of 2026-09-05 records the location-input mismatch caught by the first remote reproduction check.
+Before freezing evidence on an existing Windows checkout, inspect referenced tracked text inputs with `git ls-files --eol`. An older working copy can retain CRLF bytes after `.gitattributes` starts requiring LF, even when `git diff` is empty. Confirm that normalizing those bytes produces the exact committed blob before aligning the local copy and rebuilding the affected gate. Keep raw archival bytes unchanged. The first remote reproduction check caught such a mismatch in a location input of Gate 2 in September 2026.
 
 ## Production Evidence
 
@@ -283,7 +287,7 @@ Before freezing evidence on an existing Windows checkout, inspect referenced tra
 | `data/output/editions/validation-report.json` | Gate 1 contract |
 | `data/output/reconciliation/validation-report.json` | Gate 2 contract |
 | `data/output/*/earl.jsonld` | machine-readable check results |
-| `data/output/audits/` | baseline, repeatability and independent final check |
+| `data/output/audits/` | baseline, repeatability and independent final check. `final-independent-verification.json` keeps its absolute paths, because it is the hand-written record of an external audit that no script regenerates |
 
 ## Limits of What Is Asserted
 
