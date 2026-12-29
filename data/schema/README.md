@@ -24,4 +24,4 @@ The deferred print-volume strand keeps its own schema at `pipeline/print_volumes
 
 - `docs/vocab/klawiter.ttl` (`https://chpollin.github.io/klawiter-rescue/vocab/`): authoritative RDFS/OWL register for `klawiter:` terms, published as HTML and JSON-LD via `pipeline/build_vocab_pages.py`.
 - `docs/vocab/curation.ttl` (`https://chpollin.github.io/klawiter-rescue/vocab/curation.ttl#`): SKOS concept schemes for extraction methods and editorial review states. The pilots that used them were removed on 2026-12-28, and the file stays because its IRIs are published.
-- Target estate ontology: `SZD/ontology/szd-ontology.ttl` v2.2.0 (`https://gams.uni-graz.at/o:szd.ontology#`), specializing `SZD/ontology/nachlass-ontology.ttl` v0.4.0 (`https://w3id.org/nachlass#`) over RiC-O 1.1, IFLA LRM-ER (`E2`–`E5`, `R2`–`R4`) and CIDOC-CRM.
+- Target estate ontology: `SZD/ontology/szd-ontology.ttl` v3.0.0 (`https://gams.uni-graz.at/o:szd.ontology#`), over RiC-O 1.1, IFLA LRM-ER (`E2`–`E5`, `R2`–`R4`) and CIDOC-CRM.

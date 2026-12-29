@@ -46,7 +46,7 @@ Decisions of the operator:
 - A human reading of the 10 publications in the [blind audit](../snapshots/data-review-2026-12-24/agent-audit.md) and of part of the gold sample.
 - Whether the rule that confirms Wikidata links needs a precision measured on a human sample ([Governance](governance.md#operator-principles), 2026-12-29).
 - Deferred extensions of the TEI model, namely impression bullets, multi-volume sub-entities, `relatedItem` for reviews and secondary literature, `originalTitle` per publication, several online addresses and `@source` on `<resp>`.
-- The frozen pilot of case 529 in `data/schema/README.md`, and alignments of `klawiter:` with `szdo:` and `nachlass:`.
+- The frozen pilot of case 529 in `data/schema/README.md`, and alignments of `klawiter:` with `szdo:`.
 
 Doubts about reports of 2026-12-28 (agent review), to be settled in the reports:
 
