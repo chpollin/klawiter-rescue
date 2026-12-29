@@ -13,7 +13,7 @@ updated: 2026-12-29
 template:
   name: Vorlage Specification
   version: 0.3
-  url: https://dhcraft.org/Promptotyping/promptotyping-document/specification
+  url: https://dhcraft.org/Promptotyping/templates/specification.md
 related: [print-wiki-merge, data, governance, plan]
 ---
 
@@ -193,7 +193,7 @@ A pilot expressed credited roles in TEI and, derived from it, in BIBFRAME with M
 
 ### Role properties and their evidence
 
-A direct property is enough where its meaning covers the credit. Schema.org has `translator`, `editor`, `director` and `actor`, Dublin Core the general `contributor`. The BIBFRAME pattern is useful when role, source and review status must be queried in RDF. [Schema.org CreativeWork](https://schema.org/CreativeWork) [DCMI Metadata Terms](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/) [BIBFRAME role model](https://www.loc.gov/bibframe/docs/pdf/bf2-roles-march2017.pdf) [MARC relators](https://www.loc.gov/marc/relators/relaterm.html)
+A direct property is enough where its meaning covers the credit. Schema.org has `translator` and `editor` for creative works and `director` and `actor` for events, films and broadcasts, Dublin Core the general `contributor`. The BIBFRAME pattern is useful when role, source and review status must be queried in RDF. [Schema.org CreativeWork](https://schema.org/CreativeWork) [DCMI Metadata Terms](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/) [BIBFRAME role model](https://www.loc.gov/bibframe/docs/pdf/bf2-roles-march2017.pdf) [MARC relators](https://www.loc.gov/marc/relators/relaterm.html)
 
 A proposed extension of the SZD ontology would add a direct property for cover design. In `SZD/ontology/szd-ontology.ttl` 3.0.0, `szdo:partyInvolved` and `szdo:author` have as domain a union of work, expression, manifestation, instantiation and record resource, so a role at a manifestation entails no `szdo:Record`. For costume, lighting and dedicatee the RDA property and its domain have to be reviewed first. The RDA–MARC alignment distinguishes cover design from the design of the whole book. [SZDO ontology](https://chpollin.github.io/SZD/ontology/) [RDA–MARC alignment](https://www.rdaregistry.info/Aligns/alignUnc2MRC.html)
 

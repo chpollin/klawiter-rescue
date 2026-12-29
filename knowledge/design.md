@@ -16,7 +16,7 @@ generated-with: Claude Code (Claude Opus 5.5)
 template:
   name: Vorlage Design
   version: 0.3
-  url: https://dhcraft.org/Promptotyping/promptotyping-document/design
+  url: https://dhcraft.org/Promptotyping/templates/design.md
 topics: ["[[Information Visualisation]]", "[[Scholar-Centered Design]]"]
 related: [specification, frontend-architecture, governance, print-wiki-merge, plan, data]
 ---
@@ -45,23 +45,23 @@ When two design rules compete, the one higher in this order prevails. The order 
 On 2026-10-25 the operator had increments 1 and 2 (first cut) of the record desk merged on `main` and pushed, so the published site carries the unified sitemap (`Overview`, `Records`, `Explore`, `Documentation`, help dialog, footer imprint) while print-strand development stays local under `data/print/` ([Governance](governance.md#operator-principles), [Plan](plan.md#m1-ready-for-review)). Remaining departures of the committed code are tracked in the table below.
 
 Overview
-: The first screen holds title, one sentence on what the bibliography is, the search field and the way into Records on one line, and below them the white data block with the model table and the section table of the compiler's sections A to R against the sources. Every count is a link, a thin gold bar under it shows its share of the largest count in its column, and the explanation of the model opens behind an (i). Below 40rem each section becomes a block with the sources as labelled values. The committed start page has this form, and its local successor is increment 1.
+: The first screen holds title, one sentence on what the bibliography is, the search field and the way into Records on one line, and below them the white data block with the model table and the section table of the compiler's sections A to R against the sources. Every count is a link, a thin gold bar under it shows its share of the largest count in its column, and the explanation of the model opens behind an (i). Below 40rem each section becomes a block with the sources as labelled values. The start page has this form.
 
 Records
-: The record desk, described below, holds the print objects and the wiki records in one card design and replaces the wiki catalogue locally. Explore becomes an arrangement of the records the desk has filtered, and data quality becomes a set of filters and a review mode of the desk (increments 2 to 5).
+: The record desk, described below, holds the wiki records and, where the review server answers, the print objects in one card design. Explore becomes an arrangement of the records the desk has filtered, and data quality becomes a set of filters and a review mode of the desk (increments 4 and 5).
 
 Documentation
-: Data and About join one reading page on cream with an anchor row, a letterspaced view title, section headings in gold-dark serif and subsections in burgundy serif, tables with one header rule and hairlines between rows, and reading text held below 80 characters per line. The JSON-LD playground keeps its dark code surface with its own syntax palette (increment 1).
+: Data and About join one reading page on cream with an anchor row, a letterspaced view title, section headings in gold-dark serif and subsections in burgundy serif, tables with one header rule and hairlines between rows, and reading text held below 80 characters per line. The JSON-LD playground keeps its dark code surface with its own syntax palette.
 
 Help and imprint
-: Help opens as a dialog from every surface, after the model of the one help dialog of the workbench, and the imprint stands in the footer (increment 1). Beside it, "Legal notice" leads to the legal imprint of the provider at `https://dhcraft.org/imprint/`.
+: Help opens as a dialog from every surface, after the model of the one help dialog of the workbench, and the imprint stands in the footer. Beside it, "Legal notice" leads to the legal imprint of the provider at `https://dhcraft.org/imprint/`.
 
 Page check tool
-: A local tool for one PDF page at a time, described below (increment 1).
+: A local tool for one PDF page at a time, described below.
 
 ## Record desk
 
-The record desk follows the [card workbench requirements](specification.md#card-workbench-requirements) the operator set and extends them to wiki records. Records are the slips of a card catalogue, several lie side by side, and a person reads and decides several of them without opening a page for each. Print and wiki records share one anatomy, so a person compares them by position rather than by reading two layouts. The committed workbench has this design for print objects, with the wiki shown as candidates in a drawer, and the wiki cards and the shared design are increment 2.
+The record desk follows the [card workbench requirements](specification.md#card-workbench-requirements) the operator set and extends them to wiki records. Records are the slips of a card catalogue, several lie side by side, and a person reads and decides several of them without opening a page for each. Print and wiki records share one anatomy, so a person compares them by position rather than by reading two layouts. One component, `docs/js/record-card.js`, draws both. The workbench shows the wiki as candidates in a drawer.
 
 ### Slip at rest
 
@@ -81,7 +81,7 @@ The card is dense by the rules of [Value row](#value-row) and keeps a value and 
 
 ### Facts on demand
 
-The provenance chain of a value opens on demand at the value, with its five links `Value`, `Passage`, `Record`, `Source file` and `Producer`, each as visible and operable text, and so does its decision history. The chain opens without leaving the card and closes back to the value. A disclosure counts only when a reader perceives it, so no hidden element stands in for it. The workbench opens the chain on the active print card, and the reader card does not yet, which the exit condition of the record desk closes ([Plan](plan.md#m1-ready-for-review)).
+The provenance chain of a value opens on demand at the value, with its six steps `Value`, `Passage`, `Record`, `Source file`, `Producer` and `State`, each as visible and operable text, and so does its decision history. The chain opens without leaving the card and closes back to the value. A disclosure counts only when a reader perceives it, so no hidden element stands in for it. Reader card and workbench both open it. The values still without a chain are pinned in `tests/record_coverage_expected.json`.
 
 ### State and producer
 
@@ -96,7 +96,7 @@ Sections, Source lanes and Card grid arrange the same slips ([Card workbench](#w
 The research coordinator took these decisions on 2026-10-24 under the operator principles, after a design and an adversarial review of it. They are revisable until the operator accepts the desk.
 
 - Records is one view of the reader, and one card component renders both sources. The card workbench keeps its decision bar and guards for the running review but draws its cards through the same component, so there is one design and one builder. Increment 3 moves the decisions into Records, and the workbench then forwards to it.
-- On the desk every value row names its producer in words, because a decision is read there. The result list keeps the default stated once behind the (i), as in [Value row](#value-row). The words themselves stay the operator's decision (Open design decisions), and until then the desk uses the committed ones.
+- Every value shows its producer, because a decision is read there. Since 2026-10-30 it is a sign with a legend instead of a word on every row ([State and producer marks](#state-and-producer-marks)). The result list keeps the default stated once behind the (i), as in [Value row](#value-row). The words themselves stay the operator's decision (Open design decisions), and until then the desk uses the committed ones.
 - Every value opens its own chain, so a row with several values, such as credits, places or contents, opens one chain per value.
 - A value's passage comes from the offsets the parser held when it read the value, carried through by the pipeline. Where no offset exists the chain names the gap in words, such as "passage not located", and a gap the binding rule made reads "gap by rule" with its rule, apart from a gap in the source. The card never shows a first match as the passage.
 - The place and publisher rows of a publication keep their authority links, contested marks and curation controls, and a verbatim imprint row joins them.
@@ -108,7 +108,7 @@ The research coordinator took these decisions on 2026-10-24 under the operator p
 
 The card workbench is the local review surface of the print strand. In it a person decides whether the values read from the print volumes are right in their context, compares a print record with the wiki, and finds any record with its provenance. Field correctness is measured only from these decisions ([Print pipeline](print-pipeline.md), Structured objects), and the review happens through work in the workbench rather than through a planned budget of hours ([Governance](governance.md), Operator principles). The workbench is therefore judged by the cost of a decision, by whether the evidence stands beside each value, and by whether a key ever acts on something not in view.
 
-The code lies in `pipeline/print_volumes/viewer/`: `cards.html`, `cards.js`, `cards.css` and the pure module `render.js`, which holds every helper that does not touch the page. `review_server.py` serves the code from that folder and the data p12 writes (`index.json`, `vocab.json`, `wiki_concordance.json`) from `data/print/derived/viewer/` only, records decisions, and opens the PDF page of a record (`/print/I.pdf#page=790`, with single byte ranges, so a PDF viewer loads the page and not the volume). A `.gitignore` in the code folder keeps every data file out of the versioned tree. `index.html` forwards to `cards.html` and keeps old links to an object, the review and the help working. Palette and type stacks mirror the production frontend in a stylesheet of their own, whose unification with it [Unification of the two stylesheets](#unification-of-the-two-stylesheets) plans.
+The code lies in `pipeline/print_volumes/viewer/`: `cards.html`, `cards.js`, `cards.css` and the pure module `render.js`, which holds every helper that does not touch the page. `review_server.py` serves the code from that folder and the data p12 writes (`index.json`, `vocab.json`, `wiki_concordance.json`) from `data/print/derived/viewer/` only, records decisions, and opens the PDF page of a record (`/print/I.pdf#page=790`, with single byte ranges, so a PDF viewer loads the page and not the volume). A `.gitignore` in the code folder keeps every data file out of the versioned tree. `index.html` forwards to `cards.html` and keeps old links to an object, the review and the help working. Palette, fonts and record card come from the shared sheets of the reader, and `cards.css` holds the layout and the state colours of the workbench. What still differs stands under [Unification of the two stylesheets](#unification-of-the-two-stylesheets).
 
 ### Workbench desk
 
@@ -205,34 +205,35 @@ Vorschläge answers how the proposals between print and Wiki fall into clean pai
 
 ## Page check tool
 
-The page check tool shows one PDF page of a print volume beside everything read from it. The page stands on one side at a readable size, and on the other side stand the lines read from it in reading order, each with its line position and the address of its record, and under each line the values read from it with their fields. A line no record covers and a value without a line stand out by a word. Selecting a line or a value marks the other side. The tool runs only on the local review server over `data/print/`, and nothing it shows reaches a versioned file. While the blind sheets are incomplete, it withholds the readings of their pages ([Specification](specification.md), T19). The tool is increment 1 of the record desk, and this layout is a proposal.
+The page check tool shows one PDF page of a print volume beside everything read from it. The page stands on one side at a readable size, and on the other side stand the lines read from it in reading order, each with its line position and the address of its record, and under each line the values read from it with their fields. A line no record covers and a value without a line stand out by a word. Selecting a line or a value marks the other side. The tool runs only on the local review server over `data/print/`, and nothing it shows reaches a versioned file. While the blind sheets are incomplete, it withholds the readings of their pages ([Specification](specification.md), T19). The operator has not accepted this layout yet.
 
 ## Design system
 
 ### Tokens
 
-The token values live in the `:root` block of `styles.css` and the `@layer tokens` block of `cards.css`. Production also mirrors chart colours in `docs/js/constants.js`, and the categorical colours of languages, types and periods are literal values in `docs/js/explore.js` and `docs/js/explore-geography.js`. The roles below are the design, and U1 moves both surfaces onto one token file.
+The shared token values live in `docs/css/tokens.css`, which reader and workbench load. `styles.css` still repeats them in a `:root` block of its own, and `cards.css` adds the state colours of the workbench. Production also mirrors chart colours in `docs/js/constants.js`, and the categorical colours of languages, types and periods are literal values in `docs/js/explore.js` and `docs/js/explore-geography.js`. The roles below are the design.
 
-| Role | Production | Workbench |
+| Role | Shared token | Own token of the workbench |
 |---|---|---|
-| Brand, links, titles | `--sz-burgundy` | `--burgundy` |
-| Hover, pressed | `--sz-burgundy-dark` | `--burgundy-dark` |
-| Chart category only | `--sz-burgundy-light` | none |
-| Decoration, rules, marks on burgundy | `--sz-gold` | `--gold` |
-| Hover fill, count bars | `--sz-gold-light` | none |
-| Gold that carries text | `--sz-gold-dark` | `--gold-dark`, also `--unsure` |
-| Page ground | `--sz-cream` | `--cream` |
-| Data surface | `--sz-white` | `--paper` |
-| Body text | `--sz-text` | `--text` |
-| Secondary text | `--sz-text-light` | `--text-light`, `--text-faint` |
-| Outline of card and pane | `--sz-border` | `--border` |
-| Hairline, start-page data block outline | `--sz-border-light` | `--hairline` |
-| Control edge | none | `--border-strong` |
-| Confirmed, right | none | `--ok` |
-| Wrong, conflict | none | `--bad` |
-| Wiki candidate, wiki-only record | none | `--wiki`, `--wiki-only` |
-| Passage highlight | `mark` with a literal gold tint | `--mark`, `--mark-strong` |
-| Contested block | literal tint and heading colour | none |
+| Brand, links, titles | `--sz-burgundy` | |
+| Hover, pressed | `--sz-burgundy-dark` | |
+| Chart category only | `--sz-burgundy-light` | |
+| Decoration, rules, marks on burgundy | `--sz-gold` | |
+| Hover fill, count bars | `--sz-gold-light` | |
+| Gold that carries text | `--sz-gold-dark` | `--unsure` takes it |
+| Page ground | `--sz-cream` | |
+| Data surface | `--sz-white` | |
+| Body text | `--sz-text` | |
+| Secondary text | `--sz-text-light` | `--text-faint` |
+| Outline of card and pane | `--sz-border` | |
+| Hairline, start-page data block outline | `--sz-border-light` | |
+| Control edge | `--sz-border-control` | `--border-strong` |
+| Producer signs | `--prov-rule`, `--prov-derived`, `--prov-llm`, `--prov-person`, `--prov-fixture` | |
+| Confirmed, right | | `--ok` |
+| Wrong, conflict | | `--bad` |
+| Wiki candidate, wiki-only record | | `--wiki`, `--wiki-only` |
+| Passage highlight | `--sz-mark`, `--sz-mark-strong`, `--sz-mark-faint` | `--mark`, `--mark-strong` |
+| Contested block | `--sz-contested-ground`, `--sz-contested-text` | |
 
 ### Contrast
 
@@ -279,11 +280,11 @@ A block is headed by its year and its distinguishing statement in gold-dark seri
 
 #### Provenance disclosure
 
-The default provenance, extraction by rule and not reviewed, is stated once behind the (i) beside the result heading. A field carries a word only where it deviates (LLM-enriched, expert-curated) or where a decision exists for it. The complete source entry closes the card, and where a publication reports text offsets its passage is marked by a gold start rule with its name. On the record desk every value opens its chain as described under [Facts on demand](#facts-on-demand).
+The default provenance, extraction by rule and not reviewed, is stated once behind the (i) beside the result heading. Every value carries the sign of its producer ([State and producer marks](#state-and-producer-marks)), and a word stands where a decision exists for it. The complete source entry closes the card, and where a publication reports text offsets its passage is marked by a gold start rule with its name. On the record desk every value opens its chain as described under [Facts on demand](#facts-on-demand).
 
 #### State and producer marks
 
-Review status and edition state are plain subdued words in small sans. The producer of a value is a sign of equal weight with its own shape and hue per kind of evidence: rule, derived, language model, person and test fixture (operator, 2026-10-30, replacing the producer word on every row). The word stays the accessible name of the sign and stands once in a legend per card, and no kind is drawn stronger than another, so an LLM proposal never looks weightier than a person's decision. Shape tells the kinds apart, so colour never carries the meaning alone. The workbench marks decisions by a sign and an underline per outcome (right, wrong, unsure) and the wiki state by an icon with its name. The committed vocabulary differs between surfaces, and U12 gives the target.
+Review status and edition state are plain subdued words in small sans. The producer of a value is a sign of equal weight with its own shape and hue per kind of evidence: rule, derived, language model, person and test fixture (operator, 2026-10-30, replacing the producer word on every row). The word stays the accessible name of the sign and stands once in a legend per card, and no kind is drawn stronger than another, so an LLM proposal never looks weightier than a person's decision. Shape tells the kinds apart, so colour never carries the meaning alone. The workbench marks decisions by a sign and an underline per outcome (right, wrong, unsure) and the wiki state by an icon with its name. The words differ between surfaces, and U12 gives the target.
 
 #### Contested block
 
@@ -336,7 +337,7 @@ These minima bind every surface.
 
 ## Unification of the two stylesheets
 
-The workbench comment in `cards.css` says that its tokens follow the production frontend. The two share the hues, while names, the secondary grey, the sans stack, the base face and the loaded fonts differ, and the workbench page links no font file. Print and wiki cards in one design (increment 2) need the targets below.
+Both surfaces load `tokens.css`, `fonts.css` and `records.css`. U3 is met, and so is U1 for the workbench. Of the others, the code was checked on 2026-12-29 only for these open points. `styles.css` keeps a second `:root` block (U1) and stands outside the layers (U19), highlight tokens exist twice (U14), some monospace stacks are literal (U16), and the workbench stacks at 60rem (U17). The identifiers stay, because comments in the code cite them.
 
 | ID | Aspect | Target |
 |---|---|---|
@@ -351,7 +352,7 @@ The workbench comment in `cards.css` says that its tokens follow the production 
 | U9 | Disabled | the workbench rule, a dashed edge and readable faint text without fading |
 | U10 | Links | underlined in running text, value rows and the footer, not in navigation, tabs and list titles |
 | U11 | State colours | the workbench set as `--sz-state-*`, contested and open in the unsure family, wrong in bad, confirmed in ok, replacing the literal contested colours and the alert colours of edit mode and triage |
-| U12 | Producer words | one vocabulary of subdued words, rule as the default stated once in the result list and named on every row of the desk, LLM proposal, person and test fixture, with the deciding agent role in the disclosure |
+| U12 | Producer words | one vocabulary of subdued words, which stand in the legend and as the accessible name of each sign, rule as the default stated once in the result list, LLM proposal, person and test fixture, with the deciding agent role in the disclosure |
 | U13 | Word "contested" | kept for an open claim, while the workbench class for a card the reviewer flagged becomes `.is-flagged` |
 | U14 | Highlight | the workbench tokens, replacing the literal gold tints of the reader |
 | U15 | Spacing | the scale in the shared tokens |
@@ -367,7 +368,7 @@ Increments 1 and 2 (first cut) closed departures D1, D2, D5, D7, D8, D10, D11 (r
 
 | ID | Rule | Departure | Increment |
 |---|---|---|---|
-| D3 | A proposal never reads as a decision | Documentation (`AUTHORITY_DECISION_NOTE` in `pages.js`) still states that authority links were decided by LLM agents under delegation rather than deriving its summary from `reconciliation.json` | 1 (still open) |
+| D3 | A proposal never reads as a decision | Documentation (`AUTHORITY_DECISION_NOTE` in `pages.js`) still states that authority links were decided by LLM agents under delegation rather than deriving its summary from `reconciliation.json`. The text of the page also holds the number of pages and the size of the data file as fixed figures | 1 (still open) |
 | D4 | A selection survives into the card | a filtered list opens the card at its top, far above the first matching publication | 2 |
 | D6 | Readings are told apart in the block | two readings can carry identical labels, and evidence pages are plain text | 2 |
 | D9 | A count names its unit | the data-quality queue of open authority claims counts entries under a label that reads as claims | 5 |
@@ -386,4 +387,4 @@ Increments 1 and 2 (first cut) closed departures D1, D2, D5, D7, D8, D10, D11 (r
 
 The swap of faces in the value row changes the published card, so it waits for the operator. The proposal is a subdued sans label and a serif value on both surfaces, which leaves burgundy for links and titles and sets the value and its source passage in the same reading face in which review compares them.
 
-The producer words differ between code and knowledge. The committed reader writes "LLM agent", "person" and "rule" beside state words, "… by LLM agent, no person" on proposals and "LLM agent review (…), no person" on publication headings, the field badges read "LLM-enriched" and "expert-curated", and the workbench tags a value "LLM proposal" in semibold red. Since every decision of an LLM agent is a proposal ([Data and model](data.md#statement-states)), U12 proposes "LLM proposal" as the one word for it, in subdued type, with the deciding agent role inside the disclosure. The wording is the operator's decision, and [Frontend architecture](frontend-architecture.md) follows it.
+The producer words differ between code and knowledge. The committed reader writes "LLM agent", "person" and "rule" beside state words, "… by LLM agent, no person" on proposals and "LLM agent review (…), no person" on publication headings, the field badges read "LLM-enriched" and "expert-curated", and the print adapter of the workbench (`records-print.js`) says "LLM proposal". Since every decision of an LLM agent is a proposal ([Data and model](data.md#statement-states)), U12 proposes "LLM proposal" as the one word for it, in subdued type, with the deciding agent role inside the disclosure. The wording is the operator's decision, and [Frontend architecture](frontend-architecture.md) follows it.

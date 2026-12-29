@@ -14,7 +14,7 @@ method:
 template:
   name: Vorlage Plan
   version: 0.3
-  url: https://dhcraft.org/Promptotyping/promptotyping-document/plan
+  url: https://dhcraft.org/Promptotyping/templates/plan.md
 related: [print-wiki-merge, governance, specification, status, journal, INDEX]
 ---
 
@@ -24,13 +24,22 @@ This plan orders the work still to be done on the Klawiter bibliography into two
 
 ## After the rebuilt file
 
-The rebuilt TEI file is in production since 2026-12-29 ([TEI profile](tei-profile.md#export-and-delivery-file), [Status](status.md#delivery-to-stefan-zweig-digital)). The ontology of Stefan Zweig Digital has one namespace since 2026-12-29, [`SZD/ontology/szd-ontology.ttl`](https://github.com/chpollin/SZD/blob/master/ontology/szd-ontology.ttl) 3.0.0. The ontology file is ready for its own ingest.
+Two files matter here. The file built from `4d2a1ce` is in production since 2026-12-29, and the file built from `8179f0c` waits for its ingest ([Status](status.md#file-waiting-for-ingest)). The ontology of Stefan Zweig Digital waits for an ingest of its own, which the [plan of SZD](https://github.com/chpollin/SZD/blob/master/knowledge/plan.md#ontology) describes.
 
-Open around the file:
+Open around both files. The gaps were seen in the waiting file or in the version from `f17be56` before it, and each page named was compared with the waiting file.
 
 - The operator's judgement on ten entries, `SZDKLA.` 6158.1, 5950.1, 726.4, 2472.3, 3121.1, 2289.1, 5934.1, 4165.3, 2300.3 and 5645.1. They are drawn from the file in production with `random.Random(20261229).sample(sorted(ids), 10)` over all `biblStruct` identifiers. The file that waits for its ingest changes entries on pages 2289, 2300, 5934, 5950 and 6158, so they are judged after the ingest.
 - Pages with several places of printing. A page such as 6158 lists them below one title, and the file gives the first. The lines after it, more than a thousand on several hundred pages, stand only in the Wiki text. As publications of their own they would need new identifiers and would change the number of publications. The operator decides.
-- Forms of a number the contribution rule does not read, such as `No. B 20` and `No. 11,6`, columns instead of pages (page 1996), the number of a text behind that of its journal issue (page 1642), pages behind a bracket that names only the editor (pages 3248 and 6723), a double number of an association's bulletin taken for the number of a text (page 7609), and a title of a container cut at a bracket (page 5604). The author of a volume ("By Hans Bunge", page 2302) and a body beside its town ("[John Hopkins University Press, Baltimore, MD]", page 6701) are not recorded. In one list of contents a translator stands with the wrong text (page 2301). Single wordings stay unread, such as persons in a bracket behind the title (pages 2788, 2879 and 5619), a page number behind a comma instead of a point (page 317) and most volumes whose author precedes their title (page 4108).
+- Numbers and pages the rules do not read or read wrongly.
+  - Forms such as `No. B 20` and `No. 11,6`, a journal number without a label (`36:7`, page 1818), a volume with its span of years (`Vol. 5:1918-1945`, page 1915), the volume before a number (`Vol. I, No. 4`, page 2301), a number that ends a title (`zweigheft 06`, page 2305) and the volume of a set named only in a note (page 2595).
+  - The number of a text behind that of its journal issue (page 1642), and a double number of an association's bulletin taken for the number of a text (page 7609).
+  - Columns instead of pages (page 1996), pages behind a bracket that names only the editor (pages 3248 and 6723), a page number behind a comma instead of a point (page 317), and the second part of a list of pages (`3, 5-9`, page 2301).
+- Persons and bodies.
+  - The author of a volume, behind the title ("By Hans Bunge", page 2302, also 2192, 2286 and 2303) or before it (pages 4108 and 4856), is not recorded. In front of two English chess books the author's name stands in the title (page 500).
+  - Persons in a bracket behind the title (pages 2788, 2879 and 5619) and a corrected translator (`Translated by al-Madā [actually by …]`, page 4589) stay unread. In one list of contents a translator stands with the wrong text (page 2301), and an afterword of later reprints stands with the first edition (page 36).
+  - A body beside its town ("[John Hopkins University Press, Baltimore, MD]", page 6701, also 1998, 2115, 3751 and 3759) is not recorded, and a town in one bracket with the editors is lost (page 2312).
+- Titles cut at a bracket (page 5604) or after a conjunction (page 279), one with a stray quotation mark (page 6290), and the separate title of a single volume or issue (pages 438, 2469 and 5619), which is not recorded.
+- Doubted by an agent and not settled: whether `pp. 201-204` on page 2469 names the text or only its passage on Zweig, and whether the pages on page 5305 belong to the edition of 2008 or of 2011.
 - The links to the registers of Stefan Zweig Digital and the Wikidata links confirmed by a rule have been checked by no person. The 88 spellings the rule left undecided stay proposals.
 - Statements of the source that cannot be right. The Greek `Maria Stuart` of Gkovostē (`SZDKLA.2567.4`) carries the year 1900, although the book first appeared in 1935. The wiki writes `[1900]` here and `[1900s]` for the other undated Greek editions, those of this publisher included, so an `s` is presumably missing. It is the only Greek edition with this year. The record keeps what the source says until someone decides how such years are shown.
 
@@ -120,7 +129,7 @@ One record desk and the sitemap
   4. The card head lost the colour and claim noun of the review state; check it against [Frontend architecture](frontend-architecture.md), Rendering of contested statements. The facet sidebar still shows the raw type "category", and the wiki count label still says "entries" because `search_logic.test.js` pins it.
   5. `p14_gate.py` scans `tests/` with hash-pinned Wiki fixture allowances. `page.js` still links the public wiki, and the workbench stacks at 60rem against the 64rem target and its slips do not yet draw through `RecordCard.slip`.
   6. The value positions add substantially to the size of `docs/data/klawiter.json` and the per-page publication files, and since the push of 2026-10-25 the public site loads them; decide a compact form. The file is served compressed, so its size costs parsing at the start more than transfer.
-  7. Bring Frontend architecture, the card workbench sections of Design and Specification, the departure rows of Design and the task states of Specification to the state of increments 1 and 2. Of the departure rows, D2, D5, D7, D8, D10, D11 (reflow), D12 to D17 and D26 are met by the code of 53b9397, 8a01287 and cb13e6c and close; D3 is still open although its row names increment 1.
+  7. Bring Frontend architecture, the card workbench sections of Design and Specification, the departure rows of Design and the task states of Specification to the state of increments 1 and 2. The statements of these documents about the desk were corrected on 2026-12-29. The task states of the Specification were compared with the code only where the [journal](journal.md#2026-12-29-second-reading-and-grounding-of-the-documents) names them.
   8. Close the items of the UI work package of 2026-10-24 that the code does not yet meet (checked against 28e9962):
      - derive the authority sentence of Documentation (`AUTHORITY_DECISION_NOTE`, `pages.js`) from the summary of `reconciliation.json`, which holds proposals and no published link (D3);
      - open a card reached through a publication filter at its first matching publication, with the "matching" line as a link to it (D4);
@@ -223,10 +232,10 @@ The operator set on 2026-10-30 that the bibliography reaches Stefan Zweig Digita
 The steps of D4. They are done for the file in production, built from `4d2a1ce`, with the website release `b7b629a` of `gams-www`. The file from `8179f0c` needs steps 2 to 4 only, because `szd-TORDF.xsl` has not changed since and the page in production (`6e49936`) shows persons and series already. Independently of it, the correction of the short permalink (`17ca4be` of `gams-www`) waits for the push and a GAMS update.
 
 1. Release the website first when its stylesheets changed. GAMS builds the search data during the ingest with the `szd-TORDF.xsl` it serves at that moment.
-2. Ingest the file into `o:szd.klawiter`. The log names 0 new objects and 1 refreshed object, which holds for the TEI only. Building the RDF can take longer than the gateway of GAMS waits, and Cirilo then logs `Error ingesting datastream'RDF'` with a 504 Gateway Time-out. On 2026-12-29 the RDF was missing after one such ingest and complete after the next, so only the comparison decides.
+2. Ingest `PROJECTS/szd/ingest_produktion_2026-12-29/1-klawiter/SZDKLA.xml` into `o:szd.klawiter`, in the dialog that [SZD describes](https://github.com/chpollin/SZD/blob/master/knowledge/deployment-architecture.md#ingesting-tei-with-cirilo). The log names 0 new objects and 1 refreshed object, which holds for the TEI only. Building the RDF can take longer than the gateway of GAMS waits, and Cirilo then logs `Error ingesting datastream'RDF'` with a 504 Gateway Time-out. On 2026-12-29 the RDF was missing after one such ingest and complete after the next, so only the comparison decides.
 3. A session runs the [read-back](testing.md#szd-read-back) and counts the entries without a publication in the RDF. If the RDF differs, the ingest is repeated.
 4. A session looks at both language pages. On 2026-12-29 the view of the English essays was read in German and English, and its names and titles lead to the registers.
-5. The search answers HTTP 500 because of a fault in GAMS, which only its operators can repair. On 2026-12-23 the full-text, person and repository queries failed for every tested term in the component `queryToXML`, which the Klawiter object does not touch. Once it works, a search for "Amok" lists a group "Klawiter-Bibliographie". Publications without a title stay out of the hits, because the final filter of the query requires a title or a name.
+5. The search answers HTTP 500 because of a fault in GAMS, which only its operators can repair ([SZD plan](https://github.com/chpollin/SZD/blob/master/knowledge/plan.md#production-ingest)). Once it works, a search for "Amok" lists a group "Klawiter-Bibliographie". Publications without a title stay out of the hits, because the final filter of the query requires a title or a name.
 
 Each milestone closes with a statement list for the Promptotyping case study and the DIA-XAI proposal, which the operator accepts or rejects; nothing enters the paper or the proposal text without that acceptance.
 

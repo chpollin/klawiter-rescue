@@ -17,19 +17,19 @@ authors: [Christopher Pollin]
 template:
   name: Vorlage Projekt-Wissensdokument
   version: 0.3
-  url: https://dhcraft.org/Promptotyping/promptotyping-document/project
+  url: https://dhcraft.org/Promptotyping/templates/project.md
 related: [data, pipeline-architecture, frontend-architecture, testing, governance]
 ---
 
 # Project
 
-The project rescues the Stefan Zweig bibliography that Randolph J. Klawiter compiled, from the SQL dump and binary text stores its MediaWiki left behind, into complete JSON-LD holdings, a static research interface and a source-bound curation layer, and relates the rescued wiki to the three printed volumes of the bibliography in a local print strand.
+The project rescues the Stefan Zweig bibliography that Randolph J. Klawiter compiled, from the SQL dump and binary text stores its MediaWiki left behind, into complete JSON-LD holdings, a static research interface and a source-bound curation layer. The active output is the bibliography of the wiki as TEI for Stefan Zweig Digital ([TEI profile](tei-profile.md)). Relating the rescued wiki to the three printed volumes in a local print strand, the merged bibliography, the RDF explorer and the curation surface are deferred since 2026-12-18 ([Plan](plan.md)).
 
 ## Data basis
 
 Randolph J. Klawiter compiled an international Stefan Zweig bibliography at the University of Notre Dame. The transmitted MediaWiki holdings contain first editions, translations, secondary literature, film adaptations, correspondence and further publication forms in more than 40 languages. After the wiki was decommissioned, an SQL dump and eight binary text stores remained.
 
-From these the project reconstructs a static research interface, complete JSON-LD holdings and a source-bound curation layer. The source stays unmodified. All transformations are produced from versioned code, frozen inputs and traceable decisions.
+The source stays unmodified. All transformations are produced from versioned code, frozen inputs and traceable decisions.
 
 ## Responsibilities
 
@@ -49,7 +49,7 @@ Uncertainty is a data state of its own. Contested statements have a stable ident
 
 The methodological contribution consists in a lossless data rescue with two coupled control loops, systematic pipeline improvement through aggregated checks and object-level expert curation through versioned patches. This preservation claim concerns current page identity, not complete extraction of every bibliographic fact. [Current status](status.md) records that distinction and the remaining acceptance work. [[governance]] describes the ratified contract, [[testing]] the reach of the evidence.
 
-The deliverable subject comprises data, vocabulary, software, static interface, provenance and validation artifacts. A new Klawiter publication is not part of the repository mandate. The Klawiter blog post is written outside the repository, and its claim check against the repository is kept as evidence in `snapshots/evaluations/`. External live write-backs and institutional work decisions remain later options. The wiki/print merge is worked on since October 2026 as a strand outside the production run ([Merged bibliography](print-wiki-merge.md)); print addresses and evidenced claims join the production run as a frozen file without print text (decided on 2026-10-24 under the operator's delegation), and whether print values are delivered depends on the open decisions on rights in the print volumes and on admitting print as a source of values.
+The deliverable subject comprises data, the TEI for Stefan Zweig Digital, vocabulary, software, static interface, provenance and validation artifacts. A new Klawiter publication is not part of the repository mandate. The Klawiter blog post is written outside the repository, and its claim check against the repository is kept as evidence in `snapshots/evaluations/`. External live write-backs and institutional work decisions remain later options. The wiki/print merge is worked on since October 2026 as a strand outside the production run ([Merged bibliography](print-wiki-merge.md)); print addresses and evidenced claims can join the production run as a frozen file without print text (decided on 2026-10-24 under the operator's delegation) once the operator releases it, and whether print values are delivered depends on the open decisions on rights in the print volumes and on admitting print as a source of values.
 
 ## What the project has learned
 
@@ -76,6 +76,7 @@ Two sibling projects drew the same core lesson independently. A result that look
 ## Standards
 
 - Data model: JSON-LD with Schema.org as the base vocabulary and the project's own `klawiter:` vocabulary, published under `docs/vocab/` in Turtle and JSON-LD, which draws on SKOS, Dublin Core terms and PROV-O.
+- Delivery: TEI P5, checked against the full schema of the release named in [Testing](testing.md) and against the project's own [profile](tei-profile.md).
 - Validation: SHACL shapes for the Gate 1 and Gate 2 graphs, whose results are recorded as EARL reports, and for the print records of the local print strand.
 - Provenance: PROV activities with input and code hashes in the gate artifacts.
 - Authority data: Wikidata identifiers, published in the canonical data only from a person's or an exact rule's `confirm` or `correct` decision, and in the TEI for Stefan Zweig Digital also as named proposals or as links confirmed by the link rule.

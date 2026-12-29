@@ -20,6 +20,14 @@
     /* A control edge that reaches 3:1 on white, the histogram grey (U7). */
     --sz-border-control: #8a8275;
 
+    /* Kinds of evidence on a value (records.css, producer button); each holds
+       4.5:1 on cream, white and the light border tone. */
+    --prov-rule: #3D5566;
+    --prov-derived: #5B6670;
+    --prov-llm: #8A5A00;
+    --prov-person: #2F6B4F;
+    --prov-fixture: #646464;
+
     /* Passage highlights (U14). */
     --sz-mark: rgba(184, 150, 62, 0.25);
     --sz-mark-strong: rgba(194, 163, 96, 0.35);

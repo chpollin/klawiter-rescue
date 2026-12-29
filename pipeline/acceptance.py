@@ -8,11 +8,12 @@ Data flow: `export_tei.build()` over every content page, serialised to
 `data/output/tei/klawiter-all.xml` (regenerable, not versioned), parsed again
 with lxml and checked against `docs/data/klawiter.json` and the publication
 layer. The checks recompute what they expect from the canonical data and read
-the export only as XML, so that a fault in the exporter is not checked by the
-same fault. `check_export()` runs the checks on given bytes without
-rebuilding; `run()` gives it the real export with tei_all and a second build,
-then lets `pipeline/tei_mutations.py` break copies of the export and checks
-each against the profile schema and the invariants. Writes
+the export only as XML. For dates, volumes and numbers, towns, contributors, series and
+reference pages they call the same reading functions as the exporter, so there they show
+that a reading arrived and not that it is right. `check_export()` runs the checks on
+given bytes without rebuilding; `run()` gives it the real export with tei_all and a
+second build, then lets `pipeline/tei_mutations.py` break copies of the export and
+checks each against the profile schema and the invariants. Writes
 `docs/local/acceptance.json` (gitignored, local only).
 
 tei_all is the TEI P5 4.12.0 RELAX NG schema, fetched once into
@@ -159,7 +160,7 @@ def _schema_parts(doc):
     """The document in parts that hold every element once, each complete in itself.
 
     The validator slows down out of proportion to the length of a list, and the full
-    TEI schema took over ten minutes on the whole export. The four long lists hold
+    TEI schema took over ten minutes on the whole export. The six long lists hold
     independent items of one kind, so each part takes the next items of every list
     inside the unchanged frame of the document. A list without further items keeps
     its last one, because the schema allows no empty list."""
@@ -358,7 +359,7 @@ def _expected_structs(
     edition_ids: dict[str, str] | None = None,
     authority_refs: dict[str, dict] | None = None,
 ) -> list[dict]:
-    """The records the canonical data call for on one page, recomputed without the exporter.
+    """The records the canonical data call for on one page, recomputed from the canonical data.
 
     A record is a biblStruct or, on an author page, the page's person, listed
     first. Each has its identifier, element, @corresp, @ana and the valued

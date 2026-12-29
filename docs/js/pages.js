@@ -276,9 +276,8 @@ const Pages = {
             regex patterns, markup parsing, classification and real-data
             extraction, plus SHACL contracts over both published graphs. A
             round-trip verification compares the final output against the original
-            wiki text for every entry, a source census proves that every wiki page
-            reaches the published data, and an LLM-as-a-judge evaluation assesses
-            extraction quality on a stratified sample.
+            wiki text for every entry, and a source census proves that every wiki
+            page reaches the published data.
           </p>
         </section>
 
@@ -316,9 +315,8 @@ const Pages = {
           <p>
             Every asserted field carries its <strong>provenance</strong>: whether
             it was read from the markup by a regular expression, derived by the
-            language model, or set by an editor. Reading by rule is the default,
-            so the entry card marks only a value that is LLM-enriched or
-            expert-curated, and the <a href="#data/quality">Data Quality</a> workbench
+            language model, or set by an editor. The entry card shows the sign of
+            this producer at every value, and the <a href="#data/quality">Data Quality</a> workbench
             lists the model-derived values as their own work queue.
           </p>
         </section>

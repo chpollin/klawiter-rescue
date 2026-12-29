@@ -13,7 +13,7 @@ updated: 2026-12-29
 template:
   name: Vorlage Index
   version: 0.4
-  url: https://dhcraft.org/Promptotyping/promptotyping-document/index
+  url: https://dhcraft.org/Promptotyping/templates/index.md
 related: [status, plan, project, data, specification, design, governance, journal]
 ---
 
@@ -28,11 +28,11 @@ This index routes agents and people through the knowledge of the Stefan Zweig Bi
 | [Status](status.md) | project-specific status snapshot | current evidence snapshot with its date and source artifacts, honest completion assessment and the one place for volatile figures | after a verified change of data, gates or acceptance |
 | [Plan](plan.md) | Planning | milestones with entry and exit conditions, tracks and the orchestration of parallel sessions | when work is accepted, reordered or finished |
 | [Project](project.md) | Charter | origin, responsibilities, data integrity, research and publication frame, what the project has learned, standards, how the bibliography is cited, licences and rights | when identity, mandate or rights change, or a lesson is drawn |
-| [Data and model](data.md) | Material | source scope, entity levels, field meaning, statement states, provenance, uncertainty and curation boundaries | on a change of schema, source scope or statement states |
+| [Data and model](data.md) | Material | source scope, entity levels, field meaning, statement states, provenance, uncertainty and curation boundaries, the counting rules of the RDF explorer | on a change of schema, source scope or statement states |
 | [Pipeline architecture](pipeline-architecture.md) | Architecture | stages, transformations, dependencies and the reproducibility boundary of the production run; `pipeline/README.md` is its local quick entry | on a change of stages or boundaries |
 | [Specification](specification.md) | Specification | user groups, research tasks with acceptance criteria, requirements of the interface, the requirements and acceptance of the card workbench, open questions | on a change of requirements or decisions |
-| [Design](design.md) | Design | design stance, rule hierarchy, record desk, card workbench, page check tool, design system, accessibility minima and the departures of the committed code | on a change of the design system or a surface |
-| [Frontend architecture](frontend-architecture.md) | Architecture | modules, routes, interactions, curation and export behaviour of the published reader | on a change of routes or contracts |
+| [Design](design.md) | Design | design stance, rule hierarchy, record desk, card workbench, page check tool, local RDF explorer, design system, accessibility minima and the departures of the committed code | on a change of the design system or a surface |
+| [Frontend architecture](frontend-architecture.md) | Architecture | modules, routes, interactions, curation and export behaviour of the published reader, the local curation interface and the modules of the RDF explorer | on a change of routes or contracts |
 | [Testing](testing.md) | Quality Assurance | the one list of check commands, test layers including the frontend checks, oracle maintenance and the limits of what is asserted | on a change of checks or contracts |
 | [Governance](governance.md) | Governance | ratified decisions, operator principles, what the operator accepts, release scope, parallel sessions and the rules of documentation | on an operator decision or a rule change |
 | [Print volumes](print-volumes.md) | Domain Knowledge | structure, conventions, reference system and sigla of the three print-volume PDFs, and what a reader of the files has to expect | when a reading of the volumes is verified or corrected |
@@ -40,6 +40,8 @@ This index routes agents and people through the knowledge of the Stefan Zweig Bi
 | [Merged bibliography](print-wiki-merge.md) | Specification of the merge | record and claim model relating print and wiki, how results are checked, goal, measurement rules, steps and milestones | on a change of the merge model or its measurement |
 | [TEI profile](tei-profile.md) | Specification of the delivery | the TEI delivery format for Stefan Zweig Digital, what it takes from the encoding of Stefan Zweig Digital, where it departs, the schema and what is open | on a change of the profile, its schema or the delivery decision |
 | [Journal](journal.md) | Provenance | what is open, then the work diary with decisions, reasons, rejected alternatives, corrections and evidence, newest first; older entries are milestones with their period in the heading | after a substantively coherent transition |
+
+The delivery to Stefan Zweig Digital is the active work. Print volumes, Print pipeline and Merged bibliography, and in other documents the card workbench, the record desk and the RDF explorer, serve work deferred since 2026-12-18 ([Plan](plan.md)).
 
 The print documents carry no print text and paraphrase with PDF pages instead.
 
@@ -92,9 +94,9 @@ These are dated observations. Follow their status links before acting on an old 
 
 - Re-entry: [Status](status.md) → Open in [Journal](journal.md) → [Plan](plan.md) → latest journal entry → `git status -sb`.
 - Data work: [Data and model](data.md) → [Pipeline architecture](pipeline-architecture.md) → [Testing](testing.md).
-- SZD delivery: [Manifestation and impression](data.md#manifestation-and-impression) → [TEI profile](tei-profile.md#registered-editions-and-selected-values) → [Roles](tei-profile.md#role-pilot) → [Discovery trials](specification.md#szd-discovery-trials).
+- SZD delivery: [Status](status.md#delivery-to-stefan-zweig-digital) → [TEI profile](tei-profile.md) → [Check commands](testing.md#check-commands) → [Steps of the ingest](plan.md#program-from-2026-10-30) → [Read-back](testing.md#szd-read-back).
+- SZD model questions: [Manifestation and impression](data.md#manifestation-and-impression) → [Registered editions](tei-profile.md#registered-editions-and-selected-values) → [Roles](tei-profile.md#role-pilot) → [Discovery trials](specification.md#szd-discovery-trials).
 - Interface work: [Specification](specification.md) → [Design](design.md) → [Frontend architecture](frontend-architecture.md) → [Testing](testing.md).
-- Session handoff: [Current project status](status.md) → [Journal Open](journal.md#open).
 - Explorer and dashboard: [Dashboard counting](data.md#dashboard-in-the-explorer) → [Dashboard](design.md#dashboard) → [Consolidation](design.md#consolidation-of-the-explorer-pages) → [Counting rules](data.md#rdf-explorer-counting-rules) → [Layout](design.md#local-rdf-explorer) → [Local routes and exports](frontend-architecture.md#local-rdf-explorer) → [Checks](testing.md#local-rdf-explorer).
 - RDF comparison: [Source-bound RDF model](data.md#source-bound-rdf-pilot) → [Proposal provenance](print-wiki-merge.md#rdf-proposals-and-provenance) → [Local command](../pipeline/README.md#local-rdf-case-529).
 - Print volumes: [Merged bibliography](print-wiki-merge.md) → [Print volumes](print-volumes.md) → [Print pipeline](print-pipeline.md) → [Data and model](data.md) → [Design](design.md#card-workbench).

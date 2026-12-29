@@ -13,7 +13,7 @@ updated: 2026-12-29
 template:
   name: Vorlage Architecture
   version: 0.4
-  url: https://dhcraft.org/Promptotyping/promptotyping-document/architecture
+  url: https://dhcraft.org/Promptotyping/templates/architecture.md
 related: [print-volumes, design, specification, print-wiki-merge, governance]
 ---
 

@@ -17,7 +17,7 @@ authors: [Christopher Pollin]
 template:
   name: Vorlage Architecture
   version: 0.4
-  url: https://dhcraft.org/Promptotyping/promptotyping-document/architecture
+  url: https://dhcraft.org/Promptotyping/templates/architecture.md
 related: [data, testing, frontend-architecture, governance]
 ---
 

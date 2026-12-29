@@ -13,7 +13,7 @@ updated: 2026-12-29
 template:
   name: Vorlage Domänenwissen
   version: 0.3
-  url: https://dhcraft.org/Promptotyping/promptotyping-document/domain-knowledge
+  url: https://dhcraft.org/Promptotyping/templates/domain-knowledge.md
 related: [print-pipeline, data, project, status]
 ---
 

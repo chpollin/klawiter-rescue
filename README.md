@@ -30,7 +30,7 @@ For a second check, find the newspaper page in the [interview entry](https://chp
 | `data/intermediate/`, `data/output/entries/` | regenerable, ignored intermediate and individual-entry files |
 | `data/output/klawiter.jsonld` | complete flat JSON-LD holdings |
 | `data/output/editions/`, `data/output/reconciliation/` | structured graphs, queues, claims and gate evidence |
-| `data/output/tei/` | Wiki-only TEI XML delivery projection for Stefan Zweig Digital (`pipeline/export_tei.py`, validated by `pipeline/szd_preflight.py`) |
+| `data/output/tei/` | Wiki-only TEI XML delivery projection for Stefan Zweig Digital (`pipeline/export_tei.py` writes the export, `pipeline/tei_delivery.py` derives `SZDKLA.xml` from it, `pipeline/szd_preflight.py` validates it) |
 | `docs/data/`, `docs/vocab/` | frontend projections and vocabulary publication |
 | `pipeline/`, `tests/`, `docs/` | pipeline, checks and static interface |
 | `knowledge/` | maintained project knowledge |
