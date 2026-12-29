@@ -20,7 +20,11 @@ Place
      official languages, when at least three publications are in a language
      that is official in the linked place and not there, or when the linked
      place has ten times its population (ten times its Wikipedia articles where
-     a population is missing).
+     a population is missing). A namesake that is ten times as large as the
+     linked place in the same sense never drops out for the third reason. This
+     sentence was added after the first results, because three of the links a
+     test moved to a namesake on purpose had been confirmed. It only makes the
+     rule stricter and changed no decision.
 
 Person
   2. The item is a human being. Its GND number stands in the person register of
@@ -76,6 +80,8 @@ AGENT = "bibliography-link-check/1.0 (python-urllib)"
 LABEL_LANGUAGES = ("en", "de", "fr", "es", "it", "pl", "mul")
 MIN_PUBLICATIONS = 3
 PROMINENCE = 10
+# Wikidata names the standard form of a language where the bibliography names the language.
+SAME_LANGUAGE = {"cmn": "zh", "nb": "no", "nn": "no"}
 
 # Occupations of condition 4 for persons.
 OCCUPATIONS = {
@@ -156,6 +162,10 @@ def _name_reason(text: str, item: dict) -> tuple[str, list[str]]:
     return "", additions
 
 
+def _official(item: dict) -> set[str]:
+    return {SAME_LANGUAGE.get(code, code) for code in item["languages"]}
+
+
 def _outweighs(item: dict, other: dict) -> bool:
     mine, theirs = item.get("population"), other.get("population")
     if mine and theirs:
@@ -169,16 +179,16 @@ def _place_reason(use: dict, item: dict, namesakes: dict[str, dict]) -> str:
         return reason
     if not item["settlement"]:
         return "item is no settlement"
-    spoken, own = use["languages"], set(item["languages"])
+    spoken, own = use["languages"], _official(item)
     if not own & set(spoken):
         return "no publication in an official language of the place"
     for qid, other in namesakes.items():
-        theirs = set(other["languages"])
+        theirs = _official(other)
         only_here = sum(n for code, n in spoken.items() if code in own - theirs)
         if (
             not _fits(other, additions)
             or not theirs & set(spoken)
-            or only_here >= MIN_PUBLICATIONS
+            or (only_here >= MIN_PUBLICATIONS and not _outweighs(other, item))
             or _outweighs(item, other)
         ):
             continue
@@ -233,8 +243,9 @@ def decide(evidence: dict) -> list[dict]:
     decisions = []
     for use in evidence["uses"]:
         item = evidence["items"][use["qid"]]
+        # A namesake of a person or publisher counts by existing, only places have details.
         namesakes = {
-            qid: evidence["items"][qid]
+            qid: evidence["items"].get(qid, {})
             for qid in evidence["namesakes"].get(f"{use['element']}|{use['value']}", [])
             if qid != use["qid"]
         }

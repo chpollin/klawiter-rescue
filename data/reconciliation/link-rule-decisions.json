@@ -1,0 +1,2237 @@
+{
+ "rule": "pipeline/link_rule.py",
+ "evidence": "data/provenance/wikidata-link-evidence.json",
+ "retrieved": "2026-12-29",
+ "decisions": [
+  {
+   "element": "persName",
+   "value": "Ahmet Arpad",
+   "qid": "Q6082346",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "persName",
+   "value": "Alfredo Cahn",
+   "qid": "Q94791017",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "persName",
+   "value": "Alzir Hella",
+   "qid": "Q2840696",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "persName",
+   "value": "Anthea Bell",
+   "qid": "Q4771483",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "persName",
+   "value": "Aristidh Ristani",
+   "qid": "Q95312683",
+   "decision": "undecided",
+   "reason": "no publication in a language of the person"
+  },
+  {
+   "element": "persName",
+   "value": "Carme Gala",
+   "qid": "Q85955783",
+   "decision": "undecided",
+   "reason": "spelling is no label or alias of the item"
+  },
+  {
+   "element": "persName",
+   "value": "Carme Gala Fernández",
+   "qid": "Q85955783",
+   "decision": "undecided",
+   "reason": "spelling is no label or alias of the item"
+  },
+  {
+   "element": "persName",
+   "value": "Changshan Shu",
+   "qid": "Q137150724",
+   "decision": "undecided",
+   "reason": "no occupation of writing, translating, editing or teaching"
+  },
+  {
+   "element": "persName",
+   "value": "Eugen Relgis",
+   "qid": "Q2904922",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "persName",
+   "value": "Hugo Hultenberg",
+   "qid": "Q5816517",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "persName",
+   "value": "Jacques Le Rider",
+   "qid": "Q820139",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "persName",
+   "value": "Joan Fontcuberta",
+   "qid": "Q16976740",
+   "decision": "undecided",
+   "reason": "namesake Q3088175 in Wikidata"
+  },
+  {
+   "element": "persName",
+   "value": "Joaquín Verdaguer",
+   "qid": "Q63871165",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "persName",
+   "value": "Jorgji Doksani",
+   "qid": "Q115541760",
+   "decision": "undecided",
+   "reason": "no publication in a language of the person"
+  },
+  {
+   "element": "persName",
+   "value": "Kristina Michahelles",
+   "qid": "Q132807635",
+   "decision": "undecided",
+   "reason": "no publication in a language of the person"
+  },
+  {
+   "element": "persName",
+   "value": "Liliana Scalero",
+   "qid": "Q93251270",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "persName",
+   "value": "Marc Jiménez Buzzi",
+   "qid": "Q133518623",
+   "decision": "undecided",
+   "reason": "no publication in a language of the person"
+  },
+  {
+   "element": "persName",
+   "value": "Mario Verdaguer",
+   "qid": "Q11938192",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "persName",
+   "value": "Mattia Mantovani",
+   "qid": "Q130764939",
+   "decision": "undecided",
+   "reason": "namesake Q113753538 in Wikidata"
+  },
+  {
+   "element": "persName",
+   "value": "Nicolás Gelormini",
+   "qid": "Q132701773",
+   "decision": "undecided",
+   "reason": "no publication in a language of the person"
+  },
+  {
+   "element": "persName",
+   "value": "Sigfrido Krebs",
+   "qid": "Q111050300",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "persName",
+   "value": "Stanko Jarc",
+   "qid": "Q55681621",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "persName",
+   "value": "Stefan Zweig",
+   "qid": "Q78491",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "persName",
+   "value": "Tristán La Rosa",
+   "qid": "Q93430925",
+   "decision": "undecided",
+   "reason": "no occupation of writing, translating, editing or teaching"
+  },
+  {
+   "element": "persName",
+   "value": "Zhongfu Gao",
+   "qid": "Q136566959",
+   "decision": "undecided",
+   "reason": "no publication in a language of the person"
+  },
+  {
+   "element": "pubPlace",
+   "value": "'s-Gravenhage",
+   "qid": "Q36600",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Aalborg",
+   "qid": "Q25410",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Abu Dhabi",
+   "qid": "Q1519",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Algiers",
+   "qid": "Q3561",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Almaty",
+   "qid": "Q35493",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Amersfoort",
+   "qid": "Q992",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Amman",
+   "qid": "Q3805",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Amstelveen",
+   "qid": "Q9898",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Amsterdam",
+   "qid": "Q727",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Amsterdan",
+   "qid": "Q727",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Antwerpen",
+   "qid": "Q12892",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Apeldoorn",
+   "qid": "Q101918",
+   "decision": "undecided",
+   "reason": "no publication in an official language of the place"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Arnhem",
+   "qid": "Q1310",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Astana",
+   "qid": "Q1520",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Athena",
+   "qid": "Q1524",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Athēna",
+   "qid": "Q1524",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Augsburg",
+   "qid": "Q2749",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Bad Nauheim",
+   "qid": "Q16105",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Badalona",
+   "qid": "Q15468",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Baden-Baden",
+   "qid": "Q4100",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Baghdad",
+   "qid": "Q1530",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Baghdād",
+   "qid": "Q1530",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Bakı",
+   "qid": "Q9248",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Bakı (Baku)",
+   "qid": "Q9248",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Bakı [Baku]",
+   "qid": "Q9248",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Bakı/Baku",
+   "qid": "Q9248",
+   "decision": "undecided",
+   "reason": "spelling is no label or alias of the item"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Bambaī",
+   "qid": "Q1156",
+   "decision": "undecided",
+   "reason": "spelling is no label or alias of the item"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Bamberg",
+   "qid": "Q3936",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Bangkok",
+   "qid": "Q1861",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Barcelona",
+   "qid": "Q1492",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Basel",
+   "qid": "Q78",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Batumi",
+   "qid": "Q25475",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Beijing",
+   "qid": "Q956",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Beirut",
+   "qid": "Q3820",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Beltershausen",
+   "qid": "Q816204",
+   "decision": "undecided",
+   "reason": "namesake Q130388276 stays plausible"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Beograd",
+   "qid": "Q3711",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Berat",
+   "qid": "Q170244",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Berlin",
+   "qid": "Q64",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Bern",
+   "qid": "Q70",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Beverly Hills, CA",
+   "qid": "Q127856",
+   "decision": "undecided",
+   "reason": "namesake Q1072951 stays plausible"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Bielefeld",
+   "qid": "Q2112",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Bishkek",
+   "qid": "Q9361",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Bloemfontein",
+   "qid": "Q37701",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Bogotá",
+   "qid": "Q2841",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Bonn",
+   "qid": "Q586",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Bordeaux",
+   "qid": "Q1479",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Bratislava",
+   "qid": "Q1780",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Braunschweig",
+   "qid": "Q2773",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Brescia",
+   "qid": "Q6221",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Brno",
+   "qid": "Q14960",
+   "decision": "undecided",
+   "reason": "no publication in an official language of the place"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Brussel",
+   "qid": "Q239",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Brussels",
+   "qid": "Q239",
+   "decision": "undecided",
+   "reason": "namesake Q9005 stays plausible"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Bruxelles",
+   "qid": "Q239",
+   "decision": "undecided",
+   "reason": "namesake Q9005 stays plausible"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Bucureşti",
+   "qid": "Q19660",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Budapest",
+   "qid": "Q1781",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Buenos Aires",
+   "qid": "Q1486",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Cairo",
+   "qid": "Q85",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Calcutta",
+   "qid": "Q1348",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Celje",
+   "qid": "Q1012",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Celovec",
+   "qid": "Q41753",
+   "decision": "undecided",
+   "reason": "no publication in an official language of the place"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Celovec/Klagenfurt",
+   "qid": "Q41753",
+   "decision": "undecided",
+   "reason": "spelling is no label or alias of the item"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Cham, Switzerland",
+   "qid": "Q69235",
+   "decision": "undecided",
+   "reason": "no publication in an official language of the place"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Changsha",
+   "qid": "Q174091",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Charkiv",
+   "qid": "Q42308",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Chengdou",
+   "qid": "Q30002",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Chengdu",
+   "qid": "Q30002",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Chicago",
+   "qid": "Q1297",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Craiova",
+   "qid": "Q168057",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Cuttack",
+   "qid": "Q207324",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Czeladź",
+   "qid": "Q161605",
+   "decision": "undecided",
+   "reason": "no publication in an official language of the place"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Damascus",
+   "qid": "Q3766",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Darmstadt",
+   "qid": "Q2973",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Delhi",
+   "qid": "Q1353",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Den Haag",
+   "qid": "Q36600",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Dimashq",
+   "qid": "Q3766",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Dimashq [Damascus]",
+   "qid": "Q3766",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Doha",
+   "qid": "Q3861",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Donetsk",
+   "qid": "Q43070",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Dresden",
+   "qid": "Q1731",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Duisburg",
+   "qid": "Q2100",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Durrës",
+   "qid": "Q83285",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Dushanbe",
+   "qid": "Q9365",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Düsseldorf",
+   "qid": "Q1718",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Eberswalde",
+   "qid": "Q9306",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Enschede",
+   "qid": "Q10002",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Erfurt",
+   "qid": "Q1729",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Ernakulam",
+   "qid": "Q1025408",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Evanston, IL",
+   "qid": "Q462799",
+   "decision": "undecided",
+   "reason": "namesake Q871241 stays plausible"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Firenze",
+   "qid": "Q2044",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Frankfurt am Main",
+   "qid": "Q1794",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Freiburg",
+   "qid": "Q2833",
+   "decision": "undecided",
+   "reason": "namesake Q36378 stays plausible"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Friedrichsfehn",
+   "qid": "Q1464215",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Frunze",
+   "qid": "Q9361",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Fuzhou",
+   "qid": "Q68481",
+   "decision": "undecided",
+   "reason": "namesake Q363391 stays plausible"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Garden City, NY",
+   "qid": "Q739452",
+   "decision": "undecided",
+   "reason": "no publication in an official language of the place"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Gent",
+   "qid": "Q1296",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Genève",
+   "qid": "Q71",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Genève/Geneva",
+   "qid": "Q71",
+   "decision": "undecided",
+   "reason": "spelling is no label or alias of the item"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Girona",
+   "qid": "Q7038",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Graz",
+   "qid": "Q13298",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Grenoble",
+   "qid": "Q1289",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Guangzhou",
+   "qid": "Q16572",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Guilin",
+   "qid": "Q189633",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Gurugram",
+   "qid": "Q238508",
+   "decision": "undecided",
+   "reason": "no publication in an official language of the place"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Gyoma",
+   "qid": "Q18980272",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Göttingen",
+   "qid": "Q3033",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Hamburg",
+   "qid": "Q1055",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Hannover",
+   "qid": "Q1715",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Harbin",
+   "qid": "Q42956",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Hefei",
+   "qid": "Q185684",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Heidelberg",
+   "qid": "Q2966",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Helsinki",
+   "qid": "Q1757",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Heronsgate/Rickmansworth, England",
+   "qid": "Q3889674",
+   "decision": "undecided",
+   "reason": "spelling is no label or alias of the item"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Hollfeld",
+   "qid": "Q503048",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Hollfeld/Oberfranken",
+   "qid": "Q503048",
+   "decision": "undecided",
+   "reason": "spelling is no label or alias of the item"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Hong Kong",
+   "qid": "Q8646",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Hvannasund",
+   "qid": "Q933117",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Hà Nội",
+   "qid": "Q1858",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Hà-Nội",
+   "qid": "Q1858",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Innsbruck",
+   "qid": "Q1735",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Irbid",
+   "qid": "Q194165",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Istanbul",
+   "qid": "Q406",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Jakarta",
+   "qid": "Q3630",
+   "decision": "undecided",
+   "reason": "namesake Q1199713 stays plausible"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Jena",
+   "qid": "Q3150",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Jerusalem",
+   "qid": "Q1218",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Jinan",
+   "qid": "Q170247",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Jyväskylä",
+   "qid": "Q134620",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Kaapstad (Capetown)",
+   "qid": "Q5465",
+   "decision": "undecided",
+   "reason": "addition is no name of the item, its region or its country"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Kiev",
+   "qid": "Q1899",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Kiiv/Kiev",
+   "qid": "Q1899",
+   "decision": "undecided",
+   "reason": "spelling is no label or alias of the item"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Kiïv",
+   "qid": "Q1899",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Kiïv/Kiev",
+   "qid": "Q1899",
+   "decision": "undecided",
+   "reason": "spelling is no label or alias of the item"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Kolkata",
+   "qid": "Q1348",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Koper",
+   "qid": "Q1015",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Kottayam",
+   "qid": "Q659887",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Kraków",
+   "qid": "Q31487",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Krems an der Donau",
+   "qid": "Q131266",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Kuala Lampur",
+   "qid": "Q1865",
+   "decision": "undecided",
+   "reason": "spelling is no label or alias of the item"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Kyïv",
+   "qid": "Q1899",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Köln",
+   "qid": "Q365",
+   "decision": "undecided",
+   "reason": "namesake Q269622 stays plausible"
+  },
+  {
+   "element": "pubPlace",
+   "value": "København",
+   "qid": "Q1748",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Laaber",
+   "qid": "Q491811",
+   "decision": "undecided",
+   "reason": "no publication in an official language of the place"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Lahr (Schwarzwald)",
+   "qid": "Q7039",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Lanzhou",
+   "qid": "Q183584",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Lattakia",
+   "qid": "Q200030",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Lausanne",
+   "qid": "Q807",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Lavin",
+   "qid": "Q65557",
+   "decision": "undecided",
+   "reason": "no publication in an official language of the place"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Leipzig",
+   "qid": "Q2079",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Lelystad",
+   "qid": "Q166065",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Lexington, MA",
+   "qid": "Q929667",
+   "decision": "undecided",
+   "reason": "namesake Q16302292 stays plausible"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Lille",
+   "qid": "Q648",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Linz",
+   "qid": "Q41329",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Lisboa",
+   "qid": "Q597",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Ljubljana",
+   "qid": "Q437",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Locarno",
+   "qid": "Q11935",
+   "decision": "undecided",
+   "reason": "namesake Q2008656 stays plausible"
+  },
+  {
+   "element": "pubPlace",
+   "value": "London",
+   "qid": "Q84",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Longpont-sur-Orge",
+   "qid": "Q247627",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Los Angeles, CA",
+   "qid": "Q65",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Ludwigshafen am Rhein",
+   "qid": "Q2910",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Luxembourg City, Luxembourg",
+   "qid": "Q1842",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Madison, WI",
+   "qid": "Q43788",
+   "decision": "undecided",
+   "reason": "no publication in an official language of the place"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Madrid",
+   "qid": "Q2807",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Mainz",
+   "qid": "Q1720",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Marburg",
+   "qid": "Q3869",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Maribor",
+   "qid": "Q1010",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Mataró",
+   "qid": "Q11492",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Meerut",
+   "qid": "Q200237",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Memmingen",
+   "qid": "Q14825",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Mengen",
+   "qid": "Q82279",
+   "decision": "undecided",
+   "reason": "namesake Q572443 stays plausible"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Menlo Park, CA",
+   "qid": "Q74195",
+   "decision": "undecided",
+   "reason": "no publication in an official language of the place"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Metz",
+   "qid": "Q22690",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Milano",
+   "qid": "Q490",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Minsk",
+   "qid": "Q2280",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Montevideo",
+   "qid": "Q1335",
+   "decision": "undecided",
+   "reason": "no publication in an official language of the place"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Montevideo, Uruguay",
+   "qid": "Q1335",
+   "decision": "undecided",
+   "reason": "no publication in an official language of the place"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Morsbach/Sieg",
+   "qid": "Q11050",
+   "decision": "undecided",
+   "reason": "spelling is no label or alias of the item"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Moskau",
+   "qid": "Q649",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Moskva",
+   "qid": "Q649",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Mountain View, CA",
+   "qid": "Q486860",
+   "decision": "undecided",
+   "reason": "no publication in an official language of the place"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Mumbai",
+   "qid": "Q1156",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Muscat",
+   "qid": "Q3826",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "México",
+   "qid": "Q1489",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "München",
+   "qid": "Q1726",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Münster",
+   "qid": "Q2742",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Nablus",
+   "qid": "Q214178",
+   "decision": "undecided",
+   "reason": "namesake Q7951237 stays plausible"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Namur",
+   "qid": "Q134121",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Nanjing",
+   "qid": "Q16666",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Nanning",
+   "qid": "Q179608",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Nanterre",
+   "qid": "Q170507",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Nanterre (Hauts-de-Seine)",
+   "qid": "Q170507",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Neckarsteinach",
+   "qid": "Q1973855",
+   "decision": "undecided",
+   "reason": "no publication in an official language of the place"
+  },
+  {
+   "element": "pubPlace",
+   "value": "New Delhi",
+   "qid": "Q987",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "New Orleans, LA",
+   "qid": "Q34404",
+   "decision": "undecided",
+   "reason": "no publication in an official language of the place"
+  },
+  {
+   "element": "pubPlace",
+   "value": "New York",
+   "qid": "Q60",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Nokis",
+   "qid": "Q489898",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Norderstedt",
+   "qid": "Q3928",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Novi Sad",
+   "qid": "Q55630",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Oberhausen",
+   "qid": "Q2838",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Oldenburg",
+   "qid": "Q2936",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Olomouc",
+   "qid": "Q81137",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Olpe",
+   "qid": "Q10898",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Oslo",
+   "qid": "Q585",
+   "decision": "undecided",
+   "reason": "namesake Q6073453 stays plausible"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Ottawa, ON",
+   "qid": "Q1930",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Paris",
+   "qid": "Q90",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Philadelphia",
+   "qid": "Q1345",
+   "decision": "undecided",
+   "reason": "no publication in an official language of the place"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Pleven",
+   "qid": "Q165420",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Plovdiv",
+   "qid": "Q459",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Porto",
+   "qid": "Q36433",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Porto Alegre",
+   "qid": "Q40269",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Porto Alegre, RS",
+   "qid": "Q40269",
+   "decision": "undecided",
+   "reason": "addition is no name of the item, its region or its country"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Prag",
+   "qid": "Q1085",
+   "decision": "undecided",
+   "reason": "no publication in an official language of the place"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Prague",
+   "qid": "Q1085",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Praha",
+   "qid": "Q1085",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Pretoria",
+   "qid": "Q3926",
+   "decision": "undecided",
+   "reason": "no publication in an official language of the place"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Prishtina",
+   "qid": "Q25270",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Prishtinë",
+   "qid": "Q25270",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Pune",
+   "qid": "Q1538",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Reykjavik",
+   "qid": "Q1764",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Reykjavík",
+   "qid": "Q1764",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Riga",
+   "qid": "Q1773",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Rijeka",
+   "qid": "Q1647",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Rio de Janeiro",
+   "qid": "Q8678",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Rio de Janiero",
+   "qid": "Q8678",
+   "decision": "undecided",
+   "reason": "spelling is no label or alias of the item"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Rio de Janiro",
+   "qid": "Q8678",
+   "decision": "undecided",
+   "reason": "spelling is no label or alias of the item"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Riverside, CA",
+   "qid": "Q49243",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Riyadh",
+   "qid": "Q3692",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Rochester, NY",
+   "qid": "Q49218",
+   "decision": "undecided",
+   "reason": "no publication in an official language of the place"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Roma",
+   "qid": "Q220",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Rostock",
+   "qid": "Q2861",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Rotterdam",
+   "qid": "Q34370",
+   "decision": "undecided",
+   "reason": "no publication in an official language of the place"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Rudolstadt",
+   "qid": "Q517107",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Rīga",
+   "qid": "Q1773",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Salzburg",
+   "qid": "Q34713",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "San Francisco",
+   "qid": "Q62",
+   "decision": "undecided",
+   "reason": "no publication in an official language of the place"
+  },
+  {
+   "element": "pubPlace",
+   "value": "San Francisco, CA",
+   "qid": "Q62",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Sankt-Peterburg",
+   "qid": "Q656",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Santiago",
+   "qid": "Q2887",
+   "decision": "undecided",
+   "reason": "namesake Q42763 stays plausible"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Sarajevo",
+   "qid": "Q11194",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Saratov",
+   "qid": "Q5332",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Scheveningen, Netherlands",
+   "qid": "Q837211",
+   "decision": "undecided",
+   "reason": "no publication in an official language of the place"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Secunderabad",
+   "qid": "Q1003502",
+   "decision": "undecided",
+   "reason": "item is no settlement"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Seoul",
+   "qid": "Q8684",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Sewanee, TN",
+   "qid": "Q1987614",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Shanghai",
+   "qid": "Q8686",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Shenyang",
+   "qid": "Q11720",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Simferopol'",
+   "qid": "Q19566",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Skopje",
+   "qid": "Q384",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Soesterberg",
+   "qid": "Q1025080",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Sofija",
+   "qid": "Q472",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Stamford, CT",
+   "qid": "Q49169",
+   "decision": "undecided",
+   "reason": "no publication in an official language of the place"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Stockholm",
+   "qid": "Q1754",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Stuttgart",
+   "qid": "Q1022",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Surabaya",
+   "qid": "Q11462",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "São Paulo",
+   "qid": "Q174",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "T'aipei",
+   "qid": "Q1867",
+   "decision": "undecided",
+   "reason": "no publication in an official language of the place"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Taiyuan",
+   "qid": "Q72778",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Tallinn",
+   "qid": "Q1770",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Tashkent",
+   "qid": "Q269",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Tbilisi",
+   "qid": "Q994",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Tehran",
+   "qid": "Q3616",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Tel Aviv",
+   "qid": "Q33935",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Tel-Aviv",
+   "qid": "Q33935",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Tel-ʾAviv",
+   "qid": "Q33935",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Thành-phô-Hô-chí-Minh",
+   "qid": "Q1854",
+   "decision": "undecided",
+   "reason": "spelling is no label or alias of the item"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Thành-phô-Hồ-chí-Minh",
+   "qid": "Q1854",
+   "decision": "undecided",
+   "reason": "spelling is no label or alias of the item"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Tianjin",
+   "qid": "Q11736",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Tihrān",
+   "qid": "Q3616",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Tihrān [Tehran]",
+   "qid": "Q3616",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Tilburg",
+   "qid": "Q26430",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Tirana",
+   "qid": "Q19689",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Tiranë",
+   "qid": "Q19689",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Tiranë (Tirana)",
+   "qid": "Q19689",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Tiranë [Tirana]",
+   "qid": "Q19689",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Tiranë/Tirana",
+   "qid": "Q19689",
+   "decision": "undecided",
+   "reason": "spelling is no label or alias of the item"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Tokyo",
+   "qid": "Q1490",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Toronto",
+   "qid": "Q172",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Toshkent",
+   "qid": "Q269",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Toulouse",
+   "qid": "Q7880",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Tunis",
+   "qid": "Q3572",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Tutzing",
+   "qid": "Q533166",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Tórshavn",
+   "qid": "Q10704",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Tübingen",
+   "qid": "Q3806",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Tōkyō",
+   "qid": "Q1490",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Tūnis",
+   "qid": "Q3572",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Tūnis [Tunis]",
+   "qid": "Q3572",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Ulaanbaatar",
+   "qid": "Q23430",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Utrecht",
+   "qid": "Q803",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Varna",
+   "qid": "Q6506",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Vigo",
+   "qid": "Q8745",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Vilnius",
+   "qid": "Q216",
+   "decision": "undecided",
+   "reason": "namesake Q118903 stays plausible"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Warszawa",
+   "qid": "Q270",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Weimar",
+   "qid": "Q3955",
+   "decision": "undecided",
+   "reason": "namesake Q303753 stays plausible"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Wien",
+   "qid": "Q1741",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Wiesbaden",
+   "qid": "Q1721",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Wilmington, DE",
+   "qid": "Q174224",
+   "decision": "undecided",
+   "reason": "no publication in an official language of the place"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Wuhan",
+   "qid": "Q11746",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Würzburg",
+   "qid": "Q2999",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Wũrzburg",
+   "qid": "Q2999",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Xi'an",
+   "qid": "Q5826",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Yanji",
+   "qid": "Q713362",
+   "decision": "undecided",
+   "reason": "item is no settlement"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Yerevan",
+   "qid": "Q1953",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Yogyakarta",
+   "qid": "Q7568",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Zagreb",
+   "qid": "Q1435",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Zürich",
+   "qid": "Q72",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "al-Riyāḍ",
+   "qid": "Q3692",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Ürümqi",
+   "qid": "Q16959",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "Đà Nẵng",
+   "qid": "Q25282",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "pubPlace",
+   "value": "İstanbul",
+   "qid": "Q406",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "publisher",
+   "value": "Armando Dadò Editore",
+   "qid": "Q678274",
+   "decision": "undecided",
+   "reason": "a publication is earlier than the foundation"
+  },
+  {
+   "element": "publisher",
+   "value": "Aufbau-Verlag",
+   "qid": "Q316922",
+   "decision": "undecided",
+   "reason": "seat does not match the places of publication"
+  },
+  {
+   "element": "publisher",
+   "value": "Bermann-Fischer Verlag",
+   "qid": "Q16854946",
+   "decision": "undecided",
+   "reason": "a publication is earlier than the foundation"
+  },
+  {
+   "element": "publisher",
+   "value": "Diogenes Verlag",
+   "qid": "Q1226810",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "publisher",
+   "value": "Edition Roesner",
+   "qid": "Q138884058",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "publisher",
+   "value": "Eesti Raamat",
+   "qid": "Q16413178",
+   "decision": "undecided",
+   "reason": "namesake Q61401934 in Wikidata"
+  },
+  {
+   "element": "publisher",
+   "value": "Fischer Taschenbuch Verlag",
+   "qid": "Q20088183",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "publisher",
+   "value": "Herbert Reichner Verlag",
+   "qid": "Q122922233",
+   "decision": "undecided",
+   "reason": "spelling is no label or alias of the item"
+  },
+  {
+   "element": "publisher",
+   "value": "Huaxia Chubanshe",
+   "qid": "Q1354419",
+   "decision": "undecided",
+   "reason": "seat does not match the places of publication"
+  },
+  {
+   "element": "publisher",
+   "value": "Insel Verlag",
+   "qid": "Q316015",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "publisher",
+   "value": "Insel-Verlag",
+   "qid": "Q316015",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "publisher",
+   "value": "Kindler Verlag",
+   "qid": "Q1741966",
+   "decision": "undecided",
+   "reason": "seat does not match the places of publication"
+  },
+  {
+   "element": "publisher",
+   "value": "Königshausen & Neumann Verlag",
+   "qid": "Q830655",
+   "decision": "undecided",
+   "reason": "spelling is no label or alias of the item"
+  },
+  {
+   "element": "publisher",
+   "value": "Le Livre de Poche",
+   "qid": "Q141016224",
+   "decision": "undecided",
+   "reason": "item is no publisher"
+  },
+  {
+   "element": "publisher",
+   "value": "Moritz Perles Verlag",
+   "qid": "Q1948025",
+   "decision": "undecided",
+   "reason": "spelling is no label or alias of the item"
+  },
+  {
+   "element": "publisher",
+   "value": "Paul Zsolnay Verlag",
+   "qid": "Q176169",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "publisher",
+   "value": "Peter Lang Verlag",
+   "qid": "Q669937",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "publisher",
+   "value": "Philipp Reclam jun. Verlag",
+   "qid": "Q558781",
+   "decision": "undecided",
+   "reason": "spelling is no label or alias of the item"
+  },
+  {
+   "element": "publisher",
+   "value": "Pushkin Press",
+   "qid": "Q18161302",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "publisher",
+   "value": "S. Fischer Verlag",
+   "qid": "Q481576",
+   "decision": "confirmed-by-rule"
+  },
+  {
+   "element": "publisher",
+   "value": "Schuster & Loeffler Verlag",
+   "qid": "Q109497803",
+   "decision": "undecided",
+   "reason": "spelling is no label or alias of the item"
+  },
+  {
+   "element": "publisher",
+   "value": "Skoglunds Bokförlag",
+   "qid": "Q10670302",
+   "decision": "undecided",
+   "reason": "item is no publisher"
+  },
+  {
+   "element": "publisher",
+   "value": "Suhrkamp Verlag",
+   "qid": "Q301609",
+   "decision": "undecided",
+   "reason": "a publication is earlier than the foundation"
+  },
+  {
+   "element": "publisher",
+   "value": "The Viking Press",
+   "qid": "Q921536",
+   "decision": "confirmed-by-rule"
+  }
+ ]
+}
