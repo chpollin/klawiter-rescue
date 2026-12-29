@@ -24,13 +24,13 @@ This plan orders the work still to be done on the Klawiter bibliography into two
 
 ## After the rebuilt file
 
-The rebuilt TEI file is in production since 2026-12-29 ([TEI profile](tei-profile.md#export-and-delivery-file), [Status](status.md#delivery-to-stefan-zweig-digital)). The ontology of Stefan Zweig Digital has one namespace since 2026-12-29, [`SZD/ontology/szd-ontology.ttl`](https://github.com/chpollin/SZD/blob/master/ontology/szd-ontology.ttl) 3.0.0. It is finished for the ingest.
+The rebuilt TEI file is in production since 2026-12-29 ([TEI profile](tei-profile.md#export-and-delivery-file), [Status](status.md#delivery-to-stefan-zweig-digital)). The ontology of Stefan Zweig Digital has one namespace since 2026-12-29, [`SZD/ontology/szd-ontology.ttl`](https://github.com/chpollin/SZD/blob/master/ontology/szd-ontology.ttl) 3.0.0. The ontology file is ready for its own ingest.
 
 Open around the file:
 
-- The operator's judgement on ten entries, `SZDKLA.` 6158.1, 5950.1, 726.4, 2472.3, 3121.1, 2289.1, 5934.1, 4165.3, 2300.3 and 5645.1. They are drawn from the file in production with `random.Random(20261229).sample(sorted(ids), 10)` over all `biblStruct` identifiers. They replace the ten of 2026-12-28, for whose choice no rule was noted.
+- The operator's judgement on ten entries, `SZDKLA.` 6158.1, 5950.1, 726.4, 2472.3, 3121.1, 2289.1, 5934.1, 4165.3, 2300.3 and 5645.1. They are drawn from the file in production with `random.Random(20261229).sample(sorted(ids), 10)` over all `biblStruct` identifiers. The file that waits for its ingest changes entries on pages 2289, 2300, 5934, 5950 and 6158, so they are judged after the ingest.
 - Pages with several places of printing. A page such as 6158 lists them below one title, and the file gives the first. The lines after it, more than a thousand on several hundred pages, stand only in the Wiki text. As publications of their own they would need new identifiers and would change the number of publications. The operator decides.
-- Forms of a number the contribution rule does not read, such as `No. B 20` and `No. 11,6`, and a title of a container cut at a bracket (page 5604). Single wordings stay unread, such as persons in a bracket behind the title (pages 2788, 2879 and 5619), a page number behind a comma instead of a point (page 317) and a volume whose author precedes its title (page 4108).
+- Forms of a number the contribution rule does not read, such as `No. B 20` and `No. 11,6`, columns instead of pages (page 1996), the number of a text behind that of its journal issue (page 1642), pages behind a bracket that names only the editor (pages 3248 and 6723), a double number of an association's bulletin taken for the number of a text (page 7609), and a title of a container cut at a bracket (page 5604). The author of a volume ("By Hans Bunge", page 2302) and a body beside its town ("[John Hopkins University Press, Baltimore, MD]", page 6701) are not recorded. In one list of contents a translator stands with the wrong text (page 2301). Single wordings stay unread, such as persons in a bracket behind the title (pages 2788, 2879 and 5619), a page number behind a comma instead of a point (page 317) and most volumes whose author precedes their title (page 4108).
 - The links to the registers of Stefan Zweig Digital and the Wikidata links confirmed by a rule have been checked by no person. The 88 spellings the rule left undecided stay proposals.
 - Statements of the source that cannot be right. The Greek `Maria Stuart` of Gkovostē (`SZDKLA.2567.4`) carries the year 1900, although the book first appeared in 1935. The wiki writes `[1900]` here and `[1900s]` for the other undated Greek editions, those of this publisher included, so an `s` is presumably missing. It is the only Greek edition with this year. The record keeps what the source says until someone decides how such years are shown.
 
@@ -220,7 +220,7 @@ The operator set on 2026-10-30 that the bibliography reaches Stefan Zweig Digita
 | C1 Curation surface prototype | deferred (2026-12-18) | local route `#review` with queue, checkability first, decisions per value, trial log (see One record desk) | Node tests, browser screenshots, an independent review against the reviewer tasks | the operator tries it on real records |
 | P Production | deferred (2026-12-18) | after the human round of M2 and the merged-bibliography identifier scheme | the D1–D4 checks on the reviewed data | the operator instructs the production ingest |
 
-The steps of D4. They are done for the file in production, built from `4d2a1ce`, with the website release `b7b629a` of `gams-www`. The file from `f17be56` needs steps 2 to 4 only, because `szd-TORDF.xsl` has not changed since and the page in production (`6e49936`) shows persons and series already.
+The steps of D4. They are done for the file in production, built from `4d2a1ce`, with the website release `b7b629a` of `gams-www`. The file from `8179f0c` needs steps 2 to 4 only, because `szd-TORDF.xsl` has not changed since and the page in production (`6e49936`) shows persons and series already. Independently of it, the correction of the short permalink (`17ca4be` of `gams-www`) waits for the push and a GAMS update.
 
 1. Release the website first when its stylesheets changed. GAMS builds the search data during the ingest with the `szd-TORDF.xsl` it serves at that moment.
 2. Ingest the file into `o:szd.klawiter`. The log names 0 new objects and 1 refreshed object, which holds for the TEI only. Building the RDF can take longer than the gateway of GAMS waits, and Cirilo then logs `Error ingesting datastream'RDF'` with a 504 Gateway Time-out. On 2026-12-29 the RDF was missing after one such ingest and complete after the next, so only the comparison decides.
@@ -228,11 +228,9 @@ The steps of D4. They are done for the file in production, built from `4d2a1ce`,
 4. A session looks at both language pages. On 2026-12-29 the view of the English essays was read in German and English, and its names and titles lead to the registers.
 5. The search answers HTTP 500 because of a fault in GAMS, which only its operators can repair. On 2026-12-23 the full-text, person and repository queries failed for every tested term in the component `queryToXML`, which the Klawiter object does not touch. Once it works, a search for "Amok" lists a group "Klawiter-Bibliographie". Publications without a title stay out of the hits, because the final filter of the query requires a title or a name.
 
-Editors, other contributors and the series of pages without a publication layer are read since 2026-12-29 ([TEI profile](tei-profile.md#contributors-and-series-of-pages-without-a-publication-layer)). The file with them waits for its ingest ([Status](status.md#file-waiting-for-ingest)).
-
 Each milestone closes with a statement list for the Promptotyping case study and the DIA-XAI proposal, which the operator accepts or rejects; nothing enters the paper or the proposal text without that acceptance.
 
-`pipeline/acceptance.py` verifies the delivery. It builds the export of every content page, checks it against the canonical data by recomputing what it expects, and writes its report to `docs/local/acceptance.json`. The operator decides in the chat, and the [journal](journal.md) records the answer. The table above holds the states of the milestones.
+`pipeline/acceptance.py` verifies the delivery. It builds the export of every content page, checks it against the canonical data ([what this shows and what not](testing.md#limits-of-what-is-asserted)), and writes its report to `docs/local/acceptance.json`. The operator decides in the chat, and the [journal](journal.md) records the answer. The table above holds the states of the milestones.
 
 ### Working mode
 

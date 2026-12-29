@@ -14,7 +14,7 @@ updated: 2026-12-29
 
 # Current project status
 
-The Wiki bibliography is public on Stefan Zweig Digital as `o:szd.klawiter`, with a German and an English page, the data for the search (RDF) and the TEI. The search itself fails because of a fault in GAMS. The file in production was built and ingested on 29 December 2026, and a newer one [waits for its ingest](#file-waiting-for-ingest). Its titles, persons and publishers lead to the registers of the site. No person has checked the data systematically, and every value is marked as not reviewed, as a proposal or as contested. Links that a rule confirms are marked as confirmed by that rule. One Wikidata link, on page 212, was assigned by the operator. The print strand, the merge of wiki and print and the human verification round are deferred under the operator decision of 2026-12-18 ([Governance](governance.md#operator-principles)).
+The Wiki bibliography is public on Stefan Zweig Digital as `o:szd.klawiter`, with a German and an English page, the data for the search (RDF) and the TEI. The search itself fails because of a fault in GAMS. The file in production was built and ingested on 29 December 2026, and a newer one [waits for its ingest](#file-waiting-for-ingest). Its titles, persons and publishers lead to the registers of the site. No person has checked the data systematically, and every value is marked as not reviewed, as a proposal or as contested. Links that a rule confirms are marked as confirmed by that rule. One link, from the translator on page 212 to the person register of Stefan Zweig Digital, was assigned by the operator. The print strand, the merge of wiki and print and the human verification round are deferred under the operator decision of 2026-12-18 ([Governance](governance.md#operator-principles)).
 
 This snapshot records the current verified evidence and its limits. [Plan](plan.md) owns milestones, [Governance](governance.md) owns acceptance, and [Journal](journal.md) records the chronological work and open findings.
 
@@ -38,15 +38,15 @@ The file is the short form derived from the export ([TEI profile](tei-profile.md
 
 ### File waiting for ingest
 
-Built on 29 December 2026 from `f17be56`, SHA-256 (LF) `bda0219a750c1a817b5438246b447290c68f7a23b4f26e1bf8975fa4cb2b066b`, in `SZD` as `data/Klawiter/SZDKLA.xml`. It holds the publications and identifiers of the file in production. Compared with it, the file has
+Built on 29 December 2026 from `8179f0c`, SHA-256 (LF) `aa2bf2e2e08e8965ff2f3ba14ab925f69adeb5727fbf2e90d30a644082931cf8`, in `SZD` as `data/Klawiter/SZDKLA.xml`. It holds the publications and identifiers of the file in production. Compared with it, the file has
 
 - editors, writers of forewords, other contributors and series in 94 publications ([TEI profile](tei-profile.md#contributors-and-series-of-pages-without-a-publication-layer));
 - the day or month of about a thousand dates ([TEI profile](tei-profile.md#dates-with-day-or-month));
-- the volume or journal of about 370 further texts, the number of a text in its volume, and the editor of a volume with the volume ([TEI profile](tei-profile.md#contributions-in-volumes-and-journals));
+- the volume or journal of about 370 further texts, the number of a text in its volume or of the journal, and the editor of a volume with the volume ([TEI profile](tei-profile.md#contributions-in-volumes-and-journals));
 - the town of about a hundred volumes and journals;
-- a mark on 74 pages that only refer to another page.
+- a mark on 86 pages that only refer to another page.
 
-The local RDF has 73,132 triples, 394 more than production. All checks of `pipeline/acceptance.py`, the preflight, the leak check and the test suites pass, the page and data tests of `SZD` included. LLM agents compared samples of the added values with the Wiki text, no person has. The operator ingests it into `o:szd.klawiter` ([steps](plan.md#program-from-2026-10-30), D4). It replaces the files from `b728810` and `fb82c17`, which were never ingested.
+The local RDF has 73,139 triples, 401 more than production. All checks of `pipeline/acceptance.py`, the preflight, the leak check and the test suites pass, the page and data tests of `SZD` included. LLM agents without knowledge of the rules read samples of the added values against the Wiki text ([journal](journal.md#2026-12-29-independent-reading-of-the-new-values-documents-curated-and-condensed)). The corrections made after that reading were compared with the Wiki text by the agent that wrote the rules. No person has read any of them. The operator ingests it into `o:szd.klawiter` ([steps](plan.md#program-from-2026-10-30), D4). It replaces the files from `b728810`, `fb82c17` and `f17be56`, which were never ingested.
 
 ### Checks of the file in production
 
@@ -57,8 +57,9 @@ The local RDF has 73,132 triples, 394 more than production. All checks of `pipel
 | `pipeline/szd_preflight.py` against clean checkouts of `SZD` `cc5487b5` with the new file and `gams-www` `a5974d7` | passed: the TEI checks of the export, the comparison of the delivery file with it, the full TEI P5 schema, the data check of `SZD`, a German and an English page, RDF with 7,106 manifestations that conforms to its shapes |
 | RDF built from the file and from the version of 28 December with the same stylesheet | no statement and no word of a search text is lost, the search texts of contributions gain the title and number of their volume |
 | Unit and page tests, the test of the Klawiter search data and `check_data.py` in `SZD` with the file in place | passed. The two tests of the prototype pages were skipped by the suite |
-| Title, year, place, publisher and extent of the 5,054 earlier identifiers, compared with the file in production before (checked on the version of 28 December) | none missing. 21 years changed from the first year of a multi-volume edition to the year of the volume. 25 values are gone, nearly all of them publishers of a reviewed or containing book |
 | `pipeline/acceptance.py` | all closed checks passed, `harness-render` open, because no saved rendering of the pages lies in the `SZD` checkout. The page tests above cover it |
+
+For the version of 28 December, which was never ingested, title, year, place, publisher and extent of the 5,054 earlier identifiers were compared with the file in production before. None was missing. 21 years changed from the first year of a multi-volume edition to the year of the volume, and 25 values were gone, nearly all of them publishers of a reviewed or containing book.
 
 ### Links and review states in the file in production
 
@@ -97,7 +98,7 @@ The delivery file adds links to the registers of Stefan Zweig Digital, 1,846 on 
 
 ## Current Wiki corpus metrics
 
-Figures of the pipeline run of 28 December (`b944786`), from the artifacts named in the table.
+Figures of the pipeline run of 29 December for the file that waits for its ingest, from the artifacts named in the table.
 
 | Population | Current count | Source artifact |
 |---|---:|---|
@@ -111,7 +112,7 @@ Figures of the pipeline run of 28 December (`b944786`), from the artifacts named
 | Publishable location / work / agent links (Gate 2) | 0 / 0 / 0 | [reconciliation/manifest.json](../data/output/reconciliation/manifest.json) |
 | Proposed / contested reconciliation decisions | 481 / 17 (0 confirmed) | [reconciliation/manifest.json](../data/output/reconciliation/manifest.json) |
 | Open authority / source-revision / edition claims | 17 / 10 / 1 | [reconciliation/manifest.json](../data/output/reconciliation/manifest.json) |
-| Pages / publications / contributions in the publication layer | 2,806 / 5,433 / 16,069 (506 review flags) | `_meta.publicationCoverage` in [klawiter.json](../docs/data/klawiter.json) |
+| Pages / publications / contributions in the publication layer | 2,806 / 5,433 / 16,069 (445 review flags) | `_meta.publicationCoverage` in [klawiter.json](../docs/data/klawiter.json) |
 | Translation statements / print address citations | 3,007 (181 pages) / 177 (29 pages) | `_meta` in [klawiter.json](../docs/data/klawiter.json) |
 
 The TEI holds more publications than the layer, because an edition page without a layer gives one publication from its flat record ([TEI profile](tei-profile.md#state-of-the-export)).
@@ -121,7 +122,7 @@ The TEI holds more publications than the layer, because an edition page without 
 | Title (`name`) | 4,757 | 100.0% |
 | Year (`datePublished`) | 4,411 | 92.7% |
 | Language (`inLanguage`) | 4,560 | 95.8% |
-| Place (`locationCreated`) | 4,035 | 84.8% |
+| Place (`locationCreated`) | 4,071 | 85.6% |
 | Publisher (`publisher`) | 2,048 | 43.0% |
 | Numbered extent (`numberOfPages`) | 1,632 | 34.3% |
 | Translator (`translator`) | 1,641 | 34.5% |
@@ -138,4 +139,4 @@ Outside the active Wiki-only SZD delivery, the following local components remain
 
 - **Print strand (`data/print/`, gitignored)**: The print pipeline covers 2,877 PDF pages and 31,613 structured bibliographic objects across the three volumes; `pipeline/print_volumes/p14_gate.py --export` passes all checks including the field-aware leak scan over published data. Human review logs contain 0 effective decisions, so corpus-level field and concordance precision remain unmeasured ([Print pipeline](print-pipeline.md)).
 - **Local joint TEI corpus and case 529**: The private joint Wiki/print TEI corpus (`data/print/derived/tei/joint/klawiter-wiki-print.xml`, 6,764 native identity proposals) and case 529, which the RDF explorer reads, remain local ([TEI profile](tei-profile.md#local-joint-research-corpus)).
-- **Local RDF explorer and Rescue Tool**: The four-destination local explorer (`bestand.html`, `felder.html`, `netz.html`, `index.html`) passes its data, smoke and density checks locally; operator acceptance of the explorer pages, the curation surface (C1) and the merged-bibliography identifier scheme remain deferred ([Plan](plan.md)).
+- **Local RDF explorer and Rescue Tool**: The four-destination local explorer (`bestand.html`, `felder.html`, `netz.html`, `dashboard.html`) passes its data, smoke and density checks locally; operator acceptance of the explorer pages, the curation surface (C1) and the merged-bibliography identifier scheme remain deferred ([Plan](plan.md)).

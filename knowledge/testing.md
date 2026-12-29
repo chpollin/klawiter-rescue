@@ -46,7 +46,7 @@ python -m uv run python pipeline/szd_preflight.py
 python -m uv run python pipeline/acceptance.py
 ```
 
-`acceptance.py` validates the four long lists of the export in parts that together hold every element once, because the full TEI schema took over ten minutes on the whole document.
+`acceptance.py` validates the long lists of the export and of the delivery file in parts that together hold every element once, because the full TEI schema took over ten minutes on the whole document.
 
 The preflight refuses an `SZD` checkout with uncommitted changes, and `acceptance.py` fails while `SZD` still holds the older file. The delivery therefore runs in this order.
 
@@ -119,7 +119,7 @@ The title fallback uses MediaWiki page titles instead of edition headers as reco
 
 ### Extraction and Normalization Units
 
-Unit and real-entry tests cover encoding, wiki parser, field patterns, vocabulary, normalization, patch replay, provenance and the production runner. `tests/test_record_credits.py` holds real opening lines from which editors, contributors and series are read, and those the rule has to refuse or cut ([TEI profile](tei-profile.md#contributors-and-series-of-pages-without-a-publication-layer)). Regression tests preserve the source-conditioned empty stub and the handling of `[ca. year]` headers.
+Unit and real-entry tests cover encoding, wiki parser, field patterns, vocabulary, normalization, patch replay, provenance and the production runner. `tests/test_record_credits.py` holds real opening lines from which editors, contributors and series are read, and those the rule has to refuse or cut ([TEI profile](tei-profile.md#contributors-and-series-of-pages-without-a-publication-layer)). `tests/test_stated_date.py`, `tests/test_cited_container.py`, `tests/test_citations.py` and `tests/test_volume_and_town.py` do the same for dates, volumes, numbers and towns, `tests/test_link_rule.py` for the link rule. Regression tests preserve the source-conditioned empty stub and the handling of `[ca. year]` headers.
 
 `tests/test_sample_20.json` now contains the complete normalized source text for all twenty records, source BLOB/text IDs, raw and normalized text hashes, and one hundred reviewed expectations for publisher, location, translator, numbered-page extent and category language. Positive expectations carry exact source-line selectors; null expectations have explicit review notes. The fixtures are compared against complete stage-02 rows. Their texts were also checked directly against the raw BLOB records during restoration.
 
@@ -292,6 +292,8 @@ Before freezing evidence on an existing Windows checkout, inspect referenced tra
 ## Limits of What Is Asserted
 
 The leak check of `p14_gate.py` scans versioned code, knowledge and tests as well as published data directories (`PUBLISHED_DATA_SCOPE`: `docs/data/`, `data/output/`, `data/provenance/`, `data/reconciliation/`) field-aware, exempting only named Wiki source-text fields (`WIKI_SOURCE_FIELDS`) and four explicit files (`PUBLISHED_DATA_EXEMPT_FILES`); it does not run when local print PDFs are absent from the machine. In `pipeline/acceptance.py`, review-state expectations are derived independently from open reconciliation claims and place readings (since 2026-12-16), while structural field extraction checks still share pipeline helpers ([export review](../snapshots/data-review-2026-11-29/exports.md)). In `pipeline/szd_preflight.py`, the defaults are the sibling checkouts `SZD` and `ZIMLAB/szd`, and `--szd` and `--www` name clean clones; `_check_search_fields` checks `title`, `pubPlace`, `publisher` and `dateOfPublication` across all manifestations, while contributor checks cover only the `SZDKLA.5746.1` probe, `szdo:author` is not checked, `szdo:language` is shape-checked rather than bulk-compared against TEI, HTML rendering probes `SZDKLA.212.1`, and `SZD/scripts/check_data.py` checks `@ref`/`@target` rather than `<relation passive>` `sameWorkAs` links. Finally, `.github/baseline-metrics.json` agrees with `data/output/quality-report.json` on the field counts and differs by one or two on some entry types.
+
+For day and month, volume and number, town, contributors and series, `acceptance.py` calls the same reading functions as the exporter. It shows that the reading reached the TEI and not that the reading is right, and it does not check whether a person stands with the text or with the volume. Only a reading against the Wiki text shows that.
 
 The automatic checks document the record census, schema conformance, known bounds, selector integrity, decision separation and repeatability against fixed inputs. In the PDF strand, the input gate checks file identity and page inventory. The character-to-line check compares the number of non-space characters received from the PDF parser with the number retained in the generated lines. The object validator checks fields against their text spans. The [PDF verification boundary](print-pipeline.md#pdf-verification-boundary) explains what the visible page can still contradict.
 

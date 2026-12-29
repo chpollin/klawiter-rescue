@@ -26,7 +26,7 @@ Results that still wait to be checked, integrated or rejected. Before using a po
 
 Next steps of the delivery to Stefan Zweig Digital ([Plan](plan.md#program-from-2026-10-30), D4):
 
-- The file built from `f17be56` waits for its ingest by the operator and the read-back after it ([Status](status.md#file-waiting-for-ingest)).
+- The file built from `8179f0c` waits for its ingest by the operator and the read-back after it ([Status](status.md#file-waiting-for-ingest)).
 - A permalink with the short address ends at 404 in production. The correction `17ca4be` of `gams-www` is approved and merged locally (`5fa9c3e`), and waits for the push and a GAMS update.
 - The search of Stefan Zweig Digital answers HTTP 500. Only the operators of GAMS can repair it, and until then no Klawiter hit can be seen.
 
@@ -45,16 +45,16 @@ Decisions of the operator:
 - Adoption of `R18` to `R22` in [Specification](specification.md#szd-delivery-and-verification-requirements-proposals-agent-2026-12-24). R18 and R21 are built.
 - The publications without a title ([title review](../data/corrections/README.md#missing-publication-titles)).
 - Whether every further place of printing a page lists becomes a publication of its own ([Plan](plan.md#after-the-rebuilt-file)).
-- The pages that name a text and only refer to another page for it, among them the 84 a rule had removed for a few hours on 2026-12-28. They keep their record and identifier until then and are marked in the TEI ([TEI profile](tei-profile.md#pages-that-only-refer), [report](../snapshots/second-measurement-2026-12-28/report.md#a-change-after-the-readings)).
+- The pages that name a text and only refer to another page for it, among them the 84 a rule had removed for a few hours on 2026-12-28. They keep their record and identifier until then. Those whose whole text is a reference are marked in the TEI ([TEI profile](tei-profile.md#pages-that-only-refer), [report](../snapshots/second-measurement-2026-12-28/report.md#a-change-after-the-readings)).
 - A human reading of the 10 publications in the [blind audit](../snapshots/data-review-2026-12-24/agent-audit.md) and of part of the gold sample.
 - Whether the rule that confirms Wikidata links needs a precision measured on a human sample ([Governance](governance.md#operator-principles), 2026-12-29).
-- Deferred extensions of the TEI model, namely impression bullets, multi-volume sub-entities, `relatedItem` for reviews and secondary literature, `originalTitle` per publication, several online addresses and `@source` on `<resp>`.
+- Deferred extensions of the TEI model ([TEI profile](tei-profile.md#open)).
+- The three proposed corrections of the removed AI correction pilot on pages 2521 and 4058 ([TEI profile](tei-profile.md#ai-correction-pilot)).
 - The frozen pilot of case 529 in `data/schema/README.md`, and alignments of `klawiter:` with `szdo:`.
 
 Doubts about reports of 2026-12-28 (agent review), to be settled in the reports:
 
 - The [author-page report](../snapshots/author-page-rule-2026-12-28/report.md) draws from 891 pages without a publication and counts 911 pages that gained one. It does not say which pages the 891 leave out.
-- The [first measurement](../snapshots/gold-standard-2026-12-28/report.md) departs from its protocol. The coordinating agent settled the disagreements instead of the operator, and the intervals come from resampling instead of Wilson.
 
 Deferred (outside the Wiki-only delivery of 2026-12-18):
 
@@ -68,25 +68,27 @@ Deferred (outside the Wiki-only delivery of 2026-12-18):
 
 ## Entries
 
-### 2026-12-29 Towns behind volumes and the volumes of texts under a header
+Entries of 2026-12-25 and later stand singly, older ones are milestones. The full wording is in Git, for the entries condensed on 2026-12-25 as `knowledge/journal-archive.md` in commit `c8b4f73` (`git show c8b4f73:knowledge/journal-archive.md`), for those condensed on 2026-12-29 in the commit their entry names.
 
-- Trigger: the operator asked to close the gaps named under Doubted in the entry below, where they follow a clear pattern.
-- Found: a town was lost where its bracket also names a body, a region or a date. A text under a publication header, or cited with an imprint, stood as a book although the source names its volume (pages 30, 36, 1830 and 1977). The editor of a volume stood with the single text. Pages with a letter and lists of pages were cut or not read, and three pages that only refer to another one carried the year of that page.
-- Changed: `bracket_town` in `pipeline/lib/citations.py`, `_volume_of_text`, `container_town` and `numbering_units` in `pipeline/lib/publications.py`, `names_volume` in `pipeline/export_tei.py`, `pipeline/acceptance.py` ([TEI profile](tei-profile.md#contributions-in-volumes-and-journals)). The whole pipeline ran anew without an LLM call.
-- Corrected: page 1587 has its series number in the right place, so the doubt in the entry below does not hold. The first form of the rule took the author before a volume for its title (page 4108) and carried an extent or an editor into the title (pages 3708 and 2286).
-- Left open: single wordings, listed in [Plan](plan.md).
-- Doubted: the session that wrote the rules read the new towns, the new volumes and the persons moved to a volume against its passage. No second agent and no person has read them.
-- Evidence: `tests/test_volume_and_town.py`. Compared with the file before, no publication, identifier or word of the Wiki text is lost or new.
+### 2026-12-29 Independent reading of the new values, documents curated and condensed
 
-### 2026-12-29 Dates, volumes and numbers read as the source states them
+- Trigger: the operator asked to curate and distil the knowledge base (`/promptotyping curate and distill`).
+- Found: two LLM agents that did not know the rules read 150 records drawn at random from those the last extension had changed. Their excerpts settled 49 of 50 towns, 38 of 60 volumes and 36 of 40 records with moved persons. No town was wrong. One volume carried its author in the title (page 4101), and one list named collaborators as editors (page 2050). Seven persons were missing, most of them the authors of a volume. Outside the new values the agents named seven wrong ones and more than thirty gaps, most of them numbers.
+- Changed: a number without a label and a Roman volume beside their date are read (pages 1706 and 3816), a cross-reference inside a bracket is no number of a text (page 2428), collaborators are contributors, a doubtful span of years stays whole (page 5466), and a page that names the original title before "See:" is marked as a reference (page 7260). A place and a year of such a page belong to its target (page 7404).
+- Left open: the kinds of gaps in [Plan](plan.md#after-the-rebuilt-file).
+- Corrected: a third agent without the reasoning of the author compared the documents with code and data. The status had credited agents with a reading only the author of the rules had made, and had called the link the operator assigned a Wikidata link. [Testing](testing.md#limits-of-what-is-asserted) now says that `acceptance.py` shares the reading functions with the exporter and so does not show that a reading is right.
+- Condensed: the three entries on the values added on this day are joined below, the role pilot and the state of the export are shortened in the [TEI profile](tei-profile.md). The full wording stands in Git at commit `76bdf24`.
+- Not done: grounding against external sources. No person has checked the values or the corrections.
+- Evidence: `tests/test_volume_and_town.py`, `tests/test_stated_date.py`. Compared with the file from `f17be56`, no publication and no identifier is lost or new.
 
-- Trigger: the operator asked to finish the data and the ontology. Ten entries laid out for the operator had shown gaps on pages 2289, 2300, 5934, 5950 and 6158.
-- Found: the gaps were of a few kinds and occurred on many pages. A day or month before the year was lost, a number of a text inside a volume was called an issue or dropped, a volume cited with its imprint or behind an original title was not read, a page that only refers to another one looked like a printing without data, and "Translated and edited by" gave a translator only.
-- Changed: `stated_date`, `numbering_units`, `cited_container`, `_volume_before_year` and `only_refers` in `pipeline/lib/publications.py`, `ISSUE_RE` and `PAGES_RE` in `pipeline/lib/citations.py`, the export and `pipeline/acceptance.py`, the shape of a date in `data/schema/szd-pilot-shapes.ttl` ([TEI profile](tei-profile.md#dates-with-day-or-month)). The whole pipeline ran anew without an LLM call.
-- Corrected: a first rule for the numbers called more than two hundred texts issues, because the heading of a part or a volume without a year stands before their number. `No. 10.1` was cut to `No. 10`. An export made before the pipeline had written the producers lost the mark of the ten places an LLM had filled, which `tests/test_rdf_explorer_fields.py` reported.
-- Decided: nothing by the operator on single entries. No person has read them.
-- Doubted: an agent without the reasoning of the author read 143 entries against the Wiki text. The new dates and numbers agreed. It named older gaps that remain, a place not recorded although stated (2208, 3710, 5252), a series number taken for a volume (1587), the year of the page a reference leads to (6806), pages written as `BR12` or `A15-A20` (5214, 1969) and unread persons (2788, 2879, 5619).
-- Evidence: `tests/test_stated_date.py`, `tests/test_citations.py`, `tests/test_record_credits.py`. Compared with the file before, no publication, identifier or word of the Wiki text is lost or new.
+### 2026-12-29 Contributors, dates, volumes, numbers and towns read as the source states them
+
+- Trigger: the operator asked to finish the data. Ten entries laid out for the operator had shown gaps on pages 2289, 2300, 5934, 5950 and 6158.
+- Found: the gaps were of a few kinds and occurred on many pages. Editors, writers of forewords and series of pages without a publication layer were not read. A day or month before the year was lost, a number of a text in a volume was called an issue or dropped, a volume cited with its imprint or under a publication header was not read, a town was lost beside a body, a region or a date, and a page that only refers to another one looked like a printing.
+- Changed: `record_credits`, `record_series`, `stated_date`, `numbering_units`, `cited_container`, `_volume_of_text`, `container_town` and `only_refers` in `pipeline/lib/publications.py`, `bracket_town`, `ISSUE_RE` and `PAGES_RE` in `pipeline/lib/citations.py`, the export, `pipeline/acceptance.py` and the shape of a date in `data/schema/szd-pilot-shapes.ttl` ([TEI profile](tei-profile.md#contributions-in-volumes-and-journals)). The pipeline ran without an LLM call.
+- Corrected: a first rule called more than two hundred texts issues, because the heading of a part or a volume without a year stands before their number. The first form of the rule for volumes took their author, extent or editor into the title (pages 4108, 3708 and 2286). An export made before the pipeline had written the producers lost the mark of the ten places an LLM had filled.
+- Read: an LLM agent without knowledge of the rule compared all 114 contributors and series with the Wiki text and found two faults, both corrected (pages 2177 and 3183). Another read 143 entries, and the new dates and numbers agreed. No person has read them.
+- Evidence: `tests/test_record_credits.py`, `tests/test_stated_date.py`, `tests/test_citations.py`, `tests/test_volume_and_town.py`. No publication, identifier or word of the Wiki text was lost or new in any of the three steps.
 
 ### 2026-12-29 Journal archive and an old stash removed
 
@@ -99,16 +101,6 @@ Deferred (outside the Wiki-only delivery of 2026-12-18):
 - Found: three documents named `gams-www` `041254c` as the source of the typed contributor nodes. That commit never reached `main`, the types in production come from `f400fea`. The schema register described an ontology version that 3.0.0 has replaced.
 - Corrected: [TEI profile](tei-profile.md) on which pages put persons into `monogr/respStmt` and on the limits of reading the opening line, [status](status.md) and [plan](plan.md) on the three files of 24, 28 and 29 December, R19 and R21 in [Specification](specification.md), [Testing](testing.md), [Data](data.md), the index and `data/schema/README.md`.
 - Evidence: `git merge-base --is-ancestor` for each named commit, `pipeline/export_tei.py`, `pipeline/lib/publications.py`, `szd-TORDF.xsl` on `main`. External sources were not consulted.
-
-### 2026-12-29 Editors, forewords and series of pages without a publication layer
-
-- Trigger: the operator asked to finish the two corrections collected for the next ingest.
-- Changed: `record_credits` and `record_series` in `pipeline/lib/publications.py` read them from the opening line, `pipeline/export_tei.py` writes `respStmt` and `series`. The profile schema admits a contributor of the containing volume. The coverage baseline follows, because a read name splits a line rest in two.
-- Found: 87 persons on 78 pages and 27 series, in 94 publications. No value and no identifier of the file before is lost.
-- Corrected: an LLM agent without knowledge of the rule read all 114 values against the Wiki text. It found one false volume number (page 2177), which the rule now refuses, and one illustrator named only in the label (page 3183).
-- Evidence: `tests/test_record_credits.py`, all checks of `pipeline/acceptance.py`, the preflight with the RDF, both test suites. No person has read the values.
-
-Entries of 2026-12-25 and later stand singly, older ones are milestones. The full wording is in Git, for the entries condensed on 2026-12-25 as `knowledge/journal-archive.md` in commit `c8b4f73` (`git show c8b4f73:knowledge/journal-archive.md`), for those condensed on 2026-12-29 in the commit their entry names.
 
 ### 2026-12-29 Rebuilt file in production
 

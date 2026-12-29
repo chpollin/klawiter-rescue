@@ -107,7 +107,7 @@ Outward steps
 
 Decided under these principles by the main instance on 2026-10-24, revisable, each reported to the operator:
 
-- No rule class confirms automatically in this phase. The frozen samples cannot carry the per-class estimate the decision rule needs, so the thresholds stay unset and every confirmation is a person's.
+- No rule class of the print concordance confirms automatically in this phase. The link rule of 2026-12-29 is treated below. The frozen samples cannot carry the per-class estimate the decision rule needs, so the thresholds stay unset and every confirmation is a person's.
 - Decisions of LLM agents, including those of the main instance under the operator's delegation, are proposals in both strands. Their records stay as evidence with the producer named, and they produce no `confirmed` state and no `schema:sameAs`. The decision of 2026-12-18 below lets the TEI for Stefan Zweig Digital carry two-agent links as proposals.
 - The Git history keeps the print quotations removed on 2026-10-24, because rewriting it would remove nothing from forks or caches and would break cited commits; they belong to the rights clarification.
 - Until a second person reviews, the field figure is reported as acceptance by one reviewer after inspection.

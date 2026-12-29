@@ -110,14 +110,15 @@ Stage 05 binds [released publication titles](../data/corrections/README.md#missi
 
 ## Downstream delivery and audit modules
 
-Outside the core stages `01`–`06` of `run_pipeline.py`, the active Wiki-only Stefan Zweig Digital delivery and quality-assurance chain consists of eight standalone modules documented in [pipeline/README.md](../pipeline/README.md), [TEI profile](tei-profile.md) and [Testing](testing.md):
+Outside the core stages `01`–`06` of `run_pipeline.py`, the active Wiki-only Stefan Zweig Digital delivery and quality-assurance chain consists of nine standalone modules documented in [pipeline/README.md](../pipeline/README.md), [TEI profile](tei-profile.md) and [Testing](testing.md):
 
 - `pipeline/export_tei.py`: projects the canonical Wiki data and frozen `SZDKLA.<page>.<n>` register (`data/provenance/szd-edition-ids.json`) into `data/output/tei/klawiter-all.xml`.
+- `pipeline/link_rule.py`: decides by fixed conditions and from frozen evidence which Wikidata links count as confirmed by rule, into `data/reconciliation/link-rule-decisions.json`, which the export reads.
 - `pipeline/szd_register_links.py`: links names and titles of the export to the registers of Stefan Zweig Digital by fixed rules, into `data/reconciliation/szd-register-links.json`.
 - `pipeline/tei_delivery.py`: derives the delivery file `data/output/tei/SZDKLA.xml` from the export and compares the two ([TEI profile](tei-profile.md#export-and-delivery-file)).
 - `pipeline/lib/tei_coverage.py`: measures exact word-character coverage of `<standOff>/<quote>` via `@source` segments and `string-range()` pointers, partitions uncovered lines into 14 deterministic domain categories and guards `.github/tei-coverage-baseline.json` (`tests/test_tei_coverage.py`).
 - `pipeline/publication_audit.py`: audits publication records corpus-wide for structural contradictions (contents pagination exceeding extent, duplicate edition/note strings, place-equals-publisher collisions, empty imprints and missing titles).
-- `pipeline/acceptance.py`: verifies the TEI export over all content pages against recomputed canonical expectations, `klawiter-tei.rng`, pinned `tei_all` and `pipeline/tei_mutations.py`.
+- `pipeline/acceptance.py`: verifies the TEI export over all content pages against expectations from the canonical data ([what this shows and what not](testing.md#limits-of-what-is-asserted)), `klawiter-tei.rng`, pinned `tei_all` and `pipeline/tei_mutations.py`.
 - `pipeline/szd_preflight.py`: builds a Wiki-only `SZDKLA.xml` delivery candidate, validates it against the SZD data gate, DE/EN HTML renders, `szd-TORDF.xsl` RDF projection and `data/schema/szd-pilot-shapes.ttl`, and compares saved GAMS datastreams with the TEI (`--readback`).
 - `pipeline/gold_standard.py`: draws samples, writes source packets without extracted values and compares two independent readings with the export or the publication layer.
 
@@ -132,7 +133,7 @@ Historical repeated-run evidence remains in the journal and run audits. [Status]
 ## Limits
 
 - Four source pages have no delivered text body; one of them is bibliographic.
-- Flat fields can mix publications, including compound pages outside Gate 1 selection.
+- On pages without a publication layer, flat fields can mix publications, including compound pages outside Gate 1 selection.
 - Frozen enrichment coverage is reported in `data/output/llm-enrichment-report.json`; it is not a guarantee of semantic completeness.
 - Live enrichment is deliberately not a component of the default run.
 - External expert review can extend the agentic evidence, yet does not change the technical repeatability.

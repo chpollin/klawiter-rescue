@@ -90,7 +90,14 @@ In the corpus export with print records, each print record enters as an identifi
 
 ## State of the export
 
-The export covers every content page (4,758 Wiki pages) with 0 pending D2 publication or contribution fields in `FIELDS` of `pipeline/export_tei.py`. Every page gives one `biblStruct` per publication of its publication layer, whatever its page kind; an edition page without a layer gives one from its flat record, and other pages without a layer give none. Where the text of an edition page without a layer opens with a title "in" a volume or journal, the record is a contribution with `analytic` and `monogr` (`cited_container` in `pipeline/lib/publications.py`, [Contributions](#contributions-in-volumes-and-journals)). The Wiki text of a page that gives none still stands in `standOff`, and Stefan Zweig Digital shows it and finds it in the search ([Specification](specification.md#requirements), R21). An author page gives a person in `standOff/listPerson`, and the publications its layer reads are its contributions, each linked to the person by `author/@ref`, with `analytic` and `monogr` where the contribution stands in a container. Plain citations on author pages belong to the layer since 2026-12-28. An author page without a layer is a person without contributions, because nothing is invented from its flat record. Publication identifiers are frozen in `data/provenance/szd-edition-ids.json`, which grows only by identifiers for new publications (`--register-new-ids`). Contribution `<biblScope unit="page">` elements carry page ranges as text content without `@from`/`@to` so the export passes unmodified `SZD/scripts/check_data.py` with 0 findings. Under the operator decision of 2026-12-18, two-agent-consensus authority decisions emit external `@ref` links and `sameWorkAs` work relations as proposals (Gate 2 `publishable-links.json` stays empty; current counts and SHA-256 live in [Status](status.md#delivery-to-stefan-zweig-digital)). `pipeline/acceptance.py` checks the export over all pages against tei_all and against values it recomputes from the canonical data ([Plan](plan.md), Program). The faults the first export had (altered source text, fixed states, collapsed publications, monographs from author pages, lost passages, print records in `sourceDesc`) are closed by these checks; the profile schema and a mutation suite, whose wrong documents must each fail a check, belong to these checks.
+The export covers every content page of the Wiki. Every field of the data is exported or excluded with a reason (`FIELDS` in `pipeline/export_tei.py`). What a page gives depends on its kind.
+
+- A page with a publication layer gives one `biblStruct` per publication, whatever its page kind.
+- An edition page without a layer gives one `biblStruct` from its flat record. Where its text opens with a title "in" a volume or journal, the record is a contribution ([Contributions](#contributions-in-volumes-and-journals)).
+- An author page gives a person in `standOff/listPerson`. The publications of its layer, plain citations included since 2026-12-28, name that person by `author/@ref`. Without a layer it is a person without contributions, because nothing is invented from its flat record.
+- Any other page without a layer gives no publication. Its Wiki text stands in `standOff`, and Stefan Zweig Digital shows it and finds it in the search ([Specification](specification.md#requirements), R21).
+
+Publication identifiers are frozen in `data/provenance/szd-edition-ids.json`, which grows only by identifiers for new publications (`--register-new-ids`). Page ranges stand as text in `biblScope[@unit='page']` without `@from` and `@to`, because `SZD/scripts/check_data.py` accepts them in this form only. Links that two agents agreed on stand in the export as proposals, by operator decision of 2026-12-18, while the `publishable-links.json` of Gate 2 stays empty. `pipeline/acceptance.py` checks the export over all pages, and its mutation suite holds wrong documents that must each fail a check ([Testing](testing.md)).
 
 ## Contributors and series of pages without a publication layer
 
@@ -101,27 +108,27 @@ The base record of a page holds a translator and no other person, and no series.
 - The series stands in the bracket directly behind the year of the imprint or in a bracket labelled "Series". A printing, a copy count, a printer and the edition of a newspaper are none. In "Europäische Hochschulschriften" the number 1 behind the series counts the subseries and is no volume (page 2177).
 - Names are taken as the page writes them, also where it misspells them ("Jules Romain", page 1987, "Ernst-Ullrivh Pinkert", page 2120).
 - Only the opening line is read, and only when the year of the record stands in it.
-- Not read are a body as editor ("Edited by the Deutsche Kriegsgefangenenfürsorge", page 4013), wordings without "by" ("General editor Zhongfu Gao", page 841) and works without a role word ("6 drawings by Hans Fronius", page 171). A translator who also wrote the foreword is a translator only (page 1914). "Translated and edited by" gives a translator and an editor with the same label (page 2289), while "Edited and illustrated by" gives an editor whose label names both (page 3183). The Wiki text keeps the wording.
+- Not read are a body as editor ("Edited by the Deutsche Kriegsgefangenenfürsorge", page 4013), wordings without "by" ("General editor Zhongfu Gao", page 841) and works without a role word ("6 drawings by Hans Fronius", page 171). A translator who also wrote the foreword is a translator only (page 1914). "Translated and edited by" gives a translator and an editor. In a publication of the layer both carry the whole wording as their label (page 2289), on a page without one the translator has "Translated by". "Edited and illustrated by" gives an editor whose label names both (page 3183). The Wiki text keeps the wording.
 
 ## Dates with day or month
 
 Where the page states a day or a month directly before the year, the `date` holds the whole statement since 2026-12-29 (`stated_date` in `pipeline/lib/publications.py`).
 
 - `31 January 1925` has `@when="1925-01-31"`, `May 1921` and the span `24-25 November 1981` have year and month.
-- A period over several months and a season, such as `June/July 1999` or `Spring 1967`, keep the year in `@when`. A day the calendar does not have gives the month.
+- A period over several months and a season, such as `June/July 1999` or `Spring 1967`, keep the year in `@when`. A day the calendar does not have gives the month. A doubtful span such as `1920-1929?` stays whole as text, with the first year in `@when` (page 5466).
 - The JSON data keep the year alone, because the rule works at the export. In the search data a year is typed as `xsd:gYear`, a month or a day is a plain string.
 
 ## Pages that only refer
 
-A page such as `"Augusto Rodin". See: Rodin, Auguste / Spanish` (page 5934) names no printing. Its record keeps its identifier, because an assigned identifier is never withdrawn, and carries `note[@type='reviewFlag'][@subtype='only-reference']` (`only_refers`). A place or year behind "See:" belongs to the page referred to and is not given (pages 4469, 6791 and 6806).
+A page such as `"Augusto Rodin". See: Rodin, Auguste / Spanish` (page 5934) names no printing. Its record keeps its identifier, because an assigned identifier is never withdrawn, and carries `note[@type='reviewFlag'][@subtype='only-reference']` (`only_refers`). A place or year behind "See:" belongs to the page referred to and is not given (pages 4469, 6791 and 6806). The original title may stand in a bracket before "See:" (page 7260).
 
 ## Contributions in volumes and journals
 
 Many pages describe a text by the volume or journal it stands in, for example `"Shikar" [Sommernovellette] in Galpa sangraha [Calcutta (Kolkata), 1960-1961], Vol. 1 [1960], No. 4, pp. 54-67` (page 5390). Until 2026-12-29 such a page without a publication layer was exported as a book with the title of the text.
 
 - The title of the text stands in `analytic`, the volume or journal in `monogr/title`. Whether the container is a book or a journal is not stated, so its title has no `@level`.
-- `biblScope` says what a number counts. After a bracket or an imprint with the year of a book, `Vol. 1, No. 4` is the fourth text of the first volume, `volume` and `entry`. The heading of a part may stand between them ("[Würzburg, 2008], Dämonie der Geschichte, No. 9", page 7048), and a number before the pages without any date counts a text as well (page 2764). A journal has its date beside the number, which is then an `issue`. A number is taken whole, also a subchapter such as `No. 10.1` (page 2437). The rule also holds for contributions of the publication layer.
-- An editor, illustrator or compiler named behind the title of the container stands in `monogr/respStmt`, one named with the text in `analytic/respStmt`. In a publication of the layer the volume's persons are those named before the pages (page 1863). Without pages only an editor counts as the volume's, because a translator may be meant for either.
+- `biblScope` says what a number counts. After a bracket or an imprint with the year of a book, `Vol. 1, No. 4` is the fourth text of the first volume, `volume` and `entry`. The heading of a part may stand between them ("[Würzburg, 2008], Dämonie der Geschichte, No. 9", page 7048), and a number before the pages without any date counts a text as well (page 2764). A journal has its date beside the number, which is then an `issue`. A number is taken whole, also a subchapter such as `No. 10.1` (page 2437). A number without a label beside the date of a journal is an `issue` as well (`46 [1994]`, page 1706). It can count a yearly volume, which the source does not say. The rule also holds for contributions of the publication layer.
+- An editor, illustrator or compiler named behind the title of the container stands in `monogr/respStmt`, one named with the text in `analytic/respStmt`. In a publication of the layer the volume's persons are those named before the pages (page 1863). Without pages only an editor counts as the volume's, because a translator may be meant for either. People named "with the collaboration of" are contributors (page 2050).
 - A text under a publication header or cited on an author page names its volume as well, with the number of the text and its pages (pages 36 and 1830). A volume followed by its extent instead of a number or pages stays a book (page 25), and an author set before the title of the volume is not taken for the title (page 4108).
 - The place stands in the bracket behind the container, also beside a body, a region or a date (`[Österreichisches Kulturforum, Berlin]`, `[Dunkirk, N. Y.]`, `[Zürich. 1965-1972]`). A place the source doubts (`[Jakarta?]`) and a bracket that only translates the title give none.
 - Pages may carry the letter of a newspaper section or form a list (`A15-A20`, `21, 23, 26-28`).
@@ -129,7 +136,7 @@ Many pages describe a text by the volume or journal it stands in, for example `"
 - The volume is also read where the text is named by its original title only (`[Morgenlicht] in Yin xian ji [Beijing 2000], No. 24, p. 31`, page 1259) and where the volume is cited with editor and imprint instead of a bracket (`in Der klingende Garten. ... Leipzig: Verlag der Dichtergabe, 1912, p. 149`, page 7347). Its name ends before the bracket, the editor, the extent or the place. The year of the record has to stand right before the pages (`_volume_before_year`).
 - The rule yields nothing where the year of the citation is not the year of the record, because the record then describes another publication (page 1670).
 
-One hundred of these records drawn at random were read against the Wiki text by an LLM agent on 2026-12-29. Volume, pages and every recorded number agreed with it. One title of a container was cut short (page 5604). Seventeen records lacked a number the text gives. Thirteen of them had it behind the title or year of the volume, which the rule reads since then. Still unread are forms such as `No. B 20`, `No. 11,6` and a volume number of a journal without a label.
+One hundred records of the first form of this rule (file built from `4d2a1ce`), drawn at random, were read against the Wiki text by an LLM agent on 2026-12-29. Volume, pages and every recorded number agreed with it. One title of a container was cut short (page 5604). Seventeen records lacked a number the text gives. Thirteen of them had it behind the title or year of the volume, which the rule reads since then. Two further agents read 150 records of the later extensions to texts under a header, towns and persons of a volume ([journal](journal.md#2026-12-29-independent-reading-of-the-new-values-documents-curated-and-condensed)). The kinds of gaps that remain stand in the [plan](plan.md#after-the-rebuilt-file).
 
 Two series in one bracket with a number between them, `[Can Yayinlari, 1494; Yasam, 98]` on page 3160, are two `series` elements.
 
@@ -178,40 +185,17 @@ The [source-bound RDF case](data.md#source-bound-rdf-pilot) adds a local compari
 
 ## Role pilot
 
-A pilot expressed credited roles in TEI and in BIBFRAME with MARC relators. It was a local research export outside the delivery and was removed on 2026-12-28. Its code is in Git up to commit `926ee95`, and its [role selection](../data/provenance/role-pilot-selection.json) stays as evidence.
+A pilot expressed credited roles in TEI and, derived from it, in BIBFRAME with MARC relators. It was a local research export outside the delivery and was removed on 2026-12-28. Its code is in Git up to commit `926ee95`, the full description with the examples in this file at commit `76bdf24`. The [role selection](../data/provenance/role-pilot-selection.json) stays as evidence. It binds each credited person and relator to a unique passage of a pinned Wiki revision, and its readings are proposals.
 
-The selection binds each credited person and MARC relator to a unique passage within a scoped part of a pinned Wiki revision. Entry 212 uses the registered publication and the authorised SZD person IRI. Entry 11 distinguishes the 1910 and revised 1913 editions and records their separate cover credits. Entry 2035 distinguishes the adaptation text and the 2010 stage production. Its editorial programme and reviews are outside the production credit scope. The stage production groups performances of the same co-production, and the individual premieres in Salzburg and Munich are outside the selected data.
-
-Each TEI responsibility statement identifies its target by containment, records the relator and agent pointers, and links through `@source` to an exact quotation with offsets into the selected Wiki text. Each BIBFRAME Contribution is derived from that statement and links its source to the same TEI fragment. The readings are proposals.
-
-The TEI role statement for the stage director gives the role, agent and exact source. Its parent is the production.
-
-```xml
-<respStmt xml:id="credit-production-2035-sgd-wieler"
-          source="#evidence-production-2035-sgd"
-          ana="https://chpollin.github.io/klawiter-rescue/vocab/curation.ttl#Proposed">
-  <resp><ref target="http://id.loc.gov/vocabulary/relators/sgd">Directed by</ref></resp>
-  <persName ref="#agent-wieler">Jossi Wieler</persName>
-</respStmt>
-```
-
-Together with the production's `bf:contribution` link, the RDF records the same four pointers.
-
-```turtle
-<roles.xml#credit-production-2035-sgd-wieler> a bf:Contribution ;
-    bf:agent <roles.xml#agent-wieler> ;
-    bf:role marc:sgd ;
-    dcterms:source <roles.xml#evidence-production-2035-sgd> ;
-    k:reviewStatus k:Proposed .
-```
+- Entry 212 uses the registered publication and the person IRI of Stefan Zweig Digital.
+- Entry 11 separates the 1910 and the revised 1913 edition, each with its own cover credit.
+- Entry 2035 separates the adaptation text from the stage production of 2010. The production groups the performances of one co-production. The scope of its lighting credit is a proposed interpretation.
 
 ### Role properties and their evidence
 
-A compact export can use an existing direct property when its semantics cover the credit. Schema.org provides `translator`, `editor`, `director` and `actor`. Dublin Core `contributor` expresses the more general relationship. The person link in the removed pilot for page 212 was such a compact statement at the level of the publication. A distinct expression can receive the translation role once that expression is identified. The publisher, language and other bibliographic fields in TEI have their own links to source evidence. [Schema.org CreativeWork](https://schema.org/CreativeWork) [Schema.org TheaterEvent](https://schema.org/TheaterEvent) [DCMI Metadata Terms](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/)
+A direct property is enough where its meaning covers the credit. Schema.org has `translator`, `editor`, `director` and `actor`, Dublin Core the general `contributor`. The BIBFRAME pattern is useful when role, source and review status must be queried in RDF. [Schema.org CreativeWork](https://schema.org/CreativeWork) [DCMI Metadata Terms](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/) [BIBFRAME role model](https://www.loc.gov/bibframe/docs/pdf/bf2-roles-march2017.pdf) [MARC relators](https://www.loc.gov/marc/relators/relaterm.html)
 
-The BIBFRAME and MARC pattern is useful when the role, its exact source and its review status must be queried in RDF. Entry 11 uses separate contribution identifiers for the 1910 and 1913 cover credits. They share a local person identifier and have distinct evidence fragments. In 2035 the adaptation credit stays on the text. The production credits describe the co-production at the scope of the Wiki credit list. The source binds the music credit at the level of music contribution, and the scope of the lighting credit remains a proposed interpretation. The full graph identifies the production as an event series and links it to the performed text. [BIBFRAME role model](https://www.loc.gov/bibframe/docs/pdf/bf2-roles-march2017.pdf) [MARC relators](https://www.loc.gov/marc/relators/relaterm.html)
-
-A proposed SZDO extension would add a direct property for cover design when that precise relation is needed in SZD. In `SZD/ontology/szd-ontology.ttl` v3.0.0, `szdo:partyInvolved` and `szdo:author` have as domain a union of work, expression, manifestation, instantiation and record resource, and as range `szdo:Agent`. A role at a manifestation therefore no longer entails a `szdo:Record`. Check the expected subject and object types before choosing a parent property, and review the relevant RDA property and its domain first for costume, lighting and dedicatee. The RDA–MARC alignment distinguishes cover design from the broader responsibility for overall book design. A dedication describes a relation in its own right. [SZDO ontology](https://chpollin.github.io/SZD/ontology/) [RDA–MARC alignment](https://www.rdaregistry.info/Aligns/alignUnc2MRC.html) [RDF Schema](https://www.w3.org/TR/rdf-schema/#ch_subpropertyof)
+A proposed extension of the SZD ontology would add a direct property for cover design. In `SZD/ontology/szd-ontology.ttl` 3.0.0, `szdo:partyInvolved` and `szdo:author` have as domain a union of work, expression, manifestation, instantiation and record resource, so a role at a manifestation entails no `szdo:Record`. For costume, lighting and dedicatee the RDA property and its domain have to be reviewed first. The RDA–MARC alignment distinguishes cover design from the design of the whole book. [SZDO ontology](https://chpollin.github.io/SZD/ontology/) [RDA–MARC alignment](https://www.rdaregistry.info/Aligns/alignUnc2MRC.html)
 
 ## Decision provenance
 
@@ -232,5 +216,4 @@ A pilot, removed on 2026-12-28, wrote proposed corrections of an LLM agent as st
 - Registry maintenance through future source-key changes, joins and splits remains open ([Plan](plan.md), M2 Identifiers); the register of `SZDKLA.<page>.<n>` identifiers in `data/provenance/szd-edition-ids.json` was frozen on 2026-12-18 and extended on 2026-12-28.
 - The mark `uncertain` of credited names, which the export does not carry (proposal, agent, 2026-12-28).
 - Normalised forms beside the source spelling (`choice` with `orig` and `reg`).
-- Ingest of the current delivery file into production, RDF regeneration, the search query and their read-back ([Plan](plan.md), D4).
 - Operator decision on publications without an extracted title ([title review](../data/corrections/README.md#missing-publication-titles), current count in [Status](status.md#delivery-to-stefan-zweig-digital)), which the full-text query's final filter currently omits, and on deferred structural TEI coverage extensions (impression bullets, multi-volume sub-entities, review/secondary-literature `relatedItem`, per-publication `originalTitle`, multiple online URLs and `@source` on `<resp>`).

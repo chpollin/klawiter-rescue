@@ -177,7 +177,7 @@ The side file of a page carries `sourcePageId`, its `publications` in source ord
 | `note` | source prose that follows the series statement, such as a thesis origin |
 | `credits` | `role`, `name` and the literal `creditLabel` of the source. A translation credit can state an intermediary edition before naming the translator, as on page 4426. The edition named in that wording is the translation's source, while the credited person belongs to the publication of the enclosing block. `uncertain` marks a name the source gives with "(?)". The TEI export does not carry this mark yet. |
 | `contributions` | contents entries with `title`, `note`, `pages`, `pageStart`, `pageEnd` and their own `credits` |
-| `container` | `title`, `place`, `issue` and `pages` of a journal an article appeared in |
+| `container` | `title`, `place`, `issue` and `pages` of the journal or volume a text stands in. `issue` holds the number as written, and the export decides whether it counts a volume, a text or an issue ([TEI profile](tei-profile.md#contributions-in-volumes-and-journals)) |
 | `online` | `url` and the qualification the source gives it, such as a shortened preview version |
 | `reviewFlags` | `code` and readable `detail` of a case the rules cannot decide |
 | `provenance` | the provenance class of every reported field of this publication |
@@ -378,6 +378,8 @@ Each proposed print object has one primary Wiki page, the page among its targets
 
 The combinations of Felder partition the Wiki content pages of the selected page function and print selection by the exact set of occupied fields, the empty set included, and the view checks before drawing that they add up to the selection. A Wiki page belongs to the one-target print selection when a print object with exactly one distinct proposed target reaches it and to the several-target selection when one with several does, so a page can belong to both. A dragged range on Bestand is a restriction of the selection core, which every count honours.
 
+
+### Book comparison in Felder
 
 The comparison counts Wiki main-namespace edition pages typed `schema:Book` in the Wiki projection and structured print objects typed `book_edition` in each volume. The fields are year, place, publisher and extent. Print uses the existing scoped summary, including inherited readings where the rules provide them. A print extent reading and the Wiki page count each indicate presence in their source projection. The print type itself can depend on available imprint or extent evidence.
 
