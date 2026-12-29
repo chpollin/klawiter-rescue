@@ -2182,6 +2182,11 @@ _YEAR_BRACKET_RE = re.compile(
     r"\[[^\[\]\n]*\d{4}[^\[\]\n]*[\[\]]?,?\s*(?:[IVX]+: [^\[\]\n]{1,80}, )?$"
 )
 _DATE_BEHIND_RE = re.compile(r"\s*\[[^\[\]\n]*\d{4}\]")
+# The volume of a set may carry its own title and year before the number of the text
+# ("Vol. 4 [Tiempo y mundo] [1952], No. 61, pp.", page 5614; "Vol. 8: Novele, No. 6", 6128).
+_ENTRY_BEHIND_RE = re.compile(
+    r"(?:: [^\[\],\n]{1,60})?(?: ?\[[^\[\]\n]*\])*, (?P<entry>No\. \d+)(?=[,.] pp?\.)"
+)
 
 
 def numbering_units(
@@ -2194,9 +2199,11 @@ def numbering_units(
     ('Vol. 9: No. 2477 [9 May 2012]'), which then names one issue.
     """
     found = _NUMBERING_RE.fullmatch(text, start, end)
-    in_book = _YEAR_BRACKET_RE.search(
-        text[max(0, start - 200) : start]
-    ) and not _DATE_BEHIND_RE.match(text, end)
+    after_book = _YEAR_BRACKET_RE.search(text[max(0, start - 200) : start])
+    in_book = after_book and not _DATE_BEHIND_RE.match(text, end)
+    if found and after_book and found["volume"] and not found["entry"]:
+        if behind := _ENTRY_BEHIND_RE.match(text, end):
+            return [("volume", found.span("volume")), ("entry", behind.span("entry"))]
     if not found or (found["entry"] and not in_book):
         return [("issue", (start, end))]
     return [(unit, found.span(unit)) for unit in ("volume", "entry") if found[unit]]

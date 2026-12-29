@@ -120,3 +120,17 @@ def test_two_series_in_one_bracket_are_two() -> None:
     ]
     assert two_series("Klasse! Lekture, 9 / Deutschunterricht; Schuljahre 9-10") is None
     assert two_series("Literathek; einfach klassisch") is None
+
+
+@pytest.mark.parametrize(
+    ("tail", "entry"),
+    [
+        ("Vol. 1 [1955], No. 6, pp. 437-496", "No. 6"),
+        ("Vol. 4 [Tiempo y mundo] [1952], No. 61, pp. (853)-860", "No. 61"),
+        ("Vol. 8: Novele, No. 6, pp. 243-298", "No. 6"),
+    ],
+)
+def test_number_of_the_text_behind_the_title_of_its_volume(tail, entry) -> None:
+    text = f'"Amok" in Obras completas [Barcelona, 1952-1978], {tail}'
+    volume = tail[:6]
+    assert _units(text) == [("volume", volume), ("entry", entry)]

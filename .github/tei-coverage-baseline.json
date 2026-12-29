@@ -4,25 +4,25 @@
   "totals": {
     "pages": 4758,
     "totalWordChars": 3926202,
-    "coveredWordChars": 1804050,
-    "uncoveredWordChars": 2122152,
-    "coveredPct": 45.95,
-    "uncoveredPct": 54.05
+    "coveredWordChars": 1804472,
+    "uncoveredWordChars": 2121730,
+    "coveredPct": 45.96,
+    "uncoveredPct": 54.04
   },
   "byPageKind": {
     "author-page": {
       "pages": 1191,
       "totalWordChars": 789548,
-      "coveredWordChars": 311189,
-      "uncoveredWordChars": 478359,
-      "coveredPct": 39.41
+      "coveredWordChars": 311253,
+      "uncoveredWordChars": 478295,
+      "coveredPct": 39.42
     },
     "edition-page": {
       "pages": 3044,
       "totalWordChars": 2377815,
-      "coveredWordChars": 1116186,
-      "uncoveredWordChars": 1261629,
-      "coveredPct": 46.94
+      "coveredWordChars": 1116431,
+      "uncoveredWordChars": 1261384,
+      "coveredPct": 46.95
     },
     "other": {
       "pages": 222,
@@ -34,9 +34,9 @@
     "undetermined": {
       "pages": 118,
       "totalWordChars": 86952,
-      "coveredWordChars": 35380,
-      "uncoveredWordChars": 51572,
-      "coveredPct": 40.69
+      "coveredWordChars": 35493,
+      "uncoveredWordChars": 51459,
+      "coveredPct": 40.82
     },
     "work-hub": {
       "pages": 183,
@@ -60,7 +60,7 @@
       "pctOfTotal": 2.11
     },
     "author_page_unsegmented": {
-      "wordChars": 314969,
+      "wordChars": 314905,
       "lines": 3611,
       "pctOfUncovered": 14.84,
       "pctOfTotal": 8.02
@@ -114,21 +114,21 @@
       "pctOfTotal": 1.04
     },
     "editorial_and_physical_notes": {
-      "wordChars": 303034,
+      "wordChars": 302817,
       "lines": 4527,
-      "pctOfUncovered": 14.28,
-      "pctOfTotal": 7.72
+      "pctOfUncovered": 14.27,
+      "pctOfTotal": 7.71
     },
     "missed_contents_or_citations": {
-      "wordChars": 476055,
+      "wordChars": 476051,
       "lines": 6711,
-      "pctOfUncovered": 22.43,
-      "pctOfTotal": 12.13
+      "pctOfUncovered": 22.44,
+      "pctOfTotal": 12.12
     },
     "unclassified_residual": {
-      "wordChars": 78926,
+      "wordChars": 78789,
       "lines": 2459,
-      "pctOfUncovered": 3.72,
+      "pctOfUncovered": 3.71,
       "pctOfTotal": 2.01
     }
   },
