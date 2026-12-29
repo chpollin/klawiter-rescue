@@ -9,7 +9,7 @@ method:
 status: draft
 language: en
 created: 2026-10-30
-updated: 2026-12-28
+updated: 2026-12-29
 template:
   name: Vorlage Specification
   version: 0.3
@@ -20,6 +20,32 @@ related: [print-wiki-merge, data, governance, plan]
 # TEI profile: the delivery format for Stefan Zweig Digital
 
 The operator decided on 2026-10-30, as the side of Stefan Zweig Digital, that the bibliography is delivered as TEI, so that it stands in the data repository of Stefan Zweig Digital beside its other holdings and its pages can be rendered there. This settles the first of the two delivery routes of [Merged bibliography](print-wiki-merge.md), Merged bibliography and delivery. The TEI is a projection: `pipeline/export_tei.py` builds it from the canonical data on every run, and nothing is curated in it. The schema is `docs/schema/klawiter-tei.rng`, a RELAX NG grammar of the subset the profile uses, chosen over an ODD by the operator for compactness; `tests/test_tei_export.py` validates the export against it and resolves every internal pointer, which RELAX NG cannot. The profile is in use for the Wiki-only delivery since 2026-12-18. Its agreement on a sample object with print sources is open.
+
+## Export and delivery file
+
+There are two forms of the same data.
+
+- The export `data/output/tei/klawiter-all.xml` states producer, state and address at every value. `pipeline/export_tei.py` writes it, the project profile `klawiter-tei.rng` describes it, and the checks and mutations run on it.
+- The delivery file `data/output/tei/SZDKLA.xml` is what GAMS ingests. `pipeline/tei_delivery.py` derives it from the export as the last step. It conforms to TEI P5 (`tei_all`) and is not described by the project profile.
+
+The delivery file differs from the export in these points.
+
+- The producer `#app-rules` and the state `#not-reviewed`, which most values share, stand once as `respons` in `standOff` with an XPath in `@match`. A value carries `@resp` or `@ana` only where it departs from them.
+- Places, organisations, persons and works that values point to stand once in lists of the file (`listPlace`, `listOrg` and `listPerson` with `type="mentioned"`, `listBibl` with `type="works"`). The entry holds the identifiers as `idno` with the type `Wikidata`, `SZDPER`, `SZDORG` or `SZDWRK`, each with its own producer and state. The value keeps Klawiter's spelling and points to the entry with `@ref="#…"`.
+- Each record stands on one line, without indentation. The Wiki text in `quote` keeps its white space.
+
+`resolve` writes the short form out again and `differences` compares it with the export. The check `delivery-form` of `pipeline/acceptance.py` runs this comparison, demands a finding on a file damaged on purpose and validates the file against `tei_all`. A `prefixDef` for Wikidata or the registers was left out, because the addresses now stand once per entry.
+
+### Links to the registers of Stefan Zweig Digital
+
+`pipeline/szd_register_links.py` compares the export with `SZDPER`, `SZDORG` and `SZDWRK` of the data repository and writes `data/reconciliation/szd-register-links.json`, so a build needs no copy of that repository.
+
+- Every link starts from an identical name or title that occurs once in its register. This alone gives a proposal.
+- A person is confirmed by rule where the library of Stefan Zweig (`SZDBIB`) names the same register person in the same function for a book by Zweig, and where the name is that of Zweig himself.
+- A title is linked only on pages that Klawiter files under works by Zweig, never under secondary literature. A title that several works of the register share stays without a link.
+- `SZDSTA` lists holding institutions and offers no match for places of publication.
+
+No person has checked these links. A reading of one passage for each linked work found one systematic error, books by others with the title "Balzac", which the rule now excludes.
 
 ## Delivery decisions
 
@@ -58,7 +84,20 @@ In the corpus export with print records, each print record enters as an identifi
 
 ## State of the export
 
-The export covers every content page (4,758 Wiki pages) with 0 pending D2 publication or contribution fields in `FIELDS` of `pipeline/export_tei.py`. Every page gives one `biblStruct` per publication of its publication layer, whatever its page kind; an edition page without a layer gives one from its flat record, and other pages without a layer give none. The Wiki text of such a page still stands in `standOff`, and Stefan Zweig Digital shows it and finds it in the search ([Specification](specification.md#requirements), R21). An author page gives a person in `standOff/listPerson`, and the publications its layer reads are its contributions, each linked to the person by `author/@ref`, with `analytic` and `monogr` where the contribution stands in a container. Plain citations on author pages belong to the layer since 2026-12-28. An author page without a layer is a person without contributions, because nothing is invented from its flat record. Publication identifiers are frozen in `data/provenance/szd-edition-ids.json`, which grows only by identifiers for new publications (`--register-new-ids`). Contribution `<biblScope unit="page">` elements carry page ranges as text content without `@from`/`@to` so the export passes unmodified `SZD/scripts/check_data.py` with 0 findings. Under the operator decision of 2026-12-18, two-agent-consensus authority decisions emit external `@ref` links and `sameWorkAs` work relations as proposals (Gate 2 `publishable-links.json` stays empty; current counts and SHA-256 live in [Status](status.md#delivery-to-stefan-zweig-digital)). `pipeline/acceptance.py` checks the export over all pages against tei_all and against values it recomputes from the canonical data ([Plan](plan.md), Program). The faults the first export had (altered source text, fixed states, collapsed publications, monographs from author pages, lost passages, print records in `sourceDesc`) are closed by these checks; the profile schema and a mutation suite, whose wrong documents must each fail a check, belong to these checks.
+The export covers every content page (4,758 Wiki pages) with 0 pending D2 publication or contribution fields in `FIELDS` of `pipeline/export_tei.py`. Every page gives one `biblStruct` per publication of its publication layer, whatever its page kind; an edition page without a layer gives one from its flat record, and other pages without a layer give none. Where the text of such a page opens with a title "in" a volume or journal, the record is a contribution with `analytic` and `monogr` (`cited_container` in `pipeline/lib/publications.py`, [Contributions](#contributions-in-volumes-and-journals)). The Wiki text of such a page still stands in `standOff`, and Stefan Zweig Digital shows it and finds it in the search ([Specification](specification.md#requirements), R21). An author page gives a person in `standOff/listPerson`, and the publications its layer reads are its contributions, each linked to the person by `author/@ref`, with `analytic` and `monogr` where the contribution stands in a container. Plain citations on author pages belong to the layer since 2026-12-28. An author page without a layer is a person without contributions, because nothing is invented from its flat record. Publication identifiers are frozen in `data/provenance/szd-edition-ids.json`, which grows only by identifiers for new publications (`--register-new-ids`). Contribution `<biblScope unit="page">` elements carry page ranges as text content without `@from`/`@to` so the export passes unmodified `SZD/scripts/check_data.py` with 0 findings. Under the operator decision of 2026-12-18, two-agent-consensus authority decisions emit external `@ref` links and `sameWorkAs` work relations as proposals (Gate 2 `publishable-links.json` stays empty; current counts and SHA-256 live in [Status](status.md#delivery-to-stefan-zweig-digital)). `pipeline/acceptance.py` checks the export over all pages against tei_all and against values it recomputes from the canonical data ([Plan](plan.md), Program). The faults the first export had (altered source text, fixed states, collapsed publications, monographs from author pages, lost passages, print records in `sourceDesc`) are closed by these checks; the profile schema and a mutation suite, whose wrong documents must each fail a check, belong to these checks.
+
+## Contributions in volumes and journals
+
+Many pages describe a text by the volume or journal it stands in, for example `"Shikar" [Sommernovellette] in Galpa sangraha [Calcutta (Kolkata), 1960-1961], Vol. 1 [1960], No. 4, pp. 54-67` (page 5390). Until 2026-12-29 such a page without a publication layer was exported as a book with the title of the text.
+
+- The title of the text stands in `analytic`, the volume or journal in `monogr/title`. Whether the container is a book or a journal is not stated, so its title has no `@level`.
+- `biblScope` says what a number counts. After a bracket with the year of a book, `Vol. 1, No. 4` is the fourth text of the first volume, `volume` and `entry`. A journal has its date behind the number, which is then an `issue`. The rule also holds for contributions of the publication layer.
+- A page that lists several places of printing gives the first. The others stay in the Wiki text.
+- The rule yields nothing where the year of the citation is not the year of the record, because the record then describes another publication (page 7007).
+
+One hundred of these records drawn at random were read against the Wiki text by an LLM agent on 2026-12-29. Volume, pages and every recorded number agreed with it. One title of a container was cut short (page 5604). Seventeen records lacked a number the text gives. Thirteen of them had it behind the title or year of the volume, which the rule reads since then. Still unread are forms such as `No. B 20`, `Nr. 289` and a volume number of a journal without a label.
+
+Two series in one bracket with a number between them, `[Can Yayinlari, 1494; Yasam, 98]` on page 3160, are two `series` elements.
 
 ## Local joint research corpus
 

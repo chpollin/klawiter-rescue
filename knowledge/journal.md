@@ -74,7 +74,7 @@ The full wording of the condensed older entries stands in [Journal archive](jour
 - Found: An independent LLM agent compared the documents with code and data. Its findings were checked in the files. The search data test of `SZD` would have failed on the next file, because it demanded a fixed number of entries. `gold_standard.py probe` returned an empty result for sealed pages. The limits of the measured shares, four gaps of the second measurement and the delivery after its measurement were not stated.
 - Corrected: The named places in the knowledge documents and the report, the probe, and the test in `SZD` (`83e9f3e2`), which now counts from the file and fails when an entry is missing. The version of the ontology is 2.2.0, and the domain of its roles is described as it stands there.
 - Not done: No check against sources outside the project. The comments of `pipeline/lib/editions.py` and `pipeline/lib/producers.py` still name a document that is gone, for the reason in the [plan](plan.md#m1-ready-for-review). The long journals are not yet condensed, which the operator also asked for.
-- Open: the order of the next work stands under [Resume](plan.md#resume-after-the-pause-of-2026-12-29).
+- Open: the order of the next work stands in the [Plan](plan.md#next-steps-after-the-rebuilt-file).
 - Evidence: commits `7684b96` and `b31e98b`, branch `wikidata-link-rule`.
 
 ### 2026-12-28 Errors of the closing measurement corrected and measured again

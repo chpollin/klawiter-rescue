@@ -55,8 +55,7 @@ def _units(text: str, year: object = None) -> list[tuple[str, str]]:
         ),
         pytest.param(
             '"Die Schrift zeigt die Hand ..." in Brief einer Unbekannten [Deutsche '
-            "Dichterhandschriften, Vol. 13]. Edited by Hanns Martin Elster. "
-            "Dresden: Lehmann Verlag, 1922, p. (2)",
+            "Dichterhandschriften, Vol. 13]. Dresden, 1922, p. (2)",
             1922,
             {"title": "Brief einer Unbekannten", "pages": "(2)"},
             id="7367-number-of-the-series",

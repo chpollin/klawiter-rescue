@@ -49,7 +49,7 @@ python -m uv run python pipeline/acceptance.py
 The preflight refuses an `SZD` checkout with uncommitted changes, and `acceptance.py` fails while `SZD` still holds the older file. The delivery therefore runs in this order.
 
 1. Export, then the preflight against clean checkouts ([SZD read-back](#szd-read-back)).
-2. Copy `data/output/tei/klawiter-all.xml` to `SZD/data/Klawiter/SZDKLA.xml` and run `acceptance.py`.
+2. Run `acceptance.py`, which writes `data/output/tei/SZDKLA.xml` from the export. Copy that file to `SZD/data/Klawiter/SZDKLA.xml` and run `acceptance.py` again.
 3. Run `python scripts/check_data.py` in `SZD` and `npm test` in `SZD/local-test-build`.
 4. Commit the file in `SZD` and enter its hash and commit in [Status](status.md#delivery-to-stefan-zweig-digital).
 
