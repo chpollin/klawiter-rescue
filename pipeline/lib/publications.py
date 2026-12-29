@@ -2161,6 +2161,18 @@ def cited_container(text: str, year: object) -> dict[str, tuple[int, int]]:
     return {name: span for name, span in parts.items() if span}
 
 
+_TWO_SERIES_RE = re.compile(r"([^;]+), (\d+); ([^;]+)")
+
+
+def two_series(series: str) -> tuple[tuple[int, int], ...] | None:
+    """Name, number and second name in 'Can Yayinlari, 1494; Yasam' (page 3160).
+
+    The bracket names two series there, and a number behind it belongs to the second.
+    """
+    match = _TWO_SERIES_RE.fullmatch(series)
+    return tuple(match.span(n) for n in (1, 2, 3)) if match else None
+
+
 _NUMBERING_RE = re.compile(
     r"(?P<volume>Vol\.\s*\d+)?(?:[\s,:]*(?P<entry>Nos?\.\s*\d[\d.\-/]*))?"
 )

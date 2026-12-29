@@ -41,7 +41,7 @@ from collections.abc import Callable
 import export_tei
 import tei_delivery
 import tei_mutations
-from lib.publications import cited_container, numbering_units
+from lib.publications import cited_container, numbering_units, two_series
 from lxml import etree
 
 ROOT = export_tei.ROOT
@@ -687,7 +687,21 @@ def _expected_structs(
             )
             vals.append(put("measure", "extent", extent["raw"], ev, unit="page", **qty))
         if pub.get("series"):
-            vals.append(put("title", "series", pub["series"], level="s"))
+            name, ev = pub["series"], spans.get("series", [])
+            # Two series in one bracket are two, each with the number behind it.
+            for tag, (start, end) in zip(
+                ("title", "biblScope", "title"),
+                two_series(name) or [(0, len(name))],
+            ):
+                part_ev = [
+                    s
+                    | {"textStart": s["textStart"] + start}
+                    | {"textEnd": s["textStart"] + end}
+                    for s in ev
+                    if "textStart" in s
+                ]
+                attrs = {"level": "s"} if tag == "title" else {"unit": "volume"}
+                vals.append(put(tag, "series", name[start:end], part_ev or ev, **attrs))
             if pub.get("seriesGloss"):
                 vals.append(
                     put(

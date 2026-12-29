@@ -376,7 +376,7 @@
           </element>
         </group>
       </choice>
-      <optional>
+      <zeroOrMore>
         <element name="series">
           <element name="title">
             <attribute name="level"><value>s</value></attribute>
@@ -396,7 +396,7 @@
             </element>
           </optional>
         </element>
-      </optional>
+      </zeroOrMore>
       <optional>
         <element name="note">
           <attribute name="type"><value>editorial</value></attribute>

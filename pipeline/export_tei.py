@@ -59,7 +59,7 @@ from collections.abc import Callable, Mapping
 from datetime import date
 from pathlib import Path
 
-from lib.publications import cited_container, numbering_units
+from lib.publications import cited_container, numbering_units, two_series
 
 ROOT = Path(__file__).resolve().parent.parent
 DATASET = ROOT / "docs" / "data" / "klawiter.json"
@@ -1371,7 +1371,22 @@ def _publications_from_layer(
             put(monogr, "biblScope", "container", text, ev, unit=unit)
         if pub.get("series"):
             series = _el(struct, "series")
-            put(series, "title", "series", pub["series"], level="s")
+            name, ev = pub["series"], spans.get("series", [])
+            if parts := two_series(name):
+
+                def piece(span):
+                    at = ev[0]["textStart"] if ev else None
+                    here = {} if at is None else {"textStart": at + span[0]}
+                    here |= {} if at is None else {"textEnd": at + span[1]}
+                    return name[slice(*span)], [here]
+
+                text, passage = piece(parts[0])
+                put(series, "title", "series", text, passage, level="s")
+                text, passage = piece(parts[1])
+                put(series, "biblScope", "series", text, passage, unit="volume")
+                series = _el(struct, "series")
+                name, ev = piece(parts[2])
+            put(series, "title", "series", name, ev, level="s")
             if pub.get("seriesGloss"):
                 put(
                     series,

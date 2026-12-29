@@ -5,7 +5,7 @@ cases quote the first lines of the pages they name.
 """
 
 import pytest
-from lib.publications import cited_container, numbering_units
+from lib.publications import cited_container, numbering_units, two_series
 
 
 def _read(text: str, year: object = None) -> dict[str, str]:
@@ -109,3 +109,14 @@ def test_a_number_counts_texts_in_a_volume_and_issues_of_a_journal() -> None:
         '"Worte" in Blätter der Gesellschaft [1961], No. 11/12 [October 1961], p. 10'
     )
     assert _units(dated, 1961) == [("issue", "No. 11/12")]
+
+
+def test_two_series_in_one_bracket_are_two() -> None:
+    name = "Can Yayinlari, 1494; Yasam"
+    assert [name[slice(*at)] for at in two_series(name)] == [
+        "Can Yayinlari",
+        "1494",
+        "Yasam",
+    ]
+    assert two_series("Klasse! Lekture, 9 / Deutschunterricht; Schuljahre 9-10") is None
+    assert two_series("Literathek; einfach klassisch") is None
