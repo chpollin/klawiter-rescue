@@ -689,16 +689,16 @@ def _expected_structs(
         if pub.get("series"):
             name, ev = pub["series"], spans.get("series", [])
             # Two series in one bracket are two, each with the number behind it.
+            parts = two_series(name)
             for tag, (start, end) in zip(
-                ("title", "biblScope", "title"),
-                two_series(name) or [(0, len(name))],
+                ("title", "biblScope", "title"), parts or [(0, len(name))]
             ):
                 part_ev = [
                     s
                     | {"textStart": s["textStart"] + start}
                     | {"textEnd": s["textStart"] + end}
                     for s in ev
-                    if "textStart" in s
+                    if parts and "textStart" in s
                 ]
                 attrs = {"level": "s"} if tag == "title" else {"unit": "volume"}
                 vals.append(put(tag, "series", name[start:end], part_ev or ev, **attrs))
@@ -1654,7 +1654,8 @@ def check_export(
     assigned = set(auth_refs["operator"].values())
     linked = {
         (etree.QName(el).localname, "".join(el.itertext()), el.get("ref"))
-        for el in doc.iterfind(f"{T}text//*[@ref]")
+        for part in ("standOff", "text")
+        for el in doc.iterfind(f"{T}{part}//*[@ref]")
         if not el.get("ref").startswith("#")
     }
     for link in sorted(producers.keys() - linked):

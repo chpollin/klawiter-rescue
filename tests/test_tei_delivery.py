@@ -108,7 +108,7 @@ def _wrong_target(root):
 
 
 def _overstate_link(root):
-    root.find(f".//{T}placeName[@resp]").set("ana", "#confirmed")
+    root.find(f".//{T}placeName[@ana='#proposed']").set("ana", "#confirmed")
 
 
 def _wrong_default(root):
