@@ -24,9 +24,11 @@ Contract decisions (operator specification 2026-09-08, see knowledge/data.md):
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import json
 import re
+from collections.abc import Mapping
 from datetime import date
 from difflib import SequenceMatcher
 from pathlib import Path
@@ -36,6 +38,7 @@ from lib.citations import (
     PAGES_RE,
     Citation,
     article_title,
+    bracket_town,
     read_citation,
     read_citations,
 )
@@ -101,6 +104,7 @@ from lib.value_spans import (
     displayed_span,
     gap,
     locate,
+    raw_span,
 )
 from lib.vocabulary import LANGUAGE_MAP, language_to_iso
 
@@ -868,6 +872,86 @@ def _container(
             container[part] = _flat(block_body[slice(*span)])
             spans[part] = span
     return container, spans
+
+
+# The volume of a set or the number of a text, without a year of its own because
+# the header states it ("in Maria Stuart * Marie Antoinette. Zwei Romane, No. 2,
+# pp. (341)-762", page 36).
+_NUMBERED_VOLUME_RE = re.compile(
+    r"[\"“][^\n\"“”]+[\"”](?:\s*\[[^\]\n]*\])*\s+in:?\s+"
+    r"(?P<title>[^\W\d_a-z](?:(?!Edited by|Translated by|\d+p\.|, (?:Vol|No|pp?)\.)[^\[\]\n\"“”])+)"
+    r"(?=, (?:Vol|No|pp?)\.)"
+    r"(?:, (?P<issue>Vol\. \d+(?:, No\. \d+)?|No\. \d+))?"
+    r"(?:,{1,2} ?pp\. ?(?P<pages>\(?[\divxlc][\d()ivxlc\-–]*))?(?=[\s.,]|$)"
+)
+# "Maher, Mustafa" or "Ghūntir Ghrās [Günter Grass]. Al-Ṭuyūr": the author of the
+# volume stands before its title.
+_AUTHOR_BEFORE_VOLUME_RE = re.compile(
+    r"\s*\[[^\]\n]*\](?:\s*\[et al\.\])?(?:'|\s+and [^.\n]+)?\.\s+"
+    r"(?!Edited|Translated|Introduction|Foreword|Illustrated|On back|\d)"
+)
+
+
+# Extent and editor behind the name of a volume (pages 3708 and 500).
+_BEHIND_VOLUME_RE = re.compile(
+    r"\.\s+(?:\d+(?:/\(\d+\))?p\.|(?:Designed|Edited|Selected|Translated)\b|By (?=[A-Z]))"
+)
+
+
+def _volume_of_text(
+    display, title: tuple[int, int], end: int, year: object
+) -> tuple[dict, dict] | None:
+    """The volume a header's publication cites its text in, with raw spans.
+
+    '"Stefan Zweigs Verwirrung der Gefühle ..." in Der Mensch als Konstrukt.
+    Edited by ...' (page 1830) stands under a header like a book, but its title
+    is that of one text.
+    """
+    shown, stop = displayed_span(display, *title), displayed_span(display, 0, end)
+    if not shown or not stop or display.text[shown[0] - 1 : shown[0]] not in ('"', "“"):
+        return None
+    at = shown[0] - 1
+    text = display.text[at : stop[1]]
+    spans = cited_container(text, year)
+    if not spans.keys() & {"issue", "pages"}:
+        found = _NUMBERED_VOLUME_RE.match(text)
+        spans = (
+            {
+                part: found.span(part)
+                for part in ("title", "issue", "pages")
+                if found[part]
+            }
+            if found
+            else {}
+        )
+    if spans and (extra := _BEHIND_VOLUME_RE.search(text, *spans["title"])):
+        spans["title"] = spans["title"][0], extra.start()
+    name = text[slice(*spans["title"])] if spans else ""
+    if (
+        not name
+        or name.count('"') % 2
+        or "vols." in name
+        or "\n" in text[: spans["title"][0]]
+        or INVERTED_NAME_RE.fullmatch(name)
+        or _AUTHOR_BEFORE_VOLUME_RE.match(text, spans["title"][1])
+    ):
+        return None
+    return (
+        {part: _flat(text[slice(*span)]) for part, span in spans.items()},
+        {part: raw_span(display, at + a, at + b) for part, (a, b) in spans.items()},
+    )
+
+
+def _town_behind(
+    display, host: tuple[int, int], attested: set[str]
+) -> tuple[str, tuple[int, int]] | None:
+    """The town in the bracket behind a host, and its raw span."""
+    shown = displayed_span(display, *host)
+    if not shown:
+        return None
+    at = shown[1] + (display.text[shown[1] : shown[1] + 1] in ('"', "”"))
+    town = bracket_town(display.text, at, attested)
+    return town and (_flat(display.text[slice(*town)]), raw_span(display, *town))
 
 
 def _online(block_body: str) -> tuple[dict, dict] | None:
@@ -1786,6 +1870,18 @@ def _build_publication(
             _put(publication, key, read[0])
             for part_key, span in read[1].items():
                 regions[(key, part_key)] = at_body(span)
+    if "container" not in publication and title and title[1]:
+        volume = _volume_of_text(
+            display, at_body(title[1]), end, edition.get("schema:datePublished")
+        )
+        if volume:
+            publication["container"] = volume[0]
+            regions |= {("container", part): span for part, span in volume[1].items()}
+    host = regions.get(("container", "title"))
+    if host and not places and "place" not in publication["container"]:
+        if town := _town_behind(display, host, attested):
+            publication["container"]["place"] = town[0]
+            regions[("container", "place")] = town[1]
     publication["sourceSlice"] = _source_slice(block, start, end, display)
     publication["_regions"] = regions
 
@@ -2238,6 +2334,22 @@ def cited_container(text: str, year: object) -> dict[str, tuple[int, int]]:
     return {name: span for name, span in parts.items() if span}
 
 
+def container_town(
+    text: str, container: Mapping[str, tuple[int, int]]
+) -> tuple[int, int] | None:
+    """The town in the bracket behind the volume cited_container found."""
+    if "title" not in container:
+        return None
+    at = container["title"][1]
+    at += text[at : at + 1] in ('"', "”")
+    return bracket_town(text, at, _attested_places())
+
+
+@functools.cache
+def _attested_places() -> frozenset[str]:
+    return frozenset(load_attested_places())
+
+
 def _record_statement(text: str, year: object) -> tuple[int, int, int] | None:
     """Start and end of the opening line, and where the year of its imprint stands.
 
@@ -2360,7 +2472,7 @@ _MONTHS = (
     "December"
 ).split()
 _NUMBERING_RE = re.compile(
-    r"(?P<volume>Vol\.\s*\d+)?(?:[\s,:]*(?P<entry>Nos?\.\s*\d[\d.\-/]*))?"
+    r"(?P<volume>Vol\.\s*\d+)?(?:[\s,:]*(?P<entry>N(?:os?|r)\.\s*\d[\d.\-/]*))?"
 )
 # The heading of a part may stand between ("2017], VII: Quatro anos depois, No. 4", page 6632),
 # and the bracket may be left open ("[Paris, 1927, No. 4", page 722).
@@ -2375,7 +2487,7 @@ _IMPRINT_YEAR_RE = re.compile(
 # 7048) or the bare title of a volume ("in Brasil, um país do futuro?, No. 6, pp.", page
 # 2764) may stand before the number. A periodical has a date there (page 1645).
 _CITED_IN_RE = re.compile(r".*(?:[\"”\])] in |\bin: ?|\n)", re.DOTALL)
-_PAGES_BEHIND_RE = re.compile(r"(?:\. [^\W\d_][^\n,.:]{1,60})?[,.] pp?\.")
+_PAGES_BEHIND_RE = re.compile(r"(?:\. [^\W\d_][^\n,.:]{1,60})?[,.]{1,2} pp?\.")
 _ISSUE_DATE_RE = re.compile(
     rf"(?<!\d\. )\b(?:{'|'.join(_MONTHS)}|Spring|Summer|Autumn|Fall|Winter)\b"
     r"[^\n]{0,12}\d{4}|\d+:\d+|(?:\]|,|^) ?\[?\d{4}\]?[,:]"
@@ -2407,7 +2519,7 @@ def numbering_units(
     if found and after_book and found["volume"] and not found["entry"]:
         if behind := _ENTRY_BEHIND_RE.match(text, end):
             return [("volume", found.span("volume")), ("entry", behind.span("entry"))]
-    if found and found["entry"] and not after_book and not found["volume"]:
+    if found and found["entry"] and not after_book:
         lead = _CITED_IN_RE.sub("", text[max(0, start - 250) : start])
         dated = _ISSUE_DATE_RE.search(_PLACE_AND_YEAR_RE.sub("", lead))
         in_book = _PAGES_BEHIND_RE.match(text, end) and not dated
@@ -2916,6 +3028,7 @@ def _cited_publication(
     language: str | None,
     language_region,
     display,
+    attested: set[str],
 ) -> tuple[int, int, dict]:
     """One publication an author page cites without a header.
 
@@ -2949,6 +3062,13 @@ def _cited_publication(
         if (place := read(span)) not in places:
             regions[("places", len(places))] = span
             places.append(place)
+    if (
+        cite.host
+        and not places
+        and (town := _town_behind(display, cite.host, attested))
+    ):
+        places.append(town[0])
+        regions[("places", 0)] = town[1]
     _put(publication, "places", places)
     if language:
         _put(publication, "language", language)
@@ -2978,6 +3098,14 @@ def _cited_publication(
                 container[key] = read(span)
                 regions[("container", key)] = span
         publication["container"] = container
+    elif volume := _volume_of_text(
+        display,
+        cite.title,
+        cite.title[1] + _first_line_end(text[cite.title[1] :]),
+        year,
+    ):
+        publication["container"] = volume[0]
+        regions |= {("container", part): span for part, span in volume[1].items()}
     if cite.online:
         publication["online"] = {"url": read(cite.online).rstrip(".,;")}
         regions[("online", "url")] = cite.online
@@ -3099,7 +3227,14 @@ def build_page_publications(
             language, language_region = category_language, category_region
         built.append(
             _cited_publication(
-                page_id, text, cite, 1, language, language_region, display
+                page_id,
+                text,
+                cite,
+                1,
+                language,
+                language_region,
+                display,
+                attested_places,
             )
         )
         cited = True
@@ -3126,6 +3261,7 @@ def build_page_publications(
                         language,
                         language_region,
                         display,
+                        attested_places,
                     )
                 )
     if not built:

@@ -113,7 +113,7 @@ Where the page states a day or a month directly before the year, the `date` hold
 
 ## Pages that only refer
 
-A page such as `"Augusto Rodin". See: Rodin, Auguste / Spanish` (page 5934) names no printing. Its record keeps its identifier, because an assigned identifier is never withdrawn, and carries `note[@type='reviewFlag'][@subtype='only-reference']` (`only_refers`).
+A page such as `"Augusto Rodin". See: Rodin, Auguste / Spanish` (page 5934) names no printing. Its record keeps its identifier, because an assigned identifier is never withdrawn, and carries `note[@type='reviewFlag'][@subtype='only-reference']` (`only_refers`). A place or year behind "See:" belongs to the page referred to and is not given (pages 4469, 6791 and 6806).
 
 ## Contributions in volumes and journals
 
@@ -121,12 +121,15 @@ Many pages describe a text by the volume or journal it stands in, for example `"
 
 - The title of the text stands in `analytic`, the volume or journal in `monogr/title`. Whether the container is a book or a journal is not stated, so its title has no `@level`.
 - `biblScope` says what a number counts. After a bracket or an imprint with the year of a book, `Vol. 1, No. 4` is the fourth text of the first volume, `volume` and `entry`. The heading of a part may stand between them ("[Würzburg, 2008], Dämonie der Geschichte, No. 9", page 7048), and a number before the pages without any date counts a text as well (page 2764). A journal has its date beside the number, which is then an `issue`. A number is taken whole, also a subchapter such as `No. 10.1` (page 2437). The rule also holds for contributions of the publication layer.
-- On a page without a publication layer, an editor, illustrator or compiler named behind the title of the container stands in `monogr/respStmt`, one named with the text in `analytic/respStmt`. The publication layer does not say to which of the two a person belongs, so its contributions carry all persons in `analytic`.
+- An editor, illustrator or compiler named behind the title of the container stands in `monogr/respStmt`, one named with the text in `analytic/respStmt`. In a publication of the layer the volume's persons are those named before the pages (page 1863). Without pages only an editor counts as the volume's, because a translator may be meant for either.
+- A text under a publication header or cited on an author page names its volume as well, with the number of the text and its pages (pages 36 and 1830). A volume followed by its extent instead of a number or pages stays a book (page 25), and an author set before the title of the volume is not taken for the title (page 4108).
+- The place stands in the bracket behind the container, also beside a body, a region or a date (`[Österreichisches Kulturforum, Berlin]`, `[Dunkirk, N. Y.]`, `[Zürich. 1965-1972]`). A place the source doubts (`[Jakarta?]`) and a bracket that only translates the title give none.
+- Pages may carry the letter of a newspaper section or form a list (`A15-A20`, `21, 23, 26-28`).
 - A page that lists several places of printing gives the first, also where the title stands above the list and no "in" follows it (page 6158). The others stay in the Wiki text. Whether each of them becomes a publication of its own is open ([Plan](plan.md#after-the-rebuilt-file)).
 - The volume is also read where the text is named by its original title only (`[Morgenlicht] in Yin xian ji [Beijing 2000], No. 24, p. 31`, page 1259) and where the volume is cited with editor and imprint instead of a bracket (`in Der klingende Garten. ... Leipzig: Verlag der Dichtergabe, 1912, p. 149`, page 7347). Its name ends before the bracket, the editor, the extent or the place. The year of the record has to stand right before the pages (`_volume_before_year`).
 - The rule yields nothing where the year of the citation is not the year of the record, because the record then describes another publication (page 1670).
 
-One hundred of these records drawn at random were read against the Wiki text by an LLM agent on 2026-12-29. Volume, pages and every recorded number agreed with it. One title of a container was cut short (page 5604). Seventeen records lacked a number the text gives. Thirteen of them had it behind the title or year of the volume, which the rule reads since then. Still unread are forms such as `No. B 20`, `Nr. 289` and a volume number of a journal without a label.
+One hundred of these records drawn at random were read against the Wiki text by an LLM agent on 2026-12-29. Volume, pages and every recorded number agreed with it. One title of a container was cut short (page 5604). Seventeen records lacked a number the text gives. Thirteen of them had it behind the title or year of the volume, which the rule reads since then. Still unread are forms such as `No. B 20`, `No. 11,6` and a volume number of a journal without a label.
 
 Two series in one bracket with a number between them, `[Can Yayinlari, 1494; Yasam, 98]` on page 3160, are two `series` elements.
 

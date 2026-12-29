@@ -22,6 +22,7 @@ Design decisions:
 from __future__ import annotations
 
 import re
+from collections.abc import Set
 from dataclasses import dataclass, field
 
 from lib.vocabulary import LANGUAGE_MAP
@@ -114,11 +115,16 @@ _THESIS = re.compile(
     re.IGNORECASE,
 )
 PAGES_RE = re.compile(
-    r",?\s*pp?\.\s*(?!\d{1,2} [A-Z][a-z]+ \d{4})(?P<pages>\(?(?:\d|[ivxlc]+\b|[IVXLC]+\b)[\d()ivxlcIVXLC\-–]*)"
+    r",?\s*pp?\.\s*(?!\d{1,2} [A-Z][a-z]+ \d{4})"
+    # A newspaper counts its sections by letters ("pp. A15-A20", page 1969).
+    r"(?P<pages>[A-Z]{1,2}\d+(?:[-–][A-Z]{0,2}\d+)?"
+    r"|\(?(?:\d|[ivxlc]+\b|[IVXLC]+\b)[\d()ivxlcIVXLC\-–]*"
+    # "pp. 21, 23, 26-28" (page 6962)
+    r"(?:, \(?\d{1,3}\)?(?:[-–]\(?\d{1,3}\)?)?(?![\d:/]| [A-Z]|p\.))*)"
 )
 ISSUE_RE = re.compile(
     r"[\s,\[](?P<issue>(?:(?P<volume>Vol\.?\s*\d+)(?!\d| of)[,:]?\s*)?"
-    r"Nos?\.\s*(?:\d{1,3}(?:\.\d+)+|\d[\d/\-–]*)|Vol\.?\s*\d+(?!\d| of)|\d+:(?:(?<!\d{4}:)\s)?\d[\d/\-–]*)"
+    r"N(?:os?|rs?)\.\s*(?:\d{1,3}(?:\.\d+)+|\d[\d/\-–]*)|Vol\.?\s*\d+(?!\d| of)|\d+:(?:(?<!\d{4}:)\s)?\d[\d/\-–]*)"
 )
 _PUBLISHED_BY = re.compile(
     r"\bPublished by (?:the\s+)?(?P<publisher>[^\W\d_][^\[\],\n]+?)\s*(?=\[|,|$)"
@@ -272,6 +278,85 @@ def _bracket_places(
         elif not comma and len(head.split()) > 3 and head not in attested:
             continue
         cite.places.append((left, right))
+
+
+# A state or country behind a town ("[Dunkirk, N. Y.]", page 2517).
+_REGION_NAME = re.compile(
+    r"(?:[A-Z]{2}|[A-Z]\. ?[A-Z]\.|England|Scotland|Ireland|South Africa|Australia|"
+    r"New Zealand|Canada|Egypt|Cyprus|Jordan|Israel|India|Germany|Switzerland|"
+    r"Ukraine|Slovenia|California|Essex|Rheinland|East Java|Central Java|"
+    r"Iraqi Kurdistan|A Coruña)\.?"
+)
+# What may stand between a title and its bracket: a volume or issue number.
+_TOWN_BRACKET = re.compile(
+    r"(?:, Vol\. \d+| \d{2}|\.|,)? ?"
+    r"(?:\[(?P<square>[^\[\]\n{}]+?)(?:[\]}]|(?=, (?:No|pp?)\.))|\((?P<round>[^()\n]+)\))"
+)
+_NAME_PART = re.compile(r"[^,.\s][^,.]*(?:\. ?[A-Z]\.)?")
+_TOWN_NAME = re.compile(r"[^\W\d_a-z][^\W\d_A-Z][\w'’ -]*")
+_ONE_TOWN = re.compile(r"[^\W\d_a-z][\w'’-]+(?: [A-Z][\w-]+)?")
+_NUMBER_BEHIND = re.compile(r",? ?(?:\d+:|Vol\. ?\d|Nos?\. ?\d|\d{1,2} [A-Z])")
+_MONTH_NAME = re.compile(
+    r"January|February|March|April|May|June|July|August|Septem|Octo"
+)
+
+
+def _town(bracket: str, attested: Set[str], behind: str) -> Span | None:
+    """The town one bracket names beside a body, a region or a date."""
+    body = re.sub(r"(?:,? \d{4}(?:[-/ ].*)?|,? et al\.)$", "", bracket)
+    if "?" in body:
+        return None
+    dated, at = len(body) < len(bracket) and bracket[-1].isdigit(), 0
+    if label := re.match(r"([^:]+): ", body):
+        # "[Berlin: Walter de Gruyter GmbH]", "[Editorial Offices: Washington, D.C.]"
+        if label[1] in attested:
+            body = label[1]
+        else:
+            at, body, behind = label.end(), body[label.end() :], ""
+    known = [name.strip() in attested for name in body.split("/")]
+    if all(known) or (dated and any(known)):
+        return at, at + len(body)
+    if "/" in body:
+        return None
+    parts = [match.span() for match in _NAME_PART.finditer(body)]
+    names = [body[slice(*part)] for part in parts]
+    for i, name in enumerate(names):
+        region = i + 1 < len(names) and _REGION_NAME.fullmatch(names[i + 1])
+        plain = (
+            _TOWN_NAME.fullmatch(name)
+            and not _NO_PLACE.search(name)
+            and not _REGION_NAME.fullmatch(name)
+        )
+        # "[Springer Verlag, Heidelberg]" names the body first.
+        after_body = i and i == len(names) - 1 and _NO_PLACE.search(names[i - 1])
+        if (
+            name in attested
+            or (plain and region and len(name.split()) < 4)
+            or (plain and after_body and " " not in name)
+        ):
+            return at + parts[i][0], at + parts[i + 1 if region else i][1]
+    alone = _ONE_TOWN.fullmatch(body) and not _NO_PLACE.search(body)
+    if alone and _NUMBER_BEHIND.match(behind) and not _MONTH_NAME.match(body):
+        return at, at + len(body)
+    return None
+
+
+def bracket_town(text: str, at: int, attested: Set[str]) -> Span | None:
+    """The town in the brackets behind the title of a volume or journal.
+
+    Read where the stricter reading of a citation finds none, on the displayed
+    text. The last bracket that names one wins, because a translated title
+    stands before it; a bracket the source doubts ("[Jakarta?]") names none.
+    """
+    found = None
+    while match := _TOWN_BRACKET.match(text, at):
+        group = "square" if match["square"] else "round"
+        at = match.end()
+        if town := _town(match[group], attested, text[at : at + 20]):
+            found = match.start(group) + town[0], match.start(group) + town[1]
+        elif re.search(r"\d{4}", match[group]):
+            break
+    return found
 
 
 def _read_article(

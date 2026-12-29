@@ -68,6 +68,16 @@ Deferred (outside the Wiki-only delivery of 2026-12-18):
 
 ## Entries
 
+### 2026-12-29 Towns behind volumes and the volumes of texts under a header
+
+- Trigger: the operator asked to close the gaps named under Doubted in the entry below, where they follow a clear pattern.
+- Found: a town was lost where its bracket also names a body, a region or a date. A text under a publication header, or cited with an imprint, stood as a book although the source names its volume (pages 30, 36, 1830 and 1977). The editor of a volume stood with the single text. Pages with a letter and lists of pages were cut or not read, and three pages that only refer to another one carried the year of that page.
+- Changed: `bracket_town` in `pipeline/lib/citations.py`, `_volume_of_text`, `container_town` and `numbering_units` in `pipeline/lib/publications.py`, `names_volume` in `pipeline/export_tei.py`, `pipeline/acceptance.py` ([TEI profile](tei-profile.md#contributions-in-volumes-and-journals)). The whole pipeline ran anew without an LLM call.
+- Corrected: page 1587 has its series number in the right place, so the doubt in the entry below does not hold. The first form of the rule took the author before a volume for its title (page 4108) and carried an extent or an editor into the title (pages 3708 and 2286).
+- Left open: single wordings, listed in [Plan](plan.md).
+- Doubted: the session that wrote the rules read every new town, every new volume and every person moved to a volume against its passage. No second agent and no person has read them.
+- Evidence: `tests/test_volume_and_town.py`. Compared with the file before, no publication, identifier or word of the Wiki text is lost or new.
+
 ### 2026-12-29 Dates, volumes and numbers read as the source states them
 
 - Trigger: the operator asked to finish the data and the ontology. Ten entries laid out for the operator had shown gaps on pages 2289, 2300, 5934, 5950 and 6158.

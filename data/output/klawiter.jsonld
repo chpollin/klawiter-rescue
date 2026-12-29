@@ -26351,6 +26351,11 @@
         2018
       ],
       "timePeriod": "lifetime",
+      "locationCreated": {
+        "@id": "klawiter:place/Berlin",
+        "@type": "schema:Place",
+        "name": "Berlin"
+      },
       "allLocations": [
         "Berlin",
         "Wien",
@@ -26433,6 +26438,10 @@
       "bibliographicCitation": "\"Geschichte in der Dämmerung\" in Die Neue Rundschau [Berlin et al.], 19:5 [May 1908], pp. 730-752\n\nReprinted in:\nhttp://zweig.fredonia.edu/skins/common/images/button_sig.png\nAusgewählte Werke in fünf Bänden [Gütersloh/Wien, 2003], Vol. 5, No. 4, pp. 79-(115)\nAusgewählte Werke in vier Bänden [Frankfurt am Main, 1998], Vol. 4, No. 4, pp. 79-(115)\nErstes Erlebnis. Vier Geschichten aus Kinderland [Leipzig, 1911/1922], No. 2, pp. (1)-57; [Leipzig, 1923/1930], No. 2, pp. (9)-58\nErstes Erlebnis. Vier Geschichten aus Kinderland [Frankfurt am Main, 1979-1986], No. 2, pp. (9)-(59)\nDie Kette. Ein Novellenkreis. Drei Ringe [Leipzig, 1911/1922], Der 1. Ring, No. 2, pp. (1)-57; [1923/1930], No. 2, pp. (9)-58 \nDie Mondscheingasse. Gesammelte Erzählungen [Frankfurt am Main, 1989], No. 2, pp. 86-(122)\nNovellen der Leidenschaft [Stuttgart/Zürich/Salzburg, 1966], No. 5, pp. 153-(186); [Wien, 1967], No. 5, pp. 154-187; [Zürich, 1996], No. 5, pp. 145-176\nStefan Zweig. Vier Bände [Augsburg, 1995], Vol. 4, No. 4, pp. (79)-115; [Shanghai, 2007], Vol. 4, No. 6, pp. 107-144\nVergessene Träume / Die Erzählungen, Band 1 [1900-1911] [Wien, 2018], No. 14, pp. 331-368. Biographical data, No. 33, pp. 552-554\nVerwirrung der Gefühle. Erzählungen [Frankfurt am Main, 1983 and 1984], No. 4, pp. (79)-(115)\nVerwirrung der Gefühle. Erzählungen [Frankfurt am Main, 1998] / Ausgewählte Werke in vier Bänden, Vol. 4, No. 4, pp. 79-(115)\nVerwirrung der Gefühle. Erzählungen [Gütersloh/Wien, 2003] / Ausgewählte Werke in fünf Bänden, Vol. 5, No. 4, pp. 79-(115)\nVerwirrung der Gefühle und andere Erzählungen [Frankfurt am Main, 2011], No. 4, pp. 72-104\nVier Bände [Augsburg, 1995], Vol. 4, No. 4, pp. 79-(115) \n\nTranslations:\n\nBulgarian: \"Prikazka v zdracha\" in [1]. Noveli / Bulgarian [Sofija, 1946], No. 12, pp. 420-456; [1963/1977], No. 2, pp. 21-50. Translated by Dimitūr Stoevski. // \"Prikliuchenie v tŭmninata\" in [2]. Prikliuchenie v tŭmninata * Liatna novela [Sofija, 1938], No. 1, pp. 3-28. Translated by Misha Taneva. [3]. Stefan Zweig. Prikliuchenie v tŭmninata / Gabriela Reuter. Viarnost. Sofia: : Pridvorna, 1938, pp. 3-43. Translated by Misha Taneva\n\nChinese: \"Yese menglong\" in: [1]. Der Brief einer Unbekannten / Yige mosheng nüren de laixin // Geschichte in der Dämmerung / Yese menglong [Beijing, 2002], No. 6, pp. 104-146 [German original], No. 7, pp. 147-186 [Chinese translation]. Translated by Yushu Zhang. [2]. Ciweige jingdian xiaoshuo [Yanji, 2000], Vol. 2, No. 11, pp. 386-410. Translated by Daqi Shi. [3]. Ciweige müxing xiaoshuo ji [Ürümqi, 1995], No. 9, pp. 298-330. Translated by Gao Han. [4]. Ciweige wenji [Taiyuan/Xi'an, 1998], Vol. 3, No. 2, pp. 20-56. Translated by Yushu Zhang. [5]. Ciweige xiaoshuo ji [Beijing, 1997], Vol. 2, No. 9, pp. 146-180. Translated by Ysushu Zhang. [6]. Ciweige xiaoshuo quanji [Xi'an, 1995], Vol. 1, No. 10, pp. 186-219, Translated by Yushu Zhang. [7]. Ciweige xiaoshuo xuan [Beijing, 1982], No. 3, pp. 19-54. Translated by Yushu Zhang. [8]. Ciweige xiaoshuo xuan [T'aipei, 1998], No. 7, pp. 015-042. Translated by Yushu Zhang. [9]. Ciweige zhongduanpian xiaoshuo jingdian [Shanghai, 2005], No. 3, pp. 19-53. Translated by Yushu Zhang. [10]. Ciweige zhongduanpian xiaoshuo xuan [Beijing, 2006], No. 5, pp. 72-100. Translated by Yushu Zhang. [11]. Yese menglong [Beijing, 2000], No. 1, pp. 1-39; [T'aipei, 2001], No. 5, pp. 39-70. Translated by Yushu Zhang. [12]. Yige mosheng nüren de laixin [Shanghai, 2007], No. 6, pp. 107-144. Translated by Yushu Zhang. // \"Menglong ye de gushi\" in [13]. Ciweige jingxuan ji [Jinan, 2003], No. 6, pp. 123-156. Translator not indicated. [14]. Yige mosheng nüren de laixin [Beijing, 1998], No. 2, pp. 1-33. Translated by Yaocheng Han. [15]. Yige mosheng nüren de laixin [Nanjing, 1998], No. 5, pp. 112-141. Translated by Ying Chen. [15]. Yige mosheng nüren de laixin [Hangzhou, 1999], No. 3, pp. 22-49. Translated by Yaocheng Han\n\nDanish: \"Tusmørke\" in Eros. Tre erotiske noveller [København/Copenhagen, 1953], No. 2, pp. (77)-123; [1964], No. 2, pp. (75)-121; [1980], No. 2, pp. (77)-124. Translated by Clara Hammerich\n\nDutch: \"Vertelling in schemer\" in Brandend geheim. Vier verhalen van jeugdleven [Amsterdam, 1939 and 1940 editions], No. 1, pp. 9-62. Translated by Mien Labberton\n\nEnglish: \"A Story Told in Twilight\" in [1]. The Collected Stories of Stefan Zweig [London, 2013], No. 8, pp. (181)-213. Translated by Anthea Bell. [2]. Letter from an Unknown Woman and Other Stories [London, 2013], No. 2, pp. (63)-105. Translated by Anthea Bell\n\nFrench: \"Conte crépusculaire\" in [1]. Amok et autres nouvelles {Paris, 1999], No. 1, pp. (7)-(42). Translated by Alzir Hella. [2]. L'oeuvre romanesque [Paris, 1998-1999], Vol. 1, No. 1, pp. (7)-(42). Translated by Alzir Hella. Revised translation by Brigitte Vergne-Cain and Gérard Rudent [3]. Romans et nouvelles [Paris, 1991], No. 3, pp. (41)-71. Translated by Alzir Hella. Revised translation by Brigitte Vergne-Cain and Gérard Rudent. Preface by Brigitte Vergne-Cain and Gérard Rudent, pp. (42)-44. // \"Histoire au crépuscule\" in [4]. La Confusion des sentiments et autres récits [Paris, 2013], No. 14, pp. (271)-306. Preface by the translator, pp. (273)-275. Translated by Françoise Wuilmart. // \"Une Histoire au crépuscule\" in [5]. Romans, nouvelles et récits [Paris, 2013], Vol. 1, No. 17, pp. (287)-318. Translated by Nicole Taubes. Commentaries by the translator, pp. 1370-1371. See: Lefebvre, Jean-Pierre\n\nGreek: \"Vradino eidyllio\" in Vradino eidyllio * Mia magemenē nychta [Athēna, 1949 and 1983], No. 2, pp. ?? Translated by Alexanders Karrer\n\nItalian: \"Storia nel crepusculo\" in Adolescenza. Quattro storie del paese dell’infanzia [Milano, 1933], No. 2, pp. 11-74. Translated by Marcella Dreyfus\n\nJapanese: \"Hakubo no monogatari\" in [1]. Amoku [Tokyo, 1973], No. 1, pp. 3-44. Translated by Takeshi Watanabe. [2]. Tsuvaiku zenshu [Tokyo, 1972-1976], Vol. 1, No. 1, pp. 3-44. Translated by Takeshi Watanabe\n\nPortuguese: \"História narrada ao crepúsculo\" in Obras completas de Stefan Zweig, 1934-1950 [Rio de Janeiro, 1934-1950], Vol. 8, No. 2, pp. (9)-40. Translated by Odilon Gallotti. [2]. Obras completas de Stefan Zweig, 1960 [Rio de Janeiro, 1960], Vol. 4, No. 2, pp. (5)-34. Translated by Odilon Gallotti. // \"Primeira aventura\" in Obras de Stefan Zweig, 1934-1950 [Porto, 1934-1950], Vol. 26, No. 3, pp. (135)-191. Translated by Alice Ogando\n\nRussian: \"Rasskaz v sumerkakh\" in [1]. Amok. Zhguchaia táĭna. Smiatenie chuvstv. Legendy [Moskva, 2009 ], No. 7, pp. 229-261. Translated by S. Fridliand. [ ].\nFantasticheskaia noch'. Novelly, legendy [Moskva, 2008], No. 1, pp. 5-35. Translated by S. Fridliand. [ ]. Izbrannye sochineniia v chetyrekh tomakh [Moskva, 1994], Vol. 2, No. 1, pp. 6-(31). Translated by S. Fridliand. [ ]. Izbrannye sochineniia v trekh tomakh [Moskva, 2001], Vol. 3, No. 1, pp. (7)-33. Translated by S. Fridliand. [ ]. Mariia Stiuart * Novelly [Moskva, 1992], No. 2, pp. 348-374. Translated by S. Fridliand. [ ]. Mariia Stiuart. Romanizirovannaia biografiia * Zhguchaia táĭna. Novelly * Zvezdnye chasy chelovechestva. Istoricheskie miniatiury [Moskva, 1999], No. 2, pp. 431-(463). Translated by S. Fridliand. [ ].Sobranie sochinenii Stefana Tsveiga v chetyrekh tomakh [Moskva, 1982-1984], Vol. 1, No. 2, pp. 45-(70); [Moskva, 2004], Vol. 2, No. 1, pp. (7)-33. Translated by S. Fridliand. [ ]. Sobranie sochinenii Stefana Tsveiga v desiati tomakh [Moskva, 1992-1993], Vol. 1, No. 2, pp. 11-(40). Translated by A. I. Kartuzhanskaia. [ ]. Sobranie sochinenii Stefana Tsveiga v dvenadtsati tomakh [Leningrad, 1927-1932], Vol. 1, No. 5, pp. (55)-(91). Translated by A. I. Kartuzhanskaia. [ ]. Sobranie sochinenii Stefana Tsveiga v deviati tomakh [Moskva, 1996-1997], Vol. 1, No. 2, pp. 17-(42). Translated by S. Friodliand. [ ]. Sobranie sochinenii Stefana Tsveiga v odnom tome [Moskva, 2010], No. 4, pp. 385-402. Translated by A. I. Kartuzhanskaia. [ ]. Sobranie sochinenii Stefana Tsveiga v semi tomakh [Moskva, 1963], Vol. 1, No. 2, pp. 57-(85). Translated by S. Fridliand. [ ]. Sobranie sochinenii Stefana Tsveiga v shesti tomakh [Tula, 1994], Vol. 1, No. 1, pp. 5-(41). Translated by S. Fridliand. Sobranie sochinenii Stefana Tsveiga v vos'mi tomakh [Moskva, 2009-2010], Vol. 1, No. 7, pp. 229-261. Translated by S. Fridliand. [ ]. Zhguchaia táĭna [Moskva, 2008], No. 5, pp. 205-238. Translated by S. Fridliand. Sobranie sochinenii Stefana Tsveiga v dvenadtsati tomakh [Leningrad, 1927-1932], Vol. 1, No. 5, pp. (55)-(91). Translated by A. I. Kartuzhanskaia\n\nSpanish: \"Cuento crepuscular\" in [1]. Obras de Stefan Zweig [Barcelona/Madrid, 1958], Vol. 2, No. 24, pp. 567-600. Translated by Aristides Gamboa. // Historia al atardecer\" in [2]. Relatos [Buenos Aires/Barcelona, 2018], No. 5, pp. (81)-112. Translated by Nicolás Gelormini. // Historia en la penumbra\" in [3]. Sueños olvidados y otros relatos [Barcelona, 2011/2014], No. 3, pp. 37-80. Translated by Genoveva Dietrich\n\nTurkish: \"Alacakaranlıkta bir öykü\" in [1]. Alacakaranlıkta bir öykü [İstanbul, 2016], No. 5, pp. (13)-49. Translated by Ahmet Arpad. [2]. Kitapçı Mendel [İstanbul, 2009], No. 7, pp. (140)-171. Translated by Ahmet Arpad\n\nUkrainian: \"Opovidannia v sutinkakh\" in Noveli / Ukrainian [Kiïv/Kiev, 1929], No. 2, pp. (15)-54. Translated by Osval'd Burgardt\n\nUyghur: \"Qarangghu këche\" in Natonush ayaldin kelgen xet (Avstriye) [Ürümchi/Ürümqi, 2011], No. 1, pp. 1-63. Translated by Raxman Mamut\n\nYiddish: \"Bein-hashmoshes\" in Derṿakhung / Volume [Ṿarshe/Warszawa/Warsaw, 1923, 1926 and 1928 / Amherst, 2000], No. 1, pp. (3)-(46). Translated by Ḥayim Braḳazsh (J. Brakarz)\n\nSecondary Literatur:\n\nKukarkin, A. V.\nRudnitskiĭ, M.\nSogos, Giorgia, No. 10.3, pp. 151-174\nSuchkov, Boris Leont'evich, No. 5",
       "sourceBlobId": 7,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -38279,6 +38288,11 @@
         1983
       ],
       "timePeriod": "late-20c",
+      "locationCreated": {
+        "@id": "klawiter:place/Beograd",
+        "@type": "schema:Place",
+        "name": "Beograd"
+      },
       "inLanguage": "hr",
       "languageName": "Croatian",
       "categories": [
@@ -38311,6 +38325,10 @@
       "bibliographicCitation": "\"Novela o šahu\" [Schachnovelle] in:\n\nIzabrana dela / Štefan Cvaig [Beograd. 1983], Vol. 8: Novele, No. 9, pp. 319-366\n Odabrana djela Stefana Zweiga [Rijeka, 1965], Vol. 1: Žarka tajna, No. 14, pp. 597-655",
       "sourceBlobId": 6,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -121932,6 +121950,11 @@
         1986
       ],
       "timePeriod": "post-wwii",
+      "locationCreated": {
+        "@id": "klawiter:place/T%27aipei",
+        "@type": "schema:Place",
+        "name": "T'aipei"
+      },
       "inLanguage": "zh",
       "languageName": "Chinese",
       "categories": [
@@ -121949,6 +121972,10 @@
       "bibliographicCitation": "Zhen, Wenxiong. \"Guanyu Chuweige yu Ba'erzhake zhuan\" in Ba'erzhake zhuan [T'aipei 1977 and 1986], No. 2, pp. 7-15 [Foreword: About Zweig and (His) Balzac Biography]",
       "sourceBlobId": 6,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -142503,6 +142530,11 @@
         1990
       ],
       "timePeriod": "post-wwii",
+      "locationCreated": {
+        "@id": "klawiter:place/Sofija",
+        "@type": "schema:Place",
+        "name": "Sofija"
+      },
       "inLanguage": "ru",
       "languageName": "Russian",
       "categories": [
@@ -142520,6 +142552,10 @@
       "bibliographicCitation": "\"Predgovor\" [Foreword] in Noveli / Bulgarian [Sofija, 1963. Reprinted 1977], No. 1, pp. 5-20\n\n\"Predislovie\" [Foreword] in Mariia Stiuart. Translated by R. Gal'perina. Foreword by Boris L. Suchkov. Verses translated by V. Levik. Edited by I. Karintsev. Vignettes by V. A. Noskov. Portraits. 349/(2)p. oskva, 1959], pp. 5-20; [Moskva, 1960], pp. 5-20; [Sverdlovsk, 1960], pp. 3-11; [Minsk, 1982], pp. 3-14; [Khabarovsk, 1990], pp. 3-14\n\n\"Stefan Tsveĭg\" [Foreword] in Izbrannoe [Sverdlovsk, 1988], No. 1, pp. 5-(18)\n\n\"Stefan Tsveĭg\" [Foreword] in Izbrannye proizvedeniia v dvukh tomakh [Moskva, 1956], Vol. 1, No. 1, pp. 3-(34)\n\n\"Stefan Tsveĭg (1881-1942)\" [Foreword] in [1]. Sobranie sochinenii Stefana Tsveiga v chetyrekh tomakh [Moskva, 1982-1984], Vol. 1, No. 1, pp. 5-42. [2]. Sobranie sochinenii Stefana Tsveiga v semi tomakh [Moskva, 1963. Reprinted 1988], Vol. 1, No. 1, pp. 3-(54)\n\n\"Stefan Tsveĭg. Biograficheskaia spravka\" [A biographical sketch of Stefan Zweig's life and works] in Izbrannoe [Kiev, 1957], No. 26, pp. 635-(637",
       "sourceBlobId": 7,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -149258,6 +149294,11 @@
       },
       "datePublished": "1989",
       "timePeriod": "late-20c",
+      "locationCreated": {
+        "@id": "klawiter:place/Wien",
+        "@type": "schema:Place",
+        "name": "Wien"
+      },
       "inLanguage": "de",
       "languageName": "German",
       "categories": [
@@ -149275,6 +149316,10 @@
       "bibliographicCitation": "“Im Schatten des Terrors. Einige Texte von Stefan Zweig über Richard Strauss” in Richard Strauss-Blätter [Wien, Internationale Richard Strauss-Gesellschaft], No. 22 [1989], pp. 3-41",
       "sourceBlobId": 0,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -149756,6 +149801,11 @@
       },
       "datePublished": "1997",
       "timePeriod": "late-20c",
+      "locationCreated": {
+        "@id": "klawiter:place/Bonn",
+        "@type": "schema:Place",
+        "name": "Bonn"
+      },
       "inLanguage": "de",
       "languageName": "German",
       "categories": [
@@ -149773,6 +149823,10 @@
       "bibliographicCitation": "“Schachmatt in Brasilien. Vor 55 Jahren begingen Stefan und Lotte Zweig in Petrópolis Selbstmord” in Tópicos [Bonn, Deutsch-Brasilianische Gesellschaft. Lateinamerika-Zentrum], 36:1 [1997], pp. 42-46. Illustrated with photographs. An autograph facsimile of “Der Sechzigjährige dankt”, p. 44. Portuguese translation: “Xeque-Mate no Brasil. Stefan e Lotte cometeram suicídio há 55 anos em Petrópolis”, pp. 47-51. Illustrated with photographs",
       "sourceBlobId": 0,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -157524,6 +157578,11 @@
         2009
       ],
       "timePeriod": "contemporary",
+      "locationCreated": {
+        "@id": "klawiter:place/Binghamton%2C%20NY",
+        "@type": "schema:Place",
+        "name": "Binghamton, NY"
+      },
       "inLanguage": "de",
       "languageName": "German",
       "categories": [
@@ -157541,6 +157600,10 @@
       "bibliographicCitation": "“Stefan Zweig und das Dämonische” in Modern Austrian Literature [Binghamton, NY, et al.], 42:1 [2009], pp. 118-120. This is a review of Stefan Zweig und das Dämonische. Edited Mataž Birk and Thomas Eicher. 269p. Würzburg: Königshausen & Neumann Verlag, 2008",
       "sourceBlobId": 6,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -158732,6 +158795,11 @@
       },
       "datePublished": "1999",
       "timePeriod": "late-20c",
+      "locationCreated": {
+        "@id": "klawiter:place/Wiesbaden",
+        "@type": "schema:Place",
+        "name": "Wiesbaden"
+      },
       "inLanguage": "de",
       "languageName": "German",
       "categories": [
@@ -158749,6 +158817,10 @@
       "bibliographicCitation": "“Tradition für morgen. 100 Jahre Insel Verlag 1899-1999. Eine Ausstellung” in Zeitschrift für Buchkunst und Bibliophilie [Pirckheimer-Gesellschaft, Wiesbaden], No. 156 [April 1999], pp. 63-75. Zweig references, pp. 66, 67",
       "sourceBlobId": 0,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -159744,6 +159816,11 @@
         2002
       ],
       "timePeriod": "contemporary",
+      "locationCreated": {
+        "@id": "klawiter:place/Wien",
+        "@type": "schema:Place",
+        "name": "Wien"
+      },
       "allLocations": [
         "Wien",
         "Buenos Aires"
@@ -159765,6 +159842,10 @@
       "bibliographicCitation": "[1]. [1993]: Edition Atelier, Wien\n\nDer Mann von gestern und die Welt. Ein biographischer Roman um Stefan Zweig. 434p. [Atelier Praesent]. Alfredo Bauer’s “Nachwort”, pp. 431-434 \n\nA Spanish version had first appeared as: El hombre de ayer y el mundo. El trágico desarraigo de Stefan Zweig. 372p. Buenos Aires: Ediciones Colihue, 1990 \n\nReview of this volume: Armin A. Wallas. “Alfredo Bauers biographischer Roman über Stefan Zweig” in Mnemosyne. ZEIT-Schrift für Geisteswissenschaften [Klagenfurt], No. 20 [1996], pp. 49-51\n\n[2]. “Stefan Zweig und die Entwurzelung” in Zwischenwelt. Zeitschrift für Kultur des Exils und des Widerstands [Theodor Kramer Gesellschaft, Wien], 19:3 [December 2002], pp. 25-26\n\nSee also: [1]. Bruni Blum. “Stefan Zweigs Weg nach Brasilien”, p. 26. [2]. Hans Jörgen Gerlach. “‘Die letzte Partie” in Leben und Werk von Stefan Zweig. Gespräch mit Jeffrey Verlin”, pp. 27-28. [3]. Holger Naujoks. “Stefan Zweig in der DDR”, pp. 29-30",
       "sourceBlobId": 4,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -186186,6 +186267,11 @@
         2012
       ],
       "timePeriod": "contemporary",
+      "locationCreated": {
+        "@id": "klawiter:place/Bonn",
+        "@type": "schema:Place",
+        "name": "Bonn"
+      },
       "inLanguage": "de",
       "languageName": "German",
       "categories": [
@@ -186203,6 +186289,10 @@
       "bibliographicCitation": "“Marie Antoinette - Bericht über die Wiederentdeckung eines Werkmanuskripts Stefan Zweigs” in ProLibris [Bonn, Verband der Bibliotheken des Landes Nordrhein-Westfalen], 17:2 [July 2012], pp. 88-91. See: blog.ub.uni-bielefeld.de/?p=1423: \"Stefan Zweig: Marie Antoinette - Werkmanuskript aus der Autographensammlung der Universitätsbibliothek Bielefeld\", 6 July 1912",
       "sourceBlobId": 1,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -189931,6 +190021,11 @@
       },
       "datePublished": "2013",
       "timePeriod": "contemporary",
+      "locationCreated": {
+        "@id": "klawiter:place/Dunkirk%2C%20N.%20Y.",
+        "@type": "schema:Place",
+        "name": "Dunkirk, N. Y."
+      },
       "inLanguage": "en",
       "languageName": "English",
       "categories": [
@@ -189949,6 +190044,10 @@
       "bibliographicCitation": "[2013]\n\n\"Stefan Zweig and the peccadillo\" in The Observer [Dunkirk, N. Y.], 3 March 2013\n\n[2013]\n\n\"The world of yesterday: reading Stefan Zweig's autobiography\" in The Observer [Dunkirk, N. Y.], 10 March 2013",
       "sourceBlobId": 1,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -192069,6 +192168,11 @@
         2013
       ],
       "timePeriod": "contemporary",
+      "locationCreated": {
+        "@id": "klawiter:place/Paris",
+        "@type": "schema:Place",
+        "name": "Paris"
+      },
       "inLanguage": "fr",
       "languageName": "French",
       "categories": [
@@ -192086,6 +192190,10 @@
       "bibliographicCitation": "\"Pour und Zweig dépouillté\" in Le Magazine Littéraire [Paris}, No. 535 [September 2013], p. 20 [Contains a ca. 1925 photograph of Zweig]\n\n\"Protocoles compassionnels\" [Fasciné par les passions extrêmes et plaidant pour une libération des pulsions, l'écrivain ne sacrifie pas à son empathie la précision de son style, qui concilie l'enflammé et l'entomologique] in Le Magazine Littéraire [Paris], No. 531 [May 2013], No. 3, pp. 50-51 [Contains a ca. 1930 photograph of Stefan Zweig on the French Riviera]",
       "sourceBlobId": 1,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -217463,6 +217571,11 @@
       },
       "datePublished": "2014",
       "timePeriod": "contemporary",
+      "locationCreated": {
+        "@id": "klawiter:place/Wien",
+        "@type": "schema:Place",
+        "name": "Wien"
+      },
       "inLanguage": "de",
       "languageName": "German",
       "categories": [
@@ -217480,6 +217593,10 @@
       "bibliographicCitation": "\"Selbstverhängte Einzelhaft: Die Schachnovelle und ihre Vorgänger\" in Stefan Zweig - Abschied von Europa [Wien. 2014], No. 8, pp. 105-122. Notes, p. 292",
       "sourceBlobId": 6,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -234991,6 +235108,11 @@
         1988
       ],
       "timePeriod": "late-20c",
+      "locationCreated": {
+        "@id": "klawiter:place/Salzburg",
+        "@type": "schema:Place",
+        "name": "Salzburg"
+      },
       "inLanguage": "de",
       "languageName": "German",
       "categories": [
@@ -235008,6 +235130,10 @@
       "bibliographicCitation": "\"Drei unbekannte Briefe Stefan Zweigs an Karl Ramoser\" in Salzburg Archiv [Schriften des Vereines \"Freunde der Salzburger Geschichte\", Salzburg], No. 6 [1988], pp. 107-112. Stefan Zweig to Karl Ramoser, 21 August 1912, p. 109; 3 July 1913, pp. 109-110; 27 February 1914, p. 111",
       "sourceBlobId": 2,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -260020,6 +260146,11 @@
       },
       "datePublished": "2016",
       "timePeriod": "contemporary",
+      "locationCreated": {
+        "@id": "klawiter:place/San%20Diego%2C%20California",
+        "@type": "schema:Place",
+        "name": "San Diego, California"
+      },
       "inLanguage": "en",
       "languageName": "English",
       "categories": [
@@ -260037,6 +260168,10 @@
       "bibliographicCitation": "Sara Lemel. \"Uncovered letters shed light on Jewish Austrian writer Stefan Zweig\" in San Diego Jewish World [San Diego, California], 13 November 2016\n\nLetter to: Rosenkranz, Hans\n\nSee: http://www.sdjewishworld.com/2016/11/13/uncovered-letters-shed-light-on-jewish-austrian-writer-stefan-zweig",
       "sourceBlobId": 3,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -262266,6 +262401,11 @@
         2009
       ],
       "timePeriod": "contemporary",
+      "locationCreated": {
+        "@id": "klawiter:place/Ilford%2C%20Essex",
+        "@type": "schema:Place",
+        "name": "Ilford, Essex"
+      },
       "inLanguage": "en",
       "languageName": "English",
       "categories": [
@@ -262286,6 +262426,10 @@
       "bibliographicCitation": "[1]. \"Stefan Zweig's 'Chess Novella'. A New Approach to 'The Royal Game'\" in Kingpin. Chess Magazine [Ilford, Essex], Vol. 34 [Autumn 2001], pp. 20-24\n\nReprinted in:\n\n[2]. Festschrift für Egbert Meissenburg. Schachforschungen. Edited by Siegfried Schönle. 875p. Illustrated. Vindobona [Wien]: Refordis Verlag, 2008, pp. 596-604 [Rochadica Festschriften, 1. Unikatedition 1. Unikat, 14]. 2nd edition, 2009",
       "sourceBlobId": 3,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -263437,6 +263581,11 @@
       },
       "datePublished": "1982",
       "timePeriod": "late-20c",
+      "locationCreated": {
+        "@id": "klawiter:place/Stolberg%2C%20Rheinland",
+        "@type": "schema:Place",
+        "name": "Stolberg, Rheinland"
+      },
       "inLanguage": "de",
       "languageName": "German",
       "categories": [
@@ -263454,6 +263603,10 @@
       "bibliographicCitation": "\"Morgen, morgen wird sich alles wenden\" in Die Waage [Stolberg, Rheinland], 21:4 [October/December 1982], pp. 163-168. Contains a summary of \"Schachnovelle\", pp. 166-167",
       "sourceBlobId": 3,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -265935,6 +266088,11 @@
         2017
       ],
       "timePeriod": "contemporary",
+      "locationCreated": {
+        "@id": "klawiter:place/Z%C3%BCrich",
+        "@type": "schema:Place",
+        "name": "Zürich"
+      },
       "allLocations": [
         "Zürich",
         "Salzburg"
@@ -265967,6 +266125,10 @@
       "bibliographicCitation": "[I].\"Bücherschau (arabische Judaika) - mit Anmerkungen zur arabischen Stefan-Zweig-Rezeption\" in Judaica. Beiträge zum Verstehen des Judentums [Zürich: Zürcher Institut für Interreligiösen Dialog (ZIID)], 72:2 [June 2016], pp. 302-328\n\nContents:\n\nGeschichte / Kulturgeschichte, pp. 302-303\nReligion (Religions-)Philosophie / Theologie, pp. 303-306\nBibel und Bibelauslegung, p. 306\nJuden, Christen, Muslime / Gespräch zwischen den Religionen, pp. 306-315\nHalacha / Recht, pp. 315-316\nSprache und Literatur / Theater / Medien, pp. 316-323, 15 Stefan Zweig references, pp. 318-323\nJudische Mystik und Magie, p. 323\nAntisemitismus und Holocaustforschung, pp.323-324\nBiographien / Autobiographien, pp. 324-328. 2 Stefan Zweig references, p. 328\n\n[II]. \"Zur arabischen Stefan-Zweig-Rezeption\" in Zweigheft 17 [Stefan Zweig Zentrum, Salzburg], No. 17 [July 2017], pp. 29-36\n\nPublished online: http://www.stefan-zweig-centre-salzburg.at/pdf/zweigheft/zweigheft_17.pdf",
       "sourceBlobId": 3,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -266309,6 +266471,11 @@
       },
       "datePublished": "2017",
       "timePeriod": "contemporary",
+      "locationCreated": {
+        "@id": "klawiter:place/New%20York",
+        "@type": "schema:Place",
+        "name": "New York"
+      },
       "inLanguage": "en",
       "languageName": "English",
       "categories": [
@@ -266326,6 +266493,10 @@
       "bibliographicCitation": "\"Found: Hannah Arendt's Library Card\" in Forward [The Forward Association, New York], 11 January 2017. See: http://forward.com/culture/359402/found-Hannah-arendts-library-card\n\n[\"Hannah Arendt's library card was recently found in the French National Library's archives, along with the library cards of writers Stefan Zweig and Marguerite Yourcenar...\"]",
       "sourceBlobId": 3,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -269501,6 +269672,11 @@
       },
       "datePublished": "2015",
       "timePeriod": "contemporary",
+      "locationCreated": {
+        "@id": "klawiter:place/Amsterdam",
+        "@type": "schema:Place",
+        "name": "Amsterdam"
+      },
       "inLanguage": "en",
       "languageName": "English",
       "categories": [
@@ -269518,6 +269694,10 @@
       "bibliographicCitation": "\"Stefan Zweig as a Biographer of Verhaeren, Rolland and Erasmus\" in The European Journal of Life Writing [Vrije Universitet, Amsterdam], Vol. IV [June 2015], pp. (1)-29. \"The European Journal of Life Writing\" is a serial publication / online-resource. See: http://ejlw.eu/issue/archive",
       "sourceBlobId": 3,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -274704,6 +274884,11 @@
       },
       "datePublished": "2017",
       "timePeriod": "contemporary",
+      "locationCreated": {
+        "@id": "klawiter:place/Nicosia%2C%20Cyprus",
+        "@type": "schema:Place",
+        "name": "Nicosia, Cyprus"
+      },
       "inLanguage": "en",
       "languageName": "English",
       "categories": [
@@ -274721,6 +274906,10 @@
       "bibliographicCitation": "\"Take your pick of plays in Nicosia\" in Cyprus Mail [Nicosia, Cyprus], 27 March 2017. Contains a discussion of Stefan Zweig's Chess Story [Schachnovelle] and notes that the Greek version of the story will be performed as a theatrical adaptation from 26 March until 10 April in the Engomio Cutural Centre, Nicosia. See: http://Cyprus-mail.com/2017/03/25/take-pick-plays-Nicosia/",
       "sourceBlobId": 3,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -282637,6 +282826,11 @@
       },
       "datePublished": "2017",
       "timePeriod": "contemporary",
+      "locationCreated": {
+        "@id": "klawiter:place/Washington%2C%20D.C.",
+        "@type": "schema:Place",
+        "name": "Washington, D.C."
+      },
       "inLanguage": "en",
       "languageName": "English",
       "categories": [
@@ -282654,6 +282848,10 @@
       "bibliographicCitation": "\"Stefan Zweig's Ordeal. The Austrian writer personified Europe's descent into chaos\" in The American Conservative [Editorial Offices: Washington, D.C.], 16:3 [May/June 2017], pp. 39-42",
       "sourceBlobId": 3,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -289717,6 +289915,11 @@
       },
       "datePublished": "2017",
       "timePeriod": "contemporary",
+      "locationCreated": {
+        "@id": "klawiter:place/Dublin%2C%20Ireland",
+        "@type": "schema:Place",
+        "name": "Dublin, Ireland"
+      },
       "inLanguage": "en",
       "languageName": "English",
       "categories": [
@@ -289734,6 +289937,10 @@
       "bibliographicCitation": "\"So Long, Farewell - An Irishman's Diary about Stefan Zweig, St Koloman, and the ups and downs of Austria\"in The Irish Times [Dublin, Ireland], 22 Julu 2017\n\nSee: https://www.irishtimes.com/opinion/so-long-farewell-an-irishman's-diary-about-stefan-zweig-st-koloman-and-the-ups-and-downs-of-austria-1.3162871",
       "sourceBlobId": 3,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -320717,6 +320924,11 @@
       },
       "datePublished": "2017",
       "timePeriod": "contemporary",
+      "locationCreated": {
+        "@id": "klawiter:place/London",
+        "@type": "schema:Place",
+        "name": "London"
+      },
       "inLanguage": "ar",
       "languageName": "Arabic",
       "categories": [
@@ -320734,6 +320946,10 @@
       "bibliographicCitation": "\"Kāzānūfā wa-Jūtah wa-mutʿat al-qirāʾah : Jūtah wa-Rūsū wa-man ilayhimā fī naẓar Zfāyj, nāshiʾūn wa-huwāt ṣighār, wa-mubtadiʾūn fī ʿālam al-ḥubb, kamā anna Kāzānūfā hāwin wa-mubtadiʾ fī ʿālam al-adab.\" [Casanova and Goethe and the Pleasure of Reading. In Zweig's View, Goethe, Rousseau and People like Them Are Juniors, Little Amateurs and Beginners in the World of Love, Just As Casanova Is an Amateur and Beginner in the World of Literature] in Mīdil Īst Ūnlāyn [Middle East Online], [London], 7 June 2017\n\nPublished online:\n\nhttp://middle-east-online.com/?id=250027\n\nThis is a review of \"Casanova\" in \"Drei Dichter ihres Lebens\". The reviewer does not indicate whether his review is based on an English or an Arabic translation",
       "sourceBlobId": 3,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -324093,6 +324309,11 @@
         2016
       ],
       "timePeriod": "contemporary",
+      "locationCreated": {
+        "@id": "klawiter:place/Bandung",
+        "@type": "schema:Place",
+        "name": "Bandung"
+      },
       "inLanguage": "id",
       "languageName": "Indonesian",
       "categories": [
@@ -324110,6 +324331,10 @@
       "bibliographicCitation": "\"Dari ranjang dingin sampai pisau Guillotine: resensi buku\" [From Cold Beds to the Blade of the Guillotine: Book Review] in Pustaka Preanger: Jl. Solontongan No. 20-D, Buahbatu – Bandung [The Preanger Library: Solontongan Rd. 20-D, Buahbatu, Bandung], 10 August 2016\n\nPublished online:\n\nhttps://pustakapreanger.com/2016/08/10/dari-ranjang-dingin-sampai-pisau-guillotine/\n\nThis is a review of the Indonesian translation:\n\nMarie Antoinette: wajah seorang wanita [Marie Antoinette. Bildnis eines mittleren Charakters]. Translated by Ali Audah from the English intermediate translation \"Marie Antoinette. The Portrait of an Average Woman\". 1st edition. 257p. Jakarta: Pustaka Jaya, 1986",
       "sourceBlobId": 3,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -329411,6 +329636,11 @@
         2017
       ],
       "timePeriod": "contemporary",
+      "locationCreated": {
+        "@id": "klawiter:place/Baghdad",
+        "@type": "schema:Place",
+        "name": "Baghdad"
+      },
       "inLanguage": "ar",
       "languageName": "Arabic",
       "categories": [
@@ -329428,6 +329658,10 @@
       "bibliographicCitation": "[1]. \"Al-ʿAmūd al-thāmin : kitāb uhdīhi ilā ʾl-Mālikī\" [The Eighth Column: A Book I Dedicate to al-Maliki] in Al-Madā [The Reach], [Baghdad], No. 2866 [14 August 2013], pp. ??\n\nInspired by the newly published Arabic translation ʿUnf al-diktātūriyyah [The Violence of Dictatorship] of Castellio gegen Calvin oder Ein Gewissen gegen die Gewalt, the Iraqi journalist criticizes the bigoted politics of the then Iraqi Prime Minister Nouri al-Maliki and advices him to read this overt criticism of dictatorship. Quoting an unnamed Arab news agency, the Iraqi author says that the Arabic translation of Castellio gegen Calvin oder Ein Gewissen gegen die Gewalt became the most widely read book among the occupiers of the Mīdān al-Taḥrīr, the Tahreer Square, in Cairo\n\nPublished online:\n\nhttp://alturl.com/676x5\n\n[2]. \"Istifhām wa-taʿajjub .. wa-mādhā baʿdu ? [Question and Exclamation Marks ... and What Thereafter?] in Shabakat al-akhbār al-kūrdiyyah [Kurdish News Network (KNN)] [Slêmanî, Iraqi Kurdistan], 16 September 2015\n\nInspired by the Arabic translation ʿUnf al-diktātūriyyah [The Violence of Dictatorship] of Castellio gegen Calvin oder Ein Gewissen gegen die Gewalt, the author warns about the devastation political fanaticism might bring on contemporary Iraq\n\nPublished online:\n\nhttp://www.knnc.net/ar/articleprintpage-9536-181#.WkOmmrgtC2B\n\n[3]. \"Al-ʿAmūd al-thāmin : ʿan raqṣat Muwaffaq al-Rubayʿī biʾ\"l-bayragh\" [The Eighth Column: on Muwaffaq al-Rubayʿī's Dance with the \"Banner\"] in ʿIrāqiyyūn : wikālat anbāʾ [Iraqyoon Press / Iraqis. News Agency] [Baghdad?], 10 August 2017\n\nThe author compares the present political situation in Iraq with the political intolerance of Fascism, the rise of which - according to the Iraqi author - found its most accurate account in Stefan Zweig's autobiography Die Welt von Gestern. Erinnerungen eines Europäers\n\nPublished online:\n\nhttp://alturl.com/6bpo6",
       "sourceBlobId": 3,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -331369,6 +331603,11 @@
       },
       "datePublished": "2014",
       "timePeriod": "contemporary",
+      "locationCreated": {
+        "@id": "klawiter:place/Jember%2C%20East%20Java",
+        "@type": "schema:Place",
+        "name": "Jember, East Java"
+      },
       "inLanguage": "id",
       "languageName": "Indonesian",
       "categories": [
@@ -331386,6 +331625,10 @@
       "bibliographicCitation": "\"Review: The Grand Budapest Hotel\" in Hakiki Hems: Cine[go]Blog! [Jember, East Java], 9 June 2014 \n\nThe blog \"Cine[go]Blog!\" by the Indonesian blogger Hakiki Hems is dedicated to international film reviews\n\nPublished online:\n\nhttp://hakiki21.blogspot.de/2014/06/review-grand-budapest-hotel.html\n\nThis is a review of the British-German dramatic-comedy film The Grand Budapest Hotel [2014], written and directed by Wes Anderson, and based on several of Stefan Zweig's works",
       "sourceBlobId": 3,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -332264,6 +332507,11 @@
       },
       "datePublished": "2013",
       "timePeriod": "contemporary",
+      "locationCreated": {
+        "@id": "klawiter:place/Cairo",
+        "@type": "schema:Place",
+        "name": "Cairo"
+      },
       "allLocations": [
         "Cairo",
         "Beirut"
@@ -332285,6 +332533,10 @@
       "bibliographicCitation": "\"Risālat Zfāygh fī ʿUnf al-diktātūriyyah: Lā taḥzin ʿazīzī Kāstīliyū, fa-qad intaṣarta\" [Zweig's Message in \"The Violence of Dictatorship\": \"Don't Be Sad, My Dear Castellio, For It Is You Who Has Won\"] in Al-Ahrām [The Pyramids], [Cairo], Vol. 137, No. 46.164 [28 April 2013], pp. ??\n\nPublished online:\n\nhttp://www.ahram.org.eg/NewsQ/206906.aspx\n\nThis is a review of the Arabic translation:\n\nʿUnf al-diktātūriyyah [The Violence of Dictatorship, i.e. Castellio gegen Calvin oder ein Gewissen gegen die Gewalt]. Translated by Fāris Yūwākīm [Fares Youakim]. 223p. 1st edition. Beirut: Dār al-Furāt li-l-Nashr waʾl-Tawzīʿ, 2013",
       "sourceBlobId": 3,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -332332,6 +332584,11 @@
       },
       "datePublished": "2015",
       "timePeriod": "contemporary",
+      "locationCreated": {
+        "@id": "klawiter:place/Salatiga%2C%20Central%20Java",
+        "@type": "schema:Place",
+        "name": "Salatiga, Central Java"
+      },
       "inLanguage": "id",
       "languageName": "Indonesian",
       "categories": [
@@ -332349,6 +332606,10 @@
       "bibliographicCitation": "\"The Grand Budapest Hotel, film komedi paling berwarna dan fresh [review dan analisis]\" [The Grand Budapest Hotel: a Most Colourful and Fresh Film Comedy (Review and Analysis)] in Much Epic: Review Blog [Salatiga, Central Java], 3 December 2015\n\nPublished online:\n\nhttp://www.muchepic-review.com/2015/11/the-grand-budapest-hotel-review-dan_29.html\n\nThis is a review of the British-German dramatic-comedy film \"The Grand Budapest Hotel\" [2014], written and directed by Wes Anderson, and based on several of Stefan Zweig's works",
       "sourceBlobId": 3,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -336061,6 +336322,11 @@
         2013
       ],
       "timePeriod": "contemporary",
+      "locationCreated": {
+        "@id": "klawiter:place/Oleiros%2C%20A%20Coru%C3%B1a",
+        "@type": "schema:Place",
+        "name": "Oleiros, A Coruña"
+      },
       "inLanguage": "gl",
       "languageName": "Galician",
       "categories": [
@@ -336078,6 +336344,10 @@
       "bibliographicCitation": "\"El mundo de ayer. Memorias de un europeo. Stefan Zweig\" in Miraflores Oleiros [pseudonym]: Biblioteca Miraflores [Miraflores Library] [Oleiros, A Coruña], 30 May 2013\n\nBiblioteca Miraflores [Miraflores Library] is a blog published by the highschool \"Instituto de Educación Secundaria Ies Miraflores\" in Oleiros in the North-West Spanish province of La Coruña (\"A Coruña\" in Galician)\n\nPublished online:\n\nhttp://bibliotecaiesmiraflores.blogspot.de/2013/05/el-mundo-de-ayer-memorias-de-un-europeo.html\n\nThis is a review in Galician of the Spanish translation\n\nEl Mundo de ayer. Memorias de un Europeo [Die Welt von Gestern. Erinnerungen eines Europäers]. Translated by J. Fontcuberta and A. Orzeszek. Barcelona: Acantilado / Quaderns Crema, 2001. 17th reprint 2013",
       "sourceBlobId": 3,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -355947,6 +356217,11 @@
       },
       "datePublished": "2017",
       "timePeriod": "contemporary",
+      "locationCreated": {
+        "@id": "klawiter:place/Kafr%20El%20Sheikh%2C%20Egypt",
+        "@type": "schema:Place",
+        "name": "Kafr El Sheikh, Egypt"
+      },
       "inLanguage": "ar",
       "languageName": "Arabic",
       "categories": [
@@ -355964,6 +356239,10 @@
       "bibliographicCitation": "\"Battānah Niyūz - jadīd Dār al-Khān.. thalāth tarjamāt li-Amānī Lāzār\" [Battana News - New Publications by Dār al-Khān: Three Translations by Amānī Lāzār], in: Battānah [Battana] [Kafr El Sheikh, Egypt], 17 October 2017\n\nPublished online:\n\nhttp://www.battana.org/news-details.aspx?Q=30764&C=1\n\nThis is an announcement of the recent translation of two of Stefan Zweig's novellas, \"Brief einer Unbekannten\" and \"Phantastische Nacht\", by the Syrian translator Amānī Lāzār. The translation of \"Brief einer Unbekannten\" is the latest of several Arabic retranslations this novella has seen during the last decades. Both translations are published by a newcomer in the Arabic publishing field, the Kuwaiti publishing house Dār al-Khān:\n\n[1]. \"Risālah min imraʾah majhūlah\" [Brief einer Unbekannten]. Translated by Amānī Lāzār. Edited by Muḥammad Sālim. Kuwait: Dār al-Khān li-l-Tarjamah waʾl-Nashr, 2017\n\n[2]. \"Laylah sāḥirah\" [Phantastische Nacht. Erzählungen]. Translated by Amānī Lāzār. Edited by Muḥammad Sālim. Kuwait: Dār al-Khān li-l-Tarjamah waʾl-Nashr, 2017",
       "sourceBlobId": 4,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -373061,6 +373340,11 @@
       },
       "datePublished": "1968",
       "timePeriod": "post-wwii",
+      "locationCreated": {
+        "@id": "klawiter:place/Praha",
+        "@type": "schema:Place",
+        "name": "Praha"
+      },
       "inLanguage": "cs",
       "languageName": "Czech",
       "categories": [
@@ -373078,6 +373362,10 @@
       "bibliographicCitation": "\"Doslov\" [Afterword] in Novely [Vol. 1 of Z díla Stefana Zweiga] [Praha 1968], No. 9, pp. 363-(370). This afterword was printed only in the 1st edition [1968] of this volume",
       "sourceBlobId": 4,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -423892,6 +424180,11 @@
       },
       "datePublished": "2018",
       "timePeriod": "contemporary",
+      "locationCreated": {
+        "@id": "klawiter:place/Washington%2C%20D.%20C.",
+        "@type": "schema:Place",
+        "name": "Washington, D. C."
+      },
       "inLanguage": "en",
       "languageName": "English",
       "categories": [
@@ -423909,6 +424202,10 @@
       "bibliographicCitation": "\"(To Err Is Human) To Predict, Not So Divine\" [Our predictions about politics and world affairs rarely seem to work out - but there are good reasons to keep trying] in \"The American Interest [Washington, D. C.],29 December 2018. Refers to Stefan Zweig's biography The World of Yesterday and his relationship with Karl Haushofer before Haushofer became a friend of Adolf Hitler. See: https://www.the-american-interest.com/2018/12/29/to=predict-not-so-divine",
       "sourceBlobId": 4,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -449112,6 +449409,11 @@
       },
       "datePublished": "1976",
       "timePeriod": "post-wwii",
+      "locationCreated": {
+        "@id": "klawiter:place/Baltimore%2C%20MD",
+        "@type": "schema:Place",
+        "name": "Baltimore, MD"
+      },
       "inLanguage": "en",
       "languageName": "English",
       "categories": [
@@ -449129,6 +449431,10 @@
       "bibliographicCitation": "\"Sigmund Freud and Romain Rolland: The Terrestrial Animal and His Great Oceanic Friend\" in American Imago [John Hopkins University Press, Baltimore, MD], 33:1 George B. Wilbur 1887-1976 [Spring, 1976], pp. 1-59. Stefan Zweig references, pp. 3; 5; 7 & note 10; 8 & note 11; 8-9; 14 & notes 25, 26; 15-16 & note 29; 17 & note 33; 35 & note 73; 42 & note 86; 50 & note 117; 57 & notes 120, 121, 122; 58 & note 124; 59 & note 128",
       "sourceBlobId": 5,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -450577,6 +450883,11 @@
       },
       "datePublished": "1938",
       "timePeriod": "lifetime",
+      "locationCreated": {
+        "@id": "klawiter:place/Muka%C4%8Devo%2C%20Ukraine",
+        "@type": "schema:Place",
+        "name": "Mukačevo, Ukraine"
+      },
       "inLanguage": "de",
       "languageName": "German",
       "categories": [
@@ -450594,6 +450905,10 @@
       "bibliographicCitation": "\"Stefan Zweig und Theodor Herzel\" in Jüdische Revue [Mukačevo, Ukraine], 3:1 [January 1938], pp. 52-54",
       "sourceBlobId": 5,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"
@@ -508761,6 +509076,11 @@
       },
       "datePublished": "1998",
       "timePeriod": "late-20c",
+      "locationCreated": {
+        "@id": "klawiter:place/Nanterre",
+        "@type": "schema:Place",
+        "name": "Nanterre"
+      },
       "inLanguage": "fr",
       "languageName": "French",
       "categories": [
@@ -508778,6 +509098,10 @@
       "bibliographicCitation": "\"Souvenirs d'une Européenne: \"Clarissa\"\" in Bulletin de l'Association Stefan Zweig [Nanterre. Septembre-October 1998], No. 23/251, pp. 18-30",
       "sourceBlobId": 7,
       "fieldProvenance": [
+        {
+          "provenanceField": "location",
+          "provenanceClass": "regex"
+        },
         {
           "provenanceField": "title",
           "provenanceClass": "regex"

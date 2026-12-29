@@ -27,8 +27,8 @@
       "percentage": 43.0
     },
     "locationCreated": {
-      "count": 4035,
-      "percentage": 84.8
+      "count": 4071,
+      "percentage": 85.6
     },
     "inLanguage": {
       "count": 4560,
@@ -294,6 +294,14 @@
         "publisher": "43.0% -> 43.0% (2045 -> 2048): pages 261, 3262 and 6225, imprints of first statements",
         "locationCreated": "82.0% -> 84.8% (3902 -> 4035): the place of the first citation, also one no other page attests",
         "translator": "34.6% -> 34.5% (1645 -> 1641): translators of reviewed books are left out"
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "evidence": "tests/test_volume_and_town.py",
+      "reason": "The town in the bracket behind a volume or journal is read beside a body, a region or a date. No value of another field changed. An LLM agent read every new value against its entry.",
+      "fieldCoverage": {
+        "locationCreated": "84.8% -> 85.6% (4035 -> 4071): forms such as '[Dunkirk, N. Y.]' and '[Pirckheimer-Gesellschaft, Wiesbaden]'"
       }
     }
   ]

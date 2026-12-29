@@ -128,7 +128,6 @@
   },
   "307": {
    "detectable": {
-    "location": "Frankfurt am Main",
     "translator": "Dimitūr Stoevski"
    }
   },
@@ -200,11 +199,6 @@
    "detectable": {
     "publisher": "Verlag des Gesamtverbandes schaffender Künstler Österreichs",
     "translator": "Ramon Monton"
-   }
-  },
-  "438": {
-   "detectable": {
-    "location": "Rijeka"
    }
   },
   "679": {
@@ -387,7 +381,6 @@
   },
   "1905": {
    "detectable": {
-    "location": "Moskva",
     "translator": "R. Gal'perina"
    }
   },
@@ -430,8 +423,7 @@
   },
   "1998": {
    "detectable": {
-    "publisher": "Internationale Richard Strauss-Gesellschaft",
-    "location": "Wien"
+    "publisher": "Internationale Richard Strauss-Gesellschaft"
    }
   },
   "2000": {
@@ -447,11 +439,6 @@
   "2003": {
    "detectable": {
     "publisher": "Edition Büchergilde"
-   }
-  },
-  "2004": {
-   "detectable": {
-    "location": "Bonn"
    }
   },
   "2011": {
@@ -521,8 +508,7 @@
   },
   "2115": {
    "detectable": {
-    "publisher": "Jahre Insel Verlag",
-    "location": "Wiesbaden"
+    "publisher": "Jahre Insel Verlag"
    }
   },
   "2122": {
@@ -533,11 +519,6 @@
   "2124": {
    "detectable": {
     "publisher": "S. Fischer Verlag"
-   }
-  },
-  "2128": {
-   "detectable": {
-    "location": "Wien"
    }
   },
   "2131": {
@@ -836,11 +817,6 @@
     "translator": "Anthea Bell"
    }
   },
-  "2459": {
-   "detectable": {
-    "location": "Bonn"
-   }
-  },
   "2462": {
    "detectable": {
     "publisher": "Bermann-Fischer Verlag"
@@ -860,11 +836,6 @@
   "2518": {
    "detectable": {
     "translator": "Erwin Rieger"
-   }
-  },
-  "2541": {
-   "detectable": {
-    "location": "Paris"
    }
   },
   "2548": {
@@ -1022,11 +993,6 @@
     "publisher": "The New York Review of Books"
    }
   },
-  "2948": {
-   "detectable": {
-    "location": "Wien"
-   }
-  },
   "2973": {
    "detectable": {
     "publisher": "Tor",
@@ -1104,11 +1070,6 @@
   "3197": {
    "detectable": {
     "publisher": "Auction 460"
-   }
-  },
-  "3223": {
-   "detectable": {
-    "location": "Salzburg"
    }
   },
   "3224": {
@@ -1216,8 +1177,7 @@
   },
   "3691": {
    "detectable": {
-    "publisher": "Refordis Verlag",
-    "location": "Wien"
+    "publisher": "Refordis Verlag"
    }
   },
   "3708": {
@@ -1245,23 +1205,12 @@
   },
   "3751": {
    "detectable": {
-    "publisher": "Zürcher Institut für Interreligiösen Dialog",
-    "location": "Zürich"
-   }
-  },
-  "3759": {
-   "detectable": {
-    "location": "New York"
+    "publisher": "Zürcher Institut für Interreligiösen Dialog"
    }
   },
   "3806": {
    "detectable": {
     "location": "Wien"
-   }
-  },
-  "3816": {
-   "detectable": {
-    "location": "Amsterdam"
    }
   },
   "3817": {
@@ -1507,11 +1456,6 @@
     "translator": "Anthea Bell and B. W. Huebsch"
    }
   },
-  "4707": {
-   "detectable": {
-    "location": "London"
-   }
-  },
   "4718": {
    "detectable": {
     "publisher": "New York Review of Books",
@@ -1557,7 +1501,6 @@
   },
   "4765": {
    "detectable": {
-    "location": "Jakarta",
     "translator": "Ali Audah"
    }
   },
@@ -1600,8 +1543,7 @@
   },
   "4859": {
    "detectable": {
-    "publisher": "Iraqyoon Press",
-    "location": "Cairo"
+    "publisher": "Iraqyoon Press"
    }
   },
   "4860": {
@@ -1634,11 +1576,6 @@
     "location": "Budapest"
    }
   },
-  "4887": {
-   "detectable": {
-    "location": "Budapest"
-   }
-  },
   "4888": {
    "detectable": {
     "translator": "Fāris Yūwākīm"
@@ -1646,13 +1583,7 @@
   },
   "4899": {
    "detectable": {
-    "location": "Cairo",
     "translator": "Fāris Yūwākīm"
-   }
-  },
-  "4900": {
-   "detectable": {
-    "location": "Budapest"
    }
   },
   "4903": {
@@ -1701,7 +1632,6 @@
   },
   "4955": {
    "detectable": {
-    "location": "Barcelona",
     "translator": "J. Fontcuberta and A. Orzeszek"
    }
   },
@@ -1779,7 +1709,6 @@
   },
   "5252": {
    "detectable": {
-    "location": "Kuwait",
     "translator": "Amānī Lāzār"
    }
   },
@@ -1802,11 +1731,6 @@
    "notInSource": [
     "location"
    ]
-  },
-  "5508": {
-   "detectable": {
-    "location": "Praha"
-   }
   },
   "5624": {
    "detectable": {
@@ -2035,8 +1959,7 @@
   },
   "6701": {
    "detectable": {
-    "publisher": "John Hopkins University Press",
-    "location": "Spring"
+    "publisher": "John Hopkins University Press"
    }
   },
   "6706": {

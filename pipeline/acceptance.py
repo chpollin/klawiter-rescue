@@ -43,6 +43,7 @@ import tei_delivery
 import tei_mutations
 from lib.publications import (
     cited_container,
+    container_town,
     numbering_units,
     only_refers,
     record_credits,
@@ -433,10 +434,16 @@ def _expected_structs(
                     mainLang=str(rec["languageCode"]),
                 )
             )
-        for tag, field in (("pubPlace", "location"), ("publisher", "publisher")):
-            if rec.get(field):
-                vals.append(flat(tag, field, str(rec[field])))
-        if rec.get("year"):
+        refers = only_refers(entry)
+        if rec.get("location") and not refers:
+            vals.append(flat("pubPlace", "location", str(rec["location"])))
+        elif town := container_town(entry, host):
+            name = " ".join(entry[slice(*town)].split())
+            ref = _expected_auth_ref("pubPlace", name, "not-reviewed", auth, page)
+            vals.append(cited("pubPlace", *town, **({"ref": ref} if ref else {})))
+        if rec.get("publisher"):
+            vals.append(flat("publisher", "publisher", str(rec["publisher"])))
+        if rec.get("year") and not refers:
             shown, d_attrs, passage = export_tei.date_value(
                 entry, evid.get("year", []), rec["year"], str(rec["year"])
             )
@@ -479,7 +486,7 @@ def _expected_structs(
                     ev,
                 )
             )
-        if only_refers(entry):
+        if refers:
             flag = {"type": "reviewFlag", "subtype": "only-reference"}
             text = export_tei.REFERENCE_NOTE
             vals.append(_value("note", text, "regex", "not-reviewed", [], **flag))

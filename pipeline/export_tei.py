@@ -61,6 +61,7 @@ from pathlib import Path
 
 from lib.publications import (
     cited_container,
+    container_town,
     numbering_units,
     only_refers,
     record_credits,
@@ -1069,7 +1070,7 @@ def _publication_from_record(
 
     def scope(tag, start, end, parent=None, **attrs):
         text = " ".join(vals.src.text[start:end].split())
-        if tag == "persName":
+        if tag in ("persName", "pubPlace"):
             if ref := _authority_ref(
                 tag, text, "not-reviewed", auth, rec["sourcePageId"]
             ):
@@ -1078,6 +1079,8 @@ def _publication_from_record(
         parent = monogr if parent is None else parent
         vals.put(parent, tag, text, "regex", "not-reviewed", ev, **attrs)
 
+    # Place and year behind "See:" are those of the page referred to (page 6791).
+    refers = only_refers(vals.src.text)
     own = _el(struct, "analytic") if container else None
     monogr = _el(struct, "monogr")
     if own is None:
@@ -1108,11 +1111,13 @@ def _publication_from_record(
             mainLang=rec["languageCode"],
         )
     imprint = _el(monogr, "imprint")
-    if rec.get("location"):
+    if rec.get("location") and not refers:
         put(imprint, "pubPlace", "location", rec["location"])
+    elif town := container_town(vals.src.text, container):
+        scope("pubPlace", *town, parent=imprint)
     if rec.get("publisher"):
         put(imprint, "publisher", "publisher", rec["publisher"])
-    if rec.get("year"):
+    if rec.get("year") and not refers:
         shown, date_attrs, passage = date_value(
             vals.src.text, evid.get("year", []), rec["year"], str(rec["year"])
         )
@@ -1152,7 +1157,7 @@ def _publication_from_record(
             states.get("contentItems", "not-reviewed"),
             ev,
         )
-    if only_refers(vals.src.text):
+    if refers:
         _el(
             struct,
             "note",
@@ -1203,6 +1208,24 @@ def _author_link(parent: ET.Element, rec: dict, src: Source, person_id: str) -> 
         if cat in named:
             node.set("source", f"#{src.sid}-cat{i}")
             break
+
+
+def names_volume(
+    credit: Mapping, evidence: list[dict], part: Callable[[str], list[dict]]
+) -> bool:
+    """Whether a credit names the people of the volume and not those of the text.
+
+    It then stands behind the title of the volume and before the pages ("in Music
+    and Nazism. Edited by Michael H. Kater ..., pp. 269-291", page 1863). Behind
+    the pages the source credits the text. Without pages only an editor counts,
+    because a translator may be meant for either.
+    """
+    at = [e["textStart"] for e in evidence if "textStart" in e]
+    title = [e["textEnd"] for e in part("title") if "textEnd" in e]
+    if not at or not title or at[0] < title[0]:
+        return False
+    pages = [e["textStart"] for e in part("pages") if "textStart" in e]
+    return at[0] < pages[0] if pages else credit.get("role") == "editor"
 
 
 def _publications_from_layer(
@@ -1298,13 +1321,14 @@ def _publications_from_layer(
             else:
                 _el(monogr, "title")
         for credit in pub.get("credits") or []:
-            resp_stmt = _el(own, "respStmt")
-            _el(resp_stmt, "resp", credit.get("creditLabel") or credit.get("role", ""))
             ev = [
                 s
                 for s in spans.get("credits", [])
                 if s.get("part") == "name" and s.get("value") == credit.get("name")
             ]
+            of_volume = container and names_volume(credit, ev, part)
+            resp_stmt = _el(monogr if of_volume else own, "respStmt")
+            _el(resp_stmt, "resp", credit.get("creditLabel") or credit.get("role", ""))
             put(
                 resp_stmt,
                 "persName",

@@ -35,13 +35,13 @@
     },
     "location": {
       "total_entries": 4758,
-      "extracted": 4035,
-      "correct": 4020,
+      "extracted": 4071,
+      "correct": 4056,
       "correct_fallback": 0,
       "false_positive": 15,
-      "false_negative": 88,
+      "false_negative": 63,
       "rule_gap": 149,
-      "coverage": 84.8,
+      "coverage": 85.6,
       "precision": 99.6
     },
     "translator": {
@@ -235,11 +235,6 @@
         "detected_in_raw": "Prag"
       },
       {
-        "page_id": 307,
-        "title": "Geschichte in der Dämmerung (VIST)",
-        "detected_in_raw": "Frankfurt am Main"
-      },
-      {
         "page_id": 317,
         "title": "Die Mondscheingasse (VIST)",
         "detected_in_raw": "Stuttgart"
@@ -248,11 +243,6 @@
         "page_id": 321,
         "title": "Die spät bezahlte Schuld (VIST)",
         "detected_in_raw": "Wien"
-      },
-      {
-        "page_id": 438,
-        "title": "Novela o šahu",
-        "detected_in_raw": "Rijeka"
       },
       {
         "page_id": 843,
@@ -278,6 +268,16 @@
         "page_id": 1643,
         "title": "Touverey, Baptiste",
         "detected_in_raw": "Paris"
+      },
+      {
+        "page_id": 1646,
+        "title": "Yang, Li",
+        "detected_in_raw": "Wien"
+      },
+      {
+        "page_id": 1682,
+        "title": "Siegel, Rainer-Joachim",
+        "detected_in_raw": "Köln"
       }
     ],
     "translator": [
@@ -6461,9 +6461,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_false_negative": {
-          "detected_in_raw": "Frankfurt am Main",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "Berlin",
+          "in_raw": true,
+          "status": "correct"
         },
         "translator_false_negative": {
           "detected_in_raw": "Dimitūr Stoevski",
@@ -9467,9 +9468,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_false_negative": {
-          "detected_in_raw": "Rijeka",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "Beograd",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -31857,6 +31859,11 @@
           "extracted": 1977,
           "in_raw": true,
           "status": "correct"
+        },
+        "location": {
+          "extracted": "T'aipei",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -37851,9 +37858,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_false_negative": {
-          "detected_in_raw": "Moskva",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "Sofija",
+          "in_raw": true,
+          "status": "correct"
         },
         "translator_false_negative": {
           "detected_in_raw": "R. Gal'perina",
@@ -39610,9 +39618,10 @@
           "detected_in_raw": "Internationale Richard Strauss-Gesellschaft",
           "note": "publisher found in raw but not in output"
         },
-        "location_false_negative": {
-          "detected_in_raw": "Wien",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "Wien",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -39763,9 +39772,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_false_negative": {
-          "detected_in_raw": "Bonn",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "Bonn",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -41873,6 +41883,11 @@
         "publisher_false_negative": {
           "detected_in_raw": "Königshausen & Neumann Verlag",
           "note": "publisher found in raw but not in output"
+        },
+        "location": {
+          "extracted": "Binghamton, NY",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -42200,9 +42215,10 @@
           "detected_in_raw": "Jahre Insel Verlag",
           "note": "publisher found in raw but not in output"
         },
-        "location_false_negative": {
-          "detected_in_raw": "Wiesbaden",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "Wiesbaden",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -42508,9 +42524,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_false_negative": {
-          "detected_in_raw": "Wien",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "Wien",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -48669,9 +48686,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_false_negative": {
-          "detected_in_raw": "Bonn",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "Bonn",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -49636,6 +49654,11 @@
           "extracted": 2013,
           "in_raw": true,
           "status": "correct"
+        },
+        "location": {
+          "extracted": "Dunkirk, N. Y.",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -50284,9 +50307,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_false_negative": {
-          "detected_in_raw": "Paris",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "Paris",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -56224,9 +56248,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_false_negative": {
-          "detected_in_raw": "Wien",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "Wien",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -60608,9 +60633,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_false_negative": {
-          "detected_in_raw": "Salzburg",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "Salzburg",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -66834,6 +66860,11 @@
           "extracted": 2016,
           "in_raw": true,
           "status": "correct"
+        },
+        "location": {
+          "extracted": "San Diego, California",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -67473,9 +67504,10 @@
           "detected_in_raw": "Refordis Verlag",
           "note": "publisher found in raw but not in output"
         },
-        "location_false_negative": {
-          "detected_in_raw": "Wien",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "Ilford, Essex",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -67795,6 +67827,11 @@
         },
         "year": {
           "extracted": 1982,
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Stolberg, Rheinland",
           "in_raw": true,
           "status": "correct"
         }
@@ -68448,9 +68485,10 @@
           "detected_in_raw": "Zürcher Institut für Interreligiösen Dialog",
           "note": "publisher found in raw but not in output"
         },
-        "location_false_negative": {
-          "detected_in_raw": "Zürich",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "Zürich",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -68501,9 +68539,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_false_negative": {
-          "detected_in_raw": "New York",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "New York",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -69298,9 +69337,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_false_negative": {
-          "detected_in_raw": "Amsterdam",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "Amsterdam",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -70689,6 +70729,11 @@
         },
         "year": {
           "extracted": 2017,
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Nicosia, Cyprus",
           "in_raw": true,
           "status": "correct"
         }
@@ -72502,6 +72547,11 @@
         "publisher_false_negative": {
           "detected_in_raw": "Offices",
           "note": "publisher found in raw but not in output"
+        },
+        "location": {
+          "extracted": "Washington, D.C.",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -74268,6 +74318,11 @@
         },
         "year": {
           "extracted": 2017,
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Dublin, Ireland",
           "in_raw": true,
           "status": "correct"
         }
@@ -82675,9 +82730,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_false_negative": {
-          "detected_in_raw": "London",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "London",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -83589,9 +83645,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_false_negative": {
-          "detected_in_raw": "Jakarta",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "Bandung",
+          "in_raw": true,
+          "status": "correct"
         },
         "translator_false_negative": {
           "detected_in_raw": "Ali Audah",
@@ -85007,9 +85064,10 @@
           "detected_in_raw": "Iraqyoon Press",
           "note": "publisher found in raw but not in output"
         },
-        "location_false_negative": {
-          "detected_in_raw": "Cairo",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "Baghdad",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -85555,9 +85613,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_false_negative": {
-          "detected_in_raw": "Budapest",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "Jember, East Java",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -85813,9 +85872,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_false_negative": {
-          "detected_in_raw": "Cairo",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "Cairo",
+          "in_raw": true,
+          "status": "correct"
         },
         "translator_false_negative": {
           "detected_in_raw": "Fāris Yūwākīm",
@@ -85838,9 +85898,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_false_negative": {
-          "detected_in_raw": "Budapest",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "Salatiga, Central Java",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -86869,9 +86930,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_false_negative": {
-          "detected_in_raw": "Barcelona",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "Oleiros, A Coruña",
+          "in_raw": true,
+          "status": "correct"
         },
         "translator_false_negative": {
           "detected_in_raw": "J. Fontcuberta and A. Orzeszek",
@@ -92758,9 +92820,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_false_negative": {
-          "detected_in_raw": "Kuwait",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "Kafr El Sheikh, Egypt",
+          "in_raw": true,
+          "status": "correct"
         },
         "translator_false_negative": {
           "detected_in_raw": "Amānī Lāzār",
@@ -97255,9 +97318,10 @@
           "in_raw": true,
           "status": "correct"
         },
-        "location_false_negative": {
-          "detected_in_raw": "Praha",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "Praha",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -108997,6 +109061,11 @@
           "extracted": 2018,
           "in_raw": true,
           "status": "correct"
+        },
+        "location": {
+          "extracted": "Washington, D. C.",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -115264,9 +115333,10 @@
           "detected_in_raw": "John Hopkins University Press",
           "note": "publisher found in raw but not in output"
         },
-        "location_false_negative": {
-          "detected_in_raw": "Spring",
-          "note": "location found in raw but not in output"
+        "location": {
+          "extracted": "Baltimore, MD",
+          "in_raw": true,
+          "status": "correct"
         }
       }
     },
@@ -115706,6 +115776,11 @@
         },
         "year": {
           "extracted": 1938,
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Mukačevo, Ukraine",
           "in_raw": true,
           "status": "correct"
         }
@@ -128451,6 +128526,11 @@
         },
         "year": {
           "extracted": 1998,
+          "in_raw": true,
+          "status": "correct"
+        },
+        "location": {
+          "extracted": "Nanterre",
           "in_raw": true,
           "status": "correct"
         }

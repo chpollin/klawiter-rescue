@@ -1,28 +1,28 @@
 {
   "measuredOn": "2026-12-29",
-  "note": "Committed TEI source-text coverage baseline (updated 2026-12-29, when day and month of a date, the numbers of texts in volumes and further volumes and journals were recorded, after the editors, contributors and series of the same day). Covered text grows. The rest of such a line no longer holds the words that marked it as an editorial note and is counted under missed_contents_or_citations or unclassified_residual instead, so both rise although no text lost its record. Measures word-character coverage inside <standOff>/<quote> via @source segs and string-range pointers, not factual accuracy. Lowering coveredWordChars or raising missed_contents_or_citations / unclassified_residual fails tests/test_tei_coverage.py.",
+  "note": "Committed TEI source-text coverage baseline (updated 2026-12-29, when towns behind volumes and the volumes of texts under a header were read, after day and month of a date, the numbers of texts in volumes and further volumes and journals were recorded, after the editors, contributors and series of the same day). Covered text grows. The rest of such a line no longer holds the words that marked it as an editorial note and is counted under missed_contents_or_citations or unclassified_residual instead, so both rise although no text lost its record. Measures word-character coverage inside <standOff>/<quote> via @source segs and string-range pointers, not factual accuracy. Lowering coveredWordChars or raising missed_contents_or_citations / unclassified_residual fails tests/test_tei_coverage.py.",
   "totals": {
     "pages": 4758,
     "totalWordChars": 3926202,
-    "coveredWordChars": 1827780,
-    "uncoveredWordChars": 2098422,
-    "coveredPct": 46.55,
-    "uncoveredPct": 53.45
+    "coveredWordChars": 1834955,
+    "uncoveredWordChars": 2091247,
+    "coveredPct": 46.74,
+    "uncoveredPct": 53.26
   },
   "byPageKind": {
     "author-page": {
       "pages": 1191,
       "totalWordChars": 789548,
-      "coveredWordChars": 318165,
-      "uncoveredWordChars": 471383,
-      "coveredPct": 40.3
+      "coveredWordChars": 320595,
+      "uncoveredWordChars": 468953,
+      "coveredPct": 40.6
     },
     "edition-page": {
       "pages": 3044,
       "totalWordChars": 2377815,
-      "coveredWordChars": 1132081,
-      "uncoveredWordChars": 1245734,
-      "coveredPct": 47.61
+      "coveredWordChars": 1136171,
+      "uncoveredWordChars": 1241644,
+      "coveredPct": 47.78
     },
     "other": {
       "pages": 222,
@@ -34,101 +34,101 @@
     "undetermined": {
       "pages": 118,
       "totalWordChars": 86952,
-      "coveredWordChars": 35537,
-      "uncoveredWordChars": 51415,
-      "coveredPct": 40.87
+      "coveredWordChars": 35580,
+      "uncoveredWordChars": 51372,
+      "coveredPct": 40.92
     },
     "work-hub": {
       "pages": 183,
       "totalWordChars": 544874,
-      "coveredWordChars": 333428,
-      "uncoveredWordChars": 211446,
-      "coveredPct": 61.19
+      "coveredWordChars": 334040,
+      "uncoveredWordChars": 210834,
+      "coveredPct": 61.31
     }
   },
   "categories": {
     "exported_credit_labels": {
       "wordChars": 70948,
       "lines": 4192,
-      "pctOfUncovered": 3.38,
+      "pctOfUncovered": 3.39,
       "pctOfTotal": 1.81
     },
     "structural_headings_and_glue": {
-      "wordChars": 83254,
-      "lines": 19298,
-      "pctOfUncovered": 3.97,
+      "wordChars": 83352,
+      "lines": 19326,
+      "pctOfUncovered": 3.99,
       "pctOfTotal": 2.12
     },
     "author_page_unsegmented": {
-      "wordChars": 308377,
-      "lines": 3575,
-      "pctOfUncovered": 14.7,
-      "pctOfTotal": 7.85
+      "wordChars": 306466,
+      "lines": 3574,
+      "pctOfUncovered": 14.65,
+      "pctOfTotal": 7.81
     },
     "other_and_undetermined_pages": {
       "wordChars": 81111,
       "lines": 886,
-      "pctOfUncovered": 3.87,
+      "pctOfUncovered": 3.88,
       "pctOfTotal": 2.07
     },
     "reprint_and_impression_history": {
-      "wordChars": 280299,
+      "wordChars": 280169,
       "lines": 4716,
-      "pctOfUncovered": 13.36,
+      "pctOfUncovered": 13.4,
       "pctOfTotal": 7.14
     },
     "translations_section_remainder": {
-      "wordChars": 69554,
+      "wordChars": 69502,
       "lines": 1483,
-      "pctOfUncovered": 3.31,
+      "pctOfUncovered": 3.32,
       "pctOfTotal": 1.77
     },
     "secondary_lit_and_reviews": {
-      "wordChars": 210692,
-      "lines": 2329,
+      "wordChars": 210046,
+      "lines": 2322,
       "pctOfUncovered": 10.04,
-      "pctOfTotal": 5.37
+      "pctOfTotal": 5.35
     },
     "multivolume_subdivisions": {
       "wordChars": 24576,
       "lines": 380,
-      "pctOfUncovered": 1.17,
+      "pctOfUncovered": 1.18,
       "pctOfTotal": 0.63
     },
     "correspondence_and_letter_lists": {
       "wordChars": 64965,
       "lines": 899,
-      "pctOfUncovered": 3.1,
+      "pctOfUncovered": 3.11,
       "pctOfTotal": 1.65
     },
     "archival_and_auction_notes": {
       "wordChars": 22951,
       "lines": 130,
-      "pctOfUncovered": 1.09,
+      "pctOfUncovered": 1.1,
       "pctOfTotal": 0.58
     },
     "see_crossrefs": {
-      "wordChars": 40967,
+      "wordChars": 40971,
       "lines": 800,
-      "pctOfUncovered": 1.95,
+      "pctOfUncovered": 1.96,
       "pctOfTotal": 1.04
     },
     "editorial_and_physical_notes": {
-      "wordChars": 297084,
-      "lines": 4513,
-      "pctOfUncovered": 14.16,
-      "pctOfTotal": 7.57
+      "wordChars": 297891,
+      "lines": 4542,
+      "pctOfUncovered": 14.24,
+      "pctOfTotal": 7.59
     },
     "missed_contents_or_citations": {
-      "wordChars": 462857,
-      "lines": 6544,
-      "pctOfUncovered": 22.06,
-      "pctOfTotal": 11.79
+      "wordChars": 457533,
+      "lines": 6484,
+      "pctOfUncovered": 21.88,
+      "pctOfTotal": 11.65
     },
     "unclassified_residual": {
-      "wordChars": 80787,
-      "lines": 2538,
-      "pctOfUncovered": 3.85,
+      "wordChars": 80766,
+      "lines": 2549,
+      "pctOfUncovered": 3.86,
       "pctOfTotal": 2.06
     }
   },

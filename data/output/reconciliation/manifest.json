@@ -4,11 +4,11 @@
     "candidates.json": "a981f145ad7e581feeca39961175355c34ce57e6548bc341770d0397174fb161",
     "contested-claims.json": "cd1358a13695f10a408b76a167d054bacae6115c21af538e7bdbc24bed6cbc27",
     "decisions.json": "7d565b9c0e03bdf1599d817a1cc62f81bbd1a0f7a1bbb2479d71433e64a2cb0c",
-    "earl.jsonld": "70d84562cba2002ea7f1ae7442a5de36a7d4c8377c0f235ebb88360ad6d1bb62",
-    "provenance.jsonld": "7cf5becd4f32296b03248a6b697ad0bb350ebbe9634b2f341024f0b5dfacecc7",
+    "earl.jsonld": "7b692c4e2ef45d6f31cf93bb90b5ed4e9e07004c305b5806a9a44da931402707",
+    "provenance.jsonld": "c687044cd574f5825dde2306ae5a11cfd932ff814226380202d018f5f9e7b4a6",
     "publishable-links.json": "625c7ea9bb41e1ae31168d570c6100b51514825dace1f367894e15ed1fac2fd6",
     "review-queue.json": "78e4fa155a399994c7f53794134f644d3613dad26ae964a23fc262b4394547ac",
-    "validation-report.json": "9609af7e169d58d984a9f512f24bdbd60225a03b6d5e807ca12c90f92c5e071b"
+    "validation-report.json": "145c41e165be643a63dc84884e7ff2468cd45a8405e1a3d29bf8d538e21e9732"
   },
   "codeSha256": "85d5e25cdd9386505e861a387a06fcb0bf9cd9603d4af15abdb5c27ebdf7f7f0",
   "counts": {
@@ -37,7 +37,7 @@
     "path": "docs/data/reconciliation.json",
     "sha256": "889eedacddbb3774b0738d43299126e3db0a9c1fe0a81d08f056e6aaf301df08"
   },
-  "generatedAt": "2026-12-29T17:07:58.704308+00:00",
+  "generatedAt": "2026-12-29T18:12:11.070247+00:00",
   "inputs": {
     "agent-decisions": {
       "path": "data/reconciliation/agent-decisions.json",
@@ -49,7 +49,7 @@
     },
     "classified-source": {
       "path": "data/intermediate/04_classified.csv",
-      "sha256": "8e2c958f151276b3f8af8fe65963bc05b837ccbf01642c1a027b1ae3644e6579"
+      "sha256": "d48ccf3b4dc2161957b1ff64de4b613dc65898e3eb5d52746ad7e2b07cd36474"
     },
     "edition-modeling-decisions": {
       "path": "data/reconciliation/edition-modeling-decisions.json",
