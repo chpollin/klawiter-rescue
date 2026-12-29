@@ -68,6 +68,14 @@ Deferred (outside the Wiki-only delivery of 2026-12-18):
 
 Entries of 2026-12-25 and later stand singly, older ones are milestones. The full wording of the entries condensed on 2026-12-25 stands in the [Journal archive](journal-archive.md), the wording condensed on 2026-12-29 in Git.
 
+### 2026-12-29 Coordinates follow the decided place
+
+- Trigger: A session that drew a map from the data found Garden City, NY in Singapore.
+- Found: `docs/data/locations.json` kept the QID and the coordinates of the first automatic matcher where a later decision had corrected the QID. All 358 places whose decision names a QID were compared with the coordinates Wikidata states for it. Garden City, Mountain View, Vigo, Yanji, Beltershausen and Morsbach lay in another place, and Hvannasund and Laaber lay off although their QID is right. The other differences above 10 km are other centres of large cities, or small ones. The map of this website left the corrected places out and so showed none of them wrongly. A test demanded that places with the same matched QID lie together, which kept Yanji at Beijing.
+- Changed: The coordinates belong to the decided QID, `coordinatesFrom` names it where it differs from the matched one, and the map now draws these places. `wikidataId` stays the matched QID, because Gate 2 keeps it as the refused candidate. `Bloemfontein, Kaapstad (Capetown)`, which stood in California, has the position of the other spelling. Its two places keep it off the map.
+- Unchanged: the TEI file, which has no coordinates and whose links were right, and `docs/data/klawiter.json`.
+- Evidence: `data/provenance/location-coordinates-wikidata.json`, `tests/test_wikidata_locations.py`, which failed on the earlier file, and the rebuilt manifests of Gate 1 and Gate 2.
+
 ### 2026-12-29 Journal condensed, entries of 2026-03-29 to 2026-12-29
 
 - Trigger: The operator asked to curate and distil everything cleanly.

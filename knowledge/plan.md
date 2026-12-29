@@ -34,6 +34,7 @@ Open around the file:
 - The operator's judgement on the ten entries laid before them on 2026-12-28 (pages 212, 3, 1195, 5390, 1182, 2159, 3896, 4623, 3160, 4383). The records on 1195, 5390, 1182 and 4623 have since become contributions, and 3160 names two series.
 - Forms of a number the contribution rule does not read, such as `No. B 20` and `Nr. 289`, and a title of a container cut at a bracket (page 5604).
 - The links to the registers of Stefan Zweig Digital and the Wikidata links confirmed by a rule have been checked by no person. The 88 spellings the rule left undecided stay proposals.
+- Statements of the source that cannot be right. The Greek `Maria Stuart` of Gkovostē (`SZDKLA.2567.4`) carries the year 1900, although the book first appeared in 1935. The wiki writes `[1900]` here and `[1900s]` for the other undated Greek editions, those of this publisher included, so an `s` is presumably missing. It is the only Greek edition with this year. The record keeps what the source says until someone decides how such years are shown.
 
 ## Goal
 

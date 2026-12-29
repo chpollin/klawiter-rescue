@@ -126,6 +126,10 @@ AGENT_DECISIONS = os.path.join(
 
 # Wikidata-reconciled locations (produced by reconcile_locations.py)
 LOCATIONS_JSON = os.path.join(PROJECT_ROOT, "docs", "data", "locations.json")
+# Coordinates Wikidata states for every QID of the matcher and of the decisions.
+LOCATION_COORDINATES = os.path.join(
+    PROJECT_ROOT, "data", "provenance", "location-coordinates-wikidata.json"
+)
 
 # Year validation range
 MIN_VALID_YEAR = 1800

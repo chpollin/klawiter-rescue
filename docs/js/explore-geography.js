@@ -347,11 +347,12 @@ const ExploreGeography = {
   },
 
   /**
-   * Place names whose coordinates the map must not use. locations.json holds
-   * the coordinates of the matcher's QID; where a decision corrected that QID
-   * (Yanji, matched to Beijing), rejected it, or left the place under an open
-   * claim (Saint-Aignan), plotting them would state a place the review did
-   * not accept. Such a value stays in the list of places without a map
+   * Place names whose coordinates the map must not use. The coordinates in
+   * locations.json belong to coordinatesFrom, the QID of a decision that
+   * corrected the matcher, or else to the matcher's wikidataId. Where the
+   * current decision names another QID, rejected it, or left the place under
+   * an open claim (Saint-Aignan), plotting them would state a place the
+   * review did not accept. Such a value stays in the list of places without a map
    * position rather than receiving coordinates of its own. Without the
    * decision file nothing is known to be refused and the set stays empty.
    */
@@ -362,7 +363,7 @@ const ExploreGeography = {
       const decision = decisions[name] && decisions[name].decision;
       if (!decision) continue;
       if (decision.action === 'unresolved' || decision.action === 'reject'
-          || (decision.action === 'correct' && (!geo || geo.wikidataId !== decision.qid))) {
+          || (decision.action === 'correct' && (!geo || (geo.coordinatesFrom || geo.wikidataId) !== decision.qid))) {
         names.add(name);
       }
     }

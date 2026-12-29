@@ -15,11 +15,18 @@ Two-phase approach:
 Output: Updated locations.json with wikidataId, wikidataLabel, wikidataScore, countryQid.
 Also writes locations_reconciliation_log.json for manual review.
 
+wikidataId stays the QID of the matcher, because Gate 2 keeps it as the refused
+candidate. The coordinates follow the decision: where it corrected the QID,
+coordinatesFrom names the QID they belong to.
+
 Usage: python pipeline/reconcile_locations.py --i-am-refreezing
+       python pipeline/reconcile_locations.py --i-am-refreezing --coordinates-only
+The second form asks no service. It reads the versioned Wikidata coordinates.
 """
 
 import argparse
 import json
+import math
 import os
 import re
 import sys
@@ -31,6 +38,8 @@ import requests
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib.config import (  # noqa: E402
+    LOCATION_COORDINATES,
+    LOCATION_DECISIONS,
     LOCATION_RECONCILIATION_LOG,
     LOCATIONS_JSON,
     write_json,
@@ -49,6 +58,48 @@ SPARQL_URL = "https://query.wikidata.org/sparql"
 BATCH_SIZE = 20
 DELAY_S = 2.0
 MIN_SCORE = 70  # Minimum score for auto-accept
+# Large cities have several defensible centres; beyond this it is another place.
+MAX_DISTANCE_KM = 10
+
+
+def distance_km(a: dict, b: dict) -> float:
+    """Great-circle distance of two {lat, lng} points."""
+    lat1, lng1, lat2, lng2 = map(math.radians, (a["lat"], a["lng"], b["lat"], b["lng"]))
+    h = (
+        math.sin((lat2 - lat1) / 2) ** 2
+        + math.cos(lat1) * math.cos(lat2) * math.sin((lng2 - lng1) / 2) ** 2
+    )
+    return 12742 * math.asin(math.sqrt(h))
+
+
+def load_decisions() -> dict[str, dict]:
+    document = json.loads(Path(LOCATION_DECISIONS).read_text("utf-8"))
+    return {item["subject"]: item for item in document["decisions"]}
+
+
+def apply_coordinates(locations: dict, decisions: dict, places: dict) -> list[str]:
+    """Move every place to its decided QID and return the names that moved.
+
+    A place whose decision names no QID keeps its coordinates, and the map
+    leaves it out.
+    """
+    moved = []
+    for name, loc in locations.items():
+        decision = decisions.get(name)
+        matched = loc.get("wikidataId")
+        qid = decision.get("qid") if decision else matched
+        place = places.get(qid)
+        if not place:
+            continue
+        loc.pop("coordinatesFrom", None)
+        if matched and matched != qid:
+            loc["coordinatesFrom"] = qid
+            if place.get("countryQid"):
+                loc["countryQid"] = place["countryQid"]
+        if distance_km(loc, place) > MAX_DISTANCE_KM:
+            loc["lat"], loc["lng"] = place["lat"], place["lng"]
+            moved.append(name)
+    return moved
 
 
 def clean_name(name: str) -> list[str]:
@@ -176,6 +227,11 @@ def main():
             "Gate-2 input docs/data/locations.json with live Wikidata results."
         ),
     )
+    parser.add_argument(
+        "--coordinates-only",
+        action="store_true",
+        help="Keep the matches and only set the coordinates, without network.",
+    )
     args = parser.parse_args()
     if not args.i_am_refreezing:
         print(
@@ -189,6 +245,13 @@ def main():
 
     locations = json.loads(LOCATIONS_PATH.read_text("utf-8"))
     print(f"Loaded {len(locations)} locations.")
+    decisions = load_decisions()
+    if args.coordinates_only:
+        places = json.loads(Path(LOCATION_COORDINATES).read_text("utf-8"))["places"]
+        moved = apply_coordinates(locations, decisions, places)
+        write_json(str(LOCATIONS_PATH), locations, indent=2)
+        print(f"Moved {len(moved)}: {', '.join(moved)}")
+        return
     batch_failures = 0
 
     # Phase 1: Reconciliation API (multi-language)
@@ -283,7 +346,10 @@ def main():
 
     # Phase 2: SPARQL metadata for matched Q-IDs
     print("\nFetching SPARQL metadata...")
-    all_qids = list(set(m["wikidataId"] for m in matches.values()))
+    all_qids = list(
+        {m["wikidataId"] for m in matches.values()}
+        | {d["qid"] for d in decisions.values() if d.get("qid")}
+    )
     metadata = {}
     for i in range(0, len(all_qids), 50):
         batch = all_qids[i : i + 50]
@@ -298,7 +364,6 @@ def main():
     print(f"  Metadata for {len(metadata)}/{len(all_qids)} Q-IDs.")
 
     # Phase 3: Update locations.json
-    coord_updates = 0
     for key, match in matches.items():
         loc = locations[key]
         loc["wikidataId"] = match["wikidataId"]
@@ -308,14 +373,13 @@ def main():
         meta = metadata.get(match["wikidataId"], {})
         if meta.get("countryQid"):
             loc["countryQid"] = meta["countryQid"]
-        if meta.get("coord"):
-            wd_coord = meta["coord"]
-            dist = abs(loc["lat"] - wd_coord["lat"]) + abs(loc["lng"] - wd_coord["lng"])
-            if dist > 0.5:
-                print(f"  Coord update: {key} ({dist:.2f} deg delta)")
-                loc["lat"] = wd_coord["lat"]
-                loc["lng"] = wd_coord["lng"]
-                coord_updates += 1
+
+    places = {
+        qid: {**meta["coord"], "countryQid": meta["countryQid"]}
+        for qid, meta in metadata.items()
+        if meta["coord"]
+    }
+    moved = apply_coordinates(locations, decisions, places)
 
     # Write results (atomic, LF-canonical bytes; these files are hash-bound
     # Gate-2 inputs).
@@ -333,7 +397,7 @@ def main():
 
     print("\nDone.")
     print(f"  Matched: {matched_count}/{total} ({matched_count / total * 100:.1f}%)")
-    print(f"  Coordinate updates: {coord_updates}")
+    print(f"  Coordinate updates: {len(moved)}")
     print(f"  Log: {LOG_PATH}")
     print(f"  Updated: {LOCATIONS_PATH}")
 

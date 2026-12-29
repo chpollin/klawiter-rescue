@@ -1,14 +1,14 @@
 {
   "algorithmVersion": "1.3",
   "artifacts": {
-    "candidates.json": "744445abb2dda5f47b6d839a862e9b91608e56a2dd5d462a6d94cd76bc8e8597",
+    "candidates.json": "a981f145ad7e581feeca39961175355c34ce57e6548bc341770d0397174fb161",
     "contested-claims.json": "cd1358a13695f10a408b76a167d054bacae6115c21af538e7bdbc24bed6cbc27",
     "decisions.json": "7d565b9c0e03bdf1599d817a1cc62f81bbd1a0f7a1bbb2479d71433e64a2cb0c",
-    "earl.jsonld": "8a4fb016cc67aff0d4e438a30757ddba4d9af3904a2fe88a96546c4c87c9fddc",
-    "provenance.jsonld": "d8c8a43099974c0393b3d7b4ea1a2711634330da2f6fcb5b47c477099fcc4a5d",
+    "earl.jsonld": "110041bd8f07f94ee0dac87253af9d18b589b8d0465bb4e3550bf8dab668630a",
+    "provenance.jsonld": "d1cb3e0f18964d933b9184f5cd12545f7a4df332d67b4eda0eb4ac3f1c6a155b",
     "publishable-links.json": "625c7ea9bb41e1ae31168d570c6100b51514825dace1f367894e15ed1fac2fd6",
-    "review-queue.json": "e0684de8f2aff9dc71c43936e562359b15db3fed043d23accf9ecd972ab90f9f",
-    "validation-report.json": "08e33ff50aa27c5a0aa9472aa3b098e40a7fdb56bbc1af22f8b949f7c42f2d28"
+    "review-queue.json": "78e4fa155a399994c7f53794134f644d3613dad26ae964a23fc262b4394547ac",
+    "validation-report.json": "c743a7b6c6bb1eb5ab3139058f8f99586bd5ec28085ef027e1d3dfb11941e4d7"
   },
   "codeSha256": "85d5e25cdd9386505e861a387a06fcb0bf9cd9603d4af15abdb5c27ebdf7f7f0",
   "counts": {
@@ -37,7 +37,7 @@
     "path": "docs/data/reconciliation.json",
     "sha256": "889eedacddbb3774b0738d43299126e3db0a9c1fe0a81d08f056e6aaf301df08"
   },
-  "generatedAt": "2026-12-28T23:01:00.566179+00:00",
+  "generatedAt": "2026-12-29T10:40:47.139621+00:00",
   "inputs": {
     "agent-decisions": {
       "path": "data/reconciliation/agent-decisions.json",
@@ -73,7 +73,7 @@
     },
     "locations": {
       "path": "docs/data/locations.json",
-      "sha256": "e8ba28c3a5baee29d0313255cf3ff4aaeb11a1df9d6438e3f5f082f2876a77d3"
+      "sha256": "fae1f938b6d539aec886081f52fdd1e56cd1d849ca9f414cd7927459f039a2fe"
     },
     "source-revision-decisions": {
       "path": "data/reconciliation/source-revision-decisions.json",

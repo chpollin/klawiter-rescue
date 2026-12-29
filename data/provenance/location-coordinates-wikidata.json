@@ -1,0 +1,1570 @@
+{
+  "source": "https://www.wikidata.org, properties P625 (coordinates) and, for corrected places, P17 (country)",
+  "retrieved": "2026-12-29",
+  "places": {
+    "Q60": {
+      "label": "New York City",
+      "lat": 40.7128,
+      "lng": -74.0061
+    },
+    "Q62": {
+      "label": "San Francisco",
+      "lat": 37.775,
+      "lng": -122.4194
+    },
+    "Q64": {
+      "label": "Berlin",
+      "lat": 52.5167,
+      "lng": 13.3833
+    },
+    "Q65": {
+      "label": "Los Angeles",
+      "lat": 34.0522,
+      "lng": -118.2437
+    },
+    "Q70": {
+      "label": "Bern",
+      "lat": 46.948,
+      "lng": 7.4474
+    },
+    "Q71": {
+      "label": "Geneva",
+      "lat": 46.2,
+      "lng": 6.15
+    },
+    "Q72": {
+      "label": "Zurich",
+      "lat": 47.3744,
+      "lng": 8.5411
+    },
+    "Q78": {
+      "label": "Basel",
+      "lat": 47.5581,
+      "lng": 7.5878
+    },
+    "Q84": {
+      "label": "London",
+      "lat": 51.5072,
+      "lng": -0.1275
+    },
+    "Q85": {
+      "label": "Cairo",
+      "lat": 30.0444,
+      "lng": 31.2358
+    },
+    "Q90": {
+      "label": "Paris",
+      "lat": 48.8567,
+      "lng": 2.3522
+    },
+    "Q172": {
+      "label": "Toronto",
+      "lat": 43.6703,
+      "lng": -79.3867
+    },
+    "Q174": {
+      "label": "São Paulo",
+      "lat": -23.5504,
+      "lng": -46.6339
+    },
+    "Q216": {
+      "label": "Vilnius",
+      "lat": 54.6872,
+      "lng": 25.28
+    },
+    "Q220": {
+      "label": "Rome",
+      "lat": 41.8931,
+      "lng": 12.4828
+    },
+    "Q239": {
+      "label": "Brussels",
+      "lat": 50.8467,
+      "lng": 4.3517
+    },
+    "Q269": {
+      "label": "Tashkent",
+      "lat": 41.3111,
+      "lng": 69.2797
+    },
+    "Q270": {
+      "label": "Warsaw",
+      "lat": 52.23,
+      "lng": 21.0111
+    },
+    "Q334": {
+      "label": "Singapore",
+      "lat": 1.3,
+      "lng": 103.8
+    },
+    "Q350": {
+      "label": "Cambridge",
+      "lat": 52.2081,
+      "lng": 0.1225
+    },
+    "Q365": {
+      "label": "Cologne",
+      "lat": 50.9422,
+      "lng": 6.9578
+    },
+    "Q384": {
+      "label": "Skopje",
+      "lat": 41.9961,
+      "lng": 21.4317
+    },
+    "Q406": {
+      "label": "Istanbul",
+      "lat": 41.01,
+      "lng": 28.9603
+    },
+    "Q437": {
+      "label": "Ljubljana",
+      "lat": 46.0514,
+      "lng": 14.5061
+    },
+    "Q459": {
+      "label": "Plovdiv",
+      "lat": 42.1421,
+      "lng": 24.7415
+    },
+    "Q472": {
+      "label": "Sofia",
+      "lat": 42.6979,
+      "lng": 23.3217
+    },
+    "Q490": {
+      "label": "Milan",
+      "lat": 45.4669,
+      "lng": 9.19
+    },
+    "Q585": {
+      "label": "Oslo",
+      "lat": 59.9133,
+      "lng": 10.7389
+    },
+    "Q586": {
+      "label": "Bonn",
+      "lat": 50.7353,
+      "lng": 7.1022
+    },
+    "Q597": {
+      "label": "Lisbon",
+      "lat": 38.708,
+      "lng": -9.139
+    },
+    "Q648": {
+      "label": "Lille",
+      "lat": 50.6319,
+      "lng": 3.0575
+    },
+    "Q649": {
+      "label": "Moscow",
+      "lat": 55.7506,
+      "lng": 37.6175
+    },
+    "Q656": {
+      "label": "Saint Petersburg",
+      "lat": 59.95,
+      "lng": 30.3167
+    },
+    "Q727": {
+      "label": "Amsterdam",
+      "lat": 52.3667,
+      "lng": 4.8833
+    },
+    "Q803": {
+      "label": "Utrecht",
+      "lat": 52.0908,
+      "lng": 5.1217
+    },
+    "Q807": {
+      "label": "Lausanne",
+      "lat": 46.5333,
+      "lng": 6.6333
+    },
+    "Q956": {
+      "label": "Beijing",
+      "lat": 39.904,
+      "lng": 116.4075
+    },
+    "Q987": {
+      "label": "New Delhi",
+      "lat": 28.6139,
+      "lng": 77.2089
+    },
+    "Q992": {
+      "label": "Amersfoort",
+      "lat": 52.15,
+      "lng": 5.38,
+      "countryQid": "Q55"
+    },
+    "Q994": {
+      "label": "Tbilisi",
+      "lat": 41.7225,
+      "lng": 44.7925
+    },
+    "Q1010": {
+      "label": "Maribor",
+      "lat": 46.55,
+      "lng": 15.6333
+    },
+    "Q1012": {
+      "label": "Celje",
+      "lat": 46.2291,
+      "lng": 15.2641
+    },
+    "Q1015": {
+      "label": "Koper",
+      "lat": 45.5475,
+      "lng": 13.7307
+    },
+    "Q1022": {
+      "label": "Stuttgart",
+      "lat": 48.7775,
+      "lng": 9.18
+    },
+    "Q1055": {
+      "label": "Hamburg",
+      "lat": 53.55,
+      "lng": 10
+    },
+    "Q1085": {
+      "label": "Prague",
+      "lat": 50.0875,
+      "lng": 14.4214
+    },
+    "Q1156": {
+      "label": "Mumbai",
+      "lat": 19.0758,
+      "lng": 72.8775,
+      "countryQid": "Q668"
+    },
+    "Q1218": {
+      "label": "Jerusalem",
+      "lat": 31.7767,
+      "lng": 35.2342
+    },
+    "Q1289": {
+      "label": "Grenoble",
+      "lat": 45.1869,
+      "lng": 5.7264
+    },
+    "Q1296": {
+      "label": "Ghent",
+      "lat": 51.0536,
+      "lng": 3.7253
+    },
+    "Q1297": {
+      "label": "Chicago",
+      "lat": 41.8819,
+      "lng": -87.6278
+    },
+    "Q1309": {
+      "label": "Maastricht",
+      "lat": 50.8667,
+      "lng": 5.6833
+    },
+    "Q1310": {
+      "label": "Arnhem",
+      "lat": 51.9833,
+      "lng": 5.9167
+    },
+    "Q1335": {
+      "label": "Montevideo",
+      "lat": -34.9059,
+      "lng": -56.1913
+    },
+    "Q1345": {
+      "label": "Philadelphia",
+      "lat": 39.9528,
+      "lng": -75.1636
+    },
+    "Q1348": {
+      "label": "Kolkata",
+      "lat": 22.5675,
+      "lng": 88.37
+    },
+    "Q1352": {
+      "label": "Chennai",
+      "lat": 13.0825,
+      "lng": 80.275
+    },
+    "Q1353": {
+      "label": "Delhi",
+      "lat": 28.6667,
+      "lng": 77.2167,
+      "countryQid": "Q668"
+    },
+    "Q1354": {
+      "label": "Dhaka",
+      "lat": 23.7289,
+      "lng": 90.3944
+    },
+    "Q1361": {
+      "label": "Hyderabad",
+      "lat": 17.3617,
+      "lng": 78.4747
+    },
+    "Q1435": {
+      "label": "Zagreb",
+      "lat": 45.8131,
+      "lng": 15.9772
+    },
+    "Q1479": {
+      "label": "Bordeaux",
+      "lat": 44.8378,
+      "lng": -0.5794
+    },
+    "Q1486": {
+      "label": "Buenos Aires",
+      "lat": -34.5997,
+      "lng": -58.3819
+    },
+    "Q1489": {
+      "label": "Mexico City",
+      "lat": 19.3538,
+      "lng": -99.1359
+    },
+    "Q1490": {
+      "label": "Tokyo",
+      "lat": 35.6894,
+      "lng": 139.6917
+    },
+    "Q1492": {
+      "label": "Barcelona",
+      "lat": 41.3825,
+      "lng": 2.1769
+    },
+    "Q1519": {
+      "label": "Abu Dhabi",
+      "lat": 24.4511,
+      "lng": 54.3969
+    },
+    "Q1520": {
+      "label": "Astana",
+      "lat": 51.1333,
+      "lng": 71.4333
+    },
+    "Q1524": {
+      "label": "Athens",
+      "lat": 37.9842,
+      "lng": 23.7281
+    },
+    "Q1530": {
+      "label": "Baghdad",
+      "lat": 33.3153,
+      "lng": 44.3661
+    },
+    "Q1538": {
+      "label": "Pune",
+      "lat": 18.5211,
+      "lng": 73.8553
+    },
+    "Q1647": {
+      "label": "Rijeka",
+      "lat": 45.3333,
+      "lng": 14.4333
+    },
+    "Q1715": {
+      "label": "Hanover",
+      "lat": 52.3744,
+      "lng": 9.7386
+    },
+    "Q1718": {
+      "label": "Düsseldorf",
+      "lat": 51.2256,
+      "lng": 6.7767
+    },
+    "Q1720": {
+      "label": "Mainz",
+      "lat": 49.9994,
+      "lng": 8.2736
+    },
+    "Q1721": {
+      "label": "Wiesbaden",
+      "lat": 50.0825,
+      "lng": 8.24
+    },
+    "Q1726": {
+      "label": "Munich",
+      "lat": 48.1375,
+      "lng": 11.575
+    },
+    "Q1729": {
+      "label": "Erfurt",
+      "lat": 50.9781,
+      "lng": 11.0289
+    },
+    "Q1731": {
+      "label": "Dresden",
+      "lat": 51.0493,
+      "lng": 13.7381
+    },
+    "Q1735": {
+      "label": "Innsbruck",
+      "lat": 47.2683,
+      "lng": 11.3933
+    },
+    "Q1741": {
+      "label": "Vienna",
+      "lat": 48.2083,
+      "lng": 16.3725
+    },
+    "Q1748": {
+      "label": "Copenhagen",
+      "lat": 55.6761,
+      "lng": 12.5689
+    },
+    "Q1754": {
+      "label": "Stockholm",
+      "lat": 59.3294,
+      "lng": 18.0686
+    },
+    "Q1757": {
+      "label": "Helsinki",
+      "lat": 60.1708,
+      "lng": 24.9375
+    },
+    "Q1764": {
+      "label": "Reykjavík",
+      "lat": 64.1475,
+      "lng": -21.935
+    },
+    "Q1770": {
+      "label": "Tallinn",
+      "lat": 59.4372,
+      "lng": 24.745
+    },
+    "Q1773": {
+      "label": "Riga",
+      "lat": 56.9475,
+      "lng": 24.1069
+    },
+    "Q1780": {
+      "label": "Bratislava",
+      "lat": 48.1517,
+      "lng": 17.1093
+    },
+    "Q1781": {
+      "label": "Budapest",
+      "lat": 47.4983,
+      "lng": 19.0408
+    },
+    "Q1794": {
+      "label": "Frankfurt",
+      "lat": 50.1106,
+      "lng": 8.6822
+    },
+    "Q1842": {
+      "label": "Luxembourg",
+      "lat": 49.6114,
+      "lng": 6.13
+    },
+    "Q1854": {
+      "label": "Ho Chi Minh City",
+      "lat": 10.7756,
+      "lng": 106.7019
+    },
+    "Q1858": {
+      "label": "Hanoi",
+      "lat": 21.0245,
+      "lng": 105.8412
+    },
+    "Q1861": {
+      "label": "Bangkok",
+      "lat": 13.75,
+      "lng": 100.5167
+    },
+    "Q1865": {
+      "label": "Kuala Lumpur",
+      "lat": 3.1478,
+      "lng": 101.6953
+    },
+    "Q1867": {
+      "label": "Taipei",
+      "lat": 25.0375,
+      "lng": 121.5625
+    },
+    "Q1899": {
+      "label": "Kyiv",
+      "lat": 50.45,
+      "lng": 30.5236
+    },
+    "Q1930": {
+      "label": "Ottawa",
+      "lat": 45.4247,
+      "lng": -75.695
+    },
+    "Q1953": {
+      "label": "Yerevan",
+      "lat": 40.1814,
+      "lng": 44.5144
+    },
+    "Q2044": {
+      "label": "Florence",
+      "lat": 43.7714,
+      "lng": 11.2542
+    },
+    "Q2079": {
+      "label": "Leipzig",
+      "lat": 51.3406,
+      "lng": 12.3747
+    },
+    "Q2100": {
+      "label": "Duisburg",
+      "lat": 51.4322,
+      "lng": 6.7611
+    },
+    "Q2112": {
+      "label": "Bielefeld",
+      "lat": 52.0167,
+      "lng": 8.5333
+    },
+    "Q2280": {
+      "label": "Minsk",
+      "lat": 53.9022,
+      "lng": 27.5618
+    },
+    "Q2742": {
+      "label": "Münster",
+      "lat": 51.9625,
+      "lng": 7.6256
+    },
+    "Q2749": {
+      "label": "Augsburg",
+      "lat": 48.3689,
+      "lng": 10.8978
+    },
+    "Q2773": {
+      "label": "Brunswick",
+      "lat": 52.2692,
+      "lng": 10.5211
+    },
+    "Q2790": {
+      "label": "Udine",
+      "lat": 46.0667,
+      "lng": 13.2333
+    },
+    "Q2807": {
+      "label": "Madrid",
+      "lat": 40.4169,
+      "lng": -3.7033
+    },
+    "Q2833": {
+      "label": "Freiburg im Breisgau",
+      "lat": 47.995,
+      "lng": 7.85
+    },
+    "Q2838": {
+      "label": "Oberhausen",
+      "lat": 51.4699,
+      "lng": 6.8514
+    },
+    "Q2841": {
+      "label": "Bogotá",
+      "lat": 4.6097,
+      "lng": -74.0817
+    },
+    "Q2861": {
+      "label": "Rostock",
+      "lat": 54.0833,
+      "lng": 12.1333
+    },
+    "Q2887": {
+      "label": "Santiago",
+      "lat": -33.4375,
+      "lng": -70.65
+    },
+    "Q2910": {
+      "label": "Ludwigshafen",
+      "lat": 49.4811,
+      "lng": 8.4353
+    },
+    "Q2936": {
+      "label": "Oldenburg",
+      "lat": 53.1439,
+      "lng": 8.2139
+    },
+    "Q2966": {
+      "label": "Heidelberg",
+      "lat": 49.4094,
+      "lng": 8.6947
+    },
+    "Q2973": {
+      "label": "Darmstadt",
+      "lat": 49.8667,
+      "lng": 8.65
+    },
+    "Q2999": {
+      "label": "Würzburg",
+      "lat": 49.7944,
+      "lng": 9.9294
+    },
+    "Q3033": {
+      "label": "Göttingen",
+      "lat": 51.5339,
+      "lng": 9.9356
+    },
+    "Q3130": {
+      "label": "Sydney",
+      "lat": -33.8678,
+      "lng": 151.21
+    },
+    "Q3141": {
+      "label": "Melbourne",
+      "lat": -37.8142,
+      "lng": 144.9631
+    },
+    "Q3150": {
+      "label": "Jena",
+      "lat": 50.9272,
+      "lng": 11.5864
+    },
+    "Q3561": {
+      "label": "Algiers",
+      "lat": 36.7764,
+      "lng": 3.0586
+    },
+    "Q3572": {
+      "label": "Tunis",
+      "lat": 36.8008,
+      "lng": 10.18
+    },
+    "Q3616": {
+      "label": "Tehran",
+      "lat": 35.6889,
+      "lng": 51.3897
+    },
+    "Q3630": {
+      "label": "Jakarta",
+      "lat": -6.1753,
+      "lng": 106.8269
+    },
+    "Q3692": {
+      "label": "Riyadh",
+      "lat": 24.6383,
+      "lng": 46.715
+    },
+    "Q3711": {
+      "label": "Belgrade",
+      "lat": 44.8178,
+      "lng": 20.4569
+    },
+    "Q3766": {
+      "label": "Damascus",
+      "lat": 33.5131,
+      "lng": 36.2919
+    },
+    "Q3805": {
+      "label": "Amman",
+      "lat": 31.95,
+      "lng": 35.9333
+    },
+    "Q3806": {
+      "label": "Tübingen",
+      "lat": 48.52,
+      "lng": 9.0556
+    },
+    "Q3820": {
+      "label": "Beirut",
+      "lat": 33.8869,
+      "lng": 35.5131
+    },
+    "Q3826": {
+      "label": "Muscat",
+      "lat": 23.6139,
+      "lng": 58.5922
+    },
+    "Q3856": {
+      "label": "Nicosia",
+      "lat": 35.1725,
+      "lng": 33.365
+    },
+    "Q3861": {
+      "label": "Doha",
+      "lat": 25.2861,
+      "lng": 51.5294
+    },
+    "Q3869": {
+      "label": "Marburg",
+      "lat": 50.8167,
+      "lng": 8.7667
+    },
+    "Q3926": {
+      "label": "Pretoria",
+      "lat": -25.7464,
+      "lng": 28.1881
+    },
+    "Q3928": {
+      "label": "Norderstedt",
+      "lat": 53.7064,
+      "lng": 10.0103
+    },
+    "Q3936": {
+      "label": "Bamberg",
+      "lat": 49.8917,
+      "lng": 10.8917
+    },
+    "Q3955": {
+      "label": "Weimar",
+      "lat": 50.9811,
+      "lng": 11.3294
+    },
+    "Q4100": {
+      "label": "Baden-Baden",
+      "lat": 48.7619,
+      "lng": 8.2408
+    },
+    "Q5092": {
+      "label": "Baltimore",
+      "lat": 39.2864,
+      "lng": -76.615
+    },
+    "Q5332": {
+      "label": "Saratov",
+      "lat": 51.53,
+      "lng": 46.035
+    },
+    "Q5465": {
+      "label": "Cape Town",
+      "lat": -33.9253,
+      "lng": 18.4239
+    },
+    "Q5826": {
+      "label": "Xi'an",
+      "lat": 34.2611,
+      "lng": 108.9422
+    },
+    "Q6221": {
+      "label": "Brescia",
+      "lat": 45.5389,
+      "lng": 10.2203
+    },
+    "Q6506": {
+      "label": "Varna",
+      "lat": 43.2114,
+      "lng": 27.9111
+    },
+    "Q7038": {
+      "label": "Girona",
+      "lat": 41.9833,
+      "lng": 2.8167
+    },
+    "Q7039": {
+      "label": "Lahr/Schwarzwald",
+      "lat": 48.3392,
+      "lng": 7.8722
+    },
+    "Q7568": {
+      "label": "Yogyakarta",
+      "lat": -7.8005,
+      "lng": 110.3913
+    },
+    "Q7880": {
+      "label": "Toulouse",
+      "lat": 43.6044,
+      "lng": 1.4433
+    },
+    "Q8646": {
+      "label": "Hong Kong",
+      "lat": 22.2783,
+      "lng": 114.1586
+    },
+    "Q8678": {
+      "label": "Rio de Janeiro",
+      "lat": -22.9111,
+      "lng": -43.2056,
+      "countryQid": "Q155"
+    },
+    "Q8684": {
+      "label": "Seoul",
+      "lat": 37.56,
+      "lng": 126.99
+    },
+    "Q8686": {
+      "label": "Shanghai",
+      "lat": 31.2325,
+      "lng": 121.4692
+    },
+    "Q8745": {
+      "label": "Vigo",
+      "lat": 42.2358,
+      "lng": -8.7267,
+      "countryQid": "Q29"
+    },
+    "Q9248": {
+      "label": "Baku",
+      "lat": 40.3667,
+      "lng": 49.8352
+    },
+    "Q9306": {
+      "label": "Eberswalde",
+      "lat": 52.8331,
+      "lng": 13.8331
+    },
+    "Q9361": {
+      "label": "Bishkek",
+      "lat": 42.8667,
+      "lng": 74.5667
+    },
+    "Q9365": {
+      "label": "Dushanbe",
+      "lat": 38.5731,
+      "lng": 68.7864
+    },
+    "Q9871": {
+      "label": "Tilburg",
+      "lat": 51.5572,
+      "lng": 5.0911
+    },
+    "Q9885": {
+      "label": "Coimbatore",
+      "lat": 11.0008,
+      "lng": 76.9633
+    },
+    "Q9898": {
+      "label": "Amstelveen",
+      "lat": 52.3019,
+      "lng": 4.8581
+    },
+    "Q10002": {
+      "label": "Enschede",
+      "lat": 52.2225,
+      "lng": 6.8925
+    },
+    "Q10282": {
+      "label": "Pamplona",
+      "lat": 42.8167,
+      "lng": -1.65,
+      "countryQid": "Q29"
+    },
+    "Q10389": {
+      "label": "Bandung",
+      "lat": -6.9219,
+      "lng": 107.6069
+    },
+    "Q10704": {
+      "label": "Tórshavn",
+      "lat": 62.0098,
+      "lng": -6.7713
+    },
+    "Q10898": {
+      "label": "Olpe",
+      "lat": 51.0294,
+      "lng": 7.8439
+    },
+    "Q11050": {
+      "label": "Morsbach",
+      "lat": 50.8667,
+      "lng": 7.7167,
+      "countryQid": "Q183"
+    },
+    "Q11194": {
+      "label": "Sarajevo",
+      "lat": 43.8564,
+      "lng": 18.4131
+    },
+    "Q11462": {
+      "label": "Surabaya",
+      "lat": -7.2463,
+      "lng": 112.7378
+    },
+    "Q11492": {
+      "label": "Mataró",
+      "lat": 41.5333,
+      "lng": 2.45,
+      "countryQid": "Q29"
+    },
+    "Q11720": {
+      "label": "Shenyang",
+      "lat": 41.8025,
+      "lng": 123.4281
+    },
+    "Q11736": {
+      "label": "Tianjin",
+      "lat": 39.1467,
+      "lng": 117.2056
+    },
+    "Q11746": {
+      "label": "Wuhan",
+      "lat": 30.595,
+      "lng": 114.2975
+    },
+    "Q11935": {
+      "label": "Locarno",
+      "lat": 46.1664,
+      "lng": 8.7997
+    },
+    "Q12892": {
+      "label": "Antwerp",
+      "lat": 51.2211,
+      "lng": 4.3997
+    },
+    "Q13298": {
+      "label": "Graz",
+      "lat": 47.0708,
+      "lng": 15.4386
+    },
+    "Q14825": {
+      "label": "Memmingen",
+      "lat": 47.9878,
+      "lng": 10.1811
+    },
+    "Q14960": {
+      "label": "Brno",
+      "lat": 49.1953,
+      "lng": 16.6083
+    },
+    "Q15468": {
+      "label": "Badalona",
+      "lat": 41.4333,
+      "lng": 2.2333
+    },
+    "Q16105": {
+      "label": "Bad Nauheim",
+      "lat": 50.3667,
+      "lng": 8.75
+    },
+    "Q16572": {
+      "label": "Guangzhou",
+      "lat": 23.13,
+      "lng": 113.26
+    },
+    "Q16666": {
+      "label": "Nanjing",
+      "lat": 32.0608,
+      "lng": 118.7789
+    },
+    "Q16959": {
+      "label": "Ürümqi",
+      "lat": 43.8225,
+      "lng": 87.6125
+    },
+    "Q19566": {
+      "label": "Simferopol",
+      "lat": 44.9484,
+      "lng": 34.1
+    },
+    "Q19660": {
+      "label": "Bucharest",
+      "lat": 44.4134,
+      "lng": 26.0978
+    },
+    "Q19689": {
+      "label": "Tirana",
+      "lat": 41.3283,
+      "lng": 19.8181
+    },
+    "Q22690": {
+      "label": "Metz",
+      "lat": 49.1197,
+      "lng": 6.1769
+    },
+    "Q23430": {
+      "label": "Ulaanbaatar",
+      "lat": 47.9214,
+      "lng": 106.9055
+    },
+    "Q25270": {
+      "label": "Pristina",
+      "lat": 42.6667,
+      "lng": 21.1667
+    },
+    "Q25282": {
+      "label": "Da Nang",
+      "lat": 16.0694,
+      "lng": 108.2097
+    },
+    "Q25410": {
+      "label": "Aalborg",
+      "lat": 57.05,
+      "lng": 9.9167
+    },
+    "Q25475": {
+      "label": "Batumi",
+      "lat": 41.6458,
+      "lng": 41.6417
+    },
+    "Q26040": {
+      "label": "Borås",
+      "lat": 57.7171,
+      "lng": 12.9457
+    },
+    "Q26152": {
+      "label": "Växjö",
+      "lat": 56.889,
+      "lng": 14.8028
+    },
+    "Q26430": {
+      "label": "Tilburg",
+      "lat": 51.5575,
+      "lng": 5.0906,
+      "countryQid": "Q55"
+    },
+    "Q28218": {
+      "label": "Baton Rouge",
+      "lat": 30.4475,
+      "lng": -91.1786
+    },
+    "Q30002": {
+      "label": "Chengdu",
+      "lat": 30.66,
+      "lng": 104.0633
+    },
+    "Q31487": {
+      "label": "Kraków",
+      "lat": 50.0614,
+      "lng": 19.9372
+    },
+    "Q33935": {
+      "label": "Tel Aviv",
+      "lat": 32.08,
+      "lng": 34.78
+    },
+    "Q34370": {
+      "label": "Rotterdam",
+      "lat": 51.92,
+      "lng": 4.48
+    },
+    "Q34404": {
+      "label": "New Orleans",
+      "lat": 29.9761,
+      "lng": -90.0783
+    },
+    "Q34713": {
+      "label": "Salzburg",
+      "lat": 47.8,
+      "lng": 13.045
+    },
+    "Q35178": {
+      "label": "Kuwait City",
+      "lat": 29.375,
+      "lng": 47.98
+    },
+    "Q35493": {
+      "label": "Almaty",
+      "lat": 43.24,
+      "lng": 76.915
+    },
+    "Q36433": {
+      "label": "Porto",
+      "lat": 41.15,
+      "lng": -8.6108
+    },
+    "Q36600": {
+      "label": "The Hague",
+      "lat": 52.08,
+      "lng": 4.31
+    },
+    "Q37701": {
+      "label": "Bloemfontein",
+      "lat": -29.1,
+      "lng": 26.2167
+    },
+    "Q40269": {
+      "label": "Porto Alegre",
+      "lat": -30.0328,
+      "lng": -51.23
+    },
+    "Q41329": {
+      "label": "Linz",
+      "lat": 48.3058,
+      "lng": 14.2864
+    },
+    "Q41753": {
+      "label": "Klagenfurt am Wörthersee",
+      "lat": 46.6167,
+      "lng": 14.3
+    },
+    "Q42308": {
+      "label": "Kharkiv",
+      "lat": 49.9925,
+      "lng": 36.2311
+    },
+    "Q42956": {
+      "label": "Harbin",
+      "lat": 45.75,
+      "lng": 126.6333
+    },
+    "Q43070": {
+      "label": "Donetsk",
+      "lat": 48.0158,
+      "lng": 37.8028
+    },
+    "Q43295": {
+      "label": "Villeneuve-d'Ascq",
+      "lat": 50.6228,
+      "lng": 3.1442
+    },
+    "Q43788": {
+      "label": "Madison",
+      "lat": 43.0747,
+      "lng": -89.3842
+    },
+    "Q49111": {
+      "label": "Cambridge",
+      "lat": 42.375,
+      "lng": -71.1061,
+      "countryQid": "Q30"
+    },
+    "Q49169": {
+      "label": "Stamford",
+      "lat": 41.0967,
+      "lng": -73.5522
+    },
+    "Q49218": {
+      "label": "Rochester",
+      "lat": 43.1656,
+      "lng": -77.6114
+    },
+    "Q49241": {
+      "label": "Lexington",
+      "lat": 38.0497,
+      "lng": -84.4586
+    },
+    "Q49243": {
+      "label": "Riverside",
+      "lat": 33.9822,
+      "lng": -117.3725
+    },
+    "Q55630": {
+      "label": "Novi Sad",
+      "lat": 45.2644,
+      "lng": 19.8317
+    },
+    "Q65557": {
+      "label": "Lavin",
+      "lat": 46.7676,
+      "lng": 10.1105
+    },
+    "Q66616": {
+      "label": "Indore",
+      "lat": 22.7186,
+      "lng": 75.855
+    },
+    "Q68481": {
+      "label": "Fuzhou",
+      "lat": 26.0769,
+      "lng": 119.2917
+    },
+    "Q69235": {
+      "label": "Cham",
+      "lat": 47.1803,
+      "lng": 8.4594
+    },
+    "Q72778": {
+      "label": "Taiyuan",
+      "lat": 37.8733,
+      "lng": 112.5425
+    },
+    "Q74195": {
+      "label": "Menlo Park",
+      "lat": 37.4542,
+      "lng": -122.1786
+    },
+    "Q79498": {
+      "label": "Mountain View",
+      "lat": 35.865,
+      "lng": -92.1086
+    },
+    "Q81137": {
+      "label": "Olomouc",
+      "lat": 49.5939,
+      "lng": 17.2508
+    },
+    "Q82279": {
+      "label": "Mengen",
+      "lat": 48.0497,
+      "lng": 9.33
+    },
+    "Q83285": {
+      "label": "Durrës",
+      "lat": 41.3133,
+      "lng": 19.4458
+    },
+    "Q101918": {
+      "label": "Apeldoorn",
+      "lat": 52.2167,
+      "lng": 5.95,
+      "countryQid": "Q55"
+    },
+    "Q113730": {
+      "label": "Tyresö Municipality",
+      "lat": 59.2333,
+      "lng": 18.2167
+    },
+    "Q119517": {
+      "label": "Kamp Amersfoort",
+      "lat": 52.1314,
+      "lng": 5.3654
+    },
+    "Q120357": {
+      "label": "Sulzbach am Main",
+      "lat": 49.9078,
+      "lng": 9.1567
+    },
+    "Q127856": {
+      "label": "Beverly Hills",
+      "lat": 34.0731,
+      "lng": -118.3994
+    },
+    "Q130619": {
+      "label": "Huis ter Heide",
+      "lat": 52.1108,
+      "lng": 5.2564
+    },
+    "Q131266": {
+      "label": "Krems",
+      "lat": 48.4167,
+      "lng": 15.6167
+    },
+    "Q134121": {
+      "label": "Namur",
+      "lat": 50.4667,
+      "lng": 4.8667
+    },
+    "Q134620": {
+      "label": "Jyväskylä",
+      "lat": 62.2403,
+      "lng": 25.7444
+    },
+    "Q161605": {
+      "label": "Czeladź",
+      "lat": 50.3333,
+      "lng": 19.0833
+    },
+    "Q165420": {
+      "label": "Pleven",
+      "lat": 43.4132,
+      "lng": 24.6169
+    },
+    "Q166065": {
+      "label": "Lelystad",
+      "lat": 52.5167,
+      "lng": 5.4833,
+      "countryQid": "Q55"
+    },
+    "Q168057": {
+      "label": "Craiova",
+      "lat": 44.3333,
+      "lng": 23.8167
+    },
+    "Q170244": {
+      "label": "Berat",
+      "lat": 40.7049,
+      "lng": 19.9497
+    },
+    "Q170247": {
+      "label": "Jinan",
+      "lat": 36.6667,
+      "lng": 116.9833
+    },
+    "Q170507": {
+      "label": "Nanterre",
+      "lat": 48.8906,
+      "lng": 2.2036
+    },
+    "Q174091": {
+      "label": "Changsha",
+      "lat": 28.1987,
+      "lng": 112.9709
+    },
+    "Q174224": {
+      "label": "Wilmington",
+      "lat": 39.7483,
+      "lng": -75.5514
+    },
+    "Q179608": {
+      "label": "Nanning",
+      "lat": 22.8192,
+      "lng": 108.315
+    },
+    "Q183584": {
+      "label": "Lanzhou",
+      "lat": 36.0617,
+      "lng": 103.8318
+    },
+    "Q185684": {
+      "label": "Hefei",
+      "lat": 31.8639,
+      "lng": 117.2808
+    },
+    "Q189633": {
+      "label": "Guilin",
+      "lat": 25.2667,
+      "lng": 110.2833
+    },
+    "Q194165": {
+      "label": "Irbid",
+      "lat": 32.5556,
+      "lng": 35.85
+    },
+    "Q200030": {
+      "label": "Latakia",
+      "lat": 35.52,
+      "lng": 35.7781
+    },
+    "Q200237": {
+      "label": "Meerut",
+      "lat": 28.98,
+      "lng": 77.7064
+    },
+    "Q207324": {
+      "label": "Cuttack",
+      "lat": 20.45,
+      "lng": 85.8667
+    },
+    "Q207581": {
+      "label": "Lannion",
+      "lat": 48.7325,
+      "lng": -3.4553
+    },
+    "Q214178": {
+      "label": "Nablus",
+      "lat": 32.2208,
+      "lng": 35.2628
+    },
+    "Q238508": {
+      "label": "Gurgaon",
+      "lat": 28.4667,
+      "lng": 77.0333
+    },
+    "Q247627": {
+      "label": "Longpont-sur-Orge",
+      "lat": 48.6428,
+      "lng": 2.2917
+    },
+    "Q255796": {
+      "label": "Planegg",
+      "lat": 48.1047,
+      "lng": 11.4306,
+      "countryQid": "Q183"
+    },
+    "Q328176": {
+      "label": "Kafr el-Sheikh",
+      "lat": 31.1,
+      "lng": 30.95
+    },
+    "Q462799": {
+      "label": "Evanston",
+      "lat": 42.0472,
+      "lng": -87.685
+    },
+    "Q486860": {
+      "label": "Mountain View",
+      "lat": 37.3997,
+      "lng": -122.0793,
+      "countryQid": "Q30"
+    },
+    "Q489898": {
+      "label": "Nukus",
+      "lat": 42.4647,
+      "lng": 59.6022
+    },
+    "Q491811": {
+      "label": "Laaber",
+      "lat": 49.0653,
+      "lng": 11.8861
+    },
+    "Q503048": {
+      "label": "Hollfeld",
+      "lat": 49.9369,
+      "lng": 11.2908
+    },
+    "Q517107": {
+      "label": "Rudolstadt",
+      "lat": 50.7169,
+      "lng": 11.3275
+    },
+    "Q533166": {
+      "label": "Tutzing",
+      "lat": 47.9089,
+      "lng": 11.2814,
+      "countryQid": "Q183"
+    },
+    "Q608352": {
+      "label": "Vestmanna",
+      "lat": 62.1564,
+      "lng": -7.1664
+    },
+    "Q625669": {
+      "label": "La Tour-d'Aigues",
+      "lat": 43.7253,
+      "lng": 5.5478
+    },
+    "Q646980": {
+      "label": "Aldershot",
+      "lat": 51.2483,
+      "lng": -0.7614
+    },
+    "Q659887": {
+      "label": "Kottayam",
+      "lat": 9.5917,
+      "lng": 76.5222
+    },
+    "Q677723": {
+      "label": "Hoyvík",
+      "lat": 62.0256,
+      "lng": -6.7589
+    },
+    "Q713362": {
+      "label": "Yanji",
+      "lat": 42.9044,
+      "lng": 129.5067,
+      "countryQid": "Q148"
+    },
+    "Q739452": {
+      "label": "Garden City",
+      "lat": 40.7269,
+      "lng": -73.6497,
+      "countryQid": "Q30"
+    },
+    "Q816202": {
+      "label": "Beltershausen",
+      "lat": 51.208,
+      "lng": 9.2029
+    },
+    "Q816204": {
+      "label": "Beltershausen",
+      "lat": 50.7578,
+      "lng": 8.8108,
+      "countryQid": "Q183"
+    },
+    "Q837211": {
+      "label": "Scheveningen",
+      "lat": 52.1081,
+      "lng": 4.2731
+    },
+    "Q844106": {
+      "label": "Hermansverk",
+      "lat": 61.1846,
+      "lng": 6.8502
+    },
+    "Q867615": {
+      "label": "Nabeul",
+      "lat": 36.4514,
+      "lng": 10.7361
+    },
+    "Q929667": {
+      "label": "Lexington",
+      "lat": 42.4475,
+      "lng": -71.2275,
+      "countryQid": "Q30"
+    },
+    "Q933117": {
+      "label": "Hvannasund",
+      "lat": 62.2953,
+      "lng": -6.5161
+    },
+    "Q1003502": {
+      "label": "Secunderabad",
+      "lat": 17.45,
+      "lng": 78.5
+    },
+    "Q1025080": {
+      "label": "Soesterberg",
+      "lat": 52.1194,
+      "lng": 5.2831
+    },
+    "Q1025408": {
+      "label": "Ernakulam",
+      "lat": 9.9783,
+      "lng": 76.2836
+    },
+    "Q1224451": {
+      "label": "Étival-lès-le-Mans",
+      "lat": 47.9564,
+      "lng": 0.0894
+    },
+    "Q1283112": {
+      "label": "Morsbach",
+      "lat": 51.1789,
+      "lng": 7.1522
+    },
+    "Q1464215": {
+      "label": "Friedrichsfehn",
+      "lat": 53.1233,
+      "lng": 8.0936
+    },
+    "Q1973855": {
+      "label": "Neckarsteinach",
+      "lat": 49.4078,
+      "lng": 8.8374
+    },
+    "Q1987614": {
+      "label": "Sewanee",
+      "lat": 35.2011,
+      "lng": -85.9214
+    },
+    "Q2468399": {
+      "label": "Vigo Village",
+      "lat": 51.329,
+      "lng": 0.348
+    },
+    "Q2720540": {
+      "label": "Greater Rio de Janeiro",
+      "lat": -22.9028,
+      "lng": -43.2078
+    },
+    "Q3018561": {
+      "label": "Apeldoorn",
+      "lat": 52.21,
+      "lng": 5.97
+    },
+    "Q3889674": {
+      "label": "Heronsgate",
+      "lat": 51.6403,
+      "lng": -0.52
+    },
+    "Q5035316": {
+      "label": "Capetown",
+      "lat": 40.4661,
+      "lng": -124.367
+    },
+    "Q14224739": {
+      "label": "Meppadi",
+      "lat": 11.5667,
+      "lng": 76.15
+    },
+    "Q16518701": {
+      "label": "Pompaelo",
+      "lat": 42.8195,
+      "lng": -1.6418
+    },
+    "Q18980272": {
+      "label": "Gyoma",
+      "lat": 46.9337,
+      "lng": 20.8276
+    },
+    "Q23999366": {
+      "label": "Irun",
+      "lat": 43.339,
+      "lng": -1.7894
+    },
+    "Q24009568": {
+      "label": "Mataró",
+      "lat": 41.5421,
+      "lng": 2.4445
+    },
+    "Q26085641": {
+      "label": "Bambaira",
+      "lat": -0.9783,
+      "lng": 119.5206
+    },
+    "Q32227127": {
+      "label": "Planegg",
+      "lat": 48.1,
+      "lng": 11.4167
+    },
+    "Q49280656": {
+      "label": "Lelystad",
+      "lat": 52.5083,
+      "lng": 5.475
+    },
+    "Q49291934": {
+      "label": "Tutzing",
+      "lat": 47.9094,
+      "lng": 11.2803
+    }
+  }
+}

@@ -6,6 +6,7 @@ valid coordinate ranges, and no false duplicate matches.
 
 import json
 import re
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -14,6 +15,9 @@ import pytest
 PROJECT_ROOT = Path(__file__).parent.parent
 LOCATIONS_PATH = PROJECT_ROOT / "docs" / "data" / "locations.json"
 GROUND_TRUTH_PATH = Path(__file__).parent / "wikidata_ground_truth.json"
+
+sys.path.insert(0, str(PROJECT_ROOT / "pipeline"))
+import reconcile_locations as rl  # noqa: E402
 
 
 @pytest.fixture(scope="session")
@@ -63,6 +67,20 @@ class TestWikidataReconciliation:
             assert -90 <= loc["lat"] <= 90, f"{name}: lat {loc['lat']} out of range"
             assert -180 <= loc["lng"] <= 180, f"{name}: lng {loc['lng']} out of range"
 
+    def test_coordinates_belong_to_the_decided_place(self, locations_with_wikidata):
+        """Garden City, NY stood in Singapore, the QID its decision had refused."""
+        places = json.loads(Path(rl.LOCATION_COORDINATES).read_text("utf-8"))["places"]
+        for name, decision in rl.load_decisions().items():
+            loc, qid = locations_with_wikidata[name], decision.get("qid")
+            if not qid:
+                continue
+            distance = rl.distance_km(loc, places[qid])
+            assert distance <= rl.MAX_DISTANCE_KM, (
+                f"{name}: {distance:.0f} km off {qid}"
+            )
+            if loc.get("wikidataId"):
+                assert (loc.get("coordinatesFrom") or loc["wikidataId"]) == qid, name
+
     def test_no_false_duplicate_qids(self, locations_with_wikidata):
         """Different cities must not share the same Q-ID.
 
@@ -71,7 +89,7 @@ class TestWikidataReconciliation:
         """
         qid_to_names = defaultdict(list)
         for name, loc in locations_with_wikidata.items():
-            qid = loc.get("wikidataId")
+            qid = loc.get("coordinatesFrom") or loc.get("wikidataId")
             if qid:
                 qid_to_names[qid].append(name)
 

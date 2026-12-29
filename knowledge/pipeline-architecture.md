@@ -12,7 +12,7 @@ language: en
 version: 1.1
 tags: [pipeline, reproducibility, provenance]
 created: 2026-03-29
-updated: 2026-12-28
+updated: 2026-12-29
 authors: [Christopher Pollin]
 template:
   name: Vorlage Architecture
@@ -89,6 +89,8 @@ The 76-case sample was reviewed by two independent agents and reconciled by an i
 `pipeline/lib/reconciliation.py` forms candidates from four frozen sources, historical location candidates, independent location review, the SZD work index and the Wikidata comparison for translator and publisher names (`data/provenance/agent-reconciliation.json`, threshold five occurrences). Decision inputs under `data/reconciliation/` stay separate from these. The refreezing tools `reconcile_locations.py` and `reconcile_agents.py` contact the network only with the explicit switch `--i-am-refreezing`; the production run stays network-free.
 
 The publication rule reads as follows. Only a documented `confirm` or `correct` decision produces a relation in `publishable-links.json`. `unresolved` produces a source-bound `klawiter:ContestedClaim`. `reject` preserves the negative decision, yet publishes no link.
+
+In `docs/data/locations.json` the field `wikidataId` keeps the QID of the first automatic matcher, which Gate 2 lists as a candidate also when a decision refused it. The coordinates belong to the decided QID, which `coordinatesFrom` names where it differs. `pipeline/reconcile_locations.py --i-am-refreezing --coordinates-only` sets them from `data/provenance/location-coordinates-wikidata.json` without network. A reader who needs the identity of a place takes it from the decision. A place whose decision names no QID stays off the map.
 
 Source occurrences are documented from `04_classified.csv` with page ID, text ID, line number, exact text and SHA-256. Multi-part location values use a documented component-set match, which counts only where one imprint contains every component. The same scan collects the occurrences of translator and publisher names via the field carrying the name, and names the field name in every occurrence; the Gate 2 check requires, for every agent subject with a candidate, either an occurrence or a spelled-out null finding. New curation patches replace no history; the previous decision is preserved in `supersedes`.
 
