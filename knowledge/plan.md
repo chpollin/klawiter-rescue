@@ -27,8 +27,7 @@ This plan orders the work still to be done on the Klawiter bibliography into two
 The rebuilt TEI file is finished ([TEI profile](tei-profile.md#export-and-delivery-file), [Status](status.md#delivery-to-stefan-zweig-digital)). These steps follow in this order.
 
 1. The operator releases the website with the waiting commits of `gams-www` and then ingests the folder `10-klawiter-neu`. The stylesheet in production shows the new file without its links and without volume numbers, so the release comes first. A session reads both back.
-2. The ontology under `o:szd.ontology`, as a named variant beside the present one, which the operator sees before anything is replaced ([SZD plan](https://github.com/chpollin/SZD/blob/master/knowledge/plan.md#ontology)).
-3. The journal of `SZD` is condensed. Decisions and findings go into the documents responsible for them, and the evidence stays. The journal of this repository was condensed on 2026-12-29.
+2. The operator decides on the ontology in one namespace. The variant is worked out in [`SZD/ontology/variant-one-namespace/`](https://github.com/chpollin/SZD/blob/master/ontology/variant-one-namespace/README.md), and nothing is replaced before a yes.
 
 Open around the file:
 
