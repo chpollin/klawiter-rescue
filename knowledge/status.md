@@ -38,7 +38,14 @@ The file is the short form derived from the export ([TEI profile](tei-profile.md
 
 ### File waiting for ingest
 
-Built on 29 December 2026 from `b728810`, SHA-256 (LF) `ba171096eb3f9226b5eca2e9d8acbcc314dd389dfe95be268f7417a3f0120b8a`, in `SZD` since `0dfef656`. It holds the publications and identifiers of the file in production and adds 87 editors, writers of forewords and other contributors and 27 series, together in 94 publications ([TEI profile](tei-profile.md#contributors-and-series-of-pages-without-a-publication-layer)). The local RDF has 72,999 triples, 261 more than production, three for each person. All checks of `pipeline/acceptance.py` and the preflight pass. An LLM agent compared the added values with the Wiki text, no person has. The operator ingests it into `o:szd.klawiter` ([steps](plan.md#program-from-2026-10-30), D4).
+Built on 29 December 2026 from `fb82c17`, SHA-256 (LF) `311573f2c353ba82ec88c7e56b1e64ef156b981f7c9028a0e686710a294b69d5`, in `SZD` since `9a21802a`. It holds the publications and identifiers of the file in production. Compared with it, the file has
+
+- editors, writers of forewords, other contributors and series in 94 publications ([TEI profile](tei-profile.md#contributors-and-series-of-pages-without-a-publication-layer));
+- the day or month of about a thousand dates ([TEI profile](tei-profile.md#dates-with-day-or-month));
+- the volume or journal of 230 further texts and the number of a text in its volume ([TEI profile](tei-profile.md#contributions-in-volumes-and-journals));
+- a mark on 74 pages that only refer to another page.
+
+The local RDF has 73,035 triples, 297 more than production. All checks of `pipeline/acceptance.py`, the preflight, the leak check and the test suites pass, the page and data tests of `SZD` included. LLM agents compared samples of the added values with the Wiki text, no person has. The operator ingests it into `o:szd.klawiter` ([steps](plan.md#program-from-2026-10-30), D4). It replaces the file from `b728810`, which was never ingested.
 
 ### Checks of the file in production
 

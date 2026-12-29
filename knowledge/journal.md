@@ -26,7 +26,7 @@ Results that still wait to be checked, integrated or rejected. Before using a po
 
 Next steps of the delivery to Stefan Zweig Digital ([Plan](plan.md#program-from-2026-10-30), D4):
 
-- The file of this day waits for its ingest by the operator and the read-back after it ([Status](status.md#file-waiting-for-ingest)).
+- The file built from `fb82c17` waits for its ingest by the operator and the read-back after it ([Status](status.md#file-waiting-for-ingest)).
 - A permalink with the short address ends at 404 in production. The correction `17ca4be` of `gams-www` is approved and merged locally (`5fa9c3e`), and waits for the push and a GAMS update.
 - The search of Stefan Zweig Digital answers HTTP 500. Only the operators of GAMS can repair it, and until then no Klawiter hit can be seen.
 
