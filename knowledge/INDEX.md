@@ -40,7 +40,6 @@ This index routes agents and people through the knowledge of the Stefan Zweig Bi
 | [Merged bibliography](print-wiki-merge.md) | Specification of the merge | record and claim model relating print and wiki, how results are checked, goal, measurement rules, steps and milestones | on a change of the merge model or its measurement |
 | [TEI profile](tei-profile.md) | Specification of the delivery | the TEI delivery format for Stefan Zweig Digital, what it takes from the encoding of Stefan Zweig Digital, where it departs, the schema and what is open | on a change of the profile, its schema or the delivery decision |
 | [Journal](journal.md) | Provenance | what is open, then the work diary with decisions, reasons, rejected alternatives, corrections and evidence, newest first; older entries are milestones with their period in the heading | after a substantively coherent transition |
-| [Journal archive](journal-archive.md) | Provenance | full wording of the entries of 2026-03-29 to 2026-12-24 that were condensed on 2026-12-25, oldest first, read only when the ground of a decision is needed | never rewritten; the wording condensed on 2026-12-29 is in Git alone, under the commit the journal names |
 
 The print documents carry no print text and paraphrase with PDF pages instead.
 

@@ -67,6 +67,11 @@ Deferred (outside the Wiki-only delivery of 2026-12-18):
 
 ## Entries
 
+### 2026-12-29 Journal archive and an old stash removed
+
+- Decided: the operator approved the deletion of `knowledge/journal-archive.md` and of the stash of 2026-11-29 (`860f562`), an unverified start whose three topics were built in another way on 2026-12-16.
+- Changed: the references lead to the archive in Git (`c8b4f73`).
+
 ### 2026-12-29 Knowledge documents compared with code, data and Git
 
 - Trigger: the operator asked for a curation (`/promptotyping curate`, against the project). An agent compared the documents with their sources, a second one without the reasoning of the first read the TEI profile and the status. No person has checked the corrections.
@@ -82,7 +87,7 @@ Deferred (outside the Wiki-only delivery of 2026-12-18):
 - Corrected: an LLM agent without knowledge of the rule read all 114 values against the Wiki text. It found one false volume number (page 2177), which the rule now refuses, and one illustrator named only in the label (page 3183).
 - Evidence: `tests/test_record_credits.py`, all checks of `pipeline/acceptance.py`, the preflight with the RDF, both test suites. No person has read the values.
 
-Entries of 2026-12-25 and later stand singly, older ones are milestones. The full wording of the entries condensed on 2026-12-25 stands in the [Journal archive](journal-archive.md), the wording condensed on 2026-12-29 in Git.
+Entries of 2026-12-25 and later stand singly, older ones are milestones. The full wording is in Git, for the entries condensed on 2026-12-25 as `knowledge/journal-archive.md` in commit `c8b4f73` (`git show c8b4f73:knowledge/journal-archive.md`), for those condensed on 2026-12-29 in the commit their entry names.
 
 ### 2026-12-29 Rebuilt file in production
 
@@ -194,7 +199,7 @@ Entries of 2026-12-25 and later stand singly, older ones are milestones. The ful
 
 - Starting state: `1687a9cd8c9c6085ab2c8b3c7d1a94b46d5d0c2b`.
 - Range: every entry older than the five most recent ones, from Sessions 1 to 9 of 2026-03-29 to the knowledge curation of 2026-12-24.
-- Changed: The unchanged wording of 90 entries went to the [Journal archive](journal-archive.md), oldest first. Links to the dissolved `knowledge/handoff.md` lead to [Open](journal.md#open), which took over the inbox on 2026-11-14.
+- Changed: The unchanged wording of 90 entries went to `knowledge/journal-archive.md` (in Git, `c8b4f73`), oldest first. Links to the dissolved `knowledge/handoff.md` lead to [Open](journal.md#open), which took over the inbox on 2026-11-14.
 - Evidence: A script compared the archive with the starting state entry by entry.
 
 ### 2026-12-25 Epics and user stories over the research tasks
