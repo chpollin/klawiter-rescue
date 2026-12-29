@@ -1013,8 +1013,9 @@ def _scopes(
                 found.append((text[start:end], unit, span))
         else:
             found.append((issue, units[0][0] if units else "issue", ev))
-    if container.get("pages"):
-        found.append((container["pages"], "page", part("pages")))
+    for name, unit in (("pages", "page"), ("columns", "column")):
+        if container.get(name):
+            found.append((container[name], unit, part(name)))
     return found
 
 
@@ -1138,8 +1139,9 @@ def _publication_from_record(
     if "issue" in container:
         for unit, span in numbering_units(vals.src.text, *container["issue"]):
             scope("biblScope", *span, unit=unit)
-    if "pages" in container:
-        scope("biblScope", *container["pages"], unit="page")
+    for name, unit in (("pages", "page"), ("columns", "column")):
+        if name in container:
+            scope("biblScope", *container[name], unit=unit)
     if stated := record_series(vals.src.text, rec.get("year")):
         series = _el(struct, "series")
         scope("title", *stated["title"], parent=series, level="s")
@@ -1320,6 +1322,10 @@ def _publications_from_layer(
                 put(monogr, "title", "container", container["title"], part("title"))
             else:
                 _el(monogr, "title")
+            # Without a link to the page's person, because this author wrote the volume.
+            for name in container.get("authors", []):
+                ev = [s for s in part("authors") if s.get("value") == name]
+                put(_el(monogr, "author"), "persName", "container", name, ev)
         for credit in pub.get("credits") or []:
             ev = [
                 s

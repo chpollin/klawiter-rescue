@@ -175,9 +175,9 @@ The side file of a page carries `sourcePageId`, its `publications` in source ord
 | `extent` | `raw` holds the source notation such as `444/(3)p.`, `numbered`, `unnumbered` and optional `volumes` hold its components |
 | `series`, `seriesVolume`, `seriesGloss` | series statement, its volume number as a separate value, and an English gloss the source gives in brackets, as on page 5039 with "Tvorba národov" and the gloss "The Formation of Nations"; a "See" cross-reference is no series statement, except where it names a multi-volume set followed by a volume number |
 | `note` | source prose that follows the series statement, such as a thesis origin |
-| `credits` | `role`, `name` and the literal `creditLabel` of the source. A translation credit can state an intermediary edition before naming the translator, as on page 4426. The edition named in that wording is the translation's source, while the credited person belongs to the publication of the enclosing block. `uncertain` marks a name the source gives with "(?)". The TEI export does not carry this mark yet. |
+| `credits` | `role`, `name` and the literal `creditLabel` of the source. Further authors of a text on an author page have the role `author` and no label. A translation credit can state an intermediary edition before naming the translator, as on page 4426. The edition named in that wording is the translation's source, while the credited person belongs to the publication of the enclosing block. `uncertain` marks a name the source gives with "(?)". The TEI export does not carry this mark yet. |
 | `contributions` | contents entries with `title`, `note`, `pages`, `pageStart`, `pageEnd` and their own `credits` |
-| `container` | `title`, `place`, `issue` and `pages` of the journal or volume a text stands in. `issue` holds the number as written, and the export decides whether it counts a volume, a text or an issue ([TEI profile](tei-profile.md#contributions-in-volumes-and-journals)) |
+| `container` | `title`, `place`, `issue`, `pages` or `columns`, and the list `authors` of the journal or volume a text stands in. `issue` holds the number as written, and the export decides whether it counts a volume, a text or an issue ([TEI profile](tei-profile.md#contributions-in-volumes-and-journals)) |
 | `online` | `url` and the qualification the source gives it, such as a shortened preview version |
 | `reviewFlags` | `code` and readable `detail` of a case the rules cannot decide |
 | `provenance` | the provenance class of every reported field of this publication |
@@ -189,7 +189,7 @@ A credit that lists its people sets one credit per person with the same role and
 
 `editionStatement` is the first edition statement of the block outside brackets, with the source's `lst edition` read as `1st edition`. Where the block numbers no edition, `Licensed edition` or `Special edition` is read. A statement whose clause goes on with another year belongs to another printing (`2nd edition: … 1999` under a heading of 1998, page 405).
 
-A periodical in italics followed by an attested place in brackets gives `container` its `place`, and `issue` and `pages` are read from the rest of that statement with the grammar of `lib/citations.py`.
+A periodical in italics followed by an attested place in brackets gives `container` its `place`, and `issue` and `pages` are read from the rest of that statement with the grammar of `lib/citations.py`. What a citation left open behind the name of a volume, its author, number, pages or columns, is read by `lib/volume_statement.py`. A publication with a title of its own takes no volume from a later paragraph or from behind a reference such as "See also" or "This is a reprint of".
 
 ### Effect on the flat fields
 

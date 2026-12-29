@@ -75,10 +75,13 @@ const Export = {
    * A publication whose source names its own author ("A graphic novel by") is
    * cited under that author, whatever the page it is listed on. This is the
    * per-publication exception to the page rule; the graphic-novel adaptation
-   * on page 4916 is the case it was made for.
+   * on page 4916 is the case it was made for. On an author page the source
+   * names the other authors of a text beside the person of the page.
    */
   _publicationAuthor(entry, pub) {
-    return this._creditNames(pub, 'author') || this._author(entry);
+    const named = this._creditNames(pub, 'author');
+    if (entry.pageKind !== 'author-page') return named || this._author(entry);
+    return [this._author(entry), named].filter(Boolean).join(' and ');
   },
 
   /**

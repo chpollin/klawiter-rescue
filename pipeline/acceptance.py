@@ -38,6 +38,7 @@ import sys
 import urllib.request
 from collections import Counter
 from collections.abc import Callable
+from pathlib import Path
 
 import export_tei
 import tei_delivery
@@ -88,8 +89,6 @@ MUTATION_PAGES = (
 # D3 reads the checkout of the SZD data repository beside this repository.
 SZD_TREE = ROOT.parent / "SZD"
 SZD_HOLDING = "data/Klawiter/"
-SZD_KLA = SZD_TREE / SZD_HOLDING / "SZDKLA.xml"
-SNAPSHOTS = SZD_TREE / "local-test-build" / "build-snap"
 HARNESS_PAGE = "szd-klawiter"
 RANGE = re.compile(r"#string-range\(//\*\[@xml:id='([^']+)'\],(\d+),(\d+)\)")
 
@@ -470,6 +469,8 @@ def _expected_structs(
                 vals.append(cited("biblScope", *span, unit=unit))
         if "pages" in host:
             vals.append(cited("biblScope", *host["pages"], unit="page"))
+        if "columns" in host:
+            vals.append(cited("biblScope", *host["columns"], unit="column"))
         stated_series = record_series(entry, rec.get("year"))
         if stated_series:
             vals.append(cited("title", *stated_series["title"], level="s"))
@@ -616,32 +617,22 @@ def _expected_structs(
                 vals.append(
                     put("biblScope", "container", entry[start:end], span, unit=unit)
                 )
-        if container.get("pages"):
-            vals.append(
-                put(
-                    "biblScope",
-                    "container",
-                    container["pages"],
-                    piece("pages"),
-                    unit="page",
-                )
-            )
+        for name, unit in (("pages", "page"), ("columns", "column")):
+            if container.get(name):
+                text = container[name]
+                vals.append(put("biblScope", "container", text, piece(name), unit=unit))
+        for name in container.get("authors", []):
+            ev = [s for s in piece("authors") if s.get("value") == name]
+            vals.append(put("persName", "container", name, ev))
         for cr in pub.get("credits") or []:
-            name = cr.get("name", "")
-            vals.append(
-                put(
-                    "persName",
-                    "credits",
-                    name,
-                    [
-                        s
-                        for s in spans.get("credits", [])
-                        if s.get("part") == "name" and s.get("value") == name
-                    ],
-                    role=cr.get("role", ""),
-                    label=cr.get("creditLabel") or cr.get("role", ""),
-                )
-            )
+            name, role = cr.get("name", ""), cr.get("role", "")
+            ev = [
+                s
+                for s in spans.get("credits", [])
+                if s.get("part") == "name" and s.get("value") == name
+            ]
+            label = cr.get("creditLabel") or role
+            vals.append(put("persName", "credits", name, ev, role=role, label=label))
         if pub.get("languageCode"):
             vals.append(
                 put(
@@ -1807,7 +1798,7 @@ def check_export(
                     page,
                     f"{sid}: analytic={has_analytic}, container={has_container}",
                 )
-            has_author = st.find(f".//{T}author") is not None
+            has_author = st.find(f".//{T}author[@ref]") is not None
             if has_author == is_author:
                 c_rt.ok()
             else:
@@ -1936,31 +1927,32 @@ def _mutation_check(
     return c.d
 
 
-def _szd_check_data(c: Check, export_sha: str) -> None:
+def _szd_check_data(c: Check, export_sha: str, szd: Path) -> None:
     """SZD's check_data.py over the work tree, judged on the Klawiter holding only.
 
     check_data.py has no scope option and fails on findings in other holdings, so
     it runs over all of data/ and only findings in data/Klawiter/ count here. It
     is loaded by path because the SZD scripts run as plain files.
     """
-    if not (SZD_TREE / "scripts" / "check_data.py").is_file():
+    delivered = szd / SZD_HOLDING / "SZDKLA.xml"
+    if not (szd / "scripts" / "check_data.py").is_file():
         c.d["status"] = "skipped"
-        c.d["note"] = f"No SZD work tree at {SZD_TREE}."
+        c.d["note"] = f"No SZD work tree at {szd}."
         return
-    if not SZD_KLA.is_file():
+    if not delivered.is_file():
         c.fail(None, "data/Klawiter/SZDKLA.xml is missing from the SZD work tree")
-    elif hashlib.sha256(SZD_KLA.read_bytes()).hexdigest() != export_sha:
+    elif hashlib.sha256(delivered.read_bytes()).hexdigest() != export_sha:
         c.fail(None, "SZDKLA.xml is a stale copy; it differs from the delivery file")
     else:
         c.ok()
     spec = importlib.util.spec_from_file_location(
-        "szd_check_data", SZD_TREE / "scripts" / "check_data.py"
+        "szd_check_data", szd / "scripts" / "check_data.py"
     )
     cd = importlib.util.module_from_spec(spec)
     # its dataclasses resolve their string annotations through sys.modules
     sys.modules[spec.name] = cd
     spec.loader.exec_module(cd)
-    report = cd.check(cd.working_tree_files(SZD_TREE))
+    report = cd.check(cd.working_tree_files(szd))
     unexpected = report.unexpected()
     own = [f for f in unexpected if f.file.startswith(SZD_HOLDING)]
     for f in own:
@@ -1979,18 +1971,19 @@ def _szd_check_data(c: Check, export_sha: str) -> None:
     c.d["note"] = note
 
 
-def _harness_render(c: Check, export_sha: str) -> None:
+def _harness_render(c: Check, export_sha: str, szd: Path) -> None:
     """The latest harness snapshot that rendered szd-klawiter, read from its meta.json.
 
     snapshot.mjs records per snapshot the pages, the sha256 of each input and the
     outputs that failed to render; build-full.mjs records nothing and is not read.
     """
-    if not SNAPSHOTS.is_dir():
+    snapshots = szd / "local-test-build" / "build-snap"
+    if not snapshots.is_dir():
         c.d["status"] = "skipped"
-        c.d["note"] = f"No harness snapshots at {SNAPSHOTS}."
+        c.d["note"] = f"No harness snapshots at {snapshots}."
         return
     runs = []
-    for meta_file in SNAPSHOTS.glob("*/meta.json"):
+    for meta_file in snapshots.glob("*/meta.json"):
         meta = json.loads(meta_file.read_text(encoding="utf-8"))
         entry = next(
             (p for p in meta.get("pages", []) if p.get("name") == HARNESS_PAGE), None
@@ -2000,7 +1993,7 @@ def _harness_render(c: Check, export_sha: str) -> None:
     if not runs:
         c.d["status"] = "open"
         c.d["note"] = (
-            f"No snapshot under {SNAPSHOTS} has rendered {HARNESS_PAGE} yet; "
+            f"No snapshot under {snapshots} has rendered {HARNESS_PAGE} yet; "
             f"run node snapshot.mjs --only {HARNESS_PAGE} in local-test-build."
         )
         return
@@ -2028,7 +2021,7 @@ def _harness_render(c: Check, export_sha: str) -> None:
                 c.ok()
 
 
-def run(full_mutations: bool = False) -> dict:
+def run(full_mutations: bool = False, szd: Path = SZD_TREE) -> dict:
     data = export_tei.load_dataset()
     records = {r["sourcePageId"]: r for r in export_tei.exported_pages(data)}
     raw = export_tei.serialize(export_tei.build())
@@ -2068,7 +2061,7 @@ def run(full_mutations: bool = False) -> dict:
     export_sha = hashlib.sha256(delivered).hexdigest()
     for cid, ms, title, proves in OPEN_CHECKS:
         k = Check(cid, ms, title, proves)
-        d3[cid](k, export_sha)
+        d3[cid](k, export_sha, szd)
         checks.append(k.d)
 
     values = checked.values
@@ -2129,8 +2122,14 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Run the mutation suite against the full export instead of the representative sample.",
     )
+    parser.add_argument(
+        "--szd",
+        type=Path,
+        default=SZD_TREE,
+        help="SZD checkout to read, for a file SZD itself does not hold yet a clone.",
+    )
     args = parser.parse_args(argv)
-    report = run(full_mutations=args.full_mutations)
+    report = run(full_mutations=args.full_mutations, szd=args.szd)
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.write_text(
         json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8"

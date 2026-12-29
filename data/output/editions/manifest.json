@@ -1,11 +1,11 @@
 {
   "algorithmVersion": "1.6",
   "artifacts": {
-    "earl.jsonld": "6536956f54d0615bc05a260018f609ed1bb3e0523c3e7b28dabd3ec9fcb32f35",
+    "earl.jsonld": "ae03b8b27bf3d9bc03a0b883d7520620a754565dbd91977155bf8688d7a20e3d",
     "id-mapping.json": "2dfb2e315b05e249df7059530856d04c85a81bfb14ec26b6ec8527f939925bfa",
-    "provenance.jsonld": "96e486e389c4b88276694e328b15ce7943d65472f68aa7e0cf04dbc51ae8edf2",
+    "provenance.jsonld": "84545875fec2aa14263dec37aed4a6f7e32486c714764e9496b1012a34503604",
     "review-queue.json": "0f8b3cb47a89fc64c77e553a898485d30912c2c48ec47ad3968c809d0f5bbe56",
-    "validation-report.json": "26c421e6088283f8a476def158fffe3be34958d2389fc543ade99622fee97a97",
+    "validation-report.json": "ad87c92de4488e599f450dffaec67e1b7c99d1f44df24c7667cb08b720615c1f",
     "work-editions.jsonld": "da28b5051c69db76ca8b99c1b125a0a239dbef729c91de5a8e9cf4d928506160"
   },
   "authorityEvidence": {
@@ -32,7 +32,7 @@
     "reviewCases": 372,
     "works": 463
   },
-  "generatedAt": "2026-12-29T19:18:19.145027+00:00",
+  "generatedAt": "2026-12-29T21:26:36.064997+00:00",
   "placeEvidence": {
     "attestedPlaces": {
       "path": "docs/data/locations.json",

@@ -137,6 +137,10 @@ Decided by the operator on 2026-12-28:
 - GAMS Staging is out of use. Everything is tested locally and ingested directly into production.
 - The scholarly acceptance by experts is not awaited. The data are published as not yet verified, and their quality is argued from deterministic checks, independent agent readings and a measured sample.
 
+Decided by the operator on 2026-12-29 (relayed by the coordinating session):
+
+- A reading of the bibliography by a person is possible and is no open task or condition. This covers the content check called E6 and the ten entries laid out for the operator. The data stand as they are, with their producers and the way they were checked.
+
 Decided on 2026-12-29 on the operator's instruction to decide every Wikidata link that is certain and to make the delivery file leaner:
 
 - A Wikidata link counts as confirmed by rule only when `pipeline/link_rule.py` finds no other reading. Every other link stays a proposal, and neither state claims a check by a person ([TEI profile](tei-profile.md#links-to-wikidata)). The precision of this rule has not been measured on a human sample, which the principle Who confirms asks of a rule class. Whether that condition applies to it has not been decided.

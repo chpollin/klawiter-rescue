@@ -55,6 +55,8 @@ The preflight refuses an `SZD` checkout with uncommitted changes, and `acceptanc
 3. Run `python scripts/check_data.py` in `SZD` and `npm test` in `SZD/local-test-build`.
 4. Commit the file in `SZD` and enter its hash and commit in [Status](status.md#delivery-to-stefan-zweig-digital).
 
+While a delivered file waits for its ingest or for the comparison after it, `SZD` keeps that file, because the comparison reads it there. A newer file is then checked in a clone of `SZD` outside the repositories. Copy the file into the clone, commit it there without pushing, copy `local-test-build/node_modules` into it, pass the clone as `--szd` to `szd_preflight.py` and `acceptance.py` and run step 3 inside it. The commit in `SZD` follows after the comparison.
+
 Ruff checks the working tree of `pipeline` and `tests`, which hold every Python file of the repository, under the rules of `pyproject.toml`, and it reports every syntax error of those files. CI runs the same two ruff checks as the hooks of `.pre-commit-config.yaml` through `python -m uv run pre-commit run --all-files`. That form checks only files Git tracks, so a new module stays unchecked until it is staged, and the binding list therefore calls ruff directly.
 
 After a change under `pipeline/print_volumes/` or to the print data, the print strand adds its own checks. The gate and the render check read the local data under `data/print/`, so they run only on a machine that holds it, and CI runs none of them.
@@ -85,7 +87,9 @@ CI runs the strict default suite, then the semantic diagnostics with `continue-o
 
 ### SZD read-back
 
-Save the public TEI_SOURCE and RDF datastreams of `o:szd.klawiter`, both from the same ingest, and run the following offline check against those files.
+After an ingest, `scripts/production_package/read_back.py` in `SZD` compares what GAMS serves with the delivered file and with the RDF built from it ([procedure](https://github.com/chpollin/SZD/blob/master/knowledge/deployment-architecture.md#reading-back-an-ingest)). It sends a request only with `--fetch`, so nobody repeats it to wait for a result.
+
+The following check works offline on the two saved datastreams TEI_SOURCE and RDF of `o:szd.klawiter`, both from the same ingest.
 
 ```bash
 python -m uv run python pipeline/szd_preflight.py --readback SZDKLA.xml SZDKLA.rdf.xml
@@ -119,7 +123,7 @@ The title fallback uses MediaWiki page titles instead of edition headers as reco
 
 ### Extraction and Normalization Units
 
-Unit and real-entry tests cover encoding, wiki parser, field patterns, vocabulary, normalization, patch replay, provenance and the production runner. `tests/test_record_credits.py` holds real opening lines from which editors, contributors and series are read, and those the rule has to refuse or cut ([TEI profile](tei-profile.md#contributors-and-series-of-pages-without-a-publication-layer)). `tests/test_stated_date.py`, `tests/test_cited_container.py`, `tests/test_citations.py` and `tests/test_volume_and_town.py` do the same for dates, volumes, numbers and towns, `tests/test_link_rule.py` for the link rule. Regression tests preserve the source-conditioned empty stub and the handling of `[ca. year]` headers.
+Unit and real-entry tests cover encoding, wiki parser, field patterns, vocabulary, normalization, patch replay, provenance and the production runner. `tests/test_volume_statement.py` holds the wording from which the author, number, pages and columns of a volume and the further authors of a text are read, and the pages whose book must not take the volume of another text. `tests/test_record_credits.py` holds real opening lines from which editors, contributors and series are read, and those the rule has to refuse or cut ([TEI profile](tei-profile.md#contributors-and-series-of-pages-without-a-publication-layer)). `tests/test_stated_date.py`, `tests/test_cited_container.py`, `tests/test_citations.py` and `tests/test_volume_and_town.py` do the same for dates, volumes, numbers and towns, `tests/test_link_rule.py` for the link rule. Regression tests preserve the source-conditioned empty stub and the handling of `[ca. year]` headers.
 
 `tests/test_sample_20.json` now contains the complete normalized source text for all twenty records, source BLOB/text IDs, raw and normalized text hashes, and one hundred reviewed expectations for publisher, location, translator, numbered-page extent and category language. Positive expectations carry exact source-line selectors; null expectations have explicit review notes. The fixtures are compared against complete stage-02 rows. Their texts were also checked directly against the raw BLOB records during restoration.
 

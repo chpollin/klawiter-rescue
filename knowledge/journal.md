@@ -28,6 +28,7 @@ Next steps of the delivery to Stefan Zweig Digital ([Plan](plan.md#program-from-
 
 - The file built from `8179f0c` waits for its ingest by the operator and the read-back after it ([Status](status.md#file-waiting-for-ingest)).
 - A permalink with the short address ends at 404 in production. The correction `17ca4be` of `gams-www` is approved and merged locally (`5fa9c3e`), and waits for the push and a GAMS update.
+- The next delivery is built and checked, and is held back until that comparison is done ([Status](status.md#next-delivery)). Before its ingest `szd-klawiter.xsl` has to show the author of a volume ([Plan](plan.md#after-the-rebuilt-file)).
 - The search of Stefan Zweig Digital answers HTTP 500. Only the operators of GAMS can repair it, and until then no Klawiter hit can be seen.
 
 Code and tests (proposals, agents, 2026-12-24 and 2026-12-28; requirements `R19`, `R20` and `R22`):
@@ -36,7 +37,7 @@ Code and tests (proposals, agents, 2026-12-24 and 2026-12-28; requirements `R19`
 - The mutation suite does not read the identifier register, and no check compares what an identifier denotes in two deliveries (`R22`).
 - The mark `uncertain` of a credited name is lost in the TEI ([TEI profile](tei-profile.md#open)).
 - `.github/baseline-metrics.json` differs by one or two from the quality report on some entry types.
-- The values the [second measurement](../snapshots/second-measurement-2026-12-28/report.md) found wrong or missing, listed there by kind, stand in the file in production and in the one that waits for its ingest.
+- The values the [second measurement](../snapshots/second-measurement-2026-12-28/report.md) found wrong or missing, listed there by kind, stand in all three files unless [Status](status.md#next-delivery) names them.
 - `AUTHORITY_DECISION_NOTE` in `docs/js/pages.js` is fixed text, which `tests/static_pages.test.js` pins.
 - `06_validate.py` reports a `languageCode` that is always 0.
 
@@ -46,7 +47,6 @@ Decisions of the operator:
 - The publications without a title ([title review](../data/corrections/README.md#missing-publication-titles)).
 - Whether every further place of printing a page lists becomes a publication of its own ([Plan](plan.md#after-the-rebuilt-file)).
 - The pages that name a text and only refer to another page for it, among them the 84 a rule had removed for a few hours on 2026-12-28. They keep their record and identifier until then. Those whose whole text is a reference are marked in the TEI ([TEI profile](tei-profile.md#pages-that-only-refer), [report](../snapshots/second-measurement-2026-12-28/report.md#a-change-after-the-readings)).
-- A human reading of the 10 publications in the [blind audit](../snapshots/data-review-2026-12-24/agent-audit.md) and of part of the gold sample.
 - Whether the rule that confirms Wikidata links needs a precision measured on a human sample ([Governance](governance.md#operator-principles), 2026-12-29).
 - Deferred extensions of the TEI model ([TEI profile](tei-profile.md#open)).
 - The three proposed corrections of the removed AI correction pilot on pages 2521 and 4058 ([TEI profile](tei-profile.md#ai-correction-pilot)).
@@ -58,7 +58,6 @@ Doubts about reports of 2026-12-28 (agent review), to be settled in the reports:
 
 Deferred (outside the Wiki-only delivery of 2026-12-18):
 
-- Decision `E6`, the human content check on the sample pages 212 and 3 ([Plan](plan.md#decisions-that-stay-with-the-operator)), has no recorded human reading. The Wiki-only delivery proceeds with agent audits and without a human verification round.
 - The edition-versus-printing cases of the concordance review need a domain decision ([Merged bibliography](print-wiki-merge.md#agent-review-of-the-concordance-29-november), local review under `data/print/derived/reviews/2026-11-29/`).
 - The recommendation of 2026-10-24 for an identifier scheme of the merged bibliography waits for the operator ([Plan](plan.md#m2-merged-and-accepted), Identifiers). The Wiki-only delivery uses the frozen register `SZDKLA.<page>.<n>` (`data/provenance/szd-edition-ids.json`).
 - Leftover of a parallel session of 2026-11-29: `pipeline/print_volumes/curation_amok.py`, `pipeline/print_volumes/test_curation_amok.py` and one added line in `pipeline/print_volumes/conftest.py`, secured unchanged in `e6cb3f4`. `.claude/launch.json` stays unversioned.
@@ -67,6 +66,16 @@ Deferred (outside the Wiki-only delivery of 2026-12-18):
 - Drafts of the session of 2026-10-30 (`audit-pipeline/`, outside the repository) for the Promptotyping case study, the DIA-XAI proposal and the observation log await review ([Plan](plan.md#program-from-2026-10-30)).
 
 ## Entries
+
+### 2026-12-29 Authors, numbers and pages of volumes for the next delivery
+
+- Trigger: the operator asked all sessions to work on to their next milestone. The coordinating session passed the known gaps on as work for the next delivery, while the file from `8179f0c` waits for its ingest.
+- Found: three LLM agents without knowledge of the rules compared 210 changed entries with the Wiki text. The heaviest fault was older than the new rules. Books carried the volume of a review, an excerpt or a condensed version printed elsewhere on the page, and the new rules had added number and pages of that foreign volume (among them pages 500, 4161, 4172, 4422 and 6713). On page 3718 the pages belonged to another volume than the columns, and on page 2103 to the source of an excerpt. The other added numbers, pages and persons agreed with the text, apart from doubts named in [Plan](plan.md#after-the-rebuilt-file).
+- Decided: the author of a volume stands with the volume and not among the persons of the text, since the display, the citation export and the RDF would otherwise name this person as author of the text. A publication with a title of its own takes no volume from a later paragraph or from behind a reference. The delivery file stays in this repository until the comparison after the ingest.
+- Decided by the operator (relayed): a reading by a person is no open task. The points that asked for one left the lists ([Governance](governance.md#operator-principles)).
+- Corrected: page statements such as `Op. 9` and `509p. 4th` no longer count as pages, and lists of pages are read whole (page 2301). The volumes taken away from books were compared with the Wiki text by the agent that wrote the rule, and each belonged to another text.
+- Changed: `pipeline/lib/volume_statement.py`, `pipeline/lib/publications.py`, `pipeline/lib/citations.py`, `pipeline/export_tei.py`, `pipeline/acceptance.py` (option `--szd`), `docs/js/detail.js`, `docs/js/export.js`, the generated data and the knowledge documents.
+- Evidence: `tests/test_volume_statement.py`, `tests/citation_export.test.js`, [Status](status.md#next-delivery).
 
 ### 2026-12-29 Second reading and grounding of the documents
 

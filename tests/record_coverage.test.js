@@ -274,7 +274,8 @@ const PUBLICATION_PLACES = {
   contributions: (p, b) => placeOfAll(p.contributions.flatMap(c =>
     strings([c.title, c.pages, ...(c.credits || []).map(k => k.name)])), b),
   container: (p, b) => placeOfAll(strings([p.container.title, p.container.place,
-    p.container.issue, p.container.pages]), b),
+    p.container.issue, p.container.pages,
+    p.container.columns, ...(p.container.authors || [])]), b),
   online: (p, b) => placeOf(p.online.url, b),
   reviewFlags: (p, b) => placeOfAll(p.reviewFlags.map(f => f.detail || f.code), b),
   editionId: (p, b) => placeOf(p.editionId, b),

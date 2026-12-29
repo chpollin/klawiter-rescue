@@ -386,11 +386,13 @@ def _blocks(entry):
 def test_every_publication_value_stands_in_its_own_block(all_entries):
     """A value located in another publication's block is the other
     publication's value. A language heading of a translations section stands
-    before the blocks it heads, so its language and code are exempt."""
+    before the blocks it heads, so its language and code are exempt, as are the
+    authors named before the title in the line that opens the block (page 3688)."""
     outside = []
     for entry in all_entries:
         if not entry.get("publicationCount"):
             continue
+        text = entry.get("fullBibliographicEntry", "")
         for publication, start, end in _blocks(entry):
             for field, entries in publication["valueSpans"].items():
                 for item in entries:
@@ -400,6 +402,9 @@ def test_every_publication_value_stands_in_its_own_block(all_entries):
                         continue
                     heading = field in {"language", "languageCode"}
                     if heading and item["textEnd"] <= start:
+                        continue
+                    named = text[item["textEnd"] : start]
+                    if field == "credits" and named and "\n" not in named:
                         continue
                     outside.append((publication["id"], field, item["value"]))
     assert not outside, outside[:20]

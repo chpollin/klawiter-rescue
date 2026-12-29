@@ -14,7 +14,7 @@ updated: 2026-12-29
 
 # Current project status
 
-The Wiki bibliography is public on Stefan Zweig Digital as `o:szd.klawiter`, with a German and an English page, the data for the search (RDF) and the TEI. The search itself fails because of a fault in GAMS. The file in production was built and ingested on 29 December 2026, and a newer one [waits for its ingest](#file-waiting-for-ingest). Its titles, persons and publishers lead to the registers of the site. No person has checked the data systematically, and every value is marked as not reviewed, as a proposal or as contested. Links that a rule confirms are marked as confirmed by that rule. One link, from the translator on page 212 to the person register of Stefan Zweig Digital, was assigned by the operator. The print strand, the merge of wiki and print and the human verification round are deferred under the operator decision of 2026-12-18 ([Governance](governance.md#operator-principles)).
+The Wiki bibliography is public on Stefan Zweig Digital as `o:szd.klawiter`, with a German and an English page, the data for the search (RDF) and the TEI. The search itself fails because of a fault in GAMS. The file in production was built and ingested on 29 December 2026, and a newer one [waits for its ingest](#file-waiting-for-ingest). A third is [held back](#next-delivery) for the delivery after it. Its titles, persons and publishers lead to the registers of the site. No person has checked the data systematically, and every value is marked as not reviewed, as a proposal or as contested. Links that a rule confirms are marked as confirmed by that rule. One link, from the translator on page 212 to the person register of Stefan Zweig Digital, was assigned by the operator. The print strand, the merge of wiki and print and the human verification round are deferred under the operator decision of 2026-12-18 ([Governance](governance.md#operator-principles)).
 
 This snapshot records the current verified evidence and its limits. [Plan](plan.md) owns milestones, [Governance](governance.md) owns acceptance, and [Journal](journal.md) records the chronological work and open findings.
 
@@ -47,6 +47,18 @@ Built on 29 December 2026 from `8179f0c`, SHA-256 (LF) `aa2bf2e2e08e8965ff2f3ba1
 - a mark on 86 pages that only refer to another page.
 
 The local RDF has 73,139 triples, 401 more than production, with 7,106 publications and 185 entries without one. All checks of `pipeline/acceptance.py`, the preflight, the leak check and the test suites pass, the page and data tests of `SZD` included. LLM agents that had not written the rules read all contributors and series of the first step, 143 entries with new dates and numbers, and 150 records with new towns, volumes and moved persons against the Wiki text ([journal](journal.md#2026-12-29-independent-reading-of-the-new-values-documents-curated-and-condensed)). The corrections made after that reading were compared with the Wiki text by the agent that wrote the rules. No person has read any of them. The operator ingests it into `o:szd.klawiter` ([steps](plan.md#program-from-2026-10-30), D4). It replaces the files from `b728810`, `fb82c17` and `f17be56`, which were never ingested.
+
+### Next delivery
+
+Built on 29 December 2026 from the state that adds `pipeline/lib/volume_statement.py`, SHA-256 (LF) `da19dbbd037b3ab242bd8a6d811148ca763fa07f2e0adf035c55cbc1245ed88e`. It is held back in this repository until the file above is ingested and compared, and `SZD` keeps the file above until then. `python pipeline/export_tei.py` and `python pipeline/tei_delivery.py` build it from the committed data. The film and the blog article quote the figures of the file in production and of the one that waits, and the number of publications is the same in all three.
+
+It holds the same 7,106 publications under the same identifiers. Compared with the file that waits, about 230 entries differ. The file has
+
+- the author of a volume with the volume, and the further authors of a text on the pages of secondary literature by author;
+- the volume, the number of a text or issue, the pages and the columns of further contributions;
+- no volume at about twenty books that had taken it from a review, an excerpt or an advertisement on the same page ([TEI profile](tei-profile.md#contributions-in-volumes-and-journals)). The two older files still show these volumes.
+
+The gaps that remain stand in [Plan](plan.md#after-the-rebuilt-file), together with the change the page of Stefan Zweig Digital needs first.
 
 ### Checks of the file in production
 

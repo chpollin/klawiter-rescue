@@ -694,3 +694,18 @@ test('a publication without a container is a book in both formats, whatever the 
   Export.bibtex(1800, 0);
   assert.match(captured[1].content, /^@book\{/);
 });
+
+test('on an author page the other author of a text joins the person of the page', () => {
+  // Page 2788: Donald G. Daviau and Harvey I. Dunkle wrote the text together.
+  const entry = { sourcePageId: 2788, entryType: 'secondary-literature', pageKind: 'author-page',
+    title: 'Daviau, Donald G.', publicationCount: 1 };
+  const text = { id: 'klawiter:publication/2788-1973-a', year: 1973, title: "Stefan Zweig's 'Schachnovelle'",
+    credits: [{ role: 'author', name: 'Harvey I. Dunkle' }] };
+  const { Export, captured } = exportCtx(entry, [text]);
+  Export.bibtex(2788, 0);
+  assert.match(captured[0].content, /author = \{Daviau, Donald G\. and Harvey I\. Dunkle\}/);
+  captured.length = 0;
+  Export.ris(2788, 0);
+  assert.match(captured[0].content, /^AU {2}- Daviau, Donald G\.$/m);
+  assert.match(captured[0].content, /^AU {2}- Harvey I\. Dunkle$/m);
+});

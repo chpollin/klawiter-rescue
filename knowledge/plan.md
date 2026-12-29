@@ -24,21 +24,22 @@ This plan orders the work still to be done on the Klawiter bibliography into two
 
 ## After the rebuilt file
 
-Two files matter here. The file built from `4d2a1ce` is in production since 2026-12-29, and the file built from `8179f0c` waits for its ingest ([Status](status.md#file-waiting-for-ingest)). The ontology of Stefan Zweig Digital waits for an ingest of its own, which the [plan of SZD](https://github.com/chpollin/SZD/blob/master/knowledge/plan.md#ontology) describes.
+Three files matter here. The file built from `4d2a1ce` is in production since 2026-12-29, the file built from `8179f0c` waits for its ingest ([Status](status.md#file-waiting-for-ingest)), and a newer one is held back for the delivery after it ([Status](status.md#next-delivery)). The ontology of Stefan Zweig Digital waits for an ingest of its own, which the [plan of SZD](https://github.com/chpollin/SZD/blob/master/knowledge/plan.md#ontology) describes.
 
-Open around both files. The gaps were seen in the waiting file or in the version from `f17be56` before it, and each page named was compared with the waiting file.
+The page of Stefan Zweig Digital shows no author of a volume yet. `szd-klawiter.xsl` has to print `monogr/author` beside the title of the volume before the next delivery is ingested. The release that waits in `gams-www` is approved as it is and is not changed for it.
 
-- The operator's judgement on ten entries, `SZDKLA.` 6158.1, 5950.1, 726.4, 2472.3, 3121.1, 2289.1, 5934.1, 4165.3, 2300.3 and 5645.1. They are drawn from the file in production with `random.Random(20261229).sample(sorted(ids), 10)` over all `biblStruct` identifiers. The file that waits for its ingest changes entries on pages 2289, 2300, 5934, 5950 and 6158, so they are judged after the ingest.
+Open around the files. Each page named under the gaps was compared with the next delivery.
+
 - Pages with several places of printing. A page such as 6158 lists them below one title, and the file gives the first. The lines after it, more than a thousand on several hundred pages, stand only in the Wiki text. As publications of their own they would need new identifiers and would change the number of publications. The operator decides.
 - Numbers and pages the rules do not read or read wrongly.
-  - Forms such as `No. B 20` and `No. 11,6`, a journal number without a label (`36:7`, page 1818), a volume with its span of years (`Vol. 5:1918-1945`, page 1915), the volume before a number (`Vol. I, No. 4`, page 2301), a number that ends a title (`zweigheft 06`, page 2305) and the volume of a set named only in a note (page 2595).
-  - The number of a text behind that of its journal issue (page 1642), and a double number of an association's bulletin taken for the number of a text (page 7609).
-  - Columns instead of pages (page 1996), pages behind a bracket that names only the editor (pages 3248 and 6723), a page number behind a comma instead of a point (page 317), and the second part of a list of pages (`3, 5-9`, page 2301).
+  - A number that ends a title (`zweigheft 14`, pages 2305 and 6962), a number given for a text elsewhere on the page (`See: 1945, No. 6; 1947, No. 6`, page 4566), and a double number of an association's bulletin taken for the number of a text (page 7609).
+  - The volume of a set stated above the title (`Vol. 2. of Sobranie sochinenii`, page 231), a new series (`Neue Folge`, page 3688) and the part of the Stefan-Zweig-Handbuch in which a number counts (`III. Das Werk`, page 6964).
+  - Three pages of the source that cannot be right, `810-1818` (pages 1705 and 6932), `29-359` for a novella (page 500) and `37-(540` (page 6755). The file repeats them.
 - Persons and bodies.
-  - The author of a volume, behind the title ("By Hans Bunge", page 2302, also 2192, 2286 and 2303) or before it (pages 4108 and 4856), is not recorded. In front of two English chess books the author's name stands in the title (page 500).
-  - Persons in a bracket behind the title (pages 2788, 2879 and 5619) and a corrected translator (`Translated by al-Madā [actually by …]`, page 4589) stay unread. In one list of contents a translator stands with the wrong text (page 2301), and an afterword of later reprints stands with the first edition (page 36).
-  - A body beside its town ("[John Hopkins University Press, Baltimore, MD]", page 6701, also 1998, 2115, 3751 and 3759) is not recorded, and a town in one bracket with the editors is lost (page 2312).
-- Titles cut at a bracket (page 5604) or after a conjunction (page 279), one with a stray quotation mark (page 6290), and the separate title of a single volume or issue (pages 438, 2469 and 5619), which is not recorded.
+  - The author of a volume named before its title is not recorded (pages 3278, 4108 and 4856) or stands inside it (pages 500 and 4957).
+  - Two authors before the title of a text are read on author pages only, so page 3436 has none. The one translator of page 5619, who stands behind the pages, and a corrected translator (`Translated by al-Madā [actually by …]`, page 4589) stay unread. A translator can stand with the wrong text (pages 2009, 2301 and 6713), the editors of a series volume by volume stand with the whole series (page 2103), and an afterword of later reprints stands with the first edition (page 36).
+  - A body named as editor (page 2886) and a body beside its town ("[John Hopkins University Press, Baltimore, MD]", page 6701, also 1998, 2115, 3751 and 3759) is not recorded, and a town in one bracket with the editors is lost (page 2312).
+- Titles cut at a bracket (page 5604) or after a conjunction (page 279), some with a stray or lost quotation mark (pages 4124, 6290, 6726 and 6865), and the separate title of a single volume or issue (pages 438, 2469 and 5619), which is not recorded. A venue taken for the publisher (pages 279 and 4990) and a town left with the publisher (page 890).
 - Doubted by an agent and not settled: whether `pp. 201-204` on page 2469 names the text or only its passage on Zweig, and whether the pages on page 5305 belong to the edition of 2008 or of 2011.
 - The links to the registers of Stefan Zweig Digital and the Wikidata links confirmed by a rule have been checked by no person. The 88 spellings the rule left undecided stay proposals.
 - Statements of the source that cannot be right. The Greek `Maria Stuart` of Gkovostē (`SZDKLA.2567.4`) carries the year 1900, although the book first appeared in 1935. The wiki writes `[1900]` here and `[1900s]` for the other undated Greek editions, those of this publisher included, so an `s` is presumably missing. It is the only Greek edition with this year. The record keeps what the source says until someone decides how such years are shown.
@@ -90,7 +91,6 @@ Increments 4 and 5 of the record desk, whose purpose the explorer and the Rescue
 - The rights in the print volumes, with the rights holder.
 - The second reviewer.
 - The acceptance of each explorer page and of the Rescue Tool, and the review decisions themselves.
-- Whether the publications read from an entry are the ones Klawiter describes there (E6). Page 212 shows it for a single publication, page 3 for a page that splits into several publications. No test can make this check.
 
 ## Milestones
 

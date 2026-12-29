@@ -100,8 +100,8 @@ def test_article_in_a_periodical_keeps_issue_and_pages() -> None:
         "issue": "1:1/2",
         "pages": "53-54",
     }
-    # "August-21 September 1913: 3 August" is a date, no issue.
-    assert "issue" not in publication(2336, "2336-2016-c")["container"]
+    # The newspaper of 1913 printed the story and is no volume of the book.
+    assert "container" not in publication(2336, "2336-2016-c")
 
 
 def test_imprint_of_a_header() -> None:

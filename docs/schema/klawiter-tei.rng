@@ -381,6 +381,15 @@
           <element name="monogr">
             <!-- The container's title, without @level: the layer does not say whether it is a journal or a book. -->
             <element name="title"><choice><ref name="value"/><empty/></choice></element>
+            <!-- The author of the volume. author has no @ref to the page's person, who wrote the text in it. -->
+            <zeroOrMore>
+              <element name="author">
+                <element name="persName">
+                  <optional><attribute name="ref"><data type="anyURI"/></attribute></optional>
+                  <ref name="value"/>
+                </element>
+              </element>
+            </zeroOrMore>
             <!-- The editor of the volume, on a page without a publication layer. -->
             <ref name="responsibility"/>
             <ref name="monogrRest"/>
@@ -518,32 +527,23 @@
         </element>
       </element>
     </optional>
-    <!-- In a volume the numbers name the volume and the text in it, in a journal the issue. -->
-    <choice>
-      <optional>
-        <element name="biblScope">
-          <attribute name="unit"><value>issue</value></attribute>
-          <ref name="value"/>
-        </element>
-      </optional>
-      <group>
-        <optional>
-          <element name="biblScope">
-            <attribute name="unit"><value>volume</value></attribute>
-            <ref name="value"/>
-          </element>
-        </optional>
-        <optional>
-          <element name="biblScope">
-            <attribute name="unit"><value>entry</value></attribute>
-            <ref name="value"/>
-          </element>
-        </optional>
-      </group>
-    </choice>
+    <!-- The number of the volume or of the journal's issue, then that of the text in it. -->
     <optional>
       <element name="biblScope">
-        <attribute name="unit"><value>page</value></attribute>
+        <attribute name="unit"><choice><value>issue</value><value>volume</value></choice></attribute>
+        <ref name="value"/>
+      </element>
+    </optional>
+    <optional>
+      <element name="biblScope">
+        <attribute name="unit"><value>entry</value></attribute>
+        <ref name="value"/>
+      </element>
+    </optional>
+    <!-- Pages, or the columns an encyclopedia counts. -->
+    <optional>
+      <element name="biblScope">
+        <attribute name="unit"><choice><value>page</value><value>column</value></choice></attribute>
         <ref name="value"/>
       </element>
     </optional>

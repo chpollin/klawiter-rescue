@@ -455,7 +455,9 @@ def test_every_side_file_matches_the_declared_contract(all_entries) -> None:
             assert set(publication["sourceSlice"]) <= SOURCE_SLICE_KEYS
             assert set(publication["provenance"].values()) <= PROVENANCE_CLASSES
             for credit in publication.get("credits", []):
-                assert {"role", "name", "creditLabel"} <= set(credit)
+                assert {"role", "name"} <= set(credit)
+                # A further author stands beside the text without a label.
+                assert "creditLabel" in credit or credit["role"] == "author"
                 assert set(credit) <= {"role", "name", "creditLabel", "uncertain"}
                 assert credit.get("uncertain", True) is True
                 assert credit["role"] in CREDIT_ROLES

@@ -107,6 +107,7 @@ from lib.value_spans import (
     raw_span,
 )
 from lib.vocabulary import LANGUAGE_MAP, language_to_iso
+from lib.volume_statement import numbers_behind, text_authors, volume_authors
 
 ROLE_VOCABULARY = ("author", "translator", "editor", "illustrator", "contributor")
 PAGE_KINDS = ("author-page", "edition-page", "single-publication")
@@ -213,7 +214,11 @@ _SET_LINK_LEAD_RE = re.compile(
 )
 _TITLE_ITALIC_RE = re.compile(r"'''''(.+?)'''''|(?<!')''(?!')(.+?)''")
 _TITLE_QUOTED_RE = re.compile(r'\\?"(.+?)\\?"|“(.+?)”')
-_CONTAINER_RE = re.compile(r"\bin\s+''(.+?)''")
+# A bold list number is no name ("in '''[2]'''. [[Stefan Zweig. ...]]", page 6592).
+_CONTAINER_RE = re.compile(
+    r"\bin\s+(?P<listed>'''\[\d+\]'''\.\s+\[\[)?(?(listed)|'')"
+    r"(?P<title>.+?)(?(listed)\]\]|'')"
+)
 _CONTAINER_TAIL_RE = re.compile(
     r"\[([^\[\]\n]{2,60})\]\s*,\s*([^,\[\]\n]{1,20})\s*\[\d{4}\]\s*,\s*pp?\.\s*([\d()\-–]+)"
 )
@@ -792,6 +797,12 @@ _HISTORY_BEFORE_IN_RE = re.compile(
 )
 
 
+# Between the title of a book and the volume of another text stand a new paragraph
+# ("Individual Essay:", page 157; "Condensed version:", page 4161) or a reference
+# ("This is a reprint of:", page 500; "See also", page 279; "An excerpt:", page 4422).
+_OTHER_TEXT_RE = re.compile(r"\n\s*\S|\breprint of\b|\bSee(?: also)?\b|\bAn excerpt\b")
+
+
 # The brackets directly after a periodical's title: a translation of the title,
 # then the place ("''Al-Sharq al-awsaṭ'' [The Middle East] [London] No. 13482",
 # page 4500).
@@ -860,8 +871,8 @@ def _container(
     )
     if not match:
         return None
-    container: dict = {"title": _flat(match.group(1))}
-    spans = {"title": match.span(1)}
+    container: dict = {"title": _flat(match["title"])}
+    spans = {"title": match.span("title")}
     tail = _CONTAINER_TAIL_RE.search(block_body, match.end())
     if tail:
         for index, part in enumerate(("place", "issue", "pages"), start=1):
@@ -882,7 +893,7 @@ _NUMBERED_VOLUME_RE = re.compile(
     r"(?P<title>[^\W\d_a-z](?:(?!Edited by|Translated by|\d+p\.|, (?:Vol|No|pp?)\.)[^\[\]\n\"“”])+)"
     r"(?=, (?:Vol|No|pp?)\.)"
     r"(?:, (?P<issue>Vol\. \d+(?:, No\. \d+)?|No\. \d+))?"
-    r"(?:,{1,2} ?pp\. ?(?P<pages>\(?[\divxlc][\d()ivxlc\-–]*))?(?=[\s.,]|$)"
+    r"(?:,{1,2} ?pp\. ?(?P<pages>\(?[\divxlc][\d()ivxlc\-–]*(?:, \d+[-–]\d+(?=\s|$))?))?(?=[\s.,]|$)"
 )
 # "Maher, Mustafa" or "Ghūntir Ghrās [Günter Grass]. Al-Ṭuyūr": the author of the
 # volume stands before its title.
@@ -931,6 +942,10 @@ def _volume_of_text(
     if author := re.match(r"[^\W\d_a-z][\w'-]+, '[^.,\n]{2,30}\. ", name):
         spans["title"] = spans["title"][0] + author.end(), spans["title"][1]
         name = name[author.end() :]
+    # The number of the issue is none of the name (page 2215).
+    if number := re.search(r", \d+:\d[\d/]*$", name):
+        name = name[: number.start()]
+        spans["title"] = spans["title"][0], spans["title"][0] + number.start()
     if (
         not name
         or name.count('"') % 2
@@ -1512,7 +1527,7 @@ _VALUE_PARTS = {
     "imprints": ("publisher", "place"),
     "extent": ("raw", "numbered", "unnumbered"),
     "credits": ("name", "creditLabel"),
-    "container": ("title", "place", "issue", "pages"),
+    "container": ("title", "place", "issue", "pages", "columns"),
     "online": ("url", "note"),
 }
 _CONTRIBUTION_PARTS = ("title", "pages", "pageStart", "pageEnd", "note")
@@ -1546,6 +1561,9 @@ def publication_values(publication: dict):
             for part in _VALUE_PARTS[field]:
                 if part in value:
                     yield field, part, (field, part), str(value[part])
+            if field == "container":
+                for index, name in enumerate(value.get("authors", [])):
+                    yield field, "authors", (field, "authors", index), name
         elif isinstance(value, list):
             for index, item in enumerate(value):
                 yield field, None, (field, index), str(item)
@@ -1889,8 +1907,13 @@ def _build_publication(
     for index, (_, spans) in enumerate(readings):
         for key, span in spans.items():
             regions[("credits", index, key)] = at_body(span)
+    container = _container(masked_body, attested)
+    if container and title and title[1]:
+        between = masked_body[title[1][1] : container[1]["title"][0]]
+        if _OTHER_TEXT_RE.search(between):
+            container = None
     for key, read in (
-        ("container", _container(masked_body, attested)),
+        ("container", container),
         ("online", _online(masked_body)),
     ):
         if read:
@@ -1924,6 +1947,41 @@ def _build_publication(
         flags.append(imprint_flag)
     publication["_flags"] = flags
     return publication
+
+
+def _complete_volume(publication: dict, display, person: str | None) -> None:
+    """Add what the source states behind the name of a publication's volume.
+
+    ``person`` is the title of an author page. The page's person is linked with
+    every text there, so only the other authors of a text are added.
+    """
+    regions = publication["_regions"]
+    host = regions.get(("container", "title"))
+    shown = displayed_span(display, *host) if host else None
+    if shown:
+        container = publication["container"]
+        for part, span in _further_numbers(display.text, shown[1], container).items():
+            container[part] = _flat(display.text[slice(*span)])
+            regions[("container", part)] = raw_span(display, *span)
+        if "columns" in container:
+            # Pages behind the columns belong to another volume (page 3718).
+            container.pop("pages", None)
+        for span in volume_authors(display.text, shown[1]):
+            authors = container.setdefault("authors", [])
+            regions[("container", "authors", len(authors))] = raw_span(display, *span)
+            authors.append(_flat(display.text[slice(*span)]))
+    title = regions.get(("title",))
+    title = displayed_span(display, *title) if isinstance(title, tuple) else None
+    if not title or not person:
+        return
+    surnames = {_folded(name.split(",")[0]) for name in person.split(" / ")}
+    for span in text_authors(display.text, title):
+        name = _flat(display.text[slice(*span)])
+        if surnames & {_folded(word) for word in re.split(r"[\s,]+", name)}:
+            continue
+        credits = publication.setdefault("credits", [])
+        regions[("credits", len(credits), "name")] = raw_span(display, *span)
+        credits.append({"role": "author", "name": name})
 
 
 def _source_slice(block: str, start: int, end: int, display) -> dict:
@@ -2270,7 +2328,7 @@ _GLOSSES = r"(?:\s*(?:\[[^\n\]]*\]|\([^\n)]*\)))*"
 _TEXT_IN_RE = re.compile(
     r"\s*(?:\[\d+\]\. [^\n\"“]{1,30}:\s+)?"
     rf"(?:[\"“](?:(?![\"”]\s*[\[(])[^\n])+?[\"”]{_GLOSSES}|[\"“][^\n\"“”]+|\[[^\n\]]{{5,}}\])"
-    r"\s+in:?\s+(?:\[\d+\]\. )?(?=[\"“']?[^\W\d_a-z])"
+    r"\s+in:?\s+(?:\[\d+\]\.\s+)?(?=[\"“']?[^\W\d_a-z])"
 )
 _PLACE_BEFORE_COLON = r"\(?[^.:\[\],\n]{2,45}: "
 _VOLUME_END_RE = re.compile(
@@ -2359,7 +2417,20 @@ def cited_container(text: str, year: object) -> dict[str, tuple[int, int]]:
     if issue and re.search(r"\[[^\[\]\d]+, $", text[end : issue[0]]):
         issue = None
     parts = {"title": (start, end), "issue": issue, "pages": cite.pages}
-    return {name: span for name, span in parts.items() if span}
+    parts = {name: span for name, span in parts.items() if span}
+    parts |= _further_numbers(text, end, parts)
+    if "columns" in parts:
+        # Pages behind the columns belong to another volume (page 3718).
+        parts.pop("pages", None)
+    return parts
+
+
+def _further_numbers(
+    text: str, at: int, known: Mapping[str, object]
+) -> dict[str, tuple[int, int]]:
+    """Number and pages behind the name of a volume that the citation left open."""
+    found = numbers_behind(text, at)
+    return {part: span for part, span in found.items() if part not in known}
 
 
 def container_town(
@@ -2500,8 +2571,19 @@ _MONTHS = (
     "December"
 ).split()
 _NUMBERING_RE = re.compile(
-    r"(?P<volume>Vol\.\s*(?:\d+|[IVXLC]+\b))?(?:[\s,:]*(?P<entry>N(?:os?|r)\.\s*\d[\d.\-/]*))?"
+    r"(?P<volume>Vol\.\s*(?:\d+|[IVXLC]+\b))?(?:[\s,:]*(?P<entry>N(?:os?|r)(?:[.,]\s*|\s)"
+    # "No. B 16" (page 510), "No. [3]" (page 548), "No. V" (page 6755), "No. 11,6" (page 1967)
+    r"(?:\[\d+\]|(?:[A-Z] )?\d[\d.\-/]*(?:,\d)?|[IVXLC]+\b)))?"
 )
+# A text counted within one issue of a journal has both numbers ("No 531 [May 2013],
+# No. 9, pp.", page 2209; "14: 3/4 [1981], No. 17, pp.", page 2208).
+_ISSUE_BEFORE_RE = re.compile(
+    r"(?P<issue>(?:Vol\. ?\d+[,:]? ?)?No\.? ?\d[\d/\-]*|\d+: ?\d[\d/\-]*) \[[^\[\]\n]*\d{4}\], $"
+)
+_ENTRY_IN_BOOK_RE = re.compile(
+    r" \[[^\[\],\n]+, \d{4}\], (?P<entry>No\. \d+)(?=, (?:pp?|cols?)\.)"
+)
+_ENTRY_IN_ISSUE_RE = re.compile(r" \[[^\[\]\n]*\d{4}\], (?P<entry>No\. \d+)(?=, pp?\.)")
 # The heading of a part may stand between ("2017], VII: Quatro anos depois, No. 4", page 6632),
 # and the bracket may be left open ("[Paris, 1927, No. 4", page 722).
 _YEAR_BRACKET_RE = re.compile(
@@ -2509,13 +2591,15 @@ _YEAR_BRACKET_RE = re.compile(
 )
 _DATE_BEHIND_RE = re.compile(r"\s*\[[^\[\]\n]*\d{4}\]")
 _IMPRINT_YEAR_RE = re.compile(
-    r": [^\[\]\n:]{2,90}, \d{4}(?: \[[^\[\]\n]*\])*,\s*(?:Vol\. \d+, )?$"
+    r": [^\[\]\n:]{2,90}, \d{4}(?:[-–]\d{4})?(?: \[[^\[\]\n]*\])*,\s*(?:Vol\. \d+, )?$"
 )
 # The heading of a part ("[Würzburg, 2008], Dämonie der Geschichte, No. 9, pp.", page
 # 7048) or the bare title of a volume ("in Brasil, um país do futuro?, No. 6, pp.", page
 # 2764) may stand before the number. A periodical has a date there (page 1645).
 _CITED_IN_RE = re.compile(r".*(?:[\"”\])] in |\bin: ?|\n)", re.DOTALL)
-_PAGES_BEHIND_RE = re.compile(r"(?:\. [^\W\d_][^\n,.:]{1,60})?[,.]{1,2} pp?\.")
+_PAGES_BEHIND_RE = re.compile(
+    r"(?: \[[^\[\]\n\d]*\]|\. [^\W\d_][^\n,.:]{1,60})?[,.]{1,2} (?:pp?|cols?)\."
+)
 _ISSUE_DATE_RE = re.compile(
     rf"(?<!\d\. )\b(?:{'|'.join(_MONTHS)}|Spring|Summer|Autumn|Fall|Winter)\b"
     r"[^\n]{0,12}\d{4}|\d+:\d+|(?:\]|,|^) ?\[?\d{4}\]?[,:]"
@@ -2524,7 +2608,7 @@ _PLACE_AND_YEAR_RE = re.compile(r"\[[^\[\]\n]+, \d{4}\]")
 # The volume of a set may carry its own title and year before the number of the text
 # ("Vol. 4 [Tiempo y mundo] [1952], No. 61, pp.", page 5614; "Vol. 8: Novele, No. 6", 6128).
 _ENTRY_BEHIND_RE = re.compile(
-    r"(?:: [^\[\],\n]{1,60})?(?: ?\[[^\[\]\n]*\])*, (?P<entry>No\. \d+(?:\.\d+)*)(?=[,.] pp?\.)"
+    r"(?:: [^\[\],\n]{1,60})?(?: ?\[[^\[\]\n]*\])*, (?P<entry>No\. \d+(?:\.\d+)*)(?=[,.] (?:pp?|cols?)\.)"
 )
 
 
@@ -2547,12 +2631,24 @@ def numbering_units(
     if found and after_book and found["volume"] and not found["entry"]:
         if behind := _ENTRY_BEHIND_RE.match(text, end):
             return [("volume", found.span("volume")), ("entry", behind.span("entry"))]
+    if found and found["volume"] and not found["entry"]:
+        # "Vol. 1 [Zürich, 1965], No. 3, cols." (page 1996)
+        if behind := _ENTRY_IN_BOOK_RE.match(text, end):
+            return [("volume", found.span("volume")), ("entry", behind.span("entry"))]
     if found and found["entry"] and not after_book:
         lead = _CITED_IN_RE.sub("", text[max(0, start - 250) : start])
         dated = _ISSUE_DATE_RE.search(_PLACE_AND_YEAR_RE.sub("", lead))
         in_book = _PAGES_BEHIND_RE.match(text, end) and not dated
     if not found or (found["entry"] and not in_book):
-        return [("issue", (start, end))]
+        units = [("issue", (start, end))]
+        if behind := _ENTRY_IN_ISSUE_RE.match(text, end):
+            units.append(("entry", behind.span("entry")))
+        return units
+    if found["entry"] and not found["volume"]:
+        at = max(0, start - 80)
+        if before := _ISSUE_BEFORE_RE.search(text[at:start]):
+            span = at + before.start("issue"), at + before.end("issue")
+            return [("issue", span), ("entry", found.span("entry"))]
     return [(unit, found.span(unit)) for unit in ("volume", "entry") if found[unit]]
 
 
@@ -3299,6 +3395,9 @@ def build_page_publications(
                 )
     if not built:
         return {}
+    person = page_title if is_author_page(categories) else None
+    for _, _, publication in built:
+        _complete_volume(publication, display, person)
 
     _attach_contributions(built, segmented["unsegmentedSections"], text, cited=cited)
 

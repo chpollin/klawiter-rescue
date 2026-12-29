@@ -1445,9 +1445,11 @@ const Detail = {
     if (!container) return '';
     const parts = [];
     if (container.title) parts.push(esc(container.title));
+    if (container.authors) parts.push(`by ${container.authors.map(esc).join(' and ')}`);
     if (container.place) parts.push(esc(container.place));
     if (container.issue) parts.push(`issue ${esc(container.issue)}`);
     if (container.pages) parts.push(`pp. ${esc(container.pages)}`);
+    if (container.columns) parts.push(`cols. ${esc(container.columns)}`);
     return parts.join(', ');
   },
 

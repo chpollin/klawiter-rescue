@@ -115,22 +115,25 @@ _THESIS = re.compile(
     re.IGNORECASE,
 )
 PAGES_RE = re.compile(
-    r",?\s*pp?\.\s*(?!\d{1,2} [A-Z][a-z]+ \d{4})"
+    # "Op. 9" (page 3278), "509p. 4th edition" (page 2408) and the pages of a preface
+    # in brackets (page 2303) are none of the text. "ppp." is a slip (page 2204).
+    r",?\s*(?<![\w\[)])p{1,3}\.\s*(?!\d{1,2} [A-Z][a-z]+ \d{4})"
     # A newspaper counts its sections by letters ("pp. A15-A20", page 1969).
     r"(?P<pages>[A-Z]{1,2}\d+(?:[-–][A-Z]{0,2}\d+)?"
     r"|\(?(?:\d|[ivxlc]+\b|[IVXLC]+\b)[\d()ivxlcIVXLC\-–]*"
     # "pp. 21, 23, 26-28" (page 6962)
-    r"(?:, \(?\d{1,3}\)?(?:[-–]\(?\d{1,3}\)?)?(?![\d:/]| [A-Z]|p\.))*)"
+    r"(?:, \(?\d{1,3}\)?(?:[-–]\(?\d{1,4}\)?)?(?![\d:/]| [A-Z]|p\.))*)"
 )
 ISSUE_RE = re.compile(
-    r"[\s,\[](?P<issue>(?:(?P<volume>Vol\.?\s*\d+)(?!\d| of)[,:]?\s*)?"
-    r"N(?:os?|rs?)\.\s*(?:\d{1,3}(?:\.\d+)+|\d[\d/\-–]*)(?! above)"
+    r"[\s,\[](?P<issue>(?:(?P<volume>Vol\.?\s*(?:\d+|[IVXLC]+\b))(?!\d| of)[,:]?\s*)?"
+    r"N(?:os?|rs?)(?:\.\s*|(?<=\d: No)\s)(?:\d{1,3}(?:\.\d+)+|\d{1,3},\d(?=, pp)|\d[\d/\-–]*)(?! above)"
     r"|Vol\.?\s*\d+(?!\d| of)"
     # A Roman volume or a bare number counts where its date and the pages follow, at
     # which a search for the number ends ("Vol. IV [June 2015]", page 3816; "36 [1992]",
     # page 1640).
     r"|(?:Vol\.\s*[IVXLC]+(?::\s?No\. \d+)?|(?<=, )\d{1,3}(?:/\d{1,3})?)(?= \[(?:[^\[\]\n]{0,30} )?\d{4}\](?:,? pp?\.|$))"
-    r"|\d+:(?:(?<!\d{4}:)\s)?\d[\d/\-–]*)"
+    # "19:05-19:30" is the time of a broadcast (page 6804).
+    r"|\d+:(?:(?<!\d{4}:)\s)?\d[\d/\-–]*(?![\d/\-–:]))"
 )
 _PUBLISHED_BY = re.compile(
     r"\bPublished by (?:the\s+)?(?P<publisher>[^\W\d_][^\[\],\n]+?)\s*(?=\[|,|$)"
