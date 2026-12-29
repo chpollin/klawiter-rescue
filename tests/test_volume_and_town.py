@@ -6,7 +6,13 @@ The cases quote the first lines of the pages they name.
 import pytest
 from export_tei import names_volume
 from lib.citations import ISSUE_RE, PAGES_RE, bracket_town
-from lib.publications import build_page_publications, numbering_units
+from lib.publications import (
+    _credits,
+    build_page_publications,
+    cited_container,
+    numbering_units,
+    stated_date,
+)
 
 PLACES = {
     "Wien",
@@ -141,3 +147,43 @@ def test_a_person_between_volume_and_pages_is_the_volumes(
     spans["pages"] = [{"textStart": pages, "textEnd": pages + 5}] if pages else []
     credit = {"role": role, "name": "A"}
     assert names_volume(credit, [{"textStart": at}], spans.__getitem__) is volume
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        # 1706, 3816, 2428: a bare number, a Roman volume, a reference in the bracket.
+        (" [Zagreb], 46 [1994], pp. (217)-218", "46"),
+        (" [Amsterdam], Vol. IV [June 2015], pp. (1)-29", "Vol. IV"),
+        (" [Wien, 2012 / No. 7 above], No. 10, pp. 132-144", "No. 10"),
+    ],
+)
+def test_number_behind_a_journal_or_volume(text: str, expected: str) -> None:
+    assert ISSUE_RE.search(text)["issue"] == expected
+    assert ISSUE_RE.search(text, 0, text.index(", pp."))["issue"] == expected
+
+
+def test_number_of_a_journal_behind_its_editor() -> None:  # 1706
+    text = (
+        "[Aufruf fűr die ősterreichischen Juden] in Treči program Hrvatskog radija "
+        "[Zagreb. Edited by Stjepan Čuič], 46 [1994], p. (219)"
+    )
+    found = cited_container(text, 1994)
+    assert text[slice(*found["issue"])] == "46"
+
+
+def test_collaborators_are_no_editors() -> None:  # 2050
+    text = (
+        "Edited by Kurt Fassmann with the collaboration of Max Bill, Walter Jens "
+        "and Eugen Kogon. 12 vols."
+    )
+    roles = [(credit["role"], credit["name"]) for credit in _credits(text)]
+    assert roles[:2] == [("editor", "Kurt Fassmann"), ("contributor", "Max Bill")]
+    assert [role for role, _ in roles].count("contributor") == 3
+
+
+def test_a_doubtful_span_of_years_stays_whole() -> None:  # 5466
+    text = "Noveli / Ukrainian [Kiïv 1920-1929?], No. 2"
+    at = text.index("1920")
+    (start, end), year = stated_date(text, at, at + 4)
+    assert (text[start:end], year) == ("1920-1929?", "1920")

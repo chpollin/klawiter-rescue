@@ -45,6 +45,11 @@ def test_a_page_that_only_refers_names_no_printing():
     assert not only_refers(
         '"Un poeme" in Le Figaro [Paris], 17 September 1938, p. 6. See: Augenblick'
     )
+    assert only_refers('"Amok" [Der Amokläufer]. See: Der Amokläufer [Translations]')
+    assert only_refers(  # 6791, the year is that of the volume referred to
+        '"An die Veranstalter!". See: Worte [Wien, 2019], No. 19, pp. 119-122'
+    )
+    assert not only_refers("Duantou yanhou [1995]. See: Duantou yanhou")  # 819
 
 
 def test_a_list_below_the_title_gives_its_first_printing():

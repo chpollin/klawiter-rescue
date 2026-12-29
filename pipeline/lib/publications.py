@@ -927,6 +927,10 @@ def _volume_of_text(
     if spans and (extra := _BEHIND_VOLUME_RE.search(text, *spans["title"])):
         spans["title"] = spans["title"][0], extra.start()
     name = text[slice(*spans["title"])] if spans else ""
+    # "Badawī, 'Abd al-Raḥmān. Al-Mawt wa'l-'abqariyyah" (page 4101)
+    if author := re.match(r"[^\W\d_a-z][\w'-]+, '[^.,\n]{2,30}\. ", name):
+        spans["title"] = spans["title"][0] + author.end(), spans["title"][1]
+        name = name[author.end() :]
     if (
         not name
         or name.count('"') % 2
@@ -997,6 +1001,9 @@ def _name_region(text: str, start: int, name: str) -> tuple[int, int]:
     return start, len(text) if line_end < 0 else line_end
 
 
+_COLLABORATORS_RE = re.compile(r"\s+(with the collaboration of)\s+(?=[A-Z])")
+
+
 def _credits(text: str) -> list[dict]:
     """Read the credited roles a source passage states, with their labels."""
     return [credit for credit, _ in _credit_readings(text)]
@@ -1058,6 +1065,26 @@ def _credit_readings(text: str) -> list[tuple[dict, dict]]:
             continue
         name = credited_name(text, match.end())
         if not name:
+            continue
+        # "Edited by A with the collaboration of B, C and D" names one editor and
+        # several contributors (page 2050).
+        cue = _COLLABORATORS_RE.search(name)
+        if cue and text.startswith(name, match.end()):
+            at = match.end()
+            add(
+                {"role": role, "name": name[: cue.start()], "creditLabel": stated},
+                {"name": (at, at + cue.start()), "creditLabel": match.span(1)},
+            )
+            people = [(name[cue.end() :], (at + cue.end(), at + len(name)))]
+            for person, span in people + _further_names(text, at + len(name)):
+                add(
+                    {
+                        "role": "contributor",
+                        "name": person,
+                        "creditLabel": cue.group(1),
+                    },
+                    {"name": span, "creditLabel": (at + cue.start(1), at + cue.end(1))},
+                )
             continue
         credit = {"role": role, "name": name, "creditLabel": stated}
         if _uncertain_after(text, match.end(), name):
@@ -2253,7 +2280,8 @@ _VOLUME_END_RE = re.compile(
     rf"|{_PLACE_BEFORE_COLON})|(?<=[?!]) (?={_PLACE_BEFORE_COLON}|\d+p\.)"
 )
 _YEAR_AND_PAGES = (
-    r"(?:(?P<number>(?:Vol\. \d+[,:] ?)?No\. \d[\d\-/]*|\d+:\d[\d\-/]*) \[(?:[^\[\]\n]* )?"
+    r"(?:(?P<number>(?:Vol\. \d+[,:] ?)?No\. \d[\d\-/]*|\d+:\d[\d\-/]*"
+    r"|Vol\. (?:\d+|[IVXLC]+)|(?<=, )\d{1,3}(?:/\d{1,3})?) \[(?:[^\[\]\n]* )?"
     r"|(?<!\d))%s(?!\d)(?:(?:/| and )\d{4})?\]?,?"
     r"(?P<issue> (?:Vol\. \d+)?(?:,? ?Nos?\. \d[\d.\-/]*)?,)?"
     r" pp?\. ?(?P<pages>\(?[\divxlc][\d()ivxlc\-–]*)"
@@ -2472,7 +2500,7 @@ _MONTHS = (
     "December"
 ).split()
 _NUMBERING_RE = re.compile(
-    r"(?P<volume>Vol\.\s*\d+)?(?:[\s,:]*(?P<entry>N(?:os?|r)\.\s*\d[\d.\-/]*))?"
+    r"(?P<volume>Vol\.\s*(?:\d+|[IVXLC]+\b))?(?:[\s,:]*(?P<entry>N(?:os?|r)\.\s*\d[\d.\-/]*))?"
 )
 # The heading of a part may stand between ("2017], VII: Quatro anos depois, No. 4", page 6632),
 # and the bracket may be left open ("[Paris, 1927, No. 4", page 722).
@@ -2558,6 +2586,9 @@ def stated_date(text: str, start: int, end: int) -> tuple[tuple[int, int], str] 
     if not re.fullmatch(r"\d{4}", year):
         return None
     lead = text[max(0, start - 40) : start]
+    # A doubtful span of years ("[Kiïv 1920-1929?]", page 5466).
+    if span := re.compile(r"[-–]\d{4}\?").match(text, end):
+        return (start, span.end()), year
     if found := _PERIOD_LEAD_RE.search(lead):
         return (start - len(lead) + found.start(), end), year
     if not (found := _DATE_LEAD_RE.search(lead)):
@@ -2571,9 +2602,11 @@ def stated_date(text: str, start: int, end: int) -> tuple[tuple[int, int], str] 
     return (start - len(lead) + found.start(), end), iso
 
 
-# '"Augusto Rodin". See: Rodin, Auguste / Spanish' (page 5934).
+# '"Augusto Rodin". See: Rodin, Auguste / Spanish' (page 5934), also with the original
+# title in a bracket, '"Amok" [Der Amokläufer]. See: ...' (page 7260).
 _ONLY_REFERENCE_RE = re.compile(
-    r"\s*(?:[\"“][^\n]+?[\"”]\.?|[^\n\"“\[\]]{1,120}\.)?\s*See:[^\n]+\s*"
+    r"\s*(?:[\"“][^\n]+?[\"”]|[^\n\"“\[\]]{1,120}(?=[.\s]))?"
+    r"\s*(?:\[[^\n\]]*\])?\s*\.?\s*See:[^\n]+\s*"
 )
 
 

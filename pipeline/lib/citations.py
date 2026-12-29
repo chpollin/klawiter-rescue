@@ -124,7 +124,13 @@ PAGES_RE = re.compile(
 )
 ISSUE_RE = re.compile(
     r"[\s,\[](?P<issue>(?:(?P<volume>Vol\.?\s*\d+)(?!\d| of)[,:]?\s*)?"
-    r"N(?:os?|rs?)\.\s*(?:\d{1,3}(?:\.\d+)+|\d[\d/\-–]*)|Vol\.?\s*\d+(?!\d| of)|\d+:(?:(?<!\d{4}:)\s)?\d[\d/\-–]*)"
+    r"N(?:os?|rs?)\.\s*(?:\d{1,3}(?:\.\d+)+|\d[\d/\-–]*)(?! above)"
+    # A Roman volume or a bare number counts where its date and the pages follow, at
+    # which a search for the number ends ("Vol. IV [June 2015]", page 3816; "36 [1992]",
+    # page 1640).
+    r"|Vol\.?\s*\d+(?!\d| of)"
+    r"|(?:Vol\.\s*[IVXLC]+(?::\s?No\. \d+)?|(?<=, )\d{1,3}(?:/\d{1,3})?)(?= \[(?:[^\[\]\n]{0,30} )?\d{4}\](?:,? pp?\.|$))"
+    r"|\d+:(?:(?<!\d{4}:)\s)?\d[\d/\-–]*)"
 )
 _PUBLISHED_BY = re.compile(
     r"\bPublished by (?:the\s+)?(?P<publisher>[^\W\d_][^\[\],\n]+?)\s*(?=\[|,|$)"
