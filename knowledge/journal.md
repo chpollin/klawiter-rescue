@@ -26,6 +26,8 @@ Results that still wait to be checked, integrated or rejected. Before using a po
 
 Next steps of the delivery to Stefan Zweig Digital ([Plan](plan.md#program-from-2026-10-30), D4):
 
+- The file built from `b728810` waits for its ingest by the operator and the read-back after it ([Status](status.md#file-waiting-for-ingest)).
+- A permalink with the short address ends at 404 in production. The correction `17ca4be` lies on `develop` of `gams-www` and waits for the release by the operator.
 - The search of Stefan Zweig Digital answers HTTP 500. Only the operators of GAMS can repair it, and until then no Klawiter hit can be seen.
 
 Code and tests (proposals, agents, 2026-12-24 and 2026-12-28; requirements `R19`, `R20` and `R22`):
@@ -34,7 +36,7 @@ Code and tests (proposals, agents, 2026-12-24 and 2026-12-28; requirements `R19`
 - The mutation suite does not read the identifier register, and no check compares what an identifier denotes in two deliveries (`R22`).
 - The mark `uncertain` of a credited name is lost in the TEI ([TEI profile](tei-profile.md#open)).
 - `.github/baseline-metrics.json` differs by one or two from the quality report on some entry types.
-- The values the [second measurement](../snapshots/second-measurement-2026-12-28/report.md) found wrong or missing, listed there by kind, stand in the next file.
+- The values the [second measurement](../snapshots/second-measurement-2026-12-28/report.md) found wrong or missing, listed there by kind, stand in the file in production and in the one that waits for its ingest.
 - `AUTHORITY_DECISION_NOTE` in `docs/js/pages.js` is fixed text, which `tests/static_pages.test.js` pins.
 - `06_validate.py` reports a `languageCode` that is always 0.
 
@@ -64,6 +66,13 @@ Deferred (outside the Wiki-only delivery of 2026-12-18):
 - Drafts of the session of 2026-10-30 (`audit-pipeline/`, outside the repository) for the Promptotyping case study, the DIA-XAI proposal and the observation log await review ([Plan](plan.md#program-from-2026-10-30)).
 
 ## Entries
+
+### 2026-12-29 Knowledge documents compared with code, data and Git
+
+- Trigger: the operator asked for a curation (`/promptotyping curate`, against the project). An agent compared the documents with their sources, a second one without the reasoning of the first read the TEI profile and the status. No person has checked the corrections.
+- Found: three documents named `gams-www` `041254c` as the source of the typed contributor nodes. That commit never reached `main`, the types in production come from `f400fea`. The schema register described an ontology version that 3.0.0 has replaced.
+- Corrected: [TEI profile](tei-profile.md) on which pages put persons into `monogr/respStmt` and on the limits of reading the opening line, [status](status.md) and [plan](plan.md) on the three files of 24, 28 and 29 December, R19 and R21 in [Specification](specification.md), [Testing](testing.md), [Data](data.md), the index and `data/schema/README.md`.
+- Evidence: `git merge-base --is-ancestor` for each named commit, `pipeline/export_tei.py`, `pipeline/lib/publications.py`, `szd-TORDF.xsl` on `main`. External sources were not consulted.
 
 ### 2026-12-29 Editors, forewords and series of pages without a publication layer
 

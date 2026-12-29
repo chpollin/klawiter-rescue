@@ -4,11 +4,11 @@ This directory holds SHACL shape files for the Klawiter Bibliography (`klawiter-
 
 ## Active production SHACL contracts
 
-| File | Validated artifact | Runner | Alignment to SZDO v2.2.0 |
+| File | Validated artifact | Runner | Alignment to SZDO 3.0.0 |
 |---|---|---|---|
 | `work-edition-shapes.ttl` | `data/output/editions/work-editions.jsonld` (Gate 1 & Gate 2 canonical Work/Edition graph) | `pipeline/validate_editions.py`, `pipeline/validate_reconciliation.py` | Internal `klawiter:` + `schema:` + `oa:` + `prov:` canonical dataset |
 | `flat-shapes.ttl` | `data/output/klawiter.jsonld` (derived convenience projection) | `pipeline/06_validate.py` | Internal `klawiter:` + `schema:` + `dcterms:` flat projection |
-| `szd-pilot-shapes.ttl` | GAMS search RDF for `o:szd.klawiter` emitted by `szd-TORDF.xsl` | `pipeline/szd_preflight.py` | Validates the GAMS search projection aligned with `SZDO` v2.2.0 on `szdo:Manifestation`, active `szdo:name`, typed `szdo:Person`/`szdo:Organisation` contributor blank nodes, and ISO 639-2 `szdo:language` URIs, while retaining the GAMS v0.x search-projection departures (deprecated literals `szdo:pubPlace` and `szdo:publisher`, the literal fallback on `szdo:language` instead of `szdo:languageLabel`, `xsd:gYear` on `szdo:dateOfPublication`); runs without RDFS inference so `sh:not [ sh:class lrm:E4 ]` keeps the search graph apart from an LRM-ER graph |
+| `szd-pilot-shapes.ttl` | GAMS search RDF for `o:szd.klawiter` emitted by `szd-TORDF.xsl` | `pipeline/szd_preflight.py` | Validates the GAMS search projection, whose terms `SZDO` 3.0.0 defines as the stylesheet writes them. That covers `szdo:Manifestation`, `szdo:name`, contributor blank nodes typed `szdo:Person` or `szdo:Organisation`, `szdo:language` as an ISO 639-2 address or, for a language without a code, as text, `szdo:pubPlace` and `szdo:publisher` as text and `xsd:gYear` on `szdo:dateOfPublication`; runs without RDFS inference so `sh:not [ sh:class lrm:E4 ]` keeps the search graph apart from an LRM-ER graph |
 
 ## Frozen local research pilot (non-production)
 

@@ -3,7 +3,7 @@
   RELAX NG schema of the Klawiter TEI profile, the delivery format for
   Stefan Zweig Digital (knowledge/tei-profile.md). It admits only the subset
   of TEI P5 that pipeline/export_tei.py writes, with closed value lists for
-  the profile's own vocabularies: @resp names one of the four applications,
+  the profile's own vocabularies: @resp names one of the listed applications,
   @ana one of the four statement states, and every valued element carries
   both. What RELAX NG cannot check, that a pointer resolves, that a passage
   is the text at its offsets and that the values are the canonical ones, is

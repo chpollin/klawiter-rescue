@@ -14,13 +14,13 @@ updated: 2026-12-29
 
 # Current project status
 
-The Wiki bibliography is public on Stefan Zweig Digital as `o:szd.klawiter`, with a German and an English page, searchable data (RDF) and the TEI. The file in production was built and ingested on 29 December 2026. Its titles, persons and publishers lead to the registers of the site. No person has checked the data systematically, and every value is marked as not reviewed, as a proposal or as contested. Links that a rule confirms are marked as confirmed by that rule. One Wikidata link, on page 212, was assigned by the operator. The print strand, the merge of wiki and print and the human verification round are deferred under the operator decision of 2026-12-18 ([Governance](governance.md#operator-principles)).
+The Wiki bibliography is public on Stefan Zweig Digital as `o:szd.klawiter`, with a German and an English page, the data for the search (RDF) and the TEI. The search itself fails because of a fault in GAMS. The file in production was built and ingested on 29 December 2026, and a newer one [waits for its ingest](#file-waiting-for-ingest). Its titles, persons and publishers lead to the registers of the site. No person has checked the data systematically, and every value is marked as not reviewed, as a proposal or as contested. Links that a rule confirms are marked as confirmed by that rule. One Wikidata link, on page 212, was assigned by the operator. The print strand, the merge of wiki and print and the human verification round are deferred under the operator decision of 2026-12-18 ([Governance](governance.md#operator-principles)).
 
 This snapshot records the current verified evidence and its limits. [Plan](plan.md) owns milestones, [Governance](governance.md) owns acceptance, and [Journal](journal.md) records the chronological work and open findings.
 
 ## Delivery to Stefan Zweig Digital
 
-| | In production since 29 December 2026 | Before it, ingested on 28 December |
+| | In production since 29 December 2026 | Before it, built on 24 and ingested on 28 December |
 |---|---|---|
 | Source state of this repository | `4d2a1ce` | `949eea4` |
 | SHA-256 of `SZDKLA.xml` (LF) | `3e879b67b079f4a0c04b587e4a527435c06ea57cb8e7a1353487ce99983774b8` | `8f8b95f63ed933576ccaad0b837af5fba417fa524066a06638b2470e78540d0e` |
@@ -34,11 +34,11 @@ Most of the new publications are the plain citations on the pages of secondary l
 
 The read-back of 29 December compared the TEI on GAMS with the delivered file element by element and found no difference. The RDF on GAMS has the same number of triples as the local build, 7,106 publications and 185 entries without one. The query `query:szd.fulltext` includes the bibliography since that day, but the search of Stefan Zweig Digital answers HTTP 500 because of a fault in GAMS. What is left stands in [Plan](plan.md) under D4.
 
-The file is the short form derived from the export ([TEI profile](tei-profile.md#export-and-delivery-file)). About a thousand texts cited in a volume or journal are contributions in it and name their volume, number and pages. The file replaces a version of 28 December that was never ingested.
+The file is the short form derived from the export ([TEI profile](tei-profile.md#export-and-delivery-file)). About a thousand texts cited in a volume or journal are contributions in it and name their volume, number and pages. Between the two files of the table stands a version built on 28 December (`b944786`), which was never ingested. The second measurement and one check below refer to it.
 
 ### File waiting for ingest
 
-Built on 29 December 2026 from `b728810`, SHA-256 (LF) `ba171096eb3f9226b5eca2e9d8acbcc314dd389dfe95be268f7417a3f0120b8a`, in `SZD` since `0dfef656`. It holds the publications and identifiers of the file in production and adds 87 editors, writers of forewords and other contributors and 27 series in 94 publications ([TEI profile](tei-profile.md#contributors-and-series-of-pages-without-a-publication-layer)). The local RDF has 72,999 triples, 261 more than production, three for each person. All checks of `pipeline/acceptance.py` and the preflight pass. An LLM agent compared the added values with the Wiki text, no person has. The operator ingests it into `o:szd.klawiter`.
+Built on 29 December 2026 from `b728810`, SHA-256 (LF) `ba171096eb3f9226b5eca2e9d8acbcc314dd389dfe95be268f7417a3f0120b8a`, in `SZD` since `0dfef656`. It holds the publications and identifiers of the file in production and adds 87 editors, writers of forewords and other contributors and 27 series, together in 94 publications ([TEI profile](tei-profile.md#contributors-and-series-of-pages-without-a-publication-layer)). The local RDF has 72,999 triples, 261 more than production, three for each person. All checks of `pipeline/acceptance.py` and the preflight pass. An LLM agent compared the added values with the Wiki text, no person has. The operator ingests it into `o:szd.klawiter` ([steps](plan.md#program-from-2026-10-30), D4).
 
 ### Checks of the file in production
 
@@ -69,7 +69,7 @@ The delivery file adds links to the registers of Stefan Zweig Digital, 1,846 on 
 ## What is known about the correctness
 
 - The [first measurement](../snapshots/gold-standard-2026-12-28/report.md) compared the file of 24 December with two readings by LLM agents. The rates come from 150 pages drawn at random, 50 difficult pages were read beside them. About 0.8 % of the recorded values are wrong or belong to another publication (interval 0.2 to 1.6 %), and about 8 % of the values the source gives for a recorded publication are missing or incomplete (5 to 11 %).
-- The [second measurement](../snapshots/second-measurement-2026-12-28/report.md) compared the version of 28 December, the direct predecessor of the file in production, with two readings of 150 newly drawn pages. About 0.6 % of the recorded values are wrong (0.1 to 1.2 %), and about 2.4 % of the values the source gives for a recorded publication are missing or incomplete (1.3 to 3.7 %). No page label stood in place of a title. Of the 137 pages that describe a publication, 2 have no record at all. In the first measurement it was 41 of 138. The two shares cover the publications the export and both readings have in common. Outside them are eight publications missing on five pages that have others, further publications on nine pages whose correctness was not measured, and 50 pages that were not drawn because they have no text or a very long one. The errors found stay in the file and are listed there. The [closing measurement](../snapshots/closing-measurement-2026-12-28/report.md) before it had found 0.9 % and 3.8 %, and the intervals of the two overlap.
+- The [second measurement](../snapshots/second-measurement-2026-12-28/report.md) compared the version of 28 December that was never ingested with two readings of 150 newly drawn pages. About 0.6 % of the recorded values are wrong (0.1 to 1.2 %), and about 2.4 % of the values the source gives for a recorded publication are missing or incomplete (1.3 to 3.7 %). No page label stood in place of a title. Of the 137 pages that describe a publication, 2 have no record at all. In the first measurement it was 41 of 138. The two shares cover the publications the export and both readings have in common. Outside them are eight publications missing on five pages that have others, further publications on nine pages whose correctness was not measured, and 50 pages that were not drawn because they have no text or a very long one. The errors found stay in the file and are listed there. The [closing measurement](../snapshots/closing-measurement-2026-12-28/report.md) before it had found 0.9 % and 3.8 %, and the intervals of the two overlap.
 - The overall share hides differences between the fields. Editors and translators are the weakest. The table gives the plain counts of the second measurement, not weighted to the bibliography (`fields` in [rates.json](../snapshots/second-measurement-2026-12-28/rates.json)).
 
 | Field | Recorded | Wrong | Open to interpretation | Missing or incomplete |
@@ -89,7 +89,7 @@ The delivery file adds links to the registers of Stefan Zweig Digital, 1,846 on 
 
 ## Current Wiki corpus metrics
 
-Figures of the production run of 28 December (`b944786`), from the artifacts named in the table.
+Figures of the pipeline run of 28 December (`b944786`), from the artifacts named in the table.
 
 | Population | Current count | Source artifact |
 |---|---:|---|
