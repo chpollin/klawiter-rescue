@@ -220,7 +220,7 @@ The operator set on 2026-10-30 that the bibliography reaches Stefan Zweig Digita
 | C1 Curation surface prototype | deferred (2026-12-18) | local route `#review` with queue, checkability first, decisions per value, trial log (see One record desk) | Node tests, browser screenshots, an independent review against the reviewer tasks | the operator tries it on real records |
 | P Production | deferred (2026-12-18) | after the human round of M2 and the merged-bibliography identifier scheme | the D1–D4 checks on the reviewed data | the operator instructs the production ingest |
 
-The steps of D4. They are done for the file in production, built from `4d2a1ce`, with the website release `b7b629a` of `gams-www`. The file from `fb82c17` needs steps 2 to 4 only, because `szd-TORDF.xsl` has not changed since and the page in production (`6e49936`) shows persons and series already.
+The steps of D4. They are done for the file in production, built from `4d2a1ce`, with the website release `b7b629a` of `gams-www`. The file from `f17be56` needs steps 2 to 4 only, because `szd-TORDF.xsl` has not changed since and the page in production (`6e49936`) shows persons and series already.
 
 1. Release the website first when its stylesheets changed. GAMS builds the search data during the ingest with the `szd-TORDF.xsl` it serves at that moment.
 2. Ingest the file into `o:szd.klawiter`. The log names 0 new objects and 1 refreshed object, which holds for the TEI only. Building the RDF can take longer than the gateway of GAMS waits, and Cirilo then logs `Error ingesting datastream'RDF'` with a 504 Gateway Time-out. On 2026-12-29 the RDF was missing after one such ingest and complete after the next, so only the comparison decides.

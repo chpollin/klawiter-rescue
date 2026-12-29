@@ -26,7 +26,7 @@ Results that still wait to be checked, integrated or rejected. Before using a po
 
 Next steps of the delivery to Stefan Zweig Digital ([Plan](plan.md#program-from-2026-10-30), D4):
 
-- The file built from `fb82c17` waits for its ingest by the operator and the read-back after it ([Status](status.md#file-waiting-for-ingest)).
+- The file built from `f17be56` waits for its ingest by the operator and the read-back after it ([Status](status.md#file-waiting-for-ingest)).
 - A permalink with the short address ends at 404 in production. The correction `17ca4be` of `gams-www` is approved and merged locally (`5fa9c3e`), and waits for the push and a GAMS update.
 - The search of Stefan Zweig Digital answers HTTP 500. Only the operators of GAMS can repair it, and until then no Klawiter hit can be seen.
 
@@ -75,7 +75,7 @@ Deferred (outside the Wiki-only delivery of 2026-12-18):
 - Changed: `bracket_town` in `pipeline/lib/citations.py`, `_volume_of_text`, `container_town` and `numbering_units` in `pipeline/lib/publications.py`, `names_volume` in `pipeline/export_tei.py`, `pipeline/acceptance.py` ([TEI profile](tei-profile.md#contributions-in-volumes-and-journals)). The whole pipeline ran anew without an LLM call.
 - Corrected: page 1587 has its series number in the right place, so the doubt in the entry below does not hold. The first form of the rule took the author before a volume for its title (page 4108) and carried an extent or an editor into the title (pages 3708 and 2286).
 - Left open: single wordings, listed in [Plan](plan.md).
-- Doubted: the session that wrote the rules read every new town, every new volume and every person moved to a volume against its passage. No second agent and no person has read them.
+- Doubted: the session that wrote the rules read the new towns, the new volumes and the persons moved to a volume against its passage. No second agent and no person has read them.
 - Evidence: `tests/test_volume_and_town.py`. Compared with the file before, no publication, identifier or word of the Wiki text is lost or new.
 
 ### 2026-12-29 Dates, volumes and numbers read as the source states them
