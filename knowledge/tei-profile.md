@@ -49,7 +49,7 @@ No person has checked these links. A reading of one passage for each linked work
 
 ### Links to Wikidata
 
-LLM agents proposed the links from places, persons and publishers to Wikidata. `pipeline/link_rule.py` confirms a link where its conditions, which stand in the docstring, leave no other reading. An LLM agent read the list of all links the rule confirmed on 2026-12-29 and saw no wrong one. Most of the spellings it left undecided failed for a reason of form, such as a double spelling (`Kiïv/Kiev`), an American city for which Wikidata does not name English, or a publisher whose name has an addition. These links stay proposals, and no person has checked either group. The counts stand in [Status](status.md#links-and-review-states-in-the-next-file).
+LLM agents proposed the links from places, persons and publishers to Wikidata. `pipeline/link_rule.py` confirms a link where its conditions, which stand in the docstring, leave no other reading. An LLM agent read the list of all links the rule confirmed on 2026-12-29 and saw no wrong one. Most of the spellings it left undecided failed for a reason of form, such as a double spelling (`Kiïv/Kiev`), an American city for which Wikidata does not name English, or a publisher whose name has an addition. These links stay proposals, and no person has checked either group. The counts stand in [Status](status.md#links-and-review-states-in-the-file-in-production).
 
 ## Delivery decisions
 

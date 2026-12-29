@@ -26,7 +26,6 @@ Results that still wait to be checked, integrated or rejected. Before using a po
 
 Next steps of the delivery to Stefan Zweig Digital ([Plan](plan.md#program-from-2026-10-30), D4):
 
-- The website release comes first (push of `gams-www` with VPN, then the GAMS update). The operator then ingests the next file and copies the search query, and a session reads both back. The order and its reason stand in the plan.
 - The search of Stefan Zweig Digital answers HTTP 500. Only the operators of GAMS can repair it, and until then no Klawiter hit can be seen.
 
 Code and tests (proposals, agents, 2026-12-24 and 2026-12-28; requirements `R19`, `R20` and `R22`):
@@ -68,6 +67,13 @@ Deferred (outside the Wiki-only delivery of 2026-12-18):
 
 Entries of 2026-12-25 and later stand singly, older ones are milestones. The full wording of the entries condensed on 2026-12-25 stands in the [Journal archive](journal-archive.md), the wording condensed on 2026-12-29 in Git.
 
+### 2026-12-29 Rebuilt file in production
+
+- Trigger: The operator ran the GAMS update and ingested the file.
+- Found: The TEI on GAMS equals the delivered file element by element, and the RDF has the triples and the 7,106 publications of the local build. The log reported `Error ingesting datastream'RDF'` for both ingests of the day. Behind it stands a 504 Gateway Time-out in the log of Cirilo. After the first ingest the RDF was missing, after the second it was complete.
+- Changed: The [plan](plan.md#program-from-2026-10-30) no longer takes the message in the log as the test of an ingest, only the comparison with GAMS.
+- Evidence: read-back by the coordinating session on 2026-12-29. A second session compared the TEI again and counted the publications in the RDF.
+
 ### 2026-12-29 Coordinates follow the decided place
 
 - Trigger: A session that drew a map from the data found Garden City, NY in Singapore.
@@ -92,7 +98,7 @@ Entries of 2026-12-25 and later stand singly, older ones are milestones. The ful
 - Found: The link rule confirms 269 of the 357 linked spellings. An LLM agent read their list and a random sample of 100 contributions ([TEI profile](tei-profile.md#links-to-wikidata), [contributions](tei-profile.md#contributions-in-volumes-and-journals)).
 - Corrected: Two sentences of the link rule were changed after its first results, which its docstring marks. The larger namesake no longer drops out by the number of publications, and Standard Chinese counts as Chinese. The check of the passages had reported three series titles because of an error of its own, and the check of the link producers had not read the links inside `standOff`.
 - Not read by a person: the links to the registers, the Wikidata links and the contributions.
-- Evidence: [Status](status.md#checks-of-the-next-file), `tests/test_link_rule.py`, `tests/test_tei_delivery.py`, `tests/test_cited_container.py`, `data/provenance/wikidata-link-evidence.json`. The answers of Wikidata are also kept as a local backup outside the repository.
+- Evidence: [Status](status.md#checks-of-the-file-in-production), `tests/test_link_rule.py`, `tests/test_tei_delivery.py`, `tests/test_cited_container.py`, `data/provenance/wikidata-link-evidence.json`. The answers of Wikidata are also kept as a local backup outside the repository.
 
 ### 2026-12-29 Knowledge documents curated against the project, work paused
 
