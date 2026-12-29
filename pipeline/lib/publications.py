@@ -2161,6 +2161,111 @@ def cited_container(text: str, year: object) -> dict[str, tuple[int, int]]:
     return {name: span for name, span in parts.items() if span}
 
 
+def _record_statement(text: str, year: object) -> tuple[int, int, int] | None:
+    """Start and end of the opening line, and where the year of its imprint stands.
+
+    The year behind a comma closes the imprint. Without one the first mention
+    counts, so nothing behind a date in the title is read (page 1663).
+    """
+    if not year:
+        return None
+    start = len(text) - len(text.lstrip())
+    end = text.find("\n", start)
+    end = len(text) if end < 0 else end
+    number = re.escape(str(year)[:4])
+    found = re.compile(rf",\s*\(?({number})\b").search(text, start, end)
+    if found:
+        return start, end, found.start(1)
+    at = text.find(str(year)[:4], start, end)
+    return (start, end, at) if at >= 0 else None
+
+
+# What the reader of names takes along on these pages and is no name: the
+# container (page 5415), assistants (2687, 2703), a purpose (7326), a volume
+# number (3979).
+_NAME_OVERRUN_RE = re.compile(
+    r"\s+(?:in\s+(?=[^\W\d_a-z])|with the assistance of\b|for the\b)"
+    r"|\.\s+[IVXLC]+\.\s"
+)
+
+
+def record_credits(text: str, year: object) -> list[tuple[dict, dict]]:
+    """The editors and contributors a page without a publication layer states.
+
+    They stand in its opening line before the year of the imprint; a later one
+    belongs to a source, a review or a reprint. The translator is a field of
+    the record and is left out. A foreword to a series is none to the book
+    (page 837).
+    """
+    line = _record_statement(text, year)
+    if not line:
+        return []
+    start, _, stop = line
+    found = []
+    for credit, spans in _credit_readings(text[start:stop]):
+        label = credit["creditLabel"]
+        if credit["role"] == "translator" or re.search(r"\bseries\b", label):
+            continue
+        first, last = (start + at for at in spans["name"])
+        if overrun := _NAME_OVERRUN_RE.search(text, first, last):
+            last = overrun.start()
+        # "Brasil, um país do futuro? Edited by" (page 2761).
+        label = re.split(r"[?!]\s+", label)[-1]
+        name = _flat(text[first:last])
+        found.append(({**credit, "name": name, "creditLabel": label}, (first, last)))
+    return found
+
+
+# A quotation about the copy (page 166), a printer (1980) and a volume of the set (3299).
+_RECORD_SERIES_NOTE_RE = re.compile(r"[“\"]|Printed\b|Vol\. [IVX\d]+$")
+# Page 2179 spells the bracket of page 2177 out as "Reihe 1, Deutsche Sprache und
+# Literatur, 1136", so the "1" there counts the subseries and no volume.
+_SUBSERIES_NUMBER_RE = re.compile(r"Europäische Hochschulschriften\. [^,\d]+, 1$")
+_RECORD_SERIES_END_RE = re.compile(
+    r"\.\s+(?:Ph\.\s?D|Series edited by|General Editors?:)"
+)
+
+
+def record_series(text: str, year: object) -> dict[str, tuple[int, int]]:
+    """Series and volume number of a page without a publication layer, as spans.
+
+    The series stands in a labelled bracket of the opening line or in the
+    bracket directly behind the year of the imprint. Behind the date of a
+    newspaper the bracket names its edition or number (pages 2024 and 2069),
+    and a printing or a copy count is a note.
+    """
+    line = _record_statement(text, year)
+    if not line:
+        return {}
+    start, end, at = line
+    opened = _SERIES_LABEL_RE.search(text, start, end)
+    if opened:
+        first = opened.end()
+    elif re.search(r",\s*\(?$", text[start:at]):
+        behind = re.compile(r"\d{4}\)?\s*\[(?=[^\[])").match(text, at, end)
+        if not behind:
+            return {}
+        first = behind.end()
+    else:
+        return {}
+    last = text.find("]", first, end)
+    if last < 0 or "[" in text[first:last]:
+        return {}
+    if cut := _RECORD_SERIES_END_RE.search(text, first, last):
+        last = cut.start()
+    first += len(text[first:last]) - len(text[first:last].lstrip())
+    value = text[first:last]
+    if _SERIES_NOTE_RE.search(value) or _RECORD_SERIES_NOTE_RE.match(value):
+        return {}
+    volume = re.search(r",\s*(?:(?:Vol|No)\.\s*)?(\d{1,4})\s*$", value)
+    if not volume or _SUBSERIES_NUMBER_RE.match(value):
+        return {"title": (first, last)}
+    return {
+        "title": (first, first + volume.start()),
+        "volume": (first + volume.start(1), first + volume.end(1)),
+    }
+
+
 _TWO_SERIES_RE = re.compile(r"([^;]+), (\d+); ([^;]+)")
 
 

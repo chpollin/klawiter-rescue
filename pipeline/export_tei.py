@@ -59,7 +59,13 @@ from collections.abc import Callable, Mapping
 from datetime import date
 from pathlib import Path
 
-from lib.publications import cited_container, numbering_units, two_series
+from lib.publications import (
+    cited_container,
+    numbering_units,
+    record_credits,
+    record_series,
+    two_series,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 DATASET = ROOT / "docs" / "data" / "klawiter.json"
@@ -1041,10 +1047,16 @@ def _publication_from_record(
     # A text cited in a volume or journal is a contribution, no book of its own.
     container = cited_container(vals.src.text, rec.get("year"))
 
-    def scope(tag, start, end, **attrs):
+    def scope(tag, start, end, parent=None, **attrs):
         text = " ".join(vals.src.text[start:end].split())
+        if tag == "persName":
+            if ref := _authority_ref(
+                tag, text, "not-reviewed", auth, rec["sourcePageId"]
+            ):
+                attrs["ref"] = ref
         ev = [{"textStart": start, "textEnd": end}]
-        vals.put(monogr, tag, text, "regex", "not-reviewed", ev, **attrs)
+        parent = monogr if parent is None else parent
+        vals.put(parent, tag, text, "regex", "not-reviewed", ev, **attrs)
 
     own = _el(struct, "analytic") if container else None
     monogr = _el(struct, "monogr")
@@ -1061,6 +1073,12 @@ def _publication_from_record(
         tag = "orgName" if name.startswith("the Editorial ") else "persName"
         attrs = {"role": "translator"}
         put(resp_stmt, tag, "translator", name, **attrs)
+    for credit, span in record_credits(vals.src.text, rec.get("year")):
+        # A credit behind the title of the container names the people of that volume.
+        of_container = container and span[0] > container["title"][0]
+        resp_stmt = _el(monogr if of_container else own, "respStmt")
+        _el(resp_stmt, "resp", credit["creditLabel"])
+        scope("persName", *span, parent=resp_stmt, role=credit["role"])
     if rec.get("languageCode"):
         put(
             own,
@@ -1094,6 +1112,11 @@ def _publication_from_record(
             scope("biblScope", *span, unit=unit)
     if "pages" in container:
         scope("biblScope", *container["pages"], unit="page")
+    if stated := record_series(vals.src.text, rec.get("year")):
+        series = _el(struct, "series")
+        scope("title", *stated["title"], parent=series, level="s")
+        if "volume" in stated:
+            scope("biblScope", *stated["volume"], parent=series, unit="volume")
     content_ev = evid.get("contentItems") or []
     for idx, item in enumerate(rec.get("contentItems") or []):
         rel = _el(struct, "relatedItem", type="constituent")

@@ -381,6 +381,8 @@
           <element name="monogr">
             <!-- The container's title, without @level: the layer does not say whether it is a journal or a book. -->
             <element name="title"><choice><ref name="value"/><empty/></choice></element>
+            <!-- The editor of the volume, on a page without a publication layer. -->
+            <ref name="responsibility"/>
             <ref name="monogrRest"/>
           </element>
         </group>
@@ -433,7 +435,7 @@
     </element>
   </define>
 
-  <define name="responsibilityAndLanguage">
+  <define name="responsibility">
     <zeroOrMore>
       <element name="respStmt">
         <element name="resp"><ref name="nonEmpty"/></element>
@@ -460,6 +462,10 @@
         </choice>
       </element>
     </zeroOrMore>
+  </define>
+
+  <define name="responsibilityAndLanguage">
+    <ref name="responsibility"/>
     <optional>
       <element name="textLang">
         <attribute name="mainLang"><data type="language"/></attribute>

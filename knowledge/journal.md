@@ -65,6 +65,14 @@ Deferred (outside the Wiki-only delivery of 2026-12-18):
 
 ## Entries
 
+### 2026-12-29 Editors, forewords and series of pages without a publication layer
+
+- Trigger: the operator asked to finish the two corrections collected for the next ingest.
+- Changed: `record_credits` and `record_series` in `pipeline/lib/publications.py` read them from the opening line, `pipeline/export_tei.py` writes `respStmt` and `series`. The profile schema admits a contributor of the containing volume. The coverage baseline follows, because a read name splits a line rest in two.
+- Found: 87 persons on 78 pages and 27 series, in 94 publications. No value and no identifier of the file before is lost.
+- Corrected: an LLM agent without knowledge of the rule read all 114 values against the Wiki text. It found one false volume number (page 2177), which the rule now refuses, and one illustrator named only in the label (page 3183).
+- Evidence: `tests/test_record_credits.py`, all checks of `pipeline/acceptance.py`, the preflight with the RDF, both test suites. No person has read the values.
+
 Entries of 2026-12-25 and later stand singly, older ones are milestones. The full wording of the entries condensed on 2026-12-25 stands in the [Journal archive](journal-archive.md), the wording condensed on 2026-12-29 in Git.
 
 ### 2026-12-29 Rebuilt file in production

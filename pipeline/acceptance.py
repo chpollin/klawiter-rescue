@@ -41,7 +41,13 @@ from collections.abc import Callable
 import export_tei
 import tei_delivery
 import tei_mutations
-from lib.publications import cited_container, numbering_units, two_series
+from lib.publications import (
+    cited_container,
+    numbering_units,
+    record_credits,
+    record_series,
+    two_series,
+)
 from lxml import etree
 
 ROOT = export_tei.ROOT
@@ -410,6 +416,13 @@ def _expected_structs(
             tag = "orgName" if name.startswith("the Editorial ") else "persName"
             attrs = {"role": "translator", "label": "Translated by"}
             vals.append(flat(tag, "translator", name, **attrs))
+        for credit, span in record_credits(entry, rec.get("year")):
+            attrs = {"role": credit["role"], "label": credit["creditLabel"]}
+            if ref := _expected_auth_ref(
+                "persName", credit["name"], "not-reviewed", auth, page
+            ):
+                attrs["ref"] = ref
+            vals.append(cited("persName", *span, **attrs))
         if rec.get("languageCode"):
             vals.append(
                 flat(
@@ -448,6 +461,11 @@ def _expected_structs(
                 vals.append(cited("biblScope", *span, unit=unit))
         if "pages" in host:
             vals.append(cited("biblScope", *host["pages"], unit="page"))
+        stated_series = record_series(entry, rec.get("year"))
+        if stated_series:
+            vals.append(cited("title", *stated_series["title"], level="s"))
+        if "volume" in stated_series:
+            vals.append(cited("biblScope", *stated_series["volume"], unit="volume"))
         content_ev = evid.get("contentItems") or []
         for idx, item in enumerate(rec.get("contentItems") or []):
             ev = [content_ev[idx]] if idx < len(content_ev) else []
