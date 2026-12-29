@@ -36,6 +36,10 @@ The read-back of 29 December compared the TEI on GAMS with the delivered file el
 
 The file is the short form derived from the export ([TEI profile](tei-profile.md#export-and-delivery-file)). About a thousand texts cited in a volume or journal are contributions in it and name their volume, number and pages. The file replaces a version of 28 December that was never ingested.
 
+### File waiting for ingest
+
+Built on 29 December 2026 from `b728810`, SHA-256 (LF) `ba171096eb3f9226b5eca2e9d8acbcc314dd389dfe95be268f7417a3f0120b8a`, in `SZD` since `0dfef656`. It holds the publications and identifiers of the file in production and adds 87 editors, writers of forewords and other contributors and 27 series in 94 publications ([TEI profile](tei-profile.md#contributors-and-series-of-pages-without-a-publication-layer)). The local RDF has 72,999 triples, 261 more than production, three for each person. All checks of `pipeline/acceptance.py` and the preflight pass. An LLM agent compared the added values with the Wiki text, no person has. The operator ingests it into `o:szd.klawiter`.
+
 ### Checks of the file in production
 
 | Check on 29 December | Result |
