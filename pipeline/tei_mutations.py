@@ -556,6 +556,13 @@ MUTATIONS: list[tuple[str, str, Callable[[etree._Element], etree._Element | None
         "the issue of a contribution altered",
         _alter("//t:body//t:monogr/t:biblScope[@unit='issue']"),
     ),
+    (
+        "contribution-unit",
+        "the number of a text in its volume made a number of an issue",
+        _alter(
+            "//t:body//t:monogr/t:biblScope[@unit='entry']", "unit", lambda v: "issue"
+        ),
+    ),
     # Milestone D2 structures: entryType, originals, reprints, seeAlso, translations,
     # co-imprints, seriesGloss, editorial notes, online refs, review flags, constituents.
     (

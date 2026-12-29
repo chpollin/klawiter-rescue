@@ -40,4 +40,5 @@ docs/local/
 
 # Regenerable TEI export of every page and the pinned tei_all schema (pipeline/acceptance.py)
 data/output/tei/klawiter-all.xml
+data/output/tei/SZDKLA.xml
 data/cache/

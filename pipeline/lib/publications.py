@@ -2119,6 +2119,77 @@ def page_citation(text: str, attested: set[str]) -> Citation | None:
     return cite
 
 
+# The name of a volume before its bracket. In the displayed text no markup bounds
+# it, so its colons and quotation marks would end the reading too early.
+_PLAIN_HOST_RE = re.compile(
+    r"(?<=[\"”\]])\s*in:?\s+(?=[\"“\w])([^\[\]\n]{2,160}?)(?=\s*\[)"
+)
+_HOST_MARKS = str.maketrans({":": ";", '"': "q", "“": "q", "”": "q"})
+
+
+def cited_container(text: str, year: object) -> dict[str, tuple[int, int]]:
+    """The volume or journal a page's text stands in, as spans of the displayed text.
+
+    For a page without a publication layer that opens with '"Title" in Volume
+    [Place, year], No. 4, pp. 1-9'. Empty where no such citation opens the page
+    or where its year is not the year of the record, which then describes
+    another publication (page 7007).
+    """
+
+    def mask(match: re.Match[str]) -> str:
+        name = match[1]
+        if "See" in name or _PAGES_WORD_RE.search(name):
+            return match[0]
+        return match[0][: -len(name)] + name.translate(_HOST_MARKS)
+
+    cite = page_citation(_PLAIN_HOST_RE.sub(mask, text), set())
+    if not cite or not cite.host:
+        return {}
+    if year and cite.year and text[slice(*cite.year)][:4] != str(year)[:4]:
+        return {}
+    start, end = cite.host
+    # A number set before the bracket is the item's, not part of the name (page 7369).
+    if number := re.search(r",\s*No\. \d+$", text[start:end]):
+        end = start + number.start()
+    if re.fullmatch(r"[\"“][^\"“”]+[\"”]", text[start:end]):
+        start, end = start + 1, end - 1
+    issue = cite.issue
+    # Inside a bracket the number belongs to the series named there (page 7367).
+    if issue and re.search(r"\[[^\[\]\d]+, $", text[end : issue[0]]):
+        issue = None
+    parts = {"title": (start, end), "issue": issue, "pages": cite.pages}
+    return {name: span for name, span in parts.items() if span}
+
+
+_NUMBERING_RE = re.compile(
+    r"(?P<volume>Vol\.\s*\d+)?(?:[\s,:]*(?P<entry>Nos?\.\s*\d[\d.\-/]*))?"
+)
+# The heading of a part may stand between ("2017], VII: Quatro anos depois, No. 4", page 6632),
+# and the bracket may be left open ("[Paris, 1927, No. 4", page 722).
+_YEAR_BRACKET_RE = re.compile(
+    r"\[[^\[\]\n]*\d{4}[^\[\]\n]*[\[\]]?,?\s*(?:[IVX]+: [^\[\]\n]{1,80}, )?$"
+)
+_DATE_BEHIND_RE = re.compile(r"\s*\[[^\[\]\n]*\d{4}\]")
+
+
+def numbering_units(
+    text: str, start: int, end: int
+) -> list[tuple[str, tuple[int, int]]]:
+    """What the numbers between a volume or journal and the pages count.
+
+    After a bracket that closes with the year of a book, 'Vol. 3, No. 11' is the
+    eleventh text of the third volume. A journal has its year behind the number
+    ('Vol. 9: No. 2477 [9 May 2012]'), which then names one issue.
+    """
+    found = _NUMBERING_RE.fullmatch(text, start, end)
+    in_book = _YEAR_BRACKET_RE.search(
+        text[max(0, start - 200) : start]
+    ) and not _DATE_BEHIND_RE.match(text, end)
+    if not found or (found["entry"] and not in_book):
+        return [("issue", (start, end))]
+    return [(unit, found.span(unit)) for unit in ("volume", "entry") if found[unit]]
+
+
 _PAGES_WORD_RE = re.compile(r"\bpp?\.")
 # Two places in one bracket ("[Barcelona/Madrid, 2012]", page 5664).
 _PLACE_PAIR_RE = re.compile(r"\s*/\s*")

@@ -29,7 +29,7 @@ import acceptance  # noqa: E402
 import export_tei  # noqa: E402
 import tei_mutations  # noqa: E402
 
-PAGES = [212, 3, 6, 9, 11, 29, 137, 336, 1010, 1695, 4939, 54, 1605, 1818, 4145]
+PAGES = [212, 3, 6, 9, 11, 29, 137, 336, 1010, 1695, 4939, 54, 1605, 1818, 4145, 656]
 
 
 @pytest.fixture(scope="module")

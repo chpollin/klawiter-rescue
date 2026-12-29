@@ -39,7 +39,9 @@ from collections import Counter
 from collections.abc import Callable
 
 import export_tei
+import tei_delivery
 import tei_mutations
+from lib.publications import cited_container, numbering_units
 from lxml import etree
 
 ROOT = export_tei.ROOT
@@ -72,6 +74,7 @@ MUTATION_PAGES = (
     1605,
     1818,
     4145,
+    656,
 )
 # D3 reads the checkout of the SZD data repository beside this repository.
 SZD_TREE = ROOT.parent / "SZD"
@@ -125,6 +128,8 @@ class Check:
 LONG_LISTS = (
     f"{T}standOff/{T}listBibl",
     f"{T}standOff/{T}listPerson",
+    f"{T}standOff/{T}listPlace",
+    f"{T}standOff/{T}listOrg",
     f"{T}standOff/{T}listRelation",
     f"{T}text/{T}body/{T}listBibl",
 )
@@ -177,6 +182,35 @@ def _schema_check(
     for line, message in errors[:MAX_EXAMPLES]:
         c.fail(None, f"line {line}: {message}")
     return c.d
+
+
+def delivery_check(raw: bytes, tei_all: etree.RelaxNG) -> tuple[dict, bytes]:
+    """The file for GAMS, checked against the export it was made from, and its bytes."""
+    export = etree.fromstring(raw)
+    delivered = tei_delivery.serialize(
+        tei_delivery.deliver(export, tei_delivery.load_links())
+    )
+    doc = etree.fromstring(delivered)
+    c = Check(
+        "delivery-form",
+        "D3",
+        "The file for GAMS says what the export says",
+        "Written out again, SZDKLA.xml has every element, text, link and state of the export; what it adds are links to the registers of Stefan Zweig Digital, each with its rule as responsibility; and it is valid TEI.",
+    )
+    findings, added = tei_delivery.differences(
+        etree.fromstring(raw), tei_delivery.resolve(doc)
+    )
+    for finding in findings:
+        c.fail(None, finding)
+    if not findings:
+        c.ok()
+    valid = _schema_check("tei-all", "", "", tei_all, etree.ElementTree(doc))
+    if valid["status"] == "pass":
+        c.ok()
+    for example in valid["examples"]:
+        c.fail(None, f"tei_all: {example['detail']}")
+    c.d["note"] = f"Links to the registers: {dict(added)}."
+    return c.d, delivered
 
 
 def _page_of(elem) -> int | None:
@@ -353,7 +387,24 @@ def _expected_structs(
                 **attrs,
             )
 
-        vals = [flat("title", "title", str(rec.get("title", "")), level="m")]
+        # A text cited in a volume or journal is a contribution (cited_container).
+        entry = rec.get("fullBibliographicEntry") or ""
+        host = cited_container(entry, rec.get("year"))
+
+        def cited(tag: str, start: int, end: int, **attrs: str) -> dict:
+            return _value(
+                tag,
+                " ".join(entry[start:end].split()),
+                "regex",
+                "not-reviewed",
+                [{"textStart": start, "textEnd": end}],
+                **attrs,
+            )
+
+        level = "a" if host else "m"
+        vals = [flat("title", "title", str(rec.get("title", "")), level=level)]
+        if host:
+            vals.append(cited("title", *host["title"]))
         if rec.get("translator"):
             name = str(rec["translator"])
             tag = "orgName" if name.startswith("the Editorial ") else "persName"
@@ -383,7 +434,6 @@ def _expected_structs(
             # The notation of the source around the number, read back here
             # without the exporter's rule.
             stated = n
-            entry = rec.get("fullBibliographicEntry") or ""
             for ev in evid.get("pageCount") or []:
                 at = ev.get("textStart")
                 if isinstance(at, int):
@@ -393,6 +443,11 @@ def _expected_structs(
                         stated = (left if left.endswith("/") else "") + right
                     break
             vals.append(flat("measure", "pageCount", stated, unit="page", quantity=n))
+        if "issue" in host:
+            for unit, span in numbering_units(entry, *host["issue"]):
+                vals.append(cited("biblScope", *span, unit=unit))
+        if "pages" in host:
+            vals.append(cited("biblScope", *host["pages"], unit="page"))
         content_ev = evid.get("contentItems") or []
         for idx, item in enumerate(rec.get("contentItems") or []):
             ev = [content_ev[idx]] if idx < len(content_ev) else []
@@ -520,17 +575,26 @@ def _expected_structs(
             vals.append(put("title", "title", pub["title"], level=level))
         if container.get("title"):
             vals.append(put("title", "container", container["title"], piece("title")))
-        for name, unit in (("issue", "issue"), ("pages", "page")):
-            if container.get(name):
+        # What the number counts is decided on the source text around it.
+        entry = rec.get("fullBibliographicEntry") or ""
+        for ev in piece("issue"):
+            for unit, (start, end) in numbering_units(
+                entry, ev["textStart"], ev["textEnd"]
+            ):
+                span = [{"textStart": start, "textEnd": end}]
                 vals.append(
-                    put(
-                        "biblScope",
-                        "container",
-                        container[name],
-                        piece(name),
-                        unit=unit,
-                    )
+                    put("biblScope", "container", entry[start:end], span, unit=unit)
                 )
+        if container.get("pages"):
+            vals.append(
+                put(
+                    "biblScope",
+                    "container",
+                    container["pages"],
+                    piece("pages"),
+                    unit="page",
+                )
+            )
         for cr in pub.get("credits") or []:
             name = cr.get("name", "")
             vals.append(
@@ -1834,7 +1898,7 @@ def _szd_check_data(c: Check, export_sha: str) -> None:
     if not SZD_KLA.is_file():
         c.fail(None, "data/Klawiter/SZDKLA.xml is missing from the SZD work tree")
     elif hashlib.sha256(SZD_KLA.read_bytes()).hexdigest() != export_sha:
-        c.fail(None, "SZDKLA.xml is a stale copy; it differs from klawiter-all.xml")
+        c.fail(None, "SZDKLA.xml is a stale copy; it differs from the delivery file")
     else:
         c.ok()
     spec = importlib.util.spec_from_file_location(
@@ -1945,8 +2009,11 @@ def run(full_mutations: bool = False) -> dict:
     checks.append(
         _mutation_check(mut_raw, mut_records, profile, data["_meta"], scope=mut_scope)
     )
+    delivery, delivered = delivery_check(raw, _tei_all())
+    tei_delivery.OUT.write_bytes(delivered)
+    checks.append(delivery)
     d3 = {"szd-check-data": _szd_check_data, "harness-render": _harness_render}
-    export_sha = hashlib.sha256(raw).hexdigest()
+    export_sha = hashlib.sha256(delivered).hexdigest()
     for cid, ms, title, proves in OPEN_CHECKS:
         k = Check(cid, ms, title, proves)
         d3[cid](k, export_sha)

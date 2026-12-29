@@ -1,0 +1,2140 @@
+{
+ "rule": "pipeline/szd_register_links.py",
+ "registers": {
+  "data/Index/Person/SZDPER.xml": "e8f966be1572018d64709e0422348661815b75c7d1dd2af9c1d914c72fae0ee3",
+  "data/Index/Organisation/SZDORG.xml": "c0dcf5a3b3bb61d164911181356a6c2cb197082f70d108ade27c39967e6699bc",
+  "data/Index/Werke/SZDWRK.xml": "751d5d2a1704c6524d31822da966b40fe59e3e11e46df2d44ed304558bf2319a",
+  "data/Library/SZDBIB.xml": "7b7a9878379bb09d59938c2464d21a2cbdb3212e3324dd16a14cad5312974363"
+ },
+ "persons": {
+  "Alfredo Cahn": {
+   "target": "SZDPER.203",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1213"
+   }
+  },
+  "Alice Ogando": {
+   "target": "SZDPER.1047",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1104"
+   }
+  },
+  "Alzir Hella": {
+   "target": "SZDPER.585",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.187"
+   }
+  },
+  "Andrew St. James": {
+   "target": "SZDPER.1345",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.56"
+   }
+  },
+  "Anita Rho": {
+   "target": "SZDPER.1162",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1047"
+   }
+  },
+  "Atanas Georgiev": {
+   "target": "SZDPER.467",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.15"
+   }
+  },
+  "Aurel B. Luca": {
+   "target": "SZDPER.856",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1175"
+   }
+  },
+  "Barbra Ring": {
+   "target": "SZDPER.1173",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1073"
+   }
+  },
+  "Berta Burgio Ahrens": {
+   "target": "SZDPER.9",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1048"
+   }
+  },
+  "Berthold Wolpe": {
+   "target": "SZDPER.1535",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "illustrator": "SZDBIB.137"
+   }
+  },
+  "Camill Hoffmann": {
+   "target": "SZDPER.624",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "Campos Monteiro": {
+   "target": "SZDPER.985",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1160"
+   }
+  },
+  "Charles Baudelaire": {
+   "target": "SZDPER.74",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "Charlotte von Orloff": {
+   "target": "SZDPER.1053",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1134"
+   }
+  },
+  "Constance Wiel Schram": {
+   "target": "SZDPER.1281",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1075"
+   }
+  },
+  "D. M. Gorfinkel'": {
+   "target": "SZDPER.498",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1195"
+   }
+  },
+  "Donald A. Prater": {
+   "target": "SZDPER.2329",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "Elias Davidovich": {
+   "target": "SZDPER.283",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1126"
+   }
+  },
+  "Elina Vaara": {
+   "target": "SZDPER.1445",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.177"
+   }
+  },
+  "Enrico Rocca": {
+   "target": "SZDPER.1180",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1032"
+   }
+  },
+  "Erich Fitzbauer": {
+   "target": "SZDPER.1652",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "Erland Rådberg": {
+   "target": "SZDPER.1134",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1274"
+   }
+  },
+  "Erwin Rieger": {
+   "target": "SZDPER.1167",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "Eugen Relgis": {
+   "target": "SZDPER.1153",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1168"
+   }
+  },
+  "Fran Albrecht": {
+   "target": "SZDPER.11",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1204"
+   }
+  },
+  "Francisco Payarols": {
+   "target": "SZDPER.1077",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1228"
+   }
+  },
+  "Frans Masereel": {
+   "target": "SZDPER.916",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "illustrator": "SZDBIB.39"
+   }
+  },
+  "Franz Theodor Csokor": {
+   "target": "SZDPER.1915",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "Friderike Maria Zweig": {
+   "target": "SZDPER.1556",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "Georg Rønberg": {
+   "target": "SZDPER.1194",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.29"
+   }
+  },
+  "György Haiman-Kner": {
+   "target": "SZDPER.545",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1014"
+   }
+  },
+  "Hanns Arens": {
+   "target": "SZDPER.28",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "Hanns Martin Elster": {
+   "target": "SZDPER.359",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "Heitor Moniz": {
+   "target": "SZDPER.981",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1121"
+   }
+  },
+  "Helene Wolff": {
+   "target": "SZDPER.1534",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.175"
+   }
+  },
+  "Helge Kjærgaard": {
+   "target": "SZDPER.732",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.30"
+   }
+  },
+  "Hendrik Coopman": {
+   "target": "SZDPER.256",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.370"
+   }
+  },
+  "Henri Barbusse": {
+   "target": "SZDPER.65",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "Henri Bloch": {
+   "target": "SZDPER.126",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.207"
+   }
+  },
+  "Hermann Hesse": {
+   "target": "SZDPER.608",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "Hermann Kesten": {
+   "target": "SZDPER.1574",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "Hugo Hultenberg": {
+   "target": "SZDPER.654",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1272"
+   }
+  },
+  "Isaac Bashevis Singer": {
+   "target": "SZDPER.72",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1293"
+   }
+  },
+  "J. B. Thomas": {
+   "target": "SZDPER.1419",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1235"
+   }
+  },
+  "J. L. Costa Neves": {
+   "target": "SZDPER.1024",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1105"
+   }
+  },
+  "Jakob Hegner": {
+   "target": "SZDPER.581",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "Jean Longeville": {
+   "target": "SZDPER.845",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.311"
+   }
+  },
+  "Johannes Andreasson Dale": {
+   "target": "SZDPER.274",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1077"
+   }
+  },
+  "Johannes Schlaf": {
+   "target": "SZDPER.1260",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "Karin Boye": {
+   "target": "SZDPER.154",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1282"
+   }
+  },
+  "Kōstēs Meranaios": {
+   "target": "SZDPER.940",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1008"
+   }
+  },
+  "L. Wery": {
+   "target": "SZDPER.1508",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "editor": "SZDBIB.794"
+   }
+  },
+  "Lavinia Mazzucchetti": {
+   "target": "SZDPER.927",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1037"
+   }
+  },
+  "Liviu M. Teodoru": {
+   "target": "SZDPER.1411",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1169"
+   }
+  },
+  "Ludwig Kainer": {
+   "target": "SZDPER.695",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "illustrator": "SZDBIB.417"
+   }
+  },
+  "Marcella Dreyfus": {
+   "target": "SZDPER.316",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1031"
+   }
+  },
+  "Maria Henriques Osswald": {
+   "target": "SZDPER.1055",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1117"
+   }
+  },
+  "Marina Guaspari": {
+   "target": "SZDPER.533",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1124"
+   }
+  },
+  "Mien Labberton": {
+   "target": "SZDPER.775",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.36"
+   }
+  },
+  "Miodrag Petrović": {
+   "target": "SZDPER.1090",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1267"
+   }
+  },
+  "Nika Milićević": {
+   "target": "SZDPER.2168",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "Odette Richez": {
+   "target": "SZDPER.1166",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.369"
+   }
+  },
+  "Odilon Gallotti": {
+   "target": "SZDPER.446",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1137"
+   }
+  },
+  "Olivier Bournac": {
+   "target": "SZDPER.151",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.219"
+   }
+  },
+  "Oskar Kokoschka": {
+   "target": "SZDPER.746",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "Otto Heuschele": {
+   "target": "SZDPER.610",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "Otto Pick": {
+   "target": "SZDPER.1097",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.22"
+   }
+  },
+  "P. S. Bernshtein": {
+   "target": "SZDPER.107",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1176"
+   }
+  },
+  "Paul Friedrich": {
+   "target": "SZDPER.437",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "Paul Stefan": {
+   "target": "SZDPER.1351",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "Richard Friedenthal": {
+   "target": "SZDPER.435",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "Romain Rolland": {
+   "target": "SZDPER.1192",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "contributor": "SZDBIB.187"
+   }
+  },
+  "S. Paul": {
+   "target": "SZDPER.1074",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1166"
+   }
+  },
+  "Stefan Zweig": {
+   "target": "SZDPER.1560",
+   "decision": "confirmed-by-rule",
+   "basis": "subject-of-bibliography"
+  },
+  "Theodore Wesley Koch": {
+   "target": "SZDPER.743",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.156"
+   }
+  },
+  "Ursula Krogvig": {
+   "target": "SZDPER.764",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1074"
+   }
+  },
+  "Zofia Petersowa": {
+   "target": "SZDPER.1087",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1085"
+   }
+  },
+  "Zoltán Horváth": {
+   "target": "SZDPER.642",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1010"
+   }
+  },
+  "Zoran Ninitch": {
+   "target": "SZDPER.1033",
+   "decision": "confirmed-by-rule",
+   "basis": "same-function-in-library",
+   "evidence": {
+    "translator": "SZDBIB.1100"
+   }
+  }
+ },
+ "authorPages": {
+  "SZDKLA.2386.person": {
+   "name": "Abraham, Pierre",
+   "target": "SZDPER.1",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2000.person": {
+   "name": "Adelt, Leonhard",
+   "target": "SZDPER.1749",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2027.person": {
+   "name": "Ambrosi, Gustinus",
+   "target": "SZDPER.20",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2402.person": {
+   "name": "Arciniegas, Germán",
+   "target": "SZDPER.2279",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2050.person": {
+   "name": "Arens, Hanns",
+   "target": "SZDPER.28",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.1664.person": {
+   "name": "Bab, Julius",
+   "target": "SZDPER.46",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.792.person": {
+   "name": "Barbusse, Henri",
+   "target": "SZDPER.65",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.793.person": {
+   "name": "Baudelaire, Charles",
+   "target": "SZDPER.74",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2133.person": {
+   "name": "Bauer, Walter",
+   "target": "SZDPER.1743",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.6354.person": {
+   "name": "Bermann Fischer, Gottfried",
+   "target": "SZDPER.1573",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.6500.person": {
+   "name": "Bithell, Jethro",
+   "target": "SZDPER.118",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2490.person": {
+   "name": "Blake, William",
+   "target": "SZDPER.121",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.3198.person": {
+   "name": "Bournac, Olivier",
+   "target": "SZDPER.151",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2286.person": {
+   "name": "Braun, Felix",
+   "target": "SZDPER.162",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2295.person": {
+   "name": "Braun, Robert",
+   "target": "SZDPER.1870",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2416.person": {
+   "name": "Broch, Hermann",
+   "target": "SZDPER.1722",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2491.person": {
+   "name": "Browning, Elizabeth Barrett",
+   "target": "SZDPER.178",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.6889.person": {
+   "name": "David, André",
+   "target": "SZDPER.2054",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2377.person": {
+   "name": "Ebermayer, Erich",
+   "target": "SZDPER.333",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2493.person": {
+   "name": "Edman, Irwin",
+   "target": "SZDPER.338",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.3440.person": {
+   "name": "Einstein, Alfred",
+   "target": "SZDPER.353",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.3178.person": {
+   "name": "Elster, Hanns Martin",
+   "target": "SZDPER.359",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2290.person": {
+   "name": "Faesi, Robert",
+   "target": "SZDPER.375",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2227.person": {
+   "name": "Feder, Ernst",
+   "target": "SZDPER.2306",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2226.person": {
+   "name": "Fitzbauer, Erich",
+   "target": "SZDPER.1652",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.6706.person": {
+   "name": "Flake, Otto",
+   "target": "SZDPER.400",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2287.person": {
+   "name": "Fontana, Oskar Maurus",
+   "target": "SZDPER.2117",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2304.person": {
+   "name": "Friedenthal, Richard",
+   "target": "SZDPER.435",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2307.person": {
+   "name": "Green, Julien",
+   "target": "SZDPER.1760",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2711.person": {
+   "name": "Hella, Alzir",
+   "target": "SZDPER.585",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.3259.person": {
+   "name": "Hugo, Victor",
+   "target": "SZDPER.652",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.3260.person": {
+   "name": "Jonson, Ben",
+   "target": "SZDPER.684",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.794.person": {
+   "name": "Keats, John",
+   "target": "SZDPER.713",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2303.person": {
+   "name": "Kesten, Hermann",
+   "target": "SZDPER.1574",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.6755.person": {
+   "name": "Lefèvre, Frédéric",
+   "target": "SZDPER.2312",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.3261.person": {
+   "name": "Lemonnier, Camille",
+   "target": "SZDPER.806",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.6344.person": {
+   "name": "Mann, Heinrich",
+   "target": "SZDPER.894",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2306.person": {
+   "name": "Mann, Klaus",
+   "target": "SZDPER.895",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2308.person": {
+   "name": "Mann, Thomas",
+   "target": "SZDPER.896",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.3303.person": {
+   "name": "Meng, Heinrich",
+   "target": "SZDPER.2079",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.6345.person": {
+   "name": "Mistral, Gabriela",
+   "target": "SZDPER.971",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2281.person": {
+   "name": "Mitterer, Erika",
+   "target": "SZDPER.972",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2311.person": {
+   "name": "Neumann, Robert",
+   "target": "SZDPER.1023",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.6814.person": {
+   "name": "Pick, Robert",
+   "target": "SZDPER.1098",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2482.person": {
+   "name": "Pirandello, Luigi",
+   "target": "SZDPER.1103",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.1645.person": {
+   "name": "Prater, Donald A.",
+   "target": "SZDPER.2329",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2219.person": {
+   "name": "Relgis, Eugen",
+   "target": "SZDPER.1153",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2225.person": {
+   "name": "Rieger, Erwin",
+   "target": "SZDPER.1167",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.3270.person": {
+   "name": "Rimbaud, Arthur",
+   "target": "SZDPER.1172",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.1674.person": {
+   "name": "Rolland, Romain",
+   "target": "SZDPER.1192",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.3279.person": {
+   "name": "Romains, Jules",
+   "target": "SZDPER.1193",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.3283.person": {
+   "name": "Samain, Albert",
+   "target": "SZDPER.1239",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.3187.person": {
+   "name": "Schellenberg, Ernst Ludwig",
+   "target": "SZDPER.1256",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2686.person": {
+   "name": "Shelley, Percy Bysshe",
+   "target": "SZDPER.1313",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.3284.person": {
+   "name": "Silvestre, Armand",
+   "target": "SZDPER.1323",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2839.person": {
+   "name": "Stefan, Paul",
+   "target": "SZDPER.1351",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2819.person": {
+   "name": "Strauss, Richard",
+   "target": "SZDPER.1374",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.795.person": {
+   "name": "Symons, Arthur",
+   "target": "SZDPER.1393",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2310.person": {
+   "name": "Viertel, Berthold",
+   "target": "SZDPER.1837",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2309.person": {
+   "name": "Werfel, Franz",
+   "target": "SZDPER.1505",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.3248.person": {
+   "name": "Zech, Paul",
+   "target": "SZDPER.1544",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2300.person": {
+   "name": "Zuckmayer, Carl",
+   "target": "SZDPER.1552",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.2312.person": {
+   "name": "Zweig, Arnold",
+   "target": "SZDPER.1554",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "SZDKLA.1586.person": {
+   "name": "Zweig, Friderike Maria",
+   "target": "SZDPER.1556",
+   "decision": "proposed",
+   "basis": "same-name"
+  }
+ },
+ "organisations": {
+  "Allert de Lange": {
+   "target": "SZDORG.73",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "Cassell and Company Ltd.": {
+   "target": "SZDORG.13",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "E. P. Tal & Co.": {
+   "target": "SZDORG.19",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "Herbert Reichner Verlag": {
+   "target": "SZDORG.24",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "Insel-Verlag": {
+   "target": "SZDORG.25",
+   "decision": "proposed",
+   "basis": "same-name"
+  },
+  "Viking Press": {
+   "target": "SZDORG.61",
+   "decision": "proposed",
+   "basis": "same-name"
+  }
+ },
+ "works": {
+  "A Great Lesson from a Great Man": {
+   "target": "SZDWRK.16",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Abschied von Alexander Moissi": {
+   "target": "SZDWRK.12",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Abschied von Rilke": {
+   "target": "SZDWRK.111",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Adam Lux": {
+   "target": "SZDWRK.29",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Albert Ehrensteins Gedichte": {
+   "target": "SZDWRK.319",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Amerigo": {
+   "target": "SZDWRK.174",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "An die Freunde in Fremdland": {
+   "target": "SZDWRK.352",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Angst": {
+   "target": "SZDWRK.134",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Anton Kippenberg": {
+   "target": "SZDWRK.94",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Antwerpen": {
+   "target": "SZDWRK.281",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Arthur Rimbaud": {
+   "target": "SZDWRK.112",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Arthur Schnitzler": {
+   "target": "SZDWRK.549",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Arturo Toscanini. Ein Bildnis": {
+   "target": "SZDWRK.121",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Auf Reisen": {
+   "target": "SZDWRK.153",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Aufruf an die Jugend Amerikas": {
+   "target": "SZDWRK.205",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Aufruf für die österreichischen Juden": {
+   "target": "SZDWRK.425",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Aufruf zur Geduld": {
+   "target": "SZDWRK.257",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Aus den Tagen des deutschen Vormarsches in Galizien": {
+   "target": "SZDWRK.357",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Bei den Franzosen in Canada": {
+   "target": "SZDWRK.242",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Ben Jonson": {
+   "target": "SZDWRK.417",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Benares. Die Stadt der tausend Tempel": {
+   "target": "SZDWRK.118",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Berta von Suttner": {
+   "target": "SZDWRK.120",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Besuch bei den Milliarden": {
+   "target": "SZDWRK.65",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Blick über die elektrische Stadt in die Zukunft hinein": {
+   "target": "SZDWRK.22",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Brasilien, ein Land der Zukunft": {
+   "target": "SZDWRK.147",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Brennendes Geheimnis": {
+   "target": "SZDWRK.139",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Brief an Romain Rolland": {
+   "target": "SZDWRK.519",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Brief einer Unbekannten": {
+   "target": "SZDWRK.130",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Buchmendel": {
+   "target": "SZDWRK.157",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Bureauphobie. Brief an einen Arzt": {
+   "target": "SZDWRK.298",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Busoni": {
+   "target": "SZDWRK.66",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Byroniana": {
+   "target": "SZDWRK.300",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Casanova": {
+   "target": "SZDWRK.182",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Castellio gegen Calvin oder Ein Gewissen gegen die Gewalt": {
+   "target": "SZDWRK.41",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Clarissa": {
+   "target": "SZDWRK.1",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Dank an Brasilien": {
+   "target": "SZDWRK.69",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Dank an die Bücher": {
+   "target": "SZDWRK.70",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Dante": {
+   "target": "SZDWRK.71",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Das Buch als Eingang zur Welt": {
+   "target": "SZDWRK.203",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Das Buch als Weltbild": {
+   "target": "SZDWRK.294",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Das Geheimnis Byrons": {
+   "target": "SZDWRK.233",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Das Geheimnis des künstlerischen Schaffens": {
+   "target": "SZDWRK.13",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Das Haus der tausend Schicksale": {
+   "target": "SZDWRK.177",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Das Herz Europas": {
+   "target": "SZDWRK.86",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Das Kreuz": {
+   "target": "SZDWRK.442",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Das Land ohne Patriotismus": {
+   "target": "SZDWRK.445",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Das Wien von Gestern": {
+   "target": "SZDWRK.126",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Das deutsche Walt Whitman-Werk": {
+   "target": "SZDWRK.593",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Das große Schweigen": {
+   "target": "SZDWRK.20",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Das nordische Venedig": {
+   "target": "SZDWRK.284",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Das schönste Grab der Welt": {
+   "target": "SZDWRK.106",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Das zukünftige Theater des Geistes": {
+   "target": "SZDWRK.564",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Den Fünfzigjährigen! Eine öffentliche Anregung": {
+   "target": "SZDWRK.355",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Der Amokläufer": {
+   "target": "SZDWRK.137",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Der Dirigent. In memoriam Gustav Mahler": {
+   "target": "SZDWRK.37",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Der Kampf um den Suezkanal": {
+   "target": "SZDWRK.430",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Der Pantoffel": {
+   "target": "SZDWRK.239",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Der Rhythmus von New York": {
+   "target": "SZDWRK.109",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Der Rhythmus von Newyork": {
+   "target": "SZDWRK.243",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Der Sechzigjährige dankt": {
+   "target": "SZDWRK.210",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Der Stern über dem Walde": {
+   "target": "SZDWRK.150",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Der Turm zu Babel": {
+   "target": "SZDWRK.230",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Der Weg Hermann Hesses": {
+   "target": "SZDWRK.394",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Der Zwang": {
+   "target": "SZDWRK.143",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Der begrabene Leuchter": {
+   "target": "SZDWRK.38",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Der europäische Gedanke in seiner historischen Entwicklung": {
+   "target": "SZDWRK.77",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Der richtige Goethe": {
+   "target": "SZDWRK.369",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Der verwandelte Komödiant. Ein Spiel aus dem deutschen Rokoko": {
+   "target": "SZDWRK.191",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Dickens": {
+   "target": "SZDWRK.220",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die Augen des ewigen Bruders": {
+   "target": "SZDWRK.171",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die Autographensammlung als Kunstwerk": {
+   "target": "SZDWRK.261",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die Frau und die Landschaft": {
+   "target": "SZDWRK.159",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die Geschichte als Dichterin": {
+   "target": "SZDWRK.82",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die Gouvernante": {
+   "target": "SZDWRK.167",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die Grenzen der Niederlage": {
+   "target": "SZDWRK.378",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die Gärten im Kriege": {
+   "target": "SZDWRK.80",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die Hochzeit von Lyon": {
+   "target": "SZDWRK.234",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die Insel": {
+   "target": "SZDWRK.212",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die Jahrhundertausstellung Wiener Malerei in Zürich": {
+   "target": "SZDWRK.596",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die Kirchweih des guten Essens": {
+   "target": "SZDWRK.438",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die Legende der dritten Taube": {
+   "target": "SZDWRK.168",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die Mondscheingasse": {
+   "target": "SZDWRK.152",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die Monotonisierung der Welt": {
+   "target": "SZDWRK.99",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die Sammlung Morrison": {
+   "target": "SZDWRK.535",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die Schweiz als Hilfsland Europas": {
+   "target": "SZDWRK.552",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die Schweiz im vierten Kriegssommer": {
+   "target": "SZDWRK.554",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die Schweiz und die Fremden": {
+   "target": "SZDWRK.553",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die Stadt der Päpste": {
+   "target": "SZDWRK.343",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die Stadt der tausend Tempel": {
+   "target": "SZDWRK.409",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die Stimme. In memoriam Josef Kainz": {
+   "target": "SZDWRK.93",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die Stimmung in Frankreich nach dem Siege und vor dem Frieden": {
+   "target": "SZDWRK.561",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die Stunde zwischen zwei Ozeanen. Der Panamakanal": {
+   "target": "SZDWRK.119",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die Tragödie der Deutschamerikaner": {
+   "target": "SZDWRK.571",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die Urlaubsbedürftigen": {
+   "target": "SZDWRK.575",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die Wanderung": {
+   "target": "SZDWRK.229",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die Welt von Gestern": {
+   "target": "SZDWRK.5",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die Wiederherstellung der geistigen Internationale": {
+   "target": "SZDWRK.595",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die Wunder des Lebens": {
+   "target": "SZDWRK.214",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die drei Meyer-Sammlungen": {
+   "target": "SZDWRK.488",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die drei Wanderungen des Königsmörders Ravaillac": {
+   "target": "SZDWRK.582",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die gefangenen Dinge. Gedanken über die Brüsseler Weltausstellung": {
+   "target": "SZDWRK.279",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die gleich-ungleichen Schwestern": {
+   "target": "SZDWRK.202",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die moralische Entgiftung Europas": {
+   "target": "SZDWRK.100",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die schlaflose Welt": {
+   "target": "SZDWRK.115",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die schweigsame Frau. Komische Oper in drei Aufzügen": {
+   "target": "SZDWRK.194",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die spät bezahlte Schuld": {
+   "target": "SZDWRK.7",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die unsichtbare Sammlung": {
+   "target": "SZDWRK.156",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die unterirdischen Bücher Balzacs": {
+   "target": "SZDWRK.63",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die vergeblichen Opfer": {
+   "target": "SZDWRK.500",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Die zehn Wege zum deutschen Ruhm": {
+   "target": "SZDWRK.585",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Dostojewski": {
+   "target": "SZDWRK.183",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Ehrfurcht vor Georg Brandes": {
+   "target": "SZDWRK.290",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Ein Schimmer Licht im Dunkel": {
+   "target": "SZDWRK.33",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Ein Verbummelter": {
+   "target": "SZDWRK.576",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Ein Wort von Deutschland": {
+   "target": "SZDWRK.307",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Einige Grundlagen zu einem kollektiv auszuarbeitenden Manifest": {
+   "target": "SZDWRK.75",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Emile Verhaeren": {
+   "target": "SZDWRK.176",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Episode vom Genfer See": {
+   "target": "SZDWRK.155",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Erinnerungen an Emile Verhaeren": {
+   "target": "SZDWRK.123",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Etwas über Macht und Moral": {
+   "target": "SZDWRK.470",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Festliches Florenz": {
+   "target": "SZDWRK.326",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Flauberts Nachlaß": {
+   "target": "SZDWRK.331",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Frans Masereel. Der Mann und Bildner": {
+   "target": "SZDWRK.98",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Franz Anton Mesmer": {
+   "target": "SZDWRK.199",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Friedensbotschaft im Herbst": {
+   "target": "SZDWRK.354",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Friedrich Nietzsche": {
+   "target": "SZDWRK.184",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Frühling in Sevilla": {
+   "target": "SZDWRK.539",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Frühlingsfahrt durch die Provence": {
+   "target": "SZDWRK.342",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Galiziens Genesung": {
+   "target": "SZDWRK.358",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Geburtstagsbrief an Hermann Bahr": {
+   "target": "SZDWRK.62",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Geschichte in der Dämmerung": {
+   "target": "SZDWRK.225",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Geschichtsschreibung von morgen": {
+   "target": "SZDWRK.17",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Grangerisierte Bücher": {
+   "target": "SZDWRK.297",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Gustav Mahlers Wiederkehr": {
+   "target": "SZDWRK.475",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Gwalior, die indische Residenz": {
+   "target": "SZDWRK.411",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Handschriften als schöpferische Dokumente": {
+   "target": "SZDWRK.264",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Hans Carossa. Brief an einen französischen Freund": {
+   "target": "SZDWRK.67",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Heinrich von Kleist": {
+   "target": "SZDWRK.219",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Help the Jewish Children in Germany": {
+   "target": "SZDWRK.85",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Herbstwinter in Meran": {
+   "target": "SZDWRK.566",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Hermann Bahr, der Fünfzigjährige": {
+   "target": "SZDWRK.269",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Hugo von Hofmannsthal. Gedächtnisrede zur Trauerfeier im Wiener Burgtheater": {
+   "target": "SZDWRK.88",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Hydepark": {
+   "target": "SZDWRK.322",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Hölderlin": {
+   "target": "SZDWRK.185",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Im Schnee": {
+   "target": "SZDWRK.406",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "In dieser dunklen Stunde": {
+   "target": "SZDWRK.407",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Internationalismus oder Kosmopolitismus": {
+   "target": "SZDWRK.412",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Jakob Wassermann": {
+   "target": "SZDWRK.584",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Jaurès. Ein Porträt": {
+   "target": "SZDWRK.91",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Jeremias": {
+   "target": "SZDWRK.135",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Jeremias Gotthelf und Jean Paul": {
+   "target": "SZDWRK.375",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Joseph Fouché": {
+   "target": "SZDWRK.140",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Joseph Roth": {
+   "target": "SZDWRK.530",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Kleine Reise nach Brasilien": {
+   "target": "SZDWRK.95",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Lafcadio Hearn": {
+   "target": "SZDWRK.386",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Legende eines Lebens": {
+   "target": "SZDWRK.170",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Leporella": {
+   "target": "SZDWRK.200",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Löwen": {
+   "target": "SZDWRK.280",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Lüttich": {
+   "target": "SZDWRK.466",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Magellan": {
+   "target": "SZDWRK.3",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Marcel Prousts tragischer Lebenslauf": {
+   "target": "SZDWRK.506",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Marceline Desbordes-Valmore": {
+   "target": "SZDWRK.72",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Maria Stuart": {
+   "target": "SZDWRK.131",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Marie Antoinette": {
+   "target": "SZDWRK.34",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Mary Baker-Eddy": {
+   "target": "SZDWRK.186",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Memorandum für Beverly Baxter": {
+   "target": "SZDWRK.64",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Moissi im Gespräch": {
+   "target": "SZDWRK.19",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Montaigne": {
+   "target": "SZDWRK.4",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Montmartrefest": {
+   "target": "SZDWRK.341",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Nekrolog auf ein Hotel": {
+   "target": "SZDWRK.497",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Neue Napoleon-Manuskripte": {
+   "target": "SZDWRK.496",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Nietzsche und der Freund": {
+   "target": "SZDWRK.499",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "O Kindheit, wie ich hinter deinen Gittern...": {
+   "target": "SZDWRK.224",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Opportunismus, der Weltfeind": {
+   "target": "SZDWRK.501",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Parsifal in New York": {
+   "target": "SZDWRK.245",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Phantastische Nacht": {
+   "target": "SZDWRK.158",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Pour Ramuz!": {
+   "target": "SZDWRK.508",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Praterfrühling": {
+   "target": "SZDWRK.161",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Rahel rechtet mit Gott": {
+   "target": "SZDWRK.169",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Rausch der Verwandlung": {
+   "target": "SZDWRK.2",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Rede zu Ehren Maxim Gorkis": {
+   "target": "SZDWRK.84",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Reise nach Rußland": {
+   "target": "SZDWRK.166",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Reisen oder Gereist-Werden": {
+   "target": "SZDWRK.513",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Revolte gegen die Langsamkeit. Epilogue aux elections allemandes": {
+   "target": "SZDWRK.514",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Romain Rolland und der Ruhm": {
+   "target": "SZDWRK.520",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Romain Rolland. Der Mann und das Werk": {
+   "target": "SZDWRK.42",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Romain Rolland. Zum 70. Geburtstag": {
+   "target": "SZDWRK.523",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Romain Rollands neuer Roman": {
+   "target": "SZDWRK.521",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Ruf eines Menschenfreundes: Einheitsfront gegen den Krieg!": {
+   "target": "SZDWRK.321",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Rückkehr zum Märchen": {
+   "target": "SZDWRK.534",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Sainte-Beuve": {
+   "target": "SZDWRK.114",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Saisontage in Ostende": {
+   "target": "SZDWRK.278",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Salzburg. Die Stadt als Rahmen": {
+   "target": "SZDWRK.117",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Schachnovelle": {
+   "target": "SZDWRK.39",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Scharlach": {
+   "target": "SZDWRK.160",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Schnitzler und die Jugend": {
+   "target": "SZDWRK.548",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Sechsunddreißig ehrenwerte Bewerber": {
+   "target": "SZDWRK.286",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Sehnsucht nach Indien": {
+   "target": "SZDWRK.408",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Sigmund Freud. Zu seinem siebzigsten Geburtstage": {
+   "target": "SZDWRK.249",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Sinn und Schönheit der Autographen": {
+   "target": "SZDWRK.151",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Sommernovellette": {
+   "target": "SZDWRK.218",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Stendhal": {
+   "target": "SZDWRK.201",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Stendhals deutsche Wiederkehr": {
+   "target": "SZDWRK.557",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Tersites": {
+   "target": "SZDWRK.32",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "The Fishermen on the Seine": {
+   "target": "SZDWRK.231",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Tolstoi": {
+   "target": "SZDWRK.187",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Triumph und Tragik des Erasmus von Rotterdam": {
+   "target": "SZDWRK.136",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Ungeduld des Herzens": {
+   "target": "SZDWRK.133",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Untergang eines Herzens": {
+   "target": "SZDWRK.163",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Unvermutete Bekanntschaft mit einem Handwerk": {
+   "target": "SZDWRK.154",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Verehrter lieber Emil Hirsch!": {
+   "target": "SZDWRK.395",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Verhaerens Abendstunden": {
+   "target": "SZDWRK.579",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Vierundzwanzig Stunden aus dem Leben einer Frau": {
+   "target": "SZDWRK.148",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Volpone": {
+   "target": "SZDWRK.175",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Vom Autographensammeln": {
+   "target": "SZDWRK.263",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Vom neuen Italien": {
+   "target": "SZDWRK.413",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Von echten und falschen Autographen": {
+   "target": "SZDWRK.262",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Vorbeigehen an einem unauffälligen Menschen": {
+   "target": "SZDWRK.588",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "War er es?": {
+   "target": "SZDWRK.8",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Warum nur Belgien, warum nicht auch Polen? Eine Frage an die Neutralen": {
+   "target": "SZDWRK.285",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Whither Jewry?": {
+   "target": "SZDWRK.424",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Widerstand der Wirklichkeit": {
+   "target": "SZDWRK.9",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Wiederbegegnung mit Tubutsch": {
+   "target": "SZDWRK.320",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Wiedersehen mit Italien": {
+   "target": "SZDWRK.414",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Worte am Sarge Sigmund Freuds": {
+   "target": "SZDWRK.28",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Ypern": {
+   "target": "SZDWRK.127",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Zwei Einsame": {
+   "target": "SZDWRK.162",
+   "decision": "proposed",
+   "basis": "same-title"
+  },
+  "Zwei provenzalische Städte. II. Arles": {
+   "target": "SZDWRK.344",
+   "decision": "proposed",
+   "basis": "same-title"
+  }
+ }
+}

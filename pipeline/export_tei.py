@@ -59,6 +59,8 @@ from collections.abc import Callable, Mapping
 from datetime import date
 from pathlib import Path
 
+from lib.publications import cited_container, numbering_units
+
 ROOT = Path(__file__).resolve().parent.parent
 DATASET = ROOT / "docs" / "data" / "klawiter.json"
 PUBLICATIONS = ROOT / "docs" / "data" / "publications"
@@ -987,6 +989,26 @@ def _page_extent(rec: dict, evidence: list[dict]) -> str:
     return str(rec["pageCount"])
 
 
+def _scopes(
+    container: Mapping[str, str], text: str, part: Callable[[str], list[dict]]
+) -> list[tuple[str, str, list[dict]]]:
+    """Volume, entry or issue, and pages of a contribution, each with its passage."""
+    found = []
+    if issue := container.get("issue"):
+        ev = part("issue")
+        at = ev[0].get("textStart") if ev else None
+        units = numbering_units(text, at, ev[0]["textEnd"]) if at is not None else []
+        if len(units) > 1:
+            for unit, (start, end) in units:
+                span = [{"textStart": start, "textEnd": end}]
+                found.append((text[start:end], unit, span))
+        else:
+            found.append((issue, units[0][0] if units else "issue", ev))
+    if container.get("pages"):
+        found.append((container["pages"], "page", part("pages")))
+    return found
+
+
 def _publication_from_record(
     body: ET.Element,
     rec: dict,
@@ -1016,10 +1038,24 @@ def _publication_from_record(
         )
 
     struct = _el(body, "biblStruct", xml_id=pub_id, corresp=rec["@id"])
+    # A text cited in a volume or journal is a contribution, no book of its own.
+    container = cited_container(vals.src.text, rec.get("year"))
+
+    def scope(tag, start, end, **attrs):
+        text = " ".join(vals.src.text[start:end].split())
+        ev = [{"textStart": start, "textEnd": end}]
+        vals.put(monogr, tag, text, "regex", "not-reviewed", ev, **attrs)
+
+    own = _el(struct, "analytic") if container else None
     monogr = _el(struct, "monogr")
-    put(monogr, "title", "title", rec.get("title", ""), level="m")
+    if own is None:
+        own = monogr
+    level = "a" if container else "m"
+    put(own, "title", "title", rec.get("title", ""), level=level)
+    if container:
+        scope("title", *container["title"])
     if rec.get("translator"):
-        resp_stmt = _el(monogr, "respStmt")
+        resp_stmt = _el(own, "respStmt")
         _el(resp_stmt, "resp", "Translated by")
         name = rec["translator"]
         tag = "orgName" if name.startswith("the Editorial ") else "persName"
@@ -1027,7 +1063,7 @@ def _publication_from_record(
         put(resp_stmt, tag, "translator", name, **attrs)
     if rec.get("languageCode"):
         put(
-            monogr,
+            own,
             "textLang",
             "language",
             rec.get("language", ""),
@@ -1053,6 +1089,11 @@ def _publication_from_record(
             unit="page",
             quantity=str(rec["pageCount"]),
         )
+    if "issue" in container:
+        for unit, span in numbering_units(vals.src.text, *container["issue"]):
+            scope("biblScope", *span, unit=unit)
+    if "pages" in container:
+        scope("biblScope", *container["pages"], unit="page")
     content_ev = evid.get("contentItems") or []
     for idx, item in enumerate(rec.get("contentItems") or []):
         rel = _el(struct, "relatedItem", type="constituent")
@@ -1326,16 +1367,8 @@ def _publications_from_layer(
                 unit="page",
                 **measure,
             )
-        for name, unit in (("issue", "issue"), ("pages", "page")):
-            if container.get(name):
-                put(
-                    monogr,
-                    "biblScope",
-                    "container",
-                    container[name],
-                    part(name),
-                    unit=unit,
-                )
+        for text, unit, ev in _scopes(container, vals.src.text, part):
+            put(monogr, "biblScope", "container", text, ev, unit=unit)
         if pub.get("series"):
             series = _el(struct, "series")
             put(series, "title", "series", pub["series"], level="s")

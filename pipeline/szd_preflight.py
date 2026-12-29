@@ -22,9 +22,9 @@ from acceptance import (
     XML_ID,
     T,
     _profile,
-    _schema_check,
     _tei_all,
     check_export,
+    delivery_check,
 )
 from lxml import etree, html
 from pyshacl import validate
@@ -224,22 +224,19 @@ def prepare(out: Path, szd: Path, www: Path) -> Path:
     failures = [c["id"] for c in checked.checks if c["status"] != "pass"]
     if failures or checked.doc is None:
         raise ValueError(f"TEI acceptance checks failed: {', '.join(failures)}")
-    ids = _ingest_ids(checked.doc)
+    delivery, delivered = delivery_check(raw, _tei_all())
+    if delivery["status"] != "pass":
+        raise ValueError(f"The delivery form differs from the export: {delivery}")
+    # GAMS ingests the delivery form, so everything below works on it.
+    raw = delivered
+    candidate = etree.ElementTree(etree.fromstring(raw))
+    ids = _ingest_ids(candidate)
     checker = _check_szd(szd, raw)
     print(
         f"OK TEI profile, source checks, PID and SZD data gate ({len(ids)} publications)",
         flush=True,
     )
-    tei_all = _schema_check(
-        "tei-all",
-        "Full TEI validation",
-        "Pinned TEI P5 4.12.0",
-        _tei_all(),
-        checked.doc,
-    )
-    if tei_all["status"] != "pass":
-        raise ValueError(f"Pinned TEI P5 schema rejected the candidate: {tei_all}")
-    print("OK full TEI P5 schema", flush=True)
+    print("OK delivery form and full TEI P5 schema", flush=True)
 
     out.mkdir(parents=True, exist_ok=True)
     run = Path(mkdtemp(prefix="szdkla-", dir=out))
@@ -278,7 +275,7 @@ def prepare(out: Path, szd: Path, www: Path) -> Path:
     rdf = run / "rdf/preflight/SZDKLA.rdf.xml"
     # Only the original transform has a one-element-per-publication XML contract.
     _rdf_ids(rdf)
-    rdf_report = check_search_rdf(rdf, ids, tei=checked.doc)
+    rdf_report = check_search_rdf(rdf, ids, tei=candidate)
     for root, revision in revisions.items():
         if _git(root, "rev-parse", "HEAD") != revision or _git(
             root, "status", "--porcelain", "--untracked-files=no"

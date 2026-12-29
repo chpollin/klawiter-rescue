@@ -503,12 +503,29 @@
         </element>
       </element>
     </optional>
-    <optional>
-      <element name="biblScope">
-        <attribute name="unit"><value>issue</value></attribute>
-        <ref name="value"/>
-      </element>
-    </optional>
+    <!-- In a volume the numbers name the volume and the text in it, in a journal the issue. -->
+    <choice>
+      <optional>
+        <element name="biblScope">
+          <attribute name="unit"><value>issue</value></attribute>
+          <ref name="value"/>
+        </element>
+      </optional>
+      <group>
+        <optional>
+          <element name="biblScope">
+            <attribute name="unit"><value>volume</value></attribute>
+            <ref name="value"/>
+          </element>
+        </optional>
+        <optional>
+          <element name="biblScope">
+            <attribute name="unit"><value>entry</value></attribute>
+            <ref name="value"/>
+          </element>
+        </optional>
+      </group>
+    </choice>
     <optional>
       <element name="biblScope">
         <attribute name="unit"><value>page</value></attribute>

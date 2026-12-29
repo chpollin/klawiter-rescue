@@ -571,11 +571,14 @@ def test_a_registered_identifier_without_a_publication_is_reported() -> None:
 def test_schema_parts_hold_every_item_and_show_a_late_fault(kinds, monkeypatch) -> None:
     monkeypatch.setattr(acceptance, "PART_ITEMS", 2)
     doc = copy.deepcopy(kinds)
-    items = [el for path in acceptance.LONG_LISTS for el in doc.find(path)]
+    # The lists of places and organisations stand in the delivery file only.
+    paths = [p for p in acceptance.LONG_LISTS if doc.find(p) is not None]
+    assert len(paths) >= 4
+    items = [el for path in paths for el in doc.find(path)]
     seen = {
         lxml_etree.tostring(el, with_tail=False)
         for part in acceptance._schema_parts(doc)
-        for path in acceptance.LONG_LISTS
+        for path in paths
         for el in part.find(path)
     }
     assert seen == {lxml_etree.tostring(el, with_tail=False) for el in items}
@@ -583,7 +586,7 @@ def test_schema_parts_hold_every_item_and_show_a_late_fault(kinds, monkeypatch) 
     profile = acceptance._profile()
     check = acceptance._schema_check("x", "x", "x", profile, doc)
     assert check["status"] == "pass"
-    for path in acceptance.LONG_LISTS:
+    for path in paths:
         broken = copy.deepcopy(doc)
         broken.find(path)[-1].set("unknown", "x")
         check = acceptance._schema_check("x", "x", "x", profile, broken)
