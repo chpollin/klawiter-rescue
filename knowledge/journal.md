@@ -26,7 +26,7 @@ Results that still wait to be checked, integrated or rejected. Before using a po
 
 Next steps of the delivery to Stefan Zweig Digital ([Plan](plan.md#program-from-2026-10-30), D4):
 
-- The file built from `b728810` waits for its ingest by the operator and the read-back after it ([Status](status.md#file-waiting-for-ingest)).
+- The file of this day waits for its ingest by the operator and the read-back after it ([Status](status.md#file-waiting-for-ingest)).
 - A permalink with the short address ends at 404 in production. The correction `17ca4be` of `gams-www` is approved and merged locally (`5fa9c3e`), and waits for the push and a GAMS update.
 - The search of Stefan Zweig Digital answers HTTP 500. Only the operators of GAMS can repair it, and until then no Klawiter hit can be seen.
 
@@ -44,7 +44,8 @@ Decisions of the operator:
 
 - Adoption of `R18` to `R22` in [Specification](specification.md#szd-delivery-and-verification-requirements-proposals-agent-2026-12-24). R18 and R21 are built.
 - The publications without a title ([title review](../data/corrections/README.md#missing-publication-titles)).
-- The pages that name a text and only refer to another page for it, among them the 84 a rule had removed for a few hours on 2026-12-28. They keep their record and identifier until then ([report](../snapshots/second-measurement-2026-12-28/report.md#a-change-after-the-readings)).
+- Whether every further place of printing a page lists becomes a publication of its own ([Plan](plan.md#after-the-rebuilt-file)).
+- The pages that name a text and only refer to another page for it, among them the 84 a rule had removed for a few hours on 2026-12-28. They keep their record and identifier until then and are marked in the TEI ([TEI profile](tei-profile.md#pages-that-only-refer), [report](../snapshots/second-measurement-2026-12-28/report.md#a-change-after-the-readings)).
 - A human reading of the 10 publications in the [blind audit](../snapshots/data-review-2026-12-24/agent-audit.md) and of part of the gold sample.
 - Whether the rule that confirms Wikidata links needs a precision measured on a human sample ([Governance](governance.md#operator-principles), 2026-12-29).
 - Deferred extensions of the TEI model, namely impression bullets, multi-volume sub-entities, `relatedItem` for reviews and secondary literature, `originalTitle` per publication, several online addresses and `@source` on `<resp>`.
@@ -66,6 +67,16 @@ Deferred (outside the Wiki-only delivery of 2026-12-18):
 - Drafts of the session of 2026-10-30 (`audit-pipeline/`, outside the repository) for the Promptotyping case study, the DIA-XAI proposal and the observation log await review ([Plan](plan.md#program-from-2026-10-30)).
 
 ## Entries
+
+### 2026-12-29 Dates, volumes and numbers read as the source states them
+
+- Trigger: the operator asked to finish the data and the ontology. Ten entries laid out for the operator had shown gaps on pages 2289, 2300, 5934, 5950 and 6158.
+- Found: the gaps were of a few kinds and occurred on many pages. A day or month before the year was lost, a number of a text inside a volume was called an issue or dropped, a volume cited with its imprint or behind an original title was not read, a page that only refers to another one looked like a printing without data, and "Translated and edited by" gave a translator only.
+- Changed: `stated_date`, `numbering_units`, `cited_container`, `_volume_before_year` and `only_refers` in `pipeline/lib/publications.py`, `ISSUE_RE` and `PAGES_RE` in `pipeline/lib/citations.py`, the export and `pipeline/acceptance.py`, the shape of a date in `data/schema/szd-pilot-shapes.ttl` ([TEI profile](tei-profile.md#dates-with-day-or-month)). The whole pipeline ran anew without an LLM call.
+- Corrected: a first rule for the numbers called more than two hundred texts issues, because the heading of a part or a volume without a year stands before their number. `No. 10.1` was cut to `No. 10`. An export made before the pipeline had written the producers lost the mark of the ten places an LLM had filled, which `tests/test_rdf_explorer_fields.py` reported.
+- Decided: nothing by the operator on single entries. No person has read them.
+- Doubted: an agent without the reasoning of the author read 143 entries against the Wiki text. The new dates and numbers agreed. It named older gaps that remain, a place not recorded although stated (2208, 3710, 5252), a series number taken for a volume (1587), the year of the page a reference leads to (6806), pages written as `BR12` or `A15-A20` (5214, 1969) and unread persons (2788, 2879, 5619).
+- Evidence: `tests/test_stated_date.py`, `tests/test_citations.py`, `tests/test_record_credits.py`. Compared with the file before, no publication, identifier or word of the Wiki text is lost or new.
 
 ### 2026-12-29 Journal archive and an old stash removed
 

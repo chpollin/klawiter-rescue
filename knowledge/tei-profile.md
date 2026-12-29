@@ -101,17 +101,30 @@ The base record of a page holds a translator and no other person, and no series.
 - The series stands in the bracket directly behind the year of the imprint or in a bracket labelled "Series". A printing, a copy count, a printer and the edition of a newspaper are none. In "Europäische Hochschulschriften" the number 1 behind the series counts the subseries and is no volume (page 2177).
 - Names are taken as the page writes them, also where it misspells them ("Jules Romain", page 1987, "Ernst-Ullrivh Pinkert", page 2120).
 - Only the opening line is read, and only when the year of the record stands in it.
-- Not read are a body as editor ("Edited by the Deutsche Kriegsgefangenenfürsorge", page 4013), wordings without "by" ("General editor Zhongfu Gao", page 841) and works without a role word ("6 drawings by Hans Fronius", page 171). A translator who also wrote the foreword is a translator only (page 1914), and "Edited and illustrated by" gives an editor whose label names both (page 3183). The Wiki text keeps the wording.
+- Not read are a body as editor ("Edited by the Deutsche Kriegsgefangenenfürsorge", page 4013), wordings without "by" ("General editor Zhongfu Gao", page 841) and works without a role word ("6 drawings by Hans Fronius", page 171). A translator who also wrote the foreword is a translator only (page 1914). "Translated and edited by" gives a translator and an editor with the same label (page 2289), while "Edited and illustrated by" gives an editor whose label names both (page 3183). The Wiki text keeps the wording.
+
+## Dates with day or month
+
+Where the page states a day or a month directly before the year, the `date` holds the whole statement since 2026-12-29 (`stated_date` in `pipeline/lib/publications.py`).
+
+- `31 January 1925` has `@when="1925-01-31"`, `May 1921` and the span `24-25 November 1981` have year and month.
+- A period over several months and a season, such as `June/July 1999` or `Spring 1967`, keep the year in `@when`. A day the calendar does not have gives the month.
+- The JSON data keep the year alone, because the rule works at the export. In the search data a year is typed as `xsd:gYear`, a month or a day is a plain string.
+
+## Pages that only refer
+
+A page such as `"Augusto Rodin". See: Rodin, Auguste / Spanish` (page 5934) names no printing. Its record keeps its identifier, because an assigned identifier is never withdrawn, and carries `note[@type='reviewFlag'][@subtype='only-reference']` (`only_refers`).
 
 ## Contributions in volumes and journals
 
 Many pages describe a text by the volume or journal it stands in, for example `"Shikar" [Sommernovellette] in Galpa sangraha [Calcutta (Kolkata), 1960-1961], Vol. 1 [1960], No. 4, pp. 54-67` (page 5390). Until 2026-12-29 such a page without a publication layer was exported as a book with the title of the text.
 
 - The title of the text stands in `analytic`, the volume or journal in `monogr/title`. Whether the container is a book or a journal is not stated, so its title has no `@level`.
-- `biblScope` says what a number counts. After a bracket with the year of a book, `Vol. 1, No. 4` is the fourth text of the first volume, `volume` and `entry`. A journal has its date behind the number, which is then an `issue`. The rule also holds for contributions of the publication layer.
+- `biblScope` says what a number counts. After a bracket or an imprint with the year of a book, `Vol. 1, No. 4` is the fourth text of the first volume, `volume` and `entry`. The heading of a part may stand between them ("[Würzburg, 2008], Dämonie der Geschichte, No. 9", page 7048), and a number before the pages without any date counts a text as well (page 2764). A journal has its date beside the number, which is then an `issue`. A number is taken whole, also a subchapter such as `No. 10.1` (page 2437). The rule also holds for contributions of the publication layer.
 - On a page without a publication layer, an editor, illustrator or compiler named behind the title of the container stands in `monogr/respStmt`, one named with the text in `analytic/respStmt`. The publication layer does not say to which of the two a person belongs, so its contributions carry all persons in `analytic`.
-- A page that lists several places of printing gives the first. The others stay in the Wiki text.
-- The rule yields nothing where the year of the citation is not the year of the record, because the record then describes another publication (page 7007).
+- A page that lists several places of printing gives the first, also where the title stands above the list and no "in" follows it (page 6158). The others stay in the Wiki text. Whether each of them becomes a publication of its own is open ([Plan](plan.md#after-the-rebuilt-file)).
+- The volume is also read where the text is named by its original title only (`[Morgenlicht] in Yin xian ji [Beijing 2000], No. 24, p. 31`, page 1259) and where the volume is cited with editor and imprint instead of a bracket (`in Der klingende Garten. ... Leipzig: Verlag der Dichtergabe, 1912, p. 149`, page 7347). Its name ends before the bracket, the editor, the extent or the place. The year of the record has to stand right before the pages (`_volume_before_year`).
+- The rule yields nothing where the year of the citation is not the year of the record, because the record then describes another publication (page 1670).
 
 One hundred of these records drawn at random were read against the Wiki text by an LLM agent on 2026-12-29. Volume, pages and every recorded number agreed with it. One title of a container was cut short (page 5604). Seventeen records lacked a number the text gives. Thirteen of them had it behind the title or year of the volume, which the rule reads since then. Still unread are forms such as `No. B 20`, `Nr. 289` and a volume number of a journal without a label.
 

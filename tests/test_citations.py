@@ -43,11 +43,11 @@ def test_a_journal_article_gives_its_journal_issue_and_pages() -> None:
     }
 
 
-def test_a_point_in_an_issue_number_groups_its_thousands() -> None:
-    """Page 4899, and "No. 10.2" as it numbers texts, which ends at the point."""
+def test_a_point_in_a_number_belongs_to_it() -> None:
+    """The thousands of page 4899 and the subchapter "No. 10.2" of page 249."""
     issue = citations.ISSUE_RE.search(", Vol. 137, No. 46.164 [28 April 2013]")
     assert issue["issue"] == "Vol. 137, No. 46.164"
-    assert citations.ISSUE_RE.search(", No. 10.2,")["issue"] == "No. 10"
+    assert citations.ISSUE_RE.search(", No. 10.2,")["issue"] == "No. 10.2"
 
 
 def test_every_citation_of_a_list_is_a_publication() -> None:
@@ -101,7 +101,7 @@ def test_a_list_that_counts_on_resumes_after_the_contents_of_a_book() -> None:
     assert [p["year"] for p in found] == [1919, 1967]
 
 
-def test_a_text_number_is_no_issue_and_a_dated_number_is_one() -> None:
+def test_the_number_before_the_pages_is_kept_for_volume_and_journal() -> None:
     found = _publications(
         "<lst type=bracket start=1>\n"
         '\\"Protocoles compassionnels\\" in [[Le Magazine Littéraire]] [Paris], '
@@ -111,7 +111,7 @@ def test_a_text_number_is_no_issue_and_a_dated_number_is_one() -> None:
         "Einhorn, Juliette",
         FRENCH,
     )
-    assert [p["container"].get("issue") for p in found] == ["No. 531", None]
+    assert [p["container"].get("issue") for p in found] == ["No. 531", "No. 1"]
 
 
 def test_a_volume_named_with_its_author_is_still_the_host() -> None:

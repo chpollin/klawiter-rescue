@@ -44,6 +44,7 @@ import tei_mutations
 from lib.publications import (
     cited_container,
     numbering_units,
+    only_refers,
     record_credits,
     record_series,
     two_series,
@@ -436,12 +437,12 @@ def _expected_structs(
             if rec.get(field):
                 vals.append(flat(tag, field, str(rec[field])))
         if rec.get("year"):
-            d_attrs = (
-                {"when": str(rec["year"])}
-                if export_tei._is_valid_date(rec["year"])
-                else {}
+            shown, d_attrs, passage = export_tei.date_value(
+                entry, evid.get("year", []), rec["year"], str(rec["year"])
             )
-            vals.append(flat("date", "year", str(rec["year"]), **d_attrs))
+            producer = prov.get("year", "undeclared")
+            state = states.get("year", "not-reviewed")
+            vals.append(_value("date", shown, producer, state, passage, **d_attrs))
         if rec.get("pageCount"):
             n = str(rec["pageCount"])
             # The notation of the source around the number, read back here
@@ -478,6 +479,10 @@ def _expected_structs(
                     ev,
                 )
             )
+        if only_refers(entry):
+            flag = {"type": "reviewFlag", "subtype": "only-reference"}
+            text = export_tei.REFERENCE_NOTE
+            vals.append(_value("note", text, "regex", "not-reviewed", [], **flag))
         return [
             {
                 "id": edition_ids[rec["@id"]]
@@ -675,11 +680,13 @@ def _expected_structs(
                     )
                 if idx == 0 and has_date:
                     year = pub.get("year")
-                    d_attrs = (
-                        {"when": str(year)} if export_tei._is_valid_date(year) else {}
+                    text, d_attrs, ev = export_tei.date_value(
+                        rec.get("fullBibliographicEntry") or "",
+                        spans.get("yearRaw", []),
+                        year,
+                        str(pub.get("yearRaw") or year),
                     )
-                    text = str(pub.get("yearRaw") or year)
-                    vals.append(put("date", "yearRaw", text, **d_attrs))
+                    vals.append(put("date", "yearRaw", text, ev, **d_attrs))
         else:
             for pl in pub.get("places") or []:
                 ev = [s for s in spans.get("places", []) if s.get("value") == pl]
@@ -694,9 +701,13 @@ def _expected_structs(
                 vals.append(put("publisher", "publisher", pub["publisher"]))
             if has_date:
                 year = pub.get("year")
-                d_attrs = {"when": str(year)} if export_tei._is_valid_date(year) else {}
-                text = str(pub.get("yearRaw") or year)
-                vals.append(put("date", "yearRaw", text, **d_attrs))
+                text, d_attrs, ev = export_tei.date_value(
+                    rec.get("fullBibliographicEntry") or "",
+                    spans.get("yearRaw", []),
+                    year,
+                    str(pub.get("yearRaw") or year),
+                )
+                vals.append(put("date", "yearRaw", text, ev, **d_attrs))
         extent = pub.get("extent") or {}
         if extent.get("raw"):
             ev = [s for s in spans.get("extent", []) if s.get("part") == "raw"]

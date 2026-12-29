@@ -1,28 +1,28 @@
 {
   "measuredOn": "2026-12-29",
-  "note": "Committed TEI source-text coverage baseline (updated 2026-12-29, when editors, contributors and series of the opening line of pages without a publication layer were recorded). Covered text grows. The rest of such a line no longer holds the words that marked it as an editorial note and is counted under missed_contents_or_citations or unclassified_residual instead, so both rise although no text lost its record. Measures word-character coverage inside <standOff>/<quote> via @source segs and string-range pointers, not factual accuracy. Lowering coveredWordChars or raising missed_contents_or_citations / unclassified_residual fails tests/test_tei_coverage.py.",
+  "note": "Committed TEI source-text coverage baseline (updated 2026-12-29, when day and month of a date, the numbers of texts in volumes and further volumes and journals were recorded, after the editors, contributors and series of the same day). Covered text grows. The rest of such a line no longer holds the words that marked it as an editorial note and is counted under missed_contents_or_citations or unclassified_residual instead, so both rise although no text lost its record. Measures word-character coverage inside <standOff>/<quote> via @source segs and string-range pointers, not factual accuracy. Lowering coveredWordChars or raising missed_contents_or_citations / unclassified_residual fails tests/test_tei_coverage.py.",
   "totals": {
     "pages": 4758,
     "totalWordChars": 3926202,
-    "coveredWordChars": 1806829,
-    "uncoveredWordChars": 2119373,
-    "coveredPct": 46.02,
-    "uncoveredPct": 53.98
+    "coveredWordChars": 1827780,
+    "uncoveredWordChars": 2098422,
+    "coveredPct": 46.55,
+    "uncoveredPct": 53.45
   },
   "byPageKind": {
     "author-page": {
       "pages": 1191,
       "totalWordChars": 789548,
-      "coveredWordChars": 311253,
-      "uncoveredWordChars": 478295,
-      "coveredPct": 39.42
+      "coveredWordChars": 318165,
+      "uncoveredWordChars": 471383,
+      "coveredPct": 40.3
     },
     "edition-page": {
       "pages": 3044,
       "totalWordChars": 2377815,
-      "coveredWordChars": 1118788,
-      "uncoveredWordChars": 1259027,
-      "coveredPct": 47.05
+      "coveredWordChars": 1132081,
+      "uncoveredWordChars": 1245734,
+      "coveredPct": 47.61
     },
     "other": {
       "pages": 222,
@@ -34,102 +34,102 @@
     "undetermined": {
       "pages": 118,
       "totalWordChars": 86952,
-      "coveredWordChars": 35493,
-      "uncoveredWordChars": 51459,
-      "coveredPct": 40.82
+      "coveredWordChars": 35537,
+      "uncoveredWordChars": 51415,
+      "coveredPct": 40.87
     },
     "work-hub": {
       "pages": 183,
       "totalWordChars": 544874,
-      "coveredWordChars": 332726,
-      "uncoveredWordChars": 212148,
-      "coveredPct": 61.06
+      "coveredWordChars": 333428,
+      "uncoveredWordChars": 211446,
+      "coveredPct": 61.19
     }
   },
   "categories": {
     "exported_credit_labels": {
-      "wordChars": 70846,
-      "lines": 4189,
-      "pctOfUncovered": 3.34,
-      "pctOfTotal": 1.8
+      "wordChars": 70948,
+      "lines": 4192,
+      "pctOfUncovered": 3.38,
+      "pctOfTotal": 1.81
     },
     "structural_headings_and_glue": {
-      "wordChars": 82855,
-      "lines": 19163,
-      "pctOfUncovered": 3.91,
-      "pctOfTotal": 2.11
+      "wordChars": 83254,
+      "lines": 19298,
+      "pctOfUncovered": 3.97,
+      "pctOfTotal": 2.12
     },
     "author_page_unsegmented": {
-      "wordChars": 314905,
-      "lines": 3611,
-      "pctOfUncovered": 14.86,
-      "pctOfTotal": 8.02
+      "wordChars": 308377,
+      "lines": 3575,
+      "pctOfUncovered": 14.7,
+      "pctOfTotal": 7.85
     },
     "other_and_undetermined_pages": {
       "wordChars": 81111,
       "lines": 886,
-      "pctOfUncovered": 3.83,
+      "pctOfUncovered": 3.87,
       "pctOfTotal": 2.07
     },
     "reprint_and_impression_history": {
-      "wordChars": 280373,
+      "wordChars": 280299,
       "lines": 4716,
-      "pctOfUncovered": 13.23,
+      "pctOfUncovered": 13.36,
       "pctOfTotal": 7.14
     },
     "translations_section_remainder": {
-      "wordChars": 69579,
+      "wordChars": 69554,
       "lines": 1483,
-      "pctOfUncovered": 3.28,
+      "pctOfUncovered": 3.31,
       "pctOfTotal": 1.77
     },
     "secondary_lit_and_reviews": {
-      "wordChars": 210946,
+      "wordChars": 210692,
       "lines": 2329,
-      "pctOfUncovered": 9.95,
+      "pctOfUncovered": 10.04,
       "pctOfTotal": 5.37
     },
     "multivolume_subdivisions": {
       "wordChars": 24576,
       "lines": 380,
-      "pctOfUncovered": 1.16,
+      "pctOfUncovered": 1.17,
       "pctOfTotal": 0.63
     },
     "correspondence_and_letter_lists": {
-      "wordChars": 65168,
+      "wordChars": 64965,
       "lines": 899,
-      "pctOfUncovered": 3.07,
-      "pctOfTotal": 1.66
+      "pctOfUncovered": 3.1,
+      "pctOfTotal": 1.65
     },
     "archival_and_auction_notes": {
-      "wordChars": 23305,
+      "wordChars": 22951,
       "lines": 130,
-      "pctOfUncovered": 1.1,
-      "pctOfTotal": 0.59
+      "pctOfUncovered": 1.09,
+      "pctOfTotal": 0.58
     },
     "see_crossrefs": {
       "wordChars": 40967,
       "lines": 800,
-      "pctOfUncovered": 1.93,
+      "pctOfUncovered": 1.95,
       "pctOfTotal": 1.04
     },
     "editorial_and_physical_notes": {
-      "wordChars": 297281,
-      "lines": 4495,
-      "pctOfUncovered": 14.03,
+      "wordChars": 297084,
+      "lines": 4513,
+      "pctOfUncovered": 14.16,
       "pctOfTotal": 7.57
     },
     "missed_contents_or_citations": {
-      "wordChars": 478447,
-      "lines": 6735,
-      "pctOfUncovered": 22.57,
-      "pctOfTotal": 12.19
+      "wordChars": 462857,
+      "lines": 6544,
+      "pctOfUncovered": 22.06,
+      "pctOfTotal": 11.79
     },
     "unclassified_residual": {
-      "wordChars": 79014,
-      "lines": 2464,
-      "pctOfUncovered": 3.73,
-      "pctOfTotal": 2.01
+      "wordChars": 80787,
+      "lines": 2538,
+      "pctOfUncovered": 3.85,
+      "pctOfTotal": 2.06
     }
   },
   "sentinels": {

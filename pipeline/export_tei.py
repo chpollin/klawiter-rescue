@@ -62,8 +62,10 @@ from pathlib import Path
 from lib.publications import (
     cited_container,
     numbering_units,
+    only_refers,
     record_credits,
     record_series,
+    stated_date,
     two_series,
 )
 
@@ -1015,6 +1017,24 @@ def _scopes(
     return found
 
 
+def date_value(
+    text: str, evidence: list[dict], year: object, shown: str
+) -> tuple[str, dict[str, str], list[dict]]:
+    """Text, attributes and passage of a date, with the day or month where stated."""
+    if not _is_valid_date(year):
+        return shown, {}, evidence
+    at = evidence[0] if evidence else {}
+    if isinstance(at.get("textStart"), int):
+        if found := stated_date(text, at["textStart"], at["textEnd"]):
+            (start, end), iso = found
+            passage = [{"textStart": start, "textEnd": end}]
+            return " ".join(text[start:end].split()), {"when": iso}, passage
+    return shown, {"when": str(year)}, evidence
+
+
+REFERENCE_NOTE = "The page only refers to another page and names no printing."
+
+
 def _publication_from_record(
     body: ET.Element,
     rec: dict,
@@ -1093,8 +1113,11 @@ def _publication_from_record(
     if rec.get("publisher"):
         put(imprint, "publisher", "publisher", rec["publisher"])
     if rec.get("year"):
-        date_attrs = {"when": str(rec["year"])} if _is_valid_date(rec["year"]) else {}
-        put(imprint, "date", "year", str(rec["year"]), **date_attrs)
+        shown, date_attrs, passage = date_value(
+            vals.src.text, evid.get("year", []), rec["year"], str(rec["year"])
+        )
+        producer, state = prov.get("year", "regex"), states.get("year", "not-reviewed")
+        vals.put(imprint, "date", shown, producer, state, passage, **date_attrs)
     if not len(imprint):
         _el(imprint, "date")  # TEI requires an imprint part; the source states none.
     if rec.get("pageCount"):
@@ -1128,6 +1151,16 @@ def _publication_from_record(
             prov.get("contentItems", "regex"),
             states.get("contentItems", "not-reviewed"),
             ev,
+        )
+    if only_refers(vals.src.text):
+        _el(
+            struct,
+            "note",
+            REFERENCE_NOTE,
+            type="reviewFlag",
+            subtype="only-reference",
+            resp=f"#{PRODUCER_APP['regex']}",
+            ana="#not-reviewed",
         )
     return [pub_id]
 
@@ -1335,14 +1368,13 @@ def _publications_from_layer(
                     )
                 if idx == 0 and has_date:
                     year = pub.get("year")
-                    date_attrs = {"when": str(year)} if _is_valid_date(year) else {}
-                    put(
-                        imprint,
-                        "date",
-                        "yearRaw",
+                    shown, date_attrs, passage = date_value(
+                        vals.src.text,
+                        spans.get("yearRaw", []),
+                        year,
                         str(pub.get("yearRaw") or year),
-                        **date_attrs,
                     )
+                    put(imprint, "date", "yearRaw", shown, passage, **date_attrs)
                 if not len(imprint):
                     _el(imprint, "date")
         else:
@@ -1363,14 +1395,13 @@ def _publications_from_layer(
                 put(imprint, "publisher", "publisher", pub["publisher"])
             if has_date:
                 year = pub.get("year")
-                date_attrs = {"when": str(year)} if _is_valid_date(year) else {}
-                put(
-                    imprint,
-                    "date",
-                    "yearRaw",
+                shown, date_attrs, passage = date_value(
+                    vals.src.text,
+                    spans.get("yearRaw", []),
+                    year,
                     str(pub.get("yearRaw") or year),
-                    **date_attrs,
                 )
+                put(imprint, "date", "yearRaw", shown, passage, **date_attrs)
             if not len(imprint):
                 _el(
                     imprint, "date"

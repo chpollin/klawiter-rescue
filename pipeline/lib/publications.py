@@ -27,6 +27,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from datetime import date
 from difflib import SequenceMatcher
 from pathlib import Path
 
@@ -984,6 +985,10 @@ def _credit_readings(text: str) -> list[tuple[dict, dict]]:
                 "creditLabel": match.span(1),
             },
         )
+        # "Translated from the Russian and edited by" names two roles (page 2289).
+        if role == "translator" and re.search(r"\btranslated\b", label, re.IGNORECASE):
+            if re.search(r"\bedited\b", label, re.IGNORECASE):
+                add({**credit, "role": "editor"}, dict(readings[-1][1]))
         if text.startswith(name, match.end()):
             second = _SECOND_CREDIT_RE.match(text, match.end() + len(name))
             if second and (second_name := credited_name(text, second.end())):
@@ -2127,6 +2132,68 @@ _PLAIN_HOST_RE = re.compile(
 _HOST_MARKS = str.maketrans({":": ";", '"': "q", "“": "q", "”": "q"})
 
 
+# '"Qianyan" [Stefan Zweig's foreword]:' above a list of its printings (page 6158).
+_LISTED_PRINTINGS_RE = re.compile(
+    r"\s*(?P<title>[\"“][^\n\"“”]+[\"”](?:\s*\[[^\n]*\])?)\s*(?:in\s*\"?)?\s*:?[ \t]*\n\s*"
+    r"(?P<host>[^\[\]\n\"“]{3,160}\[[^\[\]\n]*\d{4}\][^\n]*?\bpp?\. ?[\d(][^\n]*)"
+)
+
+
+# A text named only by its original title, or a volume cited with its imprint:
+# '[Morgenlicht] in Yin xian ji [Beijing 2000], No. 24, p. 31' (page 1259),
+# '"Vignette" in Der klingende Garten. Edited by A. Martin. Leipzig: Verlag der
+# Dichtergabe, 1912, p. 149' (page 7347).
+_GLOSSES = r"(?:\s*(?:\[[^\n\]]*\]|\([^\n)]*\)))*"
+_TEXT_IN_RE = re.compile(
+    r"\s*(?:\[\d+\]\. [^\n\"“]{1,30}:\s+)?"
+    rf"(?:[\"“](?:(?![\"”]\s*[\[(])[^\n])+?[\"”]{_GLOSSES}|[\"“][^\n\"“”]+|\[[^\n\]]{{5,}}\])"
+    r"\s+in:?\s+(?:\[\d+\]\. )?(?=[\"“']?[^\W\d_a-z])"
+)
+_PLACE_BEFORE_COLON = r"\(?[^.:\[\],\n]{2,45}: "
+_VOLUME_END_RE = re.compile(
+    r" ?[\[{]|\. (?=(?:Edited|Selected|Compiled|Translated|Translator|Introduction|"
+    r"Foreword|Contributions|Frontispiece|Illustrated|Newly|Commemorative|By|Mitgeteilt)\b"
+    r"|\d+(?:/\(\d+\))?p\.|\d+(?:st|nd|rd|th)\b|\d+ vols?\."
+    rf"|{_PLACE_BEFORE_COLON})|(?<=[?!]) (?={_PLACE_BEFORE_COLON}|\d+p\.)"
+)
+_YEAR_AND_PAGES = (
+    r"(?:(?P<number>(?:Vol\. \d+[,:] ?)?No\. \d[\d\-/]*|\d+:\d[\d\-/]*) \[(?:[^\[\]\n]* )?"
+    r"|(?<!\d))%s(?!\d)(?:(?:/| and )\d{4})?\]?,?"
+    r"(?P<issue> (?:Vol\. \d+)?(?:,? ?Nos?\. \d[\d.\-/]*)?,)?"
+    r" pp?\. ?(?P<pages>\(?[\divxlc][\d()ivxlc\-–]*)"
+)
+
+
+def _volume_before_year(text: str, year: object) -> dict[str, tuple[int, int]]:
+    """The volume between the "in" of an opening line and the year of the record.
+
+    The year has to stand right before the pages, and no other pages before it.
+    """
+    lead = _TEXT_IN_RE.match(text)
+    if not lead or not year:
+        return {}
+    start = lead.end()
+    line = text[start:].split("\n")[0]
+    name = _VOLUME_END_RE.search(line)
+    if not name:
+        return {}
+    pattern = re.compile(_YEAR_AND_PAGES % re.escape(str(year)[:4]))
+    found = pattern.search(line, name.start())
+    if not found or re.search(r"\bpp?\. ?[\d(]", line[name.start() : found.start()]):
+        return {}
+    title = (0, name.start())
+    if re.fullmatch(r"[\"“][^\"“”]+[\"”]", line[slice(*title)]):
+        title = (1, name.start() - 1)
+    if line[slice(*title)].count('"') % 2:
+        return {}
+    spans = {"title": title, "pages": found.span("pages")}
+    if found["issue"]:
+        spans["issue"] = (found.start("issue") + 1, found.end("issue") - 1)
+    elif found["number"]:
+        spans["issue"] = found.span("number")
+    return {part: (start + a, start + b) for part, (a, b) in spans.items()}
+
+
 def cited_container(text: str, year: object) -> dict[str, tuple[int, int]]:
     """The volume or journal a page's text stands in, as spans of the displayed text.
 
@@ -2143,10 +2210,20 @@ def cited_container(text: str, year: object) -> dict[str, tuple[int, int]]:
         return match[0][: -len(name)] + name.translate(_HOST_MARKS)
 
     cite = page_citation(_PLAIN_HOST_RE.sub(mask, text), set())
+    if not (cite and cite.host) and (listed := _LISTED_PRINTINGS_RE.match(text)):
+        # Read as if the first line of the list followed "in", then moved back.
+        head = text[: listed.end("title")] + " in "
+        joined = head + text[listed.start("host") : listed.end("host")]
+        cite = page_citation(_PLAIN_HOST_RE.sub(mask, joined), set())
+        if cite and cite.host and cite.host[0] >= len(head):
+            by = listed.start("host") - len(head)
+            for name in ("host", "year", "issue", "pages"):
+                if span := getattr(cite, name):
+                    setattr(cite, name, (span[0] + by, span[1] + by))
     if not cite or not cite.host:
-        return {}
+        return _volume_before_year(text, year)
     if year and cite.year and text[slice(*cite.year)][:4] != str(year)[:4]:
-        return {}
+        return _volume_before_year(text, year)
     start, end = cite.host
     # A number set before the bracket is the item's, not part of the name (page 7369).
     if number := re.search(r",\s*No\. \d+$", text[start:end]):
@@ -2278,19 +2355,36 @@ def two_series(series: str) -> tuple[tuple[int, int], ...] | None:
     return tuple(match.span(n) for n in (1, 2, 3)) if match else None
 
 
+_MONTHS = (
+    "January February March April May June July August September October November "
+    "December"
+).split()
 _NUMBERING_RE = re.compile(
     r"(?P<volume>Vol\.\s*\d+)?(?:[\s,:]*(?P<entry>Nos?\.\s*\d[\d.\-/]*))?"
 )
 # The heading of a part may stand between ("2017], VII: Quatro anos depois, No. 4", page 6632),
 # and the bracket may be left open ("[Paris, 1927, No. 4", page 722).
 _YEAR_BRACKET_RE = re.compile(
-    r"\[[^\[\]\n]*\d{4}[^\[\]\n]*[\[\]]?,?\s*(?:[IVX]+: [^\[\]\n]{1,80}, )?$"
+    r"[\[{][^\[\]\n]*\d{4}[^\[\]\n]*[\[\]]?,?\s*(?:[IVX]+: [^\[\]\n]{1,80}, )?$"
 )
 _DATE_BEHIND_RE = re.compile(r"\s*\[[^\[\]\n]*\d{4}\]")
+_IMPRINT_YEAR_RE = re.compile(
+    r": [^\[\]\n:]{2,90}, \d{4}(?: \[[^\[\]\n]*\])*,\s*(?:Vol\. \d+, )?$"
+)
+# The heading of a part ("[Würzburg, 2008], Dämonie der Geschichte, No. 9, pp.", page
+# 7048) or the bare title of a volume ("in Brasil, um país do futuro?, No. 6, pp.", page
+# 2764) may stand before the number. A periodical has a date there (page 1645).
+_CITED_IN_RE = re.compile(r".*(?:[\"”\])] in |\bin: ?|\n)", re.DOTALL)
+_PAGES_BEHIND_RE = re.compile(r"(?:\. [^\W\d_][^\n,.:]{1,60})?[,.] pp?\.")
+_ISSUE_DATE_RE = re.compile(
+    rf"(?<!\d\. )\b(?:{'|'.join(_MONTHS)}|Spring|Summer|Autumn|Fall|Winter)\b"
+    r"[^\n]{0,12}\d{4}|\d+:\d+|(?:\]|,|^) ?\[?\d{4}\]?[,:]"
+)
+_PLACE_AND_YEAR_RE = re.compile(r"\[[^\[\]\n]+, \d{4}\]")
 # The volume of a set may carry its own title and year before the number of the text
 # ("Vol. 4 [Tiempo y mundo] [1952], No. 61, pp.", page 5614; "Vol. 8: Novele, No. 6", 6128).
 _ENTRY_BEHIND_RE = re.compile(
-    r"(?:: [^\[\],\n]{1,60})?(?: ?\[[^\[\]\n]*\])*, (?P<entry>No\. \d+)(?=[,.] pp?\.)"
+    r"(?:: [^\[\],\n]{1,60})?(?: ?\[[^\[\]\n]*\])*, (?P<entry>No\. \d+(?:\.\d+)*)(?=[,.] pp?\.)"
 )
 
 
@@ -2306,9 +2400,17 @@ def numbering_units(
     found = _NUMBERING_RE.fullmatch(text, start, end)
     after_book = _YEAR_BRACKET_RE.search(text[max(0, start - 200) : start])
     in_book = after_book and not _DATE_BEHIND_RE.match(text, end)
+    if not after_book:
+        # A volume cited with its imprint ("Berlin: Knaur, 1981, No. 3").
+        after_book = _IMPRINT_YEAR_RE.search(text[max(0, start - 200) : start])
+        in_book = after_book and not _DATE_BEHIND_RE.match(text, end)
     if found and after_book and found["volume"] and not found["entry"]:
         if behind := _ENTRY_BEHIND_RE.match(text, end):
             return [("volume", found.span("volume")), ("entry", behind.span("entry"))]
+    if found and found["entry"] and not after_book and not found["volume"]:
+        lead = _CITED_IN_RE.sub("", text[max(0, start - 250) : start])
+        dated = _ISSUE_DATE_RE.search(_PLACE_AND_YEAR_RE.sub("", lead))
+        in_book = _PAGES_BEHIND_RE.match(text, end) and not dated
     if not found or (found["entry"] and not in_book):
         return [("issue", (start, end))]
     return [(unit, found.span(unit)) for unit in ("volume", "entry") if found[unit]]
@@ -2317,6 +2419,56 @@ def numbering_units(
 _PAGES_WORD_RE = re.compile(r"\bpp?\.")
 # Two places in one bracket ("[Barcelona/Madrid, 2012]", page 5664).
 _PLACE_PAIR_RE = re.compile(r"\s*/\s*")
+
+
+_MONTH_NAME = "|".join(_MONTHS)
+_DAY = r"(?:0?[1-9]|[12]\d|3[01])"
+_DATE_LEAD_RE = re.compile(
+    rf"(?<![\w.:/-])(?:(?P<first>{_DAY})(?P<more>\s*[-–/]\s*{_DAY})?\s+)?"
+    rf"(?P<month>{_MONTH_NAME}),?\s+$"
+)
+# A period over several months or a season has no ISO form of its own.
+_PERIOD_LEAD_RE = re.compile(
+    rf"(?<![\w.:/-])(?:(?:{_DAY}\s+)?(?:{_MONTH_NAME})\s*[-–/]\s*(?:{_DAY}\s+)?"
+    rf"(?:{_MONTH_NAME})|(?:Spring|Summer|Autumn|Fall|Winter)"
+    r"(?:\s*[-–/]\s*(?:Spring|Summer|Autumn|Fall|Winter))?),?\s+$"
+)
+
+
+def stated_date(text: str, start: int, end: int) -> tuple[tuple[int, int], str] | None:
+    """The day or month the source sets before a year, with its ISO form.
+
+    '31 January 1925' gives 1925-01-31, 'May 1921' and '24-25 May 1921' give
+    1921-05, 'June/July 1999' and 'Spring 1967' keep the year. The span covers
+    the whole date. None where the year stands alone.
+    """
+    year = text[start:end]
+    if not re.fullmatch(r"\d{4}", year):
+        return None
+    lead = text[max(0, start - 40) : start]
+    if found := _PERIOD_LEAD_RE.search(lead):
+        return (start - len(lead) + found.start(), end), year
+    if not (found := _DATE_LEAD_RE.search(lead)):
+        return None
+    iso = f"{year}-{_MONTHS.index(found['month']) + 1:02}"
+    if found["first"] and not found["more"]:
+        try:
+            iso = date(int(year), int(iso[5:]), int(found["first"])).isoformat()
+        except ValueError:  # a day the calendar does not have stays in the text
+            pass
+    return (start - len(lead) + found.start(), end), iso
+
+
+# '"Augusto Rodin". See: Rodin, Auguste / Spanish' (page 5934).
+_ONLY_REFERENCE_RE = re.compile(
+    r"\s*(?:[\"“][^\n]+?[\"”]\.?|[^\n\"“\[\]]{1,120}\.)?\s*See:[^\n]+\s*"
+)
+
+
+def only_refers(text: str) -> bool:
+    """Whether a page only leads to another one and names no printing itself."""
+    head = text.split("See:")[0]
+    return bool(_ONLY_REFERENCE_RE.fullmatch(text)) and not re.search(r"\d{4}", head)
 
 
 def _after_pages(text: str, cite: Citation, span: tuple[int, int]) -> bool:

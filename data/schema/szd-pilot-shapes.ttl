@@ -39,8 +39,12 @@ pilot:SearchManifestation a sh:NodeShape ;
         sh:minLength 1
     ] ;
     sh:property [
+        # szd-TORDF.xsl types a year and writes a month or a day as a plain string.
         sh:path szdo:dateOfPublication ;
-        sh:datatype xsd:gYear
+        sh:or (
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}-\\d{2}(-\\d{2})?$" ]
+        )
     ] ;
     sh:property [
         sh:path szdo:pubPlace ;

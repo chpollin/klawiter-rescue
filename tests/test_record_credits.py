@@ -49,7 +49,17 @@ def _series(record):
         (837, []),
         # The editors named behind the year belong to the source of the text.
         (1663, []),
-        (3302, []),
+        # Behind the title of the volume, one label names two roles.
+        (
+            3302,
+            [
+                (
+                    "editor",
+                    "Translated and edited with a foreword by",
+                    "Mattia Mantovani",
+                )
+            ],
+        ),
         (6303, []),
     ],
 )

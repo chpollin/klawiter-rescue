@@ -114,14 +114,12 @@ _THESIS = re.compile(
     re.IGNORECASE,
 )
 PAGES_RE = re.compile(
-    r",?\s*pp?\.\s*(?P<pages>\(?(?:\d|[ivxlc]+\b|[IVXLC]+\b)[\d()ivxlcIVXLC\-–]*)"
+    r",?\s*pp?\.\s*(?!\d{1,2} [A-Z][a-z]+ \d{4})(?P<pages>\(?(?:\d|[ivxlc]+\b|[IVXLC]+\b)[\d()ivxlcIVXLC\-–]*)"
 )
 ISSUE_RE = re.compile(
     r"[\s,\[](?P<issue>(?:(?P<volume>Vol\.?\s*\d+)(?!\d| of)[,:]?\s*)?"
-    r"Nos?\.\s*(?:\d{1,3}\.\d{3}(?!\d)|\d[\d/\-–]*)|Vol\.?\s*\d+(?!\d| of)|\d+:(?:(?<!\d{4}:)\s)?\d[\d/\-–]*)"
+    r"Nos?\.\s*(?:\d{1,3}(?:\.\d+)+|\d[\d/\-–]*)|Vol\.?\s*\d+(?!\d| of)|\d+:(?:(?<!\d{4}:)\s)?\d[\d/\-–]*)"
 )
-# "No. 531 [May 2013]" numbers an issue, "No. 4, pp. 1-9" a text in a volume.
-_DATED = re.compile(r"\s*\[[^\[\]\n]*\d{4}\]")
 _PUBLISHED_BY = re.compile(
     r"\bPublished by (?:the\s+)?(?P<publisher>[^\W\d_][^\[\],\n]+?)\s*(?=\[|,|$)"
 )
@@ -299,9 +297,6 @@ def _read_article(
     issue = ISSUE_RE.search(line, host.end(), pages.start() if pages else end)
     if issue:
         cite.issue = issue.span("issue")
-        counted = "No" in issue["issue"] and (imprint or name == "link")
-        if counted and not _DATED.match(line, issue.end()):
-            cite.issue = issue.span("volume") if issue["volume"] else None
     # A host without date, place or pages is mentioned, not cited.
     return cite if cite.year or cite.places or cite.pages else None
 
