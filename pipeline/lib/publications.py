@@ -62,7 +62,6 @@ from lib.editions import (
     extent_statement,
     parse_header_line,
     protected_mask,
-    publication_statement,
     resolve_imprints,
     segment_page,
     split_imprint,
@@ -80,6 +79,7 @@ from lib.editions import (
 )
 from lib.encoding import source_value, unescape_dump_quotes
 from lib.page_kinds import INVERTED_NAME_RE, classify_wiki_page
+from lib.passages import own_text
 from lib.patterns import (
     _TRANSLATOR_NAME_RE,
     ABSENCE_MARKS,
@@ -147,6 +147,15 @@ _CREDIT_RE = re.compile(
     r"|[^.\[\]\n;]{2,80}?\bby)\s+",
     re.MULTILINE,
 )
+# A title the source does not close with a full stop before the credit ("… by
+# Non-Jewish Notables Edited by … 555p.", page 6493; "Sigmund Freud Translated by
+# … 186p.", page 2394). The extent behind the name shows that the line describes
+# the publication and is no title that names a translator (page 2621).
+_UNCLOSED_TITLE_RE = re.compile(
+    r"^[^.\[\]\n]*[^\W\d_]'{0,3} (?=(?:Edited|Translated) by [^.\[\]\n\d]{3,60}\. "
+    r"(?:[IVXLCivxlc]+/)?\d+[/(\d)]*p\.)",
+    re.MULTILINE,
+)
 _CREDIT_STOP_TOKENS = frozenset(
     {"A", "An", "The", "This", "These", "Contains", "See", "In", "Written"}
 )
@@ -181,7 +190,7 @@ _EXTENT_RE = re.compile(r"(?<!\()\b(\d+)(?:p?/\((\d+)\))?p(?:\.|(?=[,;/\s]|$))")
 # The unnumbered component of "444/(3)p.", "(40)p.", or malformed "463/1)p."
 # that Gate 1 reads as 463 numbered pages (page 56).
 # The "p" can follow a blank or be left out ("142/(2) p.", "192/(3).").
-_UNNUMBERED_RE = re.compile(r"(?:/|^)\(?(\d+)\)(?: ?p(?:\.|(?=[,;/\s]|$))|\.$)")
+_UNNUMBERED_RE = re.compile(r"(?:/|^|(?<=\d))\(?(\d+)\)(?: ?p(?:\.|(?=[,;/\s]|$))|\.$)")
 _VOLUME_UNNUMBERED_RE = re.compile(r"/\((\d+)\)")
 _EDITION_STATEMENT_RE = re.compile(
     r"\b((?:\d{1,2}(?:st|nd|rd|th)|lst|First|New|Newly|Revised)"
@@ -797,12 +806,6 @@ _HISTORY_BEFORE_IN_RE = re.compile(
 )
 
 
-# Between the title of a book and the volume of another text stand a new paragraph
-# ("Individual Essay:", page 157; "Condensed version:", page 4161) or a reference
-# ("This is a reprint of:", page 500; "See also", page 279; "An excerpt:", page 4422).
-_OTHER_TEXT_RE = re.compile(r"\n\s*\S|\breprint of\b|\bSee(?: also)?\b|\bAn excerpt\b")
-
-
 # The brackets directly after a periodical's title: a translation of the title,
 # then the place ("''Al-Sharq al-awsaṭ'' [The Middle East] [London] No. 13482",
 # page 4500).
@@ -843,24 +846,12 @@ def _article_parts(text: str, at: int, attested: set[str]) -> dict[str, tuple]:
     return spans
 
 
-# A heading over the reviews of a book, whose newspapers are no container of the
-# book ("Review of this volume:", page 3009; "Reviews/Interview of the 2011
-# German version", page 1642).
-_REVIEWS_HEADING_RE = re.compile(r"^[ \t']*Reviews?\b[^\n]{0,60}$", re.MULTILINE)
-
-
 def _container(
     block_body: str, attested: set[str] = frozenset()
 ) -> tuple[dict, dict] | None:
     """Journal, place, issue and pages of an article-shaped publication, and
     the spans they were read from."""
-    block_body = _own_block(publication_statement(block_body))
-    reviews = _REVIEWS_HEADING_RE.search(block_body)
-    if reviews:
-        block_body = block_body[: reviews.start()]
-    see_cut = _SEE_BOUNDARY_RE.search(block_body)
-    if see_cut:
-        block_body = block_body[: see_cut.start()]
+    block_body = own_text(block_body)
     match = next(
         (
             m
@@ -1028,6 +1019,7 @@ def _credit_readings(text: str) -> list[tuple[dict, dict]]:
     """The credits of a passage, each with the spans of its name and label."""
     readings: list[tuple[dict, dict]] = []
     source, text = text, read_credit_words(text)
+    text = _UNCLOSED_TITLE_RE.sub(lambda m: " " * (len(m[0]) - 2) + ". ", text)
 
     def add(credit: dict, spans: dict) -> None:
         if all(credit != known for known, _ in readings):
@@ -1864,11 +1856,11 @@ def _build_publication(
     _put(publication, "languageCode", language_to_iso(language) if language else None)
     if language_region is not None:
         regions[("language",)] = regions[("languageCode",)] = language_region
-    own_text = masked_body
+    own_body = masked_body
     if listed := _listed_statement(body):
-        own_text = own_text[: listed[0]] + body[slice(*listed)] + own_text[listed[1] :]
-    own_text = _own_block(publication_statement(own_text))
-    statement = _edition_statement(own_text, edition.get("schema:datePublished"))
+        own_body = own_body[: listed[0]] + body[slice(*listed)] + own_body[listed[1] :]
+    own_body = own_text(own_body)
+    statement = _edition_statement(own_body, edition.get("schema:datePublished"))
     if statement:
         _put(publication, "editionStatement", statement[0])
         regions[("editionStatement",)] = at_body(statement[1])
@@ -1880,7 +1872,7 @@ def _build_publication(
         ),
     )
     extent_span = _extent_region(block)
-    if not extent_span and (bare := _BARE_EXTENT_RE.search(own_text)):
+    if not extent_span and (bare := _BARE_EXTENT_RE.search(own_body)):
         _put(publication, "extent", _extent(bare[1], int(bare[2])))
         extent_span = (body_at - start + bare.start(1), body_at - start + bare.end(1))
     if extent_span:
@@ -1902,15 +1894,16 @@ def _build_publication(
         if note and (not statement or note[0] != statement[0]):
             _put(publication, "note", note[0])
             regions[("note",)] = at_body(note[1])
-    readings = _credit_readings(own_text)
+    readings = _credit_readings(own_body)
     _put(publication, "credits", [credit for credit, _ in readings])
     for index, (_, spans) in enumerate(readings):
         for key, span in spans.items():
             regions[("credits", index, key)] = at_body(span)
     container = _container(masked_body, attested)
     if container and title and title[1]:
+        # The volume of another text stands in a paragraph of its own (page 157).
         between = masked_body[title[1][1] : container[1]["title"][0]]
-        if _OTHER_TEXT_RE.search(between):
+        if re.search(r"\n\s*\S", between):
             container = None
     for key, read in (
         ("container", container),
@@ -2008,29 +2001,6 @@ _EDITION_DATE_RE = re.compile(
 )
 
 
-# Where a block turns from its publication to another one: the later editions
-# after a double slash ("161p. // 2nd edition. 168p. 1960", page 474), the
-# original of a translation ("Englsih original:", page 6423) and the book a
-# review discusses (page 3547). The sections on reprints and translations follow
-# under their own headings (page 317).
-_TURN_RE = re.compile(
-    r"(?<=[.\]])\s*//\s|\bThis is an? review of\b"
-    r"|^[ \t':]*[A-Z][a-z]+ original\b[^\n:']{0,30}:"
-    r"|^[ \t:]*'''[ \t]*(?:Translations?|Reprint(?:s|ed)?)\b",
-    re.MULTILINE,
-)
-# A note on the work names editions of its own ("NB: … 1st edition. 248p.
-# Paris", page 6369).
-_WORK_NOTE_RE = re.compile(r"\bNB:[^\n]*")
-
-
-def _own_block(text: str) -> str:
-    """The part of a block that describes its own publication, at its offsets."""
-    turn = _TURN_RE.search(text)
-    text = text[: turn.start()] if turn else text
-    return _WORK_NOTE_RE.sub(lambda note: " " * len(note.group(0)), text)
-
-
 def _edition_statement(
     block_body: str, year: int | str | None = None
 ) -> tuple[str, tuple[int, int]] | None:
@@ -2041,7 +2011,6 @@ def _edition_statement(
     header of page 675; "2nd edition of 1936 published online" under 1933 on
     page 4124), not the edition this block describes.
     """
-    block_body = _own_block(block_body)
     # The volumes of a set have editions of their own ("Vol. 1. … 2nd edition
     # entitled …", page 92).
     if volume := _SUB_VOLUME_HEAD_RE.search(block_body):
@@ -3207,7 +3176,7 @@ def _cited_publication(
     # What stands after the title describes the text or the volume it is in.
     rest = _mask(text[cite.title[1] : cite.end])
     base = cite.title[1]
-    if not cite.host and (statement := _edition_statement(rest, year)):
+    if not cite.host and (statement := _edition_statement(own_text(rest), year)):
         _put(publication, "editionStatement", statement[0])
         regions[("editionStatement",)] = tuple(base + at for at in statement[1])
     numbered, _, raw, _ = page_count(rest)

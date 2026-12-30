@@ -26,6 +26,7 @@ The runner executes `01`, `01v`, `02`, `03`, `03b`, `03c`, `04`, `gate1`, `gate1
 | [lib/config.py](lib/config.py) | Shared paths, I/O and logging |
 | [lib/encoding.py](lib/encoding.py), [lib/wiki_parser.py](lib/wiki_parser.py), [lib/patterns.py](lib/patterns.py) | Source repair, wiki structure and field extraction |
 | [lib/editions.py](lib/editions.py) | Work/edition segmentation and scoped source evidence |
+| [lib/passages.py](lib/passages.py) | Passages of a block about other publications, with their role |
 | [lib/reconciliation.py](lib/reconciliation.py) | Candidates, reviewed decisions, open claims and publishable links |
 | [05_to_jsonld.py](05_to_jsonld.py) | Canonical flat JSON-LD and frontend projection |
 | [apply_patches.py](apply_patches.py) | Released field corrections as the final frontend overlay |

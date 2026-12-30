@@ -9,7 +9,7 @@ method:
 status: maintained
 language: en
 created: 2026-09-05
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # Current project status
@@ -50,13 +50,15 @@ The local RDF has 73,139 triples, 401 more than production, with 7,106 publicati
 
 ### Next delivery
 
-Built on 29 December 2026 from the state that adds `pipeline/lib/volume_statement.py`, SHA-256 (LF) `da19dbbd037b3ab242bd8a6d811148ca763fa07f2e0adf035c55cbc1245ed88e`. It is held back in this repository until the file above is ingested and compared, and `SZD` keeps the file above until then. `python pipeline/export_tei.py` and `python pipeline/tei_delivery.py` build it from the committed data. The film and the blog article quote the figures of the file in production and of the one that waits, and the number of publications is the same in all three.
+Built on 30 December 2026 from the state that adds `pipeline/lib/passages.py`, SHA-256 (LF) `c86629a4d23d7c14939b297d9b0b67efa671347721454bd42d568538a1daa80e`. It is held back in this repository until the file above is ingested and compared, and `SZD` keeps the file above until then. `python pipeline/export_tei.py` and `python pipeline/tei_delivery.py` build it from the committed data. The film and the blog article quote the figures of the file in production and of the one that waits, and the number of publications is the same in all three.
 
-It holds the same 7,106 publications under the same identifiers. Compared with the file that waits, about 230 entries differ. The file has
+It holds the same 7,106 publications under the same identifiers. Compared with the file that waits, about 240 entries differ. The file has
 
 - the author of a volume with the volume, and the further authors of a text on the pages of secondary literature by author;
 - the volume, the number of a text or issue, the pages and the columns of further contributions;
-- no volume at about twenty books that had taken it from a review, an excerpt or an advertisement on the same page ([TEI profile](tei-profile.md#contributions-in-volumes-and-journals)). The two older files still show these volumes.
+- about twenty volumes less, and as many persons, extents and edition statements, which belonged to another publication named in the same block, such as a review or an excerpt ([Data](data.md#passages-about-other-publications)). The two older files still show them.
+
+The local RDF has 73,220 triples with 7,106 publications. On 30 December all checks of `pipeline/acceptance.py`, the preflight, the leak check and the test suites passed, the page and data tests of `SZD` included. That suite skipped its two tests of the prototype pages.
 
 The gaps that remain stand in [Plan](plan.md#after-the-rebuilt-file), together with the change the page of Stefan Zweig Digital needs first.
 
@@ -120,7 +122,7 @@ Figures of the pipeline run of 29 December for the file that waits for its inges
 | Content bibliography entries (namespace 0) | 4,758 | [quality-report.json](../data/output/quality-report.json), [klawiter.json](../docs/data/klawiter.json) |
 | Gate 1 works / editions / annotations | 463 / 2,130 / 2,130 (1 candidate work, 3 moved IDs) | [editions/manifest.json](../data/output/editions/manifest.json) |
 | Confirmed / contested editions (Gate 1) | 0 / 1 | [editions/manifest.json](../data/output/editions/manifest.json) |
-| Prioritized edition / reconciliation review cases | 372 / 946 | [editions/manifest.json](../data/output/editions/manifest.json), [reconciliation/manifest.json](../data/output/reconciliation/manifest.json) |
+| Prioritized edition / reconciliation review cases | 370 / 946 | [editions/manifest.json](../data/output/editions/manifest.json), [reconciliation/manifest.json](../data/output/reconciliation/manifest.json) |
 | Publishable location / work / agent links (Gate 2) | 0 / 0 / 0 | [reconciliation/manifest.json](../data/output/reconciliation/manifest.json) |
 | Proposed / contested reconciliation decisions | 481 / 17 (0 confirmed) | [reconciliation/manifest.json](../data/output/reconciliation/manifest.json) |
 | Open authority / source-revision / edition claims | 17 / 10 / 1 | [reconciliation/manifest.json](../data/output/reconciliation/manifest.json) |
@@ -136,8 +138,8 @@ The TEI holds more publications than the layer, because an edition page without 
 | Language (`inLanguage`) | 4,560 | 95.8% |
 | Place (`locationCreated`) | 4,071 | 85.6% |
 | Publisher (`publisher`) | 2,048 | 43.0% |
-| Numbered extent (`numberOfPages`) | 1,632 | 34.3% |
-| Translator (`translator`) | 1,641 | 34.5% |
+| Numbered extent (`numberOfPages`) | 1,630 | 34.3% |
+| Translator (`translator`) | 1,640 | 34.5% |
 
 Known source limits remain unchanged:
 

@@ -68,6 +68,7 @@ def _code_hash() -> str:
     paths = (
         Path(__file__),
         Path(__file__).parent / "lib" / "editions.py",
+        Path(__file__).parent / "lib" / "passages.py",
         Path(__file__).parent / "lib" / "encoding.py",
         Path(__file__).parent / "lib" / "patterns.py",
         Path(__file__).parent / "lib" / "producers.py",

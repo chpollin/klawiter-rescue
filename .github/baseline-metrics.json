@@ -39,11 +39,11 @@
       "percentage": 0.0
     },
     "numberOfPages": {
-      "count": 1632,
+      "count": 1630,
       "percentage": 34.3
     },
     "translator": {
-      "count": 1641,
+      "count": 1640,
       "percentage": 34.5
     },
     "categories": {
@@ -302,6 +302,15 @@
       "reason": "The town in the bracket behind a volume or journal is read beside a body, a region or a date. No value of another field changed. An LLM agent read every new value against its entry.",
       "fieldCoverage": {
         "locationCreated": "84.8% -> 85.6% (4035 -> 4071): forms such as '[Dunkirk, N. Y.]' and '[Pirckheimer-Gesellschaft, Wiesbaden]'"
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "evidence": "tests/test_passages.py; knowledge/data.md#passages-about-other-publications",
+      "reason": "Values from a passage about another publication are left out. The agent that wrote the rule compared each with the wiki text.",
+      "fieldCoverage": {
+        "numberOfPages": "34.3% -> 34.3% (1632 -> 1630): the extent of the reviewed book on page 3317 and of an online preview on page 5606",
+        "translator": "34.5% -> 34.5% (1641 -> 1640): the translator of an excerpt on page 2103"
       }
     }
   ]

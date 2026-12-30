@@ -46,19 +46,19 @@
     },
     "translator": {
       "total_entries": 4758,
-      "extracted": 1641,
-      "correct": 1641,
+      "extracted": 1640,
+      "correct": 1640,
       "correct_fallback": 0,
       "false_positive": 0,
-      "false_negative": 214,
+      "false_negative": 215,
       "rule_gap": 75,
       "coverage": 34.5,
       "precision": 100.0
     },
     "page_count": {
       "total_entries": 4758,
-      "extracted": 1632,
-      "correct": 1632,
+      "extracted": 1630,
+      "correct": 1630,
       "correct_fallback": 0,
       "false_positive": 0,
       "false_negative": 0,
@@ -41970,10 +41970,9 @@
           "in_raw": true,
           "status": "correct"
         },
-        "translator": {
-          "extracted": "Eden and Cedar Paul",
-          "in_raw": true,
-          "status": "correct"
+        "translator_false_negative": {
+          "detected_in_raw": "Eden and Cedar Paul",
+          "note": "translator found in raw but not in output"
         }
       }
     },
@@ -61442,7 +61441,7 @@
           "status": "correct"
         },
         "page_count": {
-          "extracted": 308,
+          "extracted": 257,
           "in_raw": true,
           "status": "correct"
         }
@@ -62159,11 +62158,6 @@
         },
         "location": {
           "extracted": "Salzburg",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 181,
           "in_raw": true,
           "status": "correct"
         }
@@ -98951,11 +98945,6 @@
         },
         "translator": {
           "extracted": "N. Luvsandorj",
-          "in_raw": true,
-          "status": "correct"
-        },
-        "page_count": {
-          "extracted": 20,
           "in_raw": true,
           "status": "correct"
         }

@@ -12,7 +12,7 @@ language: en
 version: 1.1
 tags: [pipeline, reproducibility, provenance]
 created: 2026-03-29
-updated: 2026-12-29
+updated: 2026-12-30
 authors: [Christopher Pollin]
 template:
   name: Vorlage Architecture
@@ -122,7 +122,7 @@ Outside the core stages `01`–`06` of `run_pipeline.py`, the active Wiki-only S
 - `pipeline/szd_preflight.py`: builds a Wiki-only `SZDKLA.xml` delivery candidate, validates it against the SZD data gate, DE/EN HTML renders, `szd-TORDF.xsl` RDF projection and `data/schema/szd-pilot-shapes.ttl`, and compares saved GAMS datastreams with the TEI (`--readback`).
 - `pipeline/gold_standard.py`: draws samples, writes source packets without extracted values and compares two independent readings with the export or the publication layer.
 
-Inside stage 05, `pipeline/lib/citations.py` reads the plain citations on author pages, from which `lib/publications.py` makes publications.
+Inside stage 05, `pipeline/lib/passages.py` marks what a block says about other publications ([Data](data.md#passages-about-other-publications)), also for the extents of Gate 1. `pipeline/lib/citations.py` reads the plain citations on author pages, from which `lib/publications.py` makes publications.
 
 ## Repeatability
 

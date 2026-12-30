@@ -11,7 +11,7 @@ status: active
 language: en
 tags: [journal]
 created: 2026-03-29
-updated: 2026-12-29
+updated: 2026-12-30
 template:
   name: Journal template
   version: 0.7
@@ -37,6 +37,7 @@ Code and tests (proposals, agents, 2026-12-24 and 2026-12-28; requirements `R19`
 - The mutation suite does not read the identifier register, and no check compares what an identifier denotes in two deliveries (`R22`).
 - The mark `uncertain` of a credited name is lost in the TEI ([TEI profile](tei-profile.md#open)).
 - `.github/baseline-metrics.json` differs by one or two from the quality report on some entry types.
+- The sentence on the archive approval in `CLAUDE.md` of `SZD` and lines 29 and 70 of `CLAUDE.md` here are out of date. A change of these rules needs the word of the operator.
 - The values the [second measurement](../snapshots/second-measurement-2026-12-28/report.md) found wrong or missing, listed there by kind, stand in all three files unless [Status](status.md#next-delivery) names them.
 - `AUTHORITY_DECISION_NOTE` in `docs/js/pages.js` is fixed text, which `tests/static_pages.test.js` pins.
 - `06_validate.py` reports a `languageCode` that is always 0.
@@ -45,7 +46,8 @@ Decisions of the operator:
 
 - Adoption of `R18` to `R22` in [Specification](specification.md#szd-delivery-and-verification-requirements-proposals-agent-2026-12-24). R18 and R21 are built.
 - The publications without a title ([title review](../data/corrections/README.md#missing-publication-titles)).
-- Whether every further place of printing a page lists becomes a publication of its own ([Plan](plan.md#after-the-rebuilt-file)).
+- Whether every further place of printing a page lists becomes a publication of its own or is shown below its publication, and whether Explore counts publications as the film does ([Plan](plan.md#after-the-rebuilt-file)).
+- Whether the deferred print strand is taken up again. Until the concordance is improved, measured and reviewed, the project can state that the Wiki pages are kept and each value leads to its source. It cannot state that all sources are merged completely ([Merged bibliography](print-wiki-merge.md)). A first step would be the overview of what stands only in print, only in the Wiki or in both (proposal, agent, 2026-12-30).
 - The pages that name a text and only refer to another page for it, among them the 84 a rule had removed for a few hours on 2026-12-28. They keep their record and identifier until then. Those whose whole text is a reference are marked in the TEI ([TEI profile](tei-profile.md#pages-that-only-refer), [report](../snapshots/second-measurement-2026-12-28/report.md#a-change-after-the-readings)).
 - Whether the rule that confirms Wikidata links needs a precision measured on a human sample ([Governance](governance.md#operator-principles), 2026-12-29).
 - Deferred extensions of the TEI model ([TEI profile](tei-profile.md#open)).
@@ -66,6 +68,17 @@ Deferred (outside the Wiki-only delivery of 2026-12-18):
 - Drafts of the session of 2026-10-30 (`audit-pipeline/`, outside the repository) for the Promptotyping case study, the DIA-XAI proposal and the observation log await review ([Plan](plan.md#program-from-2026-10-30)).
 
 ## Entries
+
+### 2026-12-29 One model for passages about other publications
+
+- Trigger: the operator asked what the project had learned, and to correct the repository and its knowledge and to model it more generally.
+- Found: the large errors of the project come from one question that was never asked on its own, namely which publication a passage describes. The answer was spread over about ten patterns in `pipeline/lib/publications.py` and `pipeline/lib/editions.py`, and each reader used some of them. A comparison over all pages showed what that had left. Thirteen publications named a translator, editor or contributor of another one, among them pages 279, 1740 and 2103. Four took the extent of another publication and four an edition statement.
+- Decided (agent): the passages of a block about other publications are found once, by a list of labels, and get a role, a beginning and an end ([Data](data.md#passages-about-other-publications)). The first draft cut the block at the first such passage and lost edition statements and a translator standing behind a reference. A reference therefore ends, and the publication's own statement goes on.
+- Corrected: the agent that wrote the rule compared the changed values with the Wiki text and let two errors pass. `tests/test_volume_statement.py` found the volume of a reprinted text on page 500. An LLM agent that knew neither the rule nor which version was newer then read the 23 changed publications against their pages. It confirmed 21 changes. It found that page 6493 had lost its editor, whom the old rule had read from the companion volume named below, because the title lacks a full stop. He is now read at his own place. On page 2103 it found both versions incomplete ([Plan](plan.md#after-the-rebuilt-file)). An unnumbered count without its slash is read (pages 2485, 3268 and 3503).
+- Left as it was: the published format, the identifiers and the number of publications. The rules for contents lists, for pages without a publication header and for citations on author pages stay their own.
+- Proposed to the operator: further printings shown below their publication, and an Explore that counts publications as the film does ([Plan](plan.md#after-the-rebuilt-file)).
+- Changed: `pipeline/lib/passages.py`, `pipeline/lib/publications.py`, `pipeline/lib/editions.py`, the generated data, [Project](project.md#what-the-project-has-learned) and the documents on data, plan and testing.
+- Evidence: `tests/test_passages.py`, [Status](status.md#next-delivery).
 
 ### 2026-12-29 Authors, numbers and pages of volumes for the next delivery
 

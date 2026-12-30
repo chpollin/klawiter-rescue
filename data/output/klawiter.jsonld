@@ -157949,11 +157949,6 @@
       ],
       "inLanguage": "en",
       "languageName": "English",
-      "translator": {
-        "@id": "klawiter:person/Eden%20and%20Cedar%20Paul",
-        "@type": "schema:Person",
-        "name": "Eden and Cedar Paul"
-      },
       "categories": [
         "Secondary Literature / Titles (English)"
       ],
@@ -157975,10 +157970,6 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "translator",
           "provenanceClass": "regex"
         },
         {
@@ -238310,7 +238301,7 @@
         "Stuttgart",
         "Berlin"
       ],
-      "numberOfPages": 308,
+      "numberOfPages": 257,
       "translator": {
         "@id": "klawiter:person/Stefan%20Zweig%20and%20Friedrike%20%5Bsic%5D%20Marie%20%5Bsic%5D%20Winternitz-Zweig",
         "@type": "schema:Person",
@@ -241276,7 +241267,6 @@
       ],
       "inLanguage": "de",
       "languageName": "German",
-      "numberOfPages": 181,
       "categories": [
         "Essays / Individual Essays (German)"
       ],
@@ -241298,10 +241288,6 @@
         },
         {
           "provenanceField": "location",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {
@@ -380007,7 +379993,6 @@
       },
       "inLanguage": "mn",
       "languageName": "Mongolian",
-      "numberOfPages": 20,
       "translator": {
         "@id": "klawiter:person/N.%20Luvsandorj",
         "@type": "schema:Person",
@@ -380038,10 +380023,6 @@
         },
         {
           "provenanceField": "translator",
-          "provenanceClass": "regex"
-        },
-        {
-          "provenanceField": "pageCount",
           "provenanceClass": "regex"
         },
         {

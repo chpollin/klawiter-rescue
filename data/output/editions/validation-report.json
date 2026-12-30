@@ -17,7 +17,7 @@
     "contestedEditions": 1,
     "decidedEditionClaims": 0,
     "editions": 2130,
-    "reviewCases": 372,
+    "reviewCases": 370,
     "works": 463
   },
   "errors": {
@@ -26,6 +26,6 @@
     "selectors": [],
     "stableIdentifiers": []
   },
-  "generatedAt": "2026-12-29T21:26:49.195850+00:00",
+  "generatedAt": "2026-12-29T23:08:55.770086+00:00",
   "shaclReport": "Validation Report\nConforms: True\n"
 }

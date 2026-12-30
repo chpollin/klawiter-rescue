@@ -6,7 +6,7 @@ project:
 status: active
 language: en
 created: 2026-10-24
-updated: 2026-12-29
+updated: 2026-12-30
 generated-with: Claude Code (Claude Opus 5.5)
 method:
   name: Promptotyping
@@ -30,19 +30,23 @@ The page of Stefan Zweig Digital shows no author of a volume yet. `szd-klawiter.
 
 Open around the files. Each page named under the gaps was compared with the next delivery.
 
-- Pages with several places of printing. A page such as 6158 lists them below one title, and the file gives the first. The lines after it, more than a thousand on several hundred pages, stand only in the Wiki text. As publications of their own they would need new identifiers and would change the number of publications. The operator decides.
+- Pages with several places of printing. A page such as 6158 lists them below one title, and the file gives the first. The lines after it, more than a thousand on several hundred pages, stand only in the Wiki text. As publications of their own they would need new identifiers and would change the number of publications. The alternative (proposal, agent, 2026-12-29) is to show them below their publication with the role of their [passage](data.md#passages-about-other-publications), without identifiers of their own. The operator decides.
 - Numbers and pages the rules do not read or read wrongly.
   - A number that ends a title (`zweigheft 14`, pages 2305 and 6962), a number given for a text elsewhere on the page (`See: 1945, No. 6; 1947, No. 6`, page 4566), and a double number of an association's bulletin taken for the number of a text (page 7609).
   - The volume of a set stated above the title (`Vol. 2. of Sobranie sochinenii`, page 231), a new series (`Neue Folge`, page 3688) and the part of the Stefan-Zweig-Handbuch in which a number counts (`III. Das Werk`, page 6964).
   - Three pages of the source that cannot be right, `810-1818` (pages 1705 and 6932), `29-359` for a novella (page 500) and `37-(540` (page 6755). The file repeats them.
 - Persons and bodies.
   - The author of a volume named before its title is not recorded (pages 3278, 4108 and 4856) or stands inside it (pages 500 and 4957).
-  - Two authors before the title of a text are read on author pages only, so page 3436 has none. The one translator of page 5619, who stands behind the pages, and a corrected translator (`Translated by al-Madā [actually by …]`, page 4589) stay unread. A translator can stand with the wrong text (pages 2009, 2301 and 6713), the editors of a series volume by volume stand with the whole series (page 2103), and an afterword of later reprints stands with the first edition (page 36).
+  - Two authors before the title of a text are read on author pages only, so page 3436 has none. The one translator of page 5619, who stands behind the pages, and a corrected translator (`Translated by al-Madā [actually by …]`, page 4589) stay unread. A translator can stand with the wrong text (pages 2009 and 6713), and an afterword of later reprints stands with the first edition (page 36).
+  - A set under one header has an editor for each volume (page 2103, volumes 2 to 79). The file names none of them, where the older files named them for the set without their volumes.
+  - The author named before the title or inside a list is missing (pages 2301 and 3268), as is a translator in parentheses (`Translated by (Anna S. Kulisher)`, page 2485). The doubt about a translator (`Alfredo Cahn (?)`, page 2793) does not reach the file.
   - A body named as editor (page 2886) and a body beside its town ("[John Hopkins University Press, Baltimore, MD]", page 6701, also 1998, 2115, 3751 and 3759) is not recorded, and a town in one bracket with the editors is lost (page 2312).
 - Titles cut at a bracket (page 5604) or after a conjunction (page 279), some with a stray or lost quotation mark (pages 4124, 6290, 6726 and 6865), and the separate title of a single volume or issue (pages 438, 2469 and 5619), which is not recorded. A venue taken for the publisher (pages 279 and 4990) and a town left with the publisher (page 890).
 - Doubted by an agent and not settled: whether `pp. 201-204` on page 2469 names the text or only its passage on Zweig, and whether the pages on page 5305 belong to the edition of 2008 or of 2011.
 - The links to the registers of Stefan Zweig Digital and the Wikidata links confirmed by a rule have been checked by no person. The 88 spellings the rule left undecided stay proposals.
 - Statements of the source that cannot be right. The Greek `Maria Stuart` of Gkovostē (`SZDKLA.2567.4`) carries the year 1900, although the book first appeared in 1935. The wiki writes `[1900]` here and `[1900s]` for the other undated Greek editions, those of this publisher included, so an `s` is presumably missing. It is the only Greek edition with this year. The record keeps what the source says until someone decides how such years are shown.
+
+Proposed for the public reader (proposal, agent, 2026-12-29). The film counts publications by language and year and follows one book from place to place. Explore counts wiki pages, so a reader who comes from the film finds other figures and none of these views. Explore would count publications and show the two views of the film. The operator decides, and a plan of the view comes first.
 
 ## Goal
 

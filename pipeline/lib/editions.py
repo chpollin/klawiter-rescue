@@ -19,6 +19,7 @@ from dataclasses import dataclass
 from typing import Iterable
 
 from lib.encoding import source_value
+from lib.passages import own_text
 from lib.patterns import (
     ABSENCE_MARKS,
     CORPORATE_SUFFIXES,
@@ -77,7 +78,8 @@ SLASH_PAGE_COUNT_RE = re.compile(
 # lib/patterns.PARENS_PAGE_RE. Same notation, different question — kept as
 # separate grammars with this pointer instead of a false unification.
 STANDARD_PAGE_COUNT_RE = re.compile(
-    r"(?<!\()\b(\d+)(?:p?/\(\d+\))*(?:p(?:\.|(?=[,;/\s]|$))"
+    # The slash can be missing ("VIII/257(1)p.", page 3268).
+    r"(?<!\()\b(\d+)(?:(?:p?/)?\(\d+\))*(?:p(?:\.|(?=[,;/\s]|$))"
     # A blank before the "p." ("343 p.", page 4135), which before a number would
     # name a page of an issue ("No. 81 p. 102").
     r"| p\.(?! ?[\d(?]))"
@@ -678,12 +680,6 @@ def _boundaries(
     return boundaries
 
 
-_RELATED_SECTION = re.compile(
-    r"^[ \t]*(?:'''[ \t]*(?:Excerpts?|Reviews?)[ \t]*:?[ \t]*'''|This is a review of\b"
-    # The later editions a page lists under one header (page 4486).
-    r"|(?:''')?Subsequent editions(?:/reprints)?:)",
-    re.I | re.M,
-)
 # A sub-volume heading inside a multi-volume set opens an individual volume's
 # description, whose extent describes only that volume, not the whole set
 # (pages 9, 94, 98, 783, 1925, 2506). Numbered single-volume items "[1]." stay.
@@ -693,18 +689,11 @@ _SUB_VOLUME_HEAD_RE = re.compile(
 )
 
 
-def publication_statement(text: str) -> str:
-    """Keep the host and extent of a review, an excerpt or a later edition out
-    of the parent record."""
-    end = _RELATED_SECTION.search(text)
-    return text[: end.start()] if end else text
-
-
 def extent_statement(block: str) -> str:
     # A list following a title describes parts or related publications.
     # A list immediately after the imprint may contain the title itself.
     # A sub-volume heading ("Vol. 1.", "[I].") opens one volume of a set.
-    text = publication_statement(block)
+    text = own_text(block)
     newline = text.find("\n")
     if newline >= 0:
         sub_vol = _SUB_VOLUME_HEAD_RE.search(text, newline + 1)

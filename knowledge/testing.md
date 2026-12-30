@@ -12,7 +12,7 @@ language: en
 version: 1.2
 tags: [testing, validation, quality, evidence]
 created: 2026-04-01
-updated: 2026-12-29
+updated: 2026-12-30
 authors: [Christopher Pollin]
 template:
   name: Vorlage Testing
@@ -123,7 +123,7 @@ The title fallback uses MediaWiki page titles instead of edition headers as reco
 
 ### Extraction and Normalization Units
 
-Unit and real-entry tests cover encoding, wiki parser, field patterns, vocabulary, normalization, patch replay, provenance and the production runner. `tests/test_volume_statement.py` holds the wording from which the author, number, pages and columns of a volume and the further authors of a text are read, and the pages whose book must not take the volume of another text. `tests/test_record_credits.py` holds real opening lines from which editors, contributors and series are read, and those the rule has to refuse or cut ([TEI profile](tei-profile.md#contributors-and-series-of-pages-without-a-publication-layer)). `tests/test_stated_date.py`, `tests/test_cited_container.py`, `tests/test_citations.py` and `tests/test_volume_and_town.py` do the same for dates, volumes, numbers and towns, `tests/test_link_rule.py` for the link rule. Regression tests preserve the source-conditioned empty stub and the handling of `[ca. year]` headers.
+Unit and real-entry tests cover encoding, wiki parser, field patterns, vocabulary, normalization, patch replay, provenance and the production runner. `tests/test_volume_statement.py` holds the wording from which the author, number, pages and columns of a volume and the further authors of a text are read, and the pages whose book must not take the volume of another text. `tests/test_passages.py` holds passages about another publication with the role each must get, and the statement behind a reference that must stay. `tests/test_record_credits.py` holds real opening lines from which editors, contributors and series are read, and those the rule has to refuse or cut ([TEI profile](tei-profile.md#contributors-and-series-of-pages-without-a-publication-layer)). `tests/test_stated_date.py`, `tests/test_cited_container.py`, `tests/test_citations.py` and `tests/test_volume_and_town.py` do the same for dates, volumes, numbers and towns, `tests/test_link_rule.py` for the link rule. Regression tests preserve the source-conditioned empty stub and the handling of `[ca. year]` headers.
 
 `tests/test_sample_20.json` now contains the complete normalized source text for all twenty records, source BLOB/text IDs, raw and normalized text hashes, and one hundred reviewed expectations for publisher, location, translator, numbered-page extent and category language. Positive expectations carry exact source-line selectors; null expectations have explicit review notes. The fixtures are compared against complete stage-02 rows. Their texts were also checked directly against the raw BLOB records during restoration.
 

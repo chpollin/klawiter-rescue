@@ -9,7 +9,7 @@ method:
 status: maintained
 language: en
 created: 2026-03-29
-updated: 2026-12-29
+updated: 2026-12-30
 template:
   name: Vorlage Datengrundlage
   version: 0.3
@@ -159,6 +159,28 @@ The side file of a page carries `sourcePageId`, its `publications` in source ord
 
 `publicationPlaces` covers the imprint places of every publication together with the place of an article's container, because an article carries its place in the container statement.
 
+### Passages about other publications
+
+The block of a publication often says something about others too. The wiki sets a reprint, an excerpt or a review below the publication, or refers to another page in the middle of its description. A person, an extent or a volume named there is right and belongs to the other publication.
+
+`pipeline/lib/passages.py` finds these passages by their labels and gives each a role, a beginning and an end. The rules for persons, extent, edition statement and volume read the block without them. The offsets stay those of the source.
+
+| Role | Label in the source | Example |
+|---|---|---|
+| `later-edition` | `Subsequent editions:`, `//` before a further edition | 474 |
+| `reprint` | `Reprinted in:`, `This is a reprint of` | 500 |
+| `excerpt` | `Excerpt:`, `Condensed version:` | 4422 |
+| `single-text` | `Individual Story:`, one text of the volume printed elsewhere | 1740 |
+| `review` | `Review:`, `This is a review of` | 3317 |
+| `translation` | `Translation:` | 4411 |
+| `original` | `French original:` | 3268 |
+| `reference` | `See:`, `See also` | 2877 |
+| `report` | `Newspaper ads:`, `Discussion:` | 4990 |
+
+A labelled section runs to the next label or to the end of the block. A reference is an aside, and so is the remark that a book is a reprint. Behind it the publication's own statement goes on, as in `See: [[Sternstunden der Menschheit. …]]. Translated by Berta Vias Mahou. 306/(3)p.` (page 2877). A label that opens a block belongs to the publication itself.
+
+The roles are used while reading and are not part of the published data. They name what a passage is about and assert no relation between two publications. The lines of a contents list, the pages without a publication header and the plain citations on author pages have rules of their own.
+
 ### Publication fields
 
 | Field | Meaning |
@@ -189,7 +211,7 @@ A credit that lists its people sets one credit per person with the same role and
 
 `editionStatement` is the first edition statement of the block outside brackets, with the source's `lst edition` read as `1st edition`. Where the block numbers no edition, `Licensed edition` or `Special edition` is read. A statement whose clause goes on with another year belongs to another printing (`2nd edition: … 1999` under a heading of 1998, page 405).
 
-A periodical in italics followed by an attested place in brackets gives `container` its `place`, and `issue` and `pages` are read from the rest of that statement with the grammar of `lib/citations.py`. What a citation left open behind the name of a volume, its author, number, pages or columns, is read by `lib/volume_statement.py`. A publication with a title of its own takes no volume from a later paragraph or from behind a reference such as "See also" or "This is a reprint of".
+A periodical in italics followed by an attested place in brackets gives `container` its `place`, and `issue` and `pages` are read from the rest of that statement with the grammar of `lib/citations.py`. What a citation left open behind the name of a volume, its author, number, pages or columns, is read by `lib/volume_statement.py`. A publication with a title of its own takes no volume from a later paragraph or from a [passage about another publication](#passages-about-other-publications).
 
 ### Effect on the flat fields
 
@@ -217,7 +239,7 @@ Three review flags mark what the rules leave open. The rules behind them were re
 - `contents-pagination-exceeds-extent` marks contents that run past the extent the notation declares, numbered and unnumbered pages together, and each volume of a set against its own extent. Page 1891 (`444/(3)p.`, contents ending at (445)) is therefore no longer flagged, while pages such as 204 and 4554 keep a genuine overrun.
 - `missing-location` marks a publication header without a place. An imprint set after the closing bold, a single place attested by the location stock, the "Place: Publisher, YEAR" statement on the first body line of a date-only header with the same year, and an imprint that closes the header line after the bold date (with the year in brackets or without a year, a second publisher sharing the place before it) are read as places before the flag applies.
 
-A contribution's pages are its first page statement outside brackets (including Roman numerals and `pp. ??` placeholders, with credits outside brackets read alongside). Contents sections open on `Contents:`, `Contains:`, localized `[Contents]:` and plain `Contents:` headings, stop at a "See", "(First/Re)printed in", "also printed in:" or nested reprint `<lst>` block, and end at a wiki heading or bold reprint label. Multi-volume sets do not inherit Vol. 1's extent; two-volume extents joined by `&` or `p. and ` record `volumes` and sum numbered pages; multi-section Arabic slash pagination, no-dot (`466p`) and double-`p` (`261p/(3)p.`) extents are handled; parallel bracketed film co-imprints (`Ring-Film [Wien] / Kammerspiel-Film [Hamburg]`) split into `imprints`; and `publication_statement()` / `_container()` stop before review/excerpt headings, `This is a review of` prose and standalone `See:` lines. A year header followed only by a page locator, as on page 3757, is no publication. Page 1875 still merges its six volumes into one publication, because splitting it would change the Gate 1 segmentation.
+A contribution's pages are its first page statement outside brackets (including Roman numerals and `pp. ??` placeholders, with credits outside brackets read alongside). Contents sections open on `Contents:`, `Contains:`, localized `[Contents]:` and plain `Contents:` headings, stop at a "See", "(First/Re)printed in", "also printed in:" or nested reprint `<lst>` block, and end at a wiki heading or bold reprint label. Multi-volume sets do not inherit Vol. 1's extent; two-volume extents joined by `&` or `p. and ` record `volumes` and sum numbered pages; multi-section Arabic slash pagination, no-dot (`466p`) and double-`p` (`261p/(3)p.`) extents are handled; parallel bracketed film co-imprints (`Ring-Film [Wien] / Kammerspiel-Film [Hamburg]`) split into `imprints`; and [passages about other publications](#passages-about-other-publications) are left out. An unnumbered count without its slash (`VIII/257(1)p.`, page 3268) is read like one with it. A year header followed only by a page locator, as on page 3757, is no publication. Page 1875 still merges its six volumes into one publication, because splitting it would change the Gate 1 segmentation.
 
 `nameVariants` records a bracket spelling that has the same token count and the same final token as a credited name and a similarity of at least 0.85, as with a foreword spelling beside the credited translator's name on page 4209 that differs from it in one letter. Both spellings stay in the record and no identity between them is asserted.
 

@@ -1,5 +1,5 @@
 {
-  "caseCount": 372,
+  "caseCount": 370,
   "cases": [
     {
       "editionId": "klawiter:edition/4916-2016-b",
@@ -3153,38 +3153,6 @@
       "reviewStatus": "proposed",
       "sourcePageId": 279,
       "sourceSliceSha256": "520174e7165eaefe0a885060e322300ce086c03569ea483b239fefa2f849e465"
-    },
-    {
-      "editionId": "klawiter:edition/279-1994-a",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 34531,
-          "oa:start": 32978
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/279"
-        }
-      },
-      "flags": [
-        "unnumbered-page-count"
-      ],
-      "headerLine": "'''[1994]: Rokokotheater, Schwetzingen'''",
-      "priority": "P2",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": null,
-        "location": "Schwetzingen",
-        "pageCount": null,
-        "pageCountCandidate": null,
-        "publisher": "Rokokotheater",
-        "series": null,
-        "year": "1994"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 279,
-      "sourceSliceSha256": "6a3b24c76b0dcc53e87b44f82e91992cd9c2f5a7546c4ebbe15dc8a795087d4b"
     },
     {
       "editionId": "klawiter:edition/279-2000-b",
@@ -6502,8 +6470,7 @@
         }
       },
       "flags": [
-        "header-series",
-        "unnumbered-page-count"
+        "header-series"
       ],
       "headerLine": "'''[1986]: Magaryf, Ashkhabad [Ashgabat]'''",
       "priority": "P2",
@@ -6511,7 +6478,7 @@
         "contestedClaim": null,
         "description": null,
         "location": "Ashkhabad",
-        "pageCount": null,
+        "pageCount": 172,
         "pageCountCandidate": null,
         "publisher": "Magaryf",
         "series": "[Ashgabat]",
@@ -7449,38 +7416,6 @@
       "reviewStatus": "proposed",
       "sourcePageId": 3475,
       "sourceSliceSha256": "d14be9bb771526c0adf24caa33fa2229be2a08e9a7e9c27d6f95c820b9010830"
-    },
-    {
-      "editionId": "klawiter:edition/3503-1971-a",
-      "evidence": {
-        "@type": "oa:SpecificResource",
-        "oa:hasSelector": {
-          "@type": "oa:TextPositionSelector",
-          "oa:end": 1299,
-          "oa:start": 1067
-        },
-        "oa:hasSource": {
-          "@id": "klawiter:sourceText/3503"
-        }
-      },
-      "flags": [
-        "unnumbered-page-count"
-      ],
-      "headerLine": "'''[1971]: Papyros Press, Athēna'''",
-      "priority": "P2",
-      "proposedValues": {
-        "contestedClaim": null,
-        "description": null,
-        "location": "Athēna",
-        "pageCount": null,
-        "pageCountCandidate": null,
-        "publisher": "Papyros Press",
-        "series": null,
-        "year": "1971"
-      },
-      "reviewStatus": "proposed",
-      "sourcePageId": 3503,
-      "sourceSliceSha256": "b30a3bdb2f10e1a20c4d9faccd1bf2562b5a6a600665fdf04d92632bd3e6503d"
     },
     {
       "editionId": "klawiter:edition/3503-x-a",

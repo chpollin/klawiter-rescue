@@ -12,7 +12,7 @@ language: en
 version: 1.0
 tags: [project, context, provenance]
 created: 2026-03-29
-updated: 2026-12-29
+updated: 2026-12-30
 authors: [Christopher Pollin]
 template:
   name: Vorlage Projekt-Wissensdokument
@@ -53,9 +53,13 @@ The deliverable subject comprises data, the TEI for Stefan Zweig Digital, vocabu
 
 ## What the project has learned
 
-### A value can stand in its source and come from the wrong passage
+### Which publication a passage speaks about comes before what it says
 
-A check that asks only whether a value occurs in its source passes values read from the wrong passage, and per-page unit tests do not notice. The review round of 2026-10-23 found that published wiki values on pages without edition headers were often taken from prose, glosses or translation sections, and that the defects found there had passed every unit test ([Journal](journal.md), 2026-10-23–2026-10-24 Wiki data true to their source passage). Fresh-context agent reviews found it, and the project answered with relation invariants over all records, which ask whether a value occurs where the publication it describes is written ([Merged bibliography](print-wiki-merge.md), How results are checked).
+Three of the largest errors of this project had one cause. A wiki page speaks about more than one publication, and the rules did not settle which one a passage describes before they read a year, a publisher or a person from it. The first data model kept one record per page and set the language of an Arabic article of 2015 beside a German book of 2000 (page 4445). Until 28 December 2026 most of the secondary literature was missing, because the plain citations on the pages of its authors were not recognised as publications. On 29 December books turned out to stand in the volume of a review or an excerpt, and to name the translator of another volume (pages 500 and 1740).
+
+Each case was first repaired by a rule of its own, and the next one appeared elsewhere. A reader therefore needs to know which publication a passage describes before it takes a value from it. For the block of a publication this is now one step with one list of labels ([Data](data.md#passages-about-other-publications)).
+
+A check that asks only whether a value occurs in its source cannot find such an error, and neither did the unit tests. Agents found it who started from the source and did not know the rules. The project answered with invariants over all records, which ask whether a value stands where the publication it describes is written ([Merged bibliography](print-wiki-merge.md), How results are checked).
 
 ### Decisions of LLM agents are proposals
 

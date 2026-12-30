@@ -46780,10 +46780,7 @@
       "@id": "klawiter:edition/279-1994-a",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1994]: Rokokotheater, Schwetzingen'''",
-      "klawiter:pageCountRaw": "(10)p.",
-      "klawiter:reviewFlags": [
-        "unnumbered-page-count"
-      ],
+      "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 279,
       "klawiter:sourceSliceSha256": "6a3b24c76b0dcc53e87b44f82e91992cd9c2f5a7546c4ebbe15dc8a795087d4b",
@@ -60967,10 +60964,9 @@
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1986]: Magaryf, Ashkhabad [Ashgabat]'''",
       "klawiter:headerSeries": "[Ashgabat]",
-      "klawiter:pageCountRaw": "(2)p.",
+      "klawiter:pageCountRaw": "172(2)p.",
       "klawiter:reviewFlags": [
-        "header-series",
-        "unnumbered-page-count"
+        "header-series"
       ],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 2485,
@@ -60981,6 +60977,7 @@
         "@id": "klawiter:work/2485"
       },
       "schema:locationCreated": "Ashkhabad",
+      "schema:numberOfPages": 172,
       "schema:publisher": "Magaryf"
     },
     {
@@ -68587,10 +68584,8 @@
       "@id": "klawiter:edition/3503-1971-a",
       "@type": "schema:Book",
       "klawiter:headerLine": "'''[1971]: Papyros Press, Athēna'''",
-      "klawiter:pageCountRaw": "(1)p.",
-      "klawiter:reviewFlags": [
-        "unnumbered-page-count"
-      ],
+      "klawiter:pageCountRaw": "194(1)p.",
+      "klawiter:reviewFlags": [],
       "klawiter:reviewStatus": "proposed",
       "klawiter:sourcePageId": 3503,
       "klawiter:sourceSliceSha256": "b30a3bdb2f10e1a20c4d9faccd1bf2562b5a6a600665fdf04d92632bd3e6503d",
@@ -68600,6 +68595,7 @@
         "@id": "klawiter:work/3503"
       },
       "schema:locationCreated": "Athēna",
+      "schema:numberOfPages": 194,
       "schema:publisher": "Papyros Press"
     },
     {
@@ -77986,7 +77982,7 @@
     {
       "editionCount": 145,
       "headerCount": 145,
-      "reviewFlagCount": 25,
+      "reviewFlagCount": 24,
       "sourcePageId": 279,
       "sourceTextId": 33565
     },
@@ -79806,7 +79802,7 @@
     {
       "editionCount": 7,
       "headerCount": 7,
-      "reviewFlagCount": 4,
+      "reviewFlagCount": 3,
       "sourcePageId": 3503,
       "sourceTextId": 30346
     },

@@ -9,7 +9,7 @@ method:
 status: draft
 language: en
 created: 2026-10-30
-updated: 2026-12-29
+updated: 2026-12-30
 template:
   name: Vorlage Specification
   version: 0.3
@@ -135,7 +135,7 @@ Many pages describe a text by the volume or journal it stands in, for example `"
 - A text counted within one issue of a journal has both numbers, `issue` and `entry` (`No 531 [May 2013], No. 9`, page 2209).
 - The author of a volume, named directly behind its title ("Lebenslied. Gedichte aus 25 Jahren. By Friedrich Torberg", page 2462), stands in `monogr/author/persName`. The element has no `@ref` to the person of the page, so the RDF of Stefan Zweig Digital does not take this person for an author of the text. `szd-klawiter.xsl` does not show the element yet ([Plan](plan.md#after-the-rebuilt-file)).
 - On an author page the other authors of a text ("[By Christine Berthold and Arturo Larcati]", page 2879) stand in `analytic/respStmt` with the role `author`. The person of the page is linked already and is not repeated.
-- A book takes no volume from another text of its page. A reprint, an excerpt, a condensed version or a review named in a new paragraph or behind "See also", "This is a reprint of" or "An excerpt" describes that other text (pages 36, 500, 4161 and 4422).
+- A book takes no volume from another text of its page. A new paragraph or a [passage about another publication](data.md#passages-about-other-publications) describes that other text (pages 36, 500, 4161 and 4422). The same holds for persons, extent and edition statement.
 - A page that lists several places of printing gives the first, also where the title stands above the list and no "in" follows it (page 6158). The others stay in the Wiki text. Whether each of them becomes a publication of its own is open ([Plan](plan.md#after-the-rebuilt-file)).
 - The volume is also read where the text is named by its original title only (`[Morgenlicht] in Yin xian ji [Beijing 2000], No. 24, p. 31`, page 1259) and where the volume is cited with editor and imprint instead of a bracket (`in Der klingende Garten. ... Leipzig: Verlag der Dichtergabe, 1912, p. 149`, page 7347). Its name ends before the bracket, the editor, the extent or the place. The year of the record has to stand right before the pages (`_volume_before_year`).
 - The rule yields nothing where the year of the citation is not the year of the record, because the record then describes another publication (page 1670).
